@@ -189,7 +189,7 @@ def check_search():
 
 # ------------------------------------------------------------ lessons (page contract)
 
-LIBRARY = ("vec", "add", "sub", "scale", "len", "bearing", "combine", "apply", "det", "eigen", "dot", "inverse", "compose")
+LIBRARY = ("vec", "add", "sub", "scale", "len", "bearing", "combine", "zeroRecipe", "independent", "apply", "det", "eigen", "dot", "inverse", "compose")
 
 def check_lessons():
     strips = build.expected_midribs()
@@ -249,6 +249,10 @@ def check_marks():
             fails.append(f"top bar without the 21-seed mark (run tools/build.py): {rel(p)}")
         if not re.search(r'<footer class="site">\s*<svg class="logo"[^>]*><use href="[^"]*assets/mark\.svg#m13">', t):
             fails.append(f"footer without the 13-seed mark (run tools/build.py): {rel(p)}")
+        for region, where in ((r'<a class="mark".*?</a>', "top bar"), (r'<footer class="site">.*?</footer>', "footer")):
+            m = re.search(region, t, flags=re.S)
+            if m and m.group(0).count('class="logo"') > 1:
+                fails.append(f"the mark appears more than once in the {where}: {rel(p)}")
 
 # ------------------------------------------------------------ render
 

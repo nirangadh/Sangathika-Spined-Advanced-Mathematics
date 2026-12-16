@@ -27,6 +27,30 @@ function bearing(v){ return ((90 - Math.atan2(v[1], v[0]) * 180 / Math.PI) % 360
 // is every point this can return, for every pair of numbers a and b.
 function combine(a, u, b, v){ return add(scale(a, u), scale(b, v)); }
 
+// page 03: zeroRecipe. Amounts, one per arrow in the list and not all zero, whose recipe
+// lands on the origin; or null when only the all-zero recipe does. Arrows in the plane.
+// It looks in three places, in order: a zero arrow; two arrows on one line (one is a
+// multiple of the other); and, with every pair on different lines, the third arrow, which
+// the first two reach by page 2's elimination (every recipe divides by the number d).
+function zeroRecipe(list){
+  var eps = 1e-9, n = list.length, out = list.map(function(){ return 0; });
+  for (var i = 0; i < n; i++) if (len(list[i]) < eps){ out[i] = 1; return out; }
+  for (i = 0; i < n; i++) for (var j = i + 1; j < n; j++){
+    var a = list[i], b = list[j];
+    if (Math.abs(a[0] * b[1] - a[1] * b[0]) > eps) continue;
+    var k = Math.abs(b[0]) > Math.abs(b[1]) ? a[0] / b[0] : a[1] / b[1];   // a = k b
+    out[i] = 1; out[j] = -k; return out;
+  }
+  if (n < 3) return null;
+  var u = list[0], v = list[1], t = list[2], d = u[0] * v[1] - u[1] * v[0];
+  out[0] = (t[0] * v[1] - t[1] * v[0]) / d;    // t = out[0] u + out[1] v
+  out[1] = (u[0] * t[1] - u[1] * t[0]) / d;
+  out[2] = -1; return out;
+}
+
+// page 03: independent. The definition, as code: only the zero recipe makes zero.
+function independent(list){ return zeroRecipe(list) === null; }
+
 // page 06: apply. A matrix moves a vector: x copies of the first column plus y copies of the second.
 // (Used early by page 17, which comes before page 06 is written; page 06 introduces it properly.)
 function apply(A, v){ return [A[0] * v[0] + A[1] * v[1], A[2] * v[0] + A[3] * v[1]]; }
