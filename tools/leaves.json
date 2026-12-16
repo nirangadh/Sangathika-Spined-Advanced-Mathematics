@@ -153,19 +153,40 @@
      "title": "Linear independence",
      "standard_term": "linear independence",
      "slug": "linear-independence",
-     "status": "planned",
-     "brief": "An arrow is <b>independent</b> when the others cannot reach it.",
+     "status": "built",
+     "brief": "Arrows are <b>linearly independent</b> when none can be reached from the others.",
      "demos": [
       {
        "k": 1,
        "name": "Drop one arrow"
+      },
+      {
+       "k": 2,
+       "name": "Hunt the zero recipe"
+      },
+      {
+       "k": 3,
+       "name": "Any three arrows"
       }
      ],
      "levels": [
       "Seed",
       "Branch"
      ],
-     "forward": "a test for redundancy without the word parallel"
+     "forward": "one recipe for each point, and a test without the word parallel",
+     "seo_title": "Linear independence: redundant arrows, visually",
+     "description": "Linear independence: arrows where none can be reached from the others. Drop an arrow, hunt for a zero recipe, then test any three.",
+     "idea": "Arrows are linearly independent when none can be reached from the others: only the zero recipe makes zero.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "linearly independent",
+      "linearly dependent"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-17"
     },
     {
      "number": 4,
@@ -596,9 +617,14 @@
      "def": "Every point you can reach by adding and scaling some arrows."
     },
     {
-     "term": "independent",
+     "term": "linearly independent",
      "page": 3,
-     "def": "An arrow the others cannot reach; only the zero recipe makes zero."
+     "def": "Arrows none of which the others can reach; only the zero recipe makes zero."
+    },
+    {
+     "term": "linearly dependent",
+     "page": 3,
+     "def": "Arrows where at least one can be reached from the others; some zero recipe has an amount that is not zero."
     },
     {
      "term": "basis",

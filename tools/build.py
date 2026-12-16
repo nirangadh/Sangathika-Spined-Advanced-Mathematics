@@ -43,7 +43,7 @@ def stamp_marks(path, text):
     """Put the mark into the top bar and the footer of a hand-written page, once."""
     prefix = "../" * (len(path.relative_to(ROOT).parts) - 1)
     text = re.sub(r'(<a class="mark" href="[^"]*">)(?!<svg)', lambda m: m.group(1) + logo(prefix, 21), text)
-    text = re.sub(r'(<footer class="site">\s*)(?!<svg)', lambda m: m.group(1) + logo(prefix, 13), text)
+    text = re.sub(r'(<footer class="site">\s*)(?!\s|<svg)', lambda m: m.group(1) + logo(prefix, 13), text)
     return text
 
 def esc(s):
