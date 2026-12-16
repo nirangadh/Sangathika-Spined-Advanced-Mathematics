@@ -133,6 +133,13 @@ function draggable(plane, handles, onDrag){
     requestAnimationFrame(function(){ onDrag(active, p.x, p.y); });
   }
   cv.addEventListener('pointermove', move);
+  /* touch: a finger that starts on a handle drags it; a finger anywhere else scrolls the page (lesson.css, .drag) */
+  cv.addEventListener('touchstart', function(e){
+    var t = e.touches[0], r = cv.getBoundingClientRect(), hit = false;
+    handles().forEach(function(h){ if (Math.hypot(plane.X(h.x) - (t.clientX - r.left), plane.Y(h.y) - (t.clientY - r.top)) < 30) hit = true; });
+    if (hit) e.preventDefault();
+  }, { passive: false });
+  cv.addEventListener('touchmove', function(e){ if (active !== null) e.preventDefault(); }, { passive: false });
   cv.addEventListener('pointerup', function(){ active = null; });
   cv.addEventListener('pointercancel', function(){ active = null; });
 }

@@ -30,6 +30,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -46,9 +47,9 @@
 <header class="bar">
   <a class="mark" href="./"><svg class="logo" aria-hidden="true" focusable="false"><use href="assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
   <nav aria-label="Site">
+    <a href="#leaves">The leaves</a>
     <a href="#project">The project</a>
     <a href="about/">About</a>
-    <a href="#leaves">The leaves</a>
     <a href="#cast">The cast</a>
     <a href="#teacher">For the teacher</a>
     <button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button>
@@ -60,7 +61,10 @@
 <div class="hero-text">
   <p class="eyebrow"><b>SAM</b> · Spined Advanced Mathematics · a tree of leaves for computing students</p>
   <div class="brand"><a href="about/#mark" aria-label="What the sunflower mark means"><svg class="logo" aria-hidden="true" focusable="false"><use href="assets/mark.svg#m55"></use></svg></a><h1><span class="si" lang="si">සංගතික</span> <span style="font-size:.55em;color:var(--muted)">Sangathika</span></h1></div>
-  <p class="lede">Mathematics is one subject seen through many windows. Each leaf is a window. The same few objects appear in every one of them, so what you learned at one window is waiting for you at the next.</p>
+  <p class="lede">Interactive mathematics, one idea at a time. You drag, you predict, then you read why. Each lesson holds up the next, like the bones of a spine.</p>
+<!-- sam:start -->
+<p class="cta"><a class="go primary" href="linear-algebra/vectors/">Start with lesson 1: Vectors</a><a class="go" data-continue hidden href="linear-algebra/">Continue: <span data-title></span></a></p>
+<!-- /sam:start -->
 </div>
 <figure class="qr">
 <!-- QR -->
@@ -74,10 +78,14 @@
 <!-- TREE -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 600" role="img" aria-labelledby="tree-title tree-desc" font-family="Open Sans, sans-serif">
 <title id="tree-title">The Sangathika tree</title>
-<desc id="tree-desc">A tree with thirteen labelled leaves. Three root leaves (Functions, Trigonometry, Exponentials and logarithms) grow below the soil line. Four leaves grow on the trunk (Logic and sets, Counting, Modular arithmetic, Graphs). The crown holds Probability and Statistics on the left bough, Sequences, Differentiation and Integration on the right bough, and Linear Algebra at the top.</desc>
+<desc id="tree-desc">A tree with thirteen labelled leaves. Three root leaves (Functions, Trigonometry, Exponentials and logarithms) grow below the soil line. Four leaves grow on the trunk (Logic and sets, Counting, Modular arithmetic, Graphs). The crown holds Probability and Statistics on the left bough, Sequences, Differentiation and Integration on the right bough, and Linear Algebra at the top. A leaf with no lesson built yet is drawn as a bud.</desc>
 <metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata>
 <defs>
   <path id="blade" d="M0,0 C-26,-18 -38,-52 0,-86 C38,-52 26,-18 0,0 Z"/>
+  <path id="bud" d="M0,0 L0,-12 M0,-10 C-12,-18 -12,-36 0,-50 C12,-36 12,-18 0,-10 Z"/>
+  <g id="budveins" fill="none" stroke-width="1.2">
+    <path d="M0,-10 C-4,-22 -4,-36 0,-50 M0,-10 C4,-22 4,-36 0,-50"/>
+  </g>
   <g id="veins" fill="none" stroke-width="1.2">
     <path d="M0,0 L0,-86"/>
     <path d="M0,-22 L-13,-38 M0,-22 L13,-38 M0,-42 L-14,-56 M0,-42 L14,-56 M0,-60 L-9,-70 M0,-60 L9,-70"/>
@@ -164,35 +172,129 @@
 </g>
 
 <!-- ROOT LEAVES -->
-<a class="tree-leaf coming" xlink:href="#leaf-functions" href="#leaf-functions"><g transform="translate(372,470) rotate(-140)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="300" y="556" text-anchor="middle">Functions</text></a>
-<a class="tree-leaf coming" xlink:href="#leaf-trigonometry" href="#leaf-trigonometry"><g transform="translate(500,462) rotate(180)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="500" y="572" text-anchor="middle">Trigonometry</text></a>
-<a class="tree-leaf coming" xlink:href="#leaf-exponentials-logarithms" href="#leaf-exponentials-logarithms"><g transform="translate(628,468) rotate(140)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="700" y="556" text-anchor="middle">Exponentials and logarithms</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-functions" href="#leaf-functions"><g transform="translate(372,470) rotate(-140)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="300" y="556" text-anchor="middle">Functions</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-trigonometry" href="#leaf-trigonometry"><g transform="translate(500,462) rotate(180)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="500" y="572" text-anchor="middle">Trigonometry</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-exponentials-logarithms" href="#leaf-exponentials-logarithms"><g transform="translate(628,468) rotate(140)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="700" y="556" text-anchor="middle">Exponentials and logarithms</text></a>
 
 <!-- TRUNK LEAVES -->
-<a class="tree-leaf coming" xlink:href="#leaf-logic-sets" href="#leaf-logic-sets"><g transform="translate(432,360) rotate(-100)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="338" y="380" text-anchor="end">Logic and sets</text></a>
-<a class="tree-leaf coming" xlink:href="#leaf-counting" href="#leaf-counting"><g transform="translate(568,360) rotate(100)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="662" y="380">Counting</text></a>
-<a class="tree-leaf coming" xlink:href="#leaf-modular-arithmetic" href="#leaf-modular-arithmetic"><g transform="translate(434,290) rotate(-70)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="344" y="262" text-anchor="end">Modular arithmetic</text></a>
-<a class="tree-leaf coming" xlink:href="#leaf-graphs" href="#leaf-graphs"><g transform="translate(566,290) rotate(70)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="656" y="262">Graphs</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-logic-sets" href="#leaf-logic-sets"><g transform="translate(432,360) rotate(-100)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="338" y="380" text-anchor="end">Logic and sets</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-counting" href="#leaf-counting"><g transform="translate(568,360) rotate(100)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="662" y="380">Counting</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-modular-arithmetic" href="#leaf-modular-arithmetic"><g transform="translate(434,290) rotate(-70)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="344" y="262" text-anchor="end">Modular arithmetic</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-graphs" href="#leaf-graphs"><g transform="translate(566,290) rotate(70)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="656" y="262">Graphs</text></a>
 
 <!-- LEFT BOUGH: chance and data -->
-<a class="tree-leaf coming" xlink:href="#leaf-probability" href="#leaf-probability"><g transform="translate(330,176) rotate(-95)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="238" y="188" text-anchor="end">Probability</text></a>
-<a class="tree-leaf coming" xlink:href="#leaf-statistics" href="#leaf-statistics"><g transform="translate(340,128) rotate(-30)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="296" y="42" text-anchor="middle">Statistics and data</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-probability" href="#leaf-probability"><g transform="translate(330,176) rotate(-95)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="238" y="188" text-anchor="end">Probability</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-statistics" href="#leaf-statistics"><g transform="translate(340,128) rotate(-30)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="296" y="42" text-anchor="middle">Statistics and data</text></a>
 
 <!-- RIGHT BOUGH: change and accumulation -->
-<a class="tree-leaf coming" xlink:href="#leaf-sequences-limits" href="#leaf-sequences-limits"><g transform="translate(670,176) rotate(95)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="762" y="188">Sequences and limits</text></a>
-<a class="tree-leaf coming" xlink:href="#leaf-differentiation" href="#leaf-differentiation"><g transform="translate(660,128) rotate(30)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="704" y="42" text-anchor="middle">Differentiation</text></a>
-<a class="tree-leaf coming" xlink:href="#leaf-integration" href="#leaf-integration"><g transform="translate(700,162) rotate(60)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl" x="782" y="122">Integration</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-sequences-limits" href="#leaf-sequences-limits"><g transform="translate(670,176) rotate(95)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="762" y="188">Sequences and limits</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-differentiation" href="#leaf-differentiation"><g transform="translate(660,128) rotate(30)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="704" y="42" text-anchor="middle">Differentiation</text></a>
+<a class="tree-leaf coming" xlink:href="#leaf-integration" href="#leaf-integration"><g transform="translate(700,162) rotate(60)"><use href="#bud" class="blade"/><use href="#budveins" class="vein"/></g><text class="lbl" x="782" y="122">Integration</text></a>
 
 <!-- TOP: linear algebra, the machine -->
 <a class="tree-leaf" xlink:href="#leaf-linear-algebra" href="#leaf-linear-algebra"><g transform="translate(500,104) scale(1.05)"><use href="#blade" class="blade"/><use href="#veins" class="vein"/></g><text class="lbl big" x="552" y="62">Linear Algebra</text></a>
 </svg>
 <!-- /TREE -->
 </div>
-    <figcaption>The tree. Click a leaf to go to its card; on a phone, scroll the picture sideways. Roots grow below the soil line: they are not optional. Pale leaves are planned and not yet built.</figcaption>
+    <figcaption>The tree. Click a leaf to go to its card; on a phone, scroll the picture sideways. Roots grow below the soil line: they are not optional. A bud is a leaf that is planned: none of its lessons is built yet.</figcaption>
   </figure>
 </section>
 
 <div class="columns">
+
+<!-- ===================== LEAVES COLUMN ===================== -->
+<aside class="groups" id="leaves" aria-label="The leaves">
+
+<!-- sam:leaves -->
+<h2>The machine</h2>
+<div class="cards">
+  <a class="card" id="leaf-linear-algebra" href="linear-algebra/">
+    <h3>Linear Algebra <span class="chip building">building</span></h3>
+    <p class="brief">A matrix is a machine that moves vectors, and linear algebra is learning to read it.</p>
+    <p class="meta"><span class="progress">4 of 20 lessons</span><span class="cast-icons" title="Uses all four cast objects"><svg><use href="#ic-tri"/></svg><svg><use href="#ic-towns"/></svg><svg><use href="#ic-dial"/></svg><svg><use href="#ic-fifteen"/></svg></span></p>
+  </a>
+</div>
+
+<h2>Roots</h2>
+<div class="cards">
+  <a class="card coming" id="leaf-functions" href="functions/">
+    <h3>Functions <span class="chip">planned</span></h3>
+    <p class="brief">A function is a machine: one input goes in, one output comes out.</p>
+    <p class="meta"><span class="progress">16 lessons planned</span><span class="cast-icons"><svg><use href="#ic-tri"/></svg></span></p>
+  </a>
+  <a class="card coming" id="leaf-trigonometry" href="trigonometry/">
+    <h3>Trigonometry and the unit circle <span class="chip">planned</span></h3>
+    <p class="brief">An angle is a place on the dial, and sine and cosine are its two shadows.</p>
+    <p class="meta"><span class="progress">16 lessons planned</span><span class="cast-icons"><svg><use href="#ic-dial"/></svg><svg><use href="#ic-tri"/></svg></span></p>
+  </a>
+  <a class="card coming" id="leaf-exponentials-logarithms" href="exponentials-logarithms/">
+    <h3>Exponentials and logarithms <span class="chip">planned</span></h3>
+    <p class="brief">Repeated multiplication grows fast, and the logarithm counts the steps.</p>
+    <p class="meta"><span class="progress">14 lessons planned</span><span class="cast-icons"><svg><use href="#ic-towns"/></svg></span></p>
+  </a>
+</div>
+
+<h2>Discrete trunk</h2>
+<div class="cards">
+  <a class="card coming" id="leaf-logic-sets" href="logic-sets/">
+    <h3>Logic and sets <span class="chip">planned</span></h3>
+    <p class="brief">A statement is true or false, and a set is a collection with a membership test.</p>
+    <p class="meta"><span class="progress">14 lessons planned</span></p>
+  </a>
+  <a class="card coming" id="leaf-counting" href="counting/">
+    <h3>Counting <span class="chip">planned</span></h3>
+    <p class="brief">Counting is choosing: does order matter, and are repeats allowed?</p>
+    <p class="meta"><span class="progress">12 lessons planned</span><span class="cast-icons"><svg><use href="#ic-dial"/></svg></span></p>
+  </a>
+  <a class="card coming" id="leaf-modular-arithmetic" href="modular-arithmetic/">
+    <h3>Modular arithmetic <span class="chip">next</span></h3>
+    <p class="brief">Arithmetic on the dial wraps round, and every question becomes where the dial lands.</p>
+    <p class="meta"><span class="progress">16 lessons planned</span><span class="cast-icons"><svg><use href="#ic-dial"/></svg><svg><use href="#ic-tri"/></svg></span></p>
+  </a>
+  <a class="card coming" id="leaf-graphs" href="graphs/">
+    <h3>Graphs <span class="chip">planned</span></h3>
+    <p class="brief">A graph is dots joined by lines, and most questions ask which dots you can reach.</p>
+    <p class="meta"><span class="progress">14 lessons planned</span><span class="cast-icons"><svg><use href="#ic-towns"/></svg></span></p>
+  </a>
+</div>
+
+<h2>Chance and data</h2>
+<div class="cards">
+  <a class="card coming" id="leaf-probability" href="probability/">
+    <h3>Probability <span class="chip">planned</span></h3>
+    <p class="brief">Probability is the share of the outcomes that count.</p>
+    <p class="meta"><span class="progress">18 lessons planned</span><span class="cast-icons"><svg><use href="#ic-dial"/></svg><svg><use href="#ic-towns"/></svg><svg><use href="#ic-fifteen"/></svg></span></p>
+  </a>
+  <a class="card coming" id="leaf-statistics" href="statistics/">
+    <h3>Statistics and data <span class="chip">planned</span></h3>
+    <p class="brief">A dataset is a cloud of points, and statistics are the few numbers that describe its shape.</p>
+    <p class="meta"><span class="progress">16 lessons planned</span><span class="cast-icons"><svg><use href="#ic-fifteen"/></svg></span></p>
+  </a>
+</div>
+
+<h2>Change and accumulation</h2>
+<div class="cards">
+  <a class="card coming" id="leaf-sequences-limits" href="sequences-limits/">
+    <h3>Sequences, limits and series <span class="chip">planned</span></h3>
+    <p class="brief">A sequence keeps going, and a limit is where it is heading.</p>
+    <p class="meta"><span class="progress">14 lessons planned</span><span class="cast-icons"><svg><use href="#ic-towns"/></svg></span></p>
+  </a>
+  <a class="card coming" id="leaf-differentiation" href="differentiation/">
+    <h3>Differentiation <span class="chip">planned</span></h3>
+    <p class="brief">The derivative is the slope of the curve when you zoom in until it looks straight.</p>
+    <p class="meta"><span class="progress">18 lessons planned</span><span class="cast-icons"><svg><use href="#ic-tri"/></svg><svg><use href="#ic-fifteen"/></svg></span></p>
+  </a>
+  <a class="card coming" id="leaf-integration" href="integration/">
+    <h3>Integration <span class="chip">planned</span></h3>
+    <p class="brief">Integration adds up thin slices, and adding slices undoes taking slopes.</p>
+    <p class="meta"><span class="progress">16 lessons planned</span><span class="cast-icons"><svg><use href="#ic-dial"/></svg></span></p>
+  </a>
+</div>
+<!-- /sam:leaves -->
+
+<p class="small" style="margin-top:1.5rem">Linear Algebra is growing now. Modular arithmetic and Functions grow next.</p>
+
+</aside>
 
 <!-- ===================== PROJECT COLUMN ===================== -->
 <main class="project" id="project">
@@ -328,7 +430,7 @@
   </figure>
   <div class="contrast">
     <p>Most lessons mix several ideas in one chapter.</p>
-    <p>Here every page is a sūtra: one idea, stated in one sentence of fewer than twenty words. The rest of the page is the commentary that builds it, in six layers, in a fixed order.</p>
+    <p>Here every page is a sūtra: one idea, stated in one sentence of fewer than twenty words. The rest of the page is the commentary that builds it, in five layers, in a fixed order.</p>
   </div>
   <div class="contrast">
     <p>Most teaching asks you to read, then do.</p>
@@ -368,7 +470,7 @@
         <text x="416" y="176" fill="var(--crimson)">apply</text>
       </g>
       <g font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--muted)" text-anchor="middle">
-        <text x="80" y="192">page 01</text><text x="164" y="192">page 01</text><text x="248" y="192">page 05</text><text x="332" y="192">page 09</text><text x="416" y="192" fill="var(--crimson)">page 06, next</text>
+        <text x="80" y="192">lesson 01</text><text x="164" y="192">lesson 01</text><text x="248" y="192">lesson 05</text><text x="332" y="192">lesson 09</text><text x="416" y="192" fill="var(--crimson)">lesson 06, next</text>
       </g>
     </svg>
     <figcaption>Purpose: the library is a set of tools the learner made and will use again; the empty hook is the next page.</figcaption>
@@ -389,8 +491,9 @@
 </section>
 
 <section id="how">
-  <h2>How to read a page</h2>
-  <p>Act: drag, set or step the object on the first plate before you read anything. Predict: commit to an answer before the plate shows it. Read: the six layers, in order, each adding one clause to the page's one sentence. Check: six quick questions, then the challenges, each with its level declared.</p>
+  <h2>How to read a lesson</h2>
+  <p>Act: drag, set or step the object on the first plate before you read anything. Predict: commit to an answer before the plate shows it. Read the core: the first two layers, each ending with its own check questions. That is the whole idea, in about ten minutes.</p>
+  <p>Then choose. Three deeper layers wait below, closed until you open them: where the idea is used, how to compute it, and a plate to explore. After them come the challenges, each with its level declared.</p>
 </section>
 
 <section id="cast">
@@ -418,7 +521,7 @@
         <text x="30" y="84" font-size="10" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace">3</text>
         <text x="104" y="78" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono, monospace">5</text>
       </svg>
-      <figcaption><b>The 3-4-5 triangle.</b> A rope with twelve knots makes a right angle. Born in Linear Algebra page 1 as the arrow (3, 4).</figcaption>
+      <figcaption><b>The 3-4-5 triangle.</b> A rope with twelve knots makes a right angle. Born in Linear Algebra lesson 1 as the arrow (3, 4).</figcaption>
     </figure>
     <figure>
       <svg viewBox="0 0 220 150" role="img" aria-labelledby="towns-t"><title id="towns-t">Two towns on a ridge with one road between them and carts moving both ways</title>
@@ -438,7 +541,7 @@
         <text x="30" y="124" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono, monospace">A</text>
         <text x="186" y="120" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono, monospace">B</text>
       </svg>
-      <figcaption><b>The two towns.</b> Each year some people move each way. Born in Linear Algebra page 17; the gap between them shrinks by 0.7 every year.</figcaption>
+      <figcaption><b>The two towns.</b> Each year some people move each way. Born in Linear Algebra lesson 17; the gap between them shrinks by 0.7 every year.</figcaption>
     </figure>
     <figure>
       <svg viewBox="0 0 220 150" role="img" aria-labelledby="dial-t"><title id="dial-t">A brass dial with a single pointer</title>
@@ -532,102 +635,11 @@
 
 <section id="privacy">
   <h2>Privacy</h2>
-  <p class="small">No learner accounts, no analytics scripts, no cookies set by this site. Your quiz and challenge progress stays in your own browser. GitHub serves these pages and keeps its own traffic counts under its terms.</p>
+  <p class="small">No learner accounts, no analytics scripts, no cookies set by this site. Your check answers, your challenge progress and the last lesson you opened stay in your own browser. GitHub serves these pages and keeps its own traffic counts under its terms.</p>
 </section>
 
 </main>
 
-<!-- ===================== LEAVES COLUMN ===================== -->
-<aside class="groups" id="leaves" aria-label="The leaves">
-
-<h2>The machine</h2>
-<div class="cards">
-  <a class="card" id="leaf-linear-algebra" href="linear-algebra/">
-    <h3>Linear Algebra <span class="chip building">building</span></h3>
-    <p class="brief">A matrix is a machine that moves vectors, and linear algebra is learning to read it.</p>
-    <p class="meta"><span class="progress">2 of 20 pages</span><span class="cast-icons" title="Uses all four cast objects"><svg><use href="#ic-tri"/></svg><svg><use href="#ic-towns"/></svg><svg><use href="#ic-dial"/></svg><svg><use href="#ic-fifteen"/></svg></span></p>
-  </a>
-</div>
-
-<h2>Roots</h2>
-<div class="cards">
-  <a class="card coming" id="leaf-functions" href="functions/">
-    <h3>Functions <span class="chip">planned</span></h3>
-    <p class="brief">A function is a machine: one input goes in, one output comes out.</p>
-    <p class="meta"><span class="progress">0 pages</span><span class="cast-icons"><svg><use href="#ic-tri"/></svg></span></p>
-  </a>
-  <a class="card coming" id="leaf-trigonometry" href="trigonometry/">
-    <h3>Trigonometry <span class="chip">planned</span></h3>
-    <p class="brief">An angle is a place on the dial, and sine and cosine are its two shadows.</p>
-    <p class="meta"><span class="progress">0 pages</span><span class="cast-icons"><svg><use href="#ic-dial"/></svg><svg><use href="#ic-tri"/></svg></span></p>
-  </a>
-  <a class="card coming" id="leaf-exponentials-logarithms" href="exponentials-logarithms/">
-    <h3>Exponentials and logarithms <span class="chip">planned</span></h3>
-    <p class="brief">Repeated multiplication grows fast, and the logarithm counts the steps.</p>
-    <p class="meta"><span class="progress">0 pages</span><span class="cast-icons"><svg><use href="#ic-towns"/></svg></span></p>
-  </a>
-</div>
-
-<h2>Discrete trunk</h2>
-<div class="cards">
-  <a class="card coming" id="leaf-logic-sets" href="logic-sets/">
-    <h3>Logic and sets <span class="chip">planned</span></h3>
-    <p class="brief">A statement is true or false, and a set is a collection with a membership test.</p>
-    <p class="meta"><span class="progress">0 pages</span></p>
-  </a>
-  <a class="card coming" id="leaf-counting" href="counting/">
-    <h3>Counting <span class="chip">planned</span></h3>
-    <p class="brief">Counting is choosing: does order matter, and are repeats allowed?</p>
-    <p class="meta"><span class="progress">0 pages</span><span class="cast-icons"><svg><use href="#ic-dial"/></svg></span></p>
-  </a>
-  <a class="card coming" id="leaf-modular-arithmetic" href="modular-arithmetic/">
-    <h3>Modular arithmetic <span class="chip">next</span></h3>
-    <p class="brief">Arithmetic on the dial wraps round, and every question becomes where the dial lands.</p>
-    <p class="meta"><span class="progress">0 pages</span><span class="cast-icons"><svg><use href="#ic-dial"/></svg><svg><use href="#ic-tri"/></svg></span></p>
-  </a>
-  <a class="card coming" id="leaf-graphs" href="graphs/">
-    <h3>Graphs <span class="chip">planned</span></h3>
-    <p class="brief">A graph is dots joined by lines, and most questions ask which dots you can reach.</p>
-    <p class="meta"><span class="progress">0 pages</span><span class="cast-icons"><svg><use href="#ic-towns"/></svg></span></p>
-  </a>
-</div>
-
-<h2>Chance and data</h2>
-<div class="cards">
-  <a class="card coming" id="leaf-probability" href="probability/">
-    <h3>Probability <span class="chip">planned</span></h3>
-    <p class="brief">Probability is the share of the outcomes that count.</p>
-    <p class="meta"><span class="progress">0 pages</span><span class="cast-icons"><svg><use href="#ic-dial"/></svg><svg><use href="#ic-towns"/></svg><svg><use href="#ic-fifteen"/></svg></span></p>
-  </a>
-  <a class="card coming" id="leaf-statistics" href="statistics/">
-    <h3>Statistics and data <span class="chip">planned</span></h3>
-    <p class="brief">A dataset is a cloud of points, and statistics are the few numbers that describe its shape.</p>
-    <p class="meta"><span class="progress">0 pages</span><span class="cast-icons"><svg><use href="#ic-fifteen"/></svg></span></p>
-  </a>
-</div>
-
-<h2>Change and accumulation</h2>
-<div class="cards">
-  <a class="card coming" id="leaf-sequences-limits" href="sequences-limits/">
-    <h3>Sequences and limits <span class="chip">planned</span></h3>
-    <p class="brief">A sequence keeps going, and a limit is where it is heading.</p>
-    <p class="meta"><span class="progress">0 pages</span><span class="cast-icons"><svg><use href="#ic-towns"/></svg></span></p>
-  </a>
-  <a class="card coming" id="leaf-differentiation" href="differentiation/">
-    <h3>Differentiation <span class="chip">planned</span></h3>
-    <p class="brief">The derivative is the slope of the curve when you zoom in until it looks straight.</p>
-    <p class="meta"><span class="progress">0 pages</span><span class="cast-icons"><svg><use href="#ic-tri"/></svg><svg><use href="#ic-fifteen"/></svg></span></p>
-  </a>
-  <a class="card coming" id="leaf-integration" href="integration/">
-    <h3>Integration <span class="chip">planned</span></h3>
-    <p class="brief">Integration adds up thin slices, and adding slices undoes taking slopes.</p>
-    <p class="meta"><span class="progress">0 pages</span><span class="cast-icons"><svg><use href="#ic-dial"/></svg></span></p>
-  </a>
-</div>
-
-<p class="small" style="margin-top:1.5rem">Linear Algebra is growing now. Modular arithmetic and Functions grow next.</p>
-
-</aside>
 </div>
 
 <footer class="site">

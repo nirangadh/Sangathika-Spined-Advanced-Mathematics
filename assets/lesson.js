@@ -2,6 +2,8 @@
 // Shared behaviour for every lesson page. All teaching text is already in the HTML:
 // this script only reveals, hides, checks and remembers. Progress is kept in this
 // browser only, under one key per leaf, and is never sent anywhere.
+// Stored under sam-progress-<leaf>: one entry per challenge, and "lessons", which holds
+// for each lesson the check answers given and whether its core check is done.
 (function(){
 'use strict';
 
@@ -10,6 +12,36 @@ var leaf = document.documentElement.getAttribute('data-leaf') || 'site';
 var KEY = 'sam-progress-' + leaf;
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
 function save(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+
+/* ---------- this lesson's record ---------- */
+var state = load();
+var slug = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).pop() || 'lesson';
+var lessons = state.lessons || (state.lessons = {});
+var rec = lessons[slug] || (lessons[slug] = { a: {} });
+if (!rec.a) rec.a = {};
+var h1 = document.querySelector('h1');
+try { localStorage.setItem('sam-last', JSON.stringify({ leaf: leaf, slug: slug, title: h1 ? h1.textContent.trim() : '' })); } catch (e) {}
+
+/* check questions carry data-check="1" to "6" and sit at the end of the layer they test.
+   The tally in #check counts them across the page. The core check is done when every
+   check question outside a closed-by-default layer (details.deeper) has an answer. */
+var checks = Array.prototype.slice.call(document.querySelectorAll('.q[data-check]'));
+var tallyEl = document.querySelector('[data-check-score]');
+function tally(){
+  var answered = 0, right = 0, core = 0, coreDone = 0;
+  checks.forEach(function(q){
+    var r = rec.a[q.getAttribute('data-check')], isCore = !q.closest('details.deeper');
+    if (isCore) core++;
+    if (r){ answered++; if (r[1]) right++; if (isCore) coreDone++; }
+  });
+  if (tallyEl) tallyEl.textContent = answered
+    ? (answered + ' of ' + checks.length + ' check questions answered, ' + right + ' right on the first try.')
+    : (tallyEl.getAttribute('data-empty') || '');
+  if (core && coreDone === core && !rec.done){
+    rec.done = true; save(state);
+    try { document.dispatchEvent(new Event('sam:progress')); } catch (e) {}
+  }
+}
 
 /* ---------- theme toggle ---------- */
 var tb = document.getElementById('themeBtn'), root = document.documentElement;
@@ -35,27 +67,77 @@ document.querySelectorAll('[data-group]').forEach(function(group){
   }
   qs.forEach(function(q, i){
     var fb = q.querySelector('.fb'), body = fb ? fb.innerHTML : '';
-    q.querySelectorAll('.opt').forEach(function(b){
+    var opts = Array.prototype.slice.call(q.querySelectorAll('.opt')), n = q.getAttribute('data-check');
+    function show(b){
+      var ok = b.hasAttribute('data-correct');
+      opts.forEach(function(x){ x.classList.remove('right', 'wrong'); });
+      b.classList.add(ok ? 'right' : 'wrong');
+      if (!ok && group.hasAttribute('data-show-right')){ var r = q.querySelector('.opt[data-correct]'); if (r) r.classList.add('right'); }
+      if (fb){ fb.innerHTML = verdict(ok, group) + body; fb.hidden = false; }
+      return ok;
+    }
+    opts.forEach(function(b, k){
       b.type = 'button';
       b.addEventListener('click', function(){
-        var ok = b.hasAttribute('data-correct');
+        var ok = show(b);
         if (first[i] === undefined) first[i] = ok;
-        q.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('right', 'wrong'); });
-        b.classList.add(ok ? 'right' : 'wrong');
-        if (!ok && group.hasAttribute('data-show-right')){ var r = q.querySelector('.opt[data-correct]'); if (r) r.classList.add('right'); }
-        if (fb){ fb.innerHTML = verdict(ok, group) + body; fb.hidden = false; }
+        if (n){ rec.a[n] = [k, rec.a[n] ? rec.a[n][1] : ok]; save(state); tally(); }
         score();
       });
     });
+    /* a check answer given on an earlier visit is shown again */
+    if (n && rec.a[n] && opts[rec.a[n][0]]){ show(opts[rec.a[n][0]]); first[i] = rec.a[n][1]; }
   });
   var reset = group.querySelector('[data-reset]');
   if (reset) reset.addEventListener('click', function(){
     first = [];
+    qs.forEach(function(q){ var n = q.getAttribute('data-check'); if (n) delete rec.a[n]; });
+    save(state); tally();
     qs.forEach(function(q){ q.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('right', 'wrong'); }); var fb = q.querySelector('.fb'); if (fb) fb.hidden = true; });
     score();
   });
   score();
 });
+
+tally();
+
+/* ---------- depth on demand ----------
+   <details class="deeper"> holds a commentary layer. A link or an address that points
+   inside a closed one opens it first. One button opens them all and remembers the choice. */
+var deepers = Array.prototype.slice.call(document.querySelectorAll('details.deeper'));
+function openFor(id){
+  var t = id && document.getElementById(id), opened = false;
+  for (var el = t; el; el = el.parentElement){
+    if (el.tagName === 'DETAILS' && el.classList.contains('deeper') && !el.open){ el.open = true; opened = true; }
+  }
+  if (opened) t.scrollIntoView();
+}
+function fromHash(){ try { openFor(decodeURIComponent(location.hash.slice(1))); } catch (e) {} }
+window.addEventListener('hashchange', fromHash);
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (a) openFor(a.getAttribute('href').slice(1));
+});
+var allBtn = document.querySelector('[data-open-layers]');
+function paintAll(){
+  if (!allBtn) return;
+  var open = deepers.length > 0 && deepers.every(function(d){ return d.open; });
+  allBtn.setAttribute('aria-pressed', String(open));
+  allBtn.textContent = open ? (allBtn.getAttribute('data-on') || 'Close the deeper layers') : (allBtn.getAttribute('data-off') || 'Open every layer');
+}
+if (allBtn){
+  allBtn.setAttribute('data-off', allBtn.textContent);
+  allBtn.hidden = deepers.length === 0;
+  allBtn.addEventListener('click', function(){
+    var open = allBtn.getAttribute('aria-pressed') !== 'true';
+    deepers.forEach(function(d){ d.open = open; });
+    try { if (open) localStorage.setItem('sam-layers', 'open'); else localStorage.removeItem('sam-layers'); } catch (e) {}
+    paintAll();
+  });
+}
+deepers.forEach(function(d){ d.addEventListener('toggle', paintAll); });
+try { if (localStorage.getItem('sam-layers') === 'open') deepers.forEach(function(d){ d.open = true; }); } catch (e) {}
+fromHash(); paintAll();
 
 /* ---------- reveal toggles: a button with data-reveal="selector" swaps .hid and .ans inside the target ---------- */
 document.querySelectorAll('[data-reveal]').forEach(function(btn){
@@ -74,7 +156,6 @@ document.querySelectorAll('[data-reveal]').forEach(function(btn){
    <article class="challenge" id="challenge-N-K" data-level="seed|branch|canopy" data-answer="12" data-mode="number|set|text">
    A form.commit, three details.hint, a details.solution[hidden] and p.result[hidden].
    Hints open in order; the solution appears only after an answer is committed. */
-var state = load();
 document.querySelectorAll('.challenge').forEach(function(ch){
   var id = ch.id, st = state[id] || (state[id] = { hints: 0, committed: false, solved: false });
   var hints = Array.prototype.slice.call(ch.querySelectorAll('details.hint'));
