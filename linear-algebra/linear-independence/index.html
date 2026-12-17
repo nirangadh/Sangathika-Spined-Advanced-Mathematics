@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The opening plate of the Linear independence lesson">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Linear independence","description":"Vectors are linearly independent when none can be built by adding and scaling the others. Drop an arrow, then test any three.","url":"https://www.sangathika.com/linear-algebra/linear-independence/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"linearly independent","url":"https://www.sangathika.com/linear-algebra/#term-linearly-independent"},{"@type":"DefinedTerm","name":"linearly dependent","url":"https://www.sangathika.com/linear-algebra/#term-linearly-dependent"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":3,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-17","dateModified":"2026-12-17","image":"https://www.sangathika.com/assets/cards/linear-algebra-linear-independence.png","competencyRequired":[{"@type":"DefinedTerm","name":"vectors"},{"@type":"DefinedTerm","name":"span"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Linear independence","item":"https://www.sangathika.com/linear-algebra/linear-independence/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Linear independence","description":"Vectors are linearly independent when none can be built by adding and scaling the others. Drop an arrow, then test any three.","url":"https://www.sangathika.com/linear-algebra/linear-independence/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"linearly independent","url":"https://www.sangathika.com/linear-algebra/#term-linearly-independent"},{"@type":"DefinedTerm","name":"linearly dependent","url":"https://www.sangathika.com/linear-algebra/#term-linearly-dependent"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":4,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-17","dateModified":"2026-12-17","image":"https://www.sangathika.com/assets/cards/linear-algebra-linear-independence.png","competencyRequired":[{"@type":"DefinedTerm","name":"linear combinations"},{"@type":"DefinedTerm","name":"span"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Linear independence","item":"https://www.sangathika.com/linear-algebra/linear-independence/"}]}]}</script>
 <!-- /sam:head -->
 <link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
@@ -45,18 +45,18 @@
 <main class="lesson">
 <header class="lhero">
   <div class="hero-text">
-    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 3</p>
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 4</p>
     <h1>Linear independence</h1>
     <p class="idea">Vectors are <strong>linearly independent</strong> when none of them can be built by adding and scaling the others.</p>
     <p class="lede">When does an extra arrow add something new? Here are three arrows: <span class="vec cv">v</span> = (3, 4), <span class="vec ca">w</span> = (−1, 1) and <span class="vec ce">u</span> = (2, 5). Together they reach all four rings in the plate. Each arrow you keep has a cost, so keep as few as you can and still reach every ring.</p>
     <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
       <div class="q"><span class="qnum">PREDICT FIRST</span><p>Which arrow can you drop and still reach all four rings?</p><div class="opts"><button class="opt" type="button">Only <span class="vec">u</span></button><button class="opt" type="button">None: no two of the arrows lie on one line</button><button class="opt" type="button" data-correct>Any one of the three</button><button class="opt" type="button">Any two of them</button></div><p class="fb" hidden aria-live="polite"><span class="vec">u</span> = <span class="vec">v</span> + <span class="vec">w</span>, so <span class="vec">u</span> adds nothing. But the same fact reads two more ways: <span class="vec">v</span> = <span class="vec">u</span> − <span class="vec">w</span> and <span class="vec">w</span> = <span class="vec">u</span> − <span class="vec">v</span>. Each arrow is reachable from the other two. Drop one in the plate and watch, then try dropping two.</p></div>
     </div>
-    <p class="prereq">Before you start: <a href="../vectors/">lesson 1, vectors</a>: scaling and adding arrows; <a href="../span/">lesson 2, span</a>: recipes, and what a set of arrows can reach.</p>
+    <p class="prereq">Before you start: <a href="../linear-combinations/">lesson 2, linear combinations</a>: scaling and adding arrows; <a href="../span/">lesson 3, span</a>: recipes, and what a set of arrows can reach.</p>
     <p class="onramp"><b>New here?</b> This lesson uses two house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together; books call it a linear combination.</p>
   </div>
-  <figure class="hero-fig plate-anchor" id="plate-3-1">
-    <p class="plate-title"><b>Plate 3.1</b> · Drop one arrow</p>
+  <figure class="hero-fig plate-anchor" id="plate-4-1">
+    <p class="plate-title"><b>Plate 4.1</b> · Drop one arrow</p>
     <canvas id="heroCv" class="plane" aria-label="A grid with three arrows from the origin, v equals 3, 4, w equals minus 1, 1, and u equals 2, 5, and four rings at minus 2, minus 5; 5, 2; 0, 7; and minus 5, minus 2. The shading shows what the kept arrows reach. A ring that can still be reached is filled; a ring that cannot is dashed."></canvas>
     <div class="row" role="group" aria-label="Keep or drop each arrow">
       <button class="tog" type="button" data-keep="0" aria-pressed="true">Keep v</button>
@@ -69,19 +69,19 @@
       <dt>Dropped alone, nothing lost</dt><dd id="heroSafe">none tried yet</dd>
     </dl>
     <p class="status" id="heroStatus" aria-live="polite"></p>
-    <figcaption class="small hero-cap">Plate 3.1: press a button to drop that arrow or bring it back. The shading is the span of the arrows you keep, and every ring inside it can still be reached.</figcaption>
+    <figcaption class="small hero-cap">Plate 4.1: press a button to drop that arrow or bring it back. The shading is the span of the arrows you keep, and every ring inside it can still be reached.</figcaption>
   </figure>
 </header>
 <!-- sam:midrib -->
-<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../span/" title="Lesson 2: Span" aria-label="Lesson 2: Span">02</a></li><li class="built current"><a href="../linear-independence/" title="Lesson 3: Linear independence" aria-label="Lesson 3: Linear independence" aria-current="page">03</a></li><li><span title="Lesson 4: Basis and coordinates" aria-label="Lesson 4: Basis and coordinates">04</span></li><li><span title="Lesson 5: Dot product" aria-label="Lesson 5: Dot product">05</span></li><li><span title="Lesson 6: Matrices as machines" aria-label="Lesson 6: Matrices as machines">06</span></li><li><span title="Lesson 7: Matrix times vector" aria-label="Lesson 7: Matrix times vector">07</span></li><li><span title="Lesson 8: Composition" aria-label="Lesson 8: Composition">08</span></li><li><span title="Lesson 9: Determinant" aria-label="Lesson 9: Determinant">09</span></li><li><span title="Lesson 10: Systems Ax = b" aria-label="Lesson 10: Systems Ax = b">10</span></li><li><span title="Lesson 11: Inverse" aria-label="Lesson 11: Inverse">11</span></li><li><span title="Lesson 12: Elimination" aria-label="Lesson 12: Elimination">12</span></li><li><span title="Lesson 13: Column space, null space, rank" aria-label="Lesson 13: Column space, null space, rank">13</span></li><li><span title="Lesson 14: Projection onto a subspace" aria-label="Lesson 14: Projection onto a subspace">14</span></li><li><span title="Lesson 15: Least squares" aria-label="Lesson 15: Least squares">15</span></li><li><span title="Lesson 16: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 16: Orthonormal bases and Gram–Schmidt">16</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 17: Eigenvectors" aria-label="Lesson 17: Eigenvectors">17</a></li><li><span title="Lesson 18: Change of basis and diagonalisation" aria-label="Lesson 18: Change of basis and diagonalisation">18</span></li><li><span title="Lesson 19: Symmetric matrices" aria-label="Lesson 19: Symmetric matrices">19</span></li><li><span title="Lesson 20: SVD" aria-label="Lesson 20: SVD">20</span></li></ol>
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built current"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence" aria-current="page">04</a></li><li><span title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</span></li><li><span title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</span></li><li><span title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</span></li><li><span title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</span></li><li><span title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</span></li><li><span title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</span></li><li><span title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</span></li><li><span title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</span></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li><span title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</span></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li><span title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</span></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
 <!-- /sam:midrib -->
 
 <section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
-  <p class="eyebrow">Warm-up · <b>from lesson 2, span</b></p>
+  <p class="eyebrow">Warm-up · <b>from lesson 3, span</b></p>
   <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
   <div class="quiz">
-<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>What is the span of <span class="vec">v</span> = (3, 4) and the partner <span class="vec">p</span> = (−1.5, −2)?</p><div class="opts"><button class="opt" type="button">The whole plane</button><button class="opt" type="button" data-correct>A line through the origin</button><button class="opt" type="button">The two arrows themselves</button><button class="opt" type="button">The single point (0, 0)</button></div><p class="fb" hidden aria-live="polite"><span class="vec">p</span> = −0.5<span class="vec">v</span> lies on the line of <span class="vec">v</span>, so every recipe stays on that line, as the dots did in <a href="../span/#plate-2-3">Plate 2.3 on lesson 2, span</a>. This page says exactly what <span class="vec">p</span> failed to add.</p></div>
-<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Which recipe of <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1) lands on (2, 5)?</p><div class="opts"><button class="opt" type="button" data-correct><span class="vec">v</span> + <span class="vec">w</span></button><button class="opt" type="button"><span class="vec">v</span> − <span class="vec">w</span></button><button class="opt" type="button">2<span class="vec">v</span> + <span class="vec">w</span></button><button class="opt" type="button">No recipe lands there</button></div><p class="fb" hidden aria-live="polite">(3 − 1, 4 + 1) = (2, 5). The formulas from <a href="../span/#l4">Layer 4 of lesson 2, span</a>, agree: <span class="m">a</span> = (2 + 5) ÷ 7 = 1 and <span class="m">b</span> = (15 − 8) ÷ 7 = 1. Look again at the third arrow in Plate 3.1.</p></div>
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>What is the span of <span class="vec">v</span> = (3, 4) and the partner <span class="vec">p</span> = (−1.5, −2)?</p><div class="opts"><button class="opt" type="button">The whole plane</button><button class="opt" type="button" data-correct>A line through the origin</button><button class="opt" type="button">The two arrows themselves</button><button class="opt" type="button">The single point (0, 0)</button></div><p class="fb" hidden aria-live="polite"><span class="vec">p</span> = −0.5<span class="vec">v</span> lies on the line of <span class="vec">v</span>, so every recipe stays on that line, as the dots did in <a href="../span/#plate-3-3">Plate 3.3 on lesson 3, span</a>. This page says exactly what <span class="vec">p</span> failed to add.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Which recipe of <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1) lands on (2, 5)?</p><div class="opts"><button class="opt" type="button" data-correct><span class="vec">v</span> + <span class="vec">w</span></button><button class="opt" type="button"><span class="vec">v</span> − <span class="vec">w</span></button><button class="opt" type="button">2<span class="vec">v</span> + <span class="vec">w</span></button><button class="opt" type="button">No recipe lands there</button></div><p class="fb" hidden aria-live="polite">(3 − 1, 4 + 1) = (2, 5). The formulas from <a href="../span/#l4">Layer 4 of lesson 3, span</a>, agree: <span class="m">a</span> = (2 + 5) ÷ 7 = 1 and <span class="m">b</span> = (15 − 8) ÷ 7 = 1. Look again at the third arrow in Plate 4.1.</p></div>
   </div>
   <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
 </section>
@@ -105,15 +105,15 @@
     <h2 id="l1">What an extra arrow adds</h2>
   </div>
   <div class="prose">
-    <p>Keep all three arrows in Plate 3.1 and every ring is reachable. Drop any one of them, and every ring is still reachable. Drop two, and rings are lost: one arrow alone spans only a line. So the set holds one arrow more than it needs, and any of the three can be the one you drop.</p>
+    <p>Keep all three arrows in Plate 4.1 and every ring is reachable. Drop any one of them, and every ring is still reachable. Drop two, and rings are lost: one arrow alone spans only a line. So the set holds one arrow more than it needs, and any of the three can be the one you drop.</p>
     <p>An arrow is redundant in a set when the other arrows already reach it. A set with a redundant arrow is <strong>linearly dependent</strong>. A set with no redundant arrow is linearly independent, and the property is called linear independence. Books also call these linearly independent vectors, or a linearly independent set.</p>
-    <p>This answers the question lesson 2 ended with. The trail in <a href="../span/#plate-2-3">Plate 2.3, the parallel partner</a>, would not leave the line because <span class="vec">p</span> was already reachable from <span class="vec">v</span>: <span class="vec">p</span> = −0.5<span class="vec">v</span>. Adding <span class="vec">p</span> added a second arrow but no new direction.</p>
+    <p>This answers the question lesson 3 ended with. The trail in <a href="../span/#plate-3-3">Plate 3.3, the parallel partner</a>, would not leave the line because <span class="vec">p</span> was already reachable from <span class="vec">v</span>: <span class="vec">p</span> = −0.5<span class="vec">v</span>. Adding <span class="vec">p</span> added a second arrow but no new direction.</p>
   </div>
 
   <div class="sub" style="padding-top:0">
     <h3>"No two on one line" is not enough</h3>
     <div class="prose">
-      <p>The commonest mistake is to test arrows two at a time. In Plate 3.1, no two of <span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">u</span> lie on one line, and the set still has an extra arrow. Redundancy belongs to the whole set, not to any pair in it.</p>
+      <p>The commonest mistake is to test arrows two at a time. In Plate 4.1, no two of <span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">u</span> lie on one line, and the set still has an extra arrow. Redundancy belongs to the whole set, not to any pair in it.</p>
     </div>
     <div class="pair">
       <div class="side">
@@ -133,8 +133,8 @@
     </div>
   </div>
 
-  <div class="plate" id="plate-3-2">
-    <p class="plate-title"><b>Plate 3.2</b> · Hunt the zero recipe</p>
+  <div class="plate" id="plate-4-2">
+    <p class="plate-title"><b>Plate 4.2</b> · Hunt the zero recipe</p>
     <div data-group data-labels="Right.|Not quite." data-show-right>
       <div class="q"><span class="qnum">PREDICT FIRST</span><p>How many recipes <span class="m">a</span><span class="vec">v</span> + <span class="m">b</span><span class="vec">w</span> + <span class="m">c</span><span class="vec">u</span>, with the amounts not all zero, land back on the origin?</p><div class="opts"><button class="opt" type="button">None: no two of the arrows lie on one line</button><button class="opt" type="button">Exactly one</button><button class="opt" type="button" data-correct>Endlessly many</button></div><p class="fb" hidden aria-live="polite"><span class="vec">v</span> + <span class="vec">w</span> − <span class="vec">u</span> is one. Double every amount, or halve it, or reverse it, and you have another: 2<span class="vec">v</span> + 2<span class="vec">w</span> − 2<span class="vec">u</span> lands on the origin too. Find one with the sliders.</p></div>
     </div>
@@ -143,7 +143,7 @@
         <canvas id="huCv" class="plane" aria-label="A grid with a ring at the origin. An amount of the first arrow from the origin, then an amount of the second tip to tail, then an amount of the third, and a dot where the recipe lands. Set the amounts so the recipe comes back to the ring at the origin."></canvas>
       </div>
       <div class="side-col">
-        <p style="margin:0">Set the three amounts so that the path comes back to the ring at the origin, with at least one amount that is not zero. The first set is <span class="m">a</span><span class="vec cv">v</span> + <span class="m">b</span><span class="vec ca">w</span> + <span class="m">c</span><span class="vec ce">u</span>. The second set swaps in lesson 2's partner: <span class="m">a</span><span class="vec cv">v</span> + <span class="m">b</span><span class="vec ce">p</span> + <span class="m">c</span><span class="vec ca">w</span>.</p>
+        <p style="margin:0">Set the three amounts so that the path comes back to the ring at the origin, with at least one amount that is not zero. The first set is <span class="m">a</span><span class="vec cv">v</span> + <span class="m">b</span><span class="vec ca">w</span> + <span class="m">c</span><span class="vec ce">u</span>. The second set swaps in lesson 3's partner: <span class="m">a</span><span class="vec cv">v</span> + <span class="m">b</span><span class="vec ce">p</span> + <span class="m">c</span><span class="vec ca">w</span>.</p>
         <div class="row" role="group" aria-label="Choose a set of three arrows">
           <button class="tog" type="button" data-set="0" aria-pressed="true">v, w and u</button>
           <button class="tog" type="button" data-set="1" aria-pressed="false">v, p and w</button>
@@ -177,8 +177,8 @@
   <div class="incheck" data-group data-labels="Correct.|Not this one.">
     <p class="eyebrow">Check · <b>before you go on</b></p>
     <div class="quiz">
-<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>No two of the arrows (1, 0), (0, 1) and (1, 1) lie on one line. Are the three linearly independent?</p><div class="opts"><button class="opt" type="button">Yes: no two of them lie on one line</button><button class="opt" type="button" data-correct>No: (1, 0) + (0, 1) − (1, 1) = (0, 0)</button><button class="opt" type="button">Yes: they point in three different directions</button></div><p class="fb" hidden aria-live="polite">Testing in pairs misses it. The recipe (1, 0) + (0, 1) − (1, 1) lands on the origin with no amount zero, so the set is dependent, just like <span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">u</span> in Plate 3.1.</p></div>
-<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The set (2, 1), (4, 2), (0, 3) is dependent. Which arrow can you drop without shrinking the span?</p><div class="opts"><button class="opt" type="button">Only (4, 2)</button><button class="opt" type="button" data-correct>(2, 1) or (4, 2), but not (0, 3)</button><button class="opt" type="button">Any one of the three</button><button class="opt" type="button">None of them</button></div><p class="fb" hidden aria-live="polite">(4, 2) = 2(2, 1), so 2(2, 1) − (4, 2) + 0(0, 3) = (0, 0) gives both of the first two arrows an amount that is not zero. (0, 3) is not on their line, so every zero recipe gives it the amount 0. Drop it, and the span shrinks from the plane to a line, as with <span class="vec">w</span> in the second set of Plate 3.2.</p></div>
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>No two of the arrows (1, 0), (0, 1) and (1, 1) lie on one line. Are the three linearly independent?</p><div class="opts"><button class="opt" type="button">Yes: no two of them lie on one line</button><button class="opt" type="button" data-correct>No: (1, 0) + (0, 1) − (1, 1) = (0, 0)</button><button class="opt" type="button">Yes: they point in three different directions</button></div><p class="fb" hidden aria-live="polite">Testing in pairs misses it. The recipe (1, 0) + (0, 1) − (1, 1) lands on the origin with no amount zero, so the set is dependent, just like <span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">u</span> in Plate 4.1.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The set (2, 1), (4, 2), (0, 3) is dependent. Which arrow can you drop without shrinking the span?</p><div class="opts"><button class="opt" type="button">Only (4, 2)</button><button class="opt" type="button" data-correct>(2, 1) or (4, 2), but not (0, 3)</button><button class="opt" type="button">Any one of the three</button><button class="opt" type="button">None of them</button></div><p class="fb" hidden aria-live="polite">(4, 2) = 2(2, 1), so 2(2, 1) − (4, 2) + 0(0, 3) = (0, 0) gives both of the first two arrows an amount that is not zero. (0, 3) is not on their line, so every zero recipe gives it the amount 0. Drop it, and the span shrinks from the plane to a line, as with <span class="vec">w</span> in the second set of Plate 4.2.</p></div>
     </div>
   </div>
 </section>
@@ -201,7 +201,7 @@
         <tr><td><span class="vec">v</span> = (3, 4) alone</td><td>None: <span class="m">a</span>(3, 4) = (0, 0) forces <span class="m">a</span> = 0</td><td>Independent</td></tr>
         <tr><td><span class="vec">v</span> and the zero arrow (0, 0)</td><td>0<span class="vec">v</span> + 1(0, 0)</td><td>Dependent</td></tr>
         <tr><td><span class="vec">v</span> and <span class="vec">w</span></td><td>None (Layer 4 shows why)</td><td>Independent</td></tr>
-        <tr><td><span class="vec">v</span> and <span class="vec">p</span> = (−1.5, −2)</td><td><span class="vec">v</span> + 2<span class="vec">p</span>, or lesson 2's 2<span class="vec">v</span> + 4<span class="vec">p</span></td><td>Dependent</td></tr>
+        <tr><td><span class="vec">v</span> and <span class="vec">p</span> = (−1.5, −2)</td><td><span class="vec">v</span> + 2<span class="vec">p</span>, or lesson 3's 2<span class="vec">v</span> + 4<span class="vec">p</span></td><td>Dependent</td></tr>
         <tr><td><span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">u</span> = (2, 5)</td><td><span class="vec">v</span> + <span class="vec">w</span> − <span class="vec">u</span></td><td>Dependent</td></tr>
       </tbody>
     </table>
@@ -212,7 +212,7 @@
 <pre><code>zeroRecipe([vec(3, 4), vec(-1, 1), vec(2, 5)])    // [1, 1, -1]: v + w - u lands on the origin
 independent([vec(3, 4), vec(-1, 1), vec(2, 5)])   // false
 independent([vec(3, 4), vec(-1, 1)])              // true: only 0v + 0w makes zero
-zeroRecipe([vec(3, 4), vec(-1.5, -2)])            // [1, 2]: v + 2p, half of lesson 2's 2v + 4p
+zeroRecipe([vec(3, 4), vec(-1.5, -2)])            // [1, 2]: v + 2p, half of lesson 3's 2v + 4p
 combine(1, vec(3, 4), 1, vec(-1, 1))              // [2, 5]: u, reached from v and w</code></pre>
   </div>
   <div class="incheck" data-group data-labels="Correct.|Not this one.">
@@ -255,7 +255,7 @@ combine(1, vec(3, 4), 1, vec(-1, 1))              // [2, 5]: u, reached from v a
     <div class="side">
       <p class="tag cv">Shortcuts</p>
       <h3>A diagonal street</h3>
-      <p>Lesson 2's town has streets in two directions, like <span class="vec">v</span> and <span class="vec">w</span>. Add a third street that runs along <span class="vec">u</span> = <span class="vec">v</span> + <span class="vec">w</span>. Drivers gain shortcuts, but not one new corner: the first two directions already reached them all.</p>
+      <p>Lesson 3's town has streets in two directions, like <span class="vec">v</span> and <span class="vec">w</span>. Add a third street that runs along <span class="vec">u</span> = <span class="vec">v</span> + <span class="vec">w</span>. Drivers gain shortcuts, but not one new corner: the first two directions already reached them all.</p>
     </div>
     <div class="hinge" aria-hidden="true">vs</div>
     <div class="side">
@@ -266,7 +266,7 @@ combine(1, vec(3, 4), 1, vec(-1, 1))              // [2, 5]: u, reached from v a
   </div>
   <div class="prose">
     <p>Read each column of the marks sheet as an arrow, with one component for each student, the way lesson 1 wrote an arrow as a list of components. The total column is then the recipe 1 × coursework + 1 × exam, and the three columns are linearly dependent.</p>
-    <p>Dependence matters most when an answer must be unique. With <span class="vec">v</span> and <span class="vec">w</span>, the ring at (−2, −5) has exactly one recipe, −<span class="vec">v</span> − <span class="vec">w</span>. Add <span class="vec">u</span> and it has endless recipes: −<span class="vec">v</span> − <span class="vec">w</span>, −<span class="vec">u</span>, −2<span class="vec">v</span> − 2<span class="vec">w</span> + <span class="vec">u</span>, and more. In data work, a column that is a recipe of the other columns leaves some calculations with no single best answer. Lesson 15, least squares, meets this problem when it fits a line to data.</p>
+    <p>Dependence matters most when an answer must be unique. With <span class="vec">v</span> and <span class="vec">w</span>, the ring at (−2, −5) has exactly one recipe, −<span class="vec">v</span> − <span class="vec">w</span>. Add <span class="vec">u</span> and it has endless recipes: −<span class="vec">v</span> − <span class="vec">w</span>, −<span class="vec">u</span>, −2<span class="vec">v</span> − 2<span class="vec">w</span> + <span class="vec">u</span>, and more. In data work, a column that is a recipe of the other columns leaves some calculations with no single best answer. Lesson 16, least squares, meets this problem when it fits a line to data.</p>
   </div>
   <div class="incheck" data-group data-labels="Correct.|Not this one.">
     <p class="eyebrow">Check · <b>this layer</b></p>
@@ -288,7 +288,7 @@ combine(1, vec(3, 4), 1, vec(-1, 1))              // [2, 5]: u, reached from v a
     <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Write the amounts as unknowns and compare components. For two arrows, one number decides.</span><span class="mins">about 4 minutes</span></summary>
     <div class="deeper-body">
   <div class="prose">
-    <p>Dragging finds zero recipes by trial. Algebra finds them, or shows there are none. Write the zero recipe with unknown amounts, and compare components, exactly as lesson 2 did when it solved for a recipe.</p>
+    <p>Dragging finds zero recipes by trial. Algebra finds them, or shows there are none. Write the zero recipe with unknown amounts, and compare components, exactly as lesson 3 did when it solved for a recipe.</p>
   </div>
   <ol class="steps">
     <li><div>
@@ -309,11 +309,11 @@ combine(1, vec(3, 4), 1, vec(-1, 1))              // [2, 5]: u, reached from v a
   </ol>
   <div class="worked">
     <p class="plate-title"><b>Worked example</b> · is (1, 6) a new direction?</p>
-    <p>Does <span class="vec">t</span> = (1, 6) add anything to <span class="vec">v</span> and <span class="vec">w</span>? Lesson 2's formulas give the recipe for any point: <span class="m">a</span> = (1 + 6) ÷ 7 = 1 and <span class="m">b</span> = (3 × 6 − 4 × 1) ÷ 7 = 14 ÷ 7 = 2.</p>
+    <p>Does <span class="vec">t</span> = (1, 6) add anything to <span class="vec">v</span> and <span class="vec">w</span>? Lesson 3's formulas give the recipe for any point: <span class="m">a</span> = (1 + 6) ÷ 7 = 1 and <span class="m">b</span> = (3 × 6 − 4 × 1) ÷ 7 = 14 ÷ 7 = 2.</p>
     <p><span class="check">Check:</span> (3, 4) + 2(−1, 1) = (3 − 2, 4 + 2) = (1, 6). So <span class="vec">t</span> = <span class="vec">v</span> + 2<span class="vec">w</span>, the zero recipe is <span class="vec">v</span> + 2<span class="vec">w</span> − <span class="vec">t</span>, and the set <span class="vec">v</span>, <span class="vec">w</span>, <span class="vec">t</span> is dependent. No two of these three lie on one line, either.</p>
   </div>
   <div class="prose">
-    <p>For two arrows in the plane, one number decides. In the first step it was the 7 in 7<span class="m">a</span> = 0, the same 7 that lesson 2's recipes divide by: 3 × 1 − (−1) × 4 = 7. In the second step the same number is 3 × (−2) − (−1.5) × 4 = 0, and the equations collapse into one. Two arrows (<span class="m">x</span><sub>1</sub>, <span class="m">y</span><sub>1</sub>) and (<span class="m">x</span><sub>2</sub>, <span class="m">y</span><sub>2</sub>) are independent exactly when <span class="m">x</span><sub>1</sub><span class="m">y</span><sub>2</sub> − <span class="m">x</span><sub>2</sub><span class="m">y</span><sub>1</sub> is not zero. Lesson 9, the determinant, shows what this number measures in the picture.</p>
+    <p>For two arrows in the plane, one number decides. In the first step it was the 7 in 7<span class="m">a</span> = 0, the same 7 that lesson 3's recipes divide by: 3 × 1 − (−1) × 4 = 7. In the second step the same number is 3 × (−2) − (−1.5) × 4 = 0, and the equations collapse into one. Two arrows (<span class="m">x</span><sub>1</sub>, <span class="m">y</span><sub>1</sub>) and (<span class="m">x</span><sub>2</sub>, <span class="m">y</span><sub>2</sub>) are independent exactly when <span class="m">x</span><sub>1</sub><span class="m">y</span><sub>2</sub> − <span class="m">x</span><sub>2</sub><span class="m">y</span><sub>1</sub> is not zero. Lesson 10, the determinant, shows what this number measures in the picture.</p>
     <p>For three arrows, a recipe that is not all zeros was found in the third step by choosing one amount freely. The next plate asks whether that always works in the plane.</p>
   </div>
     </div>
@@ -334,10 +334,10 @@ combine(1, vec(3, 4), 1, vec(-1, 1))              // [2, 5]: u, reached from v a
   </div>
   <details class="predict">
     <summary>Predict first: can you drag three arrows in the plane so that only the zero recipe makes zero?</summary>
-    <p>No. Try anyway. Every time, the plate finds a loop that closes at the origin. With the third arrow switched off, two arrows can pass the test, as <span class="vec">v</span> and <span class="vec">w</span> do. Challenge 3.1 asks you to explain why three never can.</p>
+    <p>No. Try anyway. Every time, the plate finds a loop that closes at the origin. With the third arrow switched off, two arrows can pass the test, as <span class="vec">v</span> and <span class="vec">w</span> do. Challenge 4.1 asks you to explain why three never can.</p>
   </details>
-  <div class="plate" id="plate-3-3">
-    <p class="plate-title"><b>Plate 3.3</b> · Any three arrows</p>
+  <div class="plate" id="plate-4-3">
+    <p class="plate-title"><b>Plate 4.3</b> · Any three arrows</p>
     <div class="pgrid">
       <div class="side-col">
         <canvas id="exCv" class="plane drag" tabindex="0" aria-label="Three arrows from the origin with round tips. Drag a tip to change that arrow. When a zero recipe exists, its scaled arrows are drawn tip to tail as a dashed loop that ends at the origin."></canvas>
@@ -381,17 +381,17 @@ combine(1, vec(3, 4), 1, vec(-1, 1))              // [2, 5]: u, reached from v a
     <h2 id="ch-h">Two challenges</h2>
     <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
   </div>
-<article class="challenge" id="challenge-3-1" data-level="seed" data-mode="text">
+<article class="challenge" id="challenge-4-1" data-level="seed" data-mode="text">
   <div class="chead"><span class="chip seed">Seed</span><h3>Three in the plane</h3></div>
-  <p class="needs">Needs: this page (the zero-recipe test) and lesson 2 (two arrows on different lines span the plane).</p>
-  <p>Plate 3.3 never finds three arrows in the plane that are independent. Explain why it never can. Use only what <a href="../span/">lesson 2, span</a>, showed: two arrows that do not lie on one line span the whole plane.</p>
+  <p class="needs">Needs: this page (the zero-recipe test) and lesson 3 (two arrows on different lines span the plane).</p>
+  <p>Plate 4.3 never finds three arrows in the plane that are independent. Explain why it never can. Use only what <a href="../span/">lesson 3, span</a>, showed: two arrows that do not lie on one line span the whole plane.</p>
   <form class="commit"><label>Your argument, in a sentence or two<textarea name="a" rows="3"></textarea></label><button class="btn primary" type="submit">Commit my answer</button></form>
   <p class="result" hidden aria-live="polite"></p>
   <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Split the question into two cases. Either some pair of the three arrows lies on one line, or no pair does.</p></details><details class="hint"><summary>Hint 2</summary><p>If some pair lies on one line, one arrow of the pair is a multiple of the other, or is zero. Write that as a zero recipe and give the third arrow the amount 0.</p></details><details class="hint"><summary>Hint 3</summary><p>If no pair lies on one line, the first two arrows span the whole plane. So the third arrow is one of the points they reach.</p></details></div>
   <p class="hint-count">Hints used: 0 of 3</p>
-  <details class="solution" hidden><summary>Solution</summary><p>Call the arrows <span class="vec">a</span>, <span class="vec">b</span> and <span class="vec">c</span>. If some pair lies on one line, one arrow of that pair is a multiple of the other, or is the zero arrow, and that gives a zero recipe for the pair; give the third arrow the amount 0. If no pair lies on one line, lesson 2 says that <span class="vec">a</span> and <span class="vec">b</span> span the whole plane, so <span class="vec">c</span> = <span class="m">x</span><span class="vec">a</span> + <span class="m">y</span><span class="vec">b</span> for some amounts <span class="m">x</span> and <span class="m">y</span>. Then <span class="m">x</span><span class="vec">a</span> + <span class="m">y</span><span class="vec">b</span> − <span class="vec">c</span> = <span class="vec">0</span>, and the amount of <span class="vec">c</span> is −1, which is not zero.</p><p>Either way a zero recipe that is not all zeros exists, so any three arrows in the plane are dependent. Four or more are dependent too: use the same recipe and give the extra arrows the amount 0. For example, lesson 2 found (0, 7) = <span class="vec">v</span> + 3<span class="vec">w</span>, so <span class="vec">v</span> + 3<span class="vec">w</span> − (0, 7) = (0, 0). This argument is also the order in which <code>zeroRecipe</code> in sam.js looks for a recipe.</p></details>
+  <details class="solution" hidden><summary>Solution</summary><p>Call the arrows <span class="vec">a</span>, <span class="vec">b</span> and <span class="vec">c</span>. If some pair lies on one line, one arrow of that pair is a multiple of the other, or is the zero arrow, and that gives a zero recipe for the pair; give the third arrow the amount 0. If no pair lies on one line, lesson 3 says that <span class="vec">a</span> and <span class="vec">b</span> span the whole plane, so <span class="vec">c</span> = <span class="m">x</span><span class="vec">a</span> + <span class="m">y</span><span class="vec">b</span> for some amounts <span class="m">x</span> and <span class="m">y</span>. Then <span class="m">x</span><span class="vec">a</span> + <span class="m">y</span><span class="vec">b</span> − <span class="vec">c</span> = <span class="vec">0</span>, and the amount of <span class="vec">c</span> is −1, which is not zero.</p><p>Either way a zero recipe that is not all zeros exists, so any three arrows in the plane are dependent. Four or more are dependent too: use the same recipe and give the extra arrows the amount 0. For example, lesson 3 found (0, 7) = <span class="vec">v</span> + 3<span class="vec">w</span>, so <span class="vec">v</span> + 3<span class="vec">w</span> − (0, 7) = (0, 0). This argument is also the order in which <code>zeroRecipe</code> in sam.js looks for a recipe.</p></details>
 </article>
-<article class="challenge" id="challenge-3-2" data-level="branch" data-mode="number" data-answer="6">
+<article class="challenge" id="challenge-4-2" data-level="branch" data-mode="number" data-answer="6">
   <div class="chead"><span class="chip branch">Branch</span><h3>Three directions in space</h3></div>
   <p class="needs">Needs: this page (the zero-recipe test) and lesson 1 (an arrow as a list of components).</p>
   <p>In three dimensions an arrow has three components: east, north and up. Take <span class="vec">a</span> = (1, 2, 0), <span class="vec">b</span> = (0, 1, 3) and <span class="vec">c</span> = (2, <span class="m">k</span>, 6). For exactly one value of <span class="m">k</span>, the three arrows are linearly dependent, even though no two of them lie on one line. Find that <span class="m">k</span>. Then state, in one sentence, the test that catches this dependence when the pair-by-pair check does not.</p>
@@ -399,32 +399,32 @@ combine(1, vec(3, 4), 1, vec(-1, 1))              // [2, 5]: u, reached from v a
   <p class="result" hidden aria-live="polite"></p>
   <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Since no two of the arrows lie on one line, a zero recipe that is not all zeros must give <span class="vec">c</span> an amount that is not zero. So look for amounts <span class="m">x</span> and <span class="m">y</span> with <span class="m">x</span><span class="vec">a</span> + <span class="m">y</span><span class="vec">b</span> = <span class="vec">c</span>.</p></details><details class="hint"><summary>Hint 2</summary><p>Compare components one at a time. The east components say 1<span class="m">x</span> + 0<span class="m">y</span> = 2. The up components say 0<span class="m">x</span> + 3<span class="m">y</span> = 6.</p></details><details class="hint"><summary>Hint 3</summary><p>With <span class="m">x</span> and <span class="m">y</span> known, the north components say 2<span class="m">x</span> + 1<span class="m">y</span> = <span class="m">k</span>.</p></details></div>
   <p class="hint-count">Hints used: 0 of 3</p>
-  <details class="solution" hidden><summary>Solution</summary><p>The east components give <span class="m">x</span> = 2 and the up components give <span class="m">y</span> = 2. Then the north components need <span class="m">k</span> = 2 × 2 + 2 = <strong>6</strong>. Check: 2(1, 2, 0) + 2(0, 1, 3) = (2, 6, 6), so 2<span class="vec">a</span> + 2<span class="vec">b</span> − <span class="vec">c</span> = (0, 0, 0).</p><p>No two of the arrows lie on one line: a multiple of <span class="vec">a</span> has up component 0, which rules out <span class="vec">b</span> and <span class="vec">c</span>, and a multiple of <span class="vec">b</span> has east component 0, which rules out <span class="vec">c</span>. The test that catches the dependence: the arrows are linearly independent exactly when the only recipe that lands on the origin gives every arrow the amount zero. For any other value of <span class="m">k</span>, the north equation fails, no such recipe exists, and the three arrows are independent. Lesson 4, basis and coordinates, takes three independent arrows like these into three dimensions.</p></details>
+  <details class="solution" hidden><summary>Solution</summary><p>The east components give <span class="m">x</span> = 2 and the up components give <span class="m">y</span> = 2. Then the north components need <span class="m">k</span> = 2 × 2 + 2 = <strong>6</strong>. Check: 2(1, 2, 0) + 2(0, 1, 3) = (2, 6, 6), so 2<span class="vec">a</span> + 2<span class="vec">b</span> − <span class="vec">c</span> = (0, 0, 0).</p><p>No two of the arrows lie on one line: a multiple of <span class="vec">a</span> has up component 0, which rules out <span class="vec">b</span> and <span class="vec">c</span>, and a multiple of <span class="vec">b</span> has east component 0, which rules out <span class="vec">c</span>. The test that catches the dependence: the arrows are linearly independent exactly when the only recipe that lands on the origin gives every arrow the amount zero. For any other value of <span class="m">k</span>, the north equation fails, no such recipe exists, and the three arrows are independent. Lesson 5, basis and coordinates, takes three independent arrows like these into three dimensions.</p></details>
 </article>
 </section>
 
 <section class="next" id="next" aria-label="Next lesson">
-  <p class="eyebrow">Next · <b>lesson 4, basis and coordinates</b></p>
-  <p>Plate 3.1 kept two independent arrows and lost nothing. Check question 6 showed that independent arrows give each point exactly one recipe. The next lesson keeps only such sets, and the one recipe for each point becomes its coordinates.</p>
+  <p class="eyebrow">Next · <b>lesson 5, basis and coordinates</b></p>
+  <p>Plate 4.1 kept two independent arrows and lost nothing. Check question 6 showed that independent arrows give each point exactly one recipe. The next lesson keeps only such sets, and the one recipe for each point becomes its coordinates.</p>
   <p class="exit">State the test for linear independence in one sentence, without the word parallel.</p>
-  <p class="small">Lesson 4, basis and coordinates, is the next lesson to be written.</p>
+  <p class="small">Lesson 5, basis and coordinates, is the next lesson to be written.</p>
 </section>
 
 <section aria-label="For the teacher">
   <details class="notes" id="teacher">
     <summary>For the teacher: how this page is sequenced</summary>
-    <p>The page answers the exit question of lesson 2 (why the trail in Plate 2.3 would not leave its line) and keeps lesson 2's objects: <span class="vec">v</span> = (3, 4), <span class="vec">w</span> = (−1, 1), the partner <span class="vec">p</span> = (−1.5, −2), and its four rings. The one new arrow, <span class="vec">u</span> = (2, 5), is the answer to lesson 2's first warm-up and to this page's second, met again in disguise.</p>
+    <p>The page answers the exit question of lesson 3 (why the trail in Plate 3.3 would not leave its line) and keeps lesson 3's objects: <span class="vec">v</span> = (3, 4), <span class="vec">w</span> = (−1, 1), the partner <span class="vec">p</span> = (−1.5, −2), and its four rings. The one new arrow, <span class="vec">u</span> = (2, 5), is the answer to lesson 3's first warm-up and to this page's second, met again in disguise.</p>
     <ol>
-      <li><strong>Need before name, act before read.</strong> Plate 3.1 sets a cost on every arrow kept. The learner drops arrows and finds that any one can go, but not two. The words "dependent" and "independent" arrive only after that.</li>
-      <li><strong>Predict before reveal.</strong> The hook asks for a committed guess about which arrow can be dropped. Most learners pick <span class="vec">u</span>, because the warm-up showed (2, 5) = <span class="vec">v</span> + <span class="vec">w</span>; the answer "any one" moves redundancy from one arrow to the whole set. Plate 3.2 asks how many zero recipes exist (endlessly many). Plate 3.3 asks whether three plane arrows can ever be independent.</li>
-      <li><strong>Misconception first.</strong> "No two on one line means independent" is named and cleared straight after the hook, before Plate 3.2, which it would sabotage. The kitchen analogy works for the pairwise half and breaks at negative amounts, as lesson 2's paint shop did. The break explains why any of the three arrows can be dropped.</li>
+      <li><strong>Need before name, act before read.</strong> Plate 4.1 sets a cost on every arrow kept. The learner drops arrows and finds that any one can go, but not two. The words "dependent" and "independent" arrive only after that.</li>
+      <li><strong>Predict before reveal.</strong> The hook asks for a committed guess about which arrow can be dropped. Most learners pick <span class="vec">u</span>, because the warm-up showed (2, 5) = <span class="vec">v</span> + <span class="vec">w</span>; the answer "any one" moves redundancy from one arrow to the whole set. Plate 4.2 asks how many zero recipes exist (endlessly many). Plate 4.3 asks whether three plane arrows can ever be independent.</li>
+      <li><strong>Misconception first.</strong> "No two on one line means independent" is named and cleared straight after the hook, before Plate 4.2, which it would sabotage. The kitchen analogy works for the pairwise half and breaks at negative amounts, as lesson 3's paint shop did. The break explains why any of the three arrows can be dropped.</li>
       <li><strong>Statement.</strong> Layer 2 gives the definition as the zero-recipe test, shows why it means "no arrow is reachable from the others", and puts the definition into sam.js as <code>independent</code>, which is literally "zeroRecipe finds none".</li>
-      <li><strong>Application.</strong> Redundant is not the same as useless: a diagonal street gives shortcuts, a total column saves adding, and neither adds reach. Uniqueness of recipes is the cost of redundancy, and the seed for lesson 4 (coordinates) and lesson 15 (least squares with dependent columns).</li>
-      <li><strong>Specifics.</strong> Layer 4 solves for a zero recipe with lesson 2's elimination, for two arrows and for three. The number 3 × 1 − (−1) × 4 = 7 returns as the deciding number for two plane arrows; lesson 9 names it.</li>
+      <li><strong>Application.</strong> Redundant is not the same as useless: a diagonal street gives shortcuts, a total column saves adding, and neither adds reach. Uniqueness of recipes is the cost of redundancy, and the seed for lesson 5 (coordinates) and lesson 16 (least squares with dependent columns).</li>
+      <li><strong>Specifics.</strong> Layer 4 solves for a zero recipe with lesson 3's elimination, for two arrows and for three. The number 3 × 1 − (−1) × 4 = 7 returns as the deciding number for two plane arrows; lesson 10 names it.</li>
       <li><strong>Misconceptions targeted by the check.</strong> Q1: no two on one line means independent. Q2: any arrow of a dependent set can be dropped. Q3: the zero arrow is harmless. Q4: the all-zero recipe shows dependence. Q5: one arrow cannot be independent. Q6: independence is about directions only, and says nothing about recipes.</li>
-      <li><strong>Challenges.</strong> Seed 3.1 is hard because the page shows the fact in Plate 3.3 but never argues it; the learner must split into cases and use lesson 2's result as a step. Branch 3.2 is hard because it leaves the plane, gives three arrows that pass every pairwise check, and asks for the one value that makes them dependent; the learner must reframe dependence as "the third arrow is a recipe of the first two" and compare three components.</li>
-      <li><strong>Plate purposes.</strong> Plate 3.1: one arrow too many, and any one of the three can be dropped. Plate 3.2: a zero recipe is a path that closes at the origin, and the arrow whose amount is always zero cannot be dropped. Plate 3.3: the pairwise check and the real test disagree, and three plane arrows always close a loop.</li>
-      <li><strong>Choices recorded.</strong> The hook's answer is "any one of the three", not <span class="vec">u</span>, because <span class="vec">v</span> + <span class="vec">w</span> − <span class="vec">u</span> = <span class="vec">0</span> gives every arrow a non-zero amount. In Plate 3.2, <span class="vec">p</span> is drawn in green so that it can sit beside <span class="vec">w</span>. The hero uses the plate itself as its hook scene, as lessons 1, 2 and 17 do.</li>
+      <li><strong>Challenges.</strong> Seed 4.1 is hard because the page shows the fact in Plate 4.3 but never argues it; the learner must split into cases and use lesson 3's result as a step. Branch 4.2 is hard because it leaves the plane, gives three arrows that pass every pairwise check, and asks for the one value that makes them dependent; the learner must reframe dependence as "the third arrow is a recipe of the first two" and compare three components.</li>
+      <li><strong>Plate purposes.</strong> Plate 4.1: one arrow too many, and any one of the three can be dropped. Plate 4.2: a zero recipe is a path that closes at the origin, and the arrow whose amount is always zero cannot be dropped. Plate 4.3: the pairwise check and the real test disagree, and three plane arrows always close a loop.</li>
+      <li><strong>Choices recorded.</strong> The hook's answer is "any one of the three", not <span class="vec">u</span>, because <span class="vec">v</span> + <span class="vec">w</span> − <span class="vec">u</span> = <span class="vec">0</span> gives every arrow a non-zero amount. In Plate 4.2, <span class="vec">p</span> is drawn in green so that it can sit beside <span class="vec">w</span>. The hero uses the plate itself as its hook scene, as lessons 1, 2, 3 and 18 do.</li>
     </ol>
   </details>
 </section>
@@ -434,7 +434,7 @@ combine(1, vec(3, 4), 1, vec(-1, 1))              // [2, 5]: u, reached from v a
 </footer>
 </div>
 <script>
-/* Plates 3.1 to 3.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+/* Plates 4.1 to 4.3. Interaction and drawing only: every teaching sentence is in the HTML above.
    The mathematics comes from ../sam.js (vec, add, scale, sub, len, combine, zeroRecipe, independent);
    drawing from PL in assets/plane.js. */
 document.addEventListener('DOMContentLoaded', function(){
@@ -473,11 +473,11 @@ function shadeAfterGrid(p, list, kind){
   if (kind === 'point') p.dot(0, 0, 10, C.res, { ring: true, lw: 3 });
 }
 
-/* ========== Plate 3.1: drop one arrow ========== */
+/* ========== Plate 4.1: drop one arrow ========== */
 (function(){
   var p = new P.Plane($('heroCv'), { x0: -8, x1: 8, y0: -8, y1: 8 });
   var ARROWS = [V, W, U], NAMES = ['v', 'w', 'u'], COLS = ['v', 'av', 'eig'], SIDES = [-1, -1, 1];
-  var btns = Array.prototype.slice.call(document.querySelectorAll('#plate-3-1 [data-keep]'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#plate-4-1 [data-keep]'));
   var kept = [true, true, true], safe = {}, st = $('heroStatus');
   function keptList(){ return ARROWS.filter(function(a, i){ return kept[i]; }); }
   function draw(){
@@ -517,13 +517,13 @@ function shadeAfterGrid(p, list, kind){
   P.watch(p.cv, draw); update();
 })();
 
-/* ========== Plate 3.2: hunt the zero recipe ========== */
+/* ========== Plate 4.2: hunt the zero recipe ========== */
 (function(){
   var p = new P.Plane($('huCv'), { x0: -9, x1: 9, y0: -9, y1: 9 });
   var SETS = [{ arrows: [V, W, U], names: ['v', 'w', 'u'], cols: ['v', 'av', 'eig'], sides: [-1, -1, 1] },
               { arrows: [V, Q, W], names: ['v', 'p', 'w'], cols: ['v', 'eig', 'av'], sides: [-1, 1, -1] }];
   var set = 0, sl = [$('huA'), $('huB'), $('huC')], outs = [$('huAOut'), $('huBOut'), $('huCOut')], st = $('huStatus');
-  var found = {}, btns = Array.prototype.slice.call(document.querySelectorAll('#plate-3-2 [data-set]'));
+  var found = {}, btns = Array.prototype.slice.call(document.querySelectorAll('#plate-4-2 [data-set]'));
   function amts(){ return sl.map(function(s){ return +s.value; }); }
   function tipOf(a){ var S = SETS[set].arrows; return add(combine(a[0], S[0], a[1], S[1]), scale(a[2], S[2])); }
   function draw(){
@@ -571,12 +571,12 @@ function shadeAfterGrid(p, list, kind){
   P.watch(p.cv, draw); update();
 })();
 
-/* ========== Plate 3.3: any three arrows ========== */
+/* ========== Plate 4.3: any three arrows ========== */
 (function(){
   var cv = $('exCv'), p = new P.Plane(cv, { x0: -7, x1: 7, y0: -7, y1: 7 });
   var arrows = [vec(3, 4), vec(-1, 1), vec(2, 5)], NAMES = ['v', 'w', 'u'], COLS = ['v', 'av', 'eig'], SIDES = [-1, -1, 1];
   var third = $('exThird'), st = $('exStatus'), sel = 2;
-  var presets = Array.prototype.slice.call(document.querySelectorAll('#plate-3-3 [data-set]'));
+  var presets = Array.prototype.slice.call(document.querySelectorAll('#plate-4-3 [data-set]'));
   function on(){ return third.getAttribute('aria-pressed') === 'true'; }
   function active(){ return on() ? arrows : arrows.slice(0, 2); }
   function snap(x){ return clamp(Math.round(x * 2) / 2, -6, 6); }

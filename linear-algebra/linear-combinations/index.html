@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Linear combinations: adding and scaling vectors | Sangathika</title>
+<meta name="description" content="A linear combination scales some vectors and adds the results. Turn one arrow against another, then mix two ingredients to reach a target.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/linear-combinations/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Linear combinations: adding and scaling vectors">
+<meta property="og:description" content="A linear combination scales some vectors and adds the results. Turn one arrow against another, then mix two ingredients to reach a target.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/linear-combinations/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-linear-combinations.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Adding and scaling vectors: linear combinations lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Adding and scaling vectors: linear combinations","description":"A linear combination scales some vectors and adds the results. Turn one arrow against another, then mix two ingredients to reach a target.","url":"https://www.sangathika.com/linear-algebra/linear-combinations/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"linear combination","url":"https://www.sangathika.com/linear-algebra/#term-linear-combination"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":2,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-17","dateModified":"2026-12-17","image":"https://www.sangathika.com/assets/cards/linear-algebra-linear-combinations.png","competencyRequired":[{"@type":"DefinedTerm","name":"vectors"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Adding and scaling vectors: linear combinations","item":"https://www.sangathika.com/linear-algebra/linear-combinations/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 2</p>
+    <h1>Adding and scaling vectors: linear combinations</h1>
+    <p class="idea">A <strong>linear combination</strong> scales some vectors and adds the results.</p>
+    <p class="lede">Walk 3 km, then walk 4 km. How far are you from where you started? Numbers say 7. Arrows say it depends on which way you turned. This lesson adds arrows tip to tail, stretches an arrow with one number, and then joins the two into a recipe: a linear combination.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p><span class="vec">a</span> has length 3 and <span class="vec">b</span> has length 4. How long can <span class="vec">a + b</span> be?</p><div class="opts"><button class="opt" type="button">Always 7</button><button class="opt" type="button">Always 5</button><button class="opt" type="button" data-correct>Anywhere from 1 to 7</button><button class="opt" type="button">Anywhere from 3 to 4</button></div><p class="fb" hidden aria-live="polite">The sum is longest when the two point the same way (3 + 4 = 7) and shortest when they point in opposite directions (4 − 3 = 1). At a right angle you get the 3, 4, 5 triangle of lesson 1. Check all three on the plate.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../vectors/">lesson 1, vectors</a>: an arrow is a move, written as two components, and Pythagoras gives its length.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses one house word. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. The lesson introduces a second one itself: a <a href="../#term-recipe">recipe</a>, which books call a linear combination.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-2-1">
+    <p class="plate-title"><b>Plate 2.1</b> · 3 + 4 is not always 7</p>
+    <canvas id="dCv" class="plane" aria-label="Vector a of length 3 points east from the origin. Vector b of length 4 starts at the tip of a and turns with the slider. The sum a plus b runs from the origin to the tip of b."></canvas>
+    <ul class="key">
+      <li><span class="sw v"></span><span class="vec">a</span>, length 3</li>
+      <li><span class="sw a"></span><span class="vec">b</span>, length 4</li>
+      <li><span class="sw r"></span><span class="vec">a + b</span></li>
+    </ul>
+    <div class="ctl">
+      <label for="dPhi">Angle between <span class="vec">a</span> and <span class="vec">b</span>: <output id="dPhiOut">40°</output></label>
+      <input type="range" id="dPhi" min="0" max="359" step="1" value="40">
+    </div>
+    <div class="row" role="group" aria-label="Preset angles">
+      <button class="tog" type="button" data-phi="0">Same way</button>
+      <button class="tog" type="button" data-phi="90">Right angle</button>
+      <button class="tog" type="button" data-phi="180">Opposite</button>
+      <button class="tog" id="dSwap" type="button" aria-pressed="false">Show b first, then a</button>
+    </div>
+    <canvas id="dStrip" class="strip fixed" aria-label="A number line from 0 to 8. The shaded band from 1 to 7 shows every possible length of a plus b. A marker shows the current length."></canvas>
+    <dl class="ro">
+      <dt><span class="vec">a</span></dt><dd id="dA"></dd>
+      <dt><span class="vec">b</span></dt><dd id="dB"></dd>
+      <dt><span class="vec">a + b</span></dt><dd id="dS"></dd>
+      <dt>Length</dt><dd id="dL"></dd>
+    </dl>
+    <p class="status" id="dStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Turn <span class="vec">b</span> with the slider. The third arrow is the sum: the one move that replaces both.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built current"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors" aria-current="page">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li><span title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</span></li><li><span title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</span></li><li><span title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</span></li><li><span title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</span></li><li><span title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</span></li><li><span title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</span></li><li><span title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</span></li><li><span title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</span></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li><span title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</span></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li><span title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</span></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 1, vectors</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>What is the length of the arrow (3, 4)?</p><div class="opts"><button class="opt" type="button">7</button><button class="opt" type="button" data-correct>5</button><button class="opt" type="button">12</button><button class="opt" type="button">25</button></div><p class="fb" hidden aria-live="polite">Pythagoras: √(3² + 4²) = √25 = 5. The components are one language and the length is part of the other, as in <a href="../vectors/#plate-1-4">Plate 1.4 on lesson 1, vectors</a>. The answer 7 adds the components as if they pointed the same way.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>An arrow runs from (2, 1) to (5, 5). Which vector is it?</p><div class="opts"><button class="opt" type="button">(5, 5)</button><button class="opt" type="button" data-correct>(3, 4)</button><button class="opt" type="button">(7, 6)</button><button class="opt" type="button">(2, 1)</button></div><p class="fb" hidden aria-live="polite">Tip minus tail: (5 − 2, 5 − 1) = (3, 4). A vector is a move, so it does not matter where it starts, as in <a href="../vectors/#plate-1-3">Plate 1.3 on lesson 1, vectors</a>.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Adding and scaling</a></li>
+    <li><a href="#l2"><span>2</span>Every arrow is a recipe</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: beyond arrows</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Vector addition and scalar multiplication: the two things you can do to an arrow</h2>
+  </div>
+  <div class="sub">
+    <h3>Adding vectors: one move after another</h3>
+    <div class="prose">
+      <p>Adding two vectors means making one move and then the other. Draw the second arrow starting at the tip of the first. The sum is the single arrow from the very start to the very end. This is called <strong>tip to tail</strong>. In components it is simple: add the easts, add the norths. Books call this <strong>vector addition</strong>. <a href="#plate-2-1">Plate 2.1</a>, above, is the rule drawn: <span class="vec">b</span> starts at the tip of <span class="vec">a</span>.</p>
+    </div>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Scalars add one way</p>
+        <h3>Money in a wallet</h3>
+        <p>Rs 300 plus Rs 400 is always Rs 700. There is no other possible answer.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cr">Vectors add many ways</p>
+        <h3>Two people pushing a stalled car</h3>
+        <p>Pushes of 300 N and 400 N. Same way: the car feels 700 N. Against each other: 100 N. One from behind, one from the side: 500 N. Direction decides the total.</p>
+      </div>
+    </div>
+
+
+    <div class="prose">
+      <p>The same addition steers boats. A boat aims straight across the Kelani river at 4 km/h while the current carries it 3 km/h downstream. Its own effort and the river's push add as vectors: it actually moves at 5 km/h, at an angle, and lands downstream of the point it aimed at. In <a href="#plate-2-1">Plate 2.1</a>, at the top of this lesson, switch on "Show b first, then a": the order of the two moves does not change where you end up.</p>
+      <p>Subtraction follows from addition. <span class="vec">a</span> − <span class="vec">b</span> means <span class="vec">a</span> + (−<span class="vec">b</span>), and it is the move that takes you from the tip of <span class="vec">b</span> to the tip of <span class="vec">a</span>. You have already used it: tip minus tail, in <a href="../vectors/#plate-1-3">Plate 1.3 on lesson 1, vectors</a>.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3>Scaling: same line, new length</h3>
+    <div class="prose">
+      <p>Multiply a vector by an ordinary number <span class="m">k</span> and the arrow stretches or shrinks along its own line. Books call this <strong>scalar multiplication</strong>. This is where the word "scalar" earns its keep: a scalar is the number that does the scaling. Each component is multiplied by <span class="m">k</span>, so <span class="m">k</span>(2, 1) = (2<span class="m">k</span>, <span class="m">k</span>).</p>
+    </div>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Positive k</p>
+        <h3>A volume knob</h3>
+        <p>Turn it up and the same song gets louder. Turn it down and it gets quieter. The size changes; the direction stays.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cr">Negative k</p>
+        <h3>Reverse gear</h3>
+        <p>A volume knob cannot go below zero, so that analogy breaks here. A negative <span class="m">k</span> is reverse gear: same road, opposite way, and stretched by the size of <span class="m">k</span>.</p>
+      </div>
+    </div>
+
+    <div class="plate" id="plate-2-2">
+      <p class="plate-title"><b>Plate 2.2</b> · The scaling slider</p>
+      <div class="pgrid">
+        <div class="side-col">
+          <canvas id="eCv" class="plane" aria-label="The vector v equals 2, 1 drawn faintly with a dashed line through it. The vector k times v is drawn on top and changes with the slider, always staying on the dashed line."></canvas>
+        </div>
+        <div class="side-col">
+          <ul class="key">
+            <li><span class="sw l"></span>line through <span class="vec">v</span></li>
+            <li><span class="sw v"></span><span class="vec">v</span> = (2, 1)</li>
+            <li><span class="sw r"></span><span class="m">k</span><span class="vec">v</span></li>
+          </ul>
+          <div class="ctl">
+            <label for="eK">Scale factor <span class="m">k</span>: <output id="eKOut">1.5</output></label>
+            <input type="range" id="eK" min="-2.5" max="3" step="0.1" value="1.5">
+          </div>
+          <div class="row" role="group" aria-label="Preset scale factors">
+            <button class="tog" type="button" data-k="-1">k = −1</button>
+            <button class="tog" type="button" data-k="0">k = 0</button>
+            <button class="tog" type="button" data-k="0.5">k = 0.5</button>
+            <button class="tog" type="button" data-k="2">k = 2</button>
+          </div>
+          <dl class="ro">
+            <dt><span class="m">k</span><span class="vec">v</span></dt><dd id="eKV"></dd>
+            <dt>Length</dt><dd id="eLen"></dd>
+            <dt>Direction</dt><dd id="eDir"></dd>
+          </dl>
+          <p class="status" id="eStatus" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <p class="bridge">Hold on to what you just saw: scaling never knocks an arrow off its line. Most moves a matrix makes do knock arrows off their lines. <a href="../eigenvectors/">Lesson 18, eigenvectors</a>, hunts for the arrows a matrix treats exactly like this slider, and writes the idea as <span class="vec">A</span><span class="vec">v</span> = λ<span class="vec">v</span>.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Vector <span class="vec">a</span> has length 3 and vector <span class="vec">b</span> has length 4. Which of these can the length of <span class="vec">a + b</span> NOT be?</p><div class="opts"><button class="opt" type="button">1</button><button class="opt" type="button">5</button><button class="opt" type="button">6.5</button><button class="opt" type="button" data-correct>8</button></div><p class="fb" hidden aria-live="polite">The sum ranges from 4 − 3 = 1 (opposite directions) to 3 + 4 = 7 (same direction). 8 is out of reach.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p><span class="vec">v</span> = (2, −1). What is −3<span class="vec">v</span>?</p><div class="opts"><button class="opt" type="button" data-correct>(−6, 3)</button><button class="opt" type="button">(6, −3)</button><button class="opt" type="button">(−6, −3)</button><button class="opt" type="button">(−1, −4)</button></div><p class="fb" hidden aria-live="polite">Multiply each component by −3. The arrow becomes three times longer and points the opposite way, on the same line.</p></div>
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>You make the move <span class="vec">a</span>, then the move <span class="vec">b</span>. A friend starts beside you and makes <span class="vec">b</span> first, then <span class="vec">a</span>. Where does your friend end?</p><div class="opts"><button class="opt" type="button" data-correct>At the same point as you</button><button class="opt" type="button">At the mirror image of your point</button><button class="opt" type="button">Further from the start than you</button><button class="opt" type="button">It depends on the two lengths</button></div><p class="fb" hidden aria-live="polite">Adding components is ordinary addition, and 3 + 4 = 4 + 3. The two routes are two sides of a parallelogram, and they meet at the same corner. "Show b first, then a" in Plate 2.1 draws it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Linear combinations: every arrow is a recipe</h2>
+  </div>
+  <div class="prose">
+    <p>Take two fixed ingredients: <span class="vec cv">i</span>, one step east, and <span class="vec ca">j</span>, one step north. Any arrow in the plane is some amount of <span class="vec cv">i</span> plus some amount of <span class="vec ca">j</span>. The arrow (3, 4) is 3<span class="vec">i</span> + 4<span class="vec">j</span>. The components you have been reading all along are simply the amounts in this recipe. Building an arrow this way, by scaling and adding, is called a <strong>linear combination</strong>.</p>
+    <p>Now change the ingredients. A paint shop that stocks different base tints can still mix the same shade, but the recipe card changes. Vectors work the same way. With a different pair of building blocks you can still reach every point, but the amounts are different. Choosing the ingredients is called choosing a <strong>basis</strong>, and it is why eigenvectors matter: they are often the ingredients that make a matrix easiest to describe.</p>
+  </div>
+
+  <div class="plate" id="plate-2-3">
+    <p class="plate-title"><b>Plate 2.3</b> · Reach the ring with two ingredients</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="fCv" class="plane" aria-label="Two ingredient vectors drawn from the origin. The first is scaled by amount a and the second by amount b, placed tip to tail. A ring marks the target point 3, 3."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Set the two amounts to reach the ring at (3, 3). Do it first with <span class="vec">i</span> and <span class="vec">j</span>. Then switch ingredients to <span class="vec">u</span> = (2, 1) and <span class="vec">w</span> = (−1, 1) and do it again. The faint grid shows how the new ingredients tile the plane.</p>
+        <div class="row" role="group" aria-label="Choose ingredients">
+          <button class="tog" id="fIJ" type="button" aria-pressed="true">Ingredients i and j</button>
+          <button class="tog" id="fUW" type="button" aria-pressed="false">Ingredients u and w</button>
+        </div>
+        <div class="ctl">
+          <label for="fA">Amount of <span class="vec cv" id="fNameA">i</span>: <output id="fAOut">1</output></label>
+          <input type="range" id="fA" min="-4" max="4" step="0.5" value="1">
+        </div>
+        <div class="ctl">
+          <label for="fB">Amount of <span class="vec ca" id="fNameB">j</span>: <output id="fBOut">1</output></label>
+          <input type="range" id="fB" min="-4" max="4" step="0.5" value="1">
+        </div>
+        <dl class="ro">
+          <dt>Recipe</dt><dd id="fExpr"></dd>
+        </dl>
+        <p class="status" id="fStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The two rules as code. The leaf's library, <a href="../sam.js">sam.js</a>, gains <code>add</code> and <code>scale</code> on this page. A recipe needs nothing new: it is <code>scale</code>, then <code>add</code>.</p>
+<pre><code>add(vec(3, 0), vec(0, 4))                         // [3, 4]: add the easts, add the norths
+scale(-3, vec(2, -1))                             // [-6, 3]: same line, opposite way, three times longer
+add(scale(1, vec(2, 1)), scale(1, vec(-1, 1)))    // [1, 2]: a recipe, one amount of each ingredient
+len(add(vec(3, 0), vec(0, 4)))                    // 5, not 7: lengths do not add</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>With ingredients <span class="vec">u</span> = (2, 1) and <span class="vec">w</span> = (−1, 1), which recipe makes the arrow (1, 2)?</p><div class="opts"><button class="opt" type="button">1u + 2w</button><button class="opt" type="button" data-correct>1u + 1w</button><button class="opt" type="button">2u + 1w</button><button class="opt" type="button">0.5u + 1.5w</button></div><p class="fb" hidden aria-live="polite">1·(2, 1) + 1·(−1, 1) = (1, 2). With <span class="vec">i</span> and <span class="vec">j</span> the same arrow is 1<span class="vec">i</span> + 2<span class="vec">j</span>. The amounts depend on the ingredients.</p></div>
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>What is 2(3, 4) − (−1, 1)?</p><div class="opts"><button class="opt" type="button" data-correct>(7, 7)</button><button class="opt" type="button">(5, 9)</button><button class="opt" type="button">(4, 3)</button><button class="opt" type="button">(2, 5)</button></div><p class="fb" hidden aria-live="polite">Scale first: 2(3, 4) = (6, 8). Then subtract component by component: (6 − (−1), 8 − 1) = (7, 7). Subtracting an arrow adds its opposite. The answer (5, 9) added the arrow instead.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Five of the six check questions sit above, at the end of those two layers. The last one sits in Layer 3.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layer 3 below takes the idea beyond arrows: lists of numbers that behave like vectors, and lists that do not. It opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Two challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Beyond arrows: anything you can add and scale is a vector</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Four everyday lists of numbers. Decide which are vectors before you reveal the answers.</span><span class="mins">about 2 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Arrows are the picture of a vector. The definition is about behaviour. A vector is anything you can add to another of its kind, and multiply by a number, and still get something sensible of the same kind. Arrows pass that test, and so do many things that are not arrows at all.</p>
+    <p>Test four lists of numbers against it. Decide the last column yourself before you reveal it.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="wide">
+      <thead><tr><th>The list</th><th>Add two of them?</th><th>Double one?</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>A grocery order: 2 kg rice, 1 kg dhal, 6 eggs</td><td>Two orders combine item by item</td><td>Twice the order makes sense</td><td class="verdict"><span class="hid">?</span><span class="ans" hidden><b class="yes">Vector</b>, with three components</span></td></tr>
+        <tr><td>A screen colour: red, green and blue light levels</td><td>Two lights shining together</td><td>Twice as bright</td><td class="verdict"><span class="hid">?</span><span class="ans" hidden><b class="yes">Vector</b>, until the screen reaches full brightness</span></td></tr>
+        <tr><td>A GPS position: latitude, longitude</td><td>Kandy plus Galle means nothing</td><td>Twice Kandy means nothing</td><td class="verdict"><span class="hid">?</span><span class="ans" hidden><b class="no">Not a vector.</b> It is a place. The gap between two nearby places is one: a move</span></td></tr>
+        <tr><td>A phone number</td><td>Meaningless</td><td>Meaningless</td><td class="verdict"><span class="hid">?</span><span class="ans" hidden><b class="no">Not a vector</b>, even though it is a list of digits</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="row"><button class="btn" type="button" aria-pressed="false" data-reveal="td.verdict" data-on="Hide verdicts">Reveal verdicts</button></div>
+  <div class="prose">
+    <p>The GPS row closes the loop with <a href="../vectors/#l1">lesson 1</a>. A place is an address. The move between two places is a set of directions, and only the move is a vector.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Which of these is not a vector?</p><div class="opts"><button class="opt" type="button">The wind over Negombo at dawn</button><button class="opt" type="button" data-correct>A bank card PIN</button><button class="opt" type="button">The force in a bridge cable</button><button class="opt" type="button">A ferry’s displacement after an hour</button></div><p class="fb" hidden aria-live="polite">A PIN is a list of digits, but adding two PINs or doubling one means nothing. Each of the others needs a direction.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A vector is a quantity with a size and a direction. It is drawn as an arrow, written as a list of components, and defined by what you can do with it: add it and scale it.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed and Branch</b></p>
+    <h2 id="ch-h">Two challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-2-1" data-level="seed" data-mode="number" data-answer="3">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Straight north</h3></div>
+  <p class="needs">Needs: this page (adding and scaling in components).</p>
+  <p>Start with the arrow <span class="vec">v</span> = (3, 4). Add some amount <span class="m">k</span> of the arrow <span class="vec">w</span> = (−1, 1). For which <span class="m">k</span> does <span class="vec">v</span> + <span class="m">k</span><span class="vec">w</span> point straight north, with no east or west part?</p>
+  <form class="commit"><label>The amount k<input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the sum in components. <span class="m">k</span>(−1, 1) is (−<span class="m">k</span>, <span class="m">k</span>), so <span class="vec">v</span> + <span class="m">k</span><span class="vec">w</span> = (3 − <span class="m">k</span>, 4 + <span class="m">k</span>).</p></details><details class="hint"><summary>Hint 2</summary><p>An arrow that points straight north has an east component of 0.</p></details><details class="hint"><summary>Hint 3</summary><p>Solve 3 − <span class="m">k</span> = 0. Then put that <span class="m">k</span> into the north component, to check that the arrow points north and not south.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="vec">v</span> + <span class="m">k</span><span class="vec">w</span> = (3 − <span class="m">k</span>, 4 + <span class="m">k</span>). The east component is 0 when <span class="m">k</span> = <strong>3</strong>. The north component is then 4 + 3 = 7, so the arrow is (0, 7): 7 units due north. Three copies of <span class="vec">w</span> cancel the 3 east in <span class="vec">v</span> exactly.</p><p>Plate 2.3 lets you choose the amounts and see where they land. Here you chose where to land and solved for an amount. Lesson 3, span, asks which landing points are possible at all.</p></details>
+</article>
+<article class="challenge" id="challenge-2-2" data-level="branch" data-mode="number" data-answer="4">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Crossing the Kelani straight</h3></div>
+  <p class="needs">Needs: this page (adding vectors tip to tail) and lesson 1 (length from components).</p>
+  <p>A boat moves at 5 km/h through still water. The river current runs at 3 km/h downstream. The captain wants to land directly opposite her starting point, so she aims a little upstream. How fast does the boat actually cross, measured straight across the river?</p>
+  <form class="commit"><label>Speed straight across, in km/h<input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The boat's own velocity and the current add as vectors, tip to tail, as in Plate 2.1.</p></details><details class="hint"><summary>Hint 2</summary><p>To land straight across, the sum must have no downstream part. So the boat's own velocity must have an upstream component of exactly 3 km/h.</p></details><details class="hint"><summary>Hint 3</summary><p>The boat's own velocity has length 5 and an upstream component of 3. Pythagoras gives its other component.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Put the river along the east direction, so the current is (3, 0). Let the boat's own velocity be (−3, <span class="m">y</span>): aimed upstream just enough to cancel the current. Its length is 5, so 3² + <span class="m">y</span>² = 5² and <span class="m">y</span> = 4. The sum is (−3, 4) + (3, 0) = (0, 4): straight across at <strong>4 km/h</strong>.</p><p>This is the page's Kelani example run backwards. There the boat aimed straight across at 4 km/h and drifted, so it moved at 5 km/h over the ground. Here it moves at 5 km/h through the water, and only 4 km/h of that carries it across. The aim is about 37° upstream of straight across, the angle in the 3, 4, 5 triangle.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 3, span</b></p>
+  <p>You can now scale an arrow and add two arrows. The next lesson takes two arrows and asks what all their combinations can reach.</p>
+  <p class="exit">With two arrows, and any amount of each, which points of the plane can you reach?</p>
+  <p><a href="../span/">Go on to lesson 3, span</a>, where two sliders paint the answer.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page has one idea, the linear combination, and it needs exactly two operations. Both are taught in Layer 1 so that Layer 2 can join them. The 3, 4, 5 triangle of lesson 1 returns in Plate 2.1 and in the river example.</p>
+    <ol>
+      <li><strong>Hook through a broken habit.</strong> The scalar habit "3 + 4 = 7" is exactly what the page needs to break, so the learner commits a prediction first and then turns one arrow against the other in Plate 2.1.</li>
+      <li><strong>Two operations, side by side.</strong> Addition is one move after another; scaling is one number acting on one arrow. Each gets a contrasting pair of analogies, and each is named with its standard term, vector addition and scalar multiplication, after the learner has seen it.</li>
+      <li><strong>The break point of an analogy is named.</strong> The volume knob fails at zero, and the page says so and hands over to reverse gear.</li>
+      <li><strong>The recipe is used before it is named.</strong> In Plate 2.3 the learner reaches one target with two different pairs of ingredients. Only then does the term linear combination matter. The change of ingredients plants basis for lesson 5, and the ingredient (−1, 1) returns as <span class="vec">w</span> in lesson 3.</li>
+      <li><strong>Abstraction last, and optional.</strong> Layer 3 moves from arrows to behaviour: a vector is anything you can add and scale. It is a deeper layer because lesson 3 does not need it.</li>
+      <li><strong>Retrieval.</strong> Six check questions, each aimed at one misconception: lengths add like numbers; a negative scale factor only shrinks; the order of two moves matters; the amounts belong to the arrow and not to the ingredients; a subtracted arrow keeps its signs; any list of numbers is a vector.</li>
+      <li><strong>Challenges.</strong> Seed 2.1 is hard because the page chooses amounts and looks where they land, and the challenge fixes the landing and asks for the amount. Branch 2.2 is hard because it reverses the page's river example: the learner chooses a direction that makes one component of a sum zero, instead of reading the sum off a picture.</li>
+      <li><strong>Plates, purpose.</strong> 2.1: the length of a sum depends on the angle between the arrows, from 1 to 7. 2.2: scaling never knocks an arrow off its line, the fact lesson 18, eigenvectors, is built on. 2.3: the same arrow has different recipes with different ingredients.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 2.1 to 2.3. Drawing code for this page only; shared behaviour is in assets/lesson.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var root = document.documentElement;
+function $(id){ return document.getElementById(id); }
+var C = {};
+function readColors(){
+  var s = getComputedStyle(root);
+  ['ink','muted','rule','grid','surface','paper','v','av','eig','res','res-soft','fill','tgrid'].forEach(function(k){
+    C[k] = s.getPropertyValue('--' + k).trim() || '#888';
+  });
+}
+readColors();
+var MONO = '"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
+var SERIF = '"STIX Two Text", "Cambria Math", Cambria, Georgia, serif';
+var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var MINUS = '−';
+
+function fmt(n, d){
+  if (d === undefined) d = 2;
+  if (Math.abs(n) < 0.5 * Math.pow(10, -d)) n = 0;
+  var s = n.toFixed(d);
+  if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  if (s === '-0') s = '0';
+  return s.replace('-', MINUS);
+}
+function pair(x, y, d){ return '(' + fmt(x, d) + ', ' + fmt(y, d) + ')'; }
+function sq(n){ return (n < 0 ? '(' + fmt(n) + ')' : fmt(n)) + '²'; }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+/* ---------- plane helper ---------- */
+function Plane(cv, r){ this.cv = cv; this.r = r; this.ctx = cv.getContext('2d'); this.W = 1; this.H = 1; }
+Plane.prototype.fit = function(){
+  var b = this.cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  this.W = Math.max(1, b.width); this.H = Math.max(1, b.height);
+  var w = Math.round(this.W * d), h = Math.round(this.H * d);
+  if (this.cv.width !== w) this.cv.width = w;
+  if (this.cv.height !== h) this.cv.height = h;
+  this.ctx.setTransform(d, 0, 0, d, 0, 0);
+  this.ctx.clearRect(0, 0, this.W, this.H);
+};
+Plane.prototype.X = function(x){ return (x - this.r.x0) / (this.r.x1 - this.r.x0) * this.W; };
+Plane.prototype.Y = function(y){ return this.H - (y - this.r.y0) / (this.r.y1 - this.r.y0) * this.H; };
+Plane.prototype.inv = function(px, py){
+  return { x: this.r.x0 + px / this.W * (this.r.x1 - this.r.x0), y: this.r.y0 + (this.H - py) / this.H * (this.r.y1 - this.r.y0) };
+};
+Plane.prototype.unit = function(){ return this.W / (this.r.x1 - this.r.x0); };
+Plane.prototype.grid = function(o){
+  o = o || {};
+  var c = this.ctx, r = this.r, x, y, every = o.every || 2;
+  c.save();
+  c.lineWidth = 1; c.strokeStyle = C.grid; c.beginPath();
+  for (x = Math.ceil(r.x0); x <= r.x1; x++){ var px = Math.round(this.X(x)) + 0.5; c.moveTo(px, 0); c.lineTo(px, this.H); }
+  for (y = Math.ceil(r.y0); y <= r.y1; y++){ var py = Math.round(this.Y(y)) + 0.5; c.moveTo(0, py); c.lineTo(this.W, py); }
+  c.stroke();
+  c.strokeStyle = C.muted; c.globalAlpha = 0.6; c.lineWidth = 1.25; c.beginPath();
+  c.moveTo(0, this.Y(0)); c.lineTo(this.W, this.Y(0));
+  c.moveTo(this.X(0), 0); c.lineTo(this.X(0), this.H);
+  c.stroke(); c.globalAlpha = 1;
+  c.fillStyle = C.muted; c.font = '10.5px ' + MONO;
+  c.textAlign = 'center'; c.textBaseline = 'top';
+  for (x = Math.ceil(r.x0 / every) * every; x < r.x1; x += every){
+    if (x === 0 || x <= r.x0) continue;
+    c.fillText(fmt(x), this.X(x), this.Y(0) + 4);
+  }
+  c.textAlign = 'right'; c.textBaseline = 'middle';
+  for (y = Math.ceil(r.y0 / every) * every; y < r.y1; y += every){
+    if (y === 0 || y <= r.y0) continue;
+    c.fillText(fmt(y), this.X(0) - 5, this.Y(y));
+  }
+  if (o.names){
+    c.font = '11px ' + MONO;
+    c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText(o.names[0], this.W - 6, this.Y(0) - 4);
+    c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText(o.names[1], this.X(0) + 6, 6);
+  }
+  c.restore();
+};
+Plane.prototype.line = function(x0, y0, x1, y1, col, o){
+  o = o || {}; var c = this.ctx; c.save();
+  c.globalAlpha = o.alpha == null ? 1 : o.alpha; c.strokeStyle = col; c.lineWidth = o.w || 1.5;
+  if (o.dash) c.setLineDash(o.dash);
+  c.beginPath(); c.moveTo(this.X(x0), this.Y(y0)); c.lineTo(this.X(x1), this.Y(y1)); c.stroke(); c.restore();
+};
+Plane.prototype.arrow = function(x0, y0, x1, y1, col, o){
+  o = o || {};
+  var c = this.ctx, a = this.X(x0), b = this.Y(y0), e = this.X(x1), f = this.Y(y1);
+  var dx = e - a, dy = f - b, L = Math.hypot(dx, dy), w = o.w || 2.75;
+  c.save(); c.globalAlpha = o.alpha == null ? 1 : o.alpha; c.strokeStyle = col; c.fillStyle = col; c.lineWidth = w; c.lineCap = 'round';
+  if (L < 2){ c.beginPath(); c.arc(a, b, w * 1.4, 0, Math.PI * 2); c.fill(); c.restore(); return; }
+  var h = Math.min(o.head || (8 + w * 2), L * 0.45), ux = dx / L, uy = dy / L, bx = e - ux * h, by = f - uy * h, hw = h * 0.5;
+  if (o.dash) c.setLineDash(o.dash);
+  c.beginPath(); c.moveTo(a, b); c.lineTo(bx + ux, by + uy); c.stroke(); c.setLineDash([]);
+  c.beginPath(); c.moveTo(e, f); c.lineTo(bx - uy * hw, by + ux * hw); c.lineTo(bx + uy * hw, by - ux * hw); c.closePath(); c.fill();
+  c.restore();
+};
+Plane.prototype.dot = function(x, y, rad, col, o){
+  o = o || {}; var c = this.ctx, px = this.X(x), py = this.Y(y); c.save();
+  if (o.square){ c.fillStyle = col; c.fillRect(px - rad, py - rad, rad * 2, rad * 2); c.strokeStyle = C.surface; c.lineWidth = 1.5; c.strokeRect(px - rad, py - rad, rad * 2, rad * 2); }
+  else if (o.ring){ c.fillStyle = o.fill || C.surface; c.strokeStyle = col; c.lineWidth = o.lw || 2.5; c.beginPath(); c.arc(px, py, rad, 0, Math.PI * 2); c.fill(); c.stroke(); }
+  else { c.fillStyle = col; c.beginPath(); c.arc(px, py, rad, 0, Math.PI * 2); c.fill(); }
+  c.restore();
+};
+Plane.prototype.text = function(s, x, y, col, o){
+  o = o || {}; var c = this.ctx; c.save();
+  c.font = o.font || ('500 12.5px ' + MONO); c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+  var px = this.X(x) + (o.dx || 0), py = this.Y(y) + (o.dy || 0);
+  c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = C.surface; c.strokeText(s, px, py);
+  c.fillStyle = col; c.fillText(s, px, py); c.restore();
+};
+var VFONT = 'italic 600 17px ' + SERIF;
+
+/* label beside the middle of segment P->Q, pushed off it by `off` units on the side chosen by `sign` */
+function sideLabel(p, s, P, Q, col, sign, off){
+  var dx = Q[0] - P[0], dy = Q[1] - P[1], L = Math.hypot(dx, dy) || 1;
+  var nx = -dy / L * sign, ny = dx / L * sign, mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2;
+  p.text(s, mx + nx * (off || 0.55), my + ny * (off || 0.55), col, { font: VFONT });
+}
+
+/* drag helper */
+function draggable(plane, handles, onDrag){
+  var cv = plane.cv, active = null;
+  function pt(e){ var r = cv.getBoundingClientRect(); return { px: e.clientX - r.left, py: e.clientY - r.top }; }
+  cv.addEventListener('pointerdown', function(e){
+    var q = pt(e), best = null, bd = 30;
+    handles().forEach(function(h){ var d = Math.hypot(plane.X(h.x) - q.px, plane.Y(h.y) - q.py); if (d < bd){ bd = d; best = h.id; } });
+    if (best === null) return;
+    active = best; try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault(); move(e);
+  });
+  function move(e){ if (active === null) return; var q = pt(e), p = plane.inv(q.px, q.py); onDrag(active, p.x, p.y); }
+  cv.addEventListener('pointermove', move);
+  cv.addEventListener('touchstart', function(e){
+    var t = e.touches[0], r = cv.getBoundingClientRect(), hit = false;
+    handles().forEach(function(h){ if (Math.hypot(plane.X(h.x) - (t.clientX - r.left), plane.Y(h.y) - (t.clientY - r.top)) < 30) hit = true; });
+    if (hit) e.preventDefault();
+  }, { passive: false });
+  cv.addEventListener('touchmove', function(e){ if (active !== null) e.preventDefault(); }, { passive: false });
+  cv.addEventListener('pointerup', function(){ active = null; });
+  cv.addEventListener('pointercancel', function(){ active = null; });
+}
+
+var redraws = [];
+function watch(cv, fn){
+  redraws.push(fn);
+  if (window.ResizeObserver) new ResizeObserver(function(){ fn(); }).observe(cv);
+}
+function redrawAll(){ readColors(); redraws.forEach(function(f){ f(); }); }
+try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawAll); } catch (e) {}
+new MutationObserver(redrawAll).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawAll);
+
+/* ========== PLATE D: addition ========== */
+(function(){
+  var p = new Plane($('dCv'), { x0: -4.6, x1: 9.4, y0: -7, y1: 7 });
+  var sc = $('dStrip'), sctx = sc.getContext('2d'), phi = 40, swap = false;
+  function vals(){
+    var r = phi * Math.PI / 180, bx = 4 * Math.cos(r), by = 4 * Math.sin(r);
+    if (Math.abs(bx) < 1e-9) bx = 0; if (Math.abs(by) < 1e-9) by = 0;
+    return { ax: 3, ay: 0, bx: bx, by: by, sx: 3 + bx, sy: by, L: Math.hypot(3 + bx, by) };
+  }
+  function draw(){
+    var V = vals();
+    p.fit(); p.grid({ every: 2 });
+    if (swap){
+      p.arrow(0, 0, V.bx, V.by, C.av, { w: 2, alpha: 0.5, dash: [6, 5] });
+      p.arrow(V.bx, V.by, V.sx, V.sy, C.v, { w: 2, alpha: 0.5, dash: [6, 5] });
+    }
+    p.arrow(0, 0, V.sx, V.sy, C.res, { w: 3.4 });
+    p.arrow(0, 0, 3, 0, C.v, { w: 3 });
+    p.arrow(3, 0, V.sx, V.sy, C.av, { w: 3 });
+    p.dot(0, 0, 4, C.ink);
+    /* labels: a on the side away from b, b away from origin, sum away from b */
+    sideLabel(p, 'a', [0, 0], [3, 0], C.v, V.by > 0.01 ? -1 : 1, 0.6);
+    var midB = [(3 + V.sx) / 2, V.sy / 2];
+    var nbx = -V.by / 4, nby = V.bx / 4, sb = (nbx * midB[0] + nby * midB[1]) >= 0 ? 1 : -1;
+    if (Math.abs(nbx * midB[0] + nby * midB[1]) < 1e-6) sb = 1;
+    sideLabel(p, 'b', [3, 0], [V.sx, V.sy], C.av, sb, 0.6);
+    if (V.L > 0.5){
+      var midS = [V.sx / 2, V.sy / 2], Ls = V.L;
+      var nsx = -V.sy / Ls, nsy = V.sx / Ls, dd = nsx * (midB[0] - midS[0]) + nsy * (midB[1] - midS[1]);
+      var ss = dd > 1e-6 ? -1 : 1; if (Math.abs(dd) <= 1e-6) ss = -1;
+      sideLabel(p, 'a + b', [0, 0], [V.sx, V.sy], C.res, ss, 0.7);
+    }
+    drawStrip(V.L);
+    $('dA').textContent = '(3, 0)';
+    $('dB').textContent = pair(V.bx, V.by);
+    $('dS').textContent = pair(V.sx, V.sy);
+    $('dL').textContent = fmt(V.L) + '   (as plain numbers, 3 + 4 = 7)';
+    $('dPhiOut').textContent = phi + '°';
+    var st = $('dStatus');
+    if (phi === 0){ st.className = 'status on'; st.innerHTML = '<strong>Same direction.</strong> Only here do the lengths simply add: 3 + 4 = 7.'; }
+    else if (phi === 180){ st.className = 'status on'; st.innerHTML = '<strong>Opposite directions.</strong> They mostly cancel: 4 − 3 = 1.'; }
+    else if (phi === 90 || phi === 270){ st.className = 'status on'; st.innerHTML = '<strong>Right angle.</strong> The 3, 4, 5 triangle from the opening figure: the sum has length 5.'; }
+    else { st.className = 'status'; st.innerHTML = 'In between: the length of the sum is ' + fmt(V.L) + ', somewhere between 1 and 7.'; }
+  }
+  function drawStrip(Lval){
+    var b = sc.getBoundingClientRect(), d = window.devicePixelRatio || 1, W = Math.max(1, b.width), H = Math.max(1, b.height);
+    sc.width = Math.round(W * d); sc.height = Math.round(H * d);
+    var c = sctx; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
+    var m = 22, X = function(v){ return m + v / 8 * (W - 2 * m); }, ay = 44;
+    c.fillStyle = C['res-soft']; c.fillRect(X(1), ay - 6, X(7) - X(1), 12);
+    c.strokeStyle = C.muted; c.lineWidth = 1.25; c.beginPath(); c.moveTo(X(0), ay); c.lineTo(X(8), ay); c.stroke();
+    c.font = '10.5px ' + MONO; c.fillStyle = C.muted; c.textAlign = 'center'; c.textBaseline = 'top';
+    for (var i = 0; i <= 8; i++){ c.beginPath(); c.moveTo(X(i), ay - 4); c.lineTo(X(i), ay + 4); c.stroke(); c.fillText(String(i), X(i), ay + 8); }
+    c.font = '10px ' + MONO;
+    var tags = [[1, 'opposite'], [5, 'right angle'], [7, 'same way']];
+    tags.forEach(function(t){ c.fillText(t[1], clamp(X(t[0]), 30, W - 30), ay + 24); });
+    var px = X(Lval);
+    c.fillStyle = C.res; c.beginPath(); c.moveTo(px, ay - 7); c.lineTo(px - 6, ay - 17); c.lineTo(px + 6, ay - 17); c.closePath(); c.fill();
+    c.font = '500 11.5px ' + MONO; c.textBaseline = 'bottom'; c.textAlign = 'center';
+    c.fillText('|a + b| = ' + fmt(Lval), clamp(px, 52, W - 52), ay - 20);
+  }
+  $('dPhi').addEventListener('input', function(){ phi = +this.value; draw(); });
+  document.querySelectorAll('#plate-2-1 [data-phi]').forEach(function(b){
+    b.addEventListener('click', function(){ phi = +b.dataset.phi; $('dPhi').value = phi; draw(); });
+  });
+  $('dSwap').addEventListener('click', function(){ swap = !swap; this.setAttribute('aria-pressed', String(swap)); draw(); });
+  watch(p.cv, draw); watch(sc, draw); draw();
+})();
+
+/* ========== PLATE E: scaling ========== */
+(function(){
+  var p = new Plane($('eCv'), { x0: -7, x1: 7, y0: -7, y1: 7 }), k = 1.5;
+  function draw(){
+    p.fit(); p.grid({ every: 2 });
+    p.line(-14, -7, 14, 7, C.muted, { w: 1.4, dash: [6, 5], alpha: 0.85 });
+    p.arrow(0, 0, 2, 1, C.v, { w: 2, alpha: 0.75 });
+    sideLabel(p, 'v', [0, 0], [2, 1], C.v, 1, 0.6);
+    var kx = 2 * k, ky = k;
+    p.arrow(0, 0, kx, ky, C.res, { w: 3.4 });
+    if (Math.abs(k) > 0.3) sideLabel(p, 'kv', [0, 0], [kx, ky], C.res, -1, 0.65);
+    p.dot(0, 0, 4, C.ink);
+    $('eKOut').textContent = fmt(k, 1);
+    $('eKV').textContent = fmt(k, 1) + ' × (2, 1) = ' + pair(kx, ky);
+    var r5 = Math.sqrt(5);
+    $('eLen').textContent = '|' + fmt(k, 1) + '| × ' + fmt(r5) + ' = ' + fmt(Math.abs(k) * r5);
+    var dir, msg, cls = 'status';
+    if (k === 0){ dir = 'none'; msg = '<strong>Collapsed to the zero vector.</strong> Scaling by 0 wipes out size and direction.'; }
+    else if (k < 0){ dir = 'opposite to v'; msg = '<strong>Flipped through the origin</strong> and scaled by ' + fmt(-k, 1) + '. Still on the dashed line.'; cls = 'status on'; }
+    else if (k === 1){ dir = 'same as v'; msg = '<strong>Unchanged.</strong> Scaling by 1 does nothing.'; cls = 'status on'; }
+    else if (k < 1){ dir = 'same as v'; msg = '<strong>Shrunk</strong> to ' + fmt(k, 1) + ' of its length. Still on the dashed line.'; cls = 'status on'; }
+    else { dir = 'same as v'; msg = '<strong>Stretched</strong> to ' + fmt(k, 1) + ' times its length. Still on the dashed line.'; cls = 'status on'; }
+    $('eDir').textContent = dir; var st = $('eStatus'); st.className = cls; st.innerHTML = msg;
+  }
+  $('eK').addEventListener('input', function(){ k = Math.round(+this.value * 10) / 10; draw(); });
+  document.querySelectorAll('#plate-2-2 [data-k]').forEach(function(b){
+    b.addEventListener('click', function(){ k = +b.dataset.k; $('eK').value = k; draw(); });
+  });
+  watch(p.cv, draw); draw();
+})();
+
+/* ========== PLATE F: recipe / basis ========== */
+(function(){
+  var p = new Plane($('fCv'), { x0: -6.5, x1: 6.5, y0: -6.5, y1: 6.5 });
+  var B = {
+    ij: { e1: [1, 0], e2: [0, 1], n1: 'i', n2: 'j' },
+    uw: { e1: [2, 1], e2: [-1, 1], n1: 'u', n2: 'w' }
+  };
+  var mode = 'ij', a = 1, b = 1, T = [3, 3];
+  function draw(){
+    var S = B[mode], e1 = S.e1, e2 = S.e2;
+    p.fit();
+    if (mode === 'uw'){
+      var c = p.ctx; c.save(); c.strokeStyle = C.tgrid; c.lineWidth = 1; c.beginPath();
+      for (var m = -10; m <= 10; m++){
+        c.moveTo(p.X(m * e1[0] - 20 * e2[0]), p.Y(m * e1[1] - 20 * e2[1])); c.lineTo(p.X(m * e1[0] + 20 * e2[0]), p.Y(m * e1[1] + 20 * e2[1]));
+        c.moveTo(p.X(m * e2[0] - 20 * e1[0]), p.Y(m * e2[1] - 20 * e1[1])); c.lineTo(p.X(m * e2[0] + 20 * e1[0]), p.Y(m * e2[1] + 20 * e1[1]));
+      }
+      c.stroke(); c.restore();
+      var cx = p.ctx; cx.save(); cx.strokeStyle = C.muted; cx.globalAlpha = 0.5; cx.lineWidth = 1; cx.beginPath();
+      cx.moveTo(0, p.Y(0)); cx.lineTo(p.W, p.Y(0)); cx.moveTo(p.X(0), 0); cx.lineTo(p.X(0), p.H); cx.stroke(); cx.restore();
+    } else {
+      p.grid({ every: 2 });
+    }
+    var on = Math.abs(a * e1[0] + b * e2[0] - T[0]) < 1e-9 && Math.abs(a * e1[1] + b * e2[1] - T[1]) < 1e-9;
+    p.dot(T[0], T[1], 11, C.res, { ring: true, fill: on ? C['res-soft'] : 'rgba(0,0,0,0)', lw: 2 });
+    if (!on) p.text('target', T[0], T[1], C.res, { dx: 16, align: 'left' });
+    var Ax = a * e1[0], Ay = a * e1[1], Rx = Ax + b * e2[0], Ry = Ay + b * e2[1];
+    p.arrow(0, 0, e1[0], e1[1], C.v, { w: 4.5, alpha: 0.35, head: 14 });
+    p.arrow(0, 0, e2[0], e2[1], C.av, { w: 4.5, alpha: 0.35, head: 14 });
+    p.text(S.n1, e1[0], e1[1], C.v, { font: VFONT, dx: 4, dy: 14 });
+    p.text(S.n2, e2[0], e2[1], C.av, { font: VFONT, dx: -12, dy: -4 });
+    p.arrow(0, 0, Ax, Ay, C.v, { w: 2.6 });
+    p.arrow(Ax, Ay, Rx, Ry, C.av, { w: 2.6 });
+    p.arrow(0, 0, Rx, Ry, C.res, { w: 3.4, alpha: 0.95 });
+    p.dot(0, 0, 4, C.ink);
+    $('fAOut').textContent = fmt(a); $('fBOut').textContent = fmt(b);
+    $('fNameA').textContent = S.n1; $('fNameB').textContent = S.n2;
+    $('fExpr').textContent = fmt(a) + S.n1 + ' + ' + fmt(b) + S.n2 + ' = ' + fmt(a) + '·' + pair(e1[0], e1[1]) + ' + ' + fmt(b) + '·' + pair(e2[0], e2[1]) + ' = ' + pair(Rx, Ry);
+    var st = $('fStatus');
+    if (on){
+      st.className = 'status on';
+      st.innerHTML = mode === 'ij'
+        ? '<strong>On target.</strong> With i and j the amounts are just the components: 3i + 3j. Now switch to u and w.'
+        : '<strong>On target.</strong> With u and w the recipe is ' + fmt(a) + 'u + ' + fmt(b) + 'w. Same arrow as 3i + 3j, different amounts.';
+    } else {
+      st.className = 'status';
+      st.innerHTML = 'You are at <strong>' + pair(Rx, Ry) + '</strong>. The ring is at (3, 3).';
+    }
+  }
+  function setMode(m){
+    mode = m;
+    $('fIJ').setAttribute('aria-pressed', String(m === 'ij'));
+    $('fUW').setAttribute('aria-pressed', String(m === 'uw'));
+    draw();
+  }
+  $('fIJ').addEventListener('click', function(){ setMode('ij'); });
+  $('fUW').addEventListener('click', function(){ setMode('uw'); });
+  $('fA').addEventListener('input', function(){ a = +this.value; draw(); });
+  $('fB').addEventListener('input', function(){ b = +this.value; draw(); });
+  watch(p.cv, draw); draw();
+})();
+
+});
+</script>
+</body>
+</html>

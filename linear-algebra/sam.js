@@ -8,14 +8,8 @@
 // page 01: vec. A vector is a size and a direction, written as its two components.
 function vec(x, y){ return [x, y]; }
 
-// page 01: add. One move, then the other: add the easts, add the norths.
-function add(u, v){ return [u[0] + v[0], u[1] + v[1]]; }
-
-// page 01: sub. u minus v is the move from the tip of v to the tip of u.
+// page 01: sub. Tip minus tail: u minus v is the move from the tip of v to the tip of u.
 function sub(u, v){ return [u[0] - v[0], u[1] - v[1]]; }
-
-// page 01: scale. Multiply each component by k: same line, new length.
-function scale(k, v){ return [k * v[0], k * v[1]]; }
 
 // page 01: len. Pythagoras turns components into a length.
 function len(v){ return Math.hypot(v[0], v[1]); }
@@ -23,15 +17,21 @@ function len(v){ return Math.hypot(v[0], v[1]); }
 // page 01: bearing. Degrees clockwise from north, the way a ship's officer reads direction.
 function bearing(v){ return ((90 - Math.atan2(v[1], v[0]) * 180 / Math.PI) % 360 + 360) % 360; }
 
-// page 02: combine. A recipe: a copies of u plus b copies of v. The span of u and v
+// page 02: add. One move, then the other: add the easts, add the norths.
+function add(u, v){ return [u[0] + v[0], u[1] + v[1]]; }
+
+// page 02: scale. Multiply each component by k: same line, new length.
+function scale(k, v){ return [k * v[0], k * v[1]]; }
+
+// page 03: combine. A recipe: a copies of u plus b copies of v. The span of u and v
 // is every point this can return, for every pair of numbers a and b.
 function combine(a, u, b, v){ return add(scale(a, u), scale(b, v)); }
 
-// page 03: zeroRecipe. Amounts, one per arrow in the list and not all zero, whose recipe
+// page 04: zeroRecipe. Amounts, one per arrow in the list and not all zero, whose recipe
 // lands on the origin; or null when only the all-zero recipe does. Arrows in the plane.
 // It looks in three places, in order: a zero arrow; two arrows on one line (one is a
 // multiple of the other); and, with every pair on different lines, the third arrow, which
-// the first two reach by page 2's elimination (every recipe divides by the number d).
+// the first two reach by page 3's elimination (every recipe divides by the number d).
 function zeroRecipe(list){
   var eps = 1e-9, n = list.length, out = list.map(function(){ return 0; });
   for (var i = 0; i < n; i++) if (len(list[i]) < eps){ out[i] = 1; return out; }
@@ -48,18 +48,18 @@ function zeroRecipe(list){
   out[2] = -1; return out;
 }
 
-// page 03: independent. The definition, as code: only the zero recipe makes zero.
+// page 04: independent. The definition, as code: only the zero recipe makes zero.
 function independent(list){ return zeroRecipe(list) === null; }
 
-// page 06: apply. A matrix moves a vector: x copies of the first column plus y copies of the second.
-// (Used early by page 17, which comes before page 06 is written; page 06 introduces it properly.)
+// page 07: apply. A matrix moves a vector: x copies of the first column plus y copies of the second.
+// (Used early by page 18, which comes before page 07 is written; page 07 introduces it properly.)
 function apply(A, v){ return [A[0] * v[0] + A[1] * v[1], A[2] * v[0] + A[3] * v[1]]; }
 
-// page 09: det. How much the matrix scales area: (top-left)(bottom-right) minus (top-right)(bottom-left).
-// (Used early by page 17; page 09 introduces it properly.)
+// page 10: det. How much the matrix scales area: (top-left)(bottom-right) minus (top-right)(bottom-left).
+// (Used early by page 18; page 10 introduces it properly.)
 function det(A){ return A[0] * A[3] - A[1] * A[2]; }
 
-// page 17: eigen. The directions a matrix only stretches, from det(A - λI) = 0.
+// page 18: eigen. The directions a matrix only stretches, from det(A - λI) = 0.
 // Returns the trace, determinant, discriminant, a kind ('two', 'one', 'scalar', 'complex')
 // and the eigenvalue and unit direction of each eigenvector it finds.
 function eigen(A){

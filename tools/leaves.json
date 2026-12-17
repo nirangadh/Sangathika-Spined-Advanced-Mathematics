@@ -52,7 +52,7 @@
     "dial",
     "fifteen"
    ],
-   "teacher": "Four parts. Part I builds with vectors (span, independence, basis, dot product) so that Part II can read a matrix as a machine described by its columns. Part II runs machine, product, composition, determinant, systems, inverse, elimination, and the four subspaces, in the order need before tool: systems are asked before the inverse answers them. Part III brings length and angle back for projection, least squares and orthonormal bases. Part IV reads the machine on its own axes and ends with SVD, where the shear that defeated eigenvectors gives in. Two house matrices, S and the shear H, recur from lesson 6 to lesson 20.",
+   "teacher": "Four parts. Part I builds with vectors (linear combinations, span, independence, basis, dot product) so that Part II can read a matrix as a machine described by its columns. Part II runs machine, product, composition, determinant, systems, inverse, elimination, and the four subspaces, in the order need before tool: systems are asked before the inverse answers them. Part III brings length and angle back for projection, least squares and orthonormal bases. Part IV reads the machine on its own axes and ends with SVD, where the shear that defeated eigenvectors gives in. Two house matrices, S and the shear H, recur from lesson 7 to lesson 21.",
    "pages": [
     {
      "number": 1,
@@ -77,27 +77,15 @@
       {
        "k": 4,
        "name": "One arrow, both descriptions"
-      },
-      {
-       "k": 5,
-       "name": "3 + 4 is not always 7"
-      },
-      {
-       "k": 6,
-       "name": "The scaling slider"
-      },
-      {
-       "k": 7,
-       "name": "Reach the ring"
       }
      ],
      "levels": [
       "Seed",
       "Branch"
      ],
-     "forward": "v = (3, 4) and the 3-4-5 triangle",
+     "forward": "v = (3, 4), its length 5 and its bearing 037°",
      "seo_title": "Vectors: size and direction, explained visually",
-     "description": "A vector is a size and a direction given together. Drag arrows, add and scale them, and predict where they land.",
+     "description": "A vector is a size and a direction given together. Sort eight quantities, slide an arrow across the grid, and read it in two languages.",
      "idea": "A vector is a size and a direction given together.",
      "prerequisites": [],
      "teaches": [
@@ -108,6 +96,44 @@
     },
     {
      "number": 2,
+     "title": "Adding and scaling vectors",
+     "standard_term": "linear combinations",
+     "slug": "linear-combinations",
+     "status": "built",
+     "brief": "A <b>linear combination</b> scales some vectors and adds the results.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "3 + 4 is not always 7"
+      },
+      {
+       "k": 2,
+       "name": "The scaling slider"
+      },
+      {
+       "k": 3,
+       "name": "Reach the ring"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch"
+     ],
+     "forward": "tip to tail, the amount k, and the ingredient w = (−1, 1)",
+     "seo_title": "Linear combinations: adding and scaling vectors",
+     "description": "A linear combination scales some vectors and adds the results. Turn one arrow against another, then mix two ingredients to reach a target.",
+     "idea": "A linear combination scales some vectors and adds the results.",
+     "prerequisites": [
+      1
+     ],
+     "teaches": [
+      "linear combination"
+     ],
+     "card": "#dCv",
+     "published": "2026-12-17"
+    },
+    {
+     "number": 3,
      "title": "Span",
      "standard_term": "span",
      "slug": "span",
@@ -140,7 +166,8 @@
      "description": "The span of some vectors is every point you can reach by adding and scaling them. Paint it with two sliders, then predict what it covers.",
      "idea": "The span of some vectors is every point you can reach by adding and scaling them.",
      "prerequisites": [
-      1
+      1,
+      2
      ],
      "teaches": [
       "span"
@@ -149,7 +176,7 @@
      "published": "2026-11-01"
     },
     {
-     "number": 3,
+     "number": 4,
      "title": "Linear independence",
      "standard_term": "linear independence",
      "slug": "linear-independence",
@@ -178,8 +205,8 @@
      "description": "Vectors are linearly independent when none can be built by adding and scaling the others. Drop an arrow, then test any three.",
      "idea": "Vectors are linearly independent when none of them can be built by adding and scaling the others.",
      "prerequisites": [
-      1,
-      2
+      2,
+      3
      ],
      "teaches": [
       "linearly independent",
@@ -189,12 +216,12 @@
      "published": "2026-12-17"
     },
     {
-     "number": 4,
+     "number": 5,
      "title": "Basis and coordinates",
      "standard_term": "basis and coordinates",
      "slug": "basis-and-coordinates",
      "status": "planned",
-     "brief": "A <b>basis</b> is the smallest set of arrows that reaches everything.",
+     "brief": "A <b>basis</b> is the smallest set of vectors that can build every other vector.",
      "demos": [
       {
        "k": 1,
@@ -212,12 +239,12 @@
      "forward": "same object, different numbers"
     },
     {
-     "number": 5,
+     "number": 6,
      "title": "Dot product",
      "standard_term": "dot product",
      "slug": "dot-product",
      "status": "planned",
-     "brief": "The <b>dot product</b> is one number that says how much two arrows agree.",
+     "brief": "The <b>dot product</b> is one number that says how much two vectors point the same way.",
      "demos": [
       {
        "k": 1,
@@ -236,12 +263,12 @@
      "forward": "perpendicular means dot product zero"
     },
     {
-     "number": 6,
+     "number": 7,
      "title": "Matrices as machines",
      "standard_term": "linear transformations",
      "slug": "linear-transformations",
      "status": "planned",
-     "brief": "A <b>matrix</b> is a machine that moves every arrow and keeps the grid straight.",
+     "brief": "A <b>matrix</b> moves every vector at once, and keeps the grid lines straight and evenly spaced.",
      "demos": [
       {
        "k": 1,
@@ -260,12 +287,12 @@
      "forward": "the house matrices S and H"
     },
     {
-     "number": 7,
+     "number": 8,
      "title": "Matrix times vector",
      "standard_term": "matrix-vector multiplication",
      "slug": "matrix-vector-multiplication",
      "status": "planned",
-     "brief": "Ax can be read as a recipe of columns or as dot products with rows.",
+     "brief": "Ax can be read as a combination of columns or as dot products with rows.",
      "demos": [
       {
        "k": 1,
@@ -279,12 +306,12 @@
      "forward": "the transpose, lightly, with a promise"
     },
     {
-     "number": 8,
+     "number": 9,
      "title": "Composition",
      "standard_term": "matrix multiplication",
      "slug": "matrix-multiplication",
      "status": "planned",
-     "brief": "Two machines one after another make one machine, and the order matters.",
+     "brief": "Two matrices applied one after another make one matrix, and the order matters.",
      "demos": [
       {
        "k": 1,
@@ -303,12 +330,12 @@
      "forward": "matrix multiplication, derived not memorised"
     },
     {
-     "number": 9,
+     "number": 10,
      "title": "Determinant",
      "standard_term": "determinant",
      "slug": "determinant",
      "status": "planned",
-     "brief": "The <b>determinant</b> is how much the machine stretches area.",
+     "brief": "The <b>determinant</b> is how much a matrix stretches area.",
      "demos": [
       {
        "k": 1,
@@ -323,12 +350,12 @@
      "forward": "det = 0 collapses the plane"
     },
     {
-     "number": 10,
+     "number": 11,
      "title": "Systems Ax = b",
      "standard_term": "systems of linear equations",
      "slug": "systems-of-linear-equations",
      "status": "planned",
-     "brief": "A <b>system</b> asks which input the machine sends to b.",
+     "brief": "A <b>system</b> asks which input vector a matrix sends to b.",
      "demos": [
       {
        "k": 1,
@@ -346,12 +373,12 @@
      "forward": "one, none or infinitely many, and why"
     },
     {
-     "number": 11,
+     "number": 12,
      "title": "Inverse",
      "standard_term": "inverse matrix",
      "slug": "inverse-matrix",
      "status": "planned",
-     "brief": "The <b>inverse</b> is the machine that undoes A, when undoing is possible.",
+     "brief": "The <b>inverse</b> is the matrix that undoes A, when undoing is possible.",
      "demos": [
       {
        "k": 1,
@@ -370,7 +397,7 @@
      "forward": "a crushed plane cannot be uncrushed"
     },
     {
-     "number": 12,
+     "number": 13,
      "title": "Elimination",
      "standard_term": "Gaussian elimination",
      "slug": "gaussian-elimination",
@@ -389,12 +416,12 @@
      "forward": "pivots count what survives"
     },
     {
-     "number": 13,
+     "number": 14,
      "title": "Column space, null space, rank",
      "standard_term": "column space and null space",
      "slug": "column-space-and-null-space",
      "status": "planned",
-     "brief": "<b>Rank</b> counts what the machine reaches; the rest it crushes to zero.",
+     "brief": "<b>Rank</b> counts what a matrix can reach; everything else it sends to zero.",
      "demos": [
       {
        "k": 1,
@@ -409,7 +436,7 @@
      "forward": "eigenvectors live in a null space"
     },
     {
-     "number": 14,
+     "number": 15,
      "title": "Projection onto a subspace",
      "standard_term": "projection",
      "slug": "projection",
@@ -428,7 +455,7 @@
      "forward": "the transpose earns its meaning"
     },
     {
-     "number": 15,
+     "number": 16,
      "title": "Least squares",
      "standard_term": "least squares",
      "slug": "least-squares",
@@ -448,12 +475,12 @@
      "forward": "regression, for the Statistics leaf"
     },
     {
-     "number": 16,
+     "number": 17,
      "title": "Orthonormal bases and Gram–Schmidt",
      "standard_term": "Gram–Schmidt",
      "slug": "gram-schmidt",
      "status": "planned",
-     "brief": "<b>Orthonormal</b> arrows are perpendicular and of length 1, so coordinates become dot products.",
+     "brief": "<b>Orthonormal</b> vectors are perpendicular and of length 1, so coordinates become dot products.",
      "demos": [
       {
        "k": 1,
@@ -467,12 +494,12 @@
      "forward": "the inverse of a rotation is its transpose"
     },
     {
-     "number": 17,
+     "number": 18,
      "title": "Eigenvectors",
      "standard_term": "eigenvectors and eigenvalues",
      "slug": "eigenvectors",
      "status": "built",
-     "brief": "An <b>eigenvector</b> keeps its direction when the machine moves it.",
+     "brief": "An <b>eigenvector</b> keeps its direction when a matrix moves it.",
      "demos": [
       {
        "k": 1,
@@ -501,10 +528,10 @@
      "description": "An eigenvector is a direction that a matrix only stretches. Drag the arrow, predict where it lands, then see why.",
      "idea": "An eigenvector is a direction that a matrix only stretches.",
      "prerequisites": [
-      1,
-      6,
-      9,
-      13
+      2,
+      7,
+      10,
+      14
      ],
      "teaches": [
       "eigenvector",
@@ -514,12 +541,12 @@
      "published": "2026-11-01"
     },
     {
-     "number": 18,
+     "number": 19,
      "title": "Change of basis and diagonalisation",
      "standard_term": "diagonalisation",
      "slug": "diagonalisation",
      "status": "planned",
-     "brief": "Read the machine in its eigen-basis and it only stretches.",
+     "brief": "Read a matrix in the basis of its eigenvectors and it only stretches.",
      "demos": [
       {
        "k": 1,
@@ -534,12 +561,12 @@
      "forward": "powers of A become easy"
     },
     {
-     "number": 19,
+     "number": 20,
      "title": "Symmetric matrices",
      "standard_term": "symmetric matrices",
      "slug": "symmetric-matrices",
      "status": "planned",
-     "brief": "A <b>symmetric</b> machine stretches along perpendicular axes.",
+     "brief": "A <b>symmetric</b> matrix stretches along perpendicular axes.",
      "demos": [
       {
        "k": 1,
@@ -554,12 +581,12 @@
      "forward": "perpendicular eigenvectors"
     },
     {
-     "number": 20,
+     "number": 21,
      "title": "SVD",
      "standard_term": "singular value decomposition",
      "slug": "singular-value-decomposition",
      "status": "planned",
-     "brief": "Every machine is a rotation, a stretch and a rotation.",
+     "brief": "Every matrix is a rotation, a stretch and a rotation.",
      "demos": [
       {
        "k": 1,
@@ -581,28 +608,28 @@
    "fruit": [
     {
      "title": "Homogeneous coordinates",
-     "brief": "Translation is not a linear machine, so graphics adds one coordinate to make it one.",
-     "needs": "lesson 8"
+     "brief": "Translation is not a linear transformation, so graphics adds one coordinate to make it one.",
+     "needs": "lesson 9"
     },
     {
      "title": "Hill cipher",
      "brief": "A cipher is a matrix that can be undone mod 26.",
-     "needs": "lesson 11; Modular arithmetic leaf"
+     "needs": "lesson 12; Modular arithmetic leaf"
     },
     {
      "title": "Regression",
      "brief": "Least squares on the fifteen is a regression line.",
-     "needs": "lesson 15; Statistics leaf"
+     "needs": "lesson 16; Statistics leaf"
     },
     {
      "title": "PageRank",
      "brief": "A search ranking is the eigenvector of a web graph.",
-     "needs": "lesson 18; Graphs and Probability leaves"
+     "needs": "lesson 19; Graphs and Probability leaves"
     },
     {
      "title": "PCA",
      "brief": "The covariance matrix of the fifteen is symmetric, and its eigenvectors point along the data.",
-     "needs": "lessons 19 and 20; Statistics leaf"
+     "needs": "lessons 20 and 21; Statistics leaf"
     }
    ],
    "glossary": [
@@ -617,98 +644,103 @@
      "def": "The house word for a vector drawn from the origin. Lessons say arrow where books say vector."
     },
     {
+     "term": "linear combination",
+     "page": 2,
+     "def": "Some vectors, each multiplied by a number, then added together."
+    },
+    {
      "term": "recipe",
-     "page": 1,
-     "def": "An amount of each arrow, added together. Books call it a linear combination."
+     "page": 2,
+     "def": "The house word for a linear combination: an amount of each arrow, added together."
     },
     {
      "term": "span",
-     "page": 2,
+     "page": 3,
      "def": "Every point you can reach by adding and scaling some vectors."
     },
     {
      "term": "linearly independent",
-     "page": 3,
+     "page": 4,
      "def": "Vectors none of which can be built by adding and scaling the others; only the zero recipe makes zero."
     },
     {
      "term": "linearly dependent",
-     "page": 3,
+     "page": 4,
      "def": "Vectors where at least one can be built from the others; some zero recipe has an amount that is not zero."
     },
     {
      "term": "basis",
-     "page": 4,
+     "page": 5,
      "def": "The smallest set of arrows that reaches everything."
     },
     {
      "term": "dot product",
-     "page": 5,
+     "page": 6,
      "def": "One number that says how much two arrows agree; zero when they are perpendicular."
     },
     {
      "term": "matrix",
-     "page": 6,
+     "page": 7,
      "def": "A machine that moves every arrow and keeps the grid straight; its columns say where the basis arrows land."
     },
     {
      "term": "determinant",
-     "page": 9,
+     "page": 10,
      "def": "How much the machine stretches area; negative means a flip, zero means the plane collapses."
     },
     {
      "term": "system",
-     "page": 10,
+     "page": 11,
      "def": "The question: which input does the machine send to b?"
     },
     {
      "term": "inverse",
-     "page": 11,
+     "page": 12,
      "def": "The machine that undoes A; it exists only when the determinant is not zero."
     },
     {
      "term": "elimination",
-     "page": 12,
+     "page": 13,
      "def": "Row moves that change the equations without changing the answer."
     },
     {
      "term": "rank",
-     "page": 13,
+     "page": 14,
      "def": "The dimension of what the machine reaches."
     },
     {
      "term": "projection",
-     "page": 14,
+     "page": 15,
      "def": "The closest point in a subspace; its error is perpendicular."
     },
     {
      "term": "least squares",
-     "page": 15,
+     "page": 16,
      "def": "The nearest reachable answer when no exact one exists."
     },
     {
      "term": "orthonormal",
-     "page": 16,
+     "page": 17,
      "def": "Perpendicular arrows of length 1."
     },
     {
      "term": "eigenvector",
-     "page": 17,
+     "page": 18,
      "def": "An arrow that keeps its direction when the machine moves it."
     },
     {
      "term": "eigenvalue",
-     "page": 17,
+     "page": 18,
      "def": "The number λ that says how much a matrix stretches its eigenvector: <span class=\"vec\">Av</span> = λ<span class=\"vec\">v</span>."
     },
     {
      "term": "symmetric",
-     "page": 19,
+     "page": 20,
      "def": "A matrix equal to its transpose; it stretches along perpendicular axes."
     }
    ],
    "seo_name": "Linear algebra",
-   "target": 20,
+   "target": 21,
    "card": "leaf"
   },
   {
@@ -859,7 +891,7 @@
    "cast": [
     "towns"
    ],
-   "why": "The adjacency matrix meets Linear Algebra lesson 6, and PageRank needs a graph before it needs an eigenvector.",
+   "why": "The adjacency matrix meets Linear Algebra lesson 7, and PageRank needs a graph before it needs an eigenvector.",
    "seo_name": "Graphs",
    "card": "leaf"
   },
@@ -884,7 +916,7 @@
     "towns",
     "fifteen"
    ],
-   "why": "The two towns are a Markov chain, so this leaf and Linear Algebra lesson 18 describe one object from two sides.",
+   "why": "The two towns are a Markov chain, so this leaf and Linear Algebra lesson 19 describe one object from two sides.",
    "seo_name": "Probability",
    "card": "leaf"
   },
@@ -906,7 +938,7 @@
    "cast": [
     "fifteen"
    ],
-   "why": "Regression is the anchor Linear Algebra lesson 15 promises, and the covariance matrix is symmetric, so PCA becomes a branch off lessons 19 and 20. This leaf's hatch fixes the fifteen's values.",
+   "why": "Regression is the anchor Linear Algebra lesson 16 promises, and the covariance matrix is symmetric, so PCA becomes a branch off lessons 19 and 20. This leaf's hatch fixes the fifteen's values.",
    "seo_name": "Statistics and data",
    "card": "leaf"
   },
@@ -953,7 +985,7 @@
     "triangle",
     "fifteen"
    ],
-   "why": "The derivative is the best local linear machine, so this leaf and Linear Algebra lesson 6 are one thought at two scales.",
+   "why": "The derivative is the best local linear machine, so this leaf and Linear Algebra lesson 7 are one thought at two scales.",
    "seo_name": "Differentiation",
    "card": "leaf"
   },
