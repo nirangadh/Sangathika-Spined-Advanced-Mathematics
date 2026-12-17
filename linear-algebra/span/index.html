@@ -8,21 +8,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- sam:head -->
-<title>Span: what two arrows can reach, visually | Sangathika</title>
-<meta name="description" content="The span of some arrows is every point you can reach by adding and scaling them. Paint it with two sliders, then predict what it covers.">
+<title>Span: what two vectors can reach, visually | Sangathika</title>
+<meta name="description" content="The span of some vectors is every point you can reach by adding and scaling them. Paint it with two sliders, then predict what it covers.">
 <link rel="canonical" href="https://www.sangathika.com/linear-algebra/span/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sangathika">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Span: what two arrows can reach, visually">
-<meta property="og:description" content="The span of some arrows is every point you can reach by adding and scaling them. Paint it with two sliders, then predict what it covers.">
+<meta property="og:title" content="Span: what two vectors can reach, visually">
+<meta property="og:description" content="The span of some vectors is every point you can reach by adding and scaling them. Paint it with two sliders, then predict what it covers.">
 <meta property="og:url" content="https://www.sangathika.com/linear-algebra/span/">
 <meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-span.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The opening plate of the Span lesson">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Span","description":"The span of some arrows is every point you can reach by adding and scaling them. Paint it with two sliders, then predict what it covers.","url":"https://www.sangathika.com/linear-algebra/span/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"span","url":"https://www.sangathika.com/linear-algebra/#term-span"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":2,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-11-01","dateModified":"2026-12-17","image":"https://www.sangathika.com/assets/cards/linear-algebra-span.png","competencyRequired":[{"@type":"DefinedTerm","name":"vectors"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Span","item":"https://www.sangathika.com/linear-algebra/span/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Span","description":"The span of some vectors is every point you can reach by adding and scaling them. Paint it with two sliders, then predict what it covers.","url":"https://www.sangathika.com/linear-algebra/span/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"span","url":"https://www.sangathika.com/linear-algebra/#term-span"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":2,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-11-01","dateModified":"2026-12-17","image":"https://www.sangathika.com/assets/cards/linear-algebra-span.png","competencyRequired":[{"@type":"DefinedTerm","name":"vectors"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Span","item":"https://www.sangathika.com/linear-algebra/span/"}]}]}</script>
 <!-- /sam:head -->
 <link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
@@ -31,6 +31,7 @@
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/icon-180.png">
 <script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
 <script src="../../assets/lesson.js" defer></script>
 <script src="../../assets/plane.js" defer></script>
 <script src="../sam.js" defer></script>
@@ -44,12 +45,13 @@
 <main class="lesson">
 <header class="lhero">
   <div class="hero-text">
-    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · page 2</p>
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 2</p>
     <h1>Span</h1>
-    <p class="idea">The <strong>span</strong> of some arrows is every point you can reach by adding and scaling them.</p>
-    <p class="lede">Page 1 ended with a question. Take two arrows and allow any amount of each, forwards or backwards. Which points of the plane can you reach? Here are the two arrows: <span class="vec cv">v</span> = (3, 4), the arrow of the 3, 4, 5 triangle, and <span class="vec ca">w</span> = (−1, 1), the second ingredient from Plate 1.7. Every point you land on leaves a dot.</p>
+    <p class="idea">The <strong>span</strong> of some vectors is every point you can reach by adding and scaling them.</p>
+    <p class="lede">Take two arrows and allow any amount of each, forwards or backwards. Which points of the plane can you reach? Here are the two arrows: <span class="vec cv">v</span> = (3, 4), the arrow of the 3, 4, 5 triangle, and <span class="vec ca">w</span> = (−1, 1), the second ingredient from Plate 1.7. Every point you land on leaves a dot.</p>
     <p style="margin:0;max-width:34rem">Start with <span class="vec ca">w</span> held at zero and use <span class="vec cv">v</span> alone. Guess the shape the dots will make before you move the slider. Then release <span class="vec ca">w</span> and guess again.</p>
-    <p class="prereq">Before you start: <a href="../vectors/">page 1, vectors</a>: adding arrows tip to tail, scaling them, and building an arrow as a recipe of two ingredients.</p>
+    <p class="prereq">Before you start: <a href="../vectors/">lesson 1, vectors</a>: adding arrows tip to tail, scaling them, and building an arrow as a recipe of two ingredients.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses two house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together; books call it a linear combination.</p>
   </div>
   <figure class="hero-fig plate-anchor" id="plate-2-1">
     <p class="plate-title"><b>Plate 2.1</b> · Paint the span</p>
@@ -72,27 +74,27 @@
   </figure>
 </header>
 <!-- sam:midrib -->
-<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Page 1: Vectors" aria-label="Page 1: Vectors">01</a></li><li class="built current"><a href="../span/" title="Page 2: Span" aria-label="Page 2: Span" aria-current="page">02</a></li><li class="built"><a href="../linear-independence/" title="Page 3: Linear independence" aria-label="Page 3: Linear independence">03</a></li><li><span title="Page 4: Basis and coordinates" aria-label="Page 4: Basis and coordinates">04</span></li><li><span title="Page 5: Dot product" aria-label="Page 5: Dot product">05</span></li><li><span title="Page 6: Matrices as machines" aria-label="Page 6: Matrices as machines">06</span></li><li><span title="Page 7: Matrix times vector" aria-label="Page 7: Matrix times vector">07</span></li><li><span title="Page 8: Composition" aria-label="Page 8: Composition">08</span></li><li><span title="Page 9: Determinant" aria-label="Page 9: Determinant">09</span></li><li><span title="Page 10: Systems Ax = b" aria-label="Page 10: Systems Ax = b">10</span></li><li><span title="Page 11: Inverse" aria-label="Page 11: Inverse">11</span></li><li><span title="Page 12: Elimination" aria-label="Page 12: Elimination">12</span></li><li><span title="Page 13: Column space, null space, rank" aria-label="Page 13: Column space, null space, rank">13</span></li><li><span title="Page 14: Projection onto a subspace" aria-label="Page 14: Projection onto a subspace">14</span></li><li><span title="Page 15: Least squares" aria-label="Page 15: Least squares">15</span></li><li><span title="Page 16: Orthonormal bases and Gram–Schmidt" aria-label="Page 16: Orthonormal bases and Gram–Schmidt">16</span></li><li class="built"><a href="../eigenvectors/" title="Page 17: Eigenvectors" aria-label="Page 17: Eigenvectors">17</a></li><li><span title="Page 18: Change of basis and diagonalisation" aria-label="Page 18: Change of basis and diagonalisation">18</span></li><li><span title="Page 19: Symmetric matrices" aria-label="Page 19: Symmetric matrices">19</span></li><li><span title="Page 20: SVD" aria-label="Page 20: SVD">20</span></li></ol>
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built current"><a href="../span/" title="Lesson 2: Span" aria-label="Lesson 2: Span" aria-current="page">02</a></li><li class="built"><a href="../linear-independence/" title="Lesson 3: Linear independence" aria-label="Lesson 3: Linear independence">03</a></li><li><span title="Lesson 4: Basis and coordinates" aria-label="Lesson 4: Basis and coordinates">04</span></li><li><span title="Lesson 5: Dot product" aria-label="Lesson 5: Dot product">05</span></li><li><span title="Lesson 6: Matrices as machines" aria-label="Lesson 6: Matrices as machines">06</span></li><li><span title="Lesson 7: Matrix times vector" aria-label="Lesson 7: Matrix times vector">07</span></li><li><span title="Lesson 8: Composition" aria-label="Lesson 8: Composition">08</span></li><li><span title="Lesson 9: Determinant" aria-label="Lesson 9: Determinant">09</span></li><li><span title="Lesson 10: Systems Ax = b" aria-label="Lesson 10: Systems Ax = b">10</span></li><li><span title="Lesson 11: Inverse" aria-label="Lesson 11: Inverse">11</span></li><li><span title="Lesson 12: Elimination" aria-label="Lesson 12: Elimination">12</span></li><li><span title="Lesson 13: Column space, null space, rank" aria-label="Lesson 13: Column space, null space, rank">13</span></li><li><span title="Lesson 14: Projection onto a subspace" aria-label="Lesson 14: Projection onto a subspace">14</span></li><li><span title="Lesson 15: Least squares" aria-label="Lesson 15: Least squares">15</span></li><li><span title="Lesson 16: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 16: Orthonormal bases and Gram–Schmidt">16</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 17: Eigenvectors" aria-label="Lesson 17: Eigenvectors">17</a></li><li><span title="Lesson 18: Change of basis and diagonalisation" aria-label="Lesson 18: Change of basis and diagonalisation">18</span></li><li><span title="Lesson 19: Symmetric matrices" aria-label="Lesson 19: Symmetric matrices">19</span></li><li><span title="Lesson 20: SVD" aria-label="Lesson 20: SVD">20</span></li></ol>
 <!-- /sam:midrib -->
 
 <section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
-  <p class="eyebrow">Warm-up · <b>from page 1, vectors</b></p>
+  <p class="eyebrow">Warm-up · <b>from lesson 1, vectors</b></p>
   <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
   <div class="quiz">
-<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>What is (3, 4) + (−1, 1)?</p><div class="opts"><button class="opt" type="button">(4, 3)</button><button class="opt" type="button" data-correct>(2, 5)</button><button class="opt" type="button">(−3, 4)</button><button class="opt" type="button">(2, 3)</button></div><p class="fb" hidden aria-live="polite">Add the easts and add the norths: (3 − 1, 4 + 1) = (2, 5). Drawn tip to tail, that is one move of <span class="vec">v</span> and then one move of <span class="vec">w</span>, as in <a href="../vectors/#plate-1-5">Plate 1.5 on page 1, vectors</a>. This page uses exactly these two arrows.</p></div>
-<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Which arrow is −2(−1, 1)?</p><div class="opts"><button class="opt" type="button" data-correct>(2, −2)</button><button class="opt" type="button">(−2, 2)</button><button class="opt" type="button">(−2, −2)</button><button class="opt" type="button">(1, −1)</button></div><p class="fb" hidden aria-live="polite">Multiply each component by −2: (2, −2). The arrow is twice as long and points the opposite way, on the same line, as in <a href="../vectors/#plate-1-6">Plate 1.6 on page 1, vectors</a>. A negative amount means walking an arrow backwards. You will need that today.</p></div>
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>What is (3, 4) + (−1, 1)?</p><div class="opts"><button class="opt" type="button">(4, 3)</button><button class="opt" type="button" data-correct>(2, 5)</button><button class="opt" type="button">(−3, 4)</button><button class="opt" type="button">(2, 3)</button></div><p class="fb" hidden aria-live="polite">Add the easts and add the norths: (3 − 1, 4 + 1) = (2, 5). Drawn tip to tail, that is one move of <span class="vec">v</span> and then one move of <span class="vec">w</span>, as in <a href="../vectors/#plate-1-5">Plate 1.5 on lesson 1, vectors</a>. This page uses exactly these two arrows.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Which arrow is −2(−1, 1)?</p><div class="opts"><button class="opt" type="button" data-correct>(2, −2)</button><button class="opt" type="button">(−2, 2)</button><button class="opt" type="button">(−2, −2)</button><button class="opt" type="button">(1, −1)</button></div><p class="fb" hidden aria-live="polite">Multiply each component by −2: (2, −2). The arrow is twice as long and points the opposite way, on the same line, as in <a href="../vectors/#plate-1-6">Plate 1.6 on lesson 1, vectors</a>. A negative amount means walking an arrow backwards. You will need that today.</p></div>
   </div>
   <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
 </section>
 
-<nav aria-label="Page layers">
+<nav aria-label="Lesson layers">
   <ul class="route">
-    <li><a href="#l1"><span>1</span>What two arrows reach</a></li>
+    <li><a href="#l1"><span>1</span>What two arrows can reach</a></li>
     <li><a href="#l2"><span>2</span>Span, written down</a></li>
-    <li><a href="#l3"><span>3</span>Street plans</a></li>
-    <li><a href="#l4"><span>4</span>Solve for the recipe</a></li>
-    <li><a href="#l5"><span>5</span>Point, line or plane</a></li>
     <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: where span shows up</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: solve for the recipe</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: point, line or plane</a></li>
     <li><a href="#challenges"><span>↗</span>Challenges</a></li>
   </ul>
 </nav>
@@ -105,7 +107,7 @@
   </div>
   <div class="prose">
     <p>With <span class="vec ca">w</span> held at zero, every dot in Plate 2.1 falls on one straight line through the origin. That is all one arrow can do: scaling never knocks an arrow off its own line. Release <span class="vec ca">w</span> and the dots leave the line. Press "Paint for me" and they cover the whole picture. No point of the plane is out of reach.</p>
-    <p>The set of every point you can reach this way is the <strong>span</strong> of the arrows, written span{<span class="vec">v</span>, <span class="vec">w</span>}. Books also call it the linear span, or the set of all linear combinations. A linear combination is the name page 1 gave to a recipe such as 2<span class="vec">v</span> − 3<span class="vec">w</span>.</p>
+    <p>The set of every point you can reach this way is the <strong>span</strong> of the arrows, written span{<span class="vec">v</span>, <span class="vec">w</span>}. Books also call it the linear span, or the set of all linear combinations. A linear combination is the name lesson 1 gave to a recipe such as 2<span class="vec">v</span> − 3<span class="vec">w</span>.</p>
   </div>
 
   <div class="sub" style="padding-top:0">
@@ -167,6 +169,12 @@
   <div class="prose">
     <p>Every ring has a recipe, and none of the four needs more than a few whole steps. The ring at (−2, −5) walks backwards along both arrows. The ring at (5, 2) goes forwards along <span class="vec cv">v</span> and backwards along <span class="vec ca">w</span>. A point does not have to lie between the arrows to be in their span.</p>
   </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>What is the span of <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1)?</p><div class="opts"><button class="opt" type="button">The two arrows themselves</button><button class="opt" type="button">The wedge between the two arrows</button><button class="opt" type="button" data-correct>The whole plane</button><button class="opt" type="button">The line through their tips</button></div><p class="fb" hidden aria-live="polite">The arrows are only the ingredients. With negative amounts allowed, their recipes reach every point, as the painted dots in Plate 2.1 show. Layer 4 proves it with formulas.</p></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ LAYER 2 ============ -->
@@ -192,7 +200,7 @@
   </div>
 
   <div class="incode">
-    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains one function on this page, <code>combine</code>, built from page 1's <code>add</code> and <code>scale</code>. Every point of the span is one call of it:</p>
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains one function on this page, <code>combine</code>, built from lesson 1's <code>add</code> and <code>scale</code>. Every point of the span is one call of it:</p>
 <pre><code>combine(1, vec(3, 4), -2, vec(-1, 1))     // [5, 2]: forwards along v, backwards along w
 combine(-1, vec(3, 4), -1, vec(-1, 1))    // [-2, -5]: backwards along both
 combine(2, vec(3, 4), 4, vec(-1.5, -2))   // [0, 0]: two arrows that cancel out</code></pre>
@@ -239,14 +247,39 @@ combine(2, vec(3, 4), 4, vec(-1.5, -2))   // [0, 0]: two arrows that cancel out<
       </div>
     </div>
   </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>What is the span of the single arrow (2, 1)?</p><div class="opts"><button class="opt" type="button">The arrow from the origin to (2, 1)</button><button class="opt" type="button">The half line that starts at the origin and passes through (2, 1)</button><button class="opt" type="button" data-correct>The whole line through the origin and (2, 1)</button><button class="opt" type="button">The whole plane</button></div><p class="fb" hidden aria-live="polite">Every amount is allowed, so the line runs on in both directions: large amounts go far out, and negative amounts go out the other way. One arrow spans a whole line, never the plane.</p></div>
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Which point is in the span of every set of arrows, whatever they are?</p><div class="opts"><button class="opt" type="button" data-correct>The origin (0, 0)</button><button class="opt" type="button">The point (1, 1)</button><button class="opt" type="button">The tip of the first arrow</button><button class="opt" type="button">No point is in every span</button></div><p class="fb" hidden aria-live="polite">Take every amount to be zero. That recipe always lands on the origin, so every span passes through it. A span never sits off to one side of the origin.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>What is the span of (2, 1) and (−4, −2)?</p><div class="opts"><button class="opt" type="button">The whole plane, because there are two arrows</button><button class="opt" type="button" data-correct>A line through the origin</button><button class="opt" type="button">Two different lines</button><button class="opt" type="button">The single point (0, 0)</button></div><p class="fb" hidden aria-live="polite">(−4, −2) is −2 times (2, 1), so it lies on the same line. Every recipe stays on that line, as the dots did in Plate 2.3. Two arrows fill the plane only when they point along different lines.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The other two sit in Layers 4 and 5.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: where the idea is used, how to compute it, and a plate to explore. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Two challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
 </section>
 
 <!-- ============ LAYER 3 ============ -->
-<section class="layer" aria-labelledby="l3">
+<section class="layer depth" aria-labelledby="l3">
   <div class="layer-head">
-    <p class="eyebrow">Layer 3 · <b>Application</b></p>
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
     <h2 id="l3">Where span shows up: what your moves can reach</h2>
   </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Where span shows up: a town with two kinds of street, and the coast road.</span><span class="mins">about 2 minutes</span></summary>
+    <div class="deeper-body">
   <div class="prose">
     <p>Span is the plain answer to a practical question: given the moves you are allowed, where can you get to? Two street plans show the two answers you met in Plates 2.2 and 2.3.</p>
   </div>
@@ -265,16 +298,21 @@ combine(2, vec(3, 4), 4, vec(-1.5, -2))   // [0, 0]: two arrows that cancel out<
   </div>
   <div class="prose">
     <p>The same question appears wherever something moves by combining a few fixed moves. A crane that runs on two rails, a robot arm with two sliding joints, and a game character that can only step along two directions each reach exactly the span of their moves. An engineer who wants a machine to reach every point of a flat table needs two moves that point along different lines. A second motor that pushes along the same line as the first is wasted money.</p>
-    <p>In three dimensions the same question has a new answer. Two arrows that point along different lines span a flat sheet through the origin, like a sheet of paper held at an angle in a room, and not the whole of space. Page 4, basis and coordinates, lifts the picture into three dimensions.</p>
+    <p>In three dimensions the same question has a new answer. Two arrows that point along different lines span a flat sheet through the origin, like a sheet of paper held at an angle in a room, and not the whole of space. Lesson 4, basis and coordinates, lifts the picture into three dimensions.</p>
   </div>
+    </div>
+  </details>
 </section>
 
 <!-- ============ LAYER 4 ============ -->
-<section class="layer" aria-labelledby="l4">
+<section class="layer depth" aria-labelledby="l4">
   <div class="layer-head">
-    <p class="eyebrow">Layer 4 · <b>Specifics</b></p>
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
     <h2 id="l4">Is a point in the span? Solve for the recipe</h2>
   </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">How to decide whether a point is in the span: solve for the recipe.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
   <div class="prose">
     <p>The sliders find recipes by trial. Algebra finds them directly. For a point (<span class="m">x</span>, <span class="m">y</span>) to be in the span of <span class="vec cv">v</span> = (3, 4) and <span class="vec ca">w</span> = (−1, 1), there must be amounts <span class="m">a</span> and <span class="m">b</span> with <span class="m">a</span>(3, 4) + <span class="m">b</span>(−1, 1) = (<span class="m">x</span>, <span class="m">y</span>). Compare the two components and you have two equations.</p>
   </div>
@@ -300,17 +338,28 @@ combine(2, vec(3, 4), 4, vec(-1.5, -2))   // [0, 0]: two arrows that cancel out<
   </div>
   <div class="prose">
     <p>The two formulas give an answer for every point (<span class="m">x</span>, <span class="m">y</span>), whatever its values. That is the algebra's way of saying the span is the whole plane. The answers need not be whole numbers: the point (1, 2) needs <span class="m">a</span> = 3/7 and <span class="m">b</span> = 2/7.</p>
-    <p>Notice the 7 that every recipe divides by. It comes from <span class="vec">v</span> and <span class="vec">w</span> alone: 3 × 1 − (−1) × 4 = 7. Page 9, the determinant, shows what that 7 measures in the picture.</p>
+    <p>Notice the 7 that every recipe divides by. It comes from <span class="vec">v</span> and <span class="vec">w</span> alone: 3 × 1 − (−1) × 4 = 7. Lesson 9, the determinant, shows what that 7 measures in the picture.</p>
     <p>Now try the same steps with <span class="vec cv">v</span> and the partner <span class="vec ca">p</span> = (−1.5, −2). The equations are 3<span class="m">a</span> − 1.5<span class="m">b</span> = <span class="m">x</span> and 4<span class="m">a</span> − 2<span class="m">b</span> = <span class="m">y</span>. Multiply the first by 4/3 and it becomes 4<span class="m">a</span> − 2<span class="m">b</span> = 4<span class="m">x</span>/3. Its left side is exactly the left side of the second equation, so a recipe exists only when <span class="m">y</span> = 4<span class="m">x</span>/3: only for points on the line through <span class="vec">v</span>. For the ring at (−2, −5), 4<span class="m">x</span>/3 = −8/3, which is not −5. The equations contradict each other, and no recipe exists. The number that was 7 for <span class="vec">v</span> and <span class="vec">w</span> is 3 × (−2) − (−1.5) × 4 = 0 here: there is nothing to divide by.</p>
   </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Which recipe of <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1) lands on (4, 3)?</p><div class="opts"><button class="opt" type="button" data-correct><span class="vec">v</span> − <span class="vec">w</span></button><button class="opt" type="button"><span class="vec">v</span> + <span class="vec">w</span></button><button class="opt" type="button">2<span class="vec">v</span> − <span class="vec">w</span></button><button class="opt" type="button"><span class="vec">w</span> − <span class="vec">v</span></button></div><p class="fb" hidden aria-live="polite">(3, 4) − (−1, 1) = (3 + 1, 4 − 1) = (4, 3). The formulas of Layer 4 agree: <span class="m">a</span> = (4 + 3) ÷ 7 = 1 and <span class="m">b</span> = (9 − 16) ÷ 7 = −1.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
 </section>
 
 <!-- ============ LAYER 5 ============ -->
-<section class="layer" aria-labelledby="l5">
+<section class="layer depth" aria-labelledby="l5">
   <div class="layer-head">
-    <p class="eyebrow">Layer 5 · <b>Exploration</b></p>
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
     <h2 id="l5">Point, line or plane</h2>
   </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Drag both arrows and watch the span become a point, a line or the plane.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
   <div class="prose">
     <p>Now you choose the arrows. Drag the tips of <span class="vec cv">v</span> and <span class="vec ca">w</span> anywhere. The shading shows their span, and the faint slanted grid shows the whole-number recipes. Try to make the span a line, and then a single point. How many different shapes can the span of two arrows in the plane take?</p>
   </div>
@@ -342,24 +391,17 @@ combine(2, vec(3, 4), 4, vec(-1.5, -2))   // [0, 0]: two arrows that cancel out<
       </div>
     </div>
   </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>A learner says (1, 2) is not in the span of <span class="vec">v</span> and <span class="vec">w</span>, because no recipe with whole-number amounts lands on it. Is the learner right?</p><div class="opts"><button class="opt" type="button">Yes: the amounts in a recipe must be whole numbers</button><button class="opt" type="button" data-correct>No: the amounts can be fractions, and 3/7 of <span class="vec">v</span> plus 2/7 of <span class="vec">w</span> lands exactly on (1, 2)</button><button class="opt" type="button">Yes: (1, 2) is too close to <span class="vec">v</span> to reach</button></div><p class="fb" hidden aria-live="polite">The amounts can be any numbers. (3/7)(3, 4) + (2/7)(−1, 1) = (9/7 − 2/7, 12/7 + 2/7) = (1, 2). The faint grid in Plate 2.4 shows only the whole-number recipes; the span also fills every gap between its lines.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
   <p class="oneline">The span of some arrows is everything their recipes can reach. In the plane it is always one of three shapes: the origin alone, a line through the origin, or the whole plane.</p>
 </section>
 
-<section class="layer" id="check" aria-labelledby="check-h" data-group data-labels="Correct.|Not this one.">
-  <div class="layer-head">
-    <p class="eyebrow">Retrieval · <b>Check yourself</b></p>
-    <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
-    <p class="score" data-score data-empty="Answer each one; the explanation appears after your choice."></p>
-  </div>
-  <div class="quiz">
-<div class="q"><span class="qnum">QUESTION 1 OF 6</span><p>What is the span of <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1)?</p><div class="opts"><button class="opt" type="button">The two arrows themselves</button><button class="opt" type="button">The wedge between the two arrows</button><button class="opt" type="button" data-correct>The whole plane</button><button class="opt" type="button">The line through their tips</button></div><p class="fb" hidden aria-live="polite">The arrows are only the ingredients. With negative amounts allowed, their recipes reach every point, as the painted dots in Plate 2.1 and the formulas in Layer 4 both show.</p></div>
-<div class="q"><span class="qnum">QUESTION 2 OF 6</span><p>What is the span of the single arrow (2, 1)?</p><div class="opts"><button class="opt" type="button">The arrow from the origin to (2, 1)</button><button class="opt" type="button">The half line that starts at the origin and passes through (2, 1)</button><button class="opt" type="button" data-correct>The whole line through the origin and (2, 1)</button><button class="opt" type="button">The whole plane</button></div><p class="fb" hidden aria-live="polite">Every amount is allowed, so the line runs on in both directions: large amounts go far out, and negative amounts go out the other way. One arrow spans a whole line, never the plane.</p></div>
-<div class="q"><span class="qnum">QUESTION 3 OF 6</span><p>Which point is in the span of every set of arrows, whatever they are?</p><div class="opts"><button class="opt" type="button" data-correct>The origin (0, 0)</button><button class="opt" type="button">The point (1, 1)</button><button class="opt" type="button">The tip of the first arrow</button><button class="opt" type="button">No point is in every span</button></div><p class="fb" hidden aria-live="polite">Take every amount to be zero. That recipe always lands on the origin, so every span passes through it. A span never sits off to one side of the origin.</p></div>
-<div class="q"><span class="qnum">QUESTION 4 OF 6</span><p>What is the span of (2, 1) and (−4, −2)?</p><div class="opts"><button class="opt" type="button">The whole plane, because there are two arrows</button><button class="opt" type="button" data-correct>A line through the origin</button><button class="opt" type="button">Two different lines</button><button class="opt" type="button">The single point (0, 0)</button></div><p class="fb" hidden aria-live="polite">(−4, −2) is −2 times (2, 1), so it lies on the same line. Every recipe stays on that line, as the dots did in Plate 2.3. Two arrows fill the plane only when they point along different lines.</p></div>
-<div class="q"><span class="qnum">QUESTION 5 OF 6</span><p>Which recipe of <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1) lands on (4, 3)?</p><div class="opts"><button class="opt" type="button" data-correct><span class="vec">v</span> − <span class="vec">w</span></button><button class="opt" type="button"><span class="vec">v</span> + <span class="vec">w</span></button><button class="opt" type="button">2<span class="vec">v</span> − <span class="vec">w</span></button><button class="opt" type="button"><span class="vec">w</span> − <span class="vec">v</span></button></div><p class="fb" hidden aria-live="polite">(3, 4) − (−1, 1) = (3 + 1, 4 − 1) = (4, 3). The formulas of Layer 4 agree: <span class="m">a</span> = (4 + 3) ÷ 7 = 1 and <span class="m">b</span> = (9 − 16) ÷ 7 = −1.</p></div>
-<div class="q"><span class="qnum">QUESTION 6 OF 6</span><p>A learner says (1, 2) is not in the span of <span class="vec">v</span> and <span class="vec">w</span>, because no recipe with whole-number amounts lands on it. Is the learner right?</p><div class="opts"><button class="opt" type="button">Yes: the amounts in a recipe must be whole numbers</button><button class="opt" type="button" data-correct>No: the amounts can be fractions, and 3/7 of <span class="vec">v</span> plus 2/7 of <span class="vec">w</span> lands exactly on (1, 2)</button><button class="opt" type="button">Yes: (1, 2) is too close to <span class="vec">v</span> to reach</button></div><p class="fb" hidden aria-live="polite">The amounts can be any numbers. (3/7)(3, 4) + (2/7)(−1, 1) = (9/7 − 2/7, 12/7 + 2/7) = (1, 2). The faint grid in Plate 2.4 shows only the whole-number recipes; the span also fills every gap between its lines.</p></div>
-  </div>
-</section>
 
 <section class="layer challenges" id="challenges" aria-labelledby="ch-h">
   <div class="layer-head">
@@ -375,11 +417,11 @@ combine(2, vec(3, 4), 4, vec(-1.5, -2))   // [0, 0]: two arrows that cancel out<
   <p class="result" hidden aria-live="polite"></p>
   <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You need <span class="m">b</span>(−1.5, −2) = (6, 8). One component is enough to find <span class="m">b</span>; the other checks it.</p></details><details class="hint"><summary>Hint 2</summary><p>The east components say −1.5 × <span class="m">b</span> = 6.</p></details><details class="hint"><summary>Hint 3</summary><p>Compare <span class="vec">p</span> with <span class="vec">v</span>. What number times (3, 4) gives (−1.5, −2)?</p></details></div>
   <p class="hint-count">Hints used: 0 of 3</p>
-  <details class="solution" hidden><summary>Solution</summary><p>−1.5 × <span class="m">b</span> = 6 gives <span class="m">b</span> = <strong>−4</strong>, and the north parts agree: −2 × (−4) = 8. So −4<span class="vec">p</span> = (6, 8), the same point as 2<span class="vec">v</span>.</p><p>Two recipes are possible because <span class="vec">p</span> = −0.5<span class="vec">v</span>: every <span class="vec">v</span> in a recipe can be swapped for −2 copies of <span class="vec">p</span> without moving the tip. So there are endless recipes for (6, 8), such as <span class="vec">v</span> − 2<span class="vec">p</span> = (3 + 3, 4 + 4). The in-code line 2<span class="vec">v</span> + 4<span class="vec">p</span> = (0, 0) says the same thing: a recipe that is not all zeros can still land on the origin. For <span class="vec">v</span> and <span class="vec">w</span>, the formulas of Layer 4 give exactly one recipe for each point. <a href="../linear-independence/">Page 3, linear independence</a>, is built on the difference.</p></details>
+  <details class="solution" hidden><summary>Solution</summary><p>−1.5 × <span class="m">b</span> = 6 gives <span class="m">b</span> = <strong>−4</strong>, and the north parts agree: −2 × (−4) = 8. So −4<span class="vec">p</span> = (6, 8), the same point as 2<span class="vec">v</span>.</p><p>Two recipes are possible because <span class="vec">p</span> = −0.5<span class="vec">v</span>: every <span class="vec">v</span> in a recipe can be swapped for −2 copies of <span class="vec">p</span> without moving the tip. So there are endless recipes for (6, 8), such as <span class="vec">v</span> − 2<span class="vec">p</span> = (3 + 3, 4 + 4). The in-code line 2<span class="vec">v</span> + 4<span class="vec">p</span> = (0, 0) says the same thing: a recipe that is not all zeros can still land on the origin. For <span class="vec">v</span> and <span class="vec">w</span>, the formulas of Layer 4 give exactly one recipe for each point. <a href="../linear-independence/">Lesson 3, linear independence</a>, is built on the difference.</p></details>
 </article>
 <article class="challenge" id="challenge-2-2" data-level="branch" data-mode="number" data-answer="81.87" data-tolerance="0.05">
   <div class="chead"><span class="chip branch">Branch</span><h3>Forwards only</h3></div>
-  <p class="needs">Needs: this page (span) and page 1 (direction as an angle).</p>
+  <p class="needs">Needs: this page (span) and lesson 1 (direction as an angle).</p>
   <p>Allow only amounts that are zero or positive: <span class="m">a</span> ≥ 0 and <span class="m">b</span> ≥ 0, with <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1). The points you can reach no longer fill the plane. Describe the region they fill, and give the angle at its corner, in degrees, to one decimal place.</p>
   <form class="commit"><label>Angle at the corner, in degrees<input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
   <p class="result" hidden aria-live="polite"></p>
@@ -390,25 +432,25 @@ combine(2, vec(3, 4), 4, vec(-1.5, -2))   // [0, 0]: two arrows that cancel out<
 </section>
 
 <section class="next" id="next" aria-label="Next lesson">
-  <p class="eyebrow">Next · <b>page 3, linear independence</b></p>
+  <p class="eyebrow">Next · <b>lesson 3, linear independence</b></p>
   <p>Two arrows went into Plate 2.3 and only a line came out. The next lesson asks when an arrow adds something new to a span, and when it is already reachable from the others.</p>
   <p class="exit">Why did the trail in Plate 2.3 refuse to leave the line?</p>
-  <p><a href="../linear-independence/">Go on to page 3, linear independence</a>, where you drop arrows and hunt for recipes that land on zero.</p>
+  <p><a href="../linear-independence/">Go on to lesson 3, linear independence</a>, where you drop arrows and hunt for recipes that land on zero.</p>
 </section>
 
 <section aria-label="For the teacher">
   <details class="notes" id="teacher">
     <summary>For the teacher: how this page is sequenced</summary>
-    <p>The page answers the exit question of page 1 and uses page 1's own objects: <span class="vec">v</span> = (3, 4) from the 3, 4, 5 triangle, and <span class="vec">w</span> = (−1, 1), the second ingredient of Plate 1.7. No new arrow is needed to make the span idea land, and the learner meets two familiar arrows with a new question.</p>
+    <p>The page answers the exit question of lesson 1 and uses lesson 1's own objects: <span class="vec">v</span> = (3, 4) from the 3, 4, 5 triangle, and <span class="vec">w</span> = (−1, 1), the second ingredient of Plate 1.7. No new arrow is needed to make the span idea land, and the learner meets two familiar arrows with a new question.</p>
     <ol>
       <li><strong>Need before name, act before read.</strong> Plate 2.1 opens with the sliders. With <span class="vec">w</span> held at zero the learner sees one arrow paint a line; releasing <span class="vec">w</span> fills the plane. The word "span" arrives only after the dots have shown what it means.</li>
       <li><strong>Misconception first.</strong> The span is not the arrows, and not the wedge between them. The paint analogy is chosen because it works for the first half and breaks at the second: paint has no negative amounts. The page names the break before Plate 2.2, the plate the misconception would sabotage.</li>
       <li><strong>Predict before reveal.</strong> Plate 2.2 asks for a committed yes or no about a point behind both arrows before the hunt. Plate 2.3 asks for a second prediction, about a partner that turns out to be useless.</li>
-      <li><strong>See, then name on the next page.</strong> Plate 2.3 shows a pair of arrows whose span is only a line, and the in-code block shows 2<span class="vec">v</span> + 4<span class="vec">p</span> = (0, 0). The page deliberately does not use the words "parallel" or "dependent". <a href="../linear-independence/">Page 3, linear independence</a>, names the idea and asks for a test that does not mention parallel lines.</li>
-      <li><strong>Specifics as a solution of two equations.</strong> Layer 4 solves for the recipe by elimination, without matrices, and leaves two seeds: the number 7 that every recipe divides by (page 9, the determinant) and the equations that contradict each other when the span is a line (page 10, systems).</li>
+      <li><strong>See, then name on the next page.</strong> Plate 2.3 shows a pair of arrows whose span is only a line, and the in-code block shows 2<span class="vec">v</span> + 4<span class="vec">p</span> = (0, 0). The page deliberately does not use the words "parallel" or "dependent". <a href="../linear-independence/">Lesson 3, linear independence</a>, names the idea and asks for a test that does not mention parallel lines.</li>
+      <li><strong>Specifics as a solution of two equations.</strong> Layer 4 solves for the recipe by elimination, without matrices, and leaves two seeds: the number 7 that every recipe divides by (lesson 9, the determinant) and the equations that contradict each other when the span is a line (lesson 10, systems).</li>
       <li><strong>Exploration.</strong> Plate 2.4 lets the learner build all three shapes of span: point, line and plane.</li>
       <li><strong>Misconceptions targeted by the check.</strong> Q1: the span is the arrows or the wedge. Q2: one arrow spans only itself or a half line. Q3: a span need not pass through the origin. Q4: two arrows always fill the plane. Q5: recipes must use positive amounts. Q6: recipes must use whole numbers.</li>
-      <li><strong>Challenges.</strong> Seed 2.1 is hard because the page's formulas give one recipe for each point, and the challenge asks for a second recipe; the learner has to notice that <span class="vec">p</span> is a multiple of <span class="vec">v</span> and trade one for the other. Branch 2.2 is hard because it removes negative amounts, the very thing the page relied on, and asks the learner to describe the region that is left and measure it with an angle from page 1.</li>
+      <li><strong>Challenges.</strong> Seed 2.1 is hard because the page's formulas give one recipe for each point, and the challenge asks for a second recipe; the learner has to notice that <span class="vec">p</span> is a multiple of <span class="vec">v</span> and trade one for the other. Branch 2.2 is hard because it removes negative amounts, the very thing the page relied on, and asks the learner to describe the region that is left and measure it with an angle from lesson 1.</li>
       <li><strong>Plate purposes.</strong> Plate 2.1: one arrow paints a line, two arrows paint the plane. Plate 2.2: points behind or beside both arrows are reachable, because amounts can be negative. Plate 2.3: two arrows can still span only a line. Plate 2.4: the span of two arrows in the plane is a point, a line or the plane, and nothing else.</li>
       <li><strong>Choices recorded.</strong> The predict point is (−2, −5), behind both arrows. With <span class="vec">w</span> = (−1, 1), the point (−2, 5) would need 3/7 of <span class="vec">v</span>, which no slider hunt can find, and a point behind both arrows attacks the wedge misconception directly.</li>
     </ol>

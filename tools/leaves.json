@@ -52,7 +52,7 @@
     "dial",
     "fifteen"
    ],
-   "teacher": "Four parts. Part I builds with vectors (span, independence, basis, dot product) so that Part II can read a matrix as a machine described by its columns. Part II runs machine, product, composition, determinant, systems, inverse, elimination, and the four subspaces, in the order need before tool: systems are asked before the inverse answers them. Part III brings length and angle back for projection, least squares and orthonormal bases. Part IV reads the machine on its own axes and ends with SVD, where the shear that defeated eigenvectors gives in. Two house matrices, S and the shear H, recur from page 6 to page 20.",
+   "teacher": "Four parts. Part I builds with vectors (span, independence, basis, dot product) so that Part II can read a matrix as a machine described by its columns. Part II runs machine, product, composition, determinant, systems, inverse, elimination, and the four subspaces, in the order need before tool: systems are asked before the inverse answers them. Part III brings length and angle back for projection, least squares and orthonormal bases. Part IV reads the machine on its own axes and ends with SVD, where the shear that defeated eigenvectors gives in. Two house matrices, S and the shear H, recur from lesson 6 to lesson 20.",
    "pages": [
     {
      "number": 1,
@@ -112,7 +112,7 @@
      "standard_term": "span",
      "slug": "span",
      "status": "built",
-     "brief": "The <b>span</b> is every point you can reach by adding and scaling some arrows.",
+     "brief": "The <b>span</b> is every point you can reach by adding and scaling some vectors.",
      "demos": [
       {
        "k": 1,
@@ -136,9 +136,9 @@
       "Branch"
      ],
      "forward": "w = (−1, 1), the partner p on v's line, and a trail that refused to leave the line",
-     "seo_title": "Span: what two arrows can reach, visually",
-     "description": "The span of some arrows is every point you can reach by adding and scaling them. Paint it with two sliders, then predict what it covers.",
-     "idea": "The span of some arrows is every point you can reach by adding and scaling them.",
+     "seo_title": "Span: what two vectors can reach, visually",
+     "description": "The span of some vectors is every point you can reach by adding and scaling them. Paint it with two sliders, then predict what it covers.",
+     "idea": "The span of some vectors is every point you can reach by adding and scaling them.",
      "prerequisites": [
       1
      ],
@@ -154,7 +154,7 @@
      "standard_term": "linear independence",
      "slug": "linear-independence",
      "status": "built",
-     "brief": "Arrows are <b>linearly independent</b> when none can be reached from the others.",
+     "brief": "Vectors are <b>linearly independent</b> when none can be built from the others.",
      "demos": [
       {
        "k": 1,
@@ -174,9 +174,9 @@
       "Branch"
      ],
      "forward": "one recipe for each point, and a test without the word parallel",
-     "seo_title": "Linear independence: redundant arrows, visually",
-     "description": "Linear independence: arrows where none can be reached from the others. Drop an arrow, hunt for a zero recipe, then test any three.",
-     "idea": "Arrows are linearly independent when none can be reached from the others: only the zero recipe makes zero.",
+     "seo_title": "Linear independence of vectors, visually",
+     "description": "Vectors are linearly independent when none can be built by adding and scaling the others. Drop an arrow, then test any three.",
+     "idea": "Vectors are linearly independent when none of them can be built by adding and scaling the others.",
      "prerequisites": [
       1,
       2
@@ -578,31 +578,31 @@
      "forward": "the capstone"
     }
    ],
-   "branches": [
+   "fruit": [
     {
      "title": "Homogeneous coordinates",
      "brief": "Translation is not a linear machine, so graphics adds one coordinate to make it one.",
-     "needs": "page 8"
+     "needs": "lesson 8"
     },
     {
      "title": "Hill cipher",
      "brief": "A cipher is a matrix that can be undone mod 26.",
-     "needs": "page 11; Modular arithmetic leaf"
+     "needs": "lesson 11; Modular arithmetic leaf"
     },
     {
      "title": "Regression",
      "brief": "Least squares on the fifteen is a regression line.",
-     "needs": "page 15; Statistics leaf"
+     "needs": "lesson 15; Statistics leaf"
     },
     {
      "title": "PageRank",
      "brief": "A search ranking is the eigenvector of a web graph.",
-     "needs": "page 18; Graphs and Probability leaves"
+     "needs": "lesson 18; Graphs and Probability leaves"
     },
     {
      "title": "PCA",
      "brief": "The covariance matrix of the fifteen is symmetric, and its eigenvectors point along the data.",
-     "needs": "pages 19 and 20; Statistics leaf"
+     "needs": "lessons 19 and 20; Statistics leaf"
     }
    ],
    "glossary": [
@@ -612,19 +612,29 @@
      "def": "A size and a direction given together; drawn as an arrow, written as a list of components."
     },
     {
+     "term": "arrow",
+     "page": 1,
+     "def": "The house word for a vector drawn from the origin. Lessons say arrow where books say vector."
+    },
+    {
+     "term": "recipe",
+     "page": 1,
+     "def": "An amount of each arrow, added together. Books call it a linear combination."
+    },
+    {
      "term": "span",
      "page": 2,
-     "def": "Every point you can reach by adding and scaling some arrows."
+     "def": "Every point you can reach by adding and scaling some vectors."
     },
     {
      "term": "linearly independent",
      "page": 3,
-     "def": "Arrows none of which the others can reach; only the zero recipe makes zero."
+     "def": "Vectors none of which can be built by adding and scaling the others; only the zero recipe makes zero."
     },
     {
      "term": "linearly dependent",
      "page": 3,
-     "def": "Arrows where at least one can be reached from the others; some zero recipe has an amount that is not zero."
+     "def": "Vectors where at least one can be built from the others; some zero recipe has an amount that is not zero."
     },
     {
      "term": "basis",
@@ -849,7 +859,7 @@
    "cast": [
     "towns"
    ],
-   "why": "The adjacency matrix meets Linear Algebra page 6, and PageRank needs a graph before it needs an eigenvector.",
+   "why": "The adjacency matrix meets Linear Algebra lesson 6, and PageRank needs a graph before it needs an eigenvector.",
    "seo_name": "Graphs",
    "card": "leaf"
   },
@@ -874,7 +884,7 @@
     "towns",
     "fifteen"
    ],
-   "why": "The two towns are a Markov chain, so this leaf and Linear Algebra page 18 describe one object from two sides.",
+   "why": "The two towns are a Markov chain, so this leaf and Linear Algebra lesson 18 describe one object from two sides.",
    "seo_name": "Probability",
    "card": "leaf"
   },
@@ -896,7 +906,7 @@
    "cast": [
     "fifteen"
    ],
-   "why": "Regression is the anchor Linear Algebra page 15 promises, and the covariance matrix is symmetric, so PCA becomes a branch off pages 19 and 20. This leaf's hatch fixes the fifteen's values.",
+   "why": "Regression is the anchor Linear Algebra lesson 15 promises, and the covariance matrix is symmetric, so PCA becomes a branch off lessons 19 and 20. This leaf's hatch fixes the fifteen's values.",
    "seo_name": "Statistics and data",
    "card": "leaf"
   },
@@ -943,7 +953,7 @@
     "triangle",
     "fifteen"
    ],
-   "why": "The derivative is the best local linear machine, so this leaf and Linear Algebra page 6 are one thought at two scales.",
+   "why": "The derivative is the best local linear machine, so this leaf and Linear Algebra lesson 6 are one thought at two scales.",
    "seo_name": "Differentiation",
    "card": "leaf"
   },

@@ -238,11 +238,70 @@ def qr_svg():
     svg = svg[:i] + '<title id="qr-t">QR code for www.sangathika.com</title>' + SVG_META + svg[i:]
     return '<div class="tile">' + svg + "</div>"
 
+def built_count(leaf):
+    return sum(1 for p in leaf.get("pages", []) if p.get("status") in ("built", "porting"))
+
+def tree_svg():
+    """The tree, with each leaf drawn by what exists: a full leaf once a lesson is built, a bud until then."""
+    svg = re.sub(r"^\s*<\?xml[^>]*>\s*", "", (ROOT / "assets" / "tree.svg").read_text(encoding="utf-8"))
+    def leaf(m):
+        grown = built_count(LEAVES[m.group(2)]) > 0
+        cls = "tree-leaf" if grown else "tree-leaf coming"
+        art = ('<use href="#blade" class="blade"/><use href="#veins" class="vein"/>' if grown
+               else '<use href="#bud" class="blade"/><use href="#budveins" class="vein"/>')
+        return f'<a class="{cls}" xlink:href="#leaf-{m.group(2)}" href="#leaf-{m.group(2)}">{m.group(3)}{art}'
+    svg, n = re.subn(r'<a class="(tree-leaf[^"]*)" xlink:href="#leaf-([a-z-]+)" href="#leaf-[a-z-]+">(<g transform="[^"]*">)'
+                     r'<use href="#(?:blade|bud)" class="blade"/><use href="#(?:veins|budveins)" class="vein"/>', leaf, svg)
+    assert n == len(LEAVES), f"tree.svg: {n} leaves found, {len(LEAVES)} expected"
+    return svg.rstrip()
+
+GROUPS = ["The machine", "Roots", "Discrete trunk", "Chance and data", "Change and accumulation"]
+
+def next_leaf():
+    for slug in DATA["order"]:
+        if LEAVES[slug]["status"] not in ("building", "complete"):
+            return slug
+    return None
+
+def leaf_cards():
+    """The leaves column of the tree page: one card per leaf, grouped, from tools/leaves.json."""
+    nxt, out = next_leaf(), []
+    for g in GROUPS:
+        cards = []
+        for L in DATA["leaves"]:
+            if L["group"] != g:
+                continue
+            built = built_count(L)
+            total = len(L.get("pages", [])) or L.get("target", 16)
+            status = L["status"] if L["status"] in HATCHED else ("next" if L["slug"] == nxt else "planned")
+            chip = f'<span class="chip {status}">{status}</span>' if status in HATCHED else f'<span class="chip">{status}</span>'
+            progress = f"{built} of {total} lessons" if built else f"{total} lessons planned"
+            icons = "".join(f'<svg><use href="#{CAST_SYM[c]}"/></svg>' for c in L.get("cast", []))
+            title = ' title="Uses all four cast objects"' if len(L.get("cast", [])) == 4 else ""
+            icons = f'<span class="cast-icons"{title}>{icons}</span>' if icons else ""
+            cls = "card" if built else "card coming"
+            cards.append(f'  <a class="{cls}" id="leaf-{L["slug"]}" href="{L["slug"]}/">\n'
+                         f'    <h3>{esc(L["name"])} {chip}</h3>\n'
+                         f'    <p class="brief">{L["brief"]}</p>\n'
+                         f'    <p class="meta"><span class="progress">{progress}</span>{icons}</p>\n  </a>')
+        out.append(f'<h2>{g}</h2>\n<div class="cards">\n' + "\n".join(cards) + "\n</div>")
+    return "\n\n".join(out)
+
+def start_links():
+    """Start at the first built lesson of the first leaf; site.js shows Continue when this browser remembers a lesson."""
+    for slug in DATA["order"]:
+        for p in LEAVES[slug].get("pages", []):
+            if p.get("status") == "built":
+                return (f'<p class="cta"><a class="go primary" href="{slug}/{p["slug"]}/">Start with lesson {p["number"]}: {esc(p["title"])}</a>'
+                        f'<a class="go" data-continue hidden href="{slug}/">Continue: <span data-title></span></a></p>')
+    return ""
+
 def inline_tree_and_qr():
     idx = ROOT / "index.html"
     text = idx.read_text(encoding="utf-8")
-    svg = re.sub(r"^\s*<\?xml[^>]*>\s*", "", (ROOT / "assets" / "tree.svg").read_text(encoding="utf-8"))
-    text = set_region(text, "<!-- TREE -->", "<!-- /TREE -->", svg.rstrip())
+    text = set_region(text, "<!-- TREE -->", "<!-- /TREE -->", tree_svg())
+    text = set_region(text, "<!-- sam:leaves -->", "<!-- /sam:leaves -->", leaf_cards())
+    text = set_region(text, "<!-- sam:start -->", "<!-- /sam:start -->", start_links())
     try:
         text = set_region(text, "<!-- QR -->", "<!-- /QR -->", qr_svg())
     except ImportError:
@@ -285,7 +344,7 @@ def midrib(leaf, prefix="", current=None):
                                   for i in range(1, leaf.get("target", 16) + 1)]
     for p in plist:
         n = f'{p["number"]:02d}'
-        label = esc(f'Page {p["number"]}: {p["title"]}')
+        label = esc(f'Lesson {p["number"]}: {p["title"]}')
         cur = ' current' if p["number"] == current else ''
         aria = ' aria-current="page"' if cur else ''
         if p.get("status") == "built":
@@ -304,28 +363,28 @@ def pages_table(leaf):
     for p in leaf["pages"]:
         title, built = esc(p["title"]), p.get("status") == "built"
         if built:
-            notes = f'<a href="{p["slug"]}/">{title}</a>'
+            name = f'<a href="{p["slug"]}/">{title}</a>'
             demos = "".join(f'<a href="{p["slug"]}/#plate-{p["number"]}-{d["k"]}">{esc(d["name"])}</a>' for d in p.get("demos", []))
         else:
-            notes = '<span class="chip built">coming online</span>' if p.get("status") == "porting" else '<span class="chip">coming</span>'
+            name = title + (' <span class="chip built">coming online</span>' if p.get("status") == "porting" else ' <span class="chip">coming</span>')
             demos = "".join(f'<span class="coming">{esc(d["name"])}</span>' for d in p.get("demos", []))
         cls = "" if built else ' class="coming"'
-        rows.append(f'<tr{cls}><td class="n" data-l="Page">{p["number"]:02d}</td><td class="t" data-l="Title">{title}</td>'
-                    f'<td data-l="Brief">{p["brief"]}</td><td data-l="Lesson">{notes}</td><td class="demos" data-l="Demos">{demos}</td>'
+        rows.append(f'<tr{cls}><td class="n" data-l="Lesson">{p["number"]:02d}</td><td class="t">{name}</td>'
+                    f'<td data-l="Brief">{p["brief"]}</td><td class="demos" data-l="Demos">{demos}</td>'
                     f'<td data-l="Challenges">{chips(p.get("levels", []))}</td><td data-l="Hands forward">{esc(p.get("forward", ""))}</td></tr>')
-    return ('<table class="pages"><thead><tr><th>Page</th><th>Title</th><th>Brief</th><th>Lesson</th><th>Demos</th>'
+    return ('<table class="pages"><thead><tr><th>No.</th><th>Lesson</th><th>Brief</th><th>Demos</th>'
             '<th>Challenges</th><th>Hands forward</th></tr></thead><tbody>\n' + "\n".join(rows) + "\n</tbody></table>")
 
-def branches_table(leaf):
-    if not leaf.get("branches"):
+def fruit_table(leaf):
+    if not leaf.get("fruit"):
         return ""
-    rows = "\n".join(f'<tr class="coming"><td class="t" data-l="Branch">{esc(b["title"])}</td><td data-l="Brief">{b["brief"]}</td>'
-                     f'<td data-l="Needs">{esc(b["needs"])}</td><td data-l="Lesson"><span class="chip">coming</span></td></tr>'
-                     for b in leaf["branches"])
-    return f"""<section id="branches">
-<h2>Applications that hang from this leaf</h2>
-<p>Each application hangs from the lessons it needs. It is built once those lessons exist.</p>
-<table class="pages"><thead><tr><th>Branch</th><th>Brief</th><th>Needs</th><th>Lesson</th></tr></thead><tbody>
+    rows = "\n".join(f'<tr class="coming"><td class="t" data-l="Application">{esc(b["title"])} <span class="chip">coming</span></td><td data-l="Brief">{b["brief"]}</td>'
+                     f'<td data-l="Needs">{esc(b["needs"])}</td></tr>'
+                     for b in leaf["fruit"])
+    return f"""<section id="fruit">
+<h2>Fruit: applications that hang from this leaf</h2>
+<p>A fruit is an application. Each one hangs from the lessons it needs, and it is built once those lessons exist.</p>
+<table class="pages"><thead><tr><th>Application</th><th>Brief</th><th>Needs</th></tr></thead><tbody>
 {rows}
 </tbody></table>
 </section>"""
@@ -335,7 +394,7 @@ def glossary(leaf):
     if not terms:
         return '<p class="small">Every new word from this leaf appears here, with one sentence and the lesson that introduces it.</p>'
     return '<dl class="glossary">' + "".join(
-        f'<dt id="term-{term_slug(t["term"])}">{esc(t["term"])} <span class="small mono">page {t["page"]:02d}</span></dt><dd>{t["def"]}</dd>'
+        f'<dt id="term-{term_slug(t["term"])}">{esc(t["term"])} <span class="small mono">lesson {t["page"]:02d}</span></dt><dd>{t["def"]}</dd>'
         for t in terms) + "</dl>"
 
 def use_in_course(leaf):
@@ -365,7 +424,7 @@ def leaf_page(leaf):
     teacher = leaf.get("teacher") or "The sequencing for this leaf is published with its first lessons."
     status_chip = leaf["status"] if leaf["status"] in HATCHED else "planned"
     return f"""<!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-leaf="{leaf["slug"]}">
 {HEADER}
 <head>
 <meta charset="utf-8">
@@ -378,6 +437,7 @@ def leaf_page(leaf):
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 {THEME_PRE}
+<script src="../assets/site.js" defer></script>
 </head>
 <body>
 {SYMBOLS}
@@ -399,6 +459,7 @@ def leaf_page(leaf):
 </section>
 
 {midrib(leaf)}
+<p class="small strip-key">Green: the lesson is built. A dot: you finished its check, in this browser.</p>
 
 <section id="lessons">
 <h2>Lessons, notes and demos</h2>
@@ -406,7 +467,7 @@ def leaf_page(leaf):
 {body}
 </section>
 
-{branches_table(leaf)}
+{fruit_table(leaf)}
 
 {use_in_course(leaf)}
 
@@ -507,7 +568,7 @@ def cards(recs):
     outdir.mkdir(parents=True, exist_ok=True)
     manifest_p = outdir / "manifest.json"
     manifest = json.loads(manifest_p.read_text()) if manifest_p.exists() else {}
-    tree = (ROOT / "assets" / "tree.svg").read_text(encoding="utf-8")
+    tree = tree_svg()
     jobs = {"tree": card_html(tree, "Mathematics, one idea at a time", "Free, open, interactive lessons for computing students.")}
     for r in recs:
         if r.get("leaf"):

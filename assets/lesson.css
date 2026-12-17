@@ -23,7 +23,17 @@
 .hero-fig{margin:0;display:flex;flex-direction:column;gap:.7rem;min-width:0}
 .hero-fig canvas{max-width:30rem;width:100%;aspect-ratio:1/1;align-self:center}
 .hero-cap{margin:0;min-height:3.2em}
-@media (max-width:820px){.lhero{grid-template-columns:minmax(0,1fr)}}
+/* on a phone the plate comes straight after the idea sentence: act before read */
+@media (max-width:820px){
+  .lhero{display:flex;flex-direction:column;gap:1rem}
+  .hero-text{display:contents}
+  .hero-text > *{order:5}
+  .hero-text > .eyebrow{order:1} .hero-text > h1{order:2} .hero-text > .idea{order:3}
+  .lhero > .hero-fig{order:4}
+}
+/* the on-ramp: the house words a reader arriving from a search needs */
+.onramp{max-width:34rem;margin:0;font-size:.93rem;border:1px dashed var(--rule);border-radius:8px;background:var(--surface);padding:.7rem .9rem}
+.onramp b{font-weight:700}
 .lesson .midrib{margin:0}
 
 /* route through the layers */
@@ -55,7 +65,8 @@
 .pgrid > *{min-width:0}
 @media (max-width:780px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .plane{width:100%;max-width:100%;aspect-ratio:1/1;display:block;border-radius:4px}
-.drag{touch-action:none;cursor:grab}
+/* a finger on a handle drags it (plane.js); a finger anywhere else on the plate scrolls the page */
+.drag{touch-action:pan-y pinch-zoom;cursor:grab}
 .drag:active{cursor:grabbing}
 .strip{width:100%;max-width:100%;aspect-ratio:3/1;display:block}
 .strip.fixed{aspect-ratio:auto;height:96px}
@@ -129,6 +140,24 @@ details.predict p,details.refresh p{margin:0 0 .6rem}
 .oneline{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:clamp(16px,3vw,28px);max-width:48rem;margin:0;font-family:var(--f-display);font-size:clamp(1.2rem,2.6vw,1.5rem);line-height:1.4}
 .incode{max-width:40rem;margin:0}
 .incode pre{margin:.4rem 0 0}
+
+/* depth on demand: the commentary layers open when the reader asks. All of it is in the HTML. */
+details.deeper > summary{cursor:pointer;max-width:40rem;border:1px solid var(--rule);border-left:5px solid var(--steel);border-radius:8px;background:var(--surface);padding:.8rem 1rem;display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline}
+details.deeper > summary:hover{border-color:var(--crimson)}
+details.deeper > summary .act{font-weight:700}
+details.deeper > summary .what{flex:1 1 16rem}
+details.deeper > summary .mins{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+details.deeper[open] > summary .when-closed,details.deeper:not([open]) > summary .when-open{display:none}
+.deeper-body{display:flex;flex-direction:column;gap:1.5rem;padding-top:1.5rem}
+
+/* checks in place: each check question sits at the end of the layer it tests */
+.incheck{max-width:52rem;display:flex;flex-direction:column;gap:.8rem;border-left:3px solid var(--crimson);padding-left:clamp(.7rem,2vw,1.1rem)}
+.incheck > .eyebrow{margin:0}
+/* the end of the core path: the idea in one sentence, the tally, and the ways on */
+.corecheck{max-width:48rem;border:1px solid var(--rule);border-top:4px solid var(--eig);border-radius:10px;background:var(--surface);padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:1rem;scroll-margin-top:1rem}
+.corecheck p{margin:0}
+.corecheck .oneline{background:none;border:0;border-radius:0;padding:0;max-width:none}
+.corecheck .onward{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem}
 
 /* choice questions: warm-up, sorting plates, retrieval quiz. All text is in the HTML; lesson.js only reveals. */
 .quiz,.sorts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}

@@ -31,6 +31,7 @@
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/icon-180.png">
 <script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
 <script src="../../assets/lesson.js" defer></script>
 <script src="../sam.js" defer></script>
 </head>
@@ -43,11 +44,12 @@
 <main class="lesson">
 <header class="lhero">
   <div class="hero-text">
-    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · page 17</p>
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 17</p>
     <h1><span class="it">Eigen</span>vectors and <span class="it">eigen</span>values</h1>
     <p class="idea">An <strong>eigenvector</strong> is a direction that a matrix only stretches.</p>
     <p class="lede">A matrix moves every arrow in the plane. Almost every arrow gets knocked off its own line. A few special directions stay on their line and are only stretched, shrunk or flipped. Those directions are the eigenvectors, and the number each one is stretched by is its eigenvalue.</p>
-    <p class="prereq">Before you start: <a href="../vectors/">page 1, vectors</a>, especially scaling an arrow. This page also uses three ideas that pages 6, 9 and 13 will teach in full: a matrix as a machine, the determinant, and the null space. Until those lessons are written, the refresher below covers what you need.</p>
+    <p class="prereq">Before you start: <a href="../vectors/">lesson 1, vectors</a>, especially scaling an arrow. This page also uses three ideas that lessons 6, 9 and 13 will teach in full: a matrix as a machine, the determinant, and the null space. Until those lessons are written, the refresher below covers what you need.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses two house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-matrix">machine</a> is a matrix, read by what it does to every arrow.</p>
   </div>
   <figure class="hero-fig" id="plate-17-1">
     <p class="plate-title"><b>Plate 17.1</b> · The blend</p>
@@ -63,15 +65,15 @@
   </figure>
 </header>
 <!-- sam:midrib -->
-<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Page 1: Vectors" aria-label="Page 1: Vectors">01</a></li><li class="built"><a href="../span/" title="Page 2: Span" aria-label="Page 2: Span">02</a></li><li class="built"><a href="../linear-independence/" title="Page 3: Linear independence" aria-label="Page 3: Linear independence">03</a></li><li><span title="Page 4: Basis and coordinates" aria-label="Page 4: Basis and coordinates">04</span></li><li><span title="Page 5: Dot product" aria-label="Page 5: Dot product">05</span></li><li><span title="Page 6: Matrices as machines" aria-label="Page 6: Matrices as machines">06</span></li><li><span title="Page 7: Matrix times vector" aria-label="Page 7: Matrix times vector">07</span></li><li><span title="Page 8: Composition" aria-label="Page 8: Composition">08</span></li><li><span title="Page 9: Determinant" aria-label="Page 9: Determinant">09</span></li><li><span title="Page 10: Systems Ax = b" aria-label="Page 10: Systems Ax = b">10</span></li><li><span title="Page 11: Inverse" aria-label="Page 11: Inverse">11</span></li><li><span title="Page 12: Elimination" aria-label="Page 12: Elimination">12</span></li><li><span title="Page 13: Column space, null space, rank" aria-label="Page 13: Column space, null space, rank">13</span></li><li><span title="Page 14: Projection onto a subspace" aria-label="Page 14: Projection onto a subspace">14</span></li><li><span title="Page 15: Least squares" aria-label="Page 15: Least squares">15</span></li><li><span title="Page 16: Orthonormal bases and Gram–Schmidt" aria-label="Page 16: Orthonormal bases and Gram–Schmidt">16</span></li><li class="built current"><a href="../eigenvectors/" title="Page 17: Eigenvectors" aria-label="Page 17: Eigenvectors" aria-current="page">17</a></li><li><span title="Page 18: Change of basis and diagonalisation" aria-label="Page 18: Change of basis and diagonalisation">18</span></li><li><span title="Page 19: Symmetric matrices" aria-label="Page 19: Symmetric matrices">19</span></li><li><span title="Page 20: SVD" aria-label="Page 20: SVD">20</span></li></ol>
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../span/" title="Lesson 2: Span" aria-label="Lesson 2: Span">02</a></li><li class="built"><a href="../linear-independence/" title="Lesson 3: Linear independence" aria-label="Lesson 3: Linear independence">03</a></li><li><span title="Lesson 4: Basis and coordinates" aria-label="Lesson 4: Basis and coordinates">04</span></li><li><span title="Lesson 5: Dot product" aria-label="Lesson 5: Dot product">05</span></li><li><span title="Lesson 6: Matrices as machines" aria-label="Lesson 6: Matrices as machines">06</span></li><li><span title="Lesson 7: Matrix times vector" aria-label="Lesson 7: Matrix times vector">07</span></li><li><span title="Lesson 8: Composition" aria-label="Lesson 8: Composition">08</span></li><li><span title="Lesson 9: Determinant" aria-label="Lesson 9: Determinant">09</span></li><li><span title="Lesson 10: Systems Ax = b" aria-label="Lesson 10: Systems Ax = b">10</span></li><li><span title="Lesson 11: Inverse" aria-label="Lesson 11: Inverse">11</span></li><li><span title="Lesson 12: Elimination" aria-label="Lesson 12: Elimination">12</span></li><li><span title="Lesson 13: Column space, null space, rank" aria-label="Lesson 13: Column space, null space, rank">13</span></li><li><span title="Lesson 14: Projection onto a subspace" aria-label="Lesson 14: Projection onto a subspace">14</span></li><li><span title="Lesson 15: Least squares" aria-label="Lesson 15: Least squares">15</span></li><li><span title="Lesson 16: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 16: Orthonormal bases and Gram–Schmidt">16</span></li><li class="built current"><a href="../eigenvectors/" title="Lesson 17: Eigenvectors" aria-label="Lesson 17: Eigenvectors" aria-current="page">17</a></li><li><span title="Lesson 18: Change of basis and diagonalisation" aria-label="Lesson 18: Change of basis and diagonalisation">18</span></li><li><span title="Lesson 19: Symmetric matrices" aria-label="Lesson 19: Symmetric matrices">19</span></li><li><span title="Lesson 20: SVD" aria-label="Lesson 20: SVD">20</span></li></ol>
 <!-- /sam:midrib -->
 
 <section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
-  <p class="eyebrow">Warm-up · <b>from page 1, vectors</b></p>
+  <p class="eyebrow">Warm-up · <b>from lesson 1, vectors</b></p>
   <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
   <div class="quiz">
-<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>The arrow (1, 1) is multiplied by −2. Where does the result point?</p><div class="opts"><button class="opt" type="button" data-correct>Along the same line, the opposite way, twice as long</button><button class="opt" type="button">At right angles to (1, 1)</button><button class="opt" type="button">Along the same line, the same way, half as long</button></div><p class="fb" hidden aria-live="polite">Scaling by a negative number reverses the arrow and stretches it by the size of the number. It never leaves its own line, as in <a href="../vectors/#plate-1-6">Plate 1.6 on page 1, vectors</a>.</p></div>
-<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Which of these can knock an arrow off its own line?</p><div class="opts"><button class="opt" type="button">Scaling it by 3</button><button class="opt" type="button">Scaling it by −0.5</button><button class="opt" type="button" data-correct>Adding a second arrow that points another way</button></div><p class="fb" hidden aria-live="polite">Scaling keeps an arrow on its line, whatever the number. Adding an arrow in another direction turns the result, as in <a href="../vectors/#plate-1-5">Plate 1.5 on page 1, vectors</a>. A matrix does both at once. This page asks which arrows it only scales.</p></div>
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>The arrow (1, 1) is multiplied by −2. Where does the result point?</p><div class="opts"><button class="opt" type="button" data-correct>Along the same line, the opposite way, twice as long</button><button class="opt" type="button">At right angles to (1, 1)</button><button class="opt" type="button">Along the same line, the same way, half as long</button></div><p class="fb" hidden aria-live="polite">Scaling by a negative number reverses the arrow and stretches it by the size of the number. It never leaves its own line, as in <a href="../vectors/#plate-1-6">Plate 1.6 on lesson 1, vectors</a>.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Which of these can knock an arrow off its own line?</p><div class="opts"><button class="opt" type="button">Scaling it by 3</button><button class="opt" type="button">Scaling it by −0.5</button><button class="opt" type="button" data-correct>Adding a second arrow that points another way</button></div><p class="fb" hidden aria-live="polite">Scaling keeps an arrow on its line, whatever the number. Adding an arrow in another direction turns the result, as in <a href="../vectors/#plate-1-5">Plate 1.5 on lesson 1, vectors</a>. A matrix does both at once. This page asks which arrows it only scales.</p></div>
   </div>
   <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
 </section>
@@ -161,14 +163,38 @@
     <p><strong>An eigenvector is really a direction.</strong> If <span class="vec">v</span> works, so does 5<span class="vec">v</span> or −0.2<span class="vec">v</span>, with the same <span class="m">λ</span>, because <span class="vec">A</span>(5<span class="vec">v</span>) = 5<span class="vec">Av</span> = 5<span class="m">λ</span><span class="vec">v</span> = <span class="m">λ</span>(5<span class="vec">v</span>). That is why we draw eigenvectors as whole lines.</p>
     <p><strong>The zero vector does not count.</strong> <span class="vec">A</span>0 = <span class="m">λ</span>0 holds for every matrix and every <span class="m">λ</span>, so it tells you nothing. The definition asks for <span class="vec">v</span> ≠ 0.</p>
   </div>
+  <div class="incheck" data-group data-labels="Right.|Not this one." data-show-right>
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>You find that <span class="vec">Av</span> = −2<span class="vec">v</span>. Is <span class="vec">v</span> an eigenvector?</p><div class="opts"><button class="opt" type="button">No, because Av points the other way</button><button class="opt" type="button" data-correct>Yes, with λ = −2</button><button class="opt" type="button">Only if v has length 2</button></div><p class="fb" hidden aria-live="polite">Pointing backwards is still pointing along the same line. The arrow is flipped through the origin and doubled, which is exactly λ = −2.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>(1, 1) is an eigenvector of <span class="vec">A</span> with λ = 3. What about (5, 5)?</p><div class="opts"><button class="opt" type="button" data-correct>An eigenvector with λ = 3</button><button class="opt" type="button">An eigenvector with λ = 15</button><button class="opt" type="button">Not an eigenvector</button></div><p class="fb" hidden aria-live="polite"><span class="vec">A</span>(5<span class="vec">v</span>) = 5<span class="vec">Av</span> = 5·3<span class="vec">v</span> = 3(5<span class="vec">v</span>). Same line, same λ. An eigenvalue belongs to a direction, so the length of the arrow makes no difference.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Two of the six check questions sit above, at the end of Layer 2. The other four sit in Layers 3, 4 and 5.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: where the idea is used, how to compute it, and a plate to explore. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
 </section>
 
 <!-- LAYER 3 -->
-<section class="layer" aria-labelledby="l3">
+<section class="layer depth" aria-labelledby="l3">
   <div class="layer-head">
-    <p class="eyebrow">Layer 3 · <b>Application</b></p>
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
     <h2 id="l3">What survives repetition</h2>
   </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Two towns exchange people every year. See which direction survives repetition.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
   <div class="prose">
     <p>Eigenvectors matter most when a matrix is applied over and over. A good model of that is a population moving between two places, year after year.</p>
     <p>Two towns hold 30 000 people between them, and the total never changes. Each year 10% of Town A's people move to Town B, and 20% of Town B's people move to Town A. If <span class="m">x</span> and <span class="m">y</span> are this year's shares, next year's shares are</p>
@@ -225,14 +251,25 @@
     <p>Each year multiplies each part by its own eigenvalue, so after <span class="m">k</span> years the split is ⅓(2, 1) + <span class="m">c</span> · 0.7<sup><span class="m">k</span></sup> (1, −1). The first part is multiplied by 1 forever and never changes. The second part shrinks by 30% every year and fades away. For your current start, <span id="itMix" class="mono"></span>.</p>
     <p>This is the general lesson. Apply a matrix many times and the direction with the largest |<span class="m">λ</span>| takes over, because its eigenvalue raised to a high power swamps all the others. Google's original PageRank used exactly this to rank web pages as a long-run share of visits, and numerical software uses it to find the largest eigenvalue of matrices far too big to solve by hand: start anywhere and keep multiplying.</p>
   </div>
+  <div class="incheck" data-group data-labels="Right.|Not this one." data-show-right>
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p><span class="vec">A</span> has eigenvalues 0.5 and 2. You apply <span class="vec">A</span> twenty times to a typical vector. Which way does the result point?</p><div class="opts"><button class="opt" type="button" data-correct>Along the λ = 2 direction</button><button class="opt" type="button">Along the λ = 0.5 direction</button><button class="opt" type="button">Back where it started</button></div><p class="fb" hidden aria-live="polite">2²⁰ is about a million and 0.5²⁰ is about one in a million. The λ = 2 part swamps the other one, so the vector swings onto the λ = 2 line. This is the Plate 17.3 effect.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
 </section>
 
 <!-- LAYER 4 -->
-<section class="layer" aria-labelledby="l4">
+<section class="layer depth" aria-labelledby="l4">
   <div class="layer-head">
-    <p class="eyebrow">Layer 4 · <b>Specifics</b></p>
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
     <h2 id="l4">Finding them by hand</h2>
   </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">How to find eigenvalues and eigenvectors by hand, with a worked example.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
   <div class="prose">
     <p>Hunting with a slider works for one matrix. To find eigenvectors for any 2 × 2 matrix <span class="vec">A</span> = <span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span>, turn the equation into something you can solve.</p>
   </div>
@@ -269,14 +306,26 @@ eigen(S).pairs                 // λ = 3 along (0.71, 0.71), λ = 1 along (0.71,
 apply(S, vec(1, 1))            // [3, 3]: the same line, three times longer
 eigen([1, 1, 0, 1]).kind       // 'one': the shear H keeps a single direction</code></pre>
   </div>
+  <div class="incheck" data-group data-labels="Right.|Not this one." data-show-right>
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The shear <span class="vec">H</span>, with rows (1, 1) and (0, 1), slides each point sideways by its height. How many separate eigen-directions does it have?</p><div class="opts"><button class="opt" type="button" data-correct>One, the horizontal axis</button><button class="opt" type="button">Two</button><button class="opt" type="button">None</button></div><p class="fb" hidden aria-live="polite">The characteristic equation is (λ − 1)² = 0, so λ = 1 twice. But (<span class="vec">H</span> − <span class="vec">I</span>)<span class="vec">v</span> = 0 reduces to <span class="m">y</span> = 0, which allows only the horizontal line. A repeated eigenvalue does not promise two directions.</p></div>
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>det(<span class="vec">A</span>) = 0. What does that guarantee about the eigenvalues of <span class="vec">A</span>?</p><div class="opts"><button class="opt" type="button" data-correct>λ = 0 is one of them</button><button class="opt" type="button">A has no eigenvalues</button><button class="opt" type="button">Both eigenvalues are 1</button></div><p class="fb" hidden aria-live="polite">Put λ = 0 into the characteristic equation: det(<span class="vec">A</span> − 0·<span class="vec">I</span>) = det(<span class="vec">A</span>) = 0. So λ = 0 is a solution, and some direction is crushed to the origin. The eigenvalues also multiply to det(<span class="vec">A</span>), which must then be 0.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
 </section>
 
 <!-- LAYER 5 -->
-<section class="layer" aria-labelledby="l5">
+<section class="layer depth" aria-labelledby="l5">
   <div class="layer-head">
-    <p class="eyebrow">Layer 5 · <b>Exploration</b></p>
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
     <h2 id="l5">Every kind of 2 × 2 matrix</h2>
   </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A matrix lab: every kind of 2 × 2 matrix, with its eigen-directions drawn.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
   <div class="prose">
     <p>Pick a preset or type your own entries. <span class="vec">S</span>, <span class="vec">H</span> and <span class="vec">P</span> are the matrices this leaf returns to again and again. The tinted grid is the plane after the matrix has moved it, and the shaded shape is where the unit square lands. Green lines are eigen-directions; the solid green arrow is where the unit eigenvector ends up. Drag the blend slider and watch the plane bend around the green lines while they stay put.</p>
   </div>
@@ -312,23 +361,16 @@ eigen([1, 1, 0, 1]).kind       // 'one': the shear H keeps a single direction</c
       </div>
     </div>
   </div>
+  <div class="incheck" data-group data-labels="Right.|Not this one." data-show-right>
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p><span class="vec">R</span> turns every vector 90° anticlockwise. How many real eigen-directions does <span class="vec">R</span> have?</p><div class="opts"><button class="opt" type="button">Two</button><button class="opt" type="button">One</button><button class="opt" type="button" data-correct>None</button><button class="opt" type="button">Every direction</button></div><p class="fb" hidden aria-live="polite">Every arrow ends up at right angles to where it started, so no arrow lands on its own line. The algebra agrees: <span class="vec">R</span> has trace 0 and determinant 1, so λ² + 1 = 0, which has no real solution.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
 </section>
 
-<section class="layer" id="check" aria-labelledby="check-h" data-group data-labels="Right.|Not this one." data-show-right>
-  <div class="layer-head">
-    <p class="eyebrow">Layer 6 · <b>Check</b></p>
-    <h2 id="check-h">Check your understanding</h2>
-    <p class="score" data-score data-empty="Answer each one; the explanation appears after your choice."></p>
-  </div>
-  <div class="quiz">
-<div class="q"><span class="qnum">QUESTION 1 OF 6</span><p><span class="vec">R</span> turns every vector 90° anticlockwise. How many real eigen-directions does <span class="vec">R</span> have?</p><div class="opts"><button class="opt" type="button">Two</button><button class="opt" type="button">One</button><button class="opt" type="button" data-correct>None</button><button class="opt" type="button">Every direction</button></div><p class="fb" hidden aria-live="polite">Every arrow ends up at right angles to where it started, so no arrow lands on its own line. The algebra agrees: <span class="vec">R</span> has trace 0 and determinant 1, so λ² + 1 = 0, which has no real solution.</p></div>
-<div class="q"><span class="qnum">QUESTION 2 OF 6</span><p>You find that <span class="vec">Av</span> = −2<span class="vec">v</span>. Is <span class="vec">v</span> an eigenvector?</p><div class="opts"><button class="opt" type="button">No, because Av points the other way</button><button class="opt" type="button" data-correct>Yes, with λ = −2</button><button class="opt" type="button">Only if v has length 2</button></div><p class="fb" hidden aria-live="polite">Pointing backwards is still pointing along the same line. The arrow is flipped through the origin and doubled, which is exactly λ = −2.</p></div>
-<div class="q"><span class="qnum">QUESTION 3 OF 6</span><p>(1, 1) is an eigenvector of <span class="vec">A</span> with λ = 3. What about (5, 5)?</p><div class="opts"><button class="opt" type="button" data-correct>An eigenvector with λ = 3</button><button class="opt" type="button">An eigenvector with λ = 15</button><button class="opt" type="button">Not an eigenvector</button></div><p class="fb" hidden aria-live="polite"><span class="vec">A</span>(5<span class="vec">v</span>) = 5<span class="vec">Av</span> = 5·3<span class="vec">v</span> = 3(5<span class="vec">v</span>). Same line, same λ. An eigenvalue belongs to a direction, so the length of the arrow makes no difference.</p></div>
-<div class="q"><span class="qnum">QUESTION 4 OF 6</span><p>The shear <span class="vec">H</span>, with rows (1, 1) and (0, 1), slides each point sideways by its height. How many separate eigen-directions does it have?</p><div class="opts"><button class="opt" type="button" data-correct>One, the horizontal axis</button><button class="opt" type="button">Two</button><button class="opt" type="button">None</button></div><p class="fb" hidden aria-live="polite">The characteristic equation is (λ − 1)² = 0, so λ = 1 twice. But (<span class="vec">H</span> − <span class="vec">I</span>)<span class="vec">v</span> = 0 reduces to <span class="m">y</span> = 0, which allows only the horizontal line. A repeated eigenvalue does not promise two directions.</p></div>
-<div class="q"><span class="qnum">QUESTION 5 OF 6</span><p><span class="vec">A</span> has eigenvalues 0.5 and 2. You apply <span class="vec">A</span> twenty times to a typical vector. Which way does the result point?</p><div class="opts"><button class="opt" type="button" data-correct>Along the λ = 2 direction</button><button class="opt" type="button">Along the λ = 0.5 direction</button><button class="opt" type="button">Back where it started</button></div><p class="fb" hidden aria-live="polite">2²⁰ is about a million and 0.5²⁰ is about one in a million. The λ = 2 part swamps the other one, so the vector swings onto the λ = 2 line. This is the Plate 17.3 effect.</p></div>
-<div class="q"><span class="qnum">QUESTION 6 OF 6</span><p>det(<span class="vec">A</span>) = 0. What does that guarantee about the eigenvalues of <span class="vec">A</span>?</p><div class="opts"><button class="opt" type="button" data-correct>λ = 0 is one of them</button><button class="opt" type="button">A has no eigenvalues</button><button class="opt" type="button">Both eigenvalues are 1</button></div><p class="fb" hidden aria-live="polite">Put λ = 0 into the characteristic equation: det(<span class="vec">A</span> − 0·<span class="vec">I</span>) = det(<span class="vec">A</span>) = 0. So λ = 0 is a solution, and some direction is crushed to the origin. The eigenvalues also multiply to det(<span class="vec">A</span>), which must then be 0.</p></div>
-  </div>
-</section>
 
 <section class="layer challenges" id="challenges" aria-labelledby="ch-h">
   <div class="layer-head">
@@ -348,13 +390,13 @@ eigen([1, 1, 0, 1]).kind       // 'one': the shear H keeps a single direction</c
 </article>
 <article class="challenge" id="challenge-17-2" data-level="branch" data-mode="set" data-answer="9, 1">
   <div class="chead"><span class="chip branch">Branch</span><h3>Apply it twice</h3></div>
-  <p class="needs">Needs: this page, and scaling from page 1.</p>
+  <p class="needs">Needs: this page, and scaling from lesson 1.</p>
   <p>Without multiplying any matrices, find both eigenvalues of <span class="vec">S</span>², which means applying <span class="vec">S</span> twice. Then say what <span class="vec">S</span>¹⁰ does to the arrow (1, −1).</p>
   <form class="commit"><label>The two eigenvalues of S²<input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
   <p class="result" hidden aria-live="polite"></p>
   <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Apply <span class="vec">S</span> to (1, 1), then apply <span class="vec">S</span> again to the result.</p></details><details class="hint"><summary>Hint 2</summary><p><span class="vec">S</span>(<span class="vec">Sv</span>) = <span class="vec">S</span>(λ<span class="vec">v</span>) = λ(<span class="vec">Sv</span>). Keep going one more step.</p></details><details class="hint"><summary>Hint 3</summary><p>Along (1, −1), λ = 1. What is 1 raised to any power?</p></details></div>
   <p class="hint-count">Hints used: 0 of 3</p>
-  <details class="solution" hidden><summary>Solution</summary><p><span class="vec">S</span>(<span class="vec">Sv</span>) = <span class="vec">S</span>(λ<span class="vec">v</span>) = λ<span class="vec">Sv</span> = λ²<span class="vec">v</span>. So <span class="vec">S</span>² has the same eigenvectors as <span class="vec">S</span>, with each eigenvalue squared: <strong>9 along (1, 1) and 1 along (1, −1)</strong>.</p><p>In the same way <span class="vec">S</span>¹⁰ multiplies (1, 1) by 3¹⁰ = 59 049 and leaves (1, −1) exactly where it is, because 1¹⁰ = 1. Powers of a matrix are easy once you know its eigenvectors. Page 18 builds on exactly this.</p></details>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="vec">S</span>(<span class="vec">Sv</span>) = <span class="vec">S</span>(λ<span class="vec">v</span>) = λ<span class="vec">Sv</span> = λ²<span class="vec">v</span>. So <span class="vec">S</span>² has the same eigenvectors as <span class="vec">S</span>, with each eigenvalue squared: <strong>9 along (1, 1) and 1 along (1, −1)</strong>.</p><p>In the same way <span class="vec">S</span>¹⁰ multiplies (1, 1) by 3¹⁰ = 59 049 and leaves (1, −1) exactly where it is, because 1¹⁰ = 1. Powers of a matrix are easy once you know its eigenvectors. Lesson 18 builds on exactly this.</p></details>
 </article>
 <article class="challenge" id="challenge-17-3" data-level="canopy" data-mode="text">
   <div class="chead"><span class="chip canopy">Canopy</span><h3>Any two towns</h3></div>
@@ -379,10 +421,10 @@ eigen([1, 1, 0, 1]).kind       // 'one': the shear H keeps a single direction</c
 </section>
 
 <section class="next" id="next" aria-label="Next lesson">
-  <p class="eyebrow">Next · <b>page 18, change of basis and diagonalisation</b></p>
+  <p class="eyebrow">Next · <b>lesson 18, change of basis and diagonalisation</b></p>
   <p>Plate 17.3 left a number unexplained: the gap between the towns shrinks by exactly 0.7 every year. The next lesson reads a matrix in the language of its own eigenvectors, where that number explains itself.</p>
   <p class="exit">Why does the gap shrink by exactly 0.7 every year, and what does that make easy about applying the matrix many times?</p>
-  <p class="small">Page 18 is still being written.</p>
+  <p class="small">Lesson 18 is still being written.</p>
 </section>
 
 <section aria-label="For the teacher">
@@ -393,9 +435,9 @@ eigen([1, 1, 0, 1]).kind       // 'one': the shear H keeps a single direction</c
     <li><strong>Need before name.</strong> Plate 17.1 shows almost every arrow turning and two lines that do not. The question "which directions survive?" exists before the word eigenvector does.</li>
     <li><strong>Act before read.</strong> Plate 17.2 asks the learner to hunt the two directions by dragging, with a curve that turns the hunt into a picture of every direction at once.</li>
     <li><strong>Misconceptions cleared.</strong> An eigenvector is a direction, not one arrow; the zero vector does not count; a negative λ flips but stays on the line; a repeated eigenvalue does not promise two directions (the shear <span class="vec">H</span>, quiz question 4).</li>
-    <li><strong>Application before procedure.</strong> Plate 17.3 shows an eigenvalue in data, the 0.700 ratio, before Layer 4 shows how to compute one. Page 18 explains the ratio.</li>
+    <li><strong>Application before procedure.</strong> Plate 17.3 shows an eigenvalue in data, the 0.700 ratio, before Layer 4 shows how to compute one. Lesson 18 explains the ratio.</li>
     <li><strong>Exploration last.</strong> Plate 17.4 covers every case of a 2 × 2 matrix, including the house matrices <span class="vec">S</span>, <span class="vec">H</span> and <span class="vec">P</span>.</li>
-    <li><strong>Interim links.</strong> Until pages 9, 13 and 16 are written, the warm-up draws on page 1 and Layer 4 gives its own short argument for the determinant. When those pages exist, the warm-up moves to pages 13 and 16, and Layer 4 points back to the determinant and the null space.</li>
+    <li><strong>Interim links.</strong> Until lessons 9, 13 and 16 are written, the warm-up draws on lesson 1 and Layer 4 gives its own short argument for the determinant. When those pages exist, the warm-up moves to lessons 13 and 16, and Layer 4 points back to the determinant and the null space.</li>
     <li><strong>Challenges.</strong> Seed 17.1 is hard because it must be done from <span class="vec">Av</span> = λ<span class="vec">v</span> alone, without the characteristic equation the page has just taught. Branch 17.2 is hard because it extends the definition to repeated application: the learner must see that the directions survive and only the numbers change. Canopy 17.3 is a meeting point with the Probability leaf: the learner builds the matrix from words, recognises the steady state as the λ = 1 eigenvector, and uses the trace to find the other eigenvalue without solving.</li>
     <li><strong>Plate 17.1, purpose.</strong> A matrix turns most directions; the green lines are the ones it only stretches. The rest of the page is the study of those lines.</li>
   </ol>
@@ -414,7 +456,7 @@ const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- shared maths ---------- */
-const ap = (A, x, y) => apply(A, [x, y]);   /* the library rule; page 6 introduces it */
+const ap = (A, x, y) => apply(A, [x, y]);   /* the library rule; lesson 6 introduces it */
 const unit = v => { const L = Math.hypot(v[0], v[1]); return [v[0]/L, v[1]/L]; };
 function fmt(x, dp = 3){ if (!isFinite(x)) return 'n/a'; if (Math.abs(x) < 1e-9) x = 0; return String(+x.toFixed(dp)).replace('-', '−'); }
 function niceDir(v){
@@ -427,7 +469,7 @@ function niceDir(v){
   if (s[0] < -1e-9 || (Math.abs(s[0]) < 1e-9 && s[1] < 0)) s = [-s[0], -s[1]];
   return '(' + fmt(s[0]) + ', ' + fmt(s[1]) + ')';
 }
-/* eigen() comes from this leaf's library, sam.js (page 17) */
+/* eigen() comes from this leaf's library, sam.js (lesson 17) */
 
 /* ---------- canvas helpers ---------- */
 function colors(){

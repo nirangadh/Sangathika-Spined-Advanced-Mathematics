@@ -128,9 +128,17 @@ figure.tree figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
 .tree-leaf.coming .blade{fill:var(--surface)}
 .tree-leaf text{font-family:var(--f-body);font-size:11px;fill:var(--ink);pointer-events:none}
 
-/* two columns */
+/* start here: the first lesson, and the lesson this browser opened last (site.js) */
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0}
+.go{display:inline-block;font-weight:700;font-size:1rem;padding:.6rem 1rem;border-radius:6px;border:1px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none}
+.go.primary{background:var(--ink);color:var(--paper)}
+.go:hover{border-color:var(--crimson);color:var(--crimson)}
+.go.primary:hover{background:var(--crimson);color:#fff}
+.go[hidden]{display:none}
+
+/* two columns. The leaves come first in the source, so a phone meets them before the briefing. */
 .columns{display:grid;grid-template-columns:1fr;gap:2.5rem;padding:2rem 0 3rem}
-@media (min-width:760px){.columns{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem}.groups{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto;padding-right:.3rem;scrollbar-width:thin}}
+@media (min-width:760px){.columns{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem}.columns .project{grid-column:1;grid-row:1}.columns .groups{grid-column:2;grid-row:1}.groups{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto;padding-right:.3rem;scrollbar-width:thin}}
 .project section{margin-bottom:2.5rem}
 .project figure.scene{margin:1rem 0 1.2rem;padding:0}
 .project figure.scene svg{display:block;width:100%;max-width:30rem;height:auto}
@@ -185,6 +193,10 @@ figure.tree figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
 .midrib li a,.midrib li span{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:4px;border:1px solid var(--rule);font-family:var(--f-mono);font-size:.78rem;text-decoration:none;color:var(--muted);background:var(--surface)}
 .midrib li.built a,.midrib li.built span{background:var(--eig);border-color:var(--eig);color:#fff}
 .midrib li.current a,.midrib li.current span{outline:2px solid var(--crimson);outline-offset:1px}
+/* a dot on a lesson whose check this browser has finished (site.js) */
+.midrib li{position:relative}
+.midrib li.done a::after{content:"";position:absolute;top:-.3rem;right:-.3rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--crimson);border:2px solid var(--paper)}
+.strip-key{margin:-1.4rem 0 2rem}
 
 table.pages{width:100%;border-collapse:collapse;font-size:.92rem}
 table.pages th{text-align:left;font-family:var(--f-mono);font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.5rem .6rem;border-bottom:1px solid var(--rule)}

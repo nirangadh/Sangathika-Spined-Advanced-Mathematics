@@ -1,9 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 600" role="img" aria-labelledby="tree-title tree-desc" font-family="Open Sans, sans-serif">
 <title id="tree-title">The Sangathika tree</title>
-<desc id="tree-desc">A tree with thirteen labelled leaves. Three root leaves (Functions, Trigonometry, Exponentials and logarithms) grow below the soil line. Four leaves grow on the trunk (Logic and sets, Counting, Modular arithmetic, Graphs). The crown holds Probability and Statistics on the left bough, Sequences, Differentiation and Integration on the right bough, and Linear Algebra at the top.</desc>
+<desc id="tree-desc">A tree with thirteen labelled leaves. Three root leaves (Functions, Trigonometry, Exponentials and logarithms) grow below the soil line. Four leaves grow on the trunk (Logic and sets, Counting, Modular arithmetic, Graphs). The crown holds Probability and Statistics on the left bough, Sequences, Differentiation and Integration on the right bough, and Linear Algebra at the top. A leaf with no lesson built yet is drawn as a bud.</desc>
 <metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata>
 <defs>
   <path id="blade" d="M0,0 C-26,-18 -38,-52 0,-86 C38,-52 26,-18 0,0 Z"/>
+  <path id="bud" d="M0,0 L0,-12 M0,-10 C-12,-18 -12,-36 0,-50 C12,-36 12,-18 0,-10 Z"/>
+  <g id="budveins" fill="none" stroke-width="1.2">
+    <path d="M0,-10 C-4,-22 -4,-36 0,-50 M0,-10 C4,-22 4,-36 0,-50"/>
+  </g>
   <g id="veins" fill="none" stroke-width="1.2">
     <path d="M0,0 L0,-86"/>
     <path d="M0,-22 L-13,-38 M0,-22 L13,-38 M0,-42 L-14,-56 M0,-42 L14,-56 M0,-60 L-9,-70 M0,-60 L9,-70"/>

@@ -174,6 +174,11 @@ def check_search():
         if not r["noindex"] and not listed: fails.append(f"indexed page missing from sitemap: {rel(path)}")
         if not (ROOT / "assets" / "cards" / f"{r['card']}.png").exists():
             fails.append(f"social card missing: assets/cards/{r['card']}.png")
+    tree = (ROOT / "index.html").read_text(encoding="utf-8")
+    for marker, want, why in (("sam:leaves", build.leaf_cards(), "leaf cards"), ("sam:start", build.start_links(), "start link")):
+        m = re.search(r"<!-- %s -->\n(.*?)\n<!-- /%s -->" % (marker, marker), tree, flags=re.S)
+        if not m or m.group(1) != want:
+            fails.append(f"tree page {why} out of date (run tools/build.py): index.html")
     for L in build.LEAVES.values():
         leaf_html = (ROOT / L["slug"] / "index.html").read_text(encoding="utf-8")
         for p in L.get("pages", []):
@@ -188,6 +193,26 @@ def check_search():
         fails.append("CNAME does not read www.sangathika.com")
 
 # ------------------------------------------------------------ lessons (page contract)
+
+class Layers(html.parser.HTMLParser):
+    """Counts check questions on the core path, and any that sit outside a layer's check block."""
+    def __init__(self):
+        super().__init__(); self.stack = []; self.core = 0; self.loose = 0; self.deeper = 0
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs); cls = (a.get("class") or "").split()
+        if tag in ("details", "div"):
+            kind = "deeper" if tag == "details" and "deeper" in cls else "incheck" if "incheck" in cls else ""
+            self.stack.append((tag, kind))
+            if kind == "deeper": self.deeper += 1
+            if tag == "div" and "q" in cls and "data-check" in a:
+                kinds = [k for _, k in self.stack]
+                if "incheck" not in kinds: self.loose += 1
+                if "deeper" not in kinds: self.core += 1
+    def handle_endtag(self, tag):
+        if tag in ("details", "div"):
+            for i in range(len(self.stack) - 1, -1, -1):
+                if self.stack[i][0] == tag:
+                    del self.stack[i:]; break
 
 LIBRARY = ("vec", "add", "sub", "scale", "len", "bearing", "combine", "zeroRecipe", "independent", "apply", "det", "eigen", "dot", "inverse", "compose")
 
@@ -213,9 +238,23 @@ def check_lessons():
                 fails.append(f"lesson strip out of date (run tools/build.py): {where}")
             if pgd["number"] > 1 and 'id="warm-up"' not in t:
                 fails.append(f"no warm-up: {where}")
+            # six check questions, each at the end of the layer it tests; the tally sits in #check
+            nums = sorted(re.findall(r'<div class="q" data-check="(\d)">', t))
+            if nums != list("123456"):
+                fails.append(f"a lesson holds check questions 1 to 6, once each (found {''.join(nums) or 'none'}): {where}")
             chk = re.search(r'<section[^>]*id="check".*?</section>', t, flags=re.S)
-            if not chk or chk.group(0).count('class="q"') != 6:
-                fails.append(f"check section must hold six questions: {where}")
+            if not chk or "data-check-score" not in chk.group(0):
+                fails.append(f"no core-path card (section#check with the tally): {where}")
+            lay = Layers(); lay.feed(t)
+            if lay.core < 1:
+                fails.append(f"no check question on the core path (outside the deeper layers): {where}")
+            if lay.loose:
+                fails.append(f"{lay.loose} check question(s) outside a layer's check block: {where}")
+            for d in re.findall(r'<details class="deeper">\s*<summary>(.*?)</summary>', t, flags=re.S):
+                if 'class="what"' not in d or 'class="mins"' not in d:
+                    fails.append(f"a deeper layer whose summary lacks its one-line brief or its minutes: {where}")
+            if lay.deeper and "data-open-layers" not in t:
+                fails.append(f"deeper layers without the open-every-layer button: {where}")
             levels = set(re.findall(r'class="challenge"[^>]*data-level="(\w+)"', t))
             for need in ("seed", "branch"):
                 if need not in levels: fails.append(f"no {need} challenge: {where}")
@@ -229,7 +268,7 @@ def check_lessons():
                 if f'id="plate-{pgd["number"]}-{d["k"]}"' not in t:
                     fails.append(f"demo anchor plate-{pgd['number']}-{d['k']} missing: {where}")
             for need, why in (('id="next"', "footer promise"), ('class="notes"', "teacher note"),
-                              ('../../assets/lesson.js', "lesson.js"), ('../sam.js', "the leaf library")):
+                              ('../../assets/lesson.js', "lesson.js"), ('../../assets/site.js', "site.js"), ('../sam.js', "the leaf library")):
                 if need not in t: fails.append(f"no {why}: {where}")
             for fn in LIBRARY:
                 if re.search(r"(function\s+" + fn + r"\s*\(|(const|let|var)\s+" + fn + r"\s*=)", t):
