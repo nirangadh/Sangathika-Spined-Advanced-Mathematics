@@ -2,8 +2,10 @@
 // Shared behaviour for every lesson page. All teaching text is already in the HTML:
 // this script only reveals, hides, checks and remembers. Progress is kept in this
 // browser only, under one key per leaf, and is never sent anywhere.
-// Stored under sam-progress-<leaf>: one entry per challenge, and "lessons", which holds
-// for each lesson the check answers given and whether its core check is done.
+// Stored under sam-progress-<leaf>: one entry per challenge, keyed by the lesson's slug and the
+// challenge's place on the page ("span/1"), and "lessons", which holds for each lesson the check
+// answers given and whether its core check is done. Nothing is keyed by a lesson's number,
+// so renumbering a leaf never moves a learner's progress onto another lesson.
 (function(){
 'use strict';
 
@@ -112,7 +114,20 @@ function openFor(id){
   }
   if (opened) t.scrollIntoView();
 }
-function fromHash(){ try { openFor(decodeURIComponent(location.hash.slice(1))); } catch (e) {} }
+/* a link made before a leaf was renumbered: plate-2-3 on the lesson that is now number 3 means that lesson's third plate */
+function renumbered(id){
+  var m = /^(plate|challenge)-\d+-(\d+)$/.exec(id);
+  if (!m || document.getElementById(id)) return id;
+  var el = document.querySelector('[id^="' + m[1] + '-"][id$="-' + m[2] + '"]');
+  return el ? el.id : id;
+}
+function fromHash(){
+  try {
+    var id = decodeURIComponent(location.hash.slice(1)), now = renumbered(id);
+    if (now !== id){ location.replace('#' + now); return; }
+    openFor(id);
+  } catch (e) {}
+}
 window.addEventListener('hashchange', fromHash);
 document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -157,7 +172,7 @@ document.querySelectorAll('[data-reveal]').forEach(function(btn){
    A form.commit, three details.hint, a details.solution[hidden] and p.result[hidden].
    Hints open in order; the solution appears only after an answer is committed. */
 document.querySelectorAll('.challenge').forEach(function(ch){
-  var id = ch.id, st = state[id] || (state[id] = { hints: 0, committed: false, solved: false });
+  var id = slug + '/' + ch.id.replace(/^challenge-\d+-/, ''), st = state[id] || (state[id] = { hints: 0, committed: false, solved: false });
   var hints = Array.prototype.slice.call(ch.querySelectorAll('details.hint'));
   var count = ch.querySelector('.hint-count'), sol = ch.querySelector('details.solution');
   var form = ch.querySelector('form.commit'), res = ch.querySelector('.result');
