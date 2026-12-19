@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Basis and coordinates of vectors, visually | Sangathika</title>
+<meta name="description" content="A basis is a set of independent vectors that spans the space, so every vector has unique coordinates. Switch the grid and watch the numbers.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/basis-and-coordinates/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Basis and coordinates of vectors, visually">
+<meta property="og:description" content="A basis is a set of independent vectors that spans the space, so every vector has unique coordinates. Switch the grid and watch the numbers.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/basis-and-coordinates/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-basis-and-coordinates.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Basis and coordinates lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Basis and coordinates","description":"A basis is a set of independent vectors that spans the space, so every vector has unique coordinates. Switch the grid and watch the numbers.","url":"https://www.sangathika.com/linear-algebra/basis-and-coordinates/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"basis","url":"https://www.sangathika.com/linear-algebra/#term-basis"},{"@type":"DefinedTerm","name":"coordinates","url":"https://www.sangathika.com/linear-algebra/#term-coordinates"},{"@type":"DefinedTerm","name":"standard basis","url":"https://www.sangathika.com/linear-algebra/#term-standard-basis"},{"@type":"DefinedTerm","name":"dimension","url":"https://www.sangathika.com/linear-algebra/#term-dimension"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":5,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-19","dateModified":"2026-12-19","image":"https://www.sangathika.com/assets/cards/linear-algebra-basis-and-coordinates.png","competencyRequired":[{"@type":"DefinedTerm","name":"span"},{"@type":"DefinedTerm","name":"linear independence"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Basis and coordinates","item":"https://www.sangathika.com/linear-algebra/basis-and-coordinates/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 5</p>
+    <h1>Basis and coordinates</h1>
+    <p class="idea">A <strong>basis</strong> is a set of independent vectors that spans the space, so every vector has unique coordinates.</p>
+    <p class="lede">Does an arrow carry its own numbers? The crimson arrow in the plate is <span class="vec cv">v</span> = (3, 4), the first arrow of this leaf. Behind it you can lay two grids: the square grid of <span class="vec ca">i</span> = (1, 0) and <span class="vec ce">j</span> = (0, 1), or a tilted grid of <span class="vec ca">b</span><sub>1</sub> = (1, 1) and <span class="vec ce">b</span><sub>2</sub> = (1, −1). Switch the grid and watch what changes, and what does not.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>In the tilted grid, the arrow (3, 4) is some amount of <span class="vec">b</span><sub>1</sub> plus some amount of <span class="vec">b</span><sub>2</sub>. What are the two amounts?</p><div class="opts"><button class="opt" type="button">(3, 4): an arrow keeps its numbers</button><button class="opt" type="button">(7, −1)</button><button class="opt" type="button" data-correct>(3.5, −0.5)</button><button class="opt" type="button">(4, 3)</button></div><p class="fb" hidden aria-live="polite">3.5(1, 1) − 0.5(1, −1) = (3.5 − 0.5, 3.5 + 0.5) = (3, 4). The tip is the same point; only the numbers are new. The amounts (7, −1) land on (6, 8), twice too far, because each step of <span class="vec">b</span><sub>1</sub> already moves 1 east and 1 north. Switch the grid in the plate and count the steps.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../span/">lesson 3, span</a>: what a set of arrows can reach; <a href="../linear-independence/">lesson 4, linear independence</a>: when an arrow in a set is spare.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses two house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together; books call it a linear combination.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-5-1">
+    <p class="plate-title"><b>Plate 5.1</b> · Same arrow, two grids</p>
+    <canvas id="heroCv" class="plane drag" tabindex="0" aria-label="The arrow 3, 4 from the origin, with a grid behind it. In the square grid the steps are i, one east, and j, one north. In the tilted grid the steps are b1 equals 1, 1 and b2 equals 1, minus 1. A dashed path of steps along the grid lands on the tip of the arrow."></canvas>
+    <div class="row" role="group" aria-label="Choose the grid">
+      <button class="tog" type="button" data-grid="0" aria-pressed="true">Square grid: i and j</button>
+      <button class="tog" type="button" data-grid="1" aria-pressed="false">Tilted grid: b<sub>1</sub> and b<sub>2</sub></button>
+    </div>
+    <dl class="ro">
+      <dt>The arrow's tip</dt><dd id="heroTip"></dd>
+      <dt>Numbers in the square grid</dt><dd id="heroIJ"></dd>
+      <dt>Numbers in the tilted grid</dt><dd id="heroB"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 5.1: press a button to change the grid behind the arrow. The dashed steps show the recipe in that grid. Drag the tip, or use the arrow keys, to try another arrow.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built current"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates" aria-current="page">05</a></li><li><span title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</span></li><li><span title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</span></li><li><span title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</span></li><li><span title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</span></li><li><span title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</span></li><li><span title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</span></li><li><span title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</span></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li><span title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</span></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li><span title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</span></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 3 and 4</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>What is the span of <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1)?</p><div class="opts"><button class="opt" type="button">A line through the origin</button><button class="opt" type="button" data-correct>The whole plane</button><button class="opt" type="button">The parallelogram between the two arrows</button><button class="opt" type="button">Only the points <span class="vec">v</span> + <span class="vec">w</span> and <span class="vec">v</span> − <span class="vec">w</span></button></div><p class="fb" hidden aria-live="polite">The two arrows do not lie on one line, so their recipes reach every point, including points behind both arrows. You hunted four rings with them in <a href="../span/#plate-3-2">Plate 3.2 of lesson 3, span</a>.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Which sentence is the test for linear independence?</p><div class="opts"><button class="opt" type="button">No two of the vectors lie on one line</button><button class="opt" type="button" data-correct>The only recipe that lands on the origin is the one with every amount zero</button><button class="opt" type="button">Some recipe of the vectors lands on the origin</button></div><p class="fb" hidden aria-live="polite">This is the definition in <a href="../linear-independence/#l2">Layer 2 of lesson 4, linear independence</a>. The pair test misses <span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">u</span> = (2, 5): no two share a line, yet <span class="vec">v</span> + <span class="vec">w</span> − <span class="vec">u</span> = <span class="vec">0</span>.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>What a grid needs</a></li>
+    <li><a href="#l2"><span>2</span>Basis and coordinates, defined</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: choosing a basis</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: finding coordinates</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: three dimensions</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">What a set of arrows needs to make a grid</h2>
+  </div>
+  <div class="prose">
+    <p>In Plate 5.1 the arrow never moved, but its numbers did. In the square grid it is (3, 4): 3 of <span class="vec">i</span> and 4 of <span class="vec">j</span>, the recipe you met in <a href="../linear-combinations/#l2">lesson 2, linear combinations</a>. In the tilted grid it is (3.5, −0.5): 3.5 of <span class="vec">b</span><sub>1</sub> and −0.5 of <span class="vec">b</span><sub>2</sub>. Both recipes land on the same tip.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>The numbers belong to the arrow and the grid together</h3>
+    <div class="prose">
+      <p>It is natural to think that (3, 4) is part of the arrow, like its length. It is not. The numbers say how to build the arrow from two chosen ingredients, so they change when the ingredients change.</p>
+    </div>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">One length</p>
+        <h3>2 metres or 200 centimetres</h3>
+        <p>A length of cloth measures 2 metres. Measured in centimetres, it is 200. The cloth did not grow. The number belongs to the length and the unit together.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">One arrow</p>
+        <h3>(3, 4) or (3.5, −0.5)</h3>
+        <p>The arrow did not move. Its numbers belong to the arrow and the grid together. Change the grid, and both numbers change.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The comparison breaks at one point, and the break matters. A new unit multiplies one number by one factor: 2 metres times 100. A new grid mixes the two numbers. The first new number, 3.5, is half of 3 + 4. The second, −0.5, is half of 3 − 4. Each new number uses both old ones.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Not every set of arrows makes a grid. Plate 5.2 tries four sets, built from the arrows of lessons 3 and 4: <span class="vec">v</span> = (3, 4), <span class="vec">w</span> = (−1, 1), the partner <span class="vec">p</span> = (−1.5, −2), and <span class="vec">u</span> = (2, 5).</p>
+  </div>
+
+  <div class="plate" id="plate-5-2">
+    <p class="plate-title"><b>Plate 5.2</b> · Which sets make a grid?</p>
+    <div data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Which set gives every point of the plane exactly one recipe?</p><div class="opts"><button class="opt" type="button" data-correct><span class="vec">v</span> and <span class="vec">w</span></button><button class="opt" type="button"><span class="vec">v</span> and <span class="vec">p</span></button><button class="opt" type="button"><span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">u</span>: more arrows reach more</button><button class="opt" type="button">All of them</button></div><p class="fb" hidden aria-live="polite">Only <span class="vec">v</span> and <span class="vec">w</span>. The pair <span class="vec">v</span> and <span class="vec">p</span> lies on one line, so most points get no recipe. The set <span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">u</span> reaches every point, but <span class="vec">u</span> = <span class="vec">v</span> + <span class="vec">w</span> is spare, so every point gets endlessly many. Try each set, and drag the ring.</p></div>
+    </div>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="grCv" class="plane drag" tabindex="0" aria-label="The arrows of the chosen set from the origin, the grid lines their recipes make, and a ring you can drag. Dashed steps along the arrows show each recipe that lands on the ring."></canvas>
+        <p class="small" style="margin:0">Keyboard: use the arrow keys to move the ring. It snaps to half steps.</p>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a set. The plate draws the grid lines that the set's recipes make, and shows the recipes that land on the ring. Drag the ring to any point.</p>
+        <div class="row" role="group" aria-label="Choose a set of arrows">
+          <button class="tog" type="button" data-set="0" aria-pressed="true">v and w</button>
+          <button class="tog" type="button" data-set="1" aria-pressed="false">v and p</button>
+          <button class="tog" type="button" data-set="2" aria-pressed="false">v, w and u</button>
+          <button class="tog" type="button" data-set="3" aria-pressed="false">v alone</button>
+        </div>
+        <ul class="key">
+          <li><span class="sw v"></span><span class="vec">v</span></li>
+          <li><span class="sw a"></span><span class="vec">w</span></li>
+          <li><span class="sw e"></span><span><span class="vec">p</span> or <span class="vec">u</span></span></li>
+        </ul>
+        <dl class="ro">
+          <dt>The ring</dt><dd id="grRing"></dd>
+          <dt>Recipes for the ring</dt><dd id="grCount"></dd>
+          <dt>For example</dt><dd id="grRec"></dd>
+          <dt>A basis?</dt><dd id="grBasis"></dd>
+        </dl>
+        <p class="status" id="grStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Each set that failed shows one thing a grid needs. The arrows <span class="vec">v</span> and <span class="vec">p</span> lie on one line, so their grid collapses onto that line, and a ring off it has no recipe. A grid must reach every point: its arrows must span the plane, as in lesson 3. The set <span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">u</span> reaches every point, but (2, 5) has the recipe <span class="vec">v</span> + <span class="vec">w</span>, the recipe <span class="vec">u</span>, and endlessly many more. A grid must give each point one recipe: its arrows must be linearly independent, as in lesson 4.</p>
+    <p>A set that does both is called a <strong>basis</strong>, and its arrows are the basis vectors. A basis is the smallest set that still reaches everything: drop <span class="vec">w</span> from <span class="vec">v</span> and <span class="vec">w</span>, and only a line is left. The amounts in a point's one recipe are its <strong>coordinates</strong> in that basis. Books also call them the components of the vector in that basis, or its coordinate vector.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>In Plate 5.1 the numbers of the arrow changed from (3, 4) to (3.5, −0.5). What changed?</p><div class="opts"><button class="opt" type="button">The arrow moved to a new place</button><button class="opt" type="button">The arrow got shorter: √(3.5² + 0.5²) is about 3.54, not 5</button><button class="opt" type="button" data-correct>Only the grid used to describe it: the tip is the same point</button><button class="opt" type="button">The first numbers were wrong</button></div><p class="fb" hidden aria-live="polite">3<span class="vec">i</span> + 4<span class="vec">j</span> and 3.5<span class="vec">b</span><sub>1</sub> − 0.5<span class="vec">b</span><sub>2</sub> land on the same tip, so the arrow and its length 5 are unchanged. Pythagoras on (3.5, −0.5) gives the wrong length because the steps of the tilted grid are not 1 long: each is about 1.41. Coordinates belong to the arrow and the basis together.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Do <span class="vec">v</span> = (3, 4) and <span class="vec">p</span> = (−1.5, −2) form a basis of the plane?</p><div class="opts"><button class="opt" type="button">Yes: any two arrows form a basis of the plane</button><button class="opt" type="button" data-correct>No: they lie on one line, so they reach only that line</button><button class="opt" type="button">Yes, because neither of them is the zero arrow</button></div><p class="fb" hidden aria-live="polite"><span class="vec">p</span> = −0.5<span class="vec">v</span>, so every recipe of the two stays on the line of <span class="vec">v</span>, and their grid collapses there, as in Plate 5.2. The point (2, 5) gets no recipe, so it has no coordinates. Two arrows form a basis of the plane only when they do not lie on one line.</p></div>
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p><span class="vec">v</span> and <span class="vec">w</span> form a basis. Add <span class="vec">u</span> = (2, 5). Do <span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">u</span> form a basis?</p><div class="opts"><button class="opt" type="button">Yes: more arrows reach more points</button><button class="opt" type="button" data-correct>No: <span class="vec">u</span> = <span class="vec">v</span> + <span class="vec">w</span> is spare, so points get more than one recipe</button><button class="opt" type="button">Yes, because no two of the three lie on one line</button></div><p class="fb" hidden aria-live="polite">The span is still the whole plane, but the set is dependent: (2, 5) is both <span class="vec">v</span> + <span class="vec">w</span> and <span class="vec">u</span>. With more than one recipe, a point has no single pair of numbers. A basis has no spare arrow.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Basis and coordinates: the definitions</h2>
+  </div>
+  <div class="eq big" aria-label="x equals c1 times b1 plus c2 times b2, and the coordinates of x in the basis b1, b2 are c1 and c2"><span style="white-space:nowrap"><span class="vec">x</span> = <span class="m">c</span><sub>1</sub><span class="vec">b</span><sub>1</sub> + <span class="m">c</span><sub>2</sub><span class="vec">b</span><sub>2</sub></span> <span style="white-space:nowrap">gives the coordinates (<span class="m">c</span><sub>1</sub>, <span class="m">c</span><sub>2</sub>)</span></div>
+  <div class="prose">
+    <p>A basis of the plane is a list of vectors that spans the plane and is linearly independent. The coordinates of a vector <span class="vec">x</span> in the basis <span class="vec">b</span><sub>1</sub>, <span class="vec">b</span><sub>2</sub> are the amounts <span class="m">c</span><sub>1</sub> and <span class="m">c</span><sub>2</sub> in the recipe that lands on <span class="vec">x</span>.</p>
+    <p>Each half of the definition does one job. Spanning means every vector has at least one recipe. Independence means no vector has two: if two different recipes landed on <span class="vec">x</span>, subtracting one from the other would give a zero recipe that is not all zeros, as check question 6 of lesson 4 showed. So in a basis every vector has exactly one recipe, and its coordinates are never in doubt.</p>
+    <p>The square grid is the <strong>standard basis</strong>, <span class="vec">i</span> = (1, 0) and <span class="vec">j</span> = (0, 1). In it, the coordinates of an arrow are its components. That is why the numbers seemed to belong to the arrow: until now, every arrow was read in this one basis.</p>
+    <p>A basis is a list in order. The first coordinate is the amount of the first basis vector, so swapping the basis vectors swaps the coordinates.</p>
+    <p>Every basis of the plane has exactly two vectors. One arrow reaches only a line, and three arrows in the plane are never independent, as <a href="../linear-independence/#plate-4-3">Plate 4.3 of lesson 4</a> found. The number of vectors in a basis is called the <strong>dimension</strong>. The plane has dimension 2. Space has dimension 3: two arrows are not enough there, as Layer 5 shows.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="wide">
+      <thead><tr><th>The set</th><th>Spans the plane?</th><th>Independent?</th><th>A basis?</th></tr></thead>
+      <tbody>
+        <tr><td><span class="vec">i</span> and <span class="vec">j</span></td><td>Yes</td><td>Yes</td><td>Yes: the standard basis</td></tr>
+        <tr><td><span class="vec">b</span><sub>1</sub> = (1, 1) and <span class="vec">b</span><sub>2</sub> = (1, −1)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td><span class="vec">v</span> and <span class="vec">w</span></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td><span class="vec">v</span> and <span class="vec">p</span></td><td>No: a line</td><td>No: <span class="vec">v</span> + 2<span class="vec">p</span> = <span class="vec">0</span></td><td>No</td></tr>
+        <tr><td><span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">u</span></td><td>Yes</td><td>No: <span class="vec">v</span> + <span class="vec">w</span> − <span class="vec">u</span> = <span class="vec">0</span></td><td>No</td></tr>
+        <tr><td><span class="vec">v</span> alone</td><td>No: a line</td><td>Yes</td><td>No</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains two functions on this page. <code>isBasis</code> is the definition in the plane: two arrows, independent. <code>coords</code> finds the one recipe that lands on an arrow, and gives <code>null</code> when the list is not a basis.</p>
+<pre><code>coords(vec(3, 4), [vec(1, 0), vec(0, 1)])      // [3, 4]: in the standard basis, the components
+coords(vec(3, 4), [vec(1, 1), vec(1, -1)])     // [3.5, -0.5]: the same arrow in the tilted grid
+combine(3.5, vec(1, 1), -0.5, vec(1, -1))      // [3, 4]: that recipe lands back on the arrow
+coords(vec(3, 4), [vec(1, -1), vec(1, 1)])     // [-0.5, 3.5]: swap the basis, swap the numbers
+coords(vec(2, 5), [vec(3, 4), vec(-1, 1)])     // [1, 1]: lesson 4's one recipe, v + w
+isBasis([vec(3, 4), vec(-1.5, -2)])            // false: v and p lie on one line
+coords(vec(2, 5), [vec(3, 4), vec(-1.5, -2)])  // null: no basis, so no coordinates</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p><span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1) are not perpendicular, and neither has length 1. Can they still form a basis?</p><div class="opts"><button class="opt" type="button" data-correct>Yes: they span the plane and are independent, and that is all a basis needs</button><button class="opt" type="button">No: basis vectors must be perpendicular</button><button class="opt" type="button">No: basis vectors must have length 1</button></div><p class="fb" hidden aria-live="polite">The definition asks for two things only. Perpendicular arrows of length 1, like <span class="vec">i</span> and <span class="vec">j</span>, make coordinates easy to read, but they are a convenience. <span class="vec">b</span><sub>1</sub> and <span class="vec">b</span><sub>2</sub> each have length about 1.41, and they form a basis too.</p></div>
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>In the basis <span class="vec">b</span><sub>1</sub>, <span class="vec">b</span><sub>2</sub> the arrow (3, 4) has coordinates (3.5, −0.5). What are its coordinates in the basis <span class="vec">b</span><sub>2</sub>, <span class="vec">b</span><sub>1</sub>, the same two arrows in the other order?</p><div class="opts"><button class="opt" type="button">(3.5, −0.5): the same arrows give the same numbers</button><button class="opt" type="button" data-correct>(−0.5, 3.5)</button><button class="opt" type="button">(0.5, −3.5)</button></div><p class="fb" hidden aria-live="polite">The first coordinate is the amount of the first basis vector. Now that is <span class="vec">b</span><sub>2</sub>, and the recipe is −0.5<span class="vec">b</span><sub>2</sub> + 3.5<span class="vec">b</span><sub>1</sub> = (3, 4). The coordinates (3.5, −0.5) read in this order would land on 3.5(1, −1) − 0.5(1, 1) = (3, −4), a different arrow.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Five of the six check questions sit above, at the end of those two layers. The last one sits in Layer 5.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: why people choose one basis over another, how to compute coordinates, and a plate that turns space in your hands. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Two challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Why choose one basis over another</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Streets and marks: the same facts, read in the basis that makes them easy.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Every basis of the plane describes every point, so no basis knows more than another. What changes is which questions are easy to answer. People choose the basis that fits the question.</p>
+  </div>
+  <div class="pair">
+    <div class="side">
+      <p class="tag cv">Streets</p>
+      <h3>The driver's numbers</h3>
+      <p>Lesson 3's town has streets in two directions, like <span class="vec">v</span> and <span class="vec">w</span>. On the map a corner sits at (2, 5). To a driver it is one street length in the direction of <span class="vec">v</span> and one in the direction of <span class="vec">w</span>: coordinates (1, 1) in the basis <span class="vec">v</span>, <span class="vec">w</span>. Those are the numbers you can drive.</p>
+    </div>
+    <div class="hinge" aria-hidden="true">vs</div>
+    <div class="side">
+      <p class="tag cr">Marks</p>
+      <h3>The teacher's numbers</h3>
+      <p>A student scores 70 for coursework and 50 in the exam: the arrow (70, 50). In the basis <span class="vec">b</span><sub>1</sub>, <span class="vec">b</span><sub>2</sub> the same arrow is (60, 10). The first coordinate is the average mark. The second is half the gap between the two marks.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Check the marks: 60(1, 1) + 10(1, −1) = (60 + 10, 60 − 10) = (70, 50). For any two numbers <span class="m">x</span> and <span class="m">y</span>, the coordinates in <span class="vec">b</span><sub>1</sub>, <span class="vec">b</span><sub>2</sub> are half the sum and half the difference: ((<span class="m">x</span> + <span class="m">y</span>) ÷ 2, (<span class="m">x</span> − <span class="m">y</span>) ÷ 2). That is how (3, 4) became (3.5, −0.5) in Plate 5.1.</p>
+    <p>One caution. Pythagoras turns coordinates into a length only in a basis of perpendicular arrows of length 1, like <span class="vec">i</span> and <span class="vec">j</span>. In the tilted grid, √(3.5² + 0.5²) is about 3.54, not the true length 5. The arrows <span class="vec">b</span><sub>1</sub> and <span class="vec">b</span><sub>2</sub> are perpendicular and of equal length, about 1.41, so multiplying 3.54 by 1.41 gives the 5 back. Lesson 19, change of basis, takes this further: it reads a matrix in the basis where the matrix is simplest.</p>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">How to find coordinates: solve for the recipe</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Write the two amounts as unknowns and compare components. One number says whether you can.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Plate 5.1 found the coordinates by drawing. Algebra finds them by solving for the recipe, exactly as <a href="../span/#l4">Layer 4 of lesson 3</a> did.</p>
+  </div>
+  <ol class="steps">
+    <li><div>
+      <p><strong>In the basis <span class="vec">b</span><sub>1</sub>, <span class="vec">b</span><sub>2</sub>.</strong> Ask for <span class="m">a</span>(1, 1) + <span class="m">b</span>(1, −1) = (3, 4). One equation per component:</p>
+      <div class="eq"><span class="m">a</span> + <span class="m">b</span> = 3 &nbsp;&nbsp; and &nbsp;&nbsp; <span class="m">a</span> − <span class="m">b</span> = 4</div>
+      <p>Add them: 2<span class="m">a</span> = 7, so <span class="m">a</span> = 3.5. Then <span class="m">b</span> = 3 − 3.5 = −0.5. The coordinates are (3.5, −0.5).</p>
+    </div></li>
+    <li><div>
+      <p><strong>In the basis <span class="vec">v</span>, <span class="vec">w</span>.</strong> Ask for <span class="m">a</span>(3, 4) + <span class="m">b</span>(−1, 1) = (<span class="m">x</span>, <span class="m">y</span>):</p>
+      <div class="eq">3<span class="m">a</span> − <span class="m">b</span> = <span class="m">x</span> &nbsp;&nbsp; and &nbsp;&nbsp; 4<span class="m">a</span> + <span class="m">b</span> = <span class="m">y</span></div>
+      <p>Add them: 7<span class="m">a</span> = <span class="m">x</span> + <span class="m">y</span>. These are lesson 3's formulas: <span class="m">a</span> = (<span class="m">x</span> + <span class="m">y</span>) ÷ 7 and <span class="m">b</span> = (3<span class="m">y</span> − 4<span class="m">x</span>) ÷ 7. For (0, 7): <span class="m">a</span> = 7 ÷ 7 = 1 and <span class="m">b</span> = 21 ÷ 7 = 3. The coordinates are (1, 3), and <span class="vec">v</span> + 3<span class="vec">w</span> = (0, 7) is the straight-north answer of lesson 2.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Any basis of the plane.</strong> For basis vectors (<span class="m">x</span><sub>1</sub>, <span class="m">y</span><sub>1</sub>) and (<span class="m">x</span><sub>2</sub>, <span class="m">y</span><sub>2</sub>) and a target (<span class="m">x</span>, <span class="m">y</span>), the same two steps give</p>
+      <div class="eq"><span class="m">c</span><sub>1</sub> = (<span class="m">x</span><span class="m">y</span><sub>2</sub> − <span class="m">y</span><span class="m">x</span><sub>2</sub>) ÷ <span class="m">d</span> &nbsp;&nbsp; and &nbsp;&nbsp; <span class="m">c</span><sub>2</sub> = (<span class="m">x</span><sub>1</sub><span class="m">y</span> − <span class="m">y</span><sub>1</sub><span class="m">x</span>) ÷ <span class="m">d</span>, &nbsp; where <span class="m">d</span> = <span class="m">x</span><sub>1</sub><span class="m">y</span><sub>2</sub> − <span class="m">x</span><sub>2</sub><span class="m">y</span><sub>1</sub></div>
+      <p>This is what <code>coords</code> in sam.js computes.</p>
+    </div></li>
+  </ol>
+  <div class="worked">
+    <p class="plate-title"><b>Worked example</b> · one ring, three bases</p>
+    <p>Lesson 3's ring at (5, 2). In the basis <span class="vec">v</span>, <span class="vec">w</span>: <span class="m">a</span> = (5 + 2) ÷ 7 = 1 and <span class="m">b</span> = (6 − 20) ÷ 7 = −2. In the basis <span class="vec">b</span><sub>1</sub>, <span class="vec">b</span><sub>2</sub>: half the sum and half the difference, (3.5, 1.5).</p>
+    <p><span class="check">Check:</span> (3, 4) − 2(−1, 1) = (3 + 2, 4 − 2) = (5, 2), and 3.5(1, 1) + 1.5(1, −1) = (3.5 + 1.5, 3.5 − 1.5) = (5, 2). One point, with coordinates (5, 2), (1, −2) and (3.5, 1.5) in three bases.</p>
+  </div>
+  <div class="prose">
+    <p>Both formulas divide by <span class="m">d</span>. For <span class="vec">v</span> and <span class="vec">w</span>, <span class="m">d</span> = 3 × 1 − (−1) × 4 = 7, the number that lesson 3's recipes divided by. For <span class="vec">b</span><sub>1</sub> and <span class="vec">b</span><sub>2</sub>, <span class="m">d</span> = 1 × (−1) − 1 × 1 = −2. For <span class="vec">v</span> and <span class="vec">p</span>, <span class="m">d</span> = 3 × (−2) − (−1.5) × 4 = 0, and the division cannot be done: that is the algebra's way of saying <span class="vec">v</span> and <span class="vec">p</span> are not a basis. Lesson 4 met <span class="m">d</span> as the deciding number for two arrows. Lesson 10, the determinant, shows what it measures in the picture.</p>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Three dimensions: two arrows are not enough</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Turn a view of space. Two arrows make a flat sheet; a third arrow off the sheet completes a basis.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>In space an arrow has three components: east, north and up, as in the last challenge of lesson 4. Take two of its arrows, <span class="vec ca">a</span> = (1, 2, 0) and <span class="vec ce">b</span> = (0, 1, 3). They do not lie on one line, so they are independent. Their recipes make a grid, but the grid lies on a flat sheet through the origin.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: can two independent arrows in space reach every point?</summary>
+    <p>No. Turn the view in Plate 5.3 until you look along the sheet: it shrinks to a line, and the ring at (0, 0, 4) sits off it. Two independent arrows span only a sheet. A third arrow is needed, and it must point off the sheet.</p>
+  </details>
+  <div class="plate" id="plate-5-3">
+    <p class="plate-title"><b>Plate 5.3</b> · Two arrows in 3D</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="spCv" class="plane" aria-label="A view of space with three axes, east, north and up. The arrows a and b from the origin, and the flat sheet their recipes reach, drawn with its grid lines. A ring sits on the up axis at height 4. The arrow c can be switched on."></canvas>
+      </div>
+      <div class="side-col">
+        <div class="ctl">
+          <label for="spTurn">Turn the view: <output id="spTurnOut">35</output>°</label>
+          <input type="range" id="spTurn" min="0" max="360" step="1" value="35">
+        </div>
+        <div class="ctl">
+          <label for="spRaise">Raise the view: <output id="spRaiseOut">20</output>°</label>
+          <input type="range" id="spRaise" min="-30" max="70" step="1" value="20">
+        </div>
+        <div class="row">
+          <button class="tog" type="button" id="spEdge" aria-pressed="false">Look along the sheet</button>
+          <button class="tog" type="button" id="spThird" aria-pressed="false">Third arrow c</button>
+        </div>
+        <div class="ctl">
+          <label for="spK">The arrow <span class="vec cv">c</span> = (2, <span class="m">k</span>, 6) with <span class="m">k</span> = <output id="spKOut">0</output></label>
+          <input type="range" id="spK" min="0" max="8" step="1" value="0" disabled>
+        </div>
+        <ul class="key">
+          <li><span class="sw a"></span><span><span class="vec">a</span> = (1, 2, 0)</span></li>
+          <li><span class="sw e"></span><span><span class="vec">b</span> = (0, 1, 3)</span></li>
+          <li><span class="sw v"></span><span><span class="vec">c</span> = (2, <span class="m">k</span>, 6)</span></li>
+          <li><span class="sw r"></span><span>the sheet that <span class="vec">a</span> and <span class="vec">b</span> span</span></li>
+        </ul>
+        <dl class="ro">
+          <dt>Arrows</dt><dd id="spArrows"></dd>
+          <dt>They reach</dt><dd id="spReach"></dd>
+          <dt>The ring at (0, 0, 4)</dt><dd id="spRing"></dd>
+        </dl>
+        <p class="status" id="spStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Switch on <span class="vec">c</span> = (2, <span class="m">k</span>, 6). For every <span class="m">k</span> except 6, the arrow points off the sheet, and <span class="vec">a</span>, <span class="vec">b</span> and <span class="vec">c</span> reach every point of space, the ring included. At <span class="m">k</span> = 6, <span class="vec">c</span> = 2<span class="vec">a</span> + 2<span class="vec">b</span> = (2, 6, 6) lies in the sheet: this is the last challenge of lesson 4, seen from outside. Every basis of space has exactly three vectors, so space has dimension 3. This lesson states that fact without proving it.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>The arrows <span class="vec">a</span> = (1, 2, 0) and <span class="vec">b</span> = (0, 1, 3) are linearly independent. Do they form a basis of space?</p><div class="opts"><button class="opt" type="button">Yes: independent arrows always form a basis</button><button class="opt" type="button" data-correct>No: they span only a flat sheet, and space needs three arrows</button><button class="opt" type="button">No: in space a basis needs four arrows</button></div><p class="fb" hidden aria-live="polite">Independence is only half of the definition. Recipes of <span class="vec">a</span> and <span class="vec">b</span> stay on one sheet through the origin, and (0, 0, 4) is off it: the east part of <span class="m">x</span><span class="vec">a</span> + <span class="m">y</span><span class="vec">b</span> = (0, 0, 4) forces <span class="m">x</span> = 0, the up part forces <span class="m">y</span> = 4 ÷ 3, and then the north part is 4 ÷ 3, not 0. A basis of space has three arrows.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A basis spans and is independent, so every arrow has exactly one recipe in it. The amounts are the arrow's coordinates, and they change when the basis changes, while the arrow stays where it is.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed and Branch</b></p>
+    <h2 id="ch-h">Two challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-5-1" data-level="seed" data-mode="ordered" data-answer="-1, 1">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Build the grid backwards</h3></div>
+  <p class="needs">Needs: this lesson (coordinates are the amounts in a recipe).</p>
+  <p>Find a basis <span class="vec">b</span><sub>1</sub>, <span class="vec">b</span><sub>2</sub> in which the arrow (3, 4) has coordinates (1, 0) and the arrow (2, 5) has coordinates (1, 1). Enter <span class="vec">b</span><sub>2</sub> as two numbers, the east component first.</p>
+  <form class="commit"><label><span>The arrow <span class="vec">b</span><sub>2</sub></span><input name="a" type="text" inputmode="text" autocomplete="off" placeholder="east, north"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Coordinates (1, 0) mean the recipe 1<span class="vec">b</span><sub>1</sub> + 0<span class="vec">b</span><sub>2</sub>. What does that say about <span class="vec">b</span><sub>1</sub>?</p></details><details class="hint"><summary>Hint 2</summary><p>So <span class="vec">b</span><sub>1</sub> = (3, 4). Coordinates (1, 1) for (2, 5) mean <span class="vec">b</span><sub>1</sub> + <span class="vec">b</span><sub>2</sub> = (2, 5).</p></details><details class="hint"><summary>Hint 3</summary><p>Subtract: <span class="vec">b</span><sub>2</sub> = (2, 5) − (3, 4).</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>An arrow has coordinates (1, 0) exactly when it is the first basis vector, so <span class="vec">b</span><sub>1</sub> = (3, 4). Then <span class="vec">b</span><sub>1</sub> + <span class="vec">b</span><sub>2</sub> = (2, 5) gives <span class="vec">b</span><sub>2</sub> = (2 − 3, 5 − 4) = <strong>(−1, 1)</strong>. This is the leaf's own pair, <span class="vec">v</span> and <span class="vec">w</span>, and it is a basis: <span class="m">d</span> = 3 × 1 − (−1) × 4 = 7, not zero.</p><p>The first step works for any arrow except the zero arrow: to give an arrow the coordinates (1, 0), make it the first vector of a basis. Entered the other way round, (1, −1) is a different arrow, which is why the order of the two numbers matters.</p></details>
+</article>
+<article class="challenge" id="challenge-5-2" data-level="branch" data-mode="text">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Always exactly two</h3></div>
+  <p class="needs">Needs: this lesson (the definition of a basis), lesson 3 (what one arrow, and two, can span) and lesson 4 (three arrows in the plane).</p>
+  <p>Layer 2 stated that every basis of the plane has exactly two vectors. Argue it. Show that no basis of the plane has fewer than two vectors, that none has three or more, and that a basis with two exists.</p>
+  <form class="commit"><label>Your argument, in a few sentences<textarea name="a" rows="4"></textarea></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A basis must span the plane. What does one arrow span? And no arrows at all?</p></details><details class="hint"><summary>Hint 2</summary><p>A basis must be independent. Challenge 4.1 of lesson 4 showed something about any three arrows in the plane. What happens when you add a fourth?</p></details><details class="hint"><summary>Hint 3</summary><p>To show that a basis with two vectors exists, one example is enough. Test <span class="vec">i</span> and <span class="vec">j</span> against both halves of the definition.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Fewer than two fails the spanning half. With no arrows, only the origin is reached. One arrow spans a line through the origin (lesson 3), or only the origin if it is the zero arrow, so it does not reach the whole plane.</p><p>Three or more fails the independence half. Any three arrows in the plane have a zero recipe that is not all zeros (lesson 4, challenge 4.1). With four or more, use that recipe and give the extra arrows the amount 0.</p><p>Two can work: <span class="vec">i</span> and <span class="vec">j</span> span the plane, since (<span class="m">x</span>, <span class="m">y</span>) = <span class="m">x</span><span class="vec">i</span> + <span class="m">y</span><span class="vec">j</span>, and <span class="m">a</span><span class="vec">i</span> + <span class="m">b</span><span class="vec">j</span> = (<span class="m">a</span>, <span class="m">b</span>) is zero only when <span class="m">a</span> = <span class="m">b</span> = 0. So every basis of the plane has exactly two vectors, and the plane has dimension 2. Notice that the argument never chose which two: any pair that passes both halves is a basis, and every one of them has two arrows.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 6, dot product</b></p>
+  <p>In the basis <span class="vec">b</span><sub>1</sub>, <span class="vec">b</span><sub>2</sub>, the coordinates came out as half a sum and half a difference, with no equations to solve. That shortcut works because <span class="vec">b</span><sub>1</sub> and <span class="vec">b</span><sub>2</sub> are perpendicular. The next lesson gives one number that measures how much two arrows agree, and it is zero exactly when they are perpendicular.</p>
+  <p class="exit">Why does changing the basis not move the arrow?</p>
+  <p class="small">Lesson 6, dot product, is the next lesson to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page answers the forward promise of lesson 4 (independent arrows give each point exactly one recipe) and names that recipe's amounts. It keeps the leaf's objects: <span class="vec">v</span> = (3, 4), <span class="vec">w</span> = (−1, 1), the partner <span class="vec">p</span> = (−1.5, −2) and <span class="vec">u</span> = (2, 5). Its one new pair, <span class="vec">b</span><sub>1</sub> = (1, 1) and <span class="vec">b</span><sub>2</sub> = (1, −1), is chosen because its coordinates are a half-sum and a half-difference, so learners can check them in their heads.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 5.1 holds one arrow still and changes the grid behind it. The learner sees the numbers change before the words basis and coordinates arrive. Plate 5.2 then asks which sets can serve as a grid at all, and the two failures name the two halves of the definition.</li>
+      <li><strong>Predict before reveal.</strong> The hook asks for the tilted coordinates of (3, 4) before the plate shows them; the readout stays closed until a prediction is committed. The distractor (7, −1) is the sum and difference without halving, which lands on (6, 8). Plate 5.2 asks which set gives every point exactly one recipe. Plate 5.3 asks whether two independent arrows can reach all of space.</li>
+      <li><strong>Misconception first.</strong> "Coordinates belong to the arrow" is named and cleared at the start of Layer 1, before Plate 5.2, which needs coordinates to be read as recipes. The cloth analogy (2 metres or 200 centimetres) works for "same thing, different number" and breaks because a unit scales one number while a basis mixes both; the break is the half-sum and half-difference.</li>
+      <li><strong>Statement.</strong> Layer 2 joins lesson 3 (span gives at least one recipe) and lesson 4 (independence gives at most one), names the standard basis as the reason coordinates looked fixed, states that a basis is ordered, and states dimension without proof. sam.js gains <code>isBasis</code> and <code>coords</code>.</li>
+      <li><strong>Application.</strong> No basis knows more; a basis is chosen to make a question easy. The street basis reuses lesson 3's town; the marks basis reuses lesson 4's marks sheet and turns two marks into an average and a half-gap. The caution about Pythagoras prepares lesson 6 and lesson 17.</li>
+      <li><strong>Specifics.</strong> Layer 4 solves for coordinates with lesson 3's elimination and shows the number <span class="m">d</span> (7 for <span class="vec">v</span>, <span class="vec">w</span>; −2 for <span class="vec">b</span><sub>1</sub>, <span class="vec">b</span><sub>2</sub>; 0 for <span class="vec">v</span>, <span class="vec">p</span>) as the condition for coordinates to exist. Lesson 10 names it.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: coordinates belong to the arrow (with a Pythagoras distractor). Q2: any two arrows form a basis. Q3: more arrows make a better basis. Q4: basis vectors must be perpendicular or of length 1. Q5: the order of the basis vectors does not matter. Q6: independent arrows always form a basis, whatever the dimension.</li>
+      <li><strong>Challenges.</strong> Seed 5.1 is hard because it runs the page backwards: from coordinates to the basis. The key step, that coordinates (1, 0) make an arrow the first basis vector, is never stated on the page, and the answer is entered in order, since (1, −1) is a different arrow. Branch 5.2 is hard because the page states the dimension of the plane without arguing it; the learner must combine lesson 3's spanning result with lesson 4's challenge 4.1 and see that both halves of the definition are needed to pin the number at two.</li>
+      <li><strong>Plate purposes.</strong> Plate 5.1: the same arrow carries different numbers in different grids. Plate 5.2: a set is a basis exactly when its grid neither collapses (span) nor doubles up (independence). Plate 5.3: two independent arrows in space make only a sheet, so a basis of space needs a third arrow off it.</li>
+      <li><strong>Choices recorded.</strong> The tilted pair is called <span class="vec">b</span><sub>1</sub>, <span class="vec">b</span><sub>2</sub> to keep the letters <span class="vec">u</span>, <span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">p</span> for the leaf's cast. The three-dimensional plate reuses the arrows of lesson 4's challenge 4.2 and turns with sliders instead of dragging, so that a finger on it always scrolls the page. Basis arrows are drawn in grey-blue and green throughout, and the arrow being described in crimson.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 5.1 to 5.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, add, sub, scale, len, combine, independent,
+   zeroRecipe, isBasis, coords); drawing from PL in assets/plane.js. Plate 5.3 projects
+   three-dimensional points onto the screen for drawing. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, pair = P.pair, clamp = P.clamp;
+function $(id){ return document.getElementById(id); }
+var V = vec(3, 4), W = vec(-1, 1), Q = vec(-1.5, -2), U = vec(2, 5);
+var EPS = 1e-9;
+
+/* "3.5 b₁ − 0.5 b₂", written for people; amounts of zero are left out */
+function recipeText(amts, names){
+  var s = '';
+  amts.forEach(function(a, i){
+    if (Math.abs(a) < EPS && amts.length > 1) return;
+    if (!s) s = (a < 0 ? '−' : '') + fmt(Math.abs(a)) + ' ' + names[i];
+    else s += (a < 0 ? ' − ' : ' + ') + fmt(Math.abs(a)) + ' ' + names[i];
+  });
+  return s || '0 ' + names.join(' + 0 ');
+}
+/* grid lines of a basis: lines through every whole number of steps of one arrow, along the other */
+function lattice(p, B, col, alpha){
+  for (var k = -16; k <= 16; k++){
+    p.fullLine(B[1][0], B[1][1], col, { ox: k * B[0][0], oy: k * B[0][1], w: 1, alpha: alpha });
+    p.fullLine(B[0][0], B[0][1], col, { ox: k * B[1][0], oy: k * B[1][1], w: 1, alpha: alpha });
+  }
+}
+function axes(p){
+  var r = p.r;
+  p.line(r.x0, 0, r.x1, 0, C.muted, { w: 1.25, alpha: 0.5 });
+  p.line(0, r.y0, 0, r.y1, C.muted, { w: 1.25, alpha: 0.5 });
+}
+/* a recipe drawn tip to tail: amounts[i] of B[i], in the colours cols */
+function path(p, amts, B, cols, o){
+  var at = vec(0, 0);
+  amts.forEach(function(a, i){
+    if (Math.abs(a) < EPS) return;
+    var next = add(at, scale(a, B[i]));
+    p.arrow(at[0], at[1], next[0], next[1], C[cols[i]], o || { w: 2.25, dash: [6, 4] });
+    at = next;
+  });
+}
+
+/* ========== Plate 5.1: same arrow, two grids ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -7, x1: 7, y0: -7, y1: 7 });
+  var GRIDS = [{ b: [vec(1, 0), vec(0, 1)], names: ['i', 'j'] }, { b: [vec(1, 1), vec(1, -1)], names: ['b₁', 'b₂'] }];
+  var g = 0, tip = vec(3, 4), predicted = false, st = $('heroStatus');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#plate-5-1 [data-grid]'));
+  function snap(x){ return clamp(Math.round(x * 2) / 2, -6, 6); }
+  function draw(){
+    p.fit();
+    var G = GRIDS[g];
+    if (g === 0) p.grid({ every: 2 });
+    else {
+      axes(p); lattice(p, G.b, C.steel, 0.38);
+      p.fullLine(1, 1, C.av, { w: 1.25, alpha: 0.55 }); p.fullLine(1, -1, C.eig, { w: 1.25, alpha: 0.55 });
+      for (var n = -5; n <= 5; n++){
+        if (n === 0) continue;
+        p.text(fmt(n), n + 0.32, n - 0.32, C.av, { font: '10.5px ' + P.MONO });
+        p.text(fmt(n), n + 0.32, -n + 0.32, C.eig, { font: '10.5px ' + P.MONO });
+      }
+    }
+    var c = coords(tip, G.b), show = g === 0 || predicted;
+    if (show && len(tip) > EPS) path(p, c, G.b, ['av', 'eig']);
+    p.arrow(0, 0, G.b[0][0], G.b[0][1], C.av, { w: 3 });
+    p.arrow(0, 0, G.b[1][0], G.b[1][1], C.eig, { w: 3 });
+    P.sideLabel(p, G.names[0], [0, 0], G.b[0], C.av, g ? 1 : -1, 0.45);
+    P.sideLabel(p, G.names[1], [0, 0], G.b[1], C.eig, 1, 0.45);
+    p.arrow(0, 0, tip[0], tip[1], C.v);
+    p.dot(tip[0], tip[1], 6, C.v);
+    if (len(tip) > EPS) P.sideLabel(p, 'v', [0, 0], tip, C.v, 1, 0.6);
+  }
+  function update(){
+    draw();
+    var cij = coords(tip, GRIDS[0].b), cb = coords(tip, GRIDS[1].b);
+    $('heroTip').textContent = 'the point ' + pair(tip[0], tip[1]) + ' of the page';
+    $('heroIJ').textContent = pair(cij[0], cij[1]) + ': ' + recipeText(cij, GRIDS[0].names);
+    $('heroB').textContent = predicted ? pair(cb[0], cb[1]) + ': ' + recipeText(cb, GRIDS[1].names) : 'answer the prediction first';
+    btns.forEach(function(b, i){ b.setAttribute('aria-pressed', String(i === g)); });
+    if (g === 0) st.textContent = 'Square grid. Now switch to the tilted grid and watch the arrow.';
+    else if (!predicted) st.textContent = 'Tilted grid. The arrow has not moved. Commit your prediction to see its new numbers.';
+    else st.textContent = 'Tilted grid. Same tip, new numbers: ' + pair(cb[0], cb[1]) + '.';
+  }
+  btns.forEach(function(b, i){ b.addEventListener('click', function(){ g = i; update(); }); });
+  document.querySelectorAll('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: tip[0], y: tip[1] }]; }, function(id, x, y){ tip = vec(snap(x), snap(y)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!d) return; e.preventDefault();
+    var q = add(tip, d); tip = vec(snap(q[0]), snap(q[1])); update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 5.2: which sets make a grid? ========== */
+(function(){
+  var cv = $('grCv'), p = new P.Plane(cv, { x0: -9, x1: 9, y0: -9, y1: 9 });
+  var SETS = [{ arrows: [V, W], names: ['v', 'w'], cols: ['v', 'av'], sides: [-1, 1] },
+              { arrows: [V, Q], names: ['v', 'p'], cols: ['v', 'eig'], sides: [-1, 1] },
+              { arrows: [V, W, U], names: ['v', 'w', 'u'], cols: ['v', 'av', 'eig'], sides: [-1, 1, 1] },
+              { arrows: [V], names: ['v'], cols: ['v'], sides: [-1] }];
+  var set = 0, ring = vec(2, 5), st = $('grStatus');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#plate-5-2 [data-set]'));
+  function snap(x){ return clamp(Math.round(x * 2) / 2, -8, 8); }
+  /* the amount k with t = k a, when t lies on the line of a; otherwise null */
+  function along(t, a){
+    if (len(t) < EPS) return 0;
+    var z = zeroRecipe([t, a]);
+    return z ? -z[1] : null;
+  }
+  /* up to two recipes that land on the ring, and how many there are */
+  function recipes(){
+    var S = SETS[set], t = ring;
+    if (set === 0){ return { n: 'exactly one', list: [coords(t, S.arrows)] }; }
+    if (set === 1){
+      var k = along(t, V);
+      if (k === null) return { n: 'none', list: [] };
+      return { n: 'endlessly many', list: [[k, 0], [0, -2 * k]] };
+    }
+    if (set === 2){
+      var r0 = coords(t, [V, W]), r1 = coords(sub(t, U), [V, W]);
+      return { n: 'endlessly many', list: [[r0[0], r0[1], 0], [r1[0], r1[1], 1]] };
+    }
+    var k3 = along(t, V);
+    return k3 === null ? { n: 'none', list: [] } : { n: 'exactly one', list: [[k3]] };
+  }
+  function draw(){
+    p.fit();
+    var S = SETS[set], R = recipes(), c = p.ctx;
+    if (set === 0 || set === 2){ axes(p); lattice(p, [V, W], C.steel, set === 2 ? 0.25 : 0.4); }
+    else { p.grid({ every: 2 }); p.fullLine(V[0], V[1], C.res, { w: 7, alpha: 0.28 }); }
+    var reached = R.list.length > 0;
+    if (reached) p.dot(ring[0], ring[1], 11, C.eig, { ring: true, lw: 3, fill: C['eig-soft'] });
+    else { c.save(); c.setLineDash([4, 4]); p.dot(ring[0], ring[1], 11, C.muted, { ring: true, lw: 2 }); c.restore(); }
+    S.arrows.forEach(function(a, i){ p.arrow(0, 0, a[0], a[1], C[S.cols[i]], { alpha: 0.35, w: 2.5 }); P.sideLabel(p, S.names[i], [0, 0], a, C[S.cols[i]], S.sides[i], 0.6); });
+    R.list.forEach(function(r, j){ path(p, r, S.arrows, S.cols, { w: 2.25, dash: j ? [2, 4] : [6, 4] }); });
+  }
+  function update(){
+    draw();
+    var S = SETS[set], R = recipes();
+    $('grRing').textContent = pair(ring[0], ring[1]);
+    $('grCount').textContent = R.n;
+    $('grRec').textContent = R.list.length ? R.list.map(function(r){ return recipeText(r, S.names); }).join('; or ') + (R.n === 'endlessly many' ? '; and more' : '') : 'none: the ring is off the line';
+    $('grBasis').textContent = isBasis(S.arrows) ? 'yes' : 'no';
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(+b.getAttribute('data-set') === set)); });
+    if (set === 0) st.textContent = 'The grid covers the plane, and every ring lands on exactly one recipe. A basis.';
+    else if (set === 1) st.textContent = 'The grid collapses onto one line. Drag the ring off it: no recipe.';
+    else if (set === 2) st.textContent = 'Every ring is reached, by endlessly many recipes. Two are drawn, dashed and dotted.';
+    else st.textContent = 'One arrow reaches only its own line.';
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ set = +b.getAttribute('data-set'); update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: ring[0], y: ring[1] }]; }, function(id, x, y){ ring = vec(snap(x), snap(y)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!d) return; e.preventDefault();
+    var q = add(ring, d); ring = vec(snap(q[0]), snap(q[1])); update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 5.3: two arrows in 3D ========== */
+(function(){
+  var cv = $('spCv'), p = new P.Plane(cv, { x0: -9, x1: 9, y0: -9, y1: 9 });
+  var A3 = [1, 2, 0], B3 = [0, 1, 3], st = $('spStatus');
+  var turn = $('spTurn'), raise = $('spRaise'), kS = $('spK'), third = $('spThird'), edge = $('spEdge');
+  /* looking along the sheet: the view direction 2a + b = (2, 5, 3) lies in it, and is parallel to none of a, b and c */
+  var EDGE = [Math.atan2(5, 2) * 180 / Math.PI, Math.asin(3 / Math.sqrt(38)) * 180 / Math.PI];
+  var th = 35, ph = 20;
+  /* screen position of a point of space, for drawing: right and up as seen from the chosen view */
+  function proj(q){
+    var t = th * Math.PI / 180, f = ph * Math.PI / 180;
+    var R = [-Math.sin(t), Math.cos(t), 0], Up = [-Math.sin(f) * Math.cos(t), -Math.sin(f) * Math.sin(t), Math.cos(f)];
+    return [q[0] * R[0] + q[1] * R[1] + q[2] * R[2], q[0] * Up[0] + q[1] * Up[1] + q[2] * Up[2]];
+  }
+  function mix(s, a, t, b){ return [s * a[0] + t * b[0], s * a[1] + t * b[1], s * a[2] + t * b[2]]; }
+  function seg(q0, q1, col, o){ var a = proj(q0), b = proj(q1); p.line(a[0], a[1], b[0], b[1], col, o); }
+  function on(){ return third.getAttribute('aria-pressed') === 'true'; }
+  function k(){ return +kS.value; }
+  function draw(){
+    p.fit();
+    var c = p.ctx, E = 2.5;
+    /* the sheet: recipes s a + t b with s and t from -2.5 to 2.5 */
+    var corners = [mix(-E, A3, -E, B3), mix(E, A3, -E, B3), mix(E, A3, E, B3), mix(-E, A3, E, B3)].map(proj);
+    c.save(); c.fillStyle = C['res-soft']; c.beginPath();
+    corners.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+    c.closePath(); c.fill(); c.restore();
+    for (var s = -2; s <= 2; s++){
+      seg(mix(s, A3, -E, B3), mix(s, A3, E, B3), C.steel, { w: 1, alpha: 0.45 });
+      seg(mix(-E, A3, s, B3), mix(E, A3, s, B3), C.steel, { w: 1, alpha: 0.45 });
+    }
+    /* axes */
+    [[[7, 0, 0], 'east'], [[0, 7, 0], 'north'], [[0, 0, 7], 'up']].forEach(function(ax){
+      var e = ax[0], m = [-e[0] * 0.6, -e[1] * 0.6, -e[2] * 0.6];
+      seg(m, e, C.muted, { w: 1.25, alpha: 0.6 });
+      var q = proj(e); p.text(ax[1], q[0], q[1], C.muted, { font: '11px ' + P.MONO });
+    });
+    /* the ring at (0, 0, 4) */
+    var reached = on() && k() !== 6, rq = proj([0, 0, 4]);
+    if (reached) p.dot(rq[0], rq[1], 9, C.eig, { ring: true, lw: 3, fill: C['eig-soft'] });
+    else { c.save(); c.setLineDash([4, 4]); p.dot(rq[0], rq[1], 9, C.muted, { ring: true, lw: 2 }); c.restore(); }
+    /* the arrows */
+    var arr = [[A3, C.av, 'a'], [B3, C.eig, 'b']];
+    if (on()) arr.unshift([[2, k(), 6], C.v, 'c']);   /* drawn first, so a and b stay visible when c lies along them */
+    arr.forEach(function(x){
+      var q = proj(x[0]);
+      p.arrow(0, 0, q[0], q[1], x[1]);
+      if (Math.hypot(q[0], q[1]) > 0.3) p.text(x[2], q[0] * 1.12, q[1] * 1.12 + 0.35, x[1], { font: P.VFONT });
+    });
+  }
+  function update(){
+    turn.value = Math.round(th); raise.value = Math.round(ph);
+    $('spTurnOut').textContent = String(Math.round(th)); $('spRaiseOut').textContent = String(Math.round(ph));
+    $('spKOut').textContent = String(k()); kS.disabled = !on();
+    draw();
+    var dep = on() && k() === 6, isEdge = Math.abs(th - EDGE[0]) < 0.6 && Math.abs(ph - EDGE[1]) < 0.6;
+    edge.setAttribute('aria-pressed', String(isEdge));
+    $('spArrows').textContent = 'a, b' + (on() ? ', c = (2, ' + k() + ', 6)' : '');
+    $('spReach').textContent = !on() ? 'a flat sheet through the origin' : dep ? 'still only the sheet: c = 2a + 2b lies in it' : 'every point of space';
+    $('spRing').textContent = on() && !dep ? 'reached: a, b and c form a basis of space' : 'off the sheet: no recipe reaches it';
+    if (isEdge) st.textContent = 'You are looking along the sheet, so it looks like a line.' + (on() ? (dep ? ' c lies on it.' : ' c points off it.') : ' The ring is off it.');
+    else st.textContent = on() ? (dep ? 'k = 6: c lies in the sheet. Look along the sheet to see it.' : 'c points off the sheet, so the three arrows reach all of space.') : 'Two arrows, one sheet. Turn the view, or look along the sheet.';
+  }
+  turn.addEventListener('input', function(){ th = +turn.value; update(); });
+  raise.addEventListener('input', function(){ ph = +raise.value; update(); });
+  kS.addEventListener('input', update);
+  edge.addEventListener('click', function(){ th = EDGE[0]; ph = EDGE[1]; update(); });
+  third.addEventListener('click', function(){ third.setAttribute('aria-pressed', String(!on())); update(); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

@@ -51,6 +51,19 @@ function zeroRecipe(list){
 // page 04: independent. The definition, as code: only the zero recipe makes zero.
 function independent(list){ return zeroRecipe(list) === null; }
 
+// page 05: isBasis. A basis spans the space and is independent. In the plane, one arrow spans
+// only a line and three are never independent, so a basis is exactly two independent arrows.
+function isBasis(list){ return list.length === 2 && independent(list); }
+
+// page 05: coords. The coordinates of x in a basis [b1, b2]: the amounts of the one recipe
+// that lands on x, found by page 3's elimination (both divide by the number d). Null when
+// the list is not a basis, because then a point has no recipe, or more than one.
+function coords(x, list){
+  if (!isBasis(list)) return null;
+  var u = list[0], v = list[1], d = u[0] * v[1] - u[1] * v[0];
+  return [(x[0] * v[1] - x[1] * v[0]) / d, (u[0] * x[1] - u[1] * x[0]) / d];
+}
+
 // page 07: apply. A matrix moves a vector: x copies of the first column plus y copies of the second.
 // (Used early by page 18, which comes before page 07 is written; page 07 introduces it properly.)
 function apply(A, v){ return [A[0] * v[0] + A[1] * v[1], A[2] * v[0] + A[3] * v[1]]; }
