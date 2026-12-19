@@ -214,7 +214,7 @@ class Layers(html.parser.HTMLParser):
                 if self.stack[i][0] == tag:
                     del self.stack[i:]; break
 
-LIBRARY = ("vec", "add", "sub", "scale", "len", "bearing", "combine", "zeroRecipe", "independent", "apply", "det", "eigen", "dot", "inverse", "compose")
+LIBRARY = ("vec", "add", "sub", "scale", "len", "bearing", "combine", "zeroRecipe", "independent", "isBasis", "coords", "apply", "det", "eigen", "dot", "inverse", "compose")
 
 def check_lessons():
     strips = build.expected_midribs()

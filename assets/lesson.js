@@ -168,7 +168,9 @@ document.querySelectorAll('[data-reveal]').forEach(function(btn){
 });
 
 /* ---------- challenges ----------
-   <article class="challenge" id="challenge-N-K" data-level="seed|branch|canopy" data-answer="12" data-mode="number|set|text">
+   <article class="challenge" id="challenge-N-K" data-level="seed|branch|canopy" data-answer="12" data-mode="number|set|ordered|text">
+   number compares the first number, set compares every number in any order, ordered compares every
+   number in its place (coordinates), text accepts any committed answer.
    A form.commit, three details.hint, a details.solution[hidden] and p.result[hidden].
    Hints open in order; the solution appears only after an answer is committed. */
 document.querySelectorAll('.challenge').forEach(function(ch){
@@ -192,6 +194,9 @@ document.querySelectorAll('.challenge').forEach(function(ch){
     if (mode === 'text' || ans === null) return null;
     var got = nums(v), want = nums(ans), tol = parseFloat(ch.getAttribute('data-tolerance') || '0.01');
     if (mode === 'number') return got.length > 0 && Math.abs(got[0] - want[0]) <= tol;
+    if (mode === 'ordered'){
+      return got.length === want.length && got.every(function(g, i){ return Math.abs(g - want[i]) <= tol; });
+    }
     if (mode === 'set'){
       if (got.length !== want.length) return false;
       got.sort(function(a, b){ return a - b; }); want.sort(function(a, b){ return a - b; });
