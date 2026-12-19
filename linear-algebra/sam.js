@@ -77,8 +77,12 @@ function angle(u, v){
   return Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI;
 }
 
+// page 07: matrix. A linear machine is decided by where it sends i = (1, 0) and j = (0, 1).
+// Write those two landing points side by side as columns, and that is the machine's matrix.
+function matrix(a, b){ return [a[0], b[0], a[1], b[1]]; }
+
 // page 07: apply. A matrix moves a vector: x copies of the first column plus y copies of the second.
-// (Used early by page 18, which comes before page 07 is written; page 07 introduces it properly.)
+// (x, y) is x steps of i and y steps of j, and the machine keeps that recipe, with i and j moved.
 function apply(A, v){ return [A[0] * v[0] + A[1] * v[1], A[2] * v[0] + A[3] * v[1]]; }
 
 // page 10: det. How much the matrix scales area: (top-left)(bottom-right) minus (top-right)(bottom-left).

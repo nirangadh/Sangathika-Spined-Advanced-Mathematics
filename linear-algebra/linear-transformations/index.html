@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Linear transformations: matrices as machines | Sangathika</title>
+<meta name="description" content="A linear transformation moves every vector, keeping the origin fixed and grid lines parallel. Watch the grid move and predict where (3, 4) lands.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/linear-transformations/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Linear transformations: matrices as machines">
+<meta property="og:description" content="A linear transformation moves every vector, keeping the origin fixed and grid lines parallel. Watch the grid move and predict where (3, 4) lands.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/linear-transformations/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-linear-transformations.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Matrices as machines: linear transformations lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Matrices as machines: linear transformations","description":"A linear transformation moves every vector, keeping the origin fixed and grid lines parallel. Watch the grid move and predict where (3, 4) lands.","url":"https://www.sangathika.com/linear-algebra/linear-transformations/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"linear transformation","url":"https://www.sangathika.com/linear-algebra/#term-linear-transformation"},{"@type":"DefinedTerm","name":"matrix","url":"https://www.sangathika.com/linear-algebra/#term-matrix"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":7,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-20","dateModified":"2026-12-19","image":"https://www.sangathika.com/assets/cards/linear-algebra-linear-transformations.png","competencyRequired":[{"@type":"DefinedTerm","name":"linear combinations"},{"@type":"DefinedTerm","name":"basis and coordinates"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Matrices as machines: linear transformations","item":"https://www.sangathika.com/linear-algebra/linear-transformations/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 7</p>
+    <h1>Matrices as machines: linear transformations</h1>
+    <p class="idea">A <strong>linear transformation</strong> moves every vector, keeping the origin fixed and grid lines parallel and evenly spaced.</p>
+    <p class="lede">How much must you know about a machine to know where it sends every point of the plane? In the plate, one machine moves the whole grid at once. Press Play, or drag the slider from before to after. The grid lines tilt and stretch, but they stay parallel and evenly spaced, and the origin does not move. Watch the two short slate arrows, <span class="vec">i</span> = (1, 0) and <span class="vec">j</span> = (0, 1), and the crimson arrow <span class="vec">v</span> = (3, 4).</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The machine sends <span class="vec">i</span> to (2, 1) and <span class="vec">j</span> to (1, 2). Where does it send <span class="vec">v</span> = (3, 4)?</p><div class="opts"><button class="opt" type="button" data-correct>(10, 11)</button><button class="opt" type="button">(11, 10)</button><button class="opt" type="button">(6, 7): (3, 4) moved on by (2, 1) and by (1, 2)</button><button class="opt" type="button">(6, 8): each number doubled</button></div><p class="fb" hidden aria-live="polite">(3, 4) is 3 steps along <span class="vec">i</span> and 4 steps along <span class="vec">j</span>. The grid lines stay parallel and evenly spaced, so after the machine the point is still 3 steps along the new <span class="vec">i</span> and 4 steps along the new <span class="vec">j</span>: 3(2, 1) + 4(1, 2) = (6, 3) + (4, 8) = (10, 11). Swapping the amounts gives (11, 10). Adding the landing points to (3, 4) treats the machine as a slide, and a slide carries the origin away, which this machine never does.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../linear-combinations/">lesson 2, adding and scaling vectors</a>: recipes of arrows; <a href="../basis-and-coordinates/">lesson 5, basis and coordinates</a>: every arrow is a recipe of <span class="vec">i</span> and <span class="vec">j</span>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together; books call it a linear combination. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every arrow.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-7-1">
+    <p class="plate-title"><b>Plate 7.1</b> · The blend</p>
+    <canvas id="heroCv" class="plane" aria-label="A square grid, and the same grid moved by a machine: its lines tilt and stretch but stay parallel and evenly spaced, and the origin stays in place. The arrows i and j move with the grid to (2, 1) and (1, 2). The arrow v equals 3, 4 is drawn from the origin."></canvas>
+    <div class="ctl">
+      <label for="heroT">From before to after: <output id="heroTOut">0%</output></label>
+      <div class="row" style="flex-wrap:nowrap">
+        <button class="btn" id="heroPlay" type="button">Play</button>
+        <input type="range" id="heroT" min="0" max="1" step="0.01" value="0" aria-label="How far the machine has moved the grid">
+      </div>
+    </div>
+    <dl class="ro">
+      <dt><span class="vec">i</span> = (1, 0) is now at</dt><dd id="heroI"></dd>
+      <dt><span class="vec">j</span> = (0, 1) is now at</dt><dd id="heroJ"></dd>
+      <dt><span class="vec">v</span> = (3, 4) is now at</dt><dd id="heroV"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 7.1: press Play or drag the slider. The faint grid is the plane before the machine; the grey-blue grid is the same plane after it, with the shaded square showing where the first grid square goes.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built current"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines" aria-current="page">07</a></li><li><span title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</span></li><li><span title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</span></li><li><span title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</span></li><li><span title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</span></li><li><span title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</span></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li><span title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</span></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li><span title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</span></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 5 and 6</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>(3, 4) = 3<span class="vec">i</span> + 4<span class="vec">j</span>. Keep the amounts 3 and 4, but use the arrows <span class="vec">b</span><sub>1</sub> = (1, 1) and <span class="vec">b</span><sub>2</sub> = (1, −1) of lesson 5 instead of <span class="vec">i</span> and <span class="vec">j</span>. Which point does 3<span class="vec">b</span><sub>1</sub> + 4<span class="vec">b</span><sub>2</sub> reach?</p><div class="opts"><button class="opt" type="button">(3, 4): the amounts are the same</button><button class="opt" type="button" data-correct>(7, −1)</button><button class="opt" type="button">(3.5, −0.5)</button></div><p class="fb" hidden aria-live="polite">3(1, 1) + 4(1, −1) = (3, 3) + (4, −4) = (7, −1). Same amounts, new arrows, new point. (3.5, −0.5) answers the opposite question from <a href="../basis-and-coordinates/#plate-5-1">Plate 5.1 of lesson 5, basis and coordinates</a>: which amounts of <span class="vec">b</span><sub>1</sub> and <span class="vec">b</span><sub>2</sub> reach (3, 4). This lesson does what this question did, to every point of the plane at once.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Which arrow is perpendicular to (3, 4)?</p><div class="opts"><button class="opt" type="button">(4, 3)</button><button class="opt" type="button" data-correct>(−4, 3)</button><button class="opt" type="button">(−3, −4)</button></div><p class="fb" hidden aria-live="polite">(3, 4) · (−4, 3) = −12 + 12 = 0, so they meet at a right angle. (4, 3) gives 24, and (−3, −4) gives −25: it points the opposite way. The test is lesson 6's, in <a href="../dot-product/#l2">Layer 2 of lesson 6, dot product</a>. In this lesson a quarter turn sends (3, 4) to (−4, 3).</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>What makes a machine linear</a></li>
+    <li><a href="#l2"><span>2</span>Two arrows decide everything</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: slanted letters and mirror writing</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: the rule in numbers</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: what a machine can reach</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">What makes a transformation linear</h2>
+  </div>
+  <div class="prose">
+    <p>A transformation is a rule that moves every point of the plane to a new point. The one in Plate 7.1 keeps three things. The origin stays where it is. Grid lines stay parallel. And they stay evenly spaced. A transformation that keeps all three is a linear transformation; books also call it a linear map. This leaf calls it a machine, because it takes in an arrow and gives an arrow back.</p>
+    <p>Parallel, evenly spaced grid lines mean that every square of the grid becomes the same parallelogram. So a linear machine may turn the plane, stretch it, slant it, flip it, or even squash it flat. It may not bend a line, crowd some squares more than others, or carry the origin away.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A slide is not a linear machine</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Paper on a pin</p>
+        <h3>Graph paper pinned at the origin</h3>
+        <p>Push a pin through the origin of a sheet of graph paper. You can turn the sheet about the pin, or pull it evenly so that every square becomes the same slanted box. You cannot slide it: the pin holds the origin.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A machine</p>
+        <h3>The machine of Plate 7.1</h3>
+        <p>It turns and stretches the plane so that every square becomes the same parallelogram, and the origin stays put. A slide by (2, 1) keeps every square a square, but it carries the origin to (2, 1), so it is not linear.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The comparison breaks in one place. Real paper can be stretched more in one corner than in another, or crumpled. A linear machine never does that: what happens to one square happens to all of them. And a machine can do one thing paper cannot: squash the whole plane onto a line.</p>
+    </div>
+  </div>
+
+  <details class="predict">
+    <summary>Predict first: Plate 7.2 holds five movers. Which of them are linear?</summary>
+    <p>Two: the quarter turn and the shear. The slide carries the origin away, the bend curves grid lines, and the uneven stretch spaces them unevenly. Each of the three fails exactly one test. Press each button and check.</p>
+  </details>
+  <div class="plate" id="plate-7-2">
+    <p class="plate-title"><b>Plate 7.2</b> · Linear or not?</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="sortCv" class="plane" aria-label="A faint square grid, and in grey-blue the same grid after the chosen mover. A ring marks the origin before the move and a slate dot marks where the origin goes."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a mover. The faint grid is before; the grey-blue grid is after. The ring marks the origin, and the slate dot marks where it goes. The slate arrows show where the sides of the first square go.</p>
+        <div class="row" role="group" aria-label="Choose a mover">
+          <button class="tog" type="button" data-m="turn" aria-pressed="true" data-o="(0, 0)" data-l="stay straight and parallel" data-s="even" data-v="Yes">Quarter turn</button>
+          <button class="tog" type="button" data-m="shear" aria-pressed="false" data-o="(0, 0)" data-l="stay straight and parallel" data-s="even" data-v="Yes">Shear H</button>
+          <button class="tog" type="button" data-m="slide" aria-pressed="false" data-o="(2, 1)" data-l="stay straight and parallel" data-s="even" data-v="No: the origin moves">Slide by (2, 1)</button>
+          <button class="tog" type="button" data-m="bend" aria-pressed="false" data-o="(0, 0)" data-l="the east-west lines bend into curves" data-s="even" data-v="No: lines bend">Bend</button>
+          <button class="tog" type="button" data-m="uneven" aria-pressed="false" data-o="(0, 0)" data-l="stay straight and parallel" data-s="uneven: crowded near the origin, wide apart further out" data-v="No: uneven spacing">Uneven stretch</button>
+        </div>
+        <dl class="ro">
+          <dt>The origin goes to</dt><dd id="sortO"></dd>
+          <dt>Grid lines</dt><dd id="sortL"></dd>
+          <dt>Spacing</dt><dd id="sortS"></dd>
+          <dt>Linear?</dt><dd id="sortV"></dd>
+        </dl>
+        <p class="status" id="sortStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Two of the failures pass a test you might trust too much. The slide keeps every square a square, yet it is not linear. The bend and the uneven stretch keep the origin in place, yet they are not linear either. A machine must pass all three tests.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A mover slides every point by (2, 1). Its grid lines stay parallel and evenly spaced. Is it a linear transformation?</p><div class="opts"><button class="opt" type="button">Yes: the grid keeps its shape</button><button class="opt" type="button" data-correct>No: it sends the origin to (2, 1)</button><button class="opt" type="button">Yes, because (2, 1) is a short move</button></div><p class="fb" hidden aria-live="polite">A linear machine keeps the origin where it is, and a slide moves it, however short the slide. Keeping the grid's shape is two of the three tests, not all three. Layer 4 shows why every machine with a matrix must send the origin to itself.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The shear <span class="vec">H</span> tilts every square of the grid into a slanted parallelogram. Is <span class="vec">H</span> a linear transformation?</p><div class="opts"><button class="opt" type="button">No: the squares do not stay squares</button><button class="opt" type="button">No: the angles between grid lines change</button><button class="opt" type="button" data-correct>Yes: grid lines stay parallel and evenly spaced, and the origin stays</button></div><p class="fb" hidden aria-live="polite">Linear does not mean that shapes are kept. A linear machine may change lengths, angles and areas. It must keep only the three things: the origin, parallel grid lines, and even spacing. The shear keeps all three, so it is linear.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Two arrows decide everything: the columns of a matrix</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 5 showed that every arrow is a recipe of <span class="vec">i</span> = (1, 0) and <span class="vec">j</span> = (0, 1): (3, 4) = 3<span class="vec">i</span> + 4<span class="vec">j</span>. A linear machine keeps grid lines parallel and evenly spaced, so the recipe survives the move. After the machine, the point is still 3 steps along the new <span class="vec">i</span> and 4 steps along the new <span class="vec">j</span>. In Plate 7.1, <span class="vec">i</span> lands on (2, 1) and <span class="vec">j</span> lands on (1, 2), so (3, 4) lands on 3(2, 1) + 4(1, 2) = (10, 11).</p>
+    <p>Nothing about (3, 4) was special. Any arrow (<span class="m">x</span>, <span class="m">y</span>) lands on <span class="m">x</span> copies of where <span class="vec">i</span> lands plus <span class="m">y</span> copies of where <span class="vec">j</span> lands. So two landing points decide where every arrow goes. Write them side by side, as columns, and you have the machine's matrix:</p>
+  </div>
+  <div class="eq big" aria-label="A times x, y equals x times the first column a, c plus y times the second column b, d, for the matrix with rows a b and c d"><span style="white-space:nowrap"><span class="vec">A</span> = <span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span></span> &nbsp; <span style="white-space:nowrap"><span class="vec">A</span>(<span class="m">x</span>, <span class="m">y</span>) = <span class="m">x</span>(<span class="m">a</span>, <span class="m">c</span>) + <span class="m">y</span>(<span class="m">b</span>, <span class="m">d</span>)</span></div>
+  <div class="prose">
+    <p>So a matrix is not a table of numbers to be read across. Read it down. The first column, (<span class="m">a</span>, <span class="m">c</span>), is where <span class="vec">i</span> lands; the second column, (<span class="m">b</span>, <span class="m">d</span>), is where <span class="vec">j</span> lands. The machine of Plate 7.1 is <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span>.</p>
+    <p>This leaf returns to <span class="vec">S</span> again and again, and to one more machine: the shear <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span>. Its first column says that <span class="vec">i</span> stays where it is. Two others appear often: the quarter turn <span class="vec">R</span> = <span class="mat"><span>0</span><span>−1</span><span>1</span><span>0</span></span>, and <span class="vec">P</span> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>0</span></span>, which squashes the plane onto the east axis.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: press <span class="vec">H</span> in Plate 7.3. Where does (3, 4) land?</summary>
+    <p>(7, 4): 3(1, 0) + 4(1, 1) = (3, 0) + (4, 4). The point moves 4 to the east, which is its own height. The shear slides each east-west grid line sideways by its height.</p>
+  </details>
+  <div class="plate" id="plate-7-3">
+    <p class="plate-title"><b>Plate 7.3</b> · Where does (3, 4) land?</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="colCv" class="plane drag" tabindex="0" aria-label="Two slate arrows show where i and j land, and their tips can be dragged. The grey-blue grid is the plane after the machine. The crimson arrow is the input; dashed slate steps follow its recipe along the two columns, and the grey-blue arrow is where it lands."></canvas>
+        <p class="small" style="margin:0">Keyboard: the arrow keys move where <span class="vec">i</span> lands; hold Shift to move where <span class="vec">j</span> lands.</p>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Drag the tips of the two slate arrows, or pick a machine. The crimson arrow is the input, and the grey-blue arrow is where it lands.</p>
+        <div class="row" role="group" aria-label="Choose a machine">
+          <button class="tog" type="button" data-a="2,1,1,2" aria-pressed="true">S</button>
+          <button class="tog" type="button" data-a="1,1,0,1" aria-pressed="false">H, the shear</button>
+          <button class="tog" type="button" data-a="0,-1,1,0" aria-pressed="false">R, the quarter turn</button>
+          <button class="tog" type="button" data-a="1,0,0,0" aria-pressed="false">P, the squash</button>
+        </div>
+        <div class="row" role="group" aria-label="Choose the input">
+          <button class="tog" type="button" data-x="3,4" aria-pressed="true">Input (3, 4)</button>
+          <button class="tog" type="button" data-x="-1,1" aria-pressed="false">Input (−1, 1)</button>
+          <button class="tog" type="button" data-x="2,5" aria-pressed="false">Input (2, 5)</button>
+        </div>
+        <dl class="ro">
+          <dt>The matrix</dt><dd><span class="mat" id="colM"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>The input as a recipe</dt><dd id="colIn"></dd>
+          <dt>Where it lands</dt><dd id="colOut"></dd>
+        </dl>
+        <p class="status" id="colStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>matrix</code> on this page, which writes two landing points as the columns of a matrix. It already held <code>apply</code>, which lesson 18 borrowed early; this is the lesson that explains it. The library stores a matrix as four numbers read row by row.</p>
+<pre><code>var S = matrix(vec(2, 1), vec(1, 2));   // [2, 1, 1, 2]: i lands on (2, 1), j on (1, 2)
+apply(S, vec(1, 0))                     // [2, 1]: where i lands is the first column
+apply(S, vec(0, 1))                     // [1, 2]: where j lands is the second column
+apply(S, vec(3, 4))                     // [10, 11]: 3 × (2, 1) + 4 × (1, 2)
+combine(3, vec(2, 1), 4, vec(1, 2))     // [10, 11]: the same recipe, with lesson 3's combine
+var H = matrix(vec(1, 0), vec(1, 1));   // [1, 1, 0, 1]: the shear
+apply(H, vec(3, 4))                     // [7, 4]</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The shear is <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span>. Where does it send <span class="vec">j</span> = (0, 1)?</p><div class="opts"><button class="opt" type="button">(0, 1)</button><button class="opt" type="button" data-correct>(1, 1)</button><button class="opt" type="button">(1, 0)</button></div><p class="fb" hidden aria-live="polite">Read the matrix down, not across. The second column, (1, 1), is where <span class="vec">j</span> lands. (0, 1) is the second row, which lesson 8 gives a meaning of its own. (1, 0) is the first column: where <span class="vec">i</span> lands, since the shear leaves <span class="vec">i</span> alone.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The quarter turn <span class="vec">R</span> sends <span class="vec">i</span> to (0, 1) and <span class="vec">j</span> to (−1, 0). Where does it send (3, 4)?</p><div class="opts"><button class="opt" type="button" data-correct>(−4, 3)</button><button class="opt" type="button">(−3, 4)</button><button class="opt" type="button">(4, −3)</button></div><p class="fb" hidden aria-live="polite">3(0, 1) + 4(−1, 0) = (0, 3) + (−4, 0) = (−4, 3). Swapping the amounts gives (−3, 4). (4, −3) is a quarter turn the other way. Lesson 6 confirms it: (3, 4) · (−4, 3) = −12 + 12 = 0, so the image meets (3, 4) at a right angle, and it is still 5 long.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 5.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: machines at work in type and on the road, the rule written in numbers, and what a machine can reach. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Machines at work: slanted letters, mirror writing, wide screens</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A slanted letter is a shear, and the word on the front of an ambulance is a mirror machine.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A screen draws a letter from points on its outline. To change the letter, it moves every point with one machine and joins them up again. Because a linear machine keeps lines straight and parallel, the straight strokes of a letter stay straight, and parallel strokes stay parallel.</p>
+    <p>Three machines do most of the everyday work. A slant, <span class="mat"><span>1</span><span><span class="m">k</span></span><span>0</span><span>1</span></span>, is a shear: it leaves <span class="vec">i</span> where it is and tips <span class="vec">j</span> to (<span class="m">k</span>, 1), so each point slides sideways by <span class="m">k</span> times its height. Some typefaces make their slanted style this way. A mirror, <span class="mat"><span>−1</span><span>0</span><span>0</span><span>1</span></span>, flips <span class="vec">i</span> to (−1, 0) and leaves <span class="vec">j</span> alone. A stretch, <span class="mat"><span>4/3</span><span>0</span><span>0</span><span>1</span></span>, widens a picture made for a 4 by 3 screen so that it fills a 16 by 9 screen, because (16 ÷ 9) ÷ (4 ÷ 3) = 4/3.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: press Mirror in Plate 7.4. Where does the top right corner of the letter, at (3, 5), go?</summary>
+    <p>(−3, 5). The point is 3<span class="vec">i</span> + 5<span class="vec">j</span>, and the mirror sends it to 3(−1, 0) + 5(0, 1). Its height stays; its east component changes sign. The F now faces the other way.</p>
+  </details>
+  <div class="plate" id="plate-7-4">
+    <p class="plate-title"><b>Plate 7.4</b> · Slant a letter</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="letCv" class="plane" aria-label="The capital letter F drawn on a grid, its upright outline dashed in crimson and its moved outline filled in grey-blue. The grey-blue grid is the plane after the chosen machine."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a machine. The dashed crimson outline is the upright letter; the grey-blue letter is where the machine sends it.</p>
+        <div class="row" role="group" aria-label="Choose a machine for the letter">
+          <button class="tog" type="button" data-l="up" aria-pressed="false">Upright</button>
+          <button class="tog" type="button" data-l="slant" aria-pressed="true">Slant</button>
+          <button class="tog" type="button" data-l="mirror" aria-pressed="false">Mirror</button>
+          <button class="tog" type="button" data-l="wide" aria-pressed="false">Widen by 4/3</button>
+        </div>
+        <div class="ctl">
+          <label for="letK">Slant: the corner number <span class="m">k</span> = <output id="letKOut">0.21</output></label>
+          <input type="range" id="letK" min="0" max="0.5" step="0.01" value="0.21">
+        </div>
+        <dl class="ro">
+          <dt>The matrix</dt><dd><span class="mat" id="letM"><span></span><span></span><span></span><span></span></span></dd>
+          <dt><span class="vec">i</span> lands on</dt><dd id="letI"></dd>
+          <dt><span class="vec">j</span> lands on</dt><dd id="letJ"></dd>
+          <dt>Slant angle</dt><dd id="letA"></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>A slant with <span class="m">k</span> = 0.21 tips the letters by about 12°, because tan 12° ≈ 0.21. The word AMBULANCE is often painted in mirror writing on the front of the vehicle, so that a driver ahead reads it the right way round in a rear-view mirror: one mirror machine followed by another puts every point back where it started. And a stretched picture shows the machine's one weakness as a tool: it stretches every part by the same amount, so faces get wider too.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>The slant <span class="mat"><span>1</span><span>0.25</span><span>0</span><span>1</span></span> acts on a letter that stands on the east axis. Which points of the letter stay where they are?</p><div class="opts"><button class="opt" type="button">None: a slant moves every point</button><button class="opt" type="button">Only the corner at the origin</button><button class="opt" type="button" data-correct>Every point on the east axis, the line the letter stands on</button></div><p class="fb" hidden aria-live="polite">A point (<span class="m">x</span>, 0) is <span class="m">x</span> copies of <span class="vec">i</span>, and the slant leaves <span class="vec">i</span> where it is, so the point stays. A point at height <span class="m">y</span> moves 0.25<span class="m">y</span> to the east: the top of a letter 4 high moves 1 to the east. Lesson 18 studies the arrows a machine leaves on their own line; for this slant, they are the arrows along the east axis.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Computing where an arrow lands, and the two rules of a linear map</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">The rule as one formula, a machine built from its landing points, and the two rules every linear machine obeys.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The rule in components.</strong> Add up <span class="m">x</span> copies of the first column and <span class="m">y</span> copies of the second, one component at a time.</p>
+      <div class="eq"><span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span>(<span class="m">x</span>, <span class="m">y</span>) = <span class="m">x</span>(<span class="m">a</span>, <span class="m">c</span>) + <span class="m">y</span>(<span class="m">b</span>, <span class="m">d</span>) = (<span class="m">ax</span> + <span class="m">by</span>, <span class="m">cx</span> + <span class="m">dy</span>)</div>
+      <p>This is what <code>apply</code> in sam.js computes. Put <span class="m">x</span> = <span class="m">y</span> = 0 and the answer is (0, 0) for every matrix: a machine with a matrix always keeps the origin. That is why no matrix can slide the plane. Computer graphics gets round this by adding a third coordinate, in the homogeneous coordinates fruit that follows lesson 9.</p>
+    </div></li>
+    <li><div>
+      <p><strong>A machine from two landing points.</strong> To write down a machine, ask where it sends <span class="vec">i</span> and <span class="vec">j</span>, and stand the answers up as columns. A machine that sends <span class="vec">i</span> to (0, 1) and <span class="vec">j</span> to (−1, 0) is <span class="vec">R</span>, the quarter turn. In code it is <code>matrix(vec(0, 1), vec(-1, 0))</code>.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The two rules.</strong> Every linear machine sends sums to sums and scaled arrows to scaled arrows:</p>
+      <div class="eq"><span class="vec">A</span>(<span class="vec">u</span> + <span class="vec">w</span>) = <span class="vec">A</span><span class="vec">u</span> + <span class="vec">A</span><span class="vec">w</span> &nbsp;&nbsp; and &nbsp;&nbsp; <span class="vec">A</span>(<span class="m">k</span><span class="vec">v</span>) = <span class="m">k</span>(<span class="vec">A</span><span class="vec">v</span>)</div>
+      <p>Many books take these two rules as the definition of linear. The grid picture of this lesson and the two rules describe the same machines. <a href="#challenge-7-2">Challenge 7.2</a> asks why keeping the grid forces the first rule.</p>
+    </div></li>
+  </ol>
+  <div class="worked">
+    <p class="plate-title"><b>Worked example</b> · the two rules, checked on <span class="vec">S</span></p>
+    <p>Take the leaf's <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1). Then <span class="vec">S</span><span class="vec">v</span> = 3(2, 1) + 4(1, 2) = (10, 11), and <span class="vec">S</span><span class="vec">w</span> = −1(2, 1) + 1(1, 2) = (−2 + 1, −1 + 2) = (−1, 1). The machine leaves <span class="vec">w</span> exactly where it was.</p>
+    <p>Sums: <span class="vec">v</span> + <span class="vec">w</span> = (2, 5), and <span class="vec">S</span>(2, 5) = 2(2, 1) + 5(1, 2) = (4 + 5, 2 + 10) = (9, 12).</p>
+    <p><span class="check">Check:</span> <span class="vec">S</span><span class="vec">v</span> + <span class="vec">S</span><span class="vec">w</span> = (10, 11) + (−1, 1) = (9, 12), the same point. Scaling: 2<span class="vec">v</span> = (6, 8), and <span class="vec">S</span>(6, 8) = (12 + 8, 6 + 16) = (20, 22) = 2(10, 11). Press Input (2, 5) in Plate 7.3 with <span class="vec">S</span> to see the first one drawn.</p>
+  </div>
+  <div class="prose">
+    <p>The arrow <span class="vec">w</span> = (−1, 1) is not moved by <span class="vec">S</span> at all, while almost every other arrow is turned. Arrows that a machine leaves on their own line are the subject of <a href="../eigenvectors/">lesson 18, eigenvectors</a>. In space the same rule holds with three columns: where <span class="vec">i</span>, <span class="vec">j</span> and the third basis arrow <span class="vec">k</span> land.</p>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">What a machine can reach: the span of its columns</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Every output is a recipe of the two columns, so a machine reaches their span: the plane, a line or one point.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Every output of a machine is a recipe of its two columns: <span class="m">x</span> copies of one plus <span class="m">y</span> copies of the other. So the points a machine can reach are the span of its columns, from <a href="../span/">lesson 3, span</a>. Lesson 4's test decides how much that is.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: a machine sends <span class="vec">i</span> to (2, 1) and <span class="vec">j</span> to (−4, −2). Which points can it reach?</summary>
+    <p>Only the points of the line through (2, 1). Every output is <span class="m">x</span>(2, 1) + <span class="m">y</span>(−4, −2) = (<span class="m">x</span> − 2<span class="m">y</span>)(2, 1). Press the third button in Plate 7.5 and watch the whole plane fall onto that line.</p>
+  </details>
+  <div class="plate" id="plate-7-5">
+    <p class="plate-title"><b>Plate 7.5</b> · What the machine reaches</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="reachCv" class="plane drag" tabindex="0" aria-label="Two slate column arrows whose tips can be dragged. Grey-blue dots show where the machine sends a square patch of grid points. When the columns lie on one line, every dot falls on that line."></canvas>
+        <p class="small" style="margin:0">Keyboard: the arrow keys move where <span class="vec">i</span> lands; hold Shift to move where <span class="vec">j</span> lands.</p>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Each grey-blue dot is where the machine sends one grid point from the square between −3 and 3. Drag the tips of the slate columns, or pick a machine.</p>
+        <div class="row" role="group" aria-label="Choose the columns">
+          <button class="tog" type="button" data-a="2,1,1,2" aria-pressed="true">S</button>
+          <button class="tog" type="button" data-a="1,0,0,0" aria-pressed="false">P, the squash</button>
+          <button class="tog" type="button" data-a="2,-4,1,-2" aria-pressed="false">(2, 1) and (−4, −2)</button>
+          <button class="tog" type="button" data-a="0,0,0,0" aria-pressed="false">Both columns zero</button>
+        </div>
+        <dl class="ro">
+          <dt>The matrix</dt><dd><span class="mat" id="reachM"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>The two columns are</dt><dd id="reachInd"></dd>
+          <dt>The machine reaches</dt><dd id="reachWhat"></dd>
+        </dl>
+        <p class="status" id="reachStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>With independent columns, a machine reaches the whole plane, and each output comes from exactly one input: the columns are a basis, and the input's numbers are the output's coordinates in it. With columns on one line, the whole plane falls onto that line, and many inputs share one output. No machine can then tell you which input you started from. Lesson 10 measures the difference with one number, and lesson 12 asks which machines can be undone.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>A machine has the columns (1, 2) and (2, 4). Which points can it reach?</p><div class="opts"><button class="opt" type="button">Every point: a machine moves the whole plane, so it reaches the whole plane</button><button class="opt" type="button" data-correct>Only the line through (1, 2)</button><button class="opt" type="button">Only the two points (1, 2) and (2, 4)</button></div><p class="fb" hidden aria-live="polite">(2, 4) = 2(1, 2), so the columns lie on one line, and every output <span class="m">x</span>(1, 2) + <span class="m">y</span>(2, 4) = (<span class="m">x</span> + 2<span class="m">y</span>)(1, 2) lies on it too. The machine takes in the whole plane but reaches only a line. The two columns are where <span class="vec">i</span> and <span class="vec">j</span> land, not the only outputs.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A linear transformation keeps the origin fixed and grid lines parallel and evenly spaced. So where <span class="vec">i</span> and <span class="vec">j</span> land decides where every arrow lands, and those two landing points, written as columns, are the machine's matrix.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-7-1" data-level="seed" data-mode="ordered" data-answer="4, 3">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Swap the two arrows</h3></div>
+  <p class="needs">Needs: this lesson (a machine is decided by where <span class="vec">i</span> and <span class="vec">j</span> land).</p>
+  <p>A machine sends <span class="vec">i</span> = (1, 0) to (0, 1) and <span class="vec">j</span> = (0, 1) to (1, 0). What does it do to the grid? Which points does it leave where they are? Then commit where it sends (3, 4), as two numbers, the east component first.</p>
+  <form class="commit"><label><span>Where (3, 4) lands</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the matrix first: its columns are the two landing points.</p></details><details class="hint"><summary>Hint 2</summary><p>(3, 4) = 3<span class="vec">i</span> + 4<span class="vec">j</span>. Keep the amounts and change the arrows.</p></details><details class="hint"><summary>Hint 3</summary><p>Try a point with equal components, such as (2, 2). Where does it go? What about (1, −1)?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The matrix is <span class="mat"><span>0</span><span>1</span><span>1</span><span>0</span></span>. It sends (3, 4) = 3<span class="vec">i</span> + 4<span class="vec">j</span> to 3(0, 1) + 4(1, 0) = <strong>(4, 3)</strong>: the two components change places.</p><p>Every point (<span class="m">x</span>, <span class="m">y</span>) goes to (<span class="m">y</span>, <span class="m">x</span>). Points with equal components, such as (2, 2), stay where they are, so the line through (1, 1) does not move. A point like (1, −1) goes to (−1, 1): it flips to the other side of that line. The machine is a mirror in the line through (1, 1). It turns the grid over: the east-west lines become the north-south lines, and the shaded first square lands on itself, upside down.</p></details>
+</article>
+<article class="challenge" id="challenge-7-2" data-level="branch" data-mode="text">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Why the grid forces sums to sums</h3></div>
+  <p class="needs">Needs: this lesson (Layers 1 and 2), and lesson 2 (adding arrows tip to tail).</p>
+  <p>Layer 4 checked on numbers that <span class="vec">S</span>(<span class="vec">u</span> + <span class="vec">w</span>) = <span class="vec">S</span><span class="vec">u</span> + <span class="vec">S</span><span class="vec">w</span>. Show that every machine which keeps the origin fixed and grid lines parallel and evenly spaced must send sums to sums. Work from the grid picture, not from the formula.</p>
+  <form class="commit"><label>Your argument, in a few lines<textarea name="a" rows="4"></textarea></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Lesson 2 added <span class="vec">u</span> and <span class="vec">w</span> tip to tail. With the arrows drawn from the origin, the sum is the far corner of the parallelogram on <span class="vec">u</span> and <span class="vec">w</span>.</p></details><details class="hint"><summary>Hint 2</summary><p>Use Layer 2 first. If <span class="vec">u</span> = (<span class="m">x</span><sub>1</sub>, <span class="m">y</span><sub>1</sub>), where does the machine send it, in terms of where <span class="vec">i</span> and <span class="vec">j</span> land?</p></details><details class="hint"><summary>Hint 3</summary><p>The components of <span class="vec">u</span> + <span class="vec">w</span> are <span class="m">x</span><sub>1</sub> + <span class="m">x</span><sub>2</sub> and <span class="m">y</span><sub>1</sub> + <span class="m">y</span><sub>2</sub>. Count steps along the new <span class="vec">i</span> and the new <span class="vec">j</span>.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Call the landing points of <span class="vec">i</span> and <span class="vec">j</span> <span class="vec">a</span> and <span class="vec">b</span>. Because the origin stays and the grid lines stay parallel and evenly spaced, the point <span class="m">x</span> steps along the old <span class="vec">i</span> and <span class="m">y</span> steps along the old <span class="vec">j</span> lands <span class="m">x</span> steps along <span class="vec">a</span> and <span class="m">y</span> steps along <span class="vec">b</span>. This is Layer 2: an arrow (<span class="m">x</span>, <span class="m">y</span>) lands on <span class="m">x</span><span class="vec">a</span> + <span class="m">y</span><span class="vec">b</span>. Strictly, the grid lines settle whole numbers of steps; for the steps in between, the same argument works on a finer grid, which the machine also keeps parallel and evenly spaced.</p><p>Now <span class="vec">u</span> = (<span class="m">x</span><sub>1</sub>, <span class="m">y</span><sub>1</sub>) lands on <span class="m">x</span><sub>1</sub><span class="vec">a</span> + <span class="m">y</span><sub>1</sub><span class="vec">b</span>, and <span class="vec">w</span> = (<span class="m">x</span><sub>2</sub>, <span class="m">y</span><sub>2</sub>) lands on <span class="m">x</span><sub>2</sub><span class="vec">a</span> + <span class="m">y</span><sub>2</sub><span class="vec">b</span>. The sum <span class="vec">u</span> + <span class="vec">w</span> has components <span class="m">x</span><sub>1</sub> + <span class="m">x</span><sub>2</sub> and <span class="m">y</span><sub>1</sub> + <span class="m">y</span><sub>2</sub>, so it lands on (<span class="m">x</span><sub>1</sub> + <span class="m">x</span><sub>2</sub>)<span class="vec">a</span> + (<span class="m">y</span><sub>1</sub> + <span class="m">y</span><sub>2</sub>)<span class="vec">b</span>, which regroups as (<span class="m">x</span><sub>1</sub><span class="vec">a</span> + <span class="m">y</span><sub>1</sub><span class="vec">b</span>) + (<span class="m">x</span><sub>2</sub><span class="vec">a</span> + <span class="m">y</span><sub>2</sub><span class="vec">b</span>): <strong>the image of <span class="vec">u</span> plus the image of <span class="vec">w</span></strong>.</p><p>In the picture: the parallelogram on <span class="vec">u</span> and <span class="vec">w</span> is drawn with lines parallel to them. The machine keeps parallel lines parallel and the origin fixed, so it sends that parallelogram to the parallelogram on the two images, and its far corner, <span class="vec">u</span> + <span class="vec">w</span>, to the far corner of the new one, the sum of the images. The slide fails here: it sends <span class="vec">u</span> + <span class="vec">w</span> one slide along, but the sum of the images two slides along.</p></details>
+</article>
+<article class="challenge" id="challenge-7-3" data-level="canopy" data-mode="number" data-answer="8">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Counting trips with a machine</h3></div>
+  <p class="needs">Needs: this lesson, and graphs from the Graphs leaf, which is not yet written; a drawing of the roads is enough. It uses the two towns of <a href="../eigenvectors/#plate-18-3">lesson 18, eigenvectors</a>.</p>
+  <p>The two towns, A and B, are joined by one road. Town B also has a ring road that leaves the town and comes back to it. Each day a traveller takes one road: from A the only road goes to B; from B the traveller may go to A, or take the ring road and end the day in B again. Write (number of trips ending in A, number of trips ending in B) as an arrow. One traveller starts in A, so day 0 is (1, 0). Find the machine that moves this arrow from one day to the next, and use it to count the different 5-day trips that start in A. Commit the number.</p>
+  <form class="commit"><label><span>Different 5-day trips from A</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Where does a trip that is now in A go next? That gives the arrow for (1, 0) one day later: the first column.</p></details><details class="hint"><summary>Hint 2</summary><p>A trip now in B can end tomorrow in A or in B, so (0, 1) goes to (1, 1). The machine is <span class="mat"><span>0</span><span>1</span><span>1</span><span>1</span></span>.</p></details><details class="hint"><summary>Hint 3</summary><p>Apply the machine five times, starting from (1, 0), and add the two numbers at the end.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>From A every trip goes on to B, so (1, 0) goes to (0, 1). From B a trip goes to A or stays in B, so (0, 1) goes to (1, 1). The machine is <span class="mat"><span>0</span><span>1</span><span>1</span><span>1</span></span>: its first column is where trips from A go, and its second is where trips from B go. Graph theory calls this table the adjacency matrix of the two towns. Every road here can be driven both ways, so the table reads the same down its columns as across its rows.</p><p>Day by day, from (1, 0): (0, 1), (1, 1), (1, 2), (2, 3), (3, 5). After 5 days, 3 trips end in A and 5 end in B, so there are <strong>8</strong> different trips. Each count is the sum of the two before it: these are the Fibonacci numbers.</p><p>The machine counts every trip without listing it, because a count obeys the two rules of Layer 4: the trips that end in B tomorrow are those in A today plus those in B today. The Graphs leaf asks what else an adjacency matrix counts, and lesson 19 shows how to jump straight to any day without the days before it.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 8, matrix times vector</b></p>
+  <p>This lesson read a machine by its columns: every output is a recipe of them. The next lesson reads the same output a second way, as dot products with the rows of the matrix, which brings lesson 6's number back to work, and asks why the two readings must agree.</p>
+  <p class="exit">Which two arrows define <span class="vec">S</span> completely?</p>
+  <p class="small">Lesson 8, matrix times vector, is the next lesson to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page opens Part II of the leaf. It answers lesson 5's idea that every arrow is a recipe of <span class="vec">i</span> and <span class="vec">j</span>, and turns it into a definition: a linear machine keeps the recipe and changes the arrows. It names the leaf's house machines <span class="vec">S</span> and <span class="vec">H</span>, with <span class="vec">R</span> and <span class="vec">P</span> beside them, and keeps the leaf's <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1).</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 7.1 reuses the blend of lesson 18 on purpose: the grid moves before any word explains it. The learner sees where <span class="vec">i</span> and <span class="vec">j</span> land, and the question "where does (3, 4) go?" arises before the column rule is stated. The landing point of (3, 4) is not drawn until the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks where <span class="vec">S</span> sends (3, 4). Each distractor is a misconception: (11, 10) swaps the amounts, (6, 7) treats the machine as a slide, and (6, 8) multiplies entry by entry along the diagonal. Layer 1 asks which of five movers are linear; Layer 2 asks where <span class="vec">H</span> sends (3, 4); Layer 3 asks where the mirror sends a corner; Layer 5 asks what a machine with columns on one line reaches.</li>
+      <li><strong>Misconception first.</strong> "A slide is a linear machine" is cleared in Layer 1, before Layer 2 builds everything on the origin staying put. The pinned sheet of graph paper holds the origin with its pin; it breaks because paper can be stretched unevenly or crumpled, which the uneven stretch and the bend of Plate 7.2 show. The second misconception, "a matrix is a table of numbers", is cleared in Layer 2 by reading the matrix down its columns.</li>
+      <li><strong>Statement.</strong> Layer 2 derives the column rule from the grid, states it as <span class="vec">A</span>(<span class="m">x</span>, <span class="m">y</span>) = <span class="m">x</span>(<span class="m">a</span>, <span class="m">c</span>) + <span class="m">y</span>(<span class="m">b</span>, <span class="m">d</span>), and names <span class="vec">S</span>, <span class="vec">H</span>, <span class="vec">R</span> and <span class="vec">P</span>. sam.js gains <code>matrix</code>; <code>apply</code>, added early for lesson 18, is explained here. The row reading is held back for lesson 8.</li>
+      <li><strong>Application.</strong> Slanted type is a shear, mirror writing on an ambulance is a mirror, and a 4 by 3 picture on a 16 by 9 screen is a stretch by 4/3. The slant angle of 12° for <span class="m">k</span> = 0.21 is computed from tan 12° ≈ 0.2126.</li>
+      <li><strong>Specifics.</strong> The rule in components, why every matrix keeps the origin, building a matrix from landing points, and the two rules (sums to sums, scaling to scaling) checked on <span class="vec">v</span> and <span class="vec">w</span>. <span class="vec">S</span><span class="vec">w</span> = <span class="vec">w</span> is noted without the word eigenvector, as a seed for lesson 18.</li>
+      <li><strong>Exploration.</strong> A machine reaches the span of its columns. Independent columns reach the plane; columns on one line reach a line; zero columns reach the origin. Seeds for lesson 10 (the determinant), lesson 12 (which machines can be undone) and lesson 14 (column space).</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a slide is linear, because its grid keeps its shape. Q2: linear means shapes, lengths or angles are kept. Q3: a matrix is read across its rows. Q4: the amounts of a recipe can be swapped between the columns. Q5: a shear moves every point. Q6: every machine reaches the whole plane, or reaches only its two columns.</li>
+      <li><strong>Challenges.</strong> Seed 7.1 is hard because the page never shows a mirror built from columns, and the learner must find the line it leaves still. Branch 7.2 is hard because Layer 4 states and checks the sum rule but does not prove it; the learner must join the column rule of Layer 2 to lesson 2's addition and see that the regrouping is the whole proof. Canopy 7.3 crosses into graphs and needs invention: the learner must see that a count of trips is an arrow and that one day of travel is a linear machine, with columns read as starting towns. Its answer, 8, comes from Fibonacci numbers.</li>
+      <li><strong>Plate purposes.</strong> Plate 7.1: a linear machine moves every point, and where <span class="vec">i</span> and <span class="vec">j</span> land is visible before the rule is named. Plate 7.2: the three tests, each failed alone by one non-linear mover. Plate 7.3: two columns decide where every arrow lands, as a recipe drawn step by step. Plate 7.4: everyday machines act on every point of a shape. Plate 7.5: a machine reaches the span of its columns.</li>
+      <li><strong>Choices recorded.</strong> <span class="vec">i</span> and <span class="vec">j</span> and their landing points are drawn in slate, the moved grid and every output in grey-blue, and the input in crimson. The bend is (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span>, <span class="m">y</span> + <span class="m">x</span>²/4); the uneven stretch is (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span>|<span class="m">x</span>|/3, <span class="m">y</span>). The Canopy's ring road at Town B is added to the cast's one road for this challenge only. Plate 7.1 plays once when the page opens, unless the reader has asked for reduced motion.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 7.1 to 7.5. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, add, scale, len, matrix, apply, independent); drawing from PL
+   in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, pair = P.pair, clamp = P.clamp;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-9;
+var I2 = matrix(vec(1, 0), vec(0, 1));
+var S = matrix(vec(2, 1), vec(1, 2));
+
+/* a number inside a product, with brackets round a negative: "(−1)" */
+function f(n){ return n < -EPS ? '(' + fmt(n) + ')' : fmt(n); }
+function lin(A){ return function(q){ return apply(A, q); }; }
+function cols(A){ return [vec(A[0], A[2]), vec(A[1], A[3])]; }
+function same(A, B){ for (var k = 0; k < 4; k++) if (Math.abs(A[k] - B[k]) > 1e-6) return false; return true; }
+function nums(s){ return s.split(',').map(Number); }
+/* the moved grid: every grid line x = k and y = k carried by the mover g, drawn with n pieces per line */
+function moved(p, g, R, o){
+  o = o || {}; var n = o.n || 1, c = p.ctx, k, s;
+  c.save(); c.strokeStyle = o.col || C.av; c.globalAlpha = o.alpha == null ? 0.7 : o.alpha; c.lineWidth = o.w || 1.3;
+  for (k = -R; k <= R; k++){
+    for (var dir = 0; dir < 2; dir++){
+      c.beginPath();
+      for (s = 0; s <= n; s++){
+        var u = -R + 2 * R * s / n, q = g(dir ? [k, u] : [u, k]);
+        if (s) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1]));
+      }
+      c.stroke();
+    }
+  }
+  c.restore();
+}
+/* where the first grid square goes, shaded */
+function square(p, g, n){
+  var c = p.ctx, pts = [], corners = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]];
+  n = n || 1;
+  for (var e = 0; e < 4; e++) for (var s = 0; s < n; s++){
+    var a = corners[e], b = corners[e + 1], t = s / n;
+    pts.push(g([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]));
+  }
+  c.save(); c.fillStyle = C.av; c.globalAlpha = 0.16; c.beginPath();
+  pts.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+  c.closePath(); c.fill(); c.restore();
+}
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+/* a label just beyond the tip of an arrow from the origin */
+function tipLabel(p, s, q, col){
+  var L = len(q); if (L < 0.2) { label(p, s, q, col, 12, -12); return; }
+  var r = 0.55 / L; label(p, s, [q[0] * (1 + r), q[1] * (1 + r)], col);
+}
+function setMat(id, A){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k]); }); }
+function press(btns, attr, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b.getAttribute(attr)))); }); }
+/* two column handles, dragged or moved with the arrow keys (Shift for the second) */
+function columnHandles(p, cv, get, set){
+  function snap(x){ return clamp(Math.round(x * 2) / 2, -5, 5); }
+  P.draggable(p, function(){ var c = get(); return [{ id: 0, x: c[0][0], y: c[0][1] }, { id: 1, x: c[1][0], y: c[1][1] }]; },
+    function(id, x, y){ var c = get(); c[id] = vec(snap(x), snap(y)); set(c); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!d) return; e.preventDefault();
+    var c = get(), id = e.shiftKey ? 1 : 0; c[id] = vec(snap(c[id][0] + d[0]), snap(c[id][1] + d[1])); set(c);
+  });
+}
+function drawColumns(p, c){
+  p.arrow(0, 0, c[0][0], c[0][1], C.res, { w: 3 });
+  p.arrow(0, 0, c[1][0], c[1][1], C.res, { w: 3 });
+  p.dot(c[0][0], c[0][1], 6, C.res); p.dot(c[1][0], c[1][1], 6, C.res);
+  tipLabel(p, 'i', c[0], C.res); tipLabel(p, 'j', c[1], C.res);
+}
+
+/* ========== Plate 7.1: the blend ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -3, x1: 12, y0: -3, y1: 12 });
+  var V = vec(3, 4), t = 0, predicted = false, slider = $('heroT'), btn = $('heroPlay'), st = $('heroStatus'), raf = 0;
+  function A(){ return [1 + t * (S[0] - 1), t * S[1], t * S[2], 1 + t * (S[3] - 1)]; }
+  function draw(){
+    var M = A(), g = lin(M), c = cols(M);
+    p.fit(); p.grid({ every: 2 });
+    square(p, g); moved(p, g, 40);
+    p.arrow(0, 0, V[0], V[1], C.v, { alpha: predicted && t > 0.02 ? 0.45 : 1 });
+    label(p, 'v', V, C.v, 14, 4);
+    if (predicted){
+      var a = scale(V[0], c[0]), w = apply(M, V);
+      p.line(0, 0, a[0], a[1], C.res, { w: 1.75, dash: [5, 4] });
+      p.line(a[0], a[1], w[0], w[1], C.res, { w: 1.75, dash: [5, 4] });
+      p.arrow(0, 0, w[0], w[1], C.av, { w: 3 });
+      if (t > 0.1) label(p, 'Sv', w, C.av, 0, -16);
+    }
+    p.arrow(0, 0, c[0][0], c[0][1], C.res, { w: 3.25 });
+    p.arrow(0, 0, c[1][0], c[1][1], C.res, { w: 3.25 });
+    tipLabel(p, 'i', c[0], C.res); tipLabel(p, 'j', c[1], C.res);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var M = A(), c = cols(M);
+    $('heroTOut').textContent = Math.round(t * 100) + '%';
+    $('heroI').textContent = pair(c[0][0], c[0][1]);
+    $('heroJ').textContent = pair(c[1][0], c[1][1]);
+    $('heroV').textContent = predicted ? (function(){ var w = apply(M, V); return '3 × ' + pair(c[0][0], c[0][1]) + ' + 4 × ' + pair(c[1][0], c[1][1]) + ' = ' + pair(w[0], w[1]); })() : 'answer the prediction first';
+    if (t < 0.005) st.textContent = 'Before: the plain grid. Press Play or drag the slider.';
+    else if (t > 0.995) st.textContent = 'After: i has landed on (2, 1) and j on (1, 2). The origin never moved.';
+    else st.textContent = 'On the way: every grid line stays straight, parallel to its neighbours and evenly spaced.';
+  }
+  function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; btn.textContent = 'Play'; }
+  function play(){
+    if (P.reduceMotion){ t = 1; slider.value = 1; update(); return; }
+    stop(); t = 0; var start = 0; btn.textContent = 'Playing';
+    function step(ts){
+      if (!start) start = ts;
+      var u = Math.min(1, (ts - start) / 2600); t = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      slider.value = t; update();
+      if (u < 1) raf = requestAnimationFrame(step); else { raf = 0; btn.textContent = 'Play'; }
+    }
+    raf = requestAnimationFrame(step);
+  }
+  btn.addEventListener('click', play);
+  slider.addEventListener('input', function(){ stop(); t = +slider.value; update(); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.watch(cv, draw); update();
+  if (P.reduceMotion){ t = 1; slider.value = 1; update(); } else setTimeout(play, 700);
+})();
+
+/* ========== Plate 7.2: linear or not? ========== */
+(function(){
+  var cv = $('sortCv'), p = new P.Plane(cv, { x0: -6, x1: 6, y0: -6, y1: 6 });
+  var TURN = matrix(vec(0, 1), vec(-1, 0)), SHEAR = matrix(vec(1, 0), vec(1, 1));
+  var MOVERS = {
+    turn: { g: lin(TURN), n: 1 },
+    shear: { g: lin(SHEAR), n: 1 },
+    slide: { g: function(q){ return add(q, vec(2, 1)); }, n: 1 },
+    bend: { g: function(q){ return vec(q[0], q[1] + q[0] * q[0] / 4); }, n: 120 },
+    uneven: { g: function(q){ return vec(q[0] * Math.abs(q[0]) / 3, q[1]); }, n: 1 }
+  };
+  var btns = all('#plate-7-2 [data-m]'), m = 'turn';
+  function draw(){
+    var M = MOVERS[m], o = M.g([0, 0]);
+    p.fit(); p.grid({ every: 2 });
+    square(p, M.g, M.n > 1 ? 16 : 1);
+    moved(p, M.g, 12, { n: M.n, alpha: 0.75, w: 1.4 });
+    p.dot(0, 0, 8, C.muted, { ring: true, lw: 2 });
+    if (len(o) > EPS) p.arrow(0, 0, o[0], o[1], C.res, { w: 1.75, dash: [5, 4] });
+    /* where the two short arrows of the first square go, from where the origin goes */
+    var gi = M.g([1, 0]), gj = M.g([0, 1]);
+    p.arrow(o[0], o[1], gi[0], gi[1], C.res, { w: 3 }); p.arrow(o[0], o[1], gj[0], gj[1], C.res, { w: 3 });
+    label(p, 'i', gi, C.res, 10, 10); label(p, 'j', gj, C.res, -10, -10);
+    p.dot(o[0], o[1], 5, C.res);
+  }
+  function update(){
+    draw();
+    var b = btns.filter(function(x){ return x.getAttribute('data-m') === m; })[0];
+    $('sortO').textContent = b.getAttribute('data-o');
+    $('sortL').textContent = b.getAttribute('data-l');
+    $('sortS').textContent = b.getAttribute('data-s');
+    $('sortV').textContent = b.getAttribute('data-v');
+    $('sortStatus').className = 'status ' + (b.getAttribute('data-v') === 'Yes' ? 'on' : 'off');
+    $('sortStatus').textContent = b.textContent + ': ' + (b.getAttribute('data-v') === 'Yes' ? 'it passes all three tests.' : 'it fails one of the three tests.');
+    press(btns, 'data-m', function(v){ return v === m; });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ m = b.getAttribute('data-m'); update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 7.3: where does (3, 4) land? ========== */
+(function(){
+  var cv = $('colCv'), p = new P.Plane(cv, { x0: -6, x1: 12, y0: -6, y1: 12 });
+  var c = cols(S), X = vec(3, 4), st = $('colStatus');
+  var ab = all('#plate-7-3 [data-a]'), xb = all('#plate-7-3 [data-x]');
+  var NAMES = [['S', S], ['H, the shear', matrix(vec(1, 0), vec(1, 1))], ['R, the quarter turn', matrix(vec(0, 1), vec(-1, 0))], ['P, the squash', matrix(vec(1, 0), vec(0, 0))]];
+  function M(){ return matrix(c[0], c[1]); }
+  function draw(){
+    var A = M(), g = lin(A), a = scale(X[0], c[0]), w = apply(A, X);
+    p.fit(); p.grid({ every: 2 });
+    square(p, g); moved(p, g, 40, { alpha: 0.6 });
+    p.arrow(0, 0, X[0], X[1], C.v, { alpha: 0.85 });
+    label(p, 'x', X, C.v, -14, -2);
+    p.line(0, 0, a[0], a[1], C.res, { w: 1.75, dash: [5, 4] });
+    p.line(a[0], a[1], w[0], w[1], C.res, { w: 1.75, dash: [5, 4] });
+    p.arrow(0, 0, w[0], w[1], C.av, { w: 3 });
+    p.dot(w[0], w[1], 4.5, C.av);
+    drawColumns(p, c);
+  }
+  function update(){
+    draw();
+    var A = M(), w = apply(A, X);
+    setMat('colM', A);
+    $('colIn').textContent = pair(X[0], X[1]) + ' = ' + fmt(X[0]) + ' i + ' + f(X[1]) + ' j';
+    $('colOut').textContent = fmt(X[0]) + ' × ' + pair(c[0][0], c[0][1]) + ' + ' + f(X[1]) + ' × ' + pair(c[1][0], c[1][1]) + ' = ' + pair(w[0], w[1]);
+    press(ab, 'data-a', function(v){ return same(nums(v), A); });
+    press(xb, 'data-x', function(v){ var q = nums(v); return q[0] === X[0] && q[1] === X[1]; });
+    var name = NAMES.filter(function(n){ return same(n[1], A); })[0];
+    var off = w[0] < -6 || w[0] > 12 || w[1] < -6 || w[1] > 12;
+    st.textContent = (name ? 'This is ' + name[0] + '. ' : 'Your own machine. ') + (off ? 'The landing point ' + pair(w[0], w[1]) + ' is off the plate.' : 'The dashed steps follow the recipe along the two columns.');
+  }
+  ab.forEach(function(b){ b.addEventListener('click', function(){ var q = nums(b.getAttribute('data-a')); c = cols(q); update(); }); });
+  xb.forEach(function(b){ b.addEventListener('click', function(){ var q = nums(b.getAttribute('data-x')); X = vec(q[0], q[1]); update(); }); });
+  columnHandles(p, cv, function(){ return [c[0], c[1]]; }, function(n){ c = n; update(); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 7.4: slant a letter ========== */
+(function(){
+  var cv = $('letCv'), p = new P.Plane(cv, { x0: -4, x1: 6.5, y0: -2, y1: 8.5 });
+  var F = [[0, 0], [0.8, 0], [0.8, 2.2], [2.4, 2.2], [2.4, 3], [0.8, 3], [0.8, 4.2], [3, 4.2], [3, 5], [0, 5]];
+  var k = 0.21, mode = 'slant', slider = $('letK'), btns = all('#plate-7-4 [data-l]');
+  function M(){
+    if (mode === 'slant') return matrix(vec(1, 0), vec(k, 1));
+    if (mode === 'mirror') return matrix(vec(-1, 0), vec(0, 1));
+    if (mode === 'wide') return matrix(vec(4 / 3, 0), vec(0, 1));
+    return I2;
+  }
+  function shape(pts, fill, stroke, dash){
+    var c = p.ctx; c.save(); c.beginPath();
+    pts.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+    c.closePath();
+    if (fill){ c.fillStyle = fill; c.globalAlpha = 0.45; c.fill(); c.globalAlpha = 1; }
+    c.strokeStyle = stroke; c.lineWidth = 2; if (dash) c.setLineDash(dash); c.stroke(); c.restore();
+  }
+  function draw(){
+    var A = M(), g = lin(A);
+    p.fit(); p.grid({ every: 2 });
+    moved(p, g, 40, { alpha: 0.5 });
+    shape(F.map(g), C.av, C.av);
+    shape(F, null, C.v, [6, 4]);
+    drawColumns(p, cols(A));
+  }
+  function update(){
+    draw();
+    var A = M(), c = cols(A);
+    setMat('letM', A);
+    $('letI').textContent = pair(c[0][0], c[0][1]);
+    $('letJ').textContent = pair(c[1][0], c[1][1]);
+    $('letA').textContent = mode === 'slant' ? 'about ' + fmt(Math.atan(k) * 180 / Math.PI, 1) + '°' : 'none';
+    $('letKOut').textContent = fmt(k);
+    press(btns, 'data-l', function(v){ return v === mode; });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ mode = b.getAttribute('data-l'); update(); }); });
+  slider.addEventListener('input', function(){ k = +slider.value; mode = 'slant'; update(); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 7.5: what the machine reaches ========== */
+(function(){
+  var cv = $('reachCv'), p = new P.Plane(cv, { x0: -9, x1: 9, y0: -9, y1: 9 });
+  var c = cols(S), st = $('reachStatus'), ab = all('#plate-7-5 [data-a]');
+  function M(){ return matrix(c[0], c[1]); }
+  function kind(){
+    if (len(c[0]) < EPS && len(c[1]) < EPS) return 0;
+    return independent([c[0], c[1]]) ? 2 : 1;
+  }
+  function draw(){
+    var A = M(), k = kind(), ctx = p.ctx;
+    p.fit(); p.grid({ every: 2 });
+    if (k === 1){ var d = len(c[0]) > EPS ? c[0] : c[1]; p.fullLine(d[0], d[1], C.av, { w: 6, alpha: 0.25 }); }
+    ctx.save(); ctx.globalAlpha = 0.75;
+    for (var x = -3; x <= 3; x += 0.5) for (var y = -3; y <= 3; y += 0.5){ var q = apply(A, [x, y]); p.dot(q[0], q[1], 2.4, C.av); }
+    ctx.restore();
+    drawColumns(p, c);
+  }
+  function update(){
+    draw();
+    var A = M(), k = kind();
+    setMat('reachM', A);
+    $('reachInd').textContent = k === 2 ? 'independent' : k === 1 ? 'on one line' : 'both zero';
+    $('reachWhat').textContent = k === 2 ? 'the whole plane' : k === 1 ? 'only a line through the origin' : 'only the origin';
+    st.className = 'status ' + (k === 2 ? 'on' : 'off');
+    st.textContent = k === 2 ? 'The dots form a patch of a new grid; more inputs would spread it over the whole plane.' : k === 1 ? 'Every dot falls on one line, however many inputs there are.' : 'Every input lands on the origin.';
+    press(ab, 'data-a', function(v){ return same(nums(v), A); });
+  }
+  ab.forEach(function(b){ b.addEventListener('click', function(){ c = cols(nums(b.getAttribute('data-a'))); update(); }); });
+  columnHandles(p, cv, function(){ return [c[0], c[1]]; }, function(n){ c = n; update(); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

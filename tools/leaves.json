@@ -303,8 +303,8 @@
      "title": "Matrices as machines",
      "standard_term": "linear transformations",
      "slug": "linear-transformations",
-     "status": "planned",
-     "brief": "A <b>matrix</b> moves every vector at once, and keeps the grid lines straight and evenly spaced.",
+     "status": "built",
+     "brief": "A <b>linear transformation</b> moves every vector, keeping the origin fixed and grid lines parallel and evenly spaced.",
      "demos": [
       {
        "k": 1,
@@ -312,7 +312,19 @@
       },
       {
        "k": 2,
+       "name": "Linear or not?"
+      },
+      {
+       "k": 3,
        "name": "Where does (3, 4) land?"
+      },
+      {
+       "k": 4,
+       "name": "Slant a letter"
+      },
+      {
+       "k": 5,
+       "name": "What the machine reaches"
       }
      ],
      "levels": [
@@ -320,7 +332,20 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the house matrices S and H"
+     "forward": "the house matrices S and H, and every output as a recipe of the columns",
+     "seo_title": "Linear transformations: matrices as machines",
+     "description": "A linear transformation moves every vector, keeping the origin fixed and grid lines parallel. Watch the grid move and predict where (3, 4) lands.",
+     "idea": "A linear transformation moves every vector, keeping the origin fixed and grid lines parallel and evenly spaced.",
+     "prerequisites": [
+      2,
+      5
+     ],
+     "teaches": [
+      "linear transformation",
+      "matrix"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-20"
     },
     {
      "number": 8,
@@ -735,9 +760,19 @@
      "def": "Perpendicular. Two vectors that are not zero are orthogonal exactly when their dot product is zero."
     },
     {
+     "term": "linear transformation",
+     "page": 7,
+     "def": "A way of moving every vector that keeps the origin fixed and grid lines parallel and evenly spaced; also called a linear map."
+    },
+    {
+     "term": "machine",
+     "page": 7,
+     "def": "The house word for a matrix, read by what it does: it takes in every arrow and gives one back, keeping the grid parallel and evenly spaced."
+    },
+    {
      "term": "matrix",
      "page": 7,
-     "def": "A machine that moves every arrow and keeps the grid straight; its columns say where the basis arrows land."
+     "def": "Numbers set out in rows and columns. The columns of a 2 × 2 matrix say where i = (1, 0) and j = (0, 1) land, and that decides a linear transformation."
     },
     {
      "term": "determinant",
