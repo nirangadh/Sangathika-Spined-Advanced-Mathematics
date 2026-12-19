@@ -64,6 +64,19 @@ function coords(x, list){
   return [(x[0] * v[1] - x[1] * v[0]) / d, (u[0] * x[1] - u[1] * x[0]) / d];
 }
 
+// page 06: dot. Multiply matching components and add: two arrows in, one number out. It is
+// the length of u times the shadow of v on u's line, so it is positive when the arrows point
+// partly the same way, zero exactly when they are perpendicular, and negative when they oppose.
+// It works for arrows with any number of components, so it serves in space as well.
+function dot(u, v){ var s = 0; for (var i = 0; i < u.length; i++) s += u[i] * v[i]; return s; }
+
+// page 06: angle. The angle between two arrows in degrees, from 0 to 180, read from the second
+// description: dot(u, v) = |u| |v| cos θ. Each length is the square root of an arrow's dot with itself.
+function angle(u, v){
+  var c = dot(u, v) / Math.sqrt(dot(u, u) * dot(v, v));
+  return Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI;
+}
+
 // page 07: apply. A matrix moves a vector: x copies of the first column plus y copies of the second.
 // (Used early by page 18, which comes before page 07 is written; page 07 introduces it properly.)
 function apply(A, v){ return [A[0] * v[0] + A[1] * v[1], A[2] * v[0] + A[3] * v[1]]; }

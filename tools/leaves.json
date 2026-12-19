@@ -262,7 +262,7 @@
      "title": "Dot product",
      "standard_term": "dot product",
      "slug": "dot-product",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>dot product</b> is one number that says how much two vectors point the same way.",
      "demos": [
       {
@@ -272,6 +272,10 @@
       {
        "k": 2,
        "name": "Push the car"
+      },
+      {
+       "k": 3,
+       "name": "3 + 4, read by the dot product"
       }
      ],
      "levels": [
@@ -279,7 +283,20 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "perpendicular means dot product zero"
+     "forward": "perpendicular means dot product zero, and a component is a shadow on an axis",
+     "seo_title": "Dot product of two vectors, visually",
+     "description": "The dot product of two vectors is one number that says how much they point the same way. Drag an arrow and watch its shadow.",
+     "idea": "The dot product of two vectors is one number that says how much they point the same way.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "dot product",
+      "orthogonal"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-19"
     },
     {
      "number": 7,
@@ -710,7 +727,12 @@
     {
      "term": "dot product",
      "page": 6,
-     "def": "One number that says how much two arrows agree; zero when they are perpendicular."
+     "def": "One number from two vectors: multiply matching components and add. It is one length times the other's shadow, so it is zero exactly when they are perpendicular."
+    },
+    {
+     "term": "orthogonal",
+     "page": 6,
+     "def": "Perpendicular. Two vectors that are not zero are orthogonal exactly when their dot product is zero."
     },
     {
      "term": "matrix",
