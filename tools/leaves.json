@@ -437,12 +437,24 @@
      "title": "Determinant",
      "standard_term": "determinant",
      "slug": "determinant",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>determinant</b> is how much a matrix stretches area.",
      "demos": [
       {
        "k": 1,
        "name": "Square to parallelogram"
+      },
+      {
+       "k": 2,
+       "name": "One factor for every shape"
+      },
+      {
+       "k": 3,
+       "name": "Box minus corners"
+      },
+      {
+       "k": 4,
+       "name": "Turn one column past the other"
       }
      ],
      "levels": [
@@ -450,7 +462,19 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "det = 0 collapses the plane"
+     "forward": "det = 0 collapses the plane",
+     "seo_title": "Determinant: how much a matrix stretches area",
+     "description": "The determinant is how much a matrix stretches area. Drag two columns, watch the unit square become a parallelogram, and predict its area.",
+     "idea": "The determinant is how much a matrix stretches area.",
+     "prerequisites": [
+      7,
+      9
+     ],
+     "teaches": [
+      "determinant"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-21"
     },
     {
      "number": 11,
@@ -889,7 +913,7 @@
     {
      "term": "determinant",
      "page": 10,
-     "def": "How much the machine stretches area; negative means a flip, zero means the plane collapses."
+     "def": "How much a matrix stretches area: ad − bc for the matrix with rows (a, b) and (c, d). It is negative when the matrix flips the plane, and zero when it crushes the plane onto a line or a point."
     },
     {
      "term": "system",

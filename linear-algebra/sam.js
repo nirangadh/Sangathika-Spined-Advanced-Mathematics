@@ -125,8 +125,8 @@ function compose3(A, B){
   return [c[0][0], c[1][0], c[2][0], c[0][1], c[1][1], c[2][1], c[0][2], c[1][2], c[2][2]];
 }
 
-// page 10: det. How much the matrix scales area: (top-left)(bottom-right) minus (top-right)(bottom-left).
-// (Used early by page 18; page 10 introduces it properly.)
+// page 10: det. How much the matrix stretches area: (top-left)(bottom-right) minus (top-right)(bottom-left).
+// Negative when the machine flips the plane, and zero when it crushes the plane onto a line or a point.
 function det(A){ return A[0] * A[3] - A[1] * A[2]; }
 
 // page 18: eigen. The directions a matrix only stretches, from det(A - λI) = 0.

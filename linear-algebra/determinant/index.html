@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Determinant: how much a matrix stretches area | Sangathika</title>
+<meta name="description" content="The determinant is how much a matrix stretches area. Drag two columns, watch the unit square become a parallelogram, and predict its area.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/determinant/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Determinant: how much a matrix stretches area">
+<meta property="og:description" content="The determinant is how much a matrix stretches area. Drag two columns, watch the unit square become a parallelogram, and predict its area.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/determinant/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-determinant.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Determinant lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Determinant","description":"The determinant is how much a matrix stretches area. Drag two columns, watch the unit square become a parallelogram, and predict its area.","url":"https://www.sangathika.com/linear-algebra/determinant/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"determinant","url":"https://www.sangathika.com/linear-algebra/#term-determinant"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":10,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://www.sangathika.com/assets/cards/linear-algebra-determinant.png","competencyRequired":[{"@type":"DefinedTerm","name":"linear transformations"},{"@type":"DefinedTerm","name":"matrix multiplication"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Determinant","item":"https://www.sangathika.com/linear-algebra/determinant/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 10</p>
+    <h1>Determinant</h1>
+    <p class="idea">The <strong>determinant</strong> is how much a matrix stretches area.</p>
+    <p class="lede">How much does a machine change the area of a shape? In the plate, the shear <span class="vec">H</span> slants the unit square, the square with corners (0, 0), (1, 0), (1, 1) and (0, 1). Drag the tips of the two slate arrows, which show where <span class="vec">i</span> and <span class="vec">j</span> land, or pick a machine. The answer is one number for each machine. It is negative when the machine flips the plane, and zero when it crushes the plane flat.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The shear <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span> slants the unit square into a parallelogram. What is the area of the parallelogram?</p><div class="opts"><button class="opt" type="button">2: the slant makes it bigger</button><button class="opt" type="button" data-correct>1, the same as the square</button><button class="opt" type="button">About 1.41: the slanted side is √2 long</button></div><p class="fb" hidden aria-live="polite">The bottom edge stays on the east axis, 1 long, and the top edge slides along the line at height 1. So the parallelogram has base 1 and height 1, and its area is base × height = 1. The slanted side is √2 ≈ 1.41 long, but a parallelogram's area is base times height, not side times side. Now drag the tip of <span class="vec">j</span> along the line at height 1: the slant grows, and the area stays 1.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../linear-transformations/">lesson 7, matrices as machines</a>: the columns of a matrix are where <span class="vec">i</span> and <span class="vec">j</span> land; <a href="../matrix-multiplication/">lesson 9, composition</a>: the product <span class="vec">A</span><span class="vec">B</span> runs <span class="vec">B</span> first, then <span class="vec">A</span>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses two house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every arrow.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-10-1">
+    <p class="plate-title"><b>Plate 10.1</b> · Square to parallelogram</p>
+    <canvas id="heroCv" class="plane drag" tabindex="0" aria-label="A square grid. The unit square at the origin is drawn as a dashed crimson outline with a small letter F inside it. A grey-blue parallelogram, with its own grey-blue F, is where the machine sends the square, and a faint grey-blue grid shows where every grid square goes. Two slate arrows from the origin show where i and j land; their tips can be dragged."></canvas>
+    <p class="small" style="margin:0">Keyboard: the arrow keys move where <span class="vec">i</span> lands; hold Shift to move where <span class="vec">j</span> lands.</p>
+    <div class="row" role="group" aria-label="Choose a machine">
+      <button class="tog" type="button" data-a="2,1,1,2" aria-pressed="false"><span class="vec">S</span></button>
+      <button class="tog" type="button" data-a="1,1,0,1" aria-pressed="true"><span class="vec">H</span>, the shear</button>
+      <button class="tog" type="button" data-a="0,-1,1,0" aria-pressed="false"><span class="vec">R</span>, the turn</button>
+      <button class="tog" type="button" data-a="-1,0,0,1" aria-pressed="false"><span class="vec">M</span>, the mirror</button>
+      <button class="tog" type="button" data-a="1,0,0,0" aria-pressed="false"><span class="vec">P</span>, the squash</button>
+      <button class="tog" type="button" data-a="3,-1,4,1" aria-pressed="false">Columns <span class="vec">v</span> and <span class="vec">w</span></button>
+      <button class="tog" type="button" data-a="3,4,4,3" aria-pressed="false">Columns (3, 4) and (4, 3)</button>
+    </div>
+    <dl class="ro">
+      <dt>The matrix</dt><dd><span class="mat" id="heroM"><span></span><span></span><span></span><span></span></span></dd>
+      <dt>Area of the moved square</dt><dd id="heroArea"></dd>
+      <dt>The area number, with its sign</dt><dd id="heroDet"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 10.1: drag the tips of the slate arrows, or pick a machine. The dashed crimson square is the unit square; the grey-blue parallelogram is where the machine sends it.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built current"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant" aria-current="page">10</a></li><li><span title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</span></li><li><span title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</span></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li><span title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</span></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li><span title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</span></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 9 and 7</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>In the product <span class="vec">A</span><span class="vec">B</span>, which machine runs first, and how do you know?</p><div class="opts"><button class="opt" type="button"><span class="vec">A</span>, because it is written first</button><button class="opt" type="button" data-correct><span class="vec">B</span>, because it stands next to the input: <span class="vec">A</span><span class="vec">B</span><span class="vec">x</span> = <span class="vec">A</span>(<span class="vec">B</span><span class="vec">x</span>)</button><button class="opt" type="button">Either one: <span class="vec">A</span><span class="vec">B</span> and <span class="vec">B</span><span class="vec">A</span> are the same machine</button></div><p class="fb" hidden aria-live="polite">The input stands on the right, so <span class="vec">B</span> acts on it first and <span class="vec">A</span> acts on what <span class="vec">B</span> gives back, as <a href="../matrix-multiplication/#l2">Layer 2 of lesson 9, composition</a> showed. The order usually matters. This lesson gives every machine one number, and Layer 4 finds the number of <span class="vec">A</span><span class="vec">B</span> from the numbers of <span class="vec">A</span> and <span class="vec">B</span>.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The shear <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span> sends (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span> + <span class="m">y</span>, <span class="m">y</span>). Where does it send the corner (1, 1) of the unit square?</p><div class="opts"><button class="opt" type="button" data-correct>(2, 1)</button><button class="opt" type="button">(1, 2)</button><button class="opt" type="button">(1, 1): a shear leaves every point where it is</button></div><p class="fb" hidden aria-live="polite">1 + 1 = 2, and the height stays 1: (2, 1). (1, 2) is where the transpose of <span class="vec">H</span> sends it. A shear leaves only the east axis still, as in <a href="../linear-transformations/#l3">Layer 3 of lesson 7, matrices as machines</a>; every point above it slides east by its height. So the top edge of the unit square slides 1 to the east, as the plate above shows.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>One number for every area</a></li>
+    <li><a href="#l2"><span>2</span>The formula, and its sign</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: paper, screens and mirrors</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: why ad − bc</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: when the area reaches zero</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">One number stretches every area</h2>
+  </div>
+  <div class="prose">
+    <p>The hook settled one case: the shear keeps the area of the unit square. Lesson 7's tests say much more. A machine keeps grid lines parallel and evenly spaced, so every square of the grid lands on a copy of the same parallelogram. Every square has its area multiplied by the same number.</p>
+    <p>Any shape is made of grid squares, or nearly so. A curved shape is covered better and better by smaller squares, and the smaller squares obey the same rule. So a machine multiplies the area of every shape by one number. That number is the <a href="../#term-determinant">determinant</a> of the matrix, written det <span class="vec">A</span>. It is the area of the parallelogram that the unit square becomes.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> sends the unit square to the parallelogram with corners (0, 0), (2, 1), (3, 3) and (1, 2). What is its area?</summary>
+    <p>3. Press <span class="vec">S</span> in Plate 10.1 and read the area. In Plate 10.2, <span class="vec">S</span> triples the area of the letter F and of the circle too: one number for every shape.</p>
+  </details>
+  <div class="plate" id="plate-10-2">
+    <p class="plate-title"><b>Plate 10.2</b> · One factor for every shape</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="shapeCv" class="plane" aria-label="A square grid. A shape at the origin is drawn as a dashed crimson outline: a square, a letter F or a circle. A filled grey-blue copy shows where the chosen machine sends it, over a faint grey-blue grid that shows where every grid square goes."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a shape and a machine. Compare the area before and after: the factor depends on the machine, never on the shape.</p>
+        <div class="row" role="group" aria-label="Choose a shape">
+          <span class="small">Shape:</span>
+          <button class="tog" type="button" data-s="sq" aria-pressed="true">Square</button>
+          <button class="tog" type="button" data-s="F" aria-pressed="false">Letter F</button>
+          <button class="tog" type="button" data-s="circle" aria-pressed="false">Circle</button>
+        </div>
+        <div class="row" role="group" aria-label="Choose a machine">
+          <span class="small">Machine:</span>
+          <button class="tog" type="button" data-m="S" aria-pressed="true"><span class="vec">S</span></button>
+          <button class="tog" type="button" data-m="H" aria-pressed="false"><span class="vec">H</span></button>
+          <button class="tog" type="button" data-m="W" aria-pressed="false">Widen by 4/3</button>
+          <button class="tog" type="button" data-m="M" aria-pressed="false"><span class="vec">M</span></button>
+          <button class="tog" type="button" data-m="P" aria-pressed="false"><span class="vec">P</span></button>
+        </div>
+        <dl class="ro">
+          <dt>Area before</dt><dd id="shapeA0"></dd>
+          <dt>Area after</dt><dd id="shapeA1"></dd>
+          <dt>After ÷ before</dt><dd id="shapeR"></dd>
+        </dl>
+        <p class="status" id="shapeStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Long sides, little area</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Land</p>
+        <h3>Two plots, the same fences</h3>
+        <p>A square plot with four sides of 50 m holds 2,500 m² of land. Push it into a thin diamond: the four fences are still 50 m long, but the land inside shrinks. Pushed flat, it holds almost none.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Two machines</p>
+        <h3>Columns of the same length</h3>
+        <p>Columns (5, 0) and (0, 5) make a square of area 25. Columns (3, 4) and (4, 3) are just as long, 5 each, and the parallelogram between them has area only 7. Try the second pair in Plate 10.1.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>So the determinant does not measure how big the entries are, or how long the columns are. It measures the area between the columns. The comparison breaks in one place. Land is never negative, but Plate 10.1 shows −7 for the second machine, because it also flips the plane. Layer 2 says what the sign means.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A machine sends the unit square to a parallelogram of area 3. A triangle of area 2 goes through the same machine. What is the triangle's area afterwards?</p><div class="opts"><button class="opt" type="button">3: every shape lands on the same parallelogram</button><button class="opt" type="button">5: the machine adds 3 to every area</button><button class="opt" type="button" data-correct>6</button></div><p class="fb" hidden aria-live="polite">Every grid square becomes a copy of the same parallelogram, so every area is multiplied by the same number, 3. The triangle's area becomes 2 × 3 = 6. The unit square happens to have area 1, so its new area, 3, is the factor itself; a shape of any other area is multiplied, not replaced or added to.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The machine <span class="mat"><span>1</span><span>8</span><span>0</span><span>1</span></span> has a large entry. By what number does it multiply area?</p><div class="opts"><button class="opt" type="button">8, the large entry</button><button class="opt" type="button">10, the sum of the entries</button><button class="opt" type="button" data-correct>1: it does not change area</button></div><p class="fb" hidden aria-live="polite">It sends (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span> + 8<span class="m">y</span>, <span class="m">y</span>): a steep shear, like <span class="vec">H</span>. The bottom edge of the unit square stays on the east axis, 1 long, and the top edge slides along the line at height 1. Base 1 and height 1 give area 1. A large entry can mean a long column, and still no change in area.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The determinant of a 2 × 2 matrix: ad − bc, and its sign</h2>
+  </div>
+  <div class="prose">
+    <p>For the matrix with rows (<span class="m">a</span>, <span class="m">b</span>) and (<span class="m">c</span>, <span class="m">d</span>), the columns are (<span class="m">a</span>, <span class="m">c</span>) and (<span class="m">b</span>, <span class="m">d</span>), and the area number is</p>
+  </div>
+  <div class="eq big" aria-label="The determinant of the matrix a, b, c, d equals a d minus b c.">det <span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span> &nbsp;=&nbsp; <span class="m">ad</span> − <span class="m">bc</span></div>
+  <div class="prose">
+    <p>Multiply along one diagonal, top left to bottom right, and subtract the product along the other. Layer 4 shows where the formula comes from, by cutting a box into pieces. Check it on the house machines: det <span class="vec">S</span> = 2 × 2 − 1 × 1 = 3, and det <span class="vec">H</span> = 1 × 1 − 1 × 0 = 1. The quarter turn moves area without changing it: det <span class="vec">R</span> = 0 × 0 − (−1) × 1 = 1.</p>
+    <p><strong>The sign.</strong> Turning from <span class="vec">i</span> to <span class="vec">j</span> the short way is a quarter turn anticlockwise. A machine either keeps that turning order for the two columns or reverses it. A positive determinant keeps it. A negative one reverses it: the machine flips the plane, and the F in Plate 10.1 reads backwards. Lesson 7's mirror <span class="vec">M</span> = <span class="mat"><span>−1</span><span>0</span><span>0</span><span>1</span></span> has det <span class="vec">M</span> = (−1) × 1 − 0 × 0 = −1: it keeps every area and flips the plane.</p>
+    <p><strong>Zero.</strong> The determinant is 0 exactly when the parallelogram has no area: the two columns lie on one line, and the machine crushes the whole plane onto that line, or onto the origin. The squash <span class="vec">P</span> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>0</span></span> has det <span class="vec">P</span> = 0.</p>
+    <p>Lesson 3 found a number that every recipe of <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1) divides by: 3 × 1 − (−1) × 4 = 7. It is the determinant of the matrix with columns <span class="vec">v</span> and <span class="vec">w</span>, so the parallelogram on <span class="vec">v</span> and <span class="vec">w</span> has area 7. With lesson 3's partner <span class="vec">p</span> = (−1.5, −2), the number is 3 × (−2) − (−1.5) × 4 = 0: <span class="vec">v</span> and <span class="vec">p</span> lie on one line, the area between them is 0, and most points have no recipe at all.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 10.1, press <span class="vec">S</span>, then drag the tip of <span class="vec">j</span> to (4, 2). What is the area number now?</summary>
+    <p>0. The columns are (2, 1) and (4, 2) = 2 × (2, 1), on one line, and 2 × 2 − 4 × 1 = 0. The parallelogram is flat, and the whole plane lands on the line through (2, 1).</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, already held <code>det</code>, which lesson 18 borrowed early; this is the lesson that explains it. Its one line is the formula above.</p>
+<pre><code>det(matrix(vec(2, 1), vec(1, 2)))          // 3: S multiplies every area by 3
+det(matrix(vec(1, 0), vec(1, 1)))          // 1: the shear H keeps area
+det(matrix(vec(-1, 0), vec(0, 1)))         // -1: the mirror M keeps area and flips
+det(matrix(vec(3, 4), vec(-1, 1)))         // 7: lesson 3's number, the area on v and w
+det(matrix(vec(3, 4), vec(-1.5, -2)))      // 0: v and p lie on one line</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>What is the determinant of lesson 7's mirror, <span class="vec">M</span> = <span class="mat"><span>−1</span><span>0</span><span>0</span><span>1</span></span>?</p><div class="opts"><button class="opt" type="button">1: a mirror keeps every area, and an area cannot be negative</button><button class="opt" type="button" data-correct>−1</button><button class="opt" type="button">0: a mirror crushes the plane onto its line</button></div><p class="fb" hidden aria-live="polite">(−1) × 1 − 0 × 0 = −1. The size, 1, says the mirror keeps every area. The minus sign says it reverses the turning order: <span class="vec">i</span> lands on (−1, 0) and <span class="vec">j</span> stays at (0, 1), and turning from the first to the second the short way is now clockwise. A mirror leaves the points of its line where they are, but it crushes nothing.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>Lesson 4's arrow <span class="vec">u</span> = (2, 5) and <span class="vec">w</span> = (−1, 1) are the columns of <span class="mat"><span>2</span><span>−1</span><span>5</span><span>1</span></span>. What is its determinant?</p><div class="opts"><button class="opt" type="button">−3</button><button class="opt" type="button" data-correct>7</button><button class="opt" type="button">−7</button></div><p class="fb" hidden aria-live="polite"><span class="m">ad</span> − <span class="m">bc</span> = 2 × 1 − (−1) × 5 = 2 + 5 = 7. Adding the two products instead gives 2 + (−5) = −3; subtracting in the other order gives −7. It is the same 7 as for <span class="vec">v</span> and <span class="vec">w</span>. That is no accident: <span class="vec">u</span> = <span class="vec">v</span> + <span class="vec">w</span>, and sliding one side of a parallelogram along the other is a shear, which keeps its area.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: paper, screens and mirrors, where the formula comes from with the determinant of a product, and what happens as the area reaches zero. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Determinants at work: paper, screens and mirrors</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A photocopier, a widened picture and mirror writing, each read by its area number.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A photocopier that enlarges an A4 page to A3 is set to 141%: every length grows about 1.41 times. As a machine it is <span class="mat"><span>1.41</span><span>0</span><span>0</span><span>1.41</span></span>, and its determinant is 1.41 × 1.41, which is about 2. The true factor is √2, and √2 × √2 = 2 exactly. An A3 sheet, 297 mm by 420 mm, holds two A4 sheets of 210 mm by 297 mm side by side. Lengths grew by 41%; the area doubled.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: lesson 7 widened a 4 by 3 picture to fill a 16 by 9 screen with the stretch <span class="mat"><span>4/3</span><span>0</span><span>0</span><span>1</span></span>. By what number does the picture's area grow?</summary>
+    <p>4/3, the determinant: 4/3 × 1 − 0 × 0. The 4 by 3 picture, area 12, becomes 16/3 by 3, area 16: a third more. Press Widen by 4/3 in Plate 10.2 and read the factor, 1.33.</p>
+  </details>
+  <div class="prose">
+    <p>Lesson 7 also wrote AMBULANCE in mirror writing with <span class="vec">M</span>, so that a driver reads it the right way round in a mirror. Its determinant is −1. A mirror never changes how much paint a word needs; it changes only which way the letters face. The size of a determinant counts area, and its sign records the flip.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A photocopier enlarges a drawing at 141%, so every length grows about 1.41 times. About how many times as much paper does the copy cover?</p><div class="opts"><button class="opt" type="button">1.41 times, the same as the lengths</button><button class="opt" type="button" data-correct>About 2 times</button><button class="opt" type="button">About 2.82 times: twice 1.41</button></div><p class="fb" hidden aria-live="polite">Both the width and the height grow 1.41 times, so the machine is <span class="mat"><span>1.41</span><span>0</span><span>0</span><span>1.41</span></span>, and its determinant is 1.41 × 1.41 ≈ 2. Area grows by the product of the two stretches, not by one of them. That is why A4 at 141% fills A3, which is two A4 sheets.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Why ad − bc, and the determinant of a product</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A box cut into pieces gives the formula, and two machines in a row multiply their area numbers.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>A box minus its corners.</strong> Take columns (<span class="m">a</span>, <span class="m">c</span>) and (<span class="m">b</span>, <span class="m">d</span>) with positive numbers, the first one lower than the second. The parallelogram fits in a box <span class="m">a</span> + <span class="m">b</span> wide and <span class="m">c</span> + <span class="m">d</span> tall. The box holds the parallelogram and six pieces: two triangles of area <span class="m">ac</span>/2, two of area <span class="m">bd</span>/2, and two rectangles of area <span class="m">bc</span>.</p>
+      <div class="eq" aria-label="The area equals a plus b times c plus d, minus a c, minus b d, minus 2 b c, which equals a d minus b c.">(<span class="m">a</span> + <span class="m">b</span>)(<span class="m">c</span> + <span class="m">d</span>) − <span class="m">ac</span> − <span class="m">bd</span> − 2<span class="m">bc</span> &nbsp;=&nbsp; <span class="m">ad</span> − <span class="m">bc</span></div>
+      <p>Multiply out the box, (<span class="m">a</span> + <span class="m">b</span>)(<span class="m">c</span> + <span class="m">d</span>) = <span class="m">ac</span> + <span class="m">ad</span> + <span class="m">bc</span> + <span class="m">bd</span>, and the pieces take away everything except <span class="m">ad</span> − <span class="m">bc</span>. With the columns in the other order, the same cutting gives <span class="m">bc</span> − <span class="m">ad</span>, the same area with a minus sign: that is the flip. One formula, <span class="m">ad</span> − <span class="m">bc</span>, carries both the area and the sign in every case.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The determinant of a product.</strong> <span class="vec">A</span><span class="vec">B</span> runs <span class="vec">B</span> first. <span class="vec">B</span> multiplies every area by det <span class="vec">B</span>; then <span class="vec">A</span> multiplies every area by det <span class="vec">A</span>. So</p>
+      <div class="eq" aria-label="The determinant of A B equals the determinant of A times the determinant of B.">det(<span class="vec">A</span><span class="vec">B</span>) = det <span class="vec">A</span> × det <span class="vec">B</span></div>
+      <p>The signs agree too: a flip followed by a flip is no flip, and (−1) × (−1) = 1. Lesson 9's <span class="vec">H</span><span class="vec">R</span> keeps area because <span class="vec">H</span> and <span class="vec">R</span> each keep it: 1 × 1 = 1. And <span class="vec">S</span><span class="vec">H</span> = <span class="mat"><span>2</span><span>3</span><span>1</span><span>3</span></span> has determinant 2 × 3 − 3 × 1 = 3 = det <span class="vec">S</span> × det <span class="vec">H</span>. In code, <code>det(compose(S, H))</code> returns 3.</p>
+    </div></li>
+  </ol>
+  <div class="plate" id="plate-10-3">
+    <p class="plate-title"><b>Plate 10.3</b> · Box minus corners</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="boxCv" class="plane" aria-label="A dashed slate box around a grey-blue parallelogram whose sides are the two columns. Four slate-tinted triangles and two green-tinted rectangles fill the rest of the box, each labelled with its area."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a pair of columns. The box minus the six pieces outside the parallelogram leaves its area, and that area is <span class="m">ad</span> − <span class="m">bc</span>.</p>
+        <div class="row" role="group" aria-label="Choose the columns">
+          <button class="tog" type="button" data-c="2,1,1,2" aria-pressed="true">(2, 1) and (1, 2), the columns of <span class="vec">S</span></button>
+          <button class="tog" type="button" data-c="3,1,1,2" aria-pressed="false">(3, 1) and (1, 2)</button>
+          <button class="tog" type="button" data-c="4,1,2,3" aria-pressed="false">(4, 1) and (2, 3)</button>
+        </div>
+        <dl class="ro">
+          <dt>The box</dt><dd id="boxBox"></dd>
+          <dt>Four triangles</dt><dd id="boxTri"></dd>
+          <dt>Two rectangles</dt><dd id="boxRect"></dd>
+          <dt>The parallelogram</dt><dd id="boxPar"></dd>
+          <dt><span class="m">ad</span> − <span class="m">bc</span></dt><dd id="boxDet"></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="worked">
+    <p class="plate-title"><b>Worked example</b> · columns (3, 1) and (1, 2)</p>
+    <p>Here <span class="m">a</span> = 3, <span class="m">c</span> = 1, <span class="m">b</span> = 1 and <span class="m">d</span> = 2. The box is 4 wide and 3 tall: 12. The triangles take <span class="m">ac</span> + <span class="m">bd</span> = 3 + 2 = 5, and the rectangles take 2<span class="m">bc</span> = 2. What is left is 12 − 5 − 2 = 5.</p>
+    <p><span class="check">Check:</span> <span class="m">ad</span> − <span class="m">bc</span> = 3 × 2 − 1 × 1 = 5.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Doing nothing, <span class="vec">I</span> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>1</span></span>, has determinant 1. What is the determinant of <span class="vec">I</span> + <span class="vec">I</span>?</p><div class="opts"><button class="opt" type="button">2: add the two determinants</button><button class="opt" type="button" data-correct>4</button><button class="opt" type="button">1: adding doing nothing to doing nothing still does nothing</button></div><p class="fb" hidden aria-live="polite"><span class="vec">I</span> + <span class="vec">I</span> = <span class="mat"><span>2</span><span>0</span><span>0</span><span>2</span></span>, which doubles every length, so every area grows 2 × 2 = 4 times: 2 × 2 − 0 × 0 = 4. Determinants multiply along a product, but they do not add along a sum: det(<span class="vec">A</span> + <span class="vec">B</span>) is usually not det <span class="vec">A</span> + det <span class="vec">B</span>. <span class="vec">I</span> + <span class="vec">I</span> is a new machine, not doing nothing twice; doing nothing twice is <span class="vec">I</span><span class="vec">I</span> = <span class="vec">I</span>.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">When the area reaches zero: turning one column past the other</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Turn one column round the other and watch the area number pass through zero as the sign changes.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Keep the first column at <span class="vec">v</span> = (3, 4) and turn the second column, <span class="vec">w</span>, round the origin, keeping its length √2. The parallelogram has base |<span class="vec">v</span>| = 5 and height |<span class="vec">w</span>| sin <span class="m">θ</span>, where <span class="m">θ</span> is the turn from <span class="vec">v</span> to <span class="vec">w</span>, counted anticlockwise. So the area number is |<span class="vec">v</span>| |<span class="vec">w</span>| sin <span class="m">θ</span>. Lesson 6's Canopy found |<span class="vec">v</span>| |<span class="vec">w</span>| sin <span class="m">θ</span> = 7 for <span class="vec">w</span> = (−1, 1): the same 7 as Layer 2.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 10.4, turn <span class="vec">w</span> anticlockwise from (−1, 1) until it points the opposite way to <span class="vec">v</span>, then a little further. What does the area number do?</summary>
+    <p>It falls to 0 when <span class="vec">w</span> lies on <span class="vec">v</span>'s line, and then turns negative. Between the side where the turning order is kept and the side where it is reversed, there is always a moment when the parallelogram is flat.</p>
+  </details>
+  <div class="plate" id="plate-10-4">
+    <p class="plate-title"><b>Plate 10.4</b> · Turn one column past the other</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="turnCv" class="plane" aria-label="A square grid. The crimson arrow v equals 3, 4. A grey-blue arrow w of length root 2 turns round the origin, and the parallelogram on v and w is shaded. A slate arc marks the turn from v to w."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Move the slider to turn <span class="vec">w</span>, or pick a direction. The crimson arrow <span class="vec">v</span> stays fixed. <span class="m">θ</span> is the turn from <span class="vec">v</span> to <span class="vec">w</span>, and the area number is 3<span class="m">w</span><sub>2</sub> − 4<span class="m">w</span><sub>1</sub>, the determinant of the matrix with columns <span class="vec">v</span> and <span class="vec">w</span>.</p>
+        <div class="ctl">
+          <label for="turnPhi">Direction of <span class="vec">w</span>, anticlockwise from east: <output id="turnPhiOut">135°</output></label>
+          <input type="range" id="turnPhi" min="0" max="360" step="1" value="135">
+        </div>
+        <div class="row" role="group" aria-label="Choose a direction for w">
+          <button class="tog" type="button" data-phi="135" aria-pressed="true"><span class="vec">w</span> = (−1, 1)</button>
+          <button class="tog" type="button" data-phi="53.13010235415598" aria-pressed="false">Along <span class="vec">v</span></button>
+          <button class="tog" type="button" data-phi="233.13010235415598" aria-pressed="false">Opposite <span class="vec">v</span></button>
+        </div>
+        <dl class="ro">
+          <dt><span class="vec">w</span></dt><dd id="turnW"></dd>
+          <dt>Turn <span class="m">θ</span></dt><dd id="turnTh"></dd>
+          <dt>Area number</dt><dd id="turnDet"></dd>
+          <dt>|<span class="vec">v</span>||<span class="vec">w</span>| sin <span class="m">θ</span></dt><dd id="turnSin"></dd>
+        </dl>
+        <p class="status" id="turnStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>That is what the sign means. A machine cannot change into its own mirror image by small steps without passing through a machine that crushes the plane, just as a paper cut-out of a left hand cannot become a right hand by sliding it around flat on a table.</p>
+    <p>Zero is also where the hard questions begin. When det <span class="vec">A</span> = 0 the plane lands on a line, many inputs share one output, and no machine can pull them apart again. Lesson 11 asks which input lands on a given point, lesson 12 asks which machines can be undone, and lesson 14 asks what a machine crushes to zero.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The determinant is how much a matrix stretches area: one number for every shape, <span class="m">ad</span> − <span class="m">bc</span> for the rows (<span class="m">a</span>, <span class="m">b</span>) and (<span class="m">c</span>, <span class="m">d</span>), negative when the machine flips the plane, zero when it crushes it, and multiplied when machines run one after another.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-10-1" data-level="seed" data-mode="number" data-answer="13">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Big entries, no stretch</h3></div>
+  <p class="needs">Needs: this lesson (the determinant is <span class="m">ad</span> − <span class="m">bc</span>).</p>
+  <p>The matrix <span class="mat"><span>5</span><span>8</span><span>8</span><span class="m">d</span></span> has large entries. Which number <span class="m">d</span> makes its determinant 1, so that it does not change any area at all?</p>
+  <form class="commit"><label><span>The number <span class="m">d</span></span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the determinant as <span class="m">ad</span> − <span class="m">bc</span> with <span class="m">a</span> = 5, <span class="m">b</span> = 8 and <span class="m">c</span> = 8.</p></details><details class="hint"><summary>Hint 2</summary><p>5<span class="m">d</span> − 64 must equal 1.</p></details><details class="hint"><summary>Hint 3</summary><p>5<span class="m">d</span> = 65.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>5<span class="m">d</span> − 8 × 8 = 1, so 5<span class="m">d</span> = 65 and <span class="m">d</span> = <strong>13</strong>. The columns (5, 8) and (8, 13) are about 9.43 and 15.26 long, yet the parallelogram between them has area exactly 1. They point almost the same way, at about 58.0° and 58.4° from east, so the unit square becomes a long, thin needle with the same area as before.</p><p>This matrix has met you before. It is lesson 7's trip-counting machine <span class="mat"><span>0</span><span>1</span><span>1</span><span>1</span></span> run 6 times. That machine has determinant 0 × 1 − 1 × 1 = −1, and by Layer 4, 6 runs give (−1)⁶ = 1.</p></details>
+</article>
+<article class="challenge" id="challenge-10-2" data-level="branch" data-mode="set" data-answer="3, -3">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Twice gives 9</h3></div>
+  <p class="needs">Needs: this lesson (the sign of a determinant, and the determinant of a product), and lesson 9 (a machine run twice is a product).</p>
+  <p>A machine <span class="vec">A</span>, run twice, multiplies every area by 9. Which values can det <span class="vec">A</span> take? Commit every possible value.</p>
+  <form class="commit"><label><span>Every possible value of det <span class="vec">A</span></span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Running <span class="vec">A</span> twice is the product <span class="vec">A</span><span class="vec">A</span>. What does Layer 4 say about det(<span class="vec">A</span><span class="vec">A</span>)?</p></details><details class="hint"><summary>Hint 2</summary><p>det(<span class="vec">A</span><span class="vec">A</span>) = det <span class="vec">A</span> × det <span class="vec">A</span>. Can it be negative?</p></details><details class="hint"><summary>Hint 3</summary><p>Which numbers give 9 when multiplied by themselves? Is there a machine for each one?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Running <span class="vec">A</span> twice is <span class="vec">A</span><span class="vec">A</span>, and det(<span class="vec">A</span><span class="vec">A</span>) = det <span class="vec">A</span> × det <span class="vec">A</span>. A number times itself is never negative, so the two runs never flip the plane, and the area number of <span class="vec">A</span><span class="vec">A</span> is 9. So det <span class="vec">A</span> is <strong>3 or −3</strong>. Both happen. <span class="vec">S</span> has determinant 3. The machine <span class="mat"><span>3</span><span>0</span><span>0</span><span>−1</span></span> stretches east by 3 and flips north to south, so its determinant is −3; run twice it is <span class="mat"><span>9</span><span>0</span><span>0</span><span>1</span></span>, with determinant 9 and no flip.</p><p>Why does det(<span class="vec">A</span><span class="vec">B</span>) = det <span class="vec">A</span> × det <span class="vec">B</span> need no algebra? Because the determinant is defined by what a machine does to area, not by its entries. <span class="vec">B</span> multiplies every area by its number, whatever the shape; <span class="vec">A</span> then multiplies the new areas by its own. Multiplying out the entries of <span class="vec">A</span><span class="vec">B</span> and then taking <span class="m">ad</span> − <span class="m">bc</span> gives the same answer, after a page of algebra that the picture makes unnecessary.</p></details>
+</article>
+<article class="challenge" id="challenge-10-3" data-level="canopy" data-mode="number" data-answer="350">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>A plot of land</h3></div>
+  <p class="needs">Needs: this lesson, lesson 1 (tip minus tail), and the <a href="../applications/homogeneous-coordinates/">homogeneous coordinates fruit</a> (a slide moves a shape without changing its area).</p>
+  <p>On a surveyor's map each grid square is 10 m by 10 m. A plot of land is the triangle with corners at (1, 1), (4, 5) and (0, 2). How many square metres of land does it hold?</p>
+  <form class="commit"><label><span>The area in square metres</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Slide the triangle so that the corner (1, 1) sits at the origin. A slide changes no area. Where do the other two corners go?</p></details><details class="hint"><summary>Hint 2</summary><p>They go to (4, 5) − (1, 1) = (3, 4) and (0, 2) − (1, 1) = (−1, 1): the leaf's <span class="vec">v</span> and <span class="vec">w</span>.</p></details><details class="hint"><summary>Hint 3</summary><p>The parallelogram on <span class="vec">v</span> and <span class="vec">w</span> has area 7 grid squares. What part of it is the triangle? And how many square metres is one grid square?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Slide the corner (1, 1) to the origin; the other corners land on <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1), and the area does not change. The parallelogram on <span class="vec">v</span> and <span class="vec">w</span> has area 3 × 1 − (−1) × 4 = 7, and its diagonal from <span class="vec">v</span> to <span class="vec">w</span> cuts it into two equal triangles, so the plot covers 3.5 grid squares. Each grid square is 10 m × 10 m = 100 m², so the plot holds <strong>350 m²</strong>.</p><p>The same steps work for any triangle: the area with corners <span class="m">P</span>, <span class="m">Q</span> and <span class="m">R</span> is half the size of det(<span class="m">Q</span> − <span class="m">P</span>, <span class="m">R</span> − <span class="m">P</span>). Cut any plot with straight sides into triangles from one corner, add them, and you have the surveyor's shoelace formula, which finds an area from the corners' coordinates alone. Keep the signs as you add, with the corners listed in order round the plot, and the formula works even when the plot has a dent in it.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 11, systems Ax = b</b></p>
+  <p>This lesson gave every machine one number, how much it stretches area, and found that 0 means the plane is crushed. Lesson 11 asks which input a machine sends to a given point, and finds one answer, none, or endlessly many; the last two happen only when the determinant is 0. Lesson 12 asks which machines can be undone, and finds that they are exactly the machines whose determinant is not 0.</p>
+  <p class="exit">What does det = 0 do to the grid?</p>
+  <p class="small">Lessons 11 and 12 are still to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page takes lesson 7's machine and gives it one number. Its claim is that the determinant is defined by area, so that the formula <span class="m">ad</span> − <span class="m">bc</span>, the sign, the zero case and the product rule all follow from a picture and none is memorised as a rule. It keeps the leaf's <span class="vec">v</span> = (3, 4), <span class="vec">w</span> = (−1, 1) and <span class="vec">p</span> = (−1.5, −2), the house machines <span class="vec">S</span>, <span class="vec">H</span>, <span class="vec">R</span>, <span class="vec">M</span> and <span class="vec">P</span>, and lesson 7's letter F.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 10.1 opens on the shear, the machine whose effect on area is least obvious. The learner drags the columns and sees the parallelogram before the word determinant appears. The area readouts stay closed until the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks for the area of the slanted square. Its distractors are "the slant makes it bigger" and side times side, √2. Layer 1 asks for det <span class="vec">S</span> before Plate 10.1 shows it; Layer 2 asks for the area number when <span class="vec">j</span> is dragged onto the line of <span class="vec">i</span>; Layer 3 asks how much lesson 7's widened picture grows; Layer 5 asks what the area number does as one column passes the line of the other.</li>
+      <li><strong>Misconception first.</strong> "The determinant measures how big the entries are" is cleared in Layer 1 by two plots with the same fences against two machines whose columns are equally long, areas 25 and 7. The comparison breaks because land is never negative, which leads into the sign in Layer 2. "det(<span class="vec">A</span> + <span class="vec">B</span>) = det <span class="vec">A</span> + det <span class="vec">B</span>" is targeted by Check 6.</li>
+      <li><strong>Principle.</strong> A machine keeps grid lines parallel and evenly spaced, so every grid square lands on the same parallelogram, and every area is multiplied by one number. The covering of a curved shape by smaller squares is stated, not proved.</li>
+      <li><strong>Statement.</strong> det = <span class="m">ad</span> − <span class="m">bc</span>, checked on <span class="vec">S</span>, <span class="vec">H</span> and <span class="vec">R</span>; the sign as the turning order of the two columns, with <span class="vec">M</span>; zero as columns on one line, with <span class="vec">P</span>. It pays off lesson 3's 7 (the parallelogram on <span class="vec">v</span> and <span class="vec">w</span>) and 0 (on <span class="vec">v</span> and <span class="vec">p</span>). sam.js already held <code>det</code>, added early for lesson 18; its comment now names this lesson.</li>
+      <li><strong>Application.</strong> A4 to A3 at 141% doubles the area (ISO 216 paper sizes: A3 is 297 mm by 420 mm, A4 is 210 mm by 297 mm, and the ratio of the sides is √2); lesson 7's widening by 4/3 grows area by a third; lesson 7's mirror writing has determinant −1.</li>
+      <li><strong>Specifics.</strong> The box minus six pieces gives <span class="m">ad</span> − <span class="m">bc</span> for positive entries with the first column lower, and the other order gives the negative. det(<span class="vec">A</span><span class="vec">B</span>) = det <span class="vec">A</span> det <span class="vec">B</span>, from area alone, as lesson 9 promised; checked on <span class="vec">S</span><span class="vec">H</span>. The worked example is columns (3, 1) and (1, 2), area 5.</li>
+      <li><strong>Exploration.</strong> The area number is |<span class="vec">v</span>| |<span class="vec">w</span>| sin <span class="m">θ</span>, paying off lesson 6's Canopy. Turning one column past the other drives the number through 0, which is why a flip cannot be reached from a turn without a moment of crushing. Seeds for lessons 11, 12 and 14.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a machine adds to areas, or sends every shape to the same area. Q2: a large entry means a large determinant. Q3: an area number cannot be negative (the mirror). Q4: sign slips in <span class="m">ad</span> − <span class="m">bc</span> (with <span class="vec">u</span> = <span class="vec">v</span> + <span class="vec">w</span>, so that the answer is again 7 and plants the shear's invariance). Q5: area scales like length. Q6: determinants add along a sum.</li>
+      <li><strong>Challenges.</strong> Seed 10.1 is hard because it runs the formula backwards and because large entries suggest a large area; its matrix is lesson 7's trip-counting machine run 6 times. Branch 10.2 is hard because the obvious answer is 3 alone; the learner must combine the product rule with the sign and see that a square is never negative. Canopy 10.3 is hard because nothing on the page gives the area of a triangle whose corners are off the origin: the learner must slide it (the homogeneous coordinates fruit), use tip minus tail (lesson 1) and halve a parallelogram. It leads to the shoelace formula.</li>
+      <li><strong>Plate purposes.</strong> Plate 10.1: the unit square becomes a parallelogram whose signed area is the determinant, for any pair of columns. Plate 10.2: the factor is the same for every shape. Plate 10.3: where <span class="m">ad</span> − <span class="m">bc</span> comes from, as a box minus six pieces. Plate 10.4: the area number as |<span class="vec">v</span>| |<span class="vec">w</span>| sin <span class="m">θ</span>, passing through 0 where the sign changes.</li>
+      <li><strong>Choices recorded.</strong> The unit square, its small F and every input shape are crimson and dashed; every image and the moved grid grey-blue; the columns slate, as in lessons 7 to 9. In Plate 10.4, <span class="vec">v</span> is crimson as the leaf's given vector and <span class="vec">w</span> grey-blue as the second vector. The hook's predict is the shear rather than <span class="vec">S</span>, because "the slant makes it bigger" is the strongest wrong belief about area.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 10.1 to 10.4. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, len, dot, matrix, apply, column, det);
+   drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, pair = P.pair, clamp = P.clamp;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-6, MINUS = '−';
+var S = matrix(vec(2, 1), vec(1, 2)), H = matrix(vec(1, 0), vec(1, 1)), R = matrix(vec(0, 1), vec(-1, 0));
+var M = matrix(vec(-1, 0), vec(0, 1)), PS = matrix(vec(1, 0), vec(0, 0)), WD = matrix(vec(4 / 3, 0), vec(0, 1));
+var NAMED = [['S', S], ['H, the shear', H], ['R, the quarter turn', R], ['M, the mirror', M], ['P, the squash', PS]];
+/* the outline of lesson 7's letter F, and the unit square */
+var F = [[0, 0], [0.8, 0], [0.8, 2.2], [2.4, 2.2], [2.4, 3], [0.8, 3], [0.8, 4.2], [3, 4.2], [3, 5], [0, 5]];
+var SQ = [[0, 0], [1, 0], [1, 1], [0, 1]];
+var FS = F.map(function(q){ return [0.28 + 0.15 * q[0], 0.12 + 0.15 * q[1]]; });
+
+function nums(s){ return s.split(',').map(Number); }
+function same(A, B){ for (var k = 0; k < 4; k++) if (Math.abs(A[k] - B[k]) > EPS) return false; return true; }
+function setMat(id, A){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k]); }); }
+function press(btns, attr, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b.getAttribute(attr)))); }); }
+function br(x){ return x < 0 ? '(' + fmt(x) + ')' : fmt(x); }
+/* signed area of a closed outline: the shoelace sum */
+function area(pts){ var s = 0; for (var i = 0; i < pts.length; i++){ var a = pts[i], b = pts[(i + 1) % pts.length]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+function tipLabel(p, s, q, col){
+  var L = len(q); if (L < 0.2){ label(p, s, q, col, 12, -12); return; }
+  var r = 0.55 / L; label(p, s, [q[0] * (1 + r), q[1] * (1 + r)], col);
+}
+function shape(p, pts, fill, stroke, dash, alpha){
+  var c = p.ctx; c.save(); c.beginPath();
+  pts.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+  c.closePath();
+  if (fill){ c.fillStyle = fill; c.globalAlpha = alpha == null ? 0.35 : alpha; c.fill(); c.globalAlpha = 1; }
+  if (stroke){ c.strokeStyle = stroke; c.lineWidth = 2; if (dash) c.setLineDash(dash); c.stroke(); }
+  c.restore();
+}
+/* the moved grid: every grid line carried by the matrix A */
+function moved(p, A, n, alpha){
+  var c = p.ctx, k;
+  c.save(); c.strokeStyle = C.av; c.globalAlpha = alpha; c.lineWidth = 1.1;
+  for (k = -n; k <= n; k++){
+    var a = apply(A, [k, -n]), b = apply(A, [k, n]), d = apply(A, [-n, k]), e = apply(A, [n, k]);
+    c.beginPath(); c.moveTo(p.X(a[0]), p.Y(a[1])); c.lineTo(p.X(b[0]), p.Y(b[1]));
+    c.moveTo(p.X(d[0]), p.Y(d[1])); c.lineTo(p.X(e[0]), p.Y(e[1])); c.stroke();
+  }
+  c.restore();
+}
+function circlePts(r, n){ var out = []; for (var k = 0; k < n; k++){ var t = 2 * Math.PI * k / n; out.push([r * Math.cos(t), r * Math.sin(t)]); } return out; }
+function sizeText(d){ return Math.abs(d) < EPS ? '0' : fmt(Math.abs(d)); }
+
+/* ========== Plate 10.1: square to parallelogram ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -4, x1: 8, y0: -4, y1: 8 });
+  var c = [column(H, 1), column(H, 2)], predicted = false, st = $('heroStatus'), mb = all('#plate-10-1 [data-a]');
+  function A(){ return matrix(c[0], c[1]); }
+  function snap(x){ return clamp(Math.round(x * 2) / 2, -3.5, 4.5); }
+  function draw(){
+    var T = A(), d = det(T);
+    p.fit(); p.grid({ every: 2 });
+    moved(p, T, 12, 0.2);
+    shape(p, SQ.map(function(q){ return apply(T, q); }), C.av, C.av, null, 0.3);
+    if (Math.abs(d) > EPS) shape(p, FS.map(function(q){ return apply(T, q); }), null, C.av);
+    shape(p, SQ, null, C.v, [6, 4]);
+    shape(p, FS, null, C.v, [3, 3]);
+    p.arrow(0, 0, c[0][0], c[0][1], C.res, { w: 3 }); p.arrow(0, 0, c[1][0], c[1][1], C.res, { w: 3 });
+    p.dot(c[0][0], c[0][1], 6, C.res); p.dot(c[1][0], c[1][1], 6, C.res);
+    tipLabel(p, 'i', c[0], C.res); tipLabel(p, 'j', c[1], C.res);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var T = A(), d = det(T);
+    setMat('heroM', T);
+    press(mb, 'data-a', function(v){ return same(nums(v), T); });
+    var name = NAMED.filter(function(n){ return same(n[1], T); })[0];
+    if (!predicted){
+      $('heroArea').textContent = 'answer the prediction first';
+      $('heroDet').textContent = 'answer the prediction first';
+    } else {
+      $('heroArea').textContent = sizeText(d);
+      $('heroDet').textContent = fmt(T[0]) + ' × ' + br(T[3]) + ' − ' + br(T[1]) + ' × ' + br(T[2]) + ' = ' + fmt(d);
+    }
+    var lead = name ? 'This is ' + name[0] + '. ' : '';
+    if (Math.abs(d) < EPS) st.textContent = lead + 'The columns lie on one line: the square is crushed flat, and its area is 0.';
+    else if (d < 0) st.textContent = lead + 'The F reads backwards: this machine flips the plane, so its area number is negative.';
+    else st.textContent = lead + 'The F still reads the right way round, so the area number is positive.';
+    st.className = 'status ' + (Math.abs(d) < EPS ? 'off' : '');
+  }
+  mb.forEach(function(b){ b.addEventListener('click', function(){ var q = nums(b.getAttribute('data-a')); c = [vec(q[0], q[2]), vec(q[1], q[3])]; update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: c[0][0], y: c[0][1] }, { id: 1, x: c[1][0], y: c[1][1] }]; },
+    function(id, x, y){ c[id] = vec(snap(x), snap(y)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var dd = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!dd) return; e.preventDefault();
+    var id = e.shiftKey ? 1 : 0; c[id] = vec(snap(c[id][0] + dd[0]), snap(c[id][1] + dd[1])); update();
+  });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 10.2: one factor for every shape ========== */
+(function(){
+  var cv = $('shapeCv'), p = new P.Plane(cv, { x0: -4.5, x1: 7.5, y0: -3.5, y1: 8.5 });
+  var SHAPES = { sq: SQ, F: F.map(function(q){ return [0.5 * q[0], 0.5 * q[1]]; }), circle: circlePts(1, 180) };
+  var MACH = { S: S, H: H, W: WD, M: M, P: PS };
+  var s = 'sq', m = 'S', st = $('shapeStatus'), sb = all('#plate-10-2 [data-s]'), mb = all('#plate-10-2 [data-m]');
+  function draw(){
+    var T = MACH[m], pts = SHAPES[s];
+    p.fit(); p.grid({ every: 2 });
+    moved(p, T, 12, 0.18);
+    shape(p, pts.map(function(q){ return apply(T, q); }), C.av, C.av, null, 0.35);
+    shape(p, pts, null, C.v, [6, 4]);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var T = MACH[m], pts = SHAPES[s], a0 = Math.abs(area(pts)), a1 = Math.abs(area(pts.map(function(q){ return apply(T, q); }))), d = det(T);
+    $('shapeA0').textContent = fmt(a0);
+    $('shapeA1').textContent = fmt(a1);
+    $('shapeR').textContent = fmt(a1 / a0);
+    press(sb, 'data-s', function(v){ return v === s; });
+    press(mb, 'data-m', function(v){ return v === m; });
+    st.textContent = Math.abs(d) < EPS ? 'The machine crushes every shape onto a line: every area becomes 0.'
+      : d < 0 ? 'Every area is multiplied by ' + fmt(-d) + ', and every shape is flipped: this machine reverses the plane.'
+      : 'Every shape has its area multiplied by ' + fmt(d) + '. Change the shape: the factor stays.';
+  }
+  sb.forEach(function(x){ x.addEventListener('click', function(){ s = x.getAttribute('data-s'); update(); }); });
+  mb.forEach(function(x){ x.addEventListener('click', function(){ m = x.getAttribute('data-m'); update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 10.3: box minus corners ========== */
+(function(){
+  var cv = $('boxCv'), p = new P.Plane(cv, { x0: -0.6, x1: 6.6, y0: -0.6, y1: 6.6 });
+  var q = [2, 1, 1, 2], cb = all('#plate-10-3 [data-c]');
+  /* q = [a, c, b, d]: the columns (a, c) and (b, d) */
+  function pieces(){
+    var a = q[0], c = q[1], b = q[2], d = q[3];
+    return {
+      tri: [[[0, 0], [a, 0], [a, c]], [[b, d], [b, c + d], [a + b, c + d]], [[0, 0], [0, d], [b, d]], [[a, c], [a + b, c], [a + b, c + d]]],
+      rect: [[[a, 0], [a + b, 0], [a + b, c], [a, c]], [[0, d], [b, d], [b, c + d], [0, c + d]]],
+      par: [[0, 0], [a, c], [a + b, c + d], [b, d]], W: a + b, Ht: c + d
+    };
+  }
+  function mid(pts){ var x = 0, y = 0; pts.forEach(function(t){ x += t[0]; y += t[1]; }); return [x / pts.length, y / pts.length]; }
+  function draw(){
+    var k = pieces(), small = '600 12px ' + P.MONO;
+    p.fit(); p.grid({ every: 1 });
+    k.tri.forEach(function(t){ shape(p, t, C['res-soft'], C.res, null, 0.9); });
+    k.rect.forEach(function(t){ shape(p, t, C['eig-soft'], C.eig, null, 0.9); });
+    shape(p, k.par, C.av, C.av, null, 0.35);
+    shape(p, [[0, 0], [k.W, 0], [k.W, k.Ht], [0, k.Ht]], null, C.res, [5, 4]);
+    k.tri.forEach(function(t){ var z = mid(t), A2 = Math.abs(area(t)); p.text(fmt(A2), z[0], z[1], C.res, { font: small }); });
+    k.rect.forEach(function(t){ var z = mid(t), A2 = Math.abs(area(t)); p.text(fmt(A2), z[0], z[1], C.eig, { font: small }); });
+    var zc = mid(k.par); p.text(fmt(area(k.par)), zc[0], zc[1], C.av, { font: '700 14px ' + P.MONO });
+    p.arrow(0, 0, q[0], q[1], C.res, { w: 2.5 }); p.arrow(0, 0, q[2], q[3], C.res, { w: 2.5 });
+  }
+  function update(){
+    draw();
+    var a = q[0], c = q[1], b = q[2], d = q[3], box = (a + b) * (c + d);
+    $('boxBox').textContent = fmt(a + b) + ' × ' + fmt(c + d) + ' = ' + fmt(box);
+    $('boxTri').textContent = 'ac + bd = ' + fmt(a * c) + ' + ' + fmt(b * d) + ' = ' + fmt(a * c + b * d);
+    $('boxRect').textContent = '2bc = ' + fmt(2 * b * c);
+    $('boxPar').textContent = fmt(box) + ' ' + MINUS + ' ' + fmt(a * c + b * d) + ' ' + MINUS + ' ' + fmt(2 * b * c) + ' = ' + fmt(box - a * c - b * d - 2 * b * c);
+    $('boxDet').textContent = fmt(a) + ' × ' + fmt(d) + ' ' + MINUS + ' ' + fmt(b) + ' × ' + fmt(c) + ' = ' + fmt(det(matrix(vec(a, c), vec(b, d))));
+    press(cb, 'data-c', function(v){ var n = nums(v); return n.every(function(x, i){ return x === q[i]; }); });
+  }
+  cb.forEach(function(x){ x.addEventListener('click', function(){ q = nums(x.getAttribute('data-c')); update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 10.4: turn one column past the other ========== */
+(function(){
+  var cv = $('turnCv'), p = new P.Plane(cv, { x0: -3, x1: 5.5, y0: -2.5, y1: 6 });
+  var V = vec(3, 4), phi = 135, slider = $('turnPhi'), st = $('turnStatus'), pb = all('#plate-10-4 [data-phi]');
+  var TV = Math.atan2(4, 3) * 180 / Math.PI;
+  function W(){ var r = phi * Math.PI / 180; return vec(Math.SQRT2 * Math.cos(r), Math.SQRT2 * Math.sin(r)); }
+  function theta(){ var t = ((phi - TV) % 360 + 360) % 360; return t > 180 ? t - 360 : t; }
+  function draw(){
+    var w = W(), d = det(matrix(V, w)), th = theta();
+    p.fit(); p.grid({ every: 1 });
+    if (Math.abs(d) > 0.02) shape(p, [[0, 0], V, [V[0] + w[0], V[1] + w[1]], w], C.av, C.av, null, 0.25);
+    else {
+      /* flat: the parallelogram is a piece of v's line, from its lowest corner to its highest along v */
+      var pts = [[0, 0], V, w, [V[0] + w[0], V[1] + w[1]]].sort(function(s, u){ return dot(s, V) - dot(u, V); });
+      p.line(pts[0][0], pts[0][1], pts[3][0], pts[3][1], C.av, { w: 3.5 });
+    }
+    /* the arc from v to w, of radius 0.9 */
+    var c = p.ctx, r = 0.9 * p.unit(), a0 = -TV * Math.PI / 180, a1 = -(TV + th) * Math.PI / 180;
+    c.save(); c.strokeStyle = C.res; c.lineWidth = 1.75; c.beginPath(); c.arc(p.X(0), p.Y(0), r, a0, a1, th > 0); c.stroke(); c.restore();
+    var am = (TV + th / 2) * Math.PI / 180; p.text('θ', 1.25 * Math.cos(am), 1.25 * Math.sin(am), C.res, { font: P.VFONT });
+    p.arrow(0, 0, V[0], V[1], C.v); tipLabel(p, 'v', V, C.v);
+    p.arrow(0, 0, w[0], w[1], C.av, { w: 3 }); tipLabel(p, 'w', w, C.av);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var w = W(), d = det(matrix(V, w)), th = theta();
+    $('turnPhiOut').textContent = fmt(phi, 2) + '°';
+    $('turnW').textContent = pair(w[0], w[1]);
+    $('turnTh').textContent = fmt(th, 2) + '°';
+    $('turnDet').textContent = '3 × ' + br(+w[1].toFixed(2)) + ' − 4 × ' + br(+w[0].toFixed(2)) + ' = ' + fmt(d);
+    $('turnSin').textContent = '5 × √2 × sin ' + fmt(th, 2) + '° = ' + fmt(5 * Math.SQRT2 * Math.sin(th * Math.PI / 180));
+    press(pb, 'data-phi', function(v){ return Math.abs(+v - phi) < 1e-6; });
+    st.className = 'status ' + (Math.abs(d) < 0.05 ? 'off' : '');
+    st.textContent = Math.abs(d) < 0.05 ? 'w lies on the line of v: the parallelogram is flat, and the area number is 0.'
+      : d > 0 ? 'w is anticlockwise from v, as j is from i: the area number is positive.'
+      : 'w is clockwise from v: the turning order is reversed, and the area number is negative.';
+  }
+  slider.addEventListener('input', function(){ phi = +slider.value; update(); });
+  pb.forEach(function(x){ x.addEventListener('click', function(){ phi = +x.getAttribute('data-phi'); slider.value = Math.round(phi); update(); }); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>
