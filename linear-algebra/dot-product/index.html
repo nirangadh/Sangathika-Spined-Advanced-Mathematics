@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Dot product of two vectors, visually | Sangathika</title>
+<meta name="description" content="The dot product of two vectors is one number that says how much they point the same way. Drag an arrow and watch its shadow.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/dot-product/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Dot product of two vectors, visually">
+<meta property="og:description" content="The dot product of two vectors is one number that says how much they point the same way. Drag an arrow and watch its shadow.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/dot-product/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-dot-product.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Dot product lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Dot product","description":"The dot product of two vectors is one number that says how much they point the same way. Drag an arrow and watch its shadow.","url":"https://www.sangathika.com/linear-algebra/dot-product/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"dot product","url":"https://www.sangathika.com/linear-algebra/#term-dot-product"},{"@type":"DefinedTerm","name":"orthogonal","url":"https://www.sangathika.com/linear-algebra/#term-orthogonal"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":6,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-19","dateModified":"2026-12-20","image":"https://www.sangathika.com/assets/cards/linear-algebra-dot-product.png","competencyRequired":[{"@type":"DefinedTerm","name":"vectors"},{"@type":"DefinedTerm","name":"linear combinations"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Dot product","item":"https://www.sangathika.com/linear-algebra/dot-product/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 6</p>
+    <h1>Dot product</h1>
+    <p class="idea">The <strong>dot product</strong> of two vectors is one number that says how much they point the same way.</p>
+    <p class="lede">How much of one move goes along another? Pull a cart with a rope held at an angle, and only part of your pull moves the cart forward. In the plate, the crimson arrow is <span class="vec cv">v</span> = (3, 4). Drag the grey-blue arrow <span class="vec ca">w</span> and watch its shadow on the line of <span class="vec">v</span>: the part of <span class="vec">w</span> that goes along <span class="vec">v</span>. Turn <span class="vec">w</span> all the way round, and see what the shadow does.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Press the button <span class="vec">w</span> = (4, −3) in the plate. Both arrows are 5 long. What is <span class="vec">v</span> · <span class="vec">w</span>, their dot product?</p><div class="opts"><button class="opt" type="button">25: 5 times 5</button><button class="opt" type="button">(12, −12): east times east, north times north</button><button class="opt" type="button" data-correct>0</button><button class="opt" type="button">−25</button></div><p class="fb" hidden aria-live="polite">The two arrows meet at a right angle, so neither goes any way along the other: the shadow of <span class="vec">w</span> shrinks to the origin. The dot product is 0. East times east is 3 × 4 = 12 and north times north is 4 × (−3) = −12; the dot product adds them into one number, 12 − 12 = 0. It is a number, not an arrow, and it can be far smaller than either length.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../vectors/">lesson 1, vectors</a>: an arrow's length by Pythagoras; <a href="../linear-combinations/">lesson 2, adding and scaling vectors</a>: arrows added tip to tail.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses two house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together; books call it a linear combination.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-6-1">
+    <p class="plate-title"><b>Plate 6.1</b> · Shadow on v</p>
+    <canvas id="heroCv" class="plane drag" tabindex="0" aria-label="The arrow v equals 3, 4 from the origin, with its line drawn through it. A second arrow w can be dragged. A dashed line drops from the tip of w onto the line of v at a right angle, and the stretch of that line from the origin to the foot is the shadow of w."></canvas>
+    <div class="row" role="group" aria-label="Choose the arrow w">
+      <button class="tog" type="button" data-w="4,2" aria-pressed="true">w = (4, 2)</button>
+      <button class="tog" type="button" data-w="4,-3" aria-pressed="false">w = (4, −3)</button>
+      <button class="tog" type="button" data-w="-3,-4" aria-pressed="false">w = (−3, −4)</button>
+      <button class="tog" type="button" data-w="6,8" aria-pressed="false">w = (6, 8)</button>
+    </div>
+    <dl class="ro">
+      <dt>The arrow <span class="vec">w</span></dt><dd id="heroW"></dd>
+      <dt>Angle between <span class="vec">v</span> and <span class="vec">w</span></dt><dd id="heroAng"></dd>
+      <dt>Shadow of <span class="vec">w</span> on the line of <span class="vec">v</span></dt><dd id="heroSh"></dd>
+      <dt><span class="vec">v</span> · <span class="vec">w</span> as length times shadow</dt><dd id="heroDot"></dd>
+      <dt><span class="vec">v</span> · <span class="vec">w</span> from the components</dt><dd id="heroComp"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 6.1: drag the tip of the grey-blue arrow, use the arrow keys, or press a button. The thick slate stretch on the line of <span class="vec">v</span> is the shadow of <span class="vec">w</span>.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built current"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product" aria-current="page">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li><span title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</span></li><li><span title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</span></li><li><span title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</span></li><li><span title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</span></li><li><span title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</span></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li><span title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</span></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li><span title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</span></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 2 and 5</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p><span class="vec">a</span> has length 3 and <span class="vec">b</span> has length 4. At which angle between them is <span class="vec">a + b</span> exactly 5 long?</p><div class="opts"><button class="opt" type="button">0°: they point the same way</button><button class="opt" type="button" data-correct>90°: a right angle</button><button class="opt" type="button">180°: they point opposite ways</button><button class="opt" type="button">At every angle: 3² + 4² = 5²</button></div><p class="fb" hidden aria-live="polite">At a right angle the two arrows make the 3-4-5 triangle of lesson 1. At 0° the sum is 7, and at 180° it is 1. You turned <span class="vec">b</span> against <span class="vec">a</span> in <a href="../linear-combinations/#plate-2-1">Plate 2.1 of lesson 2, adding and scaling vectors</a>. Layer 5 of this lesson says where the 5 comes from.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>In lesson 5, the coordinates of (<span class="m">x</span>, <span class="m">y</span>) in the basis <span class="vec">b</span><sub>1</sub> = (1, 1), <span class="vec">b</span><sub>2</sub> = (1, −1) needed no equations: they were half the sum and half the difference. What is special about <span class="vec">b</span><sub>1</sub> and <span class="vec">b</span><sub>2</sub>?</p><div class="opts"><button class="opt" type="button" data-correct>They are perpendicular</button><button class="opt" type="button">They each have length 1</button><button class="opt" type="button">They are the standard basis</button></div><p class="fb" hidden aria-live="polite">They meet at a right angle. Each is about 1.41 long, not 1, and the standard basis is <span class="vec">i</span> and <span class="vec">j</span>. <a href="../basis-and-coordinates/#l3">Layer 3 of lesson 5, basis and coordinates</a>, used the shortcut. This lesson gives the number that says two arrows are perpendicular, and Layer 4 shows why the shortcut works.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>How much one arrow goes along another</a></li>
+    <li><a href="#l2"><span>2</span>The dot product, defined</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: pushing a car</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: angles and shadows</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: why 3 + 4 can be 5</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">How much one arrow goes along another</h2>
+  </div>
+  <div class="prose">
+    <p>In Plate 6.1 a dashed line drops from the tip of <span class="vec">w</span> onto the line of <span class="vec">v</span>, meeting it at a right angle. The stretch from the origin to that foot is the shadow of <span class="vec">w</span> on <span class="vec">v</span>: how far <span class="vec">w</span> goes in the direction of <span class="vec">v</span>. The dot product <span class="vec">v</span> · <span class="vec">w</span> is the length of <span class="vec">v</span> times this shadow. Books also call it the scalar product or the inner product. For <span class="vec">w</span> = (4, 2) the shadow is 4, and <span class="vec">v</span> is 5 long, so <span class="vec">v</span> · <span class="vec">w</span> = 5 × 4 = 20.</p>
+    <p>Now turn <span class="vec">w</span>. While it points partly along <span class="vec">v</span>, the shadow lies in front of the origin, and the dot product is positive. At a quarter turn the foot lands on the origin: there is no shadow, and the dot product is 0. Beyond a quarter turn the shadow falls behind the origin. It counts as negative, and so does the dot product: for <span class="vec">w</span> = (−3, −4) the shadow is −5 and <span class="vec">v</span> · <span class="vec">w</span> = −25.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>One number, not an arrow</h3>
+    <div class="prose">
+      <p>Two arrows go in, so it is natural to expect an arrow out, or a number bigger than both lengths, as 5 × 5 = 25. Neither happens. There is a second way to reach the same number, from the components, and it shows why.</p>
+    </div>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A shop bill</p>
+        <h3>3 kg of rice, 4 kg of dhal</h3>
+        <p>Rice costs 200 rupees a kilo and dhal costs 300. The bill is 3 × 200 + 4 × 300 = 1,800 rupees: multiply each amount by its price, then add. Two lists go in; one number comes out.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Two arrows</p>
+        <h3>(3, 4) and (4, 2)</h3>
+        <p>Multiply east by east and north by north, then add: 3 × 4 + 4 × 2 = 20. Two arrows go in; one number comes out, the same 20 that the shadow gave.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The comparison breaks at one point, and the break matters. A price is never negative, so every item adds to the bill. A component can be negative, so the products can cancel: for (3, 4) and (4, −3) they are 12 and −12, and the dot product is 0. A dot product can be zero, or below zero, and far smaller than either length.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>What is (3, 4) · (4, 2)?</p><div class="opts"><button class="opt" type="button">The arrow (12, 8)</button><button class="opt" type="button">The arrow (7, 6)</button><button class="opt" type="button" data-correct>The number 20</button></div><p class="fb" hidden aria-live="polite">Multiply matching components and then add: 3 × 4 + 4 × 2 = 12 + 8 = 20. Stopping before the adding leaves the list (12, 8), and (7, 6) is the sum <span class="vec">v</span> + <span class="vec">w</span> of lesson 2. The dot product is one number, and the shadow gives it too: 5 × 4 = 20.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p><span class="vec">v</span> = (3, 4) is 5 long. An arrow <span class="vec">w</span> is 2 long and points more than a quarter turn away from <span class="vec">v</span>. What can you say about <span class="vec">v</span> · <span class="vec">w</span>?</p><div class="opts"><button class="opt" type="button">It is 10: 5 times 2</button><button class="opt" type="button">It is more than 10, because multiplying makes numbers bigger</button><button class="opt" type="button" data-correct>It is negative</button><button class="opt" type="button">It is zero</button></div><p class="fb" hidden aria-live="polite">Beyond a quarter turn, the shadow of <span class="vec">w</span> falls behind the origin, so it is negative, and 5 times a negative shadow is negative. The dot product reaches 10 only when <span class="vec">w</span> points exactly along <span class="vec">v</span>, and it is zero only at a quarter turn. Its size is never more than 5 × 2 = 10.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The dot product: two descriptions of one number</h2>
+  </div>
+  <div class="eq big" aria-label="v dot w equals x1 x2 plus y1 y2, which equals the length of v times the length of w times cos theta"><span style="white-space:nowrap"><span class="vec">v</span> · <span class="vec">w</span> = <span class="m">x</span><sub>1</sub><span class="m">x</span><sub>2</sub> + <span class="m">y</span><sub>1</sub><span class="m">y</span><sub>2</sub></span> <span style="white-space:nowrap">= |<span class="vec">v</span>| |<span class="vec">w</span>| cos <span class="m">θ</span></span></div>
+  <div class="prose">
+    <p>Take <span class="vec">v</span> = (<span class="m">x</span><sub>1</sub>, <span class="m">y</span><sub>1</sub>) and <span class="vec">w</span> = (<span class="m">x</span><sub>2</sub>, <span class="m">y</span><sub>2</sub>), with <span class="m">θ</span> the angle between them. The dot product has two descriptions. The first says how to compute it: multiply matching components and add. The second says what it means. The origin, the tip of <span class="vec">w</span> and the foot of the drop make a right-angled triangle, and the shadow is its side next to the angle <span class="m">θ</span>. So the shadow is |<span class="vec">w</span>| cos <span class="m">θ</span>, and the length of <span class="vec">v</span> times the shadow is |<span class="vec">v</span>| |<span class="vec">w</span>| cos <span class="m">θ</span>.</p>
+    <p>The two descriptions must agree. Here is a pair to check in your head: (3, 4) · (4, −3) = 12 − 12 = 0, and the angle between them is 90°, where cos <span class="m">θ</span> = 0. The plate shows both readouts agreeing for every <span class="vec">w</span>. <a href="#challenge-6-2">Challenge 6.2</a> asks you to prove it.</p>
+    <p>So two arrows, neither of them zero, are perpendicular exactly when their dot product is 0. Perpendicular vectors are also called <strong>orthogonal</strong>. The sign reads the angle: positive below 90°, zero at 90°, negative above it.</p>
+    <p>Two more facts come free. An arrow with itself gives its length squared: <span class="vec">v</span> · <span class="vec">v</span> = 3 × 3 + 4 × 4 = 25 = 5², because the angle is 0 and cos 0 = 1. Pythagoras is a dot product. And a component is a shadow on an axis: <span class="vec">v</span> · <span class="vec">i</span> = (3, 4) · (1, 0) = 3, and <span class="vec">v</span> · <span class="vec">j</span> = 4.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="wide">
+      <thead><tr><th>The arrow <span class="vec">w</span></th><th>Angle to <span class="vec">v</span></th><th>Shadow on <span class="vec">v</span></th><th><span class="vec">v</span> · <span class="vec">w</span></th></tr></thead>
+      <tbody>
+        <tr><td>(6, 8): along <span class="vec">v</span></td><td class="num">0°</td><td class="num">10</td><td class="num">50</td></tr>
+        <tr><td>(4, 2)</td><td class="num">about 26.57°</td><td class="num">4</td><td class="num">20</td></tr>
+        <tr><td>(4, −3): perpendicular</td><td class="num">90°</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td>(−3, −4): opposite</td><td class="num">180°</td><td class="num">−5</td><td class="num">−25</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains two functions on this page. <code>dot</code> is the first description: multiply matching components and add. <code>angle</code> reads the second description backwards, to find the angle from the dot product.</p>
+<pre><code>dot(vec(3, 4), vec(4, 2))               // 20: 3 × 4 + 4 × 2
+dot(vec(3, 4), vec(4, 2)) / len(vec(3, 4))  // 4: the shadow of (4, 2) on the line of v
+dot(vec(3, 4), vec(4, -3))              // 0: a quarter turn apart
+dot(vec(3, 4), vec(-3, -4))             // -25: opposite ways
+dot(vec(3, 4), vec(3, 4))               // 25: the length squared, 5 × 5
+dot(vec(3, 4), vec(1, 0))               // 3: the east component is a shadow on the east axis
+angle(vec(3, 4), vec(4, -3))            // 90: degrees</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Are the arrows (2, 5) and (5, −2) perpendicular?</p><div class="opts"><button class="opt" type="button">You cannot tell without drawing them and measuring the angle</button><button class="opt" type="button">No: neither of them lies along an axis</button><button class="opt" type="button" data-correct>Yes: 2 × 5 + 5 × (−2) = 0</button></div><p class="fb" hidden aria-live="polite">The dot product is 10 − 10 = 0, and neither arrow is zero, so they meet at a right angle. No protractor is needed, and no axis: the numbers decide. Swapping the two components and changing one sign always turns an arrow a quarter turn, as (3, 4) and (4, −3) did.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>What is <span class="vec">v</span> · <span class="vec">v</span> for <span class="vec">v</span> = (3, 4)?</p><div class="opts"><button class="opt" type="button">(9, 16)</button><button class="opt" type="button">5: its length</button><button class="opt" type="button" data-correct>25</button><button class="opt" type="button">7</button></div><p class="fb" hidden aria-live="polite">3 × 3 + 4 × 4 = 9 + 16 = 25. That is one number, so not (9, 16), and it is the length squared, not the length: the shadow of <span class="vec">v</span> on itself is its whole length 5, and 5 × 5 = 25. The length is the square root, √25 = 5. The answer 7 adds the components without multiplying.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 5.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: how much of a push moves a car, how to find angles and shadows, and why the lengths of lesson 2 behaved as they did. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Work: how much of a push moves the car</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Lesson 2's stalled car again: only the part of a push along the road moves it.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>In <a href="../linear-combinations/#l1">Layer 1 of lesson 2</a>, two people pushed a stalled car: 300 N from behind and 400 N from the side, 500 N in all. But a car on a road rolls only along the road. The tyres take the sideways part of a push, and nothing comes of it. What moves the car is the shadow of the push on the road.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the road runs east, and the two people push with (300, 400) N. How much of their 500 N moves the car along the road?</summary>
+    <p>300 N. The push from the side is a quarter turn from the road, so none of it goes along the road. With an arrow of length 1 along the road, (1, 0), the part of the push along the road is (300, 400) · (1, 0) = 300. Press the first button in Plate 6.2 and check.</p>
+  </details>
+  <div class="plate" id="plate-6-2">
+    <p class="plate-title"><b>Plate 6.2</b> · Push the car</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="carCv" class="plane drag" tabindex="0" aria-label="A map view of a road with a car on it at the origin. A push arrow starts at the car and can be dragged. A dashed line drops from its tip onto the road at a right angle, and the stretch along the road from the car to the foot is the part of the push that moves the car."></canvas>
+        <p class="small" style="margin:0">One grid step is 100 N. Keyboard: use the arrow keys to change the push by 50 N.</p>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Drag the tip of the grey-blue push, or pick one below. The slate stretch along the road is the useful part of the push.</p>
+        <div class="row" role="group" aria-label="Choose a push">
+          <button class="tog" type="button" data-f="3,4" aria-pressed="true">(300, 400) N</button>
+          <button class="tog" type="button" data-f="3,0" aria-pressed="false">(300, 0) N</button>
+          <button class="tog" type="button" data-f="0,4" aria-pressed="false">(0, 400) N</button>
+          <button class="tog" type="button" data-f="-2,1" aria-pressed="false">(−200, 100) N</button>
+        </div>
+        <div class="row" role="group" aria-label="Choose the road">
+          <button class="tog" type="button" data-road="0" aria-pressed="true">Road runs east</button>
+          <button class="tog" type="button" data-road="1" aria-pressed="false">Road runs along v</button>
+        </div>
+        <dl class="ro">
+          <dt>The push</dt><dd id="carF"></dd>
+          <dt>Its size</dt><dd id="carSize"></dd>
+          <dt>Angle to the road</dt><dd id="carAng"></dd>
+          <dt>Along the road</dt><dd id="carAlong"></dd>
+          <dt>Work over 10 m</dt><dd id="carWork"></dd>
+        </dl>
+        <p class="status" id="carStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Physics calls the energy a push gives the car its work, measured in joules. It is a dot product: the push <span class="vec">F</span> with the move <span class="vec">d</span>. Over 10 m along the east road, <span class="vec">d</span> = (10, 0), and (300, 400) · (10, 0) = 3,000 J. The second description agrees: the push is 500 N at about 53.13° to the road, where cos <span class="m">θ</span> = 0.6, and 500 × 10 × 0.6 = 3,000 J.</p>
+    <p>The side push alone, (0, 400), does no work: 0 × 10 + 400 × 0 = 0. A pull backwards, like (−200, 100), does negative work, −2,000 J: it takes energy away, as brakes do. Turn the road to run along <span class="vec">v</span>, the direction (0.6, 0.8), and the same 500 N push goes wholly along it: (300, 400) · (0.6, 0.8) = 180 + 320 = 500.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Which push moves a car along its road more: 300 N straight along the road, or 400 N at 60° to the road?</p><div class="opts"><button class="opt" type="button">400 N at 60°: it is the bigger push</button><button class="opt" type="button" data-correct>300 N along the road: the other gives only 400 × cos 60° = 200 N along it</button><button class="opt" type="button">They are the same, because 300 is three quarters of 400</button></div><p class="fb" hidden aria-live="polite">Only the shadow of a push on the road moves the car. The shadow of the 400 N push is 400 × cos 60° = 400 × 0.5 = 200 N, which is less than 300 N. Size alone does not decide; the angle does.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Computing with the dot product: angles, perpendicular pairs and shadows</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find an angle from the components, see why lesson 5's shortcut works, and find the foot of a shadow.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The angle between two arrows.</strong> Read the second description backwards: cos <span class="m">θ</span> = <span class="vec">v</span> · <span class="vec">w</span> ÷ (|<span class="vec">v</span>| |<span class="vec">w</span>|). Take the leaf's <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1).</p>
+      <div class="eq"><span class="vec">v</span> · <span class="vec">w</span> = −3 + 4 = 1, &nbsp; |<span class="vec">w</span>| = √2 ≈ 1.414, &nbsp; cos <span class="m">θ</span> = 1 ÷ (5 × 1.414) ≈ 0.1414</div>
+      <p>So <span class="m">θ</span> ≈ 81.87°: the corner of the wedge in <a href="../span/#challenge-3-2">challenge 3.2 of lesson 3, span</a>, found here without drawing. This is what <code>angle</code> in sam.js computes.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Lesson 5's perpendicular pair.</strong> For <span class="vec">b</span><sub>1</sub> = (1, 1) and <span class="vec">b</span><sub>2</sub> = (1, −1), <span class="vec">b</span><sub>1</sub> · <span class="vec">b</span><sub>2</sub> = 1 × 1 + 1 × (−1) = 0. This is the number lesson 5 promised: the pair is perpendicular.</p>
+      <p>It also explains the shortcut. The dot product spreads over a sum, as ordinary multiplication does: (<span class="vec">a</span> + <span class="vec">b</span>) · <span class="vec">c</span> = <span class="vec">a</span> · <span class="vec">c</span> + <span class="vec">b</span> · <span class="vec">c</span>, because each component does. Take the dot product of <span class="vec">x</span> = <span class="m">c</span><sub>1</sub><span class="vec">b</span><sub>1</sub> + <span class="m">c</span><sub>2</sub><span class="vec">b</span><sub>2</sub> with <span class="vec">b</span><sub>1</sub>. The <span class="vec">b</span><sub>2</sub> part gives 0, so <span class="vec">x</span> · <span class="vec">b</span><sub>1</sub> = <span class="m">c</span><sub>1</sub> (<span class="vec">b</span><sub>1</sub> · <span class="vec">b</span><sub>1</sub>) = 2<span class="m">c</span><sub>1</sub>.</p>
+      <div class="eq"><span class="m">c</span><sub>1</sub> = <span class="vec">x</span> · <span class="vec">b</span><sub>1</sub> ÷ 2 = (<span class="m">x</span> + <span class="m">y</span>) ÷ 2 &nbsp;&nbsp; and &nbsp;&nbsp; <span class="m">c</span><sub>2</sub> = <span class="vec">x</span> · <span class="vec">b</span><sub>2</sub> ÷ 2 = (<span class="m">x</span> − <span class="m">y</span>) ÷ 2</div>
+      <p>For (3, 4): 7 ÷ 2 = 3.5 and −1 ÷ 2 = −0.5, lesson 5's coordinates, with no equations to solve. In a basis of perpendicular arrows, every coordinate is a dot product. Lesson 17 builds a whole method on this.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The foot of a shadow.</strong> The shadow of <span class="vec">w</span> on the line of <span class="vec">v</span> is <span class="vec">v</span> · <span class="vec">w</span> ÷ |<span class="vec">v</span>| long. The foot itself is the point (<span class="vec">v</span> · <span class="vec">w</span> ÷ <span class="vec">v</span> · <span class="vec">v</span>) <span class="vec">v</span>: the shadow measured in steps of <span class="vec">v</span>.</p>
+    </div></li>
+  </ol>
+  <div class="worked">
+    <p class="plate-title"><b>Worked example</b> · one pair, both descriptions</p>
+    <p>Take <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (4, 2). From the components, <span class="vec">v</span> · <span class="vec">w</span> = 12 + 8 = 20. The shadow is 20 ÷ 5 = 4, and the foot is (20 ÷ 25)(3, 4) = 0.8(3, 4) = (2.4, 3.2). The angle: |<span class="vec">w</span>| = √20 ≈ 4.472, so cos <span class="m">θ</span> = 20 ÷ (5 × 4.472) ≈ 0.894 and <span class="m">θ</span> ≈ 26.57°.</p>
+    <p><span class="check">Check:</span> the drop runs from the foot to the tip of <span class="vec">w</span>: (4, 2) − (2.4, 3.2) = (1.6, −1.2). Its dot product with <span class="vec">v</span> is 3 × 1.6 + 4 × (−1.2) = 4.8 − 4.8 = 0, so the drop meets the line of <span class="vec">v</span> at a right angle, as a drop should. And 5 × 4.472 × 0.894 ≈ 20, the same number by the second description.</p>
+  </div>
+  <div class="prose">
+    <p>The foot of a shadow is the point of the line of <span class="vec">v</span> closest to the tip of <span class="vec">w</span>. Lesson 15, projection, begins here, and finds the closest point on a flat sheet as well as on a line.</p>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Why 3 + 4 is not always 7: the dot product inside a length</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Lesson 2's sum of lengths 3 and 4 ran from 1 to 7. One dot product decides where.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Lesson 2 opened with <span class="vec">a</span> of length 3 and <span class="vec">b</span> of length 4, and found that <span class="vec">a + b</span> can be anywhere from 1 to 7 long. The dot product says exactly where. A length squared is an arrow's dot product with itself, and the dot product spreads over sums, so</p>
+  </div>
+  <div class="eq big" aria-label="the length of a plus b, squared, equals a dot a plus 2 a dot b plus b dot b, which is 9 plus 16 plus 2 a dot b"><span style="white-space:nowrap">|<span class="vec">a + b</span>|² = <span class="vec">a</span> · <span class="vec">a</span> + 2 <span class="vec">a</span> · <span class="vec">b</span> + <span class="vec">b</span> · <span class="vec">b</span></span> <span style="white-space:nowrap">= 9 + 16 + 2 <span class="vec">a</span> · <span class="vec">b</span></span></div>
+  <div class="prose">
+    <p>The dot product <span class="vec">a</span> · <span class="vec">b</span> = 3 × 4 × cos <span class="m">φ</span> runs from 12, when the arrows point the same way, to −12, when they point opposite ways.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: which value of <span class="vec">a</span> · <span class="vec">b</span> makes <span class="vec">a + b</span> exactly 1 long?</summary>
+    <p>−12. Then |<span class="vec">a + b</span>|² = 25 − 24 = 1. That is the opposite-ways case of lesson 2: 4 − 3 = 1. Set the angle to 180° in Plate 6.3 and check.</p>
+  </details>
+  <div class="plate" id="plate-6-3">
+    <p class="plate-title"><b>Plate 6.3</b> · 3 + 4, read by the dot product</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="lenCv" class="plane" aria-label="The arrow a of length 3 points east from the origin. The arrow b of length 4 starts at the tip of a and turns with the slider. The sum a plus b runs from the origin to the tip of b."></canvas>
+      </div>
+      <div class="side-col">
+        <div class="ctl">
+          <label for="lenPhi">Angle between <span class="vec">a</span> and <span class="vec">b</span>: <output id="lenPhiOut">60</output>°</label>
+          <input type="range" id="lenPhi" min="0" max="180" step="1" value="60">
+        </div>
+        <div class="row" role="group" aria-label="Preset angles">
+          <button class="tog" type="button" data-phi="0" aria-pressed="false">Same way</button>
+          <button class="tog" type="button" data-phi="90" aria-pressed="false">Right angle</button>
+          <button class="tog" type="button" data-phi="180" aria-pressed="false">Opposite</button>
+        </div>
+        <ul class="key">
+          <li><span class="sw v"></span><span><span class="vec">a</span>, length 3</span></li>
+          <li><span class="sw a"></span><span><span class="vec">b</span>, length 4</span></li>
+          <li><span class="sw r"></span><span><span class="vec">a + b</span></span></li>
+        </ul>
+        <dl class="ro">
+          <dt><span class="vec">a</span> · <span class="vec">b</span></dt><dd id="lenDot"></dd>
+          <dt>|<span class="vec">a + b</span>|²</dt><dd id="lenSq"></dd>
+          <dt>|<span class="vec">a + b</span>|</dt><dd id="lenLen"></dd>
+        </dl>
+        <p class="status" id="lenStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>At a right angle the middle term is 0, and what is left, |<span class="vec">a + b</span>|² = 9 + 16, is Pythagoras. So Pythagoras is the special case of this formula for perpendicular arrows. With the second description in place of <span class="vec">a</span> · <span class="vec">b</span>, the formula becomes the cosine rule of school trigonometry: the triangle with sides 3, 4 and |<span class="vec">a + b</span>|, written as dot products.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p><span class="vec">a</span> is 3 long, <span class="vec">b</span> is 4 long, and <span class="vec">a</span> · <span class="vec">b</span> = 6. How long is <span class="vec">a + b</span>?</p><div class="opts"><button class="opt" type="button">5, because 3² + 4² = 5²</button><button class="opt" type="button" data-correct>√37, about 6.08</button><button class="opt" type="button">7: the lengths add</button><button class="opt" type="button">√31, about 5.57</button></div><p class="fb" hidden aria-live="polite">|<span class="vec">a + b</span>|² = 9 + 16 + 2 × 6 = 37, so the length is √37 ≈ 6.08. Pythagoras gives 5 only when <span class="vec">a</span> · <span class="vec">b</span> = 0, at a right angle. The lengths add to 7 only when the arrows point the same way. √31 comes from subtracting 2 × 6 instead of adding it.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The dot product multiplies matching components and adds. It equals one arrow's length times the other's shadow, so its sign reads the angle between them, and it is zero exactly when they are perpendicular.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-6-1" data-level="seed" data-mode="number" data-answer="2">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Every arrow that scores 10</h3></div>
+  <p class="needs">Needs: this lesson (the dot product as length times shadow).</p>
+  <p>Take <span class="vec">v</span> = (3, 4). The arrows <span class="vec">w</span> with <span class="vec">v</span> · <span class="vec">w</span> = 10 have their tips on one straight line. How far is that line from the origin?</p>
+  <form class="commit"><label><span>Distance from the origin</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The dot product is the length of <span class="vec">v</span> times the shadow of <span class="vec">w</span>. What shadow gives 10?</p></details><details class="hint"><summary>Hint 2</summary><p>Every <span class="vec">w</span> with that shadow drops onto the same foot on the line of <span class="vec">v</span>. Where can its tip be?</p></details><details class="hint"><summary>Hint 3</summary><p>The tips lie on the line through the foot that meets the line of <span class="vec">v</span> at a right angle. Which point of that line is closest to the origin?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="vec">v</span> is 5 long, so <span class="vec">v</span> · <span class="vec">w</span> = 10 means the shadow of <span class="vec">w</span> is 10 ÷ 5 = 2. Every such <span class="vec">w</span> drops onto the same foot, 2 along the line of <span class="vec">v</span>: the point 0.4(3, 4) = (1.2, 1.6). So the tips lie on the line through (1.2, 1.6) at a right angle to <span class="vec">v</span>, the line 3<span class="m">x</span> + 4<span class="m">y</span> = 10. Its closest point to the origin is the foot itself, so the distance is <strong>2</strong>.</p><p>Test it: (2, 1) gives 6 + 4 = 10, and (−2, 4) gives −6 + 16 = 10, though the first is about 2.24 long and the second about 4.47. Change 10 to another number and the line slides along <span class="vec">v</span>, staying at a right angle to it: each value of the dot product has its own line.</p></details>
+</article>
+<article class="challenge" id="challenge-6-2" data-level="branch" data-mode="text">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Why the two descriptions agree</h3></div>
+  <p class="needs">Needs: this lesson (both descriptions), lesson 1 (tip minus tail, and length by Pythagoras), and the cosine rule of school trigonometry.</p>
+  <p>Layer 2 checked on examples that 3<span class="m">x</span> + 4<span class="m">y</span> = |<span class="vec">v</span>| |<span class="vec">w</span>| cos <span class="m">θ</span> for <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (<span class="m">x</span>, <span class="m">y</span>). Prove it for every <span class="vec">w</span> that is not zero. Use the triangle with corners at the origin, the tip of <span class="vec">v</span> and the tip of <span class="vec">w</span>, and the cosine rule: in a triangle with sides <span class="m">p</span> and <span class="m">q</span> and the angle <span class="m">θ</span> between them, the third side <span class="m">r</span> has <span class="m">r</span>² = <span class="m">p</span>² + <span class="m">q</span>² − 2<span class="m">pq</span> cos <span class="m">θ</span>.</p>
+  <form class="commit"><label>Your proof, in a few lines<textarea name="a" rows="4"></textarea></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Two sides are |<span class="vec">v</span>| = 5 and |<span class="vec">w</span>| = √(<span class="m">x</span>² + <span class="m">y</span>²). The third side runs from the tip of <span class="vec">w</span> to the tip of <span class="vec">v</span>: by lesson 1's tip minus tail, it is the arrow <span class="vec">v</span> − <span class="vec">w</span>.</p></details><details class="hint"><summary>Hint 2</summary><p>Write the square of the third side with components: (3 − <span class="m">x</span>)² + (4 − <span class="m">y</span>)². Multiply it out.</p></details><details class="hint"><summary>Hint 3</summary><p>Put both expressions for the third side squared equal to each other. The 25 and the <span class="m">x</span>² + <span class="m">y</span>² appear on both sides.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The triangle has sides |<span class="vec">v</span>| = 5, |<span class="vec">w</span>| = √(<span class="m">x</span>² + <span class="m">y</span>²) and |<span class="vec">v</span> − <span class="vec">w</span>|, with the angle <span class="m">θ</span> between the first two. By the cosine rule,</p><p>|<span class="vec">v</span> − <span class="vec">w</span>|² = 25 + <span class="m">x</span>² + <span class="m">y</span>² − 2 × 5 × |<span class="vec">w</span>| cos <span class="m">θ</span>.</p><p>By Pythagoras on the components of <span class="vec">v</span> − <span class="vec">w</span> = (3 − <span class="m">x</span>, 4 − <span class="m">y</span>),</p><p>|<span class="vec">v</span> − <span class="vec">w</span>|² = 9 − 6<span class="m">x</span> + <span class="m">x</span>² + 16 − 8<span class="m">y</span> + <span class="m">y</span>² = 25 + <span class="m">x</span>² + <span class="m">y</span>² − 6<span class="m">x</span> − 8<span class="m">y</span>.</p><p>The two right-hand sides are equal. Take 25 + <span class="m">x</span>² + <span class="m">y</span>² from both and divide by −2: <strong>3<span class="m">x</span> + 4<span class="m">y</span> = 5 |<span class="vec">w</span>| cos <span class="m">θ</span></strong>, which is the claim. The same steps work for any <span class="vec">v</span> in place of (3, 4). When <span class="vec">w</span> lies on the line of <span class="vec">v</span> the triangle is flat, but the cosine rule still holds there, with cos <span class="m">θ</span> = 1 or −1.</p></details>
+</article>
+<article class="challenge" id="challenge-6-3" data-level="canopy" data-mode="number" data-answer="7" data-tolerance="0.05">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Why cosine, and not sine</h3></div>
+  <p class="needs">Needs: this lesson, and sine and cosine as shadows on two axes, from the Trigonometry leaf, which is not yet written; school trigonometry is enough.</p>
+  <p>The second description of the dot product uses cos <span class="m">θ</span>. Explain why it needs cosine, and why |<span class="vec">v</span>| |<span class="vec">w</span>| sin <span class="m">θ</span> could not do its job. Then work out |<span class="vec">v</span>| |<span class="vec">w</span>| sin <span class="m">θ</span> for <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1), and say what it measures. Commit the number.</p>
+  <form class="commit"><label><span>The value of |v| |w| sin θ</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>In the right-angled triangle of Layer 2, which side does the cosine give, and which side does the sine give?</p></details><details class="hint"><summary>Hint 2</summary><p>Compare sin 30° and sin 150°. One angle has the arrows mostly agreeing; the other has them mostly opposed. Can sine tell them apart? Where is sine largest?</p></details><details class="hint"><summary>Hint 3</summary><p>Layer 4 found cos <span class="m">θ</span> ≈ 0.1414 for this pair, and sin² <span class="m">θ</span> + cos² <span class="m">θ</span> = 1. The drop from the tip of <span class="vec">w</span> is the height of a parallelogram built on <span class="vec">v</span> and <span class="vec">w</span>.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The shadow is the side of the right-angled triangle next to the angle <span class="m">θ</span>, and the side next to an angle is the long side times the cosine. The sine gives the other short side: the drop, the part of <span class="vec">w</span> that goes across <span class="vec">v</span>. The drop cannot measure agreement. It is the same at 30° and at 150°, since sin 30° = sin 150° = 0.5, so it cannot tell arrows that mostly agree from arrows that mostly oppose. And it is largest at 90°, exactly where the arrows have nothing in common. The cosine changes sign at 90°, as agreement does.</p><p>For <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1), cos <span class="m">θ</span> = 1 ÷ (5√2), so sin <span class="m">θ</span> = √(1 − 1 ÷ 50) = √0.98 ≈ 0.98995. Then |<span class="vec">v</span>| |<span class="vec">w</span>| sin <span class="m">θ</span> = 5 × 1.41421 × 0.98995 ≈ <strong>7</strong>. It is the length of <span class="vec">v</span> times the drop of <span class="vec">w</span>: base times height, the area of the parallelogram built on <span class="vec">v</span> and <span class="vec">w</span>. It is also the 7 that every recipe of <span class="vec">v</span> and <span class="vec">w</span> divided by in lesson 3. Lesson 10, the determinant, is about that number.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 7, matrices as machines</b></p>
+  <p>This lesson turned two arrows into one number. The next one moves every arrow of the plane at once, with a machine that keeps the grid lines straight and evenly spaced. One lesson later, lesson 8 reads each output of that machine as dot products, one for each row of a matrix, and the numbers of this lesson come back to work.</p>
+  <p class="exit">What single fact about <span class="vec">v</span> and <span class="vec">w</span> makes their dot product zero?</p>
+  <p><a href="../linear-transformations/">Go on to lesson 7, matrices as machines</a>, where one machine moves every arrow of the plane at once, and two arrows decide where they all land.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page answers the forward promise of lesson 5 (a number that says when two arrows are perpendicular) and gives lesson 2's stalled car and its 3 + 4 hook their explanation. It keeps the leaf's objects: <span class="vec">v</span> = (3, 4), <span class="vec">w</span> = (−1, 1) in Layer 4, and lesson 5's <span class="vec">b</span><sub>1</sub> and <span class="vec">b</span><sub>2</sub>. In the hook plate the letter <span class="vec">w</span> names the arrow the learner drags; the leaf's fixed <span class="vec">w</span> = (−1, 1) returns by its components in Layer 4 and the Canopy.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 6.1 holds <span class="vec">v</span> still and lets the learner turn <span class="vec">w</span>. The shadow is visible before the number is: it shrinks, vanishes at a quarter turn and falls behind the origin. The number <span class="vec">v</span> · <span class="vec">w</span> and its component form stay closed until the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks for (3, 4) · (4, −3), the roadmap's meeting point of the two descriptions. Two distractors are the lesson's misconceptions: 25 (multiplying makes things bigger) and (12, −12) (the dot product is an arrow). Layer 3 asks how much of lesson 2's 500 N moves the car; Layer 5 asks which dot product makes <span class="vec">a + b</span> 1 long.</li>
+      <li><strong>Misconception first.</strong> "The dot product is an arrow, or a number bigger than both lengths" is named and cleared in Layer 1, before Layer 2 states the formulas that would otherwise be read as entry-by-entry multiplication. The shop bill works for "two lists in, one number out" and breaks because prices are never negative, while components can cancel; the break is the zero and the negative dot product.</li>
+      <li><strong>Statement.</strong> Layer 2 gives the two descriptions, derives the second from the right-angled triangle of the shadow, states the perpendicular test (and the word orthogonal), and draws two consequences: <span class="vec">v</span> · <span class="vec">v</span> is the length squared, and a component is a shadow on an axis. The general proof that the descriptions agree is left to the Branch. sam.js gains <code>dot</code> and <code>angle</code>.</li>
+      <li><strong>Application.</strong> Work as a dot product, on lesson 2's car. A car rolls only along its road, so only the shadow of a push counts; the 500 N of lesson 2 moves the car with 300 N. Negative work is braking. The road along <span class="vec">v</span> shows that the same push can be wholly useful on another road.</li>
+      <li><strong>Specifics.</strong> The angle from the dot product (81.87°, the answer to lesson 3's Branch); lesson 5's pair, <span class="vec">b</span><sub>1</sub> · <span class="vec">b</span><sub>2</sub> = 0, with the reason coordinates in a perpendicular basis are dot products (a seed for lesson 17); the foot of a shadow (a seed for lesson 15).</li>
+      <li><strong>Exploration.</strong> |<span class="vec">a + b</span>|² = 25 + 2 <span class="vec">a</span> · <span class="vec">b</span> explains the hook of lesson 2 and shows Pythagoras and the cosine rule as one dot-product formula.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the dot product is an arrow (entry-by-entry products, or the sum). Q2: a product is never negative and makes numbers bigger. Q3: perpendicular can be judged only by drawing, or only along the axes. Q4: an arrow's dot product with itself is its length, or a list. Q5: a bigger push always moves the car more. Q6: Pythagoras gives the length of any sum.</li>
+      <li><strong>Challenges.</strong> Seed 6.1 is hard because it runs the shadow picture backwards: from a fixed dot product to every arrow that has it, and the answer is a line the page never draws. Branch 6.2 is hard because the page checks the agreement of the two descriptions only on examples; the learner must see that the third side of the triangle is <span class="vec">v</span> − <span class="vec">w</span> and expand it with components, joining lesson 1 to the cosine rule. Canopy 6.3 crosses into trigonometry and needs an argument, not only a calculation: sine is symmetric about 90°, so it cannot measure agreement; and its number, 7, joins lesson 3 to lesson 10.</li>
+      <li><strong>Plate purposes.</strong> Plate 6.1: the dot product is the length of <span class="vec">v</span> times the signed shadow of <span class="vec">w</span>, and the component form gives the same number. Plate 6.2: only the shadow of a push on the road moves a car, and work is that shadow times the distance. Plate 6.3: the length of a sum depends on one dot product.</li>
+      <li><strong>Choices recorded.</strong> The shadow is drawn in slate, the colour of a result, and a negative shadow is drawn behind the origin on the same line. Plate 6.2 is a map seen from above, one grid step to 100 N. Plate 6.3 turns with a slider, like lesson 2's Plate 2.1, so that a finger on it always scrolls the page. The rice and dhal prices are invented round numbers.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 6.1 to 6.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, add, sub, scale, len, dot, angle); drawing from PL
+   in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, pair = P.pair, clamp = P.clamp;
+function $(id){ return document.getElementById(id); }
+var V = vec(3, 4), EPS = 1e-9;
+
+/* a number inside a product, with brackets round a negative: "(−3)" */
+function f(n){ return n < -EPS ? '(' + fmt(n) + ')' : fmt(n); }
+/* a whole number with a thousands comma, as the prose writes it: 3,000 */
+function big(n){ var s = fmt(n); return Math.abs(n) >= 1000 ? s.replace(/(\d)(\d{3})$/, '$1,$2') : s; }
+function unitOf(a){ var L = len(a); return L < EPS ? vec(0, 0) : scale(1 / L, a); }
+/* the shadow picture: the foot of the drop from the tip of w onto the line of u, the drop, a right-angle mark */
+function shadow(p, u, w){
+  var foot = scale(dot(u, w) / dot(u, u), u), d = dot(u, w), drop = sub(w, foot);
+  if (Math.abs(d) > EPS){
+    /* the shadow on the line itself, and a measuring bar beside it, on the side away from w */
+    p.line(0, 0, foot[0], foot[1], C.res, { w: 10, alpha: 0.35 });
+    var e = unitOf(u), s = len(drop) > EPS ? -1 : 1, o = scale(0.55 * s, unitOf(len(drop) > EPS ? drop : vec(-e[1], e[0])));
+    var t = scale(0.18, unitOf(o)), b0 = o, b1 = add(foot, o);
+    p.line(b0[0], b0[1], b1[0], b1[1], C.res, { w: 3.5 });
+    [b0, b1].forEach(function(q){ p.line(q[0] - t[0], q[1] - t[1], q[0] + t[0], q[1] + t[1], C.res, { w: 2 }); });
+    var mid = scale(0.5, add(b0, b1)), lab = add(mid, scale(0.42, unitOf(o)));
+    p.text('shadow', lab[0], lab[1], C.res, { font: '600 11.5px ' + P.MONO });
+  }
+  if (len(drop) > 0.45){
+    p.line(w[0], w[1], foot[0], foot[1], C.muted, { w: 1.5, dash: [4, 4] });
+    var a = scale(d > EPS ? -0.32 : 0.32, unitOf(u)), n = scale(0.32, unitOf(drop));
+    var q1 = add(foot, a), q2 = add(q1, n), q3 = add(foot, n);
+    p.line(q1[0], q1[1], q2[0], q2[1], C.muted, { w: 1.25 });
+    p.line(q2[0], q2[1], q3[0], q3[1], C.muted, { w: 1.25 });
+  }
+  p.dot(foot[0], foot[1], 4, C.res);
+  return foot;
+}
+/* the arc for the angle between u and w, near the origin */
+function arc(p, u, w, r){
+  if (len(u) < EPS || len(w) < EPS) return;
+  var au = Math.atan2(u[1], u[0]), aw = Math.atan2(w[1], w[0]), dl = aw - au;
+  while (dl > Math.PI) dl -= 2 * Math.PI;
+  while (dl <= -Math.PI) dl += 2 * Math.PI;
+  var c = p.ctx, rp = r * p.unit();
+  c.save(); c.strokeStyle = C.muted; c.lineWidth = 1.5;
+  c.beginPath(); c.arc(p.X(0), p.Y(0), rp, -au, -(au + dl), dl > 0); c.stroke(); c.restore();
+  var m = au + dl / 2;
+  if (Math.abs(dl) > 0.12) p.text('θ', (r + 0.45) * Math.cos(m), (r + 0.45) * Math.sin(m), C.muted, { font: 'italic 15px ' + P.SERIF });
+}
+function keys(cv, get, set, step){
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
+    if (!d) return; e.preventDefault(); set(add(get(), d));
+  });
+}
+
+/* ========== Plate 6.1: shadow on v ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -7, x1: 7, y0: -7, y1: 7 });
+  var w = vec(4, 2), predicted = false, st = $('heroStatus');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#plate-6-1 [data-w]'));
+  function snap(x){ return clamp(Math.round(x * 2) / 2, -6.5, 6.5); }
+  function draw(){
+    p.fit(); p.grid({ every: 2 });
+    p.fullLine(V[0], V[1], C.res, { w: 1.25, alpha: 0.5, dash: [6, 5] });
+    if (len(w) > EPS) shadow(p, V, w);
+    arc(p, V, w, 1.1);
+    p.arrow(0, 0, V[0], V[1], C.v);
+    p.text('v', V[0] * 1.13 + 0.25, V[1] * 1.13, C.v, { font: P.VFONT });
+    p.arrow(0, 0, w[0], w[1], C.av);
+    p.dot(w[0], w[1], 6, C.av);
+    if (len(w) > EPS) P.sideLabel(p, 'w', [0, 0], w, C.av, -1, 0.6);
+  }
+  function update(){
+    draw();
+    var d = dot(V, w), sh = d / len(V);
+    $('heroW').textContent = pair(w[0], w[1]) + ', length ' + fmt(len(w));
+    $('heroAng').textContent = len(w) > EPS ? fmt(angle(V, w), 2) + '°' : 'none: w is the zero arrow';
+    $('heroSh').textContent = fmt(sh) + (sh > EPS ? ', in front of the origin' : sh < -EPS ? ', behind the origin' : ': the foot is at the origin');
+    $('heroDot').textContent = predicted ? '5 × ' + f(sh) + ' = ' + fmt(d) : 'answer the prediction first';
+    $('heroComp').textContent = predicted ? '3 × ' + f(w[0]) + ' + 4 × ' + f(w[1]) + ' = ' + fmt(d) : 'answer the prediction first';
+    btns.forEach(function(b){ var q = b.getAttribute('data-w').split(',').map(Number); b.setAttribute('aria-pressed', String(q[0] === w[0] && q[1] === w[1])); });
+    if (len(w) < EPS) st.textContent = 'w is the zero arrow: it has no direction and casts no shadow.';
+    else if (Math.abs(d) < EPS) st.textContent = 'A quarter turn from v: the foot lands on the origin, so there is no shadow.';
+    else if (d > 0) st.textContent = 'w points partly along v: its shadow falls in front of the origin.';
+    else st.textContent = 'w points partly against v: its shadow falls behind the origin, and counts as negative.';
+  }
+  function set(q){ w = vec(snap(q[0]), snap(q[1])); update(); }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-w').split(',').map(Number)); }); });
+  document.querySelectorAll('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: w[0], y: w[1] }]; }, function(id, x, y){ set([x, y]); });
+  keys(cv, function(){ return w; }, set, 0.5);
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 6.2: push the car ========== */
+(function(){
+  var cv = $('carCv'), p = new P.Plane(cv, { x0: -3, x1: 6.5, y0: -3, y1: 6.5 });
+  var F = vec(3, 4), road = 0, st = $('carStatus');
+  var ROADS = [vec(1, 0), vec(0.6, 0.8)];
+  var fb = Array.prototype.slice.call(document.querySelectorAll('#plate-6-2 [data-f]'));
+  var rb = Array.prototype.slice.call(document.querySelectorAll('#plate-6-2 [data-road]'));
+  function snap(x){ return clamp(Math.round(x * 2) / 2, -2.5, 6); }
+  function light(){
+    var c = p.ctx, r = p.r; c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+    for (var x = Math.ceil(r.x0); x <= r.x1; x++){ var px = Math.round(p.X(x)) + 0.5; c.moveTo(px, 0); c.lineTo(px, p.H); }
+    for (var y = Math.ceil(r.y0); y <= r.y1; y++){ var py = Math.round(p.Y(y)) + 0.5; c.moveTo(0, py); c.lineTo(p.W, py); }
+    c.stroke(); c.restore();
+  }
+  function car(R){
+    var c = p.ctx, u = p.unit(), t = Math.atan2(R[1], R[0]);
+    c.save(); c.translate(p.X(0), p.Y(0)); c.rotate(-t);
+    c.lineWidth = 2; c.strokeStyle = C.ink; c.fillStyle = C.surface;
+    c.fillStyle = C.ink;
+    [[-0.55, -0.42], [0.45, -0.42], [-0.55, 0.32], [0.45, 0.32]].forEach(function(q){ c.fillRect(q[0] * u, q[1] * u, 0.3 * u, 0.1 * u); });
+    c.fillStyle = C.surface;
+    c.beginPath(); c.rect(-0.8 * u, -0.34 * u, 1.6 * u, 0.68 * u); c.fill(); c.stroke();
+    c.beginPath(); c.rect(0.2 * u, -0.26 * u, 0.38 * u, 0.52 * u); c.stroke();
+    c.restore();
+  }
+  function draw(){
+    p.fit(); light();
+    var R = ROADS[road], c = p.ctx;
+    p.fullLine(R[0], R[1], C.rule, { w: 0.95 * p.unit(), alpha: 0.9 });
+    p.fullLine(R[0], R[1], C.muted, { w: 1.25, alpha: 0.6, dash: [10, 8] });
+    car(R);
+    if (len(F) > EPS) shadow(p, R, F);
+    arc(p, R, F, 1.2);
+    p.arrow(0, 0, F[0], F[1], C.av);
+    p.dot(F[0], F[1], 6, C.av);
+    if (len(F) > EPS) P.sideLabel(p, 'F', [0, 0], F, C.av, 1, 0.55);
+  }
+  function update(){
+    draw();
+    var R = ROADS[road], N = scale(100, F), along = dot(N, R), work = dot(N, scale(10, R));
+    $('carF').textContent = pair(N[0], N[1]) + ' N';
+    $('carSize').textContent = fmt(len(N)) + ' N';
+    $('carAng').textContent = len(F) > EPS ? fmt(angle(F, R), 2) + '°' : 'none: no push';
+    $('carAlong').textContent = fmt(along) + ' N';
+    $('carWork').textContent = big(work) + ' J';
+    fb.forEach(function(b){ var q = b.getAttribute('data-f').split(',').map(Number); b.setAttribute('aria-pressed', String(q[0] === F[0] && q[1] === F[1])); });
+    rb.forEach(function(b){ b.setAttribute('aria-pressed', String(+b.getAttribute('data-road') === road)); });
+    if (len(F) < EPS) st.textContent = 'No push, no work.';
+    else if (Math.abs(along) < EPS) st.textContent = 'This push is at a right angle to the road: none of it moves the car.';
+    else if (along > 0) st.textContent = 'Part of this push rolls the car forward. The rest pushes sideways into the tyres.';
+    else st.textContent = 'This push works against the motion: its work is negative, as a brake\u2019s is.';
+  }
+  function set(q){ F = vec(snap(q[0]), snap(q[1])); update(); }
+  fb.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-f').split(',').map(Number)); }); });
+  rb.forEach(function(b){ b.addEventListener('click', function(){ road = +b.getAttribute('data-road'); update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: F[0], y: F[1] }]; }, function(id, x, y){ set([x, y]); });
+  keys(cv, function(){ return F; }, set, 0.5);
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 6.3: 3 + 4, read by the dot product ========== */
+(function(){
+  var cv = $('lenCv'), p = new P.Plane(cv, { x0: -4.5, x1: 8, y0: -6.25, y1: 6.25 });
+  var slider = $('lenPhi'), st = $('lenStatus'), A = vec(3, 0);
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#plate-6-3 [data-phi]'));
+  function B(){ var t = +slider.value * Math.PI / 180; return vec(4 * Math.cos(t), 4 * Math.sin(t)); }
+  function draw(){
+    p.fit(); p.grid({ every: 2 });
+    var b = B(), s = add(A, b);
+    p.arrow(0, 0, s[0], s[1], C.res, { w: 2.5 });
+    p.arrow(0, 0, A[0], A[1], C.v);
+    p.arrow(A[0], A[1], s[0], s[1], C.av);
+    P.sideLabel(p, 'a', [0, 0], A, C.v, 1, 0.55);
+    P.sideLabel(p, 'b', A, s, C.av, 1, 0.55);
+  }
+  function update(){
+    draw();
+    var b = B(), d = dot(A, b), s = add(A, b);
+    $('lenPhiOut').textContent = slider.value;
+    $('lenDot').textContent = '12 × cos ' + slider.value + '° = ' + fmt(d);
+    $('lenSq').textContent = '9 + 16 + 2 × ' + f(d) + ' = ' + fmt(25 + 2 * d);
+    $('lenLen').textContent = fmt(len(s));
+    btns.forEach(function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-phi') === slider.value)); });
+    if (Math.abs(d) < 1e-6) st.textContent = 'A right angle: a · b = 0, and the length is 5, as Pythagoras says.';
+    else if (d > 0) st.textContent = 'a · b is positive, so a + b is longer than 5.';
+    else st.textContent = 'a · b is negative, so a + b is shorter than 5.';
+  }
+  slider.addEventListener('input', update);
+  btns.forEach(function(x){ x.addEventListener('click', function(){ slider.value = x.getAttribute('data-phi'); update(); }); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>
