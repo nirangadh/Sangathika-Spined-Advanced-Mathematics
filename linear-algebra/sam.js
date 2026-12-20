@@ -95,6 +95,10 @@ function column(A, k){ return k === 1 ? [A[0], A[2]] : [A[1], A[3]]; }
 // page 08: transpose. Rows become columns: the first row of A is the first column of its transpose.
 function transpose(A){ return [A[0], A[2], A[1], A[3]]; }
 
+// page 09: compose. One machine after another is a machine. compose(A, B) is B first, then A, written AB:
+// its columns are where A sends the columns of B, because they are where i and j end up.
+function compose(A, B){ return matrix(apply(A, column(B, 1)), apply(A, column(B, 2))); }
+
 // page 10: det. How much the matrix scales area: (top-left)(bottom-right) minus (top-right)(bottom-left).
 // (Used early by page 18; page 10 introduces it properly.)
 function det(A){ return A[0] * A[3] - A[1] * A[2]; }

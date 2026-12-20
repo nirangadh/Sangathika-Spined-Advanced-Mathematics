@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Matrix multiplication as composition, visually | Sangathika</title>
+<meta name="description" content="Matrix multiplication turns two matrices, applied one after the other, into one matrix. Run a turn and a shear in both orders and compare.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/matrix-multiplication/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Matrix multiplication as composition, visually">
+<meta property="og:description" content="Matrix multiplication turns two matrices, applied one after the other, into one matrix. Run a turn and a shear in both orders and compare.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/matrix-multiplication/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-matrix-multiplication.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Composition: matrix multiplication lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Composition: matrix multiplication","description":"Matrix multiplication turns two matrices, applied one after the other, into one matrix. Run a turn and a shear in both orders and compare.","url":"https://www.sangathika.com/linear-algebra/matrix-multiplication/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"matrix multiplication","url":"https://www.sangathika.com/linear-algebra/#term-matrix-multiplication"},{"@type":"DefinedTerm","name":"composition","url":"https://www.sangathika.com/linear-algebra/#term-composition"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":9,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-21","dateModified":"2026-12-20","image":"https://www.sangathika.com/assets/cards/linear-algebra-matrix-multiplication.png","competencyRequired":[{"@type":"DefinedTerm","name":"linear transformations"},{"@type":"DefinedTerm","name":"matrix-vector multiplication"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Composition: matrix multiplication","item":"https://www.sangathika.com/linear-algebra/matrix-multiplication/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 9</p>
+    <h1>Composition: matrix multiplication</h1>
+    <p class="idea"><strong>Matrix multiplication</strong> turns two matrices, applied one after the other, into one matrix, and the order matters.</p>
+    <p class="lede">Does it matter which machine runs first? In the plate, the quarter turn <span class="vec">R</span> turns the letter F, and then the shear <span class="vec">H</span> slants it. Press Play to run the two machines one after the other, or drag the slider. Then switch the order and run them again.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p><span class="vec">R</span> first, then <span class="vec">H</span>, sends <span class="vec">v</span> = (3, 4) to (−1, 3): <span class="vec">R</span> turns it to (−4, 3), and <span class="vec">H</span> slants that to (−1, 3). Now swap the order: <span class="vec">H</span> first, then <span class="vec">R</span>. Where does <span class="vec">v</span> land?</p><div class="opts"><button class="opt" type="button">(−1, 3): the same two machines give the same point</button><button class="opt" type="button" data-correct>(−4, 7)</button><button class="opt" type="button">(7, 4)</button></div><p class="fb" hidden aria-live="polite"><span class="vec">H</span> sends (3, 4) to (7, 4), as in lesson 8, and <span class="vec">R</span> turns (7, 4) to (−4, 7). That is not (−1, 3): the same two machines in the other order end somewhere else. (7, 4) is where <span class="vec">v</span> stands after the first machine only. Press the second order in the plate and watch the whole F land in a new place.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../linear-transformations/">lesson 7, matrices as machines</a>: a machine is decided by where <span class="vec">i</span> and <span class="vec">j</span> land; <a href="../matrix-vector-multiplication/">lesson 8, matrix times vector</a>: each output number is a row dotted with the input.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses two house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every arrow.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-9-1">
+    <p class="plate-title"><b>Plate 9.1</b> · Turn then shear, shear then turn</p>
+    <canvas id="heroCv" class="plane" aria-label="A square grid with the capital letter F standing at the origin, drawn as a dashed crimson outline. A grey-blue copy of the F is moved by two machines, one after the other, together with the grid. Slate arrows show where i and j have gone. The crimson arrow v equals 3, 4."></canvas>
+    <div class="row" role="group" aria-label="Choose the order">
+      <button class="tog" type="button" data-o="hr" aria-pressed="true"><span class="vec">R</span> first, then <span class="vec">H</span></button>
+      <button class="tog" type="button" data-o="rh" aria-pressed="false"><span class="vec">H</span> first, then <span class="vec">R</span></button>
+    </div>
+    <div class="ctl">
+      <label for="heroT">From the start to the end: <output id="heroTOut">start</output></label>
+      <div class="row" style="flex-wrap:nowrap">
+        <button class="btn" id="heroPlay" type="button">Play</button>
+        <input type="range" id="heroT" min="0" max="2" step="0.01" value="0" aria-label="How far the two machines have run">
+      </div>
+    </div>
+    <dl class="ro">
+      <dt><span class="vec">v</span> after the first machine</dt><dd id="heroV1"></dd>
+      <dt><span class="vec">v</span> at the end</dt><dd id="heroV2"></dd>
+      <dt><span class="vec">i</span> ends at</dt><dd id="heroI"></dd>
+      <dt><span class="vec">j</span> ends at</dt><dd id="heroJ"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 9.1: press Play or drag the slider, then switch the order. The dashed crimson F is where the letter starts; the grey-blue F and grid are where the machines have taken them so far.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built current"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition" aria-current="page">09</a></li><li><span title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</span></li><li><span title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</span></li><li><span title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</span></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li><span title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</span></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li><span title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</span></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 7 and 8</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Lesson 8 read <span class="vec">A</span><span class="vec">x</span> down the columns and across the rows. Why must the two readings agree?</p><div class="opts"><button class="opt" type="button" data-correct>They add the same four products, grouped two ways</button><button class="opt" type="button">They agree only when the rows are the same as the columns</button><button class="opt" type="button">They do not always agree: the row reading runs the transpose</button></div><p class="fb" hidden aria-live="polite">Both readings make the four products <span class="m">ax</span>, <span class="m">by</span>, <span class="m">cx</span> and <span class="m">dy</span>. Down the columns they are added as two arrows; across the rows, as two sums. The totals are the same, as <a href="../matrix-vector-multiplication/#l2">Layer 2 of lesson 8, matrix times vector</a> showed. Dotting the columns, by mistake, is what runs the transpose. This lesson uses both readings again, on a machine made of two machines.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The shear <span class="vec">H</span> sends (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span> + <span class="m">y</span>, <span class="m">y</span>). Where does it send (−4, 3)?</p><div class="opts"><button class="opt" type="button" data-correct>(−1, 3)</button><button class="opt" type="button">(−4, −1)</button><button class="opt" type="button">(−7, 3)</button></div><p class="fb" hidden aria-live="polite">−4 + 3 = −1, and the height stays 3: (−1, 3). (−4, −1) dots the columns of <span class="vec">H</span> instead of its rows, which runs its transpose. (−4, 3) is where the quarter turn <span class="vec">R</span> sends (3, 4), as in <a href="../linear-transformations/#l2">Layer 2 of lesson 7, matrices as machines</a>. So this question ran the second machine of the plate above.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>One machine after another</a></li>
+    <li><a href="#l2"><span>2</span>The product of two matrices</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: a bill and a screen</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: computing a product</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: one machine, again and again</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">One machine after another is a machine</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 7 tested a machine three ways: the origin stays put, and grid lines stay parallel and evenly spaced. Run one machine, then another. The first passes all three tests. The second takes that grid and passes them again. So the pair passes them too: one machine after another is itself a machine. Doing one after the other is called <a href="../#term-composition">composition</a>.</p>
+    <p>A machine has a matrix, and lesson 7 found it by following <span class="vec">i</span> and <span class="vec">j</span>. In Plate 9.1, <span class="vec">R</span> turns <span class="vec">i</span> to (0, 1), and <span class="vec">H</span> slants (0, 1) to (1, 1). <span class="vec">R</span> turns <span class="vec">j</span> to (−1, 0), and <span class="vec">H</span> leaves (−1, 0) where it is, on the east axis. So <span class="vec">R</span> then <span class="vec">H</span> is one machine, with columns (1, 1) and (−1, 0).</p>
+    <p>Numbers multiply in either order: 2 × 3 = 3 × 2. Machines usually do not.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>The order is not free</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Getting dressed</p>
+        <h3>Socks and shoes</h3>
+        <p>Socks first, then shoes: ready to go. Shoes first, then socks: a different result. Some pairs of steps can swap, though. A hat and a scarf go on in either order, and you look the same.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Two machines</p>
+        <h3><span class="vec">R</span> and <span class="vec">H</span></h3>
+        <p><span class="vec">R</span> first, then <span class="vec">H</span>, sends (3, 4) to (−1, 3). <span class="vec">H</span> first, then <span class="vec">R</span>, sends it to (−4, 7). Some pairs of machines do swap, though: a machine and itself, for one.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>So the order of two machines has to be checked, never assumed. The comparison breaks in one place. With clothes, one order can be impossible: shoes on first block the socks. Two machines can always run in either order. The two orders just end in different places.</p>
+    </div>
+  </div>
+
+  <details class="predict">
+    <summary>Predict first: run the quarter turn <span class="vec">R</span>, then <span class="vec">R</span> again. Which machine is that?</summary>
+    <p>The half turn, which sends every point (<span class="m">x</span>, <span class="m">y</span>) to (−<span class="m">x</span>, −<span class="m">y</span>). Follow <span class="vec">i</span>: (1, 0) turns to (0, 1), then to (−1, 0). Follow <span class="vec">j</span>: (0, 1) turns to (−1, 0), then to (0, −1). Those are the columns of <span class="mat"><span>−1</span><span>0</span><span>0</span><span>−1</span></span>.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Run the quarter turn <span class="vec">R</span>, then the shear <span class="vec">H</span>. Is the result a linear machine, by lesson 7's three tests?</p><div class="opts"><button class="opt" type="button">No: a turn followed by a slant bends the grid lines</button><button class="opt" type="button" data-correct>Yes: each machine keeps the origin, and keeps grid lines parallel and evenly spaced</button><button class="opt" type="button">Only when the order does not matter</button></div><p class="fb" hidden aria-live="polite">Each test is passed twice. <span class="vec">R</span> keeps the origin and <span class="vec">H</span> keeps it; <span class="vec">R</span> keeps grid lines parallel and evenly spaced, and <span class="vec">H</span> keeps whatever it is given that way. So <span class="vec">R</span> then <span class="vec">H</span> is a machine, with columns (1, 1) and (−1, 0). Both orders are machines; the order only decides which machine.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Follow <span class="vec">i</span> = (1, 0) through <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> and <span class="vec">H</span>. <span class="vec">H</span> first, then <span class="vec">S</span>, ends at (2, 1). Where does <span class="vec">S</span> first, then <span class="vec">H</span>, end?</p><div class="opts"><button class="opt" type="button">(2, 1): the same two machines</button><button class="opt" type="button" data-correct>(3, 1)</button><button class="opt" type="button">(1, 2)</button></div><p class="fb" hidden aria-live="polite"><span class="vec">S</span> sends <span class="vec">i</span> to its first column, (2, 1), and <span class="vec">H</span> sends (2, 1) to (2 + 1, 1) = (3, 1). In the other order, <span class="vec">H</span> leaves <span class="vec">i</span> where it is and <span class="vec">S</span> sends it to (2, 1). One arrow that ends in two places is enough: the two orders are different machines. (1, 2) is where <span class="vec">S</span> sends <span class="vec">j</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The product of two matrices, column by column</h2>
+  </div>
+  <div class="prose">
+    <p>Write the machine "<span class="vec">R</span> first, then <span class="vec">H</span>" as <span class="vec">H</span><span class="vec">R</span>. The order on the page is the reverse of the order in time, because the input stands on the right: <span class="vec">H</span><span class="vec">R</span><span class="vec">x</span> means <span class="vec">H</span>(<span class="vec">R</span><span class="vec">x</span>). <span class="vec">R</span> stands next to <span class="vec">x</span>, so <span class="vec">R</span> acts first, and <span class="vec">H</span> acts on what <span class="vec">R</span> gives back. Read a product from right to left.</p>
+    <p>Its matrix comes from lesson 7's rule: the columns are where <span class="vec">i</span> and <span class="vec">j</span> end up. <span class="vec">R</span> sends <span class="vec">i</span> to the first column of <span class="vec">R</span>, and then <span class="vec">H</span> moves that column. So, for any two matrices:</p>
+  </div>
+  <div class="eq big" aria-label="The first column of A B is A times the first column of B. The second column of A B is A times the second column of B.">column <span class="m">k</span> of <span class="vec">A</span><span class="vec">B</span> &nbsp;=&nbsp; <span class="vec">A</span> × (column <span class="m">k</span> of <span class="vec">B</span>)</div>
+  <div class="prose">
+    <p>Each column is a matrix times a vector, so lesson 8's row reading finds every number in it: the number in row <span class="m">r</span> and column <span class="m">k</span> of <span class="vec">A</span><span class="vec">B</span> is row <span class="m">r</span> of <span class="vec">A</span> dotted with column <span class="m">k</span> of <span class="vec">B</span>. For <span class="vec">H</span><span class="vec">R</span>, row 1 of <span class="vec">H</span>, (1, 1), dotted with column 1 of <span class="vec">R</span>, (0, 1), gives 1. The four numbers make</p>
+  </div>
+  <div class="eq big" aria-label="H R equals the matrix 1, minus 1, 1, 0. R H equals the matrix 0, minus 1, 1, 1."><span style="white-space:nowrap"><span class="vec">H</span><span class="vec">R</span> = <span class="mat"><span>1</span><span>−1</span><span>1</span><span>0</span></span></span> &nbsp; but &nbsp; <span style="white-space:nowrap"><span class="vec">R</span><span class="vec">H</span> = <span class="mat"><span>0</span><span>−1</span><span>1</span><span>1</span></span></span></div>
+  <div class="prose">
+    <p>Finding <span class="vec">A</span><span class="vec">B</span> is called matrix multiplication, and <span class="vec">A</span><span class="vec">B</span> is the product of <span class="vec">A</span> and <span class="vec">B</span>. It is not done entry by entry: every number of the product uses a whole row and a whole column. And <span class="vec">A</span><span class="vec">B</span> is usually not <span class="vec">B</span><span class="vec">A</span>, as the F in Plate 9.1 showed.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: before you press anything in Plate 9.2, find the first column of <span class="vec">R</span><span class="vec">H</span>. Where does <span class="vec">H</span> first, then <span class="vec">R</span>, send <span class="vec">i</span>?</summary>
+    <p>(0, 1). <span class="vec">H</span> leaves <span class="vec">i</span> where it is, and <span class="vec">R</span> turns it to (0, 1). In Plate 9.2, press First <span class="vec">H</span> and Then <span class="vec">R</span> to see it drawn.</p>
+  </details>
+  <div class="plate" id="plate-9-2">
+    <p class="plate-title"><b>Plate 9.2</b> · Build the product</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="prodCv" class="plane" aria-label="A square grid. Slate arrows show where the first machine sends i and j, with the first grid square shaded faintly. Grey-blue arrows show where the second machine then sends those two arrows: the columns of the product, with its grid square shaded."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick the first machine and the one that runs after it. Slate shows where the first sends <span class="vec">i</span> and <span class="vec">j</span>; grey-blue shows where the second then sends them. The grey-blue arrows are the columns of the product.</p>
+        <div class="row" role="group" aria-label="Choose the first machine">
+          <span class="small">First:</span>
+          <button class="tog" type="button" data-b="H" aria-pressed="false"><span class="vec">H</span></button>
+          <button class="tog" type="button" data-b="R" aria-pressed="true"><span class="vec">R</span></button>
+          <button class="tog" type="button" data-b="S" aria-pressed="false"><span class="vec">S</span></button>
+          <button class="tog" type="button" data-b="M" aria-pressed="false"><span class="vec">M</span></button>
+        </div>
+        <div class="row" role="group" aria-label="Choose the machine that runs second">
+          <span class="small">Then:</span>
+          <button class="tog" type="button" data-a="H" aria-pressed="true"><span class="vec">H</span></button>
+          <button class="tog" type="button" data-a="R" aria-pressed="false"><span class="vec">R</span></button>
+          <button class="tog" type="button" data-a="S" aria-pressed="false"><span class="vec">S</span></button>
+          <button class="tog" type="button" data-a="M" aria-pressed="false"><span class="vec">M</span></button>
+        </div>
+        <p style="margin:0"><button class="btn" type="button" id="prodSwap">Swap the order</button></p>
+        <p class="small" style="margin:0"><span class="vec">M</span> is lesson 7's mirror, <span class="mat"><span>−1</span><span>0</span><span>0</span><span>1</span></span>.</p>
+        <dl class="ro">
+          <dt>The product <output id="prodName"></output></dt><dd><span class="mat" id="prodM"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>Column 1</dt><dd id="prodC1"></dd>
+          <dt>Column 2</dt><dd id="prodC2"></dd>
+          <dt>Top right number, by rows</dt><dd id="prodTR"></dd>
+          <dt>The other order, <output id="prodOName"></output></dt><dd><span class="mat" id="prodO"><span></span><span></span><span></span><span></span></span></dd>
+        </dl>
+        <p class="status" id="prodStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>compose</code> on this page. Its one line is the rule above: the columns of the product are where <code>A</code> sends the columns of <code>B</code>.</p>
+<pre><code>var R = matrix(vec(0, 1), vec(-1, 0));       // [0, -1, 1, 0]: the quarter turn
+var H = matrix(vec(1, 0), vec(1, 1));        // [1, 1, 0, 1]: the shear
+apply(H, apply(R, vec(3, 4)))                // [-1, 3]: R first, then H
+compose(H, R)                                // [1, -1, 1, 0]: the one machine HR
+apply(compose(H, R), vec(3, 4))              // [-1, 3]: the same point, in one step
+compose(R, H)                                // [0, -1, 1, 1]: the other order, RH
+dot(row(H, 1), column(R, 2))                 // -1: row 1 of H with column 2 of R</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>In the product <span class="vec">S</span><span class="vec">H</span>, which machine acts on the input first?</p><div class="opts"><button class="opt" type="button"><span class="vec">S</span>, because it is written first</button><button class="opt" type="button" data-correct><span class="vec">H</span>, because it stands next to the input: <span class="vec">S</span><span class="vec">H</span><span class="vec">x</span> = <span class="vec">S</span>(<span class="vec">H</span><span class="vec">x</span>)</button><button class="opt" type="button">Neither: <span class="vec">S</span><span class="vec">H</span> and <span class="vec">H</span><span class="vec">S</span> are the same machine</button></div><p class="fb" hidden aria-live="polite">The input stands on the right, so the machine nearest to it acts first: <span class="vec">H</span><span class="vec">x</span> is found, and then <span class="vec">S</span> moves it. Read a product from right to left, as you read <span class="vec">H</span><span class="vec">R</span>: <span class="vec">R</span> first. And <span class="vec">S</span><span class="vec">H</span> is not <span class="vec">H</span><span class="vec">S</span>: Check 2 sent <span class="vec">i</span> to two different points.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>What is the second column of <span class="vec">S</span><span class="vec">H</span>, with <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> and <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span>?</p><div class="opts"><button class="opt" type="button">(1, 2): each entry of <span class="vec">S</span> times the entry of <span class="vec">H</span> in the same place</button><button class="opt" type="button" data-correct>(3, 3)</button><button class="opt" type="button">(3, 2)</button></div><p class="fb" hidden aria-live="polite">The second column of <span class="vec">H</span> is (1, 1), where <span class="vec">H</span> sends <span class="vec">j</span>. Then <span class="vec">S</span> sends (1, 1) to 1(2, 1) + 1(1, 2) = (3, 3). Multiplying entry by entry gives the table <span class="mat"><span>2</span><span>1</span><span>0</span><span>2</span></span>, which no machine run produces. (3, 2) is the second column of <span class="vec">H</span><span class="vec">S</span>, the other order: <span class="vec">H</span> sends <span class="vec">S</span>'s second column, (1, 2), to (3, 2).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 5.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: a bakery's bill and a screen full of points, computing a product, and one machine run again and again. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Products at work: a bakery's bill and a screen full of points</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Prices after a table make one table, and a screen saves work by multiplying its machines first.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Lesson 8's bakery had two tables. The first, <span class="mat"><span>3</span><span>2</span><span>1</span><span>2</span></span>, turns an order of trays into a shopping list of flour and sugar. The second, the price row <span class="mat"><span>250</span><span>300</span></span>, turns a shopping list into a bill in rupees. The bill comes from running one after the other: the table first, then the prices. So the bill is a product, with the table on the right:</p>
+  </div>
+  <div class="eq" aria-label="The price row 250, 300 times the table 3, 2, 1, 2 equals 250 times 3 plus 300 times 1, and 250 times 2 plus 300 times 2, which is the row 1,050, 1,100."><span style="white-space:nowrap"><span class="mat"><span>250</span><span>300</span></span><span class="mat"><span>3</span><span>2</span><span>1</span><span>2</span></span></span> = <span style="white-space:nowrap">(250 × 3 + 300 × 1, 250 × 2 + 300 × 2)</span> = <span style="white-space:nowrap">(1,050, 1,100)</span></div>
+  <div class="prose">
+    <p>That row is the price of one tray of each kind: 1,050 rupees for buns and 1,100 for cake. It is the one table that lesson 8 promised. Each number is the price row dotted with a column of the table, exactly as in Layer 2. The sizes have to fit, though. The table takes in 2 numbers and gives out 2; the prices take in 2 and give out 1. Table first, then prices, works. Prices first, then the table, does not: a bill is one number, and the table needs two.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: price the order of 4 trays of buns and 5 of cake with the one row (1,050, 1,100). Is the bill still 9,700 rupees?</summary>
+    <p>Yes: 1,050 × 4 + 1,100 × 5 = 4,200 + 5,500 = 9,700 rupees. Lesson 8 found 9,700 from the shopping list (22, 14) instead. The two routes group the work differently, but the machines run in the same order: table, then prices. Layer 4 says why that is always safe.</p>
+  </details>
+  <div class="prose">
+    <p>Screens do the same with pictures. A letter on a screen is drawn from points on its outline. To turn a letter and then slant it, a program could move every point twice. It is cheaper to multiply the two matrices once and move every point once. A matrix times a vector costs 4 multiplications, so for 10,000 points two machines cost 2 × 4 × 10,000 = 80,000. The product <span class="vec">H</span><span class="vec">R</span> costs 8 multiplications to find, and then 4 × 10,000 = 40,000 to apply: 40,008 in all.</p>
+    <p>A screen also needs to slide a picture, and lesson 7 showed that no matrix can slide the plane. The homogeneous coordinates fruit, which hangs from this lesson, adds a third coordinate so that a slide becomes a machine too, and every move a screen makes becomes one product.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A screen must move 10,000 points with <span class="vec">R</span> and then with <span class="vec">H</span>. Which costs fewer multiplications?</p><div class="opts"><button class="opt" type="button">Neither: a product is only a shorter way to write the two machines</button><button class="opt" type="button">Moving every point twice, because the product is extra work</button><button class="opt" type="button" data-correct>Finding <span class="vec">H</span><span class="vec">R</span> once, then moving every point once</button></div><p class="fb" hidden aria-live="polite">Moving every point twice costs 2 × 4 = 8 multiplications a point, 80,000 in all. The product costs 8 multiplications once, and then 4 a point: 40,008 in all, about half. The product is not only notation: it is one machine, and the screen runs it once.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Computing a matrix product, and the rules it keeps</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">The rule number by number, a product worked both ways, why brackets never matter, and which machines swap.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The rule, number by number.</strong> In row <span class="m">r</span> and column <span class="m">k</span>, the product holds row <span class="m">r</span> of the left matrix dotted with column <span class="m">k</span> of the right one.</p>
+      <div class="eq" aria-label="The matrix a, b, c, d times the matrix e, f, g, h equals the matrix a e plus b g, a f plus b h, c e plus d g, c f plus d h."><span style="white-space:nowrap"><span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span><span class="mat"><span class="m">e</span><span class="m">f</span><span class="m">g</span><span class="m">h</span></span></span> = <span class="mat"><span><span class="m">ae</span> + <span class="m">bg</span></span><span><span class="m">af</span> + <span class="m">bh</span></span><span><span class="m">ce</span> + <span class="m">dg</span></span><span><span class="m">cf</span> + <span class="m">dh</span></span></span></div>
+      <p>That is 8 multiplications and 4 additions. Each column on the right, (<span class="m">ae</span> + <span class="m">bg</span>, <span class="m">ce</span> + <span class="m">dg</span>), is the left matrix times (<span class="m">e</span>, <span class="m">g</span>), as Layer 2 said.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Brackets never matter.</strong> For three machines, (<span class="vec">A</span><span class="vec">B</span>)<span class="vec">C</span> and <span class="vec">A</span>(<span class="vec">B</span><span class="vec">C</span>) both mean: <span class="vec">C</span> first, then <span class="vec">B</span>, then <span class="vec">A</span>. Every input goes through the same three machines in the same order, so the two are one machine, written <span class="vec">A</span><span class="vec">B</span><span class="vec">C</span>. The bakery's bill was this: (prices × table) × order = prices × (table × order) = 9,700 rupees.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Some machines swap.</strong> Two stretches along the axes, <span class="mat"><span class="m">a</span><span>0</span><span>0</span><span class="m">d</span></span> and <span class="mat"><span class="m">e</span><span>0</span><span>0</span><span class="m">h</span></span>, always do: each multiplies the east component by one number and the north component by another, and numbers multiply in either order. Every machine swaps with itself, and with doing nothing, <span class="vec">I</span> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>1</span></span>. Most pairs do not.</p>
+    </div></li>
+  </ol>
+  <div class="worked">
+    <p class="plate-title"><b>Worked example</b> · <span class="vec">S</span><span class="vec">H</span>, by columns and by rows</p>
+    <p>Take <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> and <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span>. By columns: <span class="vec">S</span>(1, 0) = (2, 1) and <span class="vec">S</span>(1, 1) = (3, 3), so <span class="vec">S</span><span class="vec">H</span> = <span class="mat"><span>2</span><span>3</span><span>1</span><span>3</span></span>.</p>
+    <p>By rows: (2, 1) · (1, 0) = 2, (2, 1) · (1, 1) = 3, (1, 2) · (1, 0) = 1 and (1, 2) · (1, 1) = 3. The same four numbers. The other order gives <span class="vec">H</span><span class="vec">S</span> = <span class="mat"><span>3</span><span>3</span><span>1</span><span>2</span></span>.</p>
+    <p><span class="check">Check:</span> run <span class="vec">v</span> = (3, 4) through the two machines one at a time. <span class="vec">H</span><span class="vec">v</span> = (7, 4), and <span class="vec">S</span>(7, 4) = (14 + 4, 7 + 8) = (18, 15). In one step, <span class="vec">S</span><span class="vec">H</span><span class="vec">v</span> = (2 × 3 + 3 × 4, 1 × 3 + 3 × 4) = (18, 15).</p>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">One machine, again and again: powers of a matrix</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Run a machine twice and you get A², a product of A with itself; some machines come back, and some never do.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A machine can follow itself. Running <span class="vec">A</span> twice is the product <span class="vec">A</span><span class="vec">A</span>, written <span class="vec">A</span>², and running it <span class="m">n</span> times is <span class="vec">A</span><sup><span class="m">n</span></sup>. Some machines come back to where they started. Four quarter turns make a full turn, so <span class="vec">R</span>⁴ = <span class="vec">I</span>. Lesson 7's mirror, run twice, puts every point back, so <span class="vec">M</span>² = <span class="vec">I</span>. Other machines never come back: <span class="vec">S</span> stretches the F further along (1, 1) with every run.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 9.3, pick <span class="vec">H</span><span class="vec">R</span>, the turn then the slant, and run it again and again. After how many runs is the F back where it started?</summary>
+    <p>6. <span class="vec">H</span><span class="vec">R</span> run 3 times is <span class="mat"><span>−1</span><span>0</span><span>0</span><span>−1</span></span>, the half turn, so 6 runs make a full return. Neither machine alone does this: <span class="vec">R</span> needs 4 runs, and the shear <span class="vec">H</span> never comes back.</p>
+  </details>
+  <div class="plate" id="plate-9-3">
+    <p class="plate-title"><b>Plate 9.3</b> · Run it again</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="powCv" class="plane" aria-label="A square grid with the letter F at the origin, drawn as a dashed crimson outline. A grey-blue copy shows the F after the chosen machine has run the chosen number of times. Slate arrows show where i and j have gone."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a machine, then move the slider to run it again and again. The grey-blue F is where the runs have taken the dashed crimson one.</p>
+        <div class="row" role="group" aria-label="Choose a machine to run again and again">
+          <button class="tog" type="button" data-p="R" aria-pressed="true"><span class="vec">R</span></button>
+          <button class="tog" type="button" data-p="M" aria-pressed="false"><span class="vec">M</span>, the mirror</button>
+          <button class="tog" type="button" data-p="HR" aria-pressed="false"><span class="vec">H</span><span class="vec">R</span>, turn then slant</button>
+          <button class="tog" type="button" data-p="S" aria-pressed="false"><span class="vec">S</span></button>
+        </div>
+        <div class="ctl">
+          <label for="powN">Number of runs: <output id="powNOut">1</output></label>
+          <input type="range" id="powN" min="0" max="12" step="1" value="1">
+        </div>
+        <dl class="ro">
+          <dt>After these runs, the one matrix</dt><dd><span class="mat" id="powM"><span></span><span></span><span></span><span></span></span></dd>
+          <dt><span class="vec">i</span> is at</dt><dd id="powI"></dd>
+          <dt><span class="vec">j</span> is at</dt><dd id="powJ"></dd>
+        </dl>
+        <p class="status" id="powStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>A power that comes back to <span class="vec">I</span> hides an undo. <span class="vec">R</span>⁴ = <span class="vec">I</span>, so three more quarter turns undo one: <span class="vec">R</span>³ is the machine that puts back whatever <span class="vec">R</span> moved. Lesson 12 looks for the machine that undoes another in one run, and finds that a machine which crushes the plane can never be undone.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>The quarter turn <span class="vec">R</span> = <span class="mat"><span>0</span><span>−1</span><span>1</span><span>0</span></span> runs 6 times. Which single matrix does the same?</p><div class="opts"><button class="opt" type="button"><span class="mat"><span>0</span><span>−6</span><span>6</span><span>0</span></span>: each entry times 6</button><button class="opt" type="button" data-correct><span class="mat"><span>−1</span><span>0</span><span>0</span><span>−1</span></span>, the half turn</button><button class="opt" type="button"><span class="mat"><span>0</span><span>−1</span><span>1</span><span>0</span></span>, <span class="vec">R</span> itself</button></div><p class="fb" hidden aria-live="polite">Six quarter turns are a full turn and a half turn. The full turn, <span class="vec">R</span>⁴, is <span class="vec">I</span>, so <span class="vec">R</span>⁶ = <span class="vec">R</span>² = <span class="mat"><span>−1</span><span>0</span><span>0</span><span>−1</span></span>. Multiplying each entry by 6 is a different thing: it turns a quarter and stretches by 6. A power is a product of the machine with itself, not a multiple of it. <span class="vec">R</span> itself is <span class="vec">R</span>⁵.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Matrix multiplication turns two machines, run one after the other, into one: <span class="vec">A</span><span class="vec">B</span> runs <span class="vec">B</span> first, its columns are <span class="vec">A</span> times the columns of <span class="vec">B</span>, and the order usually matters.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-9-1" data-level="seed" data-mode="ordered" data-answer="-4, 3">
+  <div class="chead"><span class="chip seed">Seed</span><h3>A machine that swaps with the turn</h3></div>
+  <p class="needs">Needs: this lesson (a product runs its right-hand machine first), and lesson 7 (a machine is decided by where <span class="vec">i</span> and <span class="vec">j</span> land).</p>
+  <p>A machine <span class="vec">A</span> swaps with the quarter turn: <span class="vec">A</span><span class="vec">R</span> = <span class="vec">R</span><span class="vec">A</span>. It sends <span class="vec">i</span> to (3, 4). Where must it send <span class="vec">j</span>? Commit the arrow as two numbers, the east component first.</p>
+  <form class="commit"><label><span>Where <span class="vec">A</span> sends <span class="vec">j</span></span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Where does <span class="vec">R</span> send <span class="vec">i</span>? So <span class="vec">j</span> = <span class="vec">R</span><span class="vec">i</span>.</p></details><details class="hint"><summary>Hint 2</summary><p><span class="vec">A</span><span class="vec">j</span> = <span class="vec">A</span><span class="vec">R</span><span class="vec">i</span>. Use <span class="vec">A</span><span class="vec">R</span> = <span class="vec">R</span><span class="vec">A</span>, and read the product from right to left.</p></details><details class="hint"><summary>Hint 3</summary><p><span class="vec">R</span><span class="vec">A</span><span class="vec">i</span> = <span class="vec">R</span>(3, 4). Where does the quarter turn send (3, 4)?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="vec">R</span> turns <span class="vec">i</span> to (0, 1) = <span class="vec">j</span>. So <span class="vec">A</span><span class="vec">j</span> = <span class="vec">A</span><span class="vec">R</span><span class="vec">i</span> = <span class="vec">R</span><span class="vec">A</span><span class="vec">i</span> = <span class="vec">R</span>(3, 4) = <strong>(−4, 3)</strong>. The machine is <span class="vec">A</span> = <span class="mat"><span>3</span><span>−4</span><span>4</span><span>3</span></span>, and both products come to <span class="mat"><span>−4</span><span>−3</span><span>3</span><span>−4</span></span>.</p><p>Why does this one swap? It sends <span class="vec">i</span> to (3, 4) and <span class="vec">j</span> to (−4, 3): both 5 long, at right angles, as <span class="vec">i</span> and <span class="vec">j</span> were. So <span class="vec">A</span> turns the plane by about 53.13°, the angle of the leaf's 3-4-5 triangle, and stretches it by 5. Two turns add their angles in either order, so a turn swaps with a turn.</p></details>
+</article>
+<article class="challenge" id="challenge-9-2" data-level="branch" data-mode="ordered" data-answer="1, 25, 0, 1">
+  <div class="chead"><span class="chip branch">Branch</span><h3>The shear, 25 times</h3></div>
+  <p class="needs">Needs: this lesson (a power is a machine run again and again), and lesson 7 (the shear slides each point sideways by its height).</p>
+  <p>Run the shear <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span> 25 times. The result is one machine, <span class="vec">H</span>²⁵. Find its matrix from the picture, not by multiplying 25 times: what does one run do to a point at height <span class="m">y</span>? Commit its four numbers, row by row.</p>
+  <form class="commit"><label><span>The four numbers of <span class="vec">H</span>²⁵, row by row</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>One run moves (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span> + <span class="m">y</span>, <span class="m">y</span>). Which number never changes?</p></details><details class="hint"><summary>Hint 2</summary><p>The height <span class="m">y</span> stays the same, so every run slides the point the same distance, <span class="m">y</span>, to the east. Where is it after 25 runs?</p></details><details class="hint"><summary>Hint 3</summary><p><span class="vec">H</span>²⁵ sends (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span> + 25<span class="m">y</span>, <span class="m">y</span>). Where do <span class="vec">i</span> and <span class="vec">j</span> land?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>One run slides a point east by its height and leaves the height alone. The height never changes, so each run slides the point by the same amount, and 25 runs slide it 25 times as far: (<span class="m">x</span>, <span class="m">y</span>) goes to (<span class="m">x</span> + 25<span class="m">y</span>, <span class="m">y</span>). So <span class="vec">i</span> stays at (1, 0) and <span class="vec">j</span> lands on (25, 1): <span class="vec">H</span>²⁵ = <span class="mat"><span>1</span><span>25</span><span>0</span><span>1</span></span>, committed as <strong>1, 25, 0, 1</strong>.</p><p>In general <span class="vec">H</span><sup><span class="m">n</span></sup> = <span class="mat"><span>1</span><span class="m">n</span><span>0</span><span>1</span></span>: a slant <span class="m">n</span> times as steep. Multiplying agrees: <span class="vec">H</span><span class="vec">H</span> has columns <span class="vec">H</span>(1, 0) = (1, 0) and <span class="vec">H</span>(1, 1) = (2, 1). The picture is faster because the height that drives each slide is never changed by a slide. <span class="vec">v</span> = (3, 4) lands on (103, 4).</p></details>
+</article>
+<article class="challenge" id="challenge-9-3" data-level="canopy" data-mode="ordered" data-answer="-3, 1">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Functions compose too</h3></div>
+  <p class="needs">Needs: this lesson, and functions of one number (the Functions leaf, still to be written).</p>
+  <p>Functions of one number can run one after the other too. Take <span class="m">f</span>(<span class="m">x</span>) = 2<span class="m">x</span> + 1 and <span class="m">g</span>(<span class="m">x</span>) = 3<span class="m">x</span> − 2. Commit two numbers: <span class="m">f</span>(<span class="m">g</span>(0)), which runs <span class="m">g</span> first, and then <span class="m">g</span>(<span class="m">f</span>(0)). Then say what changes when the functions are linear machines of one number, <span class="m">f</span>(<span class="m">x</span>) = 2<span class="m">x</span> and <span class="m">g</span>(<span class="m">x</span>) = 3<span class="m">x</span>, and what the word linear adds to composition.</p>
+  <form class="commit"><label><span>f(g(0)), then g(f(0))</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Work from the inside out: in <span class="m">f</span>(<span class="m">g</span>(0)), find <span class="m">g</span>(0) first.</p></details><details class="hint"><summary>Hint 2</summary><p><span class="m">g</span>(0) = −2 and <span class="m">f</span>(0) = 1.</p></details><details class="hint"><summary>Hint 3</summary><p>Now drop the constants. Is 2(3<span class="m">x</span>) the same as 3(2<span class="m">x</span>)? And where does each linear function send 0?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="m">g</span>(0) = −2 and <span class="m">f</span>(−2) = −3; <span class="m">f</span>(0) = 1 and <span class="m">g</span>(1) = 1. So the two numbers are <strong>−3, 1</strong>: for functions too, the order matters. In general <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)) = 6<span class="m">x</span> − 3 and <span class="m">g</span>(<span class="m">f</span>(<span class="m">x</span>)) = 6<span class="m">x</span> + 1: the same slope, different constants.</p><p>Without the constants, both orders give 6<span class="m">x</span>. A linear machine of one number is just multiplication by a number, and numbers multiply in either order. So composition is one idea, for functions and for machines alike: run one, then feed its output to the other. What linear adds is this. A linear function keeps the origin, so it is recorded completely by a table: one number in one dimension, a 2 × 2 matrix in the plane. Running one after another becomes arithmetic on the tables, and that arithmetic is matrix multiplication. In one dimension the tables always swap; in the plane they usually do not, even with no constants at all, as <span class="vec">H</span><span class="vec">R</span> and <span class="vec">R</span><span class="vec">H</span> showed. The constants +1 and −2 are slides, which no table of this size can hold; the homogeneous coordinates fruit wins them back with one more coordinate.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 10, determinant</b></p>
+  <p>This lesson ran one machine after another and found the one matrix that does both. The next lesson gives every machine one number: how much it stretches area. <span class="vec">H</span><span class="vec">R</span> keeps area, because <span class="vec">R</span> and <span class="vec">H</span> each keep it, and lesson 10 shows that the area number of a product is always the product of the two area numbers.</p>
+  <p class="exit">In <span class="vec">A</span><span class="vec">B</span>, which machine runs first, and how do you know?</p>
+  <p class="small">Lesson 10, determinant, is the next lesson to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page takes lesson 7's machine and lesson 8's two readings and runs two machines in a row. Its claim is that the pair is one machine, whose matrix is found by following <span class="vec">i</span> and <span class="vec">j</span>, so that matrix multiplication is derived from composition and never memorised as a rule. It keeps the leaf's <span class="vec">v</span> = (3, 4), the house machines <span class="vec">H</span>, <span class="vec">R</span> and <span class="vec">S</span>, lesson 7's mirror (named <span class="vec">M</span> here) and lesson 7's letter F.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 9.1 runs the quarter turn and then the shear on the letter F, and plays once when the page opens, unless the reader has asked for reduced motion. The learner switches the order before any word says that the order matters. Where <span class="vec">v</span> lands under <span class="vec">H</span> first, then <span class="vec">R</span>, stays hidden until the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero gives one order, <span class="vec">R</span> then <span class="vec">H</span>, sending (3, 4) to (−1, 3), and asks for the other. Its distractors are the two misconceptions of the lesson's start: (−1, 3) for "the order does not matter", and (7, 4) for stopping after the first machine. Layer 1 asks which machine <span class="vec">R</span> twice is; Layer 2 asks for the first column of <span class="vec">R</span><span class="vec">H</span> before Plate 9.2 shows it; Layer 3 asks whether the per-tray prices give the same bill; Layer 5 asks how many runs of <span class="vec">H</span><span class="vec">R</span> bring the F back.</li>
+      <li><strong>Misconception first.</strong> "The order does not matter" is cleared in Layer 1 by socks and shoes against <span class="vec">R</span> and <span class="vec">H</span>; the hat and the scarf keep the learner from the opposite error, that order always matters. The comparison breaks because one order of dressing can be impossible, while two machines always run in both orders. "<span class="vec">A</span><span class="vec">B</span> means <span class="vec">A</span> first" is cleared in Layer 2, where the input standing on the right explains the right-to-left reading.</li>
+      <li><strong>Statement.</strong> The columns of <span class="vec">A</span><span class="vec">B</span> are <span class="vec">A</span> times the columns of <span class="vec">B</span>, from lesson 7's rule; each number is a row of <span class="vec">A</span> dotted with a column of <span class="vec">B</span>, from lesson 8's row reading. sam.js gains <code>compose</code>, whose one line is that rule.</li>
+      <li><strong>Application.</strong> Lesson 8's bakery: the price row after the table is one row, (1,050, 1,100), the price per tray that lesson 8 promised; the sizes must fit. A screen multiplies its machines once and moves each point once: 40,008 multiplications against 80,000 for 10,000 points. The homogeneous coordinates fruit is named in plain text, because it is not yet built.</li>
+      <li><strong>Specifics.</strong> The rule for every number, 8 multiplications and 4 additions; brackets never matter, because every input meets the same machines in the same order; which machines swap. The worked example finds <span class="vec">S</span><span class="vec">H</span> = [2 3; 1 3] by columns and by rows, and checks it on <span class="vec">v</span>: (18, 15) both ways.</li>
+      <li><strong>Exploration.</strong> Powers. <span class="vec">R</span>⁴ = <span class="vec">I</span>, <span class="vec">M</span>² = <span class="vec">I</span>, and the surprise: <span class="vec">H</span><span class="vec">R</span> = [1 −1; 1 0] has (<span class="vec">H</span><span class="vec">R</span>)³ = −<span class="vec">I</span>, so six runs return the F, though <span class="vec">H</span> alone never returns. <span class="vec">S</span> grows without end along (1, 1), a seed for lessons 18 and 19. A power that returns to <span class="vec">I</span> hides an undo, a seed for lesson 12. The shear is left out of Plate 9.3 so that Branch 9.2 is found from the picture, not read off the plate.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: two machines in a row may not be a machine. Q2: the order does not matter. Q3: <span class="vec">A</span><span class="vec">B</span> runs <span class="vec">A</span> first. Q4: a product is taken entry by entry (with the other order as a distractor). Q5: a product is only notation and saves no work. Q6: running a machine <span class="m">n</span> times multiplies its entries by <span class="m">n</span>.</li>
+      <li><strong>Challenges.</strong> Seed 9.1 is hard because the learner must see that <span class="vec">j</span> = <span class="vec">R</span><span class="vec">i</span> and then use the swap to move <span class="vec">R</span> past <span class="vec">A</span>; nothing on the page computes a product this way. The machine found is a turn by the angle of the 3-4-5 triangle with a stretch by 5, so it explains why turns swap with turns. Branch 9.2 is hard because multiplying 25 times is the obvious route and the wrong one; the reframe is that the height, which drives each slide, never changes. Canopy 9.3 crosses into the Functions leaf: composition is one idea there and here, and the learner must say what linearity adds: a table that records the function, arithmetic on tables, and a loss of the constants that homogeneous coordinates recover.</li>
+      <li><strong>Plate purposes.</strong> Plate 9.1: two machines in a row, in both orders, on one familiar picture, with <span class="vec">i</span> and <span class="vec">j</span> carried along so that the product's columns appear at the end. Plate 9.2: the columns of a product are the second machine applied to the columns of the first, for any pair of four machines, with the other order beside it. Plate 9.3: powers of a machine, some of which return and some of which do not.</li>
+      <li><strong>Choices recorded.</strong> The input and the starting F are crimson, every output and the moved grid grey-blue, and <span class="vec">i</span>, <span class="vec">j</span> and the first machine's columns slate, as in lessons 7 and 8. In Plate 9.1 the quarter turn is drawn turning through its angle rather than blended entry by entry, so that the F keeps its size while it turns. The letter F has the outline of lesson 7's Plate 7.4.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 9.1 to 9.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, sub, len, dot, matrix, apply, row, column, compose);
+   drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, pair = P.pair;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-9;
+var I2 = matrix(vec(1, 0), vec(0, 1));
+var R = matrix(vec(0, 1), vec(-1, 0)), H = matrix(vec(1, 0), vec(1, 1));
+var S = matrix(vec(2, 1), vec(1, 2)), M = matrix(vec(-1, 0), vec(0, 1));
+var MACH = { H: H, R: R, S: S, M: M };
+/* the outline of lesson 7's letter F */
+var F = [[0, 0], [0.8, 0], [0.8, 2.2], [2.4, 2.2], [2.4, 3], [0.8, 3], [0.8, 4.2], [3, 4.2], [3, 5], [0, 5]];
+var V = vec(3, 4);
+
+function same(A, B){ for (var k = 0; k < 4; k++) if (Math.abs(A[k] - B[k]) > 1e-6) return false; return true; }
+function setMat(id, A){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k]); }); }
+function press(btns, attr, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b.getAttribute(attr)))); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+function tipLabel(p, s, q, col){
+  var L = len(q); if (L < 0.2) { label(p, s, q, col, 12, -12); return; }
+  var r = 0.6 / L; label(p, s, [q[0] * (1 + r), q[1] * (1 + r)], col);
+}
+/* a closed outline, filled or dashed */
+function shape(p, pts, fill, stroke, dash, alpha){
+  var c = p.ctx; c.save(); c.beginPath();
+  pts.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+  c.closePath();
+  if (fill){ c.fillStyle = fill; c.globalAlpha = alpha == null ? 0.45 : alpha; c.fill(); c.globalAlpha = 1; }
+  if (stroke){ c.strokeStyle = stroke; c.lineWidth = 2; if (dash) c.setLineDash(dash); c.stroke(); }
+  c.restore();
+}
+/* the moved grid: every grid line carried by the matrix A */
+function moved(p, A, Rn, alpha){
+  var c = p.ctx, k;
+  c.save(); c.strokeStyle = C.av; c.globalAlpha = alpha; c.lineWidth = 1.2;
+  for (k = -Rn; k <= Rn; k++){
+    var a = apply(A, [k, -Rn]), b = apply(A, [k, Rn]), d = apply(A, [-Rn, k]), e = apply(A, [Rn, k]);
+    c.beginPath(); c.moveTo(p.X(a[0]), p.Y(a[1])); c.lineTo(p.X(b[0]), p.Y(b[1]));
+    c.moveTo(p.X(d[0]), p.Y(d[1])); c.lineTo(p.X(e[0]), p.Y(e[1])); c.stroke();
+  }
+  c.restore();
+}
+function columns(p, A, col, names){
+  var c1 = column(A, 1), c2 = column(A, 2);
+  p.arrow(0, 0, c1[0], c1[1], col, { w: 3.25 }); p.arrow(0, 0, c2[0], c2[1], col, { w: 3.25 });
+  tipLabel(p, names[0], c1, col); tipLabel(p, names[1], c2, col);
+}
+
+/* ========== Plate 9.1: turn then shear, shear then turn ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -6.5, x1: 9, y0: -3, y1: 12.5 });
+  var order = 'hr', t = 0, predicted = false, slider = $('heroT'), btn = $('heroPlay'), st = $('heroStatus'), raf = 0;
+  var ob = all('#plate-9-1 [data-o]');
+  function machines(o){ return o === 'hr' ? [R, H] : [H, R]; }
+  function names(o){ return o === 'hr' ? ['R', 'H'] : ['H', 'R']; }
+  /* part of the way through one machine: a turn turns through its angle, a shear slants by degrees */
+  function partway(A, s){
+    if (same(A, R)){ var a = s * Math.PI / 2; return [Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a)]; }
+    return [1 + s * (A[0] - 1), s * A[1], s * A[2], 1 + s * (A[3] - 1)];
+  }
+  function now(o, u){
+    var m = machines(o);
+    return u <= 1 ? partway(m[0], u) : compose(partway(m[1], u - 1), m[0]);
+  }
+  function draw(){
+    var A = now(order, t), m = machines(order), end = compose(m[1], m[0]);
+    p.fit(); p.grid({ every: 2 });
+    moved(p, A, 30, 0.25);
+    if (predicted){
+      var other = compose(m[0], m[1]);
+      shape(p, F.map(function(q){ return apply(other, q); }), null, C.eig, [3, 4]);
+    }
+    shape(p, F.map(function(q){ return apply(A, q); }), C.av, C.av);
+    shape(p, F, null, C.v, [6, 4]);
+    p.arrow(0, 0, V[0], V[1], C.v, { alpha: 0.9 });
+    label(p, 'v', V, C.v, 14, 4);
+    if (order === 'hr' || predicted){
+      var w = apply(A, V);
+      if (t > 0.02){ p.arrow(0, 0, w[0], w[1], C.av, { w: 3 }); p.dot(w[0], w[1], 4.5, C.av); }
+      if (t > 1.98) label(p, names(order)[1] + names(order)[0] + 'v', w, C.av, 0, -16);
+    }
+    columns(p, A, C.res, ['i', 'j']);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var m = machines(order), n = names(order), A = now(order, t), show = order === 'hr' || predicted;
+    var v1 = apply(m[0], V), v2 = apply(compose(m[1], m[0]), V), c1 = column(A, 1), c2 = column(A, 2);
+    $('heroTOut').textContent = t < 0.005 ? 'start' : t < 0.995 ? n[0] + ' is running' : t < 1.005 ? 'after ' + n[0] : t < 1.995 ? n[1] + ' is running' : 'after ' + n[0] + ', then ' + n[1];
+    $('heroV1').textContent = show ? n[0] + ' sends (3, 4) to ' + pair(v1[0], v1[1]) : 'answer the prediction first';
+    $('heroV2').textContent = show ? n[1] + ' sends ' + pair(v1[0], v1[1]) + ' to ' + pair(v2[0], v2[1]) : 'answer the prediction first';
+    $('heroI').textContent = pair(c1[0], c1[1]);
+    $('heroJ').textContent = pair(c2[0], c2[1]);
+    press(ob, 'data-o', function(v){ return v === order; });
+    if (t < 0.005) st.textContent = 'Start: the letter F and the plain grid. Press Play or drag the slider.';
+    else if (t < 1.995) st.textContent = 'The machines run one at a time: ' + n[0] + ' first, then ' + n[1] + '. The grid stays parallel and evenly spaced throughout.';
+    else st.textContent = 'End: ' + n[0] + ' first, then ' + n[1] + ', is one machine with columns ' + pair(c1[0], c1[1]) + ' and ' + pair(c2[0], c2[1]) + '.' + (predicted ? ' The dashed green F is where the other order ends.' : '');
+  }
+  function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; btn.textContent = 'Play'; }
+  function play(){
+    if (P.reduceMotion){ t = 2; slider.value = 2; update(); return; }
+    stop(); t = 0; var start = 0; btn.textContent = 'Playing';
+    function step(ts){
+      if (!start) start = ts;
+      var u = Math.min(1, (ts - start) / 4200), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      t = 2 * e; slider.value = t; update();
+      if (u < 1) raf = requestAnimationFrame(step); else { raf = 0; btn.textContent = 'Play'; }
+    }
+    raf = requestAnimationFrame(step);
+  }
+  btn.addEventListener('click', play);
+  slider.addEventListener('input', function(){ stop(); t = +slider.value; update(); });
+  ob.forEach(function(b){ b.addEventListener('click', function(){ order = b.getAttribute('data-o'); play(); if (raf === 0) update(); }); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.watch(cv, draw); update();
+  if (P.reduceMotion){ t = 2; slider.value = 2; update(); } else setTimeout(play, 700);
+})();
+
+/* ========== Plate 9.2: build the product ========== */
+(function(){
+  var cv = $('prodCv'), p = new P.Plane(cv, { x0: -4.5, x1: 4.5, y0: -4.5, y1: 4.5 });
+  var a = 'H', b = 'R', st = $('prodStatus'), ab = all('#plate-9-2 [data-a]'), bb = all('#plate-9-2 [data-b]');
+  function sq(A){ return [[0, 0], column(A, 1), apply(A, [1, 1]), column(A, 2)]; }
+  function draw(){
+    var A = MACH[a], B = MACH[b], AB = compose(A, B);
+    p.fit(); p.grid({ every: 1 });
+    shape(p, sq(B), C.res, null, null, 0.12);
+    shape(p, sq(AB), C.av, null, null, 0.22);
+    p.arrow(0, 0, 1, 0, C.muted, { w: 1.5, alpha: 0.6 }); p.arrow(0, 0, 0, 1, C.muted, { w: 1.5, alpha: 0.6 });
+    /* the first machine's columns in slate, the product's in grey-blue; one label where two arrows meet */
+    [1, 2].forEach(function(k){
+      var u = column(B, k), w = column(AB, k), e = k === 1 ? 'i' : 'j';
+      p.arrow(0, 0, u[0], u[1], C.res, { w: 3.25 });
+      p.arrow(0, 0, w[0], w[1], C.av, { w: 3.25 });
+      if (len(sub(u, w)) < EPS) tipLabel(p, b + e + ' = ' + a + b + e, w, C.av);
+      else { tipLabel(p, b + e, u, C.res); tipLabel(p, a + b + e, w, C.av); }
+    });
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var A = MACH[a], B = MACH[b], AB = compose(A, B), BA = compose(B, A);
+    var b1 = column(B, 1), b2 = column(B, 2), c1 = column(AB, 1), c2 = column(AB, 2), r1 = row(A, 1);
+    $('prodName').textContent = a + b; $('prodOName').textContent = b + a;
+    setMat('prodM', AB); setMat('prodO', BA);
+    $('prodC1').textContent = a + ' × ' + pair(b1[0], b1[1]) + ' = ' + pair(c1[0], c1[1]);
+    $('prodC2').textContent = a + ' × ' + pair(b2[0], b2[1]) + ' = ' + pair(c2[0], c2[1]);
+    $('prodTR').textContent = 'row 1 of ' + a + ' · column 2 of ' + b + ' = ' + pair(r1[0], r1[1]) + ' · ' + pair(b2[0], b2[1]) + ' = ' + fmt(dot(r1, b2));
+    press(ab, 'data-a', function(v){ return v === a; });
+    press(bb, 'data-b', function(v){ return v === b; });
+    var sw = same(AB, BA);
+    st.className = 'status ' + (sw ? 'on' : 'off');
+    st.textContent = a === b ? 'A machine after itself: ' + a + a + ' is the same in either order.'
+      : sw ? 'These two swap: ' + a + b + ' and ' + b + a + ' are the same machine.'
+      : 'The order matters here: ' + a + b + ' and ' + b + a + ' are different machines.';
+  }
+  ab.forEach(function(x){ x.addEventListener('click', function(){ a = x.getAttribute('data-a'); update(); }); });
+  bb.forEach(function(x){ x.addEventListener('click', function(){ b = x.getAttribute('data-b'); update(); }); });
+  $('prodSwap').addEventListener('click', function(){ var k = a; a = b; b = k; update(); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 9.3: run it again ========== */
+(function(){
+  var cv = $('powCv'), p = new P.Plane(cv, { x0: -9, x1: 9, y0: -9, y1: 9 });
+  var POW = { R: R, M: M, HR: compose(H, R), S: S };
+  var key = 'R', n = 1, slider = $('powN'), st = $('powStatus'), pb = all('#plate-9-3 [data-p]');
+  function power(A, k){ var out = I2; for (var i = 0; i < k; i++) out = compose(A, out); return out; }
+  function draw(){
+    var A = power(POW[key], n);
+    p.fit(); p.grid({ every: 2 });
+    shape(p, F.map(function(q){ return apply(A, q); }), C.av, C.av);
+    shape(p, F, null, C.v, [6, 4]);
+    columns(p, A, C.res, ['i', 'j']);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var A = power(POW[key], n), c1 = column(A, 1), c2 = column(A, 2);
+    $('powNOut').textContent = n;
+    setMat('powM', A);
+    $('powI').textContent = pair(c1[0], c1[1]);
+    $('powJ').textContent = pair(c2[0], c2[1]);
+    press(pb, 'data-p', function(v){ return v === key; });
+    var far = F.some(function(q){ var w = apply(A, q); return Math.abs(w[0]) > 9 || Math.abs(w[1]) > 9; });
+    var back = n > 0 && same(A, I2);
+    st.className = 'status ' + (back ? 'on' : '');
+    st.textContent = n === 0 ? 'No runs yet: the one matrix is I, which does nothing.'
+      : back ? 'After ' + n + ' runs the F is back where it started: the one matrix is I.'
+      : far ? 'After ' + n + ' runs part of the F has left the plate. It will never come back.'
+      : 'After ' + n + (n === 1 ? ' run' : ' runs') + ', the F has not come back yet.';
+  }
+  pb.forEach(function(x){ x.addEventListener('click', function(){ key = x.getAttribute('data-p'); update(); }); });
+  slider.addEventListener('input', function(){ n = +slider.value; update(); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

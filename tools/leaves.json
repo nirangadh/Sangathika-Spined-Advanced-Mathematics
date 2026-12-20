@@ -396,16 +396,20 @@
      "title": "Composition",
      "standard_term": "matrix multiplication",
      "slug": "matrix-multiplication",
-     "status": "planned",
-     "brief": "Two matrices applied one after another make one matrix, and the order matters.",
+     "status": "built",
+     "brief": "<b>Matrix multiplication</b> turns two matrices, applied one after the other, into one matrix, and the order matters.",
      "demos": [
       {
        "k": 1,
-       "name": "Rotate then shear"
+       "name": "Turn then shear, shear then turn"
       },
       {
        "k": 2,
-       "name": "Shear then rotate"
+       "name": "Build the product"
+      },
+      {
+       "k": 3,
+       "name": "Run it again"
       }
      ],
      "levels": [
@@ -413,7 +417,20 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "matrix multiplication, derived not memorised"
+     "forward": "matrix multiplication, derived not memorised",
+     "seo_title": "Matrix multiplication as composition, visually",
+     "description": "Matrix multiplication turns two matrices, applied one after the other, into one matrix. Run a turn and a shear in both orders and compare.",
+     "idea": "Matrix multiplication turns two matrices, applied one after the other, into one matrix, and the order matters.",
+     "prerequisites": [
+      7,
+      8
+     ],
+     "teaches": [
+      "matrix multiplication",
+      "composition"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-21"
     },
     {
      "number": 10,
@@ -808,6 +825,16 @@
      "term": "transpose",
      "page": 8,
      "def": "The matrix whose columns are the rows of A, written Aᵀ: rows become columns. It holds the same numbers but is usually a different machine."
+    },
+    {
+     "term": "composition",
+     "page": 9,
+     "def": "Running one machine after another. The result is itself a machine, written AB when B runs first."
+    },
+    {
+     "term": "matrix multiplication",
+     "page": 9,
+     "def": "Finding the matrix AB of B followed by A: each column of AB is A times a column of B, so each entry is a row of A dotted with a column of B."
     },
     {
      "term": "determinant",
