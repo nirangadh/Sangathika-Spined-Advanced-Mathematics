@@ -352,19 +352,44 @@
      "title": "Matrix times vector",
      "standard_term": "matrix-vector multiplication",
      "slug": "matrix-vector-multiplication",
-     "status": "planned",
-     "brief": "Ax can be read as a combination of columns or as dot products with rows.",
+     "status": "built",
+     "brief": "<b>Matrix-vector multiplication</b> finds Ax two ways: as a combination of the columns, or as dot products with the rows.",
      "demos": [
       {
        "k": 1,
-       "name": "Two readings of Sv"
+       "name": "Two readings of one output"
+      },
+      {
+       "k": 2,
+       "name": "Four products, two sums"
+      },
+      {
+       "k": 3,
+       "name": "The bakery order"
+      },
+      {
+       "k": 4,
+       "name": "Lines of equal score"
       }
      ],
      "levels": [
       "Seed",
       "Branch"
      ],
-     "forward": "the transpose, lightly, with a promise"
+     "forward": "each output number as a row dotted with the input, and the transpose",
+     "seo_title": "Matrix-vector multiplication: columns and rows",
+     "description": "Matrix-vector multiplication finds Ax two ways: from the columns or from the rows. Compute one output both ways and see why they agree.",
+     "idea": "Matrix-vector multiplication finds Ax two ways: as a combination of the columns, or as dot products with the rows.",
+     "prerequisites": [
+      6,
+      7
+     ],
+     "teaches": [
+      "matrix-vector multiplication",
+      "transpose"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-20"
     },
     {
      "number": 9,
@@ -773,6 +798,16 @@
      "term": "matrix",
      "page": 7,
      "def": "Numbers set out in rows and columns. The columns of a 2 × 2 matrix say where i = (1, 0) and j = (0, 1) land, and that decides a linear transformation."
+    },
+    {
+     "term": "matrix-vector multiplication",
+     "page": 8,
+     "def": "Finding Ax: x copies of the first column plus y copies of the second. Read across, each number of Ax is one row of A dotted with x."
+    },
+    {
+     "term": "transpose",
+     "page": 8,
+     "def": "The matrix whose columns are the rows of A, written Aᵀ: rows become columns. It holds the same numbers but is usually a different machine."
     },
     {
      "term": "determinant",

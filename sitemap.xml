@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://www.sangathika.com/</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://www.sangathika.com/about/</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://www.sangathika.com/about/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/vectors/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/linear-combinations/</loc><lastmod>2026-12-20</lastmod></url>
@@ -10,5 +10,6 @@
 <url><loc>https://www.sangathika.com/linear-algebra/basis-and-coordinates/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/dot-product/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/linear-transformations/</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://www.sangathika.com/linear-algebra/matrix-vector-multiplication/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/eigenvectors/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>

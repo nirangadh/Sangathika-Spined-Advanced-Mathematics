@@ -85,6 +85,16 @@ function matrix(a, b){ return [a[0], b[0], a[1], b[1]]; }
 // (x, y) is x steps of i and y steps of j, and the machine keeps that recipe, with i and j moved.
 function apply(A, v){ return [A[0] * v[0] + A[1] * v[1], A[2] * v[0] + A[3] * v[1]]; }
 
+// page 08: row. Row k of a matrix (k = 1 or 2), read across, as an arrow. Each output number of
+// apply is one row's dot product with the input: apply(A, v) equals [dot(row(A, 1), v), dot(row(A, 2), v)].
+function row(A, k){ return k === 1 ? [A[0], A[1]] : [A[2], A[3]]; }
+
+// page 08: column. Column k of a matrix (k = 1 or 2), read down: where i (k = 1) or j (k = 2) lands.
+function column(A, k){ return k === 1 ? [A[0], A[2]] : [A[1], A[3]]; }
+
+// page 08: transpose. Rows become columns: the first row of A is the first column of its transpose.
+function transpose(A){ return [A[0], A[2], A[1], A[3]]; }
+
 // page 10: det. How much the matrix scales area: (top-left)(bottom-right) minus (top-right)(bottom-left).
 // (Used early by page 18; page 10 introduces it properly.)
 function det(A){ return A[0] * A[3] - A[1] * A[2]; }
