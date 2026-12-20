@@ -711,8 +711,48 @@
    "fruit": [
     {
      "title": "Homogeneous coordinates",
-     "brief": "Translation is not a linear transformation, so graphics adds one coordinate to make it one.",
-     "needs": "lesson 9"
+     "standard_term": "homogeneous coordinates",
+     "slug": "homogeneous-coordinates",
+     "status": "built",
+     "brief": "<b>Homogeneous coordinates</b> write a point (x, y) as (x, y, 1), so that a translation becomes a matrix.",
+     "needs": "lesson 9",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Slide the rail"
+      },
+      {
+       "k": 2,
+       "name": "Turn and slide in one matrix"
+      },
+      {
+       "k": 3,
+       "name": "Turn about a pin"
+      },
+      {
+       "k": 4,
+       "name": "One floor up"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "Homogeneous coordinates: the translation matrix",
+     "description": "Homogeneous coordinates write a point (x, y) as (x, y, 1), so that a translation becomes a matrix. Slide and turn a shape with one product.",
+     "idea": "Homogeneous coordinates write a point (x, y) as (x, y, 1), so that a translation becomes a matrix.",
+     "prerequisites": [
+      7,
+      8,
+      9
+     ],
+     "teaches": [
+      "homogeneous coordinates",
+      "translation"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-21"
     },
     {
      "title": "Hill cipher",
@@ -835,6 +875,16 @@
      "term": "matrix multiplication",
      "page": 9,
      "def": "Finding the matrix AB of B followed by A: each column of AB is A times a column of B, so each entry is a row of A dotted with a column of B."
+    },
+    {
+     "term": "translation",
+     "page": 9,
+     "def": "A slide: every point moves by the same arrow. It is not a linear transformation, because it moves the origin. Taught in the homogeneous coordinates fruit, which hangs from lesson 9."
+    },
+    {
+     "term": "homogeneous coordinates",
+     "page": 9,
+     "def": "A point (x, y) written as (x, y, 1). A translation then becomes a 3 × 3 matrix, so slides and machines multiply into one matrix. Taught in the homogeneous coordinates fruit, which hangs from lesson 9."
     },
     {
      "term": "determinant",

@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Homogeneous coordinates: the translation matrix | Sangathika</title>
+<meta name="description" content="Homogeneous coordinates write a point (x, y) as (x, y, 1), so that a translation becomes a matrix. Slide and turn a shape with one product.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/applications/homogeneous-coordinates/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Homogeneous coordinates: the translation matrix">
+<meta property="og:description" content="Homogeneous coordinates write a point (x, y) as (x, y, 1), so that a translation becomes a matrix. Slide and turn a shape with one product.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/applications/homogeneous-coordinates/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-homogeneous-coordinates.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Homogeneous coordinates fruit">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Homogeneous coordinates","description":"Homogeneous coordinates write a point (x, y) as (x, y, 1), so that a translation becomes a matrix. Slide and turn a shape with one product.","url":"https://www.sangathika.com/linear-algebra/applications/homogeneous-coordinates/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"homogeneous coordinates","url":"https://www.sangathika.com/linear-algebra/#term-homogeneous-coordinates"},{"@type":"DefinedTerm","name":"translation","url":"https://www.sangathika.com/linear-algebra/#term-translation"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-21","dateModified":"2026-12-20","image":"https://www.sangathika.com/assets/cards/linear-algebra-homogeneous-coordinates.png","competencyRequired":[{"@type":"DefinedTerm","name":"linear transformations"},{"@type":"DefinedTerm","name":"matrix-vector multiplication"},{"@type":"DefinedTerm","name":"matrix multiplication"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Homogeneous coordinates","item":"https://www.sangathika.com/linear-algebra/applications/homogeneous-coordinates/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../../assets/sam.css">
+<link rel="stylesheet" href="../../../assets/lesson.css">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<style>
+/* a 3 x 3 matrix: the 2 x 2 bracket of lesson.css with three columns */
+.mat.m3{grid-template-columns:repeat(3,auto)}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
+/* a fruit is not a numbered lesson: keep the tree page's Continue link on the lesson opened last */
+try{window.samLastKept=localStorage.getItem('sam-last')}catch(e){}</script>
+<script src="../../../assets/site.js" defer></script>
+<script src="../../../assets/lesson.js" defer></script>
+<script src="../../../assets/plane.js" defer></script>
+<script src="../../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · fruit</p>
+    <h1>Homogeneous coordinates</h1>
+    <p class="idea"><strong>Homogeneous coordinates</strong> write a point (<span class="m">x</span>, <span class="m">y</span>) as (<span class="m">x</span>, <span class="m">y</span>, 1), so that a translation becomes a matrix.</p>
+    <p class="lede">How can a screen slide a picture with a matrix, when every matrix keeps the origin still? Start one size smaller. In the plate, beads sit on the line <span class="m">y</span> = 1, the rail. Pick a machine and press Play: the grid moves, and the rail with it.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Lesson 7 showed that no matrix can slide the whole plane. Which machine slides every bead on the rail 2 steps east, onto the dashed rings?</p><div class="opts"><button class="opt" type="button">The stretch, <span class="mat"><span>2</span><span>0</span><span>0</span><span>1</span></span></button><button class="opt" type="button" data-correct>The east shear, <span class="mat"><span>1</span><span>2</span><span>0</span><span>1</span></span></button><button class="opt" type="button">The north shear, <span class="mat"><span>1</span><span>0</span><span>2</span><span>1</span></span></button><button class="opt" type="button">None: a matrix keeps the origin, so it can slide nothing</button></div><p class="fb" hidden aria-live="polite">The east shear sends (<span class="m">x</span>, 1) to (<span class="m">x</span> + 2, 1). It slides each point east by 2 times its height, and every point of the rail has height 1, so every bead moves 2. The stretch sends (<span class="m">x</span>, 1) to (2<span class="m">x</span>, 1): the bead at 0 stays and the others spread out. The north shear sends (<span class="m">x</span>, 1) to (<span class="m">x</span>, 2<span class="m">x</span> + 1), off the rail. And the shear still keeps the origin: the origin is not on the rail. Press East shear in the plate and watch the beads fill the rings.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../../linear-transformations/">lesson 7, matrices as machines</a>: a matrix always keeps the origin; <a href="../../matrix-vector-multiplication/">lesson 8, matrix times vector</a>: each output number is a row dotted with the input; <a href="../../matrix-multiplication/">lesson 9, composition</a>: <span class="vec">A</span><span class="vec">B</span> runs <span class="vec">B</span> first. This fruit hangs from lesson 9.</p>
+    <p class="onramp"><b>New here?</b> This fruit uses two house words. An <a href="../../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../../#term-machine">machine</a> is a matrix, read by what it does to every arrow. A slide is the everyday word for a <a href="../../#term-translation">translation</a>.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1">
+    <p class="plate-title"><b>Plate 1</b> · Slide the rail</p>
+    <canvas id="heroCv" class="plane" aria-label="A square grid. A green horizontal line, the rail, runs at height 1. Four crimson beads sit on it at x equals 0, 1, 2 and 3, and four dashed rings sit 2 steps east of them. The chosen machine moves the grid, drawn grey-blue; once the prediction is answered, grey-blue beads show where the crimson beads go. Slate arrows show where i and j land."></canvas>
+    <div class="row" role="group" aria-label="Choose a machine">
+      <button class="tog" type="button" data-m="st" data-rule="(2x, 1): the beads spread out" aria-pressed="true">Stretch</button>
+      <button class="tog" type="button" data-m="sh" data-rule="(x + 2, 1): every bead slides 2" aria-pressed="false">East shear</button>
+      <button class="tog" type="button" data-m="ti" data-rule="(x, 2x + 1): off the rail" aria-pressed="false">North shear</button>
+    </div>
+    <div class="ctl">
+      <label for="railT">From doing nothing to the machine: <output id="railTOut">start</output></label>
+      <div class="row" style="flex-wrap:nowrap">
+        <button class="btn" id="railPlay" type="button">Play</button>
+        <input type="range" id="railT" min="0" max="1" step="0.01" value="0" aria-label="How far the machine has run">
+      </div>
+    </div>
+    <dl class="ro">
+      <dt>The machine</dt><dd><span class="mat" id="railM"><span></span><span></span><span></span><span></span></span></dd>
+      <dt>The origin goes to</dt><dd id="railO"></dd>
+      <dt>A rail point (<span class="m">x</span>, 1) goes to</dt><dd id="railRule"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1: pick a machine and press Play, or drag the slider. The green line is the rail, <span class="m">y</span> = 1; the crimson beads start on it, and the dashed rings are 2 steps east of them.</figcaption>
+  </figure>
+</header>
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 7 and 9</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>In lesson 7, the slide by (2, 1) failed one of the three tests of a linear machine. Which one?</p><div class="opts"><button class="opt" type="button" data-correct>The origin must stay put</button><button class="opt" type="button">Grid lines must stay parallel</button><button class="opt" type="button">Grid lines must stay evenly spaced</button></div><p class="fb" hidden aria-live="polite">The slide keeps the grid's shape: its lines stay parallel and evenly spaced. But it moves the origin to (2, 1), and every matrix sends (0, 0) to (0, 0), as <a href="../../linear-transformations/#l4">Layer 4 of lesson 7, matrices as machines</a> showed. This fruit finds a way round that.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>In the product <span class="vec">A</span><span class="vec">B</span>, which machine runs first?</p><div class="opts"><button class="opt" type="button"><span class="vec">A</span>, because it is written first</button><button class="opt" type="button" data-correct><span class="vec">B</span>, because it stands next to the input</button><button class="opt" type="button">Either: the order of two machines does not matter</button></div><p class="fb" hidden aria-live="polite"><span class="vec">A</span><span class="vec">B</span><span class="vec">x</span> means <span class="vec">A</span>(<span class="vec">B</span><span class="vec">x</span>): <span class="vec">B</span> stands next to <span class="vec">x</span>, so it acts first. Read a product from right to left, as in <a href="../../matrix-multiplication/#l2">Layer 2 of lesson 9, composition</a>, and the order usually matters. This fruit multiplies slides and turns the same way.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Fruit layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>A slide, one floor up</a></li>
+    <li><a href="#l2"><span>2</span>The translation matrix</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: turning about a pin</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: places, moves and the block rule</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: the floor inside space</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">A translation is a shear, seen one floor up</h2>
+  </div>
+  <div class="prose">
+    <p>A translation slides every point by the same arrow. Lesson 7 called it a slide, and found that it is not a linear transformation: it moves the origin, and every matrix keeps the origin still. Yet screens slide pictures all the time, and they do it with matrices. The trick is in the hook.</p>
+    <p>Look at the rail, the line <span class="m">y</span> = 1. The east shear <span class="mat"><span>1</span><span>2</span><span>0</span><span>1</span></span> slides each point east by 2 times its height. Every point of the rail has height 1, so every point of the rail moves 2. Seen from the rail, nothing turned and nothing stretched: the whole line slid. The origin never moved, because it is not on the rail.</p>
+    <p>So a slide along a line is a machine one size up. Write each number <span class="m">x</span> of the number line as the point (<span class="m">x</span>, 1) on the rail. Then the slide from <span class="m">x</span> to <span class="m">x</span> + 2 is the shear, sending (<span class="m">x</span>, 1) to (<span class="m">x</span> + 2, 1). Writing <span class="m">x</span> as (<span class="m">x</span>, 1) is called <a href="../../#term-homogeneous-coordinates">homogeneous coordinates</a>, also called projective coordinates, here in their smallest form. The extra 1 is not part of the number. It is the height of the floor the number stands on.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Only height 1 slides by the right amount</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">On a desk</p>
+        <h3>A pushed stack of books</h3>
+        <p>Push the top of a stack of exercise books sideways. The bottom book stays on the desk. Each book slides further the higher it sits, and the book one step up slides by one fixed amount.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A machine</p>
+        <h3>The shear <span class="mat"><span>1</span><span class="m">k</span><span>0</span><span>1</span></span></h3>
+        <p>The east axis stays. The line at height <span class="m">y</span> slides by <span class="m">ky</span>, so the line at height 1 slides by exactly <span class="m">k</span>. Look only at height 1, and the shear is a slide.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>So the height must stay exactly 1. At height 2 the same shear slides twice as far, so a point written (<span class="m">x</span>, 2) would move by the wrong amount. The comparison breaks in one place. A stack holds only whole books, above the desk, and they slide one way. The shear moves every height, and the lines below the axis slide the other way.</p>
+    </div>
+  </div>
+
+  <details class="predict">
+    <summary>Predict first: what does the shear <span class="mat"><span>1</span><span>−3</span><span>0</span><span>1</span></span> do to the rail?</summary>
+    <p>It slides every point of the rail 3 steps west: (<span class="m">x</span>, 1) goes to (<span class="m">x</span> − 3, 1). A negative number in the top right slides the other way, and the origin still stays put.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>The shear <span class="mat"><span>1</span><span>3</span><span>0</span><span>1</span></span> acts on the point (5, 1) of the rail. Where does it land?</p><div class="opts"><button class="opt" type="button">(5, 1): a matrix cannot slide a point</button><button class="opt" type="button" data-correct>(8, 1)</button><button class="opt" type="button">(15, 1)</button><button class="opt" type="button">(5, 16)</button></div><p class="fb" hidden aria-live="polite">Row 1 gives 1 × 5 + 3 × 1 = 8, and row 2 gives 0 × 5 + 1 × 1 = 1: the point slid 3 east, to (8, 1). A matrix cannot slide the whole plane, but it can slide a line that misses the origin. (15, 1) multiplies <span class="m">x</span> by 3, which is a stretch. (5, 16) comes from reading the columns as rows, which runs the transpose.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The same shear, <span class="mat"><span>1</span><span>3</span><span>0</span><span>1</span></span>, slides the rail by 3. How far does it slide the line <span class="m">y</span> = 2?</p><div class="opts"><button class="opt" type="button">3: a shear slides every point by the same amount</button><button class="opt" type="button" data-correct>6</button><button class="opt" type="button">0: only the rail moves</button><button class="opt" type="button">1.5</button></div><p class="fb" hidden aria-live="polite">A shear slides each point by its height times 3, so the line at height 2 slides 6. Only at height 1 is the slide exactly 3. That is why the extra number in homogeneous coordinates is always 1, and why the shear is a slide only when you look at one height.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The translation matrix: the plane, one floor up</h2>
+  </div>
+  <div class="prose">
+    <p>The plane needs the same trick, one size up. Write each point (<span class="m">x</span>, <span class="m">y</span>) as (<span class="m">x</span>, <span class="m">y</span>, 1). Three numbers belong to space, so the plane now sits in space as a floor at height 1, one step above the origin. A 3 × 3 matrix moves space, and this one slides the floor by (<span class="m">a</span>, <span class="m">b</span>):</p>
+  </div>
+  <div class="eq big" aria-label="The matrix with rows 1, 0, a; 0, 1, b; 0, 0, 1, times the point x, y, 1, equals x plus a, y plus b, 1."><span style="white-space:nowrap"><span class="mat m3"><span>1</span><span>0</span><span class="m">a</span><span>0</span><span>1</span><span class="m">b</span><span>0</span><span>0</span><span>1</span></span><span class="mat col"><span class="m">x</span><span class="m">y</span><span>1</span></span></span> = <span class="mat col"><span><span class="m">x</span> + <span class="m">a</span></span><span><span class="m">y</span> + <span class="m">b</span></span><span>1</span></span></div>
+  <div class="prose">
+    <p>Read it by rows, as in lesson 8. Row 1 gives <span class="m">x</span> + <span class="m">a</span>, row 2 gives <span class="m">y</span> + <span class="m">b</span>, and row 3 gives 1 again, so the point stays on the floor. This is the translation matrix. Read it by columns, as in lesson 7. The first two columns leave <span class="vec">i</span> and <span class="vec">j</span> where they were. The last column, (<span class="m">a</span>, <span class="m">b</span>, 1), is where the point (0, 0, 1) lands, and that point is the origin of the plane, lifted to the floor. So the last column says where the origin goes.</p>
+    <p>Every machine of lesson 7 comes up a floor too. Put its 2 × 2 matrix in the top left, 0 and 0 in the last column, and keep the bottom row (0, 0, 1). It moves <span class="m">x</span> and <span class="m">y</span> as before and leaves the 1 alone. The quarter turn <span class="vec">R</span> becomes <span class="mat m3"><span>0</span><span>−1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></span>.</p>
+    <p>Now slides and machines are all 3 × 3 matrices, so lesson 9 multiplies them into one. Call the slide by (2, 1) <span class="vec">T</span>. Turn first with <span class="vec">R</span>, then slide: that is the product <span class="vec">T</span><span class="vec">R</span>, read from right to left.</p>
+  </div>
+  <div class="eq big" aria-label="T R equals the matrix with rows 0, minus 1, 2; 1, 0, 1; 0, 0, 1. R T equals the matrix with rows 0, minus 1, minus 1; 1, 0, 2; 0, 0, 1."><span style="white-space:nowrap"><span class="vec">T</span><span class="vec">R</span> = <span class="mat m3"><span>0</span><span>−1</span><span>2</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span></span></span> &nbsp; but &nbsp; <span style="white-space:nowrap"><span class="vec">R</span><span class="vec">T</span> = <span class="mat m3"><span>0</span><span>−1</span><span>−1</span><span>1</span><span>0</span><span>2</span><span>0</span><span>0</span><span>1</span></span></span></div>
+  <div class="prose">
+    <p>The order still matters. In <span class="vec">T</span><span class="vec">R</span> the turn acts first and leaves the origin where it is; the slide then takes it to (2, 1), the last column. In <span class="vec">R</span><span class="vec">T</span> the slide takes the origin to (2, 1) first, and the turn carries it on to (−1, 2). A 3 × 3 matrix with bottom row (0, 0, 1) is a machine followed by a slide, and its usual name is an affine transformation. In homogeneous coordinates every one of them is a single matrix.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: before you press anything in Plate 2, turn the point (3, 4) with <span class="vec">R</span>, then slide it by (2, 1). Where does it land?</summary>
+    <p>(−2, 4). <span class="vec">R</span> turns (3, 4) to (−4, 3), as in lesson 7, and the slide adds (2, 1). In one step, <span class="vec">T</span><span class="vec">R</span> sends (3, 4, 1) to (0 − 4 + 2, 3 + 0 + 1, 1) = (−2, 4, 1). Press Turn first, then slide, in Plate 2 to see the whole F follow.</p>
+  </details>
+  <div class="plate" id="plate-2">
+    <p class="plate-title"><b>Plate 2</b> · Turn and slide in one matrix</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="tsCv" class="plane" aria-label="A square grid with the letter F at the origin, drawn as a dashed crimson outline, and a crimson dot at the point 3, 4. A grey-blue copy of the F, the grid and the dot are moved by a quarter turn and a slide by 2, 1, one after the other. A grey-blue ring marks where the origin has gone."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose an order and press Play. The quarter turn <span class="vec">R</span> and the slide <span class="vec">T</span> by (2, 1) run one at a time; the readouts give the one 3 × 3 matrix that does both.</p>
+        <div class="row" role="group" aria-label="Choose the order">
+          <button class="tog" type="button" data-o="tr" aria-pressed="true">Turn first, then slide</button>
+          <button class="tog" type="button" data-o="rt" aria-pressed="false">Slide first, then turn</button>
+        </div>
+        <div class="ctl">
+          <label for="tsT">From the start to the end: <output id="tsTOut">start</output></label>
+          <div class="row" style="flex-wrap:nowrap">
+            <button class="btn" id="tsPlay" type="button">Play</button>
+            <input type="range" id="tsT" min="0" max="2" step="0.01" value="0" aria-label="How far the two steps have run">
+          </div>
+        </div>
+        <dl class="ro">
+          <dt>(3, 4) after the first step</dt><dd id="tsP1"></dd>
+          <dt>(3, 4) at the end</dt><dd id="tsP2"></dd>
+          <dt>The origin ends at</dt><dd id="tsO"></dd>
+          <dt>The one matrix <output id="tsName"></output></dt><dd><span class="mat m3" id="tsM"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></dd>
+        </dl>
+        <p class="status" id="tsStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../../sam.js">sam.js</a>, gains six functions with this fruit: <code>lift</code> writes a point one floor up, <code>drop</code> brings it back, <code>affine</code> and <code>slide</code> build 3 × 3 matrices, and <code>apply3</code> and <code>compose3</code> are lesson 8's and lesson 9's rules for three numbers. A 3 × 3 matrix is nine numbers, read row by row.</p>
+<pre><code>var R = matrix(vec(0, 1), vec(-1, 0));            // [0, -1, 1, 0]: the quarter turn
+var T = slide(vec(2, 1));                         // [1, 0, 2,  0, 1, 1,  0, 0, 1]
+apply3(T, lift(vec(3, 4)))                        // [5, 5, 1]: slid by (2, 1), still on the floor
+var R3 = affine(R, vec(0, 0));                    // [0, -1, 0,  1, 0, 0,  0, 0, 1]: R, one floor up
+compose3(T, R3)                                   // [0, -1, 2,  1, 0, 1,  0, 0, 1]: turn first, then slide
+drop(apply3(compose3(T, R3), lift(vec(3, 4))))    // [-2, 4]
+compose3(R3, T)                                   // [0, -1, -1,  1, 0, 2,  0, 0, 1]: slide first, then turn</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Turn with <span class="vec">R</span> first, then slide with <span class="vec">T</span> by (2, 1). Which product is that, and where does the origin end?</p><div class="opts"><button class="opt" type="button" data-correct><span class="vec">T</span><span class="vec">R</span>; the origin ends at (2, 1)</button><button class="opt" type="button"><span class="vec">R</span><span class="vec">T</span>; the origin ends at (2, 1)</button><button class="opt" type="button"><span class="vec">T</span><span class="vec">R</span>; the origin stays at (0, 0), because <span class="vec">R</span> keeps it</button></div><p class="fb" hidden aria-live="polite">The machine that acts first stands next to the input, so turn first, then slide, is <span class="vec">T</span><span class="vec">R</span>. <span class="vec">R</span> keeps the origin, and then <span class="vec">T</span> slides it to (2, 1): the last column of <span class="vec">T</span><span class="vec">R</span>. <span class="vec">R</span><span class="vec">T</span> is the other order, which slides first and sends the origin to (−1, 2).</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>Which 3 × 3 matrix slides every point of the plane by (−1, 4)?</p><div class="opts"><button class="opt" type="button" data-correct><span class="mat m3"><span>1</span><span>0</span><span>−1</span><span>0</span><span>1</span><span>4</span><span>0</span><span>0</span><span>1</span></span></button><button class="opt" type="button"><span class="mat m3"><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>−1</span><span>4</span><span>1</span></span></button><button class="opt" type="button"><span class="mat m3"><span>−1</span><span>0</span><span>0</span><span>0</span><span>4</span><span>0</span><span>0</span><span>0</span><span>1</span></span></button></div><p class="fb" hidden aria-live="polite">The slide sits in the last column: rows 1 and 2 then give <span class="m">x</span> − 1 and <span class="m">y</span> + 4, and row 3 keeps the 1. With the slide in the bottom row instead, the point (3, 4, 1) goes to (3, 4, 14): <span class="m">x</span> and <span class="m">y</span> stay put and the 1 changes, so nothing slides and the point leaves the floor. The third matrix multiplies <span class="m">x</span> by −1 and <span class="m">y</span> by 4: a flip and a stretch, not a slide.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this fruit. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: turning a shape about any point, places and moves, and the floor seen inside space. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this page.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Rotation about a point: how a screen turns a shape about a pin</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A screen turns a shape about any point by sliding, turning and sliding back, all in one matrix.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><span class="vec">R</span> turns everything about the origin. A game, a map or a drawing program turns a shape about some other point: a wheel about its hub, a door about its hinge, a letter about its corner. Call that point the pin, <span class="vec">c</span>. Slide the pin to the origin, turn, and slide back. Read from right to left, that is the product <span class="vec">T</span>(<span class="vec">c</span>) <span class="vec">R</span> <span class="vec">T</span>(−<span class="vec">c</span>), where <span class="vec">T</span>(<span class="vec">c</span>) is the slide by <span class="vec">c</span>.</p>
+    <p>For the pin <span class="vec">c</span> = (2, 1) the product is <span class="mat m3"><span>0</span><span>−1</span><span>3</span><span>1</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>1</span></span>. Check the pin: the turn part sends (2, 1) to (−1, 2), and adding the last column gives (−1 + 3, 2 − 1) = (2, 1). The pin stays put, as it should, and every other point turns about it.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: a quarter turn about the pin (2, 1). Where does the origin, the corner of the F, land?</summary>
+    <p>(3, −1), the last column of the matrix. The corner sits 2 west and 1 south of the pin, the move (−2, −1). A quarter turn makes that move (1, −2), and from the pin it ends at (2 + 1, 1 − 2) = (3, −1). Put the pin at (2, 1) in Plate 3 to see it.</p>
+  </details>
+  <div class="plate" id="plate-3">
+    <p class="plate-title"><b>Plate 3</b> · Turn about a pin</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="pinCv" class="plane drag" tabindex="0" aria-label="A square grid with the letter F at the origin, drawn as a dashed crimson outline. A green pin can be dragged, or moved with the arrow keys. A grey-blue copy of the F shows the F turned about the pin by the chosen angle, with a slate arc showing the turn of the F's corner."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Drag the green pin, or choose one below, and set the turn. The grey-blue F is the crimson F turned about the pin.</p>
+        <div class="row" role="group" aria-label="Choose a pin">
+          <button class="tog" type="button" data-c="0,0" aria-pressed="false">Pin at the origin</button>
+          <button class="tog" type="button" data-c="2,1" aria-pressed="true">Pin at (2, 1)</button>
+          <button class="tog" type="button" data-c="3,5" aria-pressed="false">Pin at the F's top corner, (3, 5)</button>
+        </div>
+        <div class="ctl">
+          <label for="pinA">Turn, in degrees anticlockwise: <output id="pinAOut">90</output></label>
+          <input type="range" id="pinA" min="-180" max="180" step="15" value="90">
+        </div>
+        <dl class="ro">
+          <dt>The one matrix</dt><dd><span class="mat m3" id="pinM"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></dd>
+          <dt>The pin stays at</dt><dd id="pinC"></dd>
+          <dt>The corner (0, 0) lands on</dt><dd id="pinO"></dd>
+        </dl>
+        <p class="status" id="pinStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>A screen builds this matrix once for each picture it draws and moves every point of the shape with it, as lesson 9's screen did with two machines. Slide, turn and slide back cost one product, not three trips over every point. A drawing program that turns a letter by its corner, a game that spins a wheel about its hub, and a map that turns about the place you touched all work this way.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Turn the point (3, 1) a quarter turn anticlockwise about the pin (2, 1). Where does it land?</p><div class="opts"><button class="opt" type="button">(−1, 3)</button><button class="opt" type="button" data-correct>(2, 2)</button><button class="opt" type="button">(1, 4)</button></div><p class="fb" hidden aria-live="polite">(3, 1) sits 1 east of the pin, the move (1, 0). A quarter turn makes it (0, 1), 1 north of the pin, so the point lands on (2, 2). (−1, 3) is a quarter turn about the origin: the pin was ignored. (1, 4) turns about the origin and then slides by (2, 1), which forgets to slide the pin to the origin first.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Computing with the third number: places, moves and the block rule</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">How the parts of two 3 × 3 matrices multiply, why a slide leaves a move alone, and how a slide is undone.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The block rule.</strong> Write a machine followed by a slide as [<span class="vec">A</span> <span class="vec">t</span>]: the machine <span class="vec">A</span> in the top left, the slide <span class="vec">t</span> in the last column, and (0, 0, 1) below. Run [<span class="vec">B</span> <span class="vec">s</span>] first: <span class="vec">x</span> goes to <span class="vec">B</span><span class="vec">x</span> + <span class="vec">s</span>. Then [<span class="vec">A</span> <span class="vec">t</span>] sends that to <span class="vec">A</span>(<span class="vec">B</span><span class="vec">x</span> + <span class="vec">s</span>) + <span class="vec">t</span>:</p>
+      <div class="eq" aria-label="A t times B s equals A B, A s plus t.">[<span class="vec">A</span> <span class="vec">t</span>] [<span class="vec">B</span> <span class="vec">s</span>] = [<span class="vec">A</span><span class="vec">B</span> &nbsp; <span class="vec">A</span><span class="vec">s</span> + <span class="vec">t</span>]</div>
+      <p>The machine parts multiply as in lesson 9. The slide parts mix: the first slide is moved by the second machine before the second slide is added. For the pin of Layer 3, <span class="vec">T</span>(<span class="vec">c</span>) <span class="vec">R</span> <span class="vec">T</span>(−<span class="vec">c</span>) has machine part <span class="vec">R</span> and slide part <span class="vec">c</span> − <span class="vec">R</span><span class="vec">c</span> = (2, 1) − (−1, 2) = (3, −1).</p>
+    </div></li>
+    <li><div>
+      <p><strong>Places and moves.</strong> <a href="../../vectors/#plate-1-3">Lesson 1, vectors</a>, said that a vector is a move, not a place: the same move can start anywhere. The third number keeps the two apart. A place gets 1, (<span class="m">x</span>, <span class="m">y</span>, 1). A move gets 0, (<span class="m">x</span>, <span class="m">y</span>, 0). Slide a move, and the last column is multiplied by 0, so nothing happens:</p>
+      <div class="eq" aria-label="The slide by 2, 1 sends the move 3, 4, 0 to 3, 4, 0."><span style="white-space:nowrap"><span class="mat m3"><span>1</span><span>0</span><span>2</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span></span><span class="mat col"><span>3</span><span>4</span><span>0</span></span></span> = <span class="mat col"><span>3</span><span>4</span><span>0</span></span></div>
+      <p>The arithmetic agrees with the picture. Place minus place has last number 1 − 1 = 0: a move, the tip minus the tail of lesson 1. Place plus move has 1 + 0 = 1: a place. Place plus place has last number 2, which is not a place at all until it is halved: the midpoint of two places has last number 1.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Undo a slide.</strong> The slide by (−<span class="m">a</span>, −<span class="m">b</span>) puts back what the slide by (<span class="m">a</span>, <span class="m">b</span>) moved, and the block rule agrees: [<span class="vec">I</span> <span class="vec">t</span>] [<span class="vec">I</span> −<span class="vec">t</span>] = [<span class="vec">I</span> &nbsp; −<span class="vec">t</span> + <span class="vec">t</span>] = [<span class="vec">I</span> <span class="vec">0</span>], the matrix that does nothing. Lesson 12 asks which machines can be undone at all.</p>
+    </div></li>
+  </ol>
+  <div class="worked">
+    <p class="plate-title"><b>Worked example</b> · a slide leaves the arrow <span class="vec">v</span> alone</p>
+    <p>Slide by (2, 1). The place (3, 4, 1), the tip of <span class="vec">v</span>, goes to (5, 5, 1). The origin, (0, 0, 1), goes to (2, 1, 1). The move from the new origin to the new tip is (5, 5, 1) − (2, 1, 1) = (3, 4, 0).</p>
+    <p><span class="check">Check:</span> (3, 4, 0) is <span class="vec">v</span> itself, written as a move. The slide moved both places, and the arrow between them did not change, exactly as the slide sends (3, 4, 0) to (3, 4, 0) in one step.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>The slide by (2, 1) acts on the move (3, 4, 0). What comes out?</p><div class="opts"><button class="opt" type="button">(5, 5, 0)</button><button class="opt" type="button" data-correct>(3, 4, 0)</button><button class="opt" type="button">(5, 5, 1)</button></div><p class="fb" hidden aria-live="polite">The slide sits in the last column, and a move has last number 0, so the slide is multiplied by 0: (3, 4, 0) comes out unchanged. A move has no place to slide from. (5, 5, 1) is what happens to the place (3, 4, 1). (5, 5, 0) adds the slide to a move, which the matrix never does.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">The floor inside space: why the slide is linear after all</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">In space, the slide is a shear that keeps the ground still and slides the floor, so it is a linear machine.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Plate 4 draws the whole of space. The ground, at height 0, holds the origin. The floor, at height 1, holds the plane of this page and its letter F. The slide is a 3 × 3 matrix, so in space it passes lesson 7's three tests: it keeps the origin of space, and it keeps grid lines parallel and evenly spaced. It is a linear machine of space after all.</p>
+    <p>It is a shear of space, the hook's shear one size up. The ground stays where it is, the floor at height 1 slides by (<span class="m">a</span>, <span class="m">b</span>), and a floor at height 2 would slide twice as far. The up arrow (0, 0, 1) tilts to (<span class="m">a</span>, <span class="m">b</span>, 1), the last column.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: which points of space does the slide by (2, 1) leave where they are?</summary>
+    <p>Every point of the ground, (<span class="m">x</span>, <span class="m">y</span>, 0). They are the moves of Layer 4: the ground is where the moves live, and a slide does not change a move.</p>
+  </details>
+  <div class="plate" id="plate-4">
+    <p class="plate-title"><b>Plate 4</b> · One floor up</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="upCv" class="plane" aria-label="Space seen at an angle, with axes east, north and up. A grid on the ground at height 0, and a shaded floor at height 1 with a small crimson letter F on it, drawn dashed. A grey-blue copy of the F is slid across the floor. A slate arrow goes from the origin up to 0, 0, 1, and a grey-blue arrow from the origin to where the slide sends it."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Set the slide with the first two sliders, and turn or raise the view with the last two. The small F stands on the floor at height 1.</p>
+        <div class="ctl">
+          <label for="upA">Slide east, <span class="m">a</span>: <output id="upAOut">2</output></label>
+          <input type="range" id="upA" min="-2" max="2" step="0.5" value="2">
+        </div>
+        <div class="ctl">
+          <label for="upB">Slide north, <span class="m">b</span>: <output id="upBOut">1</output></label>
+          <input type="range" id="upB" min="-2" max="2" step="0.5" value="1">
+        </div>
+        <div class="ctl">
+          <label for="upTurn">Turn the view: <output id="upTurnOut">35</output>°</label>
+          <input type="range" id="upTurn" min="0" max="360" step="1" value="35">
+        </div>
+        <div class="ctl">
+          <label for="upRaise">Raise the view: <output id="upRaiseOut">20</output>°</label>
+          <input type="range" id="upRaise" min="0" max="80" step="1" value="20">
+        </div>
+        <dl class="ro">
+          <dt>The slide, as a 3 × 3 matrix</dt><dd><span class="mat m3" id="upM"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></dd>
+          <dt>(0, 0, 1) lands on</dt><dd id="upK"></dd>
+          <dt>The origin of space</dt><dd>stays at (0, 0, 0)</dd>
+          <dt>The ground, height 0</dt><dd>stays where it is</dd>
+        </dl>
+        <p class="status" id="upStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Every point of the floor lies on one line through the origin of space. The point (2, 1, 1) lies on the line through (4, 2, 2) and (6, 3, 3). Divide any point of that line by its last number and it lands back on (2, 1, 1), so all of them name the same point of the plane. That is what <code>drop</code> does, and it is why only the ratios of the three numbers matter. Graphics in three dimensions uses the same trick with four numbers, (<span class="m">x</span>, <span class="m">y</span>, <span class="m">z</span>, 1), and 4 × 4 matrices. For a picture in perspective, the last number is made the distance from the eye, and dividing by it makes far things small.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Homogeneous coordinates write (<span class="m">x</span>, <span class="m">y</span>) as (<span class="m">x</span>, <span class="m">y</span>, 1). A slide by (<span class="m">a</span>, <span class="m">b</span>) is then the 3 × 3 matrix whose last column is (<span class="m">a</span>, <span class="m">b</span>, 1), and slides and machines multiply into one matrix, in an order that matters.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1" data-level="seed" data-mode="ordered" data-answer="-1, 2">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Back to the origin</h3></div>
+  <p class="needs">Needs: this fruit (Layer 2), and lesson 9 (a product runs its right-hand machine first).</p>
+  <p>The matrix <span class="vec">T</span><span class="vec">R</span> = <span class="mat m3"><span>0</span><span>−1</span><span>2</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span></span> turns a quarter turn, then slides by (2, 1). Which point of the plane does it send to the origin? Commit its two numbers, the east one first.</p>
+  <form class="commit"><label><span>The point sent to the origin</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Run the two steps backwards, last step first. Which point does the slide by (2, 1) send to (0, 0)?</p></details><details class="hint"><summary>Hint 2</summary><p>The slide sends (−2, −1) to the origin. Which point does <span class="vec">R</span> turn to (−2, −1)?</p></details><details class="hint"><summary>Hint 3</summary><p><span class="vec">R</span> sends (<span class="m">x</span>, <span class="m">y</span>) to (−<span class="m">y</span>, <span class="m">x</span>). Solve −<span class="m">y</span> = −2 and <span class="m">x</span> = −1.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Undo the steps in the reverse order. The slide by (2, 1) sends (−2, −1) to the origin, and <span class="vec">R</span> turns (−1, 2) to (−2, −1). So the point is <strong>(−1, 2)</strong>.</p><p>Check with the matrix, row by row: 0 × (−1) − 1 × 2 + 2 × 1 = 0, and 1 × (−1) + 0 × 2 + 1 × 1 = 0. Running steps backwards in reverse order, last step first, is how lesson 12 undoes a whole machine at once.</p></details>
+</article>
+<article class="challenge" id="challenge-2" data-level="branch" data-mode="ordered" data-answer="1, -2">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Turn, slide, turn back</h3></div>
+  <p class="needs">Needs: this fruit (the block rule of Layer 4), and lesson 9 (<span class="vec">R</span>³ undoes <span class="vec">R</span>, Layer 5).</p>
+  <p>Turn a quarter turn with <span class="vec">R</span>, then slide by (2, 1), then turn three quarter turns with <span class="vec">R</span>³, which undoes <span class="vec">R</span>. The three steps together, <span class="vec">R</span>³<span class="vec">T</span><span class="vec">R</span>, are a slide. By which arrow? Commit its two numbers, the east one first.</p>
+  <form class="commit"><label><span>The arrow of the slide</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Follow one point <span class="vec">x</span> through the three steps, or use the block rule.</p></details><details class="hint"><summary>Hint 2</summary><p>After the first two steps, <span class="vec">x</span> is at <span class="vec">R</span><span class="vec">x</span> + (2, 1). What does <span class="vec">R</span>³ do to each part?</p></details><details class="hint"><summary>Hint 3</summary><p><span class="vec">R</span>³<span class="vec">R</span><span class="vec">x</span> = <span class="vec">x</span>. Three quarter turns send (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">y</span>, −<span class="m">x</span>). Where do they send (2, 1)?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="vec">R</span>³(<span class="vec">R</span><span class="vec">x</span> + (2, 1)) = <span class="vec">R</span>⁴<span class="vec">x</span> + <span class="vec">R</span>³(2, 1) = <span class="vec">x</span> + (1, −2), because <span class="vec">R</span>⁴ = <span class="vec">I</span> and three quarter turns send (2, 1) to (1, −2). So the three steps are the slide by <strong>(1, −2)</strong>: <span class="vec">R</span>³<span class="vec">T</span><span class="vec">R</span> = <span class="mat m3"><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>−2</span><span>0</span><span>0</span><span>1</span></span>.</p><p>The block rule says the same: the machine part is <span class="vec">R</span>³<span class="vec">I</span><span class="vec">R</span> = <span class="vec">I</span>, so no turn is left, and the slide part is <span class="vec">R</span>³(2, 1). A slide seen through a turn is still a slide, along the turned arrow. That is why the order mattered in Layer 2: <span class="vec">R</span><span class="vec">T</span> and <span class="vec">T</span><span class="vec">R</span> differ by exactly such a turned slide.</p></details>
+</article>
+<article class="challenge" id="challenge-3" data-level="canopy" data-mode="number" data-answer="1023">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Ten runs of 2<span class="m">x</span> + 1</h3></div>
+  <p class="needs">Needs: this fruit (Layer 1), lesson 9 (powers of a matrix), lesson 18 (eigenvectors), and functions of one number (the Functions leaf, still to be written).</p>
+  <p><a href="../../matrix-multiplication/#challenge-9-3">Lesson 9's Canopy</a> took <span class="m">f</span>(<span class="m">x</span>) = 2<span class="m">x</span> + 1 and found that its constant, +1, is a slide that no table of one number can hold. Write <span class="m">f</span> as a 2 × 2 matrix acting on (<span class="m">x</span>, 1), as Layer 1 wrote a slide. Then run <span class="m">f</span> ten times, starting from 0. Which number comes out? Find it from a pattern in the powers of the matrix, not by running <span class="m">f</span> ten times. Then say which number <span class="m">f</span> leaves where it is, and what that has to do with lesson 18.</p>
+  <form class="commit"><label><span>The number after ten runs</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p><span class="m">f</span> sends (<span class="m">x</span>, 1) to (2<span class="m">x</span> + 1, 1). Which 2 × 2 matrix does that?</p></details><details class="hint"><summary>Hint 2</summary><p>The matrix is <span class="mat"><span>2</span><span>1</span><span>0</span><span>1</span></span>. Find its square and its cube. What do you see in the top row?</p></details><details class="hint"><summary>Hint 3</summary><p>The square is <span class="mat"><span>4</span><span>3</span><span>0</span><span>1</span></span> and the cube is <span class="mat"><span>8</span><span>7</span><span>0</span><span>1</span></span>. The top right number is always one less than the top left.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Call the matrix <span class="vec">F</span> = <span class="mat"><span>2</span><span>1</span><span>0</span><span>1</span></span>: it sends (<span class="m">x</span>, 1) to (2<span class="m">x</span> + 1, 1). Its powers follow a pattern: <span class="vec">F</span><sup><span class="m">n</span></sup> has top row 2<sup><span class="m">n</span></sup> and 2<sup><span class="m">n</span></sup> − 1, and bottom row 0 and 1. One more <span class="vec">F</span> doubles the top left, and turns 2<sup><span class="m">n</span></sup> − 1 into 2(2<sup><span class="m">n</span></sup> − 1) + 1 = 2<sup><span class="m">n</span> + 1</sup> − 1. So <span class="vec">F</span>¹⁰ = <span class="mat"><span>1024</span><span>1023</span><span>0</span><span>1</span></span>, and it sends (0, 1) to (1023, 1). The answer is <strong>1023</strong>.</p><p>The number <span class="m">f</span> leaves where it is is −1, since 2 × (−1) + 1 = −1. Written as <span class="m">f</span>(<span class="m">x</span>) + 1 = 2(<span class="m">x</span> + 1), <span class="m">f</span> doubles the distance from −1. The start, 0, is 1 away from −1, and ten runs make that 1024: so the end is 1023. In lesson 18's words, (−1, 1) is an eigenvector of <span class="vec">F</span> with eigenvalue 1, the still point, and (1, 0) is one with eigenvalue 2, the direction that doubles. Homogeneous coordinates turn a function with a constant into a machine, and then everything this leaf says about machines applies to it.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 10, determinant</b></p>
+  <p>This fruit lifted the plane one floor up, so that a slide became a matrix and every move a screen makes became one product. The route goes on to lesson 10, which gives every machine one number: how much it stretches area. A slide never changes the area of a shape, and its 3 × 3 matrix is a shear of space. Lesson 10 finds the plane's version of that number, and lesson 12 uses it to decide which machines can be undone.</p>
+  <p class="exit">Why must the last number of a point be exactly 1?</p>
+  <p class="small">Lesson 10, determinant, is the next lesson to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>This is the leaf's first fruit: an application that hangs from lesson 9 and is not counted among the 21 lessons. It answers the gap that lesson 7 opened, that no matrix can slide the plane, and that lessons 7 and 9 named in plain text. Its claim is that a slide is a shear one dimension up, so that slides and machines become one kind of object and lesson 9's product combines them. It keeps the leaf's <span class="vec">v</span> = (3, 4), the quarter turn <span class="vec">R</span>, the shear of lessons 7 to 9 and lesson 7's letter F.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1 starts one size smaller, on the rail <span class="m">y</span> = 1, so the whole idea is seen in the plane before any 3 × 3 matrix appears. The learner plays three machines and sees the grid and the rail move; where the beads go stays hidden until the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which machine slides the rail by 2. Its distractors are the stretch (which keeps one bead and spreads the others), the north shear (which tilts the rail) and "none", the over-reading of lesson 7. Layer 1 asks what a negative shear does to the rail; Layer 2 asks where turn-then-slide sends (3, 4) before Plate 2 shows it; Layer 3 asks where the F's corner lands under a quarter turn about (2, 1); Layer 5 asks which points of space the slide leaves still.</li>
+      <li><strong>Misconception first.</strong> "No matrix can slide anything" is cleared by the hook itself. "A shear slides every point by the same amount", which would make the extra number arbitrary, is cleared in Layer 1 by a pushed stack of books against the shear [1 <span class="m">k</span>; 0 1]; the comparison breaks because a stack holds only whole books above the desk, while the shear moves every height, and the lines below the axis the other way.</li>
+      <li><strong>Statement.</strong> The translation matrix, read by rows (lesson 8) and by columns (lesson 7): its last column is where the lifted origin lands. Every 2 × 2 machine is lifted with a zero last column; slides and machines multiply by lesson 9, and the order still matters, <span class="vec">T</span><span class="vec">R</span> against <span class="vec">R</span><span class="vec">T</span>. The term affine transformation is named once. sam.js gains <code>lift</code>, <code>drop</code>, <code>affine</code>, <code>slide</code>, <code>apply3</code> and <code>compose3</code>.</li>
+      <li><strong>Application.</strong> Turning about a pin, <span class="vec">T</span>(<span class="vec">c</span>) <span class="vec">R</span> <span class="vec">T</span>(−<span class="vec">c</span>), with <span class="vec">c</span> = (2, 1) giving [0 −1 3; 1 0 −1; 0 0 1]; the screen builds one matrix per picture, as in lesson 9's cost argument.</li>
+      <li><strong>Specifics.</strong> The block rule [<span class="vec">A</span> <span class="vec">t</span>][<span class="vec">B</span> <span class="vec">s</span>] = [<span class="vec">A</span><span class="vec">B</span>, <span class="vec">A</span><span class="vec">s</span> + <span class="vec">t</span>]; places get 1 and moves get 0, which returns to lesson 1's "a vector is a move, not a place"; a slide is undone by the slide back, a seed for lesson 12. The worked example shows that a slide moves the tip and the tail of <span class="vec">v</span> and leaves <span class="vec">v</span> itself alone.</li>
+      <li><strong>Exploration.</strong> In space the slide is a shear that keeps the ground (height 0) and slides the floor (height 1), so it is linear after all. Scaling all three numbers names the same point, which is what <code>drop</code> undoes; graphics in three dimensions uses four numbers and divides by the last for perspective.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a matrix cannot slide any point (with a stretch and the transpose as distractors). Q2: a shear slides every point by the same amount. Q3: turn then slide is <span class="vec">R</span><span class="vec">T</span>, or the turn keeps the origin to the end. Q4: the slide goes in the bottom row. Q5: a turn about a pin is a turn about the origin, or a turn followed by the slide to the pin. Q6: a slide moves a move.</li>
+      <li><strong>Challenges.</strong> Seed 1 is hard because the page only ever runs <span class="vec">T</span><span class="vec">R</span> forwards; the learner must undo the steps in the reverse order, a first taste of lesson 12. Branch 2 is hard because it needs the block rule and lesson 9's <span class="vec">R</span>⁴ = <span class="vec">I</span> together, and the reframe that a slide seen through a turn is a turned slide. Canopy 3 crosses into the Functions leaf and back to lesson 18: the constant of 2<span class="m">x</span> + 1 becomes a matrix, its powers give 2<sup>10</sup> − 1 = 1023, and the still point −1 is an eigenvector with eigenvalue 1. It pays off lesson 9's Canopy, which promised that homogeneous coordinates win the constants back.</li>
+      <li><strong>Plate purposes.</strong> Plate 1: a 2 × 2 shear slides a line that misses the origin, while the stretch and the north shear do not. Plate 2: a turn and a slide, in both orders, as one 3 × 3 matrix whose last column is where the origin goes. Plate 3: turning about any pin is one matrix, slide, turn and slide back. Plate 4: the slide is a shear of space that keeps the ground and slides the floor.</li>
+      <li><strong>Choices recorded.</strong> The page is a fruit, so its plates are numbered 1 to 4 without a lesson number, and it carries no lesson strip. Starting points and the F are crimson, every output grey-blue, <span class="vec">i</span>, <span class="vec">j</span> and the up arrow slate, and the rail and the pin green. The letter F has the outline of lesson 7's Plate 7.4; Plate 4 draws it at 0.4 of that size, and draws heights twice as tall as widths, so that the ground and the floor stand apart. Sources: every number on the page is computed on it. The alternative name "projective coordinates" and the term "affine transformation" are the standard ones in textbooks of linear algebra and computer graphics.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1 to 4. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../../sam.js (vec, len, matrix, apply, column, compose, lift, drop,
+   affine, slide, apply3, compose3); drawing from PL in assets/plane.js. Plate 4 projects
+   space onto the canvas as lesson 5's Plate 5.3 does. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+/* a fruit is not a numbered lesson: put back the lesson the tree page's Continue link names */
+try { if (window.samLastKept === null) localStorage.removeItem('sam-last'); else if (typeof window.samLastKept === 'string') localStorage.setItem('sam-last', window.samLastKept); } catch (e) {}
+var P = window.PL, C = P.C, fmt = P.fmt, pair = P.pair;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var R = matrix(vec(0, 1), vec(-1, 0)), R3 = affine(R, vec(0, 0));
+/* the outline of lesson 7's letter F */
+var F = [[0, 0], [0.8, 0], [0.8, 2.2], [2.4, 2.2], [2.4, 3], [0.8, 3], [0.8, 4.2], [3, 4.2], [3, 5], [0, 5]];
+function turn(deg){ var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return matrix(vec(c, s), vec(-s, c)); }
+function move3(M, q){ return drop(apply3(M, lift(q))); }
+function setMat(id, A, d){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k], d); }); }
+function press(btns, attr, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b.getAttribute(attr)))); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+function tipLabel(p, s, q, col){
+  var L = len(q); if (L < 0.2) { label(p, s, q, col, 12, -12); return; }
+  var r = 0.6 / L; label(p, s, [q[0] * (1 + r), q[1] * (1 + r)], col);
+}
+/* a closed outline, filled or dashed */
+function shape(p, pts, fill, stroke, dash, alpha){
+  var c = p.ctx; c.save(); c.beginPath();
+  pts.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+  c.closePath();
+  if (fill){ c.fillStyle = fill; c.globalAlpha = alpha == null ? 0.45 : alpha; c.fill(); c.globalAlpha = 1; }
+  if (stroke){ c.strokeStyle = stroke; c.lineWidth = 2; if (dash) c.setLineDash(dash); c.stroke(); }
+  c.restore();
+}
+/* the moved grid: every grid line carried by f, a map from plane points to plane points */
+function moved(p, f, Rn, alpha){
+  var c = p.ctx, k;
+  c.save(); c.strokeStyle = C.av; c.globalAlpha = alpha; c.lineWidth = 1.2;
+  for (k = -Rn; k <= Rn; k++){
+    var a = f([k, -Rn]), b = f([k, Rn]), d = f([-Rn, k]), e = f([Rn, k]);
+    c.beginPath(); c.moveTo(p.X(a[0]), p.Y(a[1])); c.lineTo(p.X(b[0]), p.Y(b[1]));
+    c.moveTo(p.X(d[0]), p.Y(d[1])); c.lineTo(p.X(e[0]), p.Y(e[1])); c.stroke();
+  }
+  c.restore();
+}
+function ring(p, q, rad, col, dash){ var c = p.ctx; c.save(); if (dash) c.setLineDash(dash); p.dot(q[0], q[1], rad, col, { ring: true, lw: 1.75 }); c.restore(); }
+function anim(ms, from, to, onStep, onEnd){
+  var start = 0, raf = 0;
+  function step(ts){
+    if (!start) start = ts;
+    var u = Math.min(1, (ts - start) / ms), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    onStep(from + (to - from) * e);
+    if (u < 1) raf = requestAnimationFrame(step); else { raf = 0; onEnd(); }
+  }
+  raf = requestAnimationFrame(step);
+  return function(){ if (raf) cancelAnimationFrame(raf); raf = 0; };
+}
+
+/* ========== Plate 1: slide the rail ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -2.5, x1: 7.5, y0: -3.5, y1: 6.5 });
+  var MS = { st: matrix(vec(2, 0), vec(0, 1)), sh: matrix(vec(1, 0), vec(2, 1)), ti: matrix(vec(1, 2), vec(0, 1)) };
+  var key = 'st', t = 0, predicted = false, stopper = null;
+  var slider = $('railT'), btn = $('railPlay'), st = $('heroStatus'), mb = all('#plate-1 [data-m]');
+  var BEADS = [0, 1, 2, 3];
+  function now(){ var A = MS[key]; return [1 + t * (A[0] - 1), t * A[1], t * A[2], 1 + t * (A[3] - 1)]; }
+  function draw(){
+    var A = now(), f = function(q){ return apply(A, q); };
+    p.fit(); p.grid({ every: 2 });
+    if (t > 0.005) moved(p, f, 30, 0.22);
+    p.fullLine(1, 0, C.eig, { oy: 1, w: 2.5, alpha: 0.9 });
+    p.text('rail, y = 1', -2.3, 1, C.eig, { align: 'left', dy: -12, font: '600 12px ' + P.MONO });
+    if (t > 0.005){ var a = f([-40, 1]), b = f([40, 1]); p.line(a[0], a[1], b[0], b[1], C.av, { w: 2, dash: [7, 5] }); }
+    BEADS.forEach(function(x){ ring(p, [x + 2, 1], 7.5, C.muted, [3, 3]); });
+    BEADS.forEach(function(x){ p.dot(x, 1, 5.5, C.v); });
+    if (predicted) BEADS.forEach(function(x){ var w = f([x, 1]); p.dot(w[0], w[1], 5, C.av, { ring: true, lw: 3, fill: C.av }); });
+    var c1 = column(A, 1), c2 = column(A, 2);
+    p.arrow(0, 0, c1[0], c1[1], C.res, { w: 3 }); p.arrow(0, 0, c2[0], c2[1], C.res, { w: 3 });
+    tipLabel(p, 'i', c1, C.res); tipLabel(p, 'j', c2, C.res);
+    p.dot(0, 0, 4.5, C.ink);
+  }
+  function update(){
+    draw();
+    var b = mb.filter(function(x){ return x.getAttribute('data-m') === key; })[0];
+    setMat('railM', MS[key]);
+    $('railTOut').textContent = t < 0.005 ? 'start' : t > 0.995 ? 'the whole machine' : 'part of the way';
+    $('railO').textContent = '(0, 0), as for every matrix';
+    $('railRule').textContent = predicted ? b.getAttribute('data-rule') : 'answer the prediction first';
+    press(mb, 'data-m', function(v){ return v === key; });
+    var done = t > 0.995;
+    st.className = 'status' + (predicted && done && key === 'sh' ? ' on' : '');
+    if (t < 0.005) st.textContent = 'Start: four beads on the rail, and the rings they should reach. Press Play.';
+    else if (!predicted) st.textContent = 'The grid moves with the machine, and the origin stays put. Where do the beads go? Answer the prediction to see them.';
+    else if (!done) st.textContent = 'The machine is running. Watch the grey-blue beads.';
+    else st.textContent = key === 'sh' ? 'Every bead slid 2 steps east and filled its ring, and the origin did not move. On the rail, this shear is a slide.'
+      : key === 'st' ? 'The bead at 0 stayed, and the others spread out: the gaps doubled. A stretch, not a slide.'
+      : 'The beads left the rail: this machine tilts it, so it is no slide along the rail.';
+  }
+  function stop(){ if (stopper) stopper(); stopper = null; btn.textContent = 'Play'; }
+  function play(){
+    stop();
+    if (P.reduceMotion){ t = 1; slider.value = 1; update(); return; }
+    btn.textContent = 'Playing';
+    stopper = anim(2600, 0, 1, function(v){ t = v; slider.value = t; update(); }, function(){ stopper = null; btn.textContent = 'Play'; });
+  }
+  btn.addEventListener('click', play);
+  slider.addEventListener('input', function(){ stop(); t = +slider.value; update(); });
+  mb.forEach(function(b){ b.addEventListener('click', function(){ key = b.getAttribute('data-m'); play(); update(); }); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.watch(cv, draw);
+  if (P.reduceMotion){ t = 1; slider.value = 1; }
+  update();
+})();
+
+/* ========== Plate 2: turn and slide in one matrix ========== */
+(function(){
+  var cv = $('tsCv'), p = new P.Plane(cv, { x0: -7, x1: 6, y0: -3, y1: 10 });
+  var order = 'tr', t = 0, stopper = null, slider = $('tsT'), btn = $('tsPlay'), st = $('tsStatus'), ob = all('#plate-2 [data-o]');
+  var T = slide(vec(2, 1)), Q = vec(3, 4);
+  function steps(o){ return o === 'tr' ? ['R', 'T'] : ['T', 'R']; }
+  function full(k){ return k === 'R' ? R3 : T; }
+  function part(k, s){ return k === 'R' ? affine(turn(90 * s), vec(0, 0)) : slide(vec(2 * s, s)); }
+  function now(){ var m = steps(order); return t <= 1 ? part(m[0], t) : compose3(part(m[1], t - 1), full(m[0])); }
+  function draw(){
+    var M = now(), f = function(q){ return move3(M, q); };
+    p.fit(); p.grid({ every: 2 });
+    if (t > 0.005) moved(p, f, 30, 0.22);
+    shape(p, F.map(f), C.av, C.av);
+    shape(p, F, null, C.v, [6, 4]);
+    p.dot(Q[0], Q[1], 5, C.v); label(p, '(3, 4)', Q, C.v, 30, -12);
+    var w = f(Q), o = f([0, 0]);
+    if (t > 0.005){ p.dot(w[0], w[1], 5, C.av); ring(p, o, 7, C.av); label(p, 'origin', o, C.av, 0, 18); }
+    p.dot(0, 0, 4.5, C.ink);
+  }
+  function update(){
+    draw();
+    var m = steps(order), first = full(m[0]), end = compose3(full(m[1]), first);
+    var p1 = move3(first, Q), p2 = move3(end, Q), o = move3(end, [0, 0]);
+    var nm = { R: 'the turn', T: 'the slide' };
+    $('tsTOut').textContent = t < 0.005 ? 'start' : t < 0.995 ? nm[m[0]] + ' is running' : t < 1.005 ? 'after ' + nm[m[0]] : t < 1.995 ? nm[m[1]] + ' is running' : 'both steps done';
+    $('tsP1').textContent = pair(p1[0], p1[1]);
+    $('tsP2').textContent = pair(p2[0], p2[1]);
+    $('tsO').textContent = pair(o[0], o[1]);
+    $('tsName').textContent = m[1] + m[0];
+    setMat('tsM', end);
+    press(ob, 'data-o', function(v){ return v === order; });
+    st.className = 'status' + (t > 1.995 ? ' on' : '');
+    st.textContent = t < 0.005 ? 'Start: the letter F, the point (3, 4) and the plain grid. Press Play or drag the slider.'
+      : t < 1.995 ? 'One step at a time: ' + nm[m[0]] + ' first, then ' + nm[m[1]] + '.'
+      : 'End: ' + m[1] + m[0] + ' is one matrix. Its last column, ' + pair(end[2], end[5]) + ', is where the origin went.';
+  }
+  function stop(){ if (stopper) stopper(); stopper = null; btn.textContent = 'Play'; }
+  function play(){
+    stop();
+    if (P.reduceMotion){ t = 2; slider.value = 2; update(); return; }
+    btn.textContent = 'Playing';
+    stopper = anim(4200, 0, 2, function(v){ t = v; slider.value = t; update(); }, function(){ stopper = null; btn.textContent = 'Play'; });
+  }
+  btn.addEventListener('click', play);
+  slider.addEventListener('input', function(){ stop(); t = +slider.value; update(); });
+  ob.forEach(function(b){ b.addEventListener('click', function(){ order = b.getAttribute('data-o'); play(); update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 3: turn about a pin ========== */
+(function(){
+  var cv = $('pinCv'), p = new P.Plane(cv, { x0: -6, x1: 8, y0: -5, y1: 9 });
+  var c = vec(2, 1), deg = 90, slider = $('pinA'), st = $('pinStatus'), cb = all('#plate-3 [data-c]');
+  function snap(x){ return Math.round(x * 2) / 2; }
+  function mat(){ return compose3(slide(c), compose3(affine(turn(deg), vec(0, 0)), slide(vec(-c[0], -c[1])))); }
+  function draw(){
+    var M = mat(), f = function(q){ return move3(M, q); };
+    p.fit(); p.grid({ every: 2 });
+    shape(p, F.map(f), C.av, C.av);
+    shape(p, F, null, C.v, [6, 4]);
+    var o = f([0, 0]), r = Math.hypot(c[0], c[1]);
+    if (r > 0.01 && Math.abs(deg) > 0.5){
+      var ctx = p.ctx, a0 = Math.atan2(-c[1], -c[0]), u = p.unit();
+      p.line(c[0], c[1], 0, 0, C.res, { dash: [4, 4], w: 1.25 }); p.line(c[0], c[1], o[0], o[1], C.res, { dash: [4, 4], w: 1.25 });
+      ctx.save(); ctx.strokeStyle = C.res; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.arc(p.X(c[0]), p.Y(c[1]), r * u, -a0, -(a0 + deg * Math.PI / 180), deg > 0); ctx.stroke(); ctx.restore();
+      p.dot(o[0], o[1], 4.5, C.av);
+    }
+    p.dot(0, 0, 4.5, C.ink);
+    p.dot(c[0], c[1], 9, C.eig, { ring: true, lw: 3, fill: C['eig-soft'] });
+    label(p, 'pin', c, C.eig, 0, -20);
+  }
+  function update(){
+    draw();
+    var M = mat(), o = move3(M, [0, 0]), k = move3(M, c);
+    setMat('pinM', M, 2);
+    $('pinAOut').textContent = String(deg);
+    $('pinC').textContent = pair(k[0], k[1]);
+    $('pinO').textContent = pair(o[0], o[1]);
+    press(cb, 'data-c', function(v){ var q = v.split(',').map(Number); return q[0] === c[0] && q[1] === c[1]; });
+    st.className = 'status';
+    st.textContent = (c[0] === 0 && c[1] === 0) ? 'With the pin at the origin, the slides do nothing: the matrix is the turn alone, with last column (0, 0, 1).'
+      : deg === 0 ? 'No turn: slide to the origin and back again, which is the matrix that does nothing.'
+      : 'Slide the pin to the origin, turn by ' + deg + '°, slide back. The pin stays at ' + pair(k[0], k[1]) + ', and the last column is where the corner lands.';
+  }
+  cb.forEach(function(b){ b.addEventListener('click', function(){ var q = b.getAttribute('data-c').split(',').map(Number); c = vec(q[0], q[1]); update(); }); });
+  slider.addEventListener('input', function(){ deg = +slider.value; update(); });
+  P.draggable(p, function(){ return [{ id: 0, x: c[0], y: c[1] }]; }, function(id, x, y){ c = vec(P.clamp(snap(x), -5, 7), P.clamp(snap(y), -4, 8)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!d) return; e.preventDefault(); c = vec(P.clamp(c[0] + d[0], -5, 7), P.clamp(c[1] + d[1], -4, 8)); update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 4: one floor up ========== */
+(function(){
+  var cv = $('upCv'), p = new P.Plane(cv, { x0: -6, x1: 6, y0: -5.8, y1: 6.2 });
+  var aS = $('upA'), bS = $('upB'), turnS = $('upTurn'), raiseS = $('upRaise'), st = $('upStatus');
+  var th = 35, ph = 20, G0 = -3, G1 = 4, H = 2;
+  /* screen position of a point of space: right and up as seen from the chosen view; heights drawn H times taller so the two floors stand apart */
+  function proj(q){
+    var t = th * Math.PI / 180, f = ph * Math.PI / 180, z = q[2] * H;
+    var Rt = [-Math.sin(t), Math.cos(t), 0], Up = [-Math.sin(f) * Math.cos(t), -Math.sin(f) * Math.sin(t), Math.cos(f)];
+    return [q[0] * Rt[0] + q[1] * Rt[1] + z * Rt[2], q[0] * Up[0] + q[1] * Up[1] + z * Up[2]];
+  }
+  function seg(q0, q1, col, o){ var a = proj(q0), b = proj(q1); p.line(a[0], a[1], b[0], b[1], col, o); }
+  function poly(pts, fill, stroke, dash, alpha){ shape(p, pts.map(proj), fill, stroke, dash, alpha); }
+  function draw(){
+    var a = +aS.value, b = +bS.value, T = slide(vec(a, b)), k;
+    p.fit();
+    /* the ground, height 0 */
+    for (k = G0; k <= G1; k++){ seg([k, G0, 0], [k, G1, 0], C.muted, { w: 1, alpha: 0.35 }); seg([G0, k, 0], [G1, k, 0], C.muted, { w: 1, alpha: 0.35 }); }
+    /* axes */
+    [[[4.2, 0, 0], 'east'], [[0, 4.2, 0], 'north'], [[0, 0, 2.2], 'up']].forEach(function(ax){
+      var e = ax[0]; seg([0, 0, 0], e, C.muted, { w: 1.25, alpha: 0.7 });
+      var q = proj(e); p.text(ax[1], q[0], q[1], C.muted, { font: '11px ' + P.MONO });
+    });
+    /* the floor, height 1 */
+    var corners = [[G0, G0, 1], [G1, G0, 1], [G1, G1, 1], [G0, G1, 1]];
+    poly(corners, C['res-soft'], null, null, 0.75);
+    for (k = G0; k <= G1; k++){ seg([k, G0, 1], [k, G1, 1], C.steel, { w: 1, alpha: 0.45 }); seg([G0, k, 1], [G1, k, 1], C.steel, { w: 1, alpha: 0.45 }); }
+    var top = corners.map(proj).sort(function(m, n){ return n[1] - m[1]; })[0];
+    p.text('floor, height 1', top[0], top[1], C.steel, { dy: -12, font: '600 11px ' + P.MONO });
+    /* the F, at 0.4 of its size, on the floor, and where the slide takes it */
+    var small = F.map(function(q){ return [q[0] * 0.4, q[1] * 0.4, 1]; });
+    poly(small.map(function(q){ return apply3(T, q); }), C.av, C.av);
+    poly(small, null, C.v, [5, 4]);
+    /* the up arrow and where the slide sends it: the last column */
+    var u = proj([0, 0, 1]), w = proj(apply3(T, [0, 0, 1]));
+    p.arrow(0, 0, u[0], u[1], C.res, { w: 3 });
+    p.arrow(0, 0, w[0], w[1], C.av, { w: 3 });
+    p.text('(0, 0, 1)', u[0], u[1], C.res, { dy: -14 });
+    p.text('(' + fmt(a) + ', ' + fmt(b) + ', 1)', w[0], w[1], C.av, { dx: -46, dy: 4 });
+    p.dot(0, 0, 4.5, C.ink);
+  }
+  function update(){
+    var a = +aS.value, b = +bS.value, T = slide(vec(a, b));
+    turnS.value = Math.round(th); raiseS.value = Math.round(ph);
+    $('upAOut').textContent = fmt(a); $('upBOut').textContent = fmt(b);
+    $('upTurnOut').textContent = String(Math.round(th)); $('upRaiseOut').textContent = String(Math.round(ph));
+    setMat('upM', T);
+    $('upK').textContent = '(' + fmt(a) + ', ' + fmt(b) + ', 1)';
+    draw();
+    st.className = 'status';
+    st.textContent = (a === 0 && b === 0) ? 'No slide: the up arrow stands straight, and the matrix does nothing.'
+      : 'The ground stays, the floor slides by ' + pair(a, b) + ', and the up arrow tilts to the last column. A shear of space.';
+  }
+  aS.addEventListener('input', update); bS.addEventListener('input', update);
+  turnS.addEventListener('input', function(){ th = +turnS.value; update(); });
+  raiseS.addEventListener('input', function(){ ph = +raiseS.value; update(); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

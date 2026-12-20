@@ -99,6 +99,32 @@ function transpose(A){ return [A[0], A[2], A[1], A[3]]; }
 // its columns are where A sends the columns of B, because they are where i and j end up.
 function compose(A, B){ return matrix(apply(A, column(B, 1)), apply(A, column(B, 2))); }
 
+// fruit, homogeneous coordinates: lift. A point of the plane, written one floor up: (x, y) becomes
+// (x, y, 1). A 3 x 3 matrix is a list of nine numbers read row by row, as the 2 x 2 ones are.
+function lift(v){ return [v[0], v[1], 1]; }
+
+// fruit, homogeneous coordinates: drop. Back down to the plane: divide by the last number, which is 1
+// for every point that a slide or a lifted machine has moved, and keep the first two.
+function drop(p){ return [p[0] / p[2], p[1] / p[2]]; }
+
+// fruit, homogeneous coordinates: affine. The machine A, followed by a slide by t, as one 3 x 3 matrix:
+// A in the top left, t in the last column, and the bottom row (0, 0, 1), which keeps the 1 a 1.
+function affine(A, t){ return [A[0], A[1], t[0], A[2], A[3], t[1], 0, 0, 1]; }
+
+// fruit, homogeneous coordinates: slide. A slide by t: the machine that does nothing, then t.
+function slide(t){ return affine(matrix(vec(1, 0), vec(0, 1)), t); }
+
+// fruit, homogeneous coordinates: apply3. A 3 x 3 matrix moves a point: each output number is one row
+// dotted with the input, as page 8 read a 2 x 2 matrix.
+function apply3(M, p){ return [dot(M.slice(0, 3), p), dot(M.slice(3, 6), p), dot(M.slice(6, 9), p)]; }
+
+// fruit, homogeneous coordinates: compose3. B first, then A, as page 9's compose: column k of the
+// product is A times column k of B. The three columns are then written out row by row.
+function compose3(A, B){
+  var c = [0, 1, 2].map(function(k){ return apply3(A, [B[k], B[3 + k], B[6 + k]]); });
+  return [c[0][0], c[1][0], c[2][0], c[0][1], c[1][1], c[2][1], c[0][2], c[1][2], c[2][2]];
+}
+
 // page 10: det. How much the matrix scales area: (top-left)(bottom-right) minus (top-right)(bottom-left).
 // (Used early by page 18; page 10 introduces it properly.)
 function det(A){ return A[0] * A[3] - A[1] * A[2]; }
