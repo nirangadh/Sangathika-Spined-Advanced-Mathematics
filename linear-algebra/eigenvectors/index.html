@@ -588,15 +588,15 @@ function dev(A, th){
   let d = Math.atan2(x*Y - y*X, x*X + y*Y)*180/Math.PI;
   if (d > 90) d -= 180; if (d <= -90) d += 180; return d;
 }
-const mod = (a, m) => ((a % m) + m) % m;
-function lineDist(a, phi){ const d = mod(a - phi, 180); return Math.min(d, 180 - d); }
+const wrapDeg = (a, m) => ((a % m) + m) % m;
+function lineDist(a, phi){ const d = wrapDeg(a - phi, 180); return Math.min(d, 180 - d); }
 function setAngle(a, snap){
-  a = mod(a, 360);
+  a = wrapDeg(a, 360);
   if (snap){
     for (const T of eTargets){
       if (lineDist(a, T.phi) < 3){
         const c1 = T.phi, c2 = T.phi + 180;
-        const d1 = Math.min(mod(a - c1, 360), 360 - mod(a - c1, 360)), d2 = Math.min(mod(a - c2, 360), 360 - mod(a - c2, 360));
+        const d1 = Math.min(wrapDeg(a - c1, 360), 360 - wrapDeg(a - c1, 360)), d2 = Math.min(wrapDeg(a - c2, 360), 360 - wrapDeg(a - c2, 360));
         a = d1 <= d2 ? c1 : c2; break;
       }
     }
@@ -674,7 +674,7 @@ function drawHuntCurve(){
     ctx.beginPath(); ctx.arc(X, Y0, 6, 0, 2*Math.PI); ctx.fillStyle = c.eig; ctx.fill();
     text(ctx, 'λ = ' + fmt(T.l), X + 9, Y0 - 12, c.eig, `500 12px ${c.mono}`, 'left');
   });
-  const th = mod(HU.ang, 180), d = dev(HU.A, th);
+  const th = wrapDeg(HU.ang, 180), d = dev(HU.A, th);
   ctx.strokeStyle = c.v; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(V.toX(th), V.toY(Y)); ctx.lineTo(V.toX(th), V.toY(-Y)); ctx.stroke(); ctx.setLineDash([]);
   ctx.beginPath(); ctx.arc(V.toX(th), V.toY(d), 5.5, 0, 2*Math.PI); ctx.fillStyle = c.v; ctx.fill();
 }

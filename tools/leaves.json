@@ -1115,7 +1115,7 @@
    "slug": "modular-arithmetic",
    "name": "Modular arithmetic",
    "group": "Discrete trunk",
-   "status": "hatched",
+   "status": "building",
    "target": 16,
    "brief": "Arithmetic on the dial wraps round, and every question becomes where the dial lands.",
    "sentence": "Arithmetic on the dial wraps round, and the questions of inverses, primes and powers all become questions about where the dial lands.",
@@ -1138,7 +1138,7 @@
      "title": "The dial",
      "standard_term": "modulo operation",
      "slug": "modulo-operation",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>modulo operation</b> gives the remainder after division: where a dial of n marks lands.",
      "demos": [
       {
@@ -1159,7 +1159,18 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "where the dial lands, for negative numbers too"
+     "forward": "where the dial lands, for negative numbers too",
+     "seo_title": "Modulo operation (mod): remainders on a dial",
+     "description": "The modulo operation gives the remainder after division: where a dial of n marks lands. Wind a clock, predict where it stops, then see why.",
+     "idea": "The modulo operation gives the remainder after division: where a dial of n marks lands.",
+     "prerequisites": [],
+     "teaches": [
+      "modulo operation",
+      "remainder",
+      "modulus"
+     ],
+     "card": "#clockSvg",
+     "published": "2026-12-21"
     },
     {
      "number": 2,
@@ -1564,6 +1575,38 @@
       "Canopy"
      ],
      "forward": "a one-way function, the floor for key exchange"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "modulo operation",
+     "page": 1,
+     "def": "The remainder of <i>a</i> on division by <i>n</i>, written <i>a</i> mod <i>n</i>: the mark where <i>a</i> lands on a dial of <i>n</i> marks. Also called modulo, or mod."
+    },
+    {
+     "term": "remainder",
+     "page": 1,
+     "def": "What is left of <i>a</i> after taking away as many whole turns of <i>n</i> as fit: the <i>r</i> in <i>a</i> = <i>q</i> × <i>n</i> + <i>r</i>, with 0 ≤ <i>r</i> &lt; <i>n</i>."
+    },
+    {
+     "term": "modulus",
+     "page": 1,
+     "def": "The number <i>n</i> in <i>a</i> mod <i>n</i>: the number of marks on the dial."
+    },
+    {
+     "term": "dial",
+     "page": 1,
+     "def": "The house word for a circle with <i>n</i> marks round its rim, numbered 0 to <i>n</i> − 1 clockwise from 0 at the top."
+    },
+    {
+     "term": "mark",
+     "page": 1,
+     "def": "The house word for one of the <i>n</i> places on a dial. Every whole number lands on exactly one mark."
+    },
+    {
+     "term": "wrap",
+     "page": 1,
+     "def": "The house word for going on past the last mark of a dial to 0, or back past 0 to the last mark."
     }
    ]
   },

@@ -248,7 +248,7 @@ inverse(matrix(vec(1, 0), vec(0, 0)))   // null: det P = 0, and nothing undoes P
     <p>HI. <span class="vec">K</span>⁻¹(22, 15) = (22 − 15, −22 + 30) = (7, 8), and 7 is H, 8 is I. Check forwards: <span class="vec">K</span>(7, 8) = (14 + 8, 7 + 8) = (22, 15).</p>
   </details>
   <div class="prose">
-    <p>Two things keep this from being a real cipher. The numbers sent grow past 25, so they are no longer letters, and they give clues about the letters. Arithmetic that wraps round at 26, as a clock wraps round at 12, keeps every number a letter. The Modular arithmetic leaf teaches that arithmetic, and the Hill cipher, a fruit of this leaf, puts it to work. The Canopy challenge below takes the first step.</p>
+    <p>Two things keep this from being a real cipher. The numbers sent grow past 25, so they are no longer letters, and they give clues about the letters. Arithmetic that wraps round at 26, as a clock wraps round at 12, keeps every number a letter. The Modular arithmetic leaf teaches that arithmetic, starting from <a href="../../modular-arithmetic/modulo-operation/">lesson 1 of the Modular arithmetic leaf, the modulo operation</a>, and the Hill cipher, a fruit of this leaf, puts it to work. The Canopy challenge below takes the first step.</p>
   </div>
   <div class="incheck" data-group data-labels="Correct.|Not this one.">
     <p class="eyebrow">Check · <b>this layer</b></p>
@@ -413,7 +413,7 @@ inverse(matrix(vec(1, 0), vec(0, 0)))   // null: det P = 0, and nothing undoes P
 </article>
 <article class="challenge" id="challenge-12-3" data-level="canopy" data-mode="ordered" data-answer="15, 17, 20, 9">
   <div class="chead"><span class="chip canopy">Canopy</span><h3>Letters on a dial</h3></div>
-  <p class="needs">Needs: this lesson (the formula, with its division by the determinant), Layer 3 (letters as numbers), and arithmetic that wraps round, which the Modular arithmetic leaf will teach; everything you need of it is below.</p>
+  <p class="needs">Needs: this lesson (the formula, with its division by the determinant), Layer 3 (letters as numbers), and arithmetic that wraps round, which <a href="../../modular-arithmetic/modulo-operation/">lesson 1 of the Modular arithmetic leaf, the modulo operation</a>, begins; everything you need of it is below.</p>
   <p>Number the letters A = 0 to Z = 25, and work on a dial of 26: after every sum or product, keep only the remainder on division by 26, so 27 becomes 1 and −1 becomes 25. The machine <span class="vec">K</span> = <span class="mat"><span>3</span><span>3</span><span>2</span><span>5</span></span> hides pairs of letters this way. On the plane, <span class="vec">K</span>⁻¹ divides by det <span class="vec">K</span> = 9, but the dial has no fractions. Find the undo of <span class="vec">K</span> on the dial: a matrix of whole numbers from 0 to 25 that, after <span class="vec">K</span>, gives <span class="vec">I</span> once the remainders are taken. Enter its four entries row by row.</p>
   <form class="commit"><label><span>Top left, top right, bottom left, bottom right</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
   <p class="result" hidden aria-live="polite"></p>
@@ -425,7 +425,7 @@ inverse(matrix(vec(1, 0), vec(0, 0)))   // null: det P = 0, and nothing undoes P
 
 <section class="next" id="next" aria-label="Next lesson">
   <p class="eyebrow">Next · <b>lesson 13, elimination</b></p>
-  <p>This lesson found the machine that undoes another, and found that it exists exactly when the determinant is not 0. Lesson 13 changes the equations of a system step by step without changing the answer. Lesson 11, systems Ax = b, asks which input a machine sends to a given point, including for the machines that this lesson cannot undo. On the way to the Hill cipher, the Modular arithmetic leaf teaches the arithmetic of the dial.</p>
+  <p>This lesson found the machine that undoes another, and found that it exists exactly when the determinant is not 0. Lesson 13 changes the equations of a system step by step without changing the answer. Lesson 11, systems Ax = b, asks which input a machine sends to a given point, including for the machines that this lesson cannot undo. On the way to the Hill cipher, the Modular arithmetic leaf teaches the arithmetic of the dial, from <a href="../../modular-arithmetic/modulo-operation/">lesson 1 of the Modular arithmetic leaf, the modulo operation</a>.</p>
   <p class="exit">Why can a crushed plane not be uncrushed?</p>
   <p class="small">Lessons 11 and 13 are still to be written.</p>
 </section>
