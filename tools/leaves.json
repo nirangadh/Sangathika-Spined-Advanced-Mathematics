@@ -803,7 +803,7 @@
     {
      "title": "Hill cipher",
      "brief": "A cipher is a matrix that can be undone mod 26.",
-     "needs": "lesson 12; Modular arithmetic leaf"
+     "needs": "lesson 12; Modular arithmetic lessons 1 to 7"
     },
     {
      "title": "Regression",
@@ -1115,7 +1115,7 @@
    "slug": "modular-arithmetic",
    "name": "Modular arithmetic",
    "group": "Discrete trunk",
-   "status": "planned",
+   "status": "hatched",
    "target": 16,
    "brief": "Arithmetic on the dial wraps round, and every question becomes where the dial lands.",
    "sentence": "Arithmetic on the dial wraps round, and the questions of inverses, primes and powers all become questions about where the dial lands.",
@@ -1130,7 +1130,442 @@
    ],
    "why": "The missing half of the Hill cipher branch; the floor for RSA and Diffie-Hellman; self-contained, so it is the second leaf to build.",
    "seo_name": "Modular arithmetic",
-   "card": "leaf"
+   "card": "leaf",
+   "teacher": "Three parts. Part I, the dial (lessons 1 to 4), reads remainders as places on a dial: the modulo operation, congruence, then adding and multiplying, with the alphabet as a dial of 26 marks, A = 0 to Z = 25, as in Linear algebra lesson 12. Part II, undoing (lessons 5 to 8), asks which multiplications can be undone: the greatest common divisor, the Euclidean algorithm run forwards and then backwards, the modular inverse it hides, and congruences with no, one or several solutions. Part III, primes and powers (lessons 9 to 16), runs prime factorisation, Pythagorean triples, two dials at once, fast powers, Fermat and Euler, primitive roots and the discrete logarithm. Lessons 1 to 7 come first, because the Hill cipher in Linear algebra needs exactly them. Nothing beyond school arithmetic is assumed, and the 3-4-5 triangle of Linear algebra lesson 1 returns in lesson 10.",
+   "pages": [
+    {
+     "number": 1,
+     "title": "The dial",
+     "standard_term": "modulo operation",
+     "slug": "modulo-operation",
+     "status": "planned",
+     "brief": "The <b>modulo operation</b> gives the remainder after division: where a dial of n marks lands.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Wind the clock"
+      },
+      {
+       "k": 2,
+       "name": "Wrap the number line"
+      },
+      {
+       "k": 3,
+       "name": "Any dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "where the dial lands, for negative numbers too"
+    },
+    {
+     "number": 2,
+     "title": "Congruence",
+     "standard_term": "congruence modulo n",
+     "slug": "congruence-modulo-n",
+     "status": "planned",
+     "brief": "Two integers are <b>congruent modulo n</b> when they land on the same mark of the dial.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Same mark"
+      },
+      {
+       "k": 2,
+       "name": "Families on the line"
+      },
+      {
+       "k": 3,
+       "name": "Casting out nines"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "a ≡ b exactly when n divides a − b"
+    },
+    {
+     "number": 3,
+     "title": "Adding on the dial",
+     "standard_term": "modular addition",
+     "slug": "modular-addition",
+     "status": "planned",
+     "brief": "<b>Modular addition</b> adds and wraps, so a shift by k is undone by a shift by n − k.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "The Caesar wheel"
+      },
+      {
+       "k": 2,
+       "name": "Add the remainders"
+      },
+      {
+       "k": 3,
+       "name": "Step round the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "letters as numbers, A = 0 to Z = 25, and the shift cipher"
+    },
+    {
+     "number": 4,
+     "title": "Multiplying on the dial",
+     "standard_term": "modular multiplication",
+     "slug": "modular-multiplication",
+     "status": "planned",
+     "brief": "<b>Modular multiplication</b> multiplies and wraps; some multipliers shuffle the marks, and others merge them.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Multiply the alphabet"
+      },
+      {
+       "k": 2,
+       "name": "Shuffle or merge?"
+      },
+      {
+       "k": 3,
+       "name": "Times-table circle"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "times 2 merges marks on the dial of 26, and times 3 does not"
+    },
+    {
+     "number": 5,
+     "title": "Greatest common divisor",
+     "standard_term": "Euclidean algorithm",
+     "slug": "euclidean-algorithm",
+     "status": "planned",
+     "brief": "The <b>Euclidean algorithm</b> finds the greatest common divisor by taking remainders until one is zero.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Cut squares from a rectangle"
+      },
+      {
+       "k": 2,
+       "name": "Run Euclid"
+      },
+      {
+       "k": 3,
+       "name": "Two gears"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "gcd(a, n) = 1 decides which multipliers shuffle"
+    },
+    {
+     "number": 6,
+     "title": "Euclid backwards",
+     "standard_term": "extended Euclidean algorithm",
+     "slug": "extended-euclidean-algorithm",
+     "status": "planned",
+     "brief": "The <b>extended Euclidean algorithm</b> writes gcd(a, b) as xa + yb by running Euclid backwards.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Jumps of 26 and 9"
+      },
+      {
+       "k": 2,
+       "name": "Back up the ladder"
+      },
+      {
+       "k": 3,
+       "name": "Whole points on a line"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "1 = xa + yn, which hides an undo"
+    },
+    {
+     "number": 7,
+     "title": "Inverses on the dial",
+     "standard_term": "modular inverse",
+     "slug": "modular-inverse",
+     "status": "planned",
+     "brief": "The <b>modular inverse</b> of a is the mark that undoes multiplication by a on the dial.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Unscramble the alphabet"
+      },
+      {
+       "k": 2,
+       "name": "Pairs that make 1"
+      },
+      {
+       "k": 3,
+       "name": "Undo an affine cipher"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "division on the dial, for the Hill cipher"
+    },
+    {
+     "number": 8,
+     "title": "Solving on the dial",
+     "standard_term": "linear congruences",
+     "slug": "linear-congruences",
+     "status": "planned",
+     "brief": "A <b>linear congruence</b> ax ≡ b (mod n) has no solution, one, or several on the dial.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Light the solutions"
+      },
+      {
+       "k": 2,
+       "name": "Divide through by the gcd"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "none, one or gcd(a, n) answers"
+    },
+    {
+     "number": 9,
+     "title": "Primes and factors",
+     "standard_term": "prime factorisation",
+     "slug": "prime-factorisation",
+     "status": "planned",
+     "brief": "Every whole number above 1 has one <b>prime factorisation</b>, a product of primes, apart from order.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "The sieve"
+      },
+      {
+       "k": 2,
+       "name": "Factor tree"
+      },
+      {
+       "k": 3,
+       "name": "A prime that divides a product"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the prime dials, where every non-zero mark has an inverse"
+    },
+    {
+     "number": 10,
+     "title": "Pythagorean triples",
+     "standard_term": "Pythagorean triples",
+     "slug": "pythagorean-triples",
+     "status": "planned",
+     "brief": "A <b>Pythagorean triple</b> is three whole numbers with a² + b² = c², such as 3, 4 and 5.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Grid points on a circle"
+      },
+      {
+       "k": 2,
+       "name": "Squares on the dial of 4"
+      },
+      {
+       "k": 3,
+       "name": "Make a triple"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the 3-4-5 triangle as the first of endlessly many"
+    },
+    {
+     "number": 11,
+     "title": "Two dials at once",
+     "standard_term": "Chinese remainder theorem",
+     "slug": "chinese-remainder-theorem",
+     "status": "planned",
+     "brief": "The <b>Chinese remainder theorem</b> says remainders on coprime dials fix one mark on their product dial.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Two gears turning"
+      },
+      {
+       "k": 2,
+       "name": "Fill the grid"
+      },
+      {
+       "k": 3,
+       "name": "Count by threes, fives and sevens"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "one big dial read as two small ones"
+    },
+    {
+     "number": 12,
+     "title": "Powers on the dial",
+     "standard_term": "modular exponentiation",
+     "slug": "modular-exponentiation",
+     "status": "planned",
+     "brief": "<b>Modular exponentiation</b> finds a power on the dial by squaring and reducing, in few steps.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Last digits of powers"
+      },
+      {
+       "k": 2,
+       "name": "Square and multiply"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "huge powers in a few steps"
+    },
+    {
+     "number": 13,
+     "title": "Fermat's little theorem",
+     "standard_term": "Fermat's little theorem",
+     "slug": "fermats-little-theorem",
+     "status": "planned",
+     "brief": "<b>Fermat's little theorem</b>: on a prime dial p, a to the power p − 1 lands on 1.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Power table"
+      },
+      {
+       "k": 2,
+       "name": "Shuffle and multiply"
+      },
+      {
+       "k": 3,
+       "name": "The Fermat test"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "a test for primes, and the numbers that fool it"
+    },
+    {
+     "number": 14,
+     "title": "Counting the units",
+     "standard_term": "Euler's totient function",
+     "slug": "eulers-totient-function",
+     "status": "planned",
+     "brief": "<b>Euler's totient function</b> counts the marks on a dial of n that have an inverse.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Count the units"
+      },
+      {
+       "k": 2,
+       "name": "Totient from the factors"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "φ(n), for counting and for keys"
+    },
+    {
+     "number": 15,
+     "title": "Order and primitive roots",
+     "standard_term": "primitive roots",
+     "slug": "primitive-roots",
+     "status": "planned",
+     "brief": "A <b>primitive root</b> is a mark whose powers visit every non-zero mark of a prime dial.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Power cycles"
+      },
+      {
+       "k": 2,
+       "name": "Repeating decimals"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "a generator for every prime dial"
+    },
+    {
+     "number": 16,
+     "title": "The hard direction",
+     "standard_term": "discrete logarithm",
+     "slug": "discrete-logarithm",
+     "status": "planned",
+     "brief": "The <b>discrete logarithm</b> asks which power of g lands on a given mark: easy to check, hard to find.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Forward is fast"
+      },
+      {
+       "k": 2,
+       "name": "Search backwards"
+      },
+      {
+       "k": 3,
+       "name": "Baby steps, giant steps"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "a one-way function, the floor for key exchange"
+    }
+   ]
   },
   {
    "slug": "graphs",
