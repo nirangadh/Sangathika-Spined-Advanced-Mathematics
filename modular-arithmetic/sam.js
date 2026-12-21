@@ -14,3 +14,29 @@ function mod(a, n){ return ((a % n) + n) % n; }
 // a ≡ b (mod n): exactly when their difference is whole turns, so mod(a - b, n) is 0.
 // congruent(17, 10, 7) is true; congruent(17, 10, 5) is false.
 function congruent(a, b, n){ return mod(a - b, n) === 0; }
+
+// page 03: toNumbers. The letters of a text as marks of the alphabet dial, A = 0 to Z = 25.
+// Small letters count as capitals; spaces, digits and signs are dropped.
+// toNumbers("Hi!") is [7, 8].
+function toNumbers(text){
+  var out = [], s = String(text).toUpperCase();
+  for (var i = 0; i < s.length; i++){
+    var c = s.charCodeAt(i) - 65;
+    if (c >= 0 && c < 26) out.push(c);
+  }
+  return out;
+}
+
+// page 03: toLetters. Marks of the alphabet dial back into capital letters. Each number is
+// first wrapped onto the dial with mod, so 26 is A again and -1 is Z.
+// toLetters([7, 8]) is "HI".
+function toLetters(list){
+  return list.map(function(x){ return String.fromCharCode(65 + mod(x, 26)); }).join("");
+}
+
+// page 03: caesar. The shift cipher: every letter turns k marks on round the alphabet dial.
+// A shift by k is undone by a shift by 26 - k, or by -k, which lands on the same mark.
+// caesar("HELLO", 3) is "KHOOR", and caesar("KHOOR", 23) is "HELLO" again.
+function caesar(text, k){
+  return toLetters(toNumbers(text).map(function(x){ return mod(x + k, 26); }));
+}
