@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Matrix-vector multiplication: columns and rows | Sangathika</title>
+<meta name="description" content="Matrix-vector multiplication finds Ax two ways: from the columns or from the rows. Compute one output both ways and see why they agree.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/matrix-vector-multiplication/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Matrix-vector multiplication: columns and rows">
+<meta property="og:description" content="Matrix-vector multiplication finds Ax two ways: from the columns or from the rows. Compute one output both ways and see why they agree.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/matrix-vector-multiplication/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-matrix-vector-multiplication.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Matrix times vector: matrix-vector multiplication lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Matrix times vector: matrix-vector multiplication","description":"Matrix-vector multiplication finds Ax two ways: from the columns or from the rows. Compute one output both ways and see why they agree.","url":"https://www.sangathika.com/linear-algebra/matrix-vector-multiplication/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"matrix-vector multiplication","url":"https://www.sangathika.com/linear-algebra/#term-matrix-vector-multiplication"},{"@type":"DefinedTerm","name":"transpose","url":"https://www.sangathika.com/linear-algebra/#term-transpose"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":8,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-20","dateModified":"2026-12-21","image":"https://www.sangathika.com/assets/cards/linear-algebra-matrix-vector-multiplication.png","competencyRequired":[{"@type":"DefinedTerm","name":"dot product"},{"@type":"DefinedTerm","name":"linear transformations"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Matrix times vector: matrix-vector multiplication","item":"https://www.sangathika.com/linear-algebra/matrix-vector-multiplication/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 8</p>
+    <h1>Matrix times vector: matrix-vector multiplication</h1>
+    <p class="idea"><strong>Matrix-vector multiplication</strong> finds <span class="vec">A</span><span class="vec">x</span> two ways: as a combination of the columns, or as dot products with the rows.</p>
+    <p class="lede">Is a matrix read down its columns, or across its rows? In the plate, the shear <span class="vec">H</span> sends the crimson input <span class="vec">x</span>, which starts at <span class="vec">v</span> = (3, 4), to the grey-blue output, one step along each column. Drag the crimson tip, or pick another machine. The same output can also be read across the rows, one number at a time.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The shear <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span> has the rows (1, 1) and (0, 1). Take the dot product of each row with <span class="vec">v</span> = (3, 4). Which two numbers do you get?</p><div class="opts"><button class="opt" type="button" data-correct>7 and 4</button><button class="opt" type="button">4 and 7</button><button class="opt" type="button">(3, 4) and (0, 4)</button><button class="opt" type="button">3 and 7</button></div><p class="fb" hidden aria-live="polite">(1, 1) · (3, 4) = 3 + 4 = 7, and (0, 1) · (3, 4) = 0 + 4 = 4. Now look at the plate: the columns send <span class="vec">v</span> to (7, 4). The rows give the same two numbers, one at a time. (3, 4) and (0, 4) multiply entry by entry and stop before adding, so they are not dot products. 3 and 7 come from dotting the columns, (1, 0) and (1, 1), with <span class="vec">v</span>: that runs a different machine, which Layer 2 names.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../dot-product/">lesson 6, dot product</a>: one number from two arrows; <a href="../linear-transformations/">lesson 7, matrices as machines</a>: every output is a recipe of the columns.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together; books call it a linear combination. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every arrow.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-8-1">
+    <p class="plate-title"><b>Plate 8.1</b> · Two readings of one output</p>
+    <canvas id="heroCv" class="plane drag" tabindex="0" aria-label="A square grid. Two slate arrows show where i and j land, the columns of the machine. The crimson input arrow can be dragged by its tip; dashed slate steps follow its recipe along the columns to the grey-blue output arrow."></canvas>
+    <p class="small" style="margin:0">Keyboard: the arrow keys move the crimson tip.</p>
+    <div class="row" role="group" aria-label="Choose a machine">
+      <button class="tog" type="button" data-a="1,1,0,1" aria-pressed="true">H, the shear</button>
+      <button class="tog" type="button" data-a="2,1,1,2" aria-pressed="false">S</button>
+      <button class="tog" type="button" data-a="0,-1,1,0" aria-pressed="false">R, the quarter turn</button>
+      <button class="tog" type="button" data-a="1,0,0,0" aria-pressed="false">P, the squash</button>
+    </div>
+    <dl class="ro">
+      <dt>The matrix</dt><dd><span class="mat" id="heroM"><span></span><span></span><span></span><span></span></span></dd>
+      <dt>Down the columns</dt><dd id="heroCol"></dd>
+      <dt>Across row 1</dt><dd id="heroR1"></dd>
+      <dt>Across row 2</dt><dd id="heroR2"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 8.1: drag the crimson tip or pick a machine. The columns build the output as a recipe; each row, dotted with the input, gives one of its numbers.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built current"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector" aria-current="page">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</a></li><li><span title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</span></li><li class="built"><a href="../inverse-matrix/" title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</a></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li><span title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</span></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li><span title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</span></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 6 and 7</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Lesson 7 asked which two arrows define a machine completely. For the shear <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span>, which two are they?</p><div class="opts"><button class="opt" type="button">(3, 4) and (7, 4): one input and where it lands</button><button class="opt" type="button" data-correct>(1, 0) and (1, 1): where <span class="vec">H</span> sends <span class="vec">i</span> and <span class="vec">j</span></button><button class="opt" type="button">(1, 0) and (0, 1): <span class="vec">i</span> and <span class="vec">j</span> themselves</button></div><p class="fb" hidden aria-live="polite">Where <span class="vec">i</span> and <span class="vec">j</span> land decides where every arrow lands, and those two landing points are the columns of the matrix, as <a href="../linear-transformations/#l2">Layer 2 of lesson 7, matrices as machines</a> showed. One input and its output are not enough: many machines send (3, 4) to (7, 4). This lesson reads the same matrix a second way, across its rows.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>What is (3, 4) · (1, 0)?</p><div class="opts"><button class="opt" type="button">(3, 0)</button><button class="opt" type="button" data-correct>3</button><button class="opt" type="button">5</button></div><p class="fb" hidden aria-live="polite">3 × 1 + 4 × 0 = 3. A dot product is one number, not an arrow, and a dot product with <span class="vec">i</span> = (1, 0) reads off the first component, as in <a href="../dot-product/#l2">Layer 2 of lesson 6, dot product</a>. 5 is the length of (3, 4). In this lesson, a row such as (1, 0) works the same way: dotted with an input, it picks out one number.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Reading a matrix across its rows</a></li>
+    <li><a href="#l2"><span>2</span>Two readings, one answer</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: a bakery's order</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: computing by rows</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: lines of equal score</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Reading a matrix across its rows</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 7 read a matrix down its columns. The first column is where <span class="vec">i</span> lands, the second is where <span class="vec">j</span> lands, and every output is a recipe of the two: <span class="vec">H</span>(3, 4) = 3(1, 0) + 4(1, 1) = (7, 4).</p>
+    <p>The same table can be read across. The first row of <span class="vec">H</span> is (1, 1). Its dot product with (3, 4) is 1 × 3 + 1 × 4 = 7, the first number of the output. The second row, (0, 1), gives 0 × 3 + 1 × 4 = 4, the second number. So each row makes one number of the output. The first row of <span class="vec">H</span> adds the two components of the input; the second keeps only the second. In words, the shear sends (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span> + <span class="m">y</span>, <span class="m">y</span>).</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Entry by entry is not a reading</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A bakery's table</p>
+        <h3>Two trays, two ingredients</h3>
+        <p>A tray of buns needs 3 kg of flour and 1 kg of sugar. A tray of cake needs 2 kg of each. Each tray is a column: <span class="mat"><span>3</span><span>2</span><span>1</span><span>2</span></span>. For 4 trays of buns and 5 of cake, read down: 4(3, 1) + 5(2, 2) = (22, 14). Read across: flour 3 × 4 + 2 × 5 = 22 kg, sugar 1 × 4 + 2 × 5 = 14 kg.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A machine</p>
+        <h3>The shear <span class="vec">H</span></h3>
+        <p>Read down, <span class="vec">H</span> sends (3, 4) to 3(1, 0) + 4(1, 1) = (7, 4). Read across, row 1 gives 1 × 3 + 1 × 4 = 7 and row 2 gives 0 × 3 + 1 × 4 = 4. Both readings multiply, and then both add.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The four products on their own, 12, 10, 4 and 10, are no use to the baker, who needs one total for each ingredient. Multiplying entry by entry stops halfway: both readings go on to add. The comparison breaks in one place. An order is never −1 tray, while a machine takes any arrow, and its products can cancel.</p>
+    </div>
+  </div>
+
+  <details class="predict">
+    <summary>Predict first: which entries of <span class="vec">H</span> decide the second number of <span class="vec">H</span><span class="vec">x</span>, for every input <span class="vec">x</span>?</summary>
+    <p>Only the second row, (0, 1). The second number is 0 × <span class="m">x</span> + 1 × <span class="m">y</span> = <span class="m">y</span>, whatever the input: the shear never changes a point's height. Drag the crimson tip in Plate 8.1 and watch the second number.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>The shear is <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span>. What is <span class="vec">H</span>(2, 5)?</p><div class="opts"><button class="opt" type="button">The table <span class="mat"><span>2</span><span>5</span><span>0</span><span>5</span></span>: each entry times the input number in its column</button><button class="opt" type="button" data-correct>(7, 5)</button><button class="opt" type="button">(2, 7)</button></div><p class="fb" hidden aria-live="polite">Row 1: 1 × 2 + 1 × 5 = 7. Row 2: 0 × 2 + 1 × 5 = 5. So <span class="vec">H</span>(2, 5) = (7, 5), and down the columns 2(1, 0) + 5(1, 1) gives the same arrow. The table of products is the halfway stage: a machine gives back an arrow, so the products must be added. (2, 7) comes from dotting the columns with the input instead of the rows.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>In the bakery's table <span class="mat"><span>3</span><span>2</span><span>1</span><span>2</span></span>, the columns are the trays of buns and of cake. What does the first row, (3, 2), list?</p><div class="opts"><button class="opt" type="button">Everything that one tray of buns needs</button><button class="opt" type="button" data-correct>The flour in one tray of each kind: 3 kg for buns, 2 kg for cake</button><button class="opt" type="button">The number of trays in the order</button></div><p class="fb" hidden aria-live="polite">A column is one tray: buns need (3, 1), 3 kg of flour and 1 kg of sugar. A row is one ingredient: flour is (3, 2) across the two kinds of tray. That is why a row, dotted with the order, gives one total: 3 × 4 + 2 × 5 = 22 kg of flour. The order is the input, not part of the table.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Two readings, one answer: why they agree</h2>
+  </div>
+  <div class="prose">
+    <p>For any 2 × 2 matrix, the two readings are these:</p>
+  </div>
+  <div class="eq big" aria-label="A times x, y. Down the columns: x times a, c plus y times b, d. Across the rows: a x plus b y, then c x plus d y."><span style="white-space:nowrap"><span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span><span class="mat col"><span class="m">x</span><span class="m">y</span></span></span> &nbsp; <span style="white-space:nowrap">= <span class="m">x</span>(<span class="m">a</span>, <span class="m">c</span>) + <span class="m">y</span>(<span class="m">b</span>, <span class="m">d</span>)</span> &nbsp; <span style="white-space:nowrap">= (<span class="m">ax</span> + <span class="m">by</span>, <span class="m">cx</span> + <span class="m">dy</span>)</span></div>
+  <div class="prose">
+    <p>They always agree, and Plate 8.2 shows why. Both readings make the same four products: <span class="m">ax</span>, <span class="m">by</span>, <span class="m">cx</span> and <span class="m">dy</span>. Down the columns, they are added as two arrows: (<span class="m">ax</span>, <span class="m">cx</span>) + (<span class="m">by</span>, <span class="m">dy</span>). Across the rows, they are added as numbers: <span class="m">ax</span> + <span class="m">by</span>, then <span class="m">cx</span> + <span class="m">dy</span>. The same four numbers, added in a different order, give the same two totals. So the two readings are one calculation, grouped two ways.</p>
+    <p>Books call this matrix-vector multiplication, and write the output <span class="vec">A</span><span class="vec">x</span>, with the input standing as a column beside the matrix. The column reading says what the output is: a recipe of the columns. The row reading says how to get each of its numbers: one dot product per row.</p>
+  </div>
+  <div class="plate" id="plate-8-2">
+    <p class="plate-title"><b>Plate 8.2</b> · Four products, two sums</p>
+    <p style="margin:0">Pick a machine and an input. The four products sit in the middle of the table. Group them down the columns, or across the rows: the totals are the same.</p>
+    <div class="row" role="group" aria-label="Choose a machine">
+      <button class="tog" type="button" data-a="1,1,0,1" aria-pressed="true">H</button>
+      <button class="tog" type="button" data-a="2,1,1,2" aria-pressed="false">S</button>
+      <button class="tog" type="button" data-a="0,-1,1,0" aria-pressed="false">R</button>
+      <button class="tog" type="button" data-a="3,2,1,2" aria-pressed="false">The bakery</button>
+    </div>
+    <div class="row" role="group" aria-label="Choose the input">
+      <button class="tog" type="button" data-x="3,4" aria-pressed="true">Input (3, 4)</button>
+      <button class="tog" type="button" data-x="-1,1" aria-pressed="false">Input (−1, 1)</button>
+      <button class="tog" type="button" data-x="4,5" aria-pressed="false">Input (4, 5)</button>
+    </div>
+    <div class="row" role="group" aria-label="Choose how to add the products">
+      <button class="tog" type="button" data-g="col" aria-pressed="true">Group down the columns</button>
+      <button class="tog" type="button" data-g="row" aria-pressed="false">Group across the rows</button>
+    </div>
+    <div class="tbl-wrap">
+    <table id="prodTbl" style="white-space:nowrap">
+      <thead><tr><th scope="col"><span class="sr">Row</span></th><th scope="col" class="num">Column 1</th><th scope="col" class="num">Column 2</th><th scope="col" class="num">Sum</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Row 1</th><td class="num" id="p11"><span class="small"></span><br><b></b></td><td class="num" id="p12"><span class="small"></span><br><b></b></td><td class="num" id="s1"></td></tr>
+        <tr><th scope="row">Row 2</th><td class="num" id="p21"><span class="small"></span><br><b></b></td><td class="num" id="p22"><span class="small"></span><br><b></b></td><td class="num" id="s2"></td></tr>
+        <tr><th scope="row">Arrow</th><td class="num" id="c1"></td><td class="num" id="c2"></td><td class="num" id="ct"></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <dl class="ro">
+      <dt>The matrix</dt><dd><span class="mat" id="prodM"><span></span><span></span><span></span><span></span></span></dd>
+      <dt>Down the columns</dt><dd id="prodCol"></dd>
+      <dt>Across the rows</dt><dd id="prodRow"></dd>
+    </dl>
+    <p class="status" id="prodStatus" aria-live="polite"></p>
+  </div>
+  <div class="prose">
+    <p>Turn the rows into columns and you get a new matrix, the transpose, written <span class="vec">A</span><sup>T</sup>. For the shear, <span class="vec">H</span><sup>T</sup> = <span class="mat"><span>1</span><span>0</span><span>1</span><span>1</span></span>. It holds the same four numbers in other places, and it is a different machine: <span class="vec">H</span><sup>T</sup> sends (3, 4) to 3(1, 1) + 4(0, 1) = (3, 7). Dotting the columns of <span class="vec">H</span> with an input, by mistake, runs <span class="vec">H</span><sup>T</sup> instead. Lesson 15 gives the transpose a meaning of its own; for now, it is the matrix whose columns are the rows.</p>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>row</code>, <code>column</code> and <code>transpose</code> on this page. <code>apply</code>, from lesson 7, already computes both readings at once: its comment says so.</p>
+<pre><code>var H = matrix(vec(1, 0), vec(1, 1));       // [1, 1, 0, 1]: the shear
+apply(H, vec(3, 4))                         // [7, 4]
+combine(3, column(H, 1), 4, column(H, 2))   // [7, 4]: down the columns, 3 × (1, 0) + 4 × (1, 1)
+dot(row(H, 1), vec(3, 4))                   // 7: row 1, (1, 1), across the input
+dot(row(H, 2), vec(3, 4))                   // 4: row 2, (0, 1), across the input
+transpose(H)                                // [1, 0, 1, 1]: rows become columns
+apply(transpose(H), vec(3, 4))              // [3, 7]: a different machine</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The quarter turn <span class="vec">R</span> = <span class="mat"><span>0</span><span>−1</span><span>1</span><span>0</span></span> sends (3, 4) to (−4, 3), read down its columns. Read across its rows, (0, −1) and (1, 0). What do you get?</p><div class="opts"><button class="opt" type="button" data-correct>(−4, 3)</button><button class="opt" type="button">(4, −3)</button><button class="opt" type="button">A different point: the rows describe a different machine</button></div><p class="fb" hidden aria-live="polite">(0, −1) · (3, 4) = 0 − 4 = −4, and (1, 0) · (3, 4) = 3 + 0 = 3: the same (−4, 3). The two readings make the same four products, so they cannot disagree. (4, −3) comes from dotting the columns, (0, 1) and (−1, 0), with the input: that runs <span class="vec">R</span><sup>T</sup>, a quarter turn the other way.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The transpose of the shear is <span class="vec">H</span><sup>T</sup> = <span class="mat"><span>1</span><span>0</span><span>1</span><span>1</span></span>. Is it the same machine as <span class="vec">H</span>?</p><div class="opts"><button class="opt" type="button">Yes: it holds the same four numbers</button><button class="opt" type="button" data-correct>No: <span class="vec">H</span><sup>T</sup> sends (3, 4) to (3, 7), and <span class="vec">H</span> sends it to (7, 4)</button><button class="opt" type="button">Yes, for every matrix: transposing only rewrites the table</button></div><p class="fb" hidden aria-live="polite">A matrix is not just its four numbers: their places decide where <span class="vec">i</span> and <span class="vec">j</span> land. <span class="vec">H</span> sends <span class="vec">j</span> to (1, 1) and slides points sideways; <span class="vec">H</span><sup>T</sup> sends <span class="vec">i</span> to (1, 1) and slides points up. For some matrices, transposing does change nothing; <a href="#challenge-8-2">Challenge 8.2</a> asks which.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 5.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: a bakery's order read both ways, computing by rows, and the picture the rows draw. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Two challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Rows and columns at work: a bakery's order and its bill</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A column says what one tray needs; a row says what one ingredient adds up to, or what the order costs.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Return to the bakery of Layer 1. Its table is a machine from orders to shopping lists: <span class="mat"><span>3</span><span>2</span><span>1</span><span>2</span></span> sends (trays of buns, trays of cake) to (kg of flour, kg of sugar). A column tells the baker what one tray needs. A row tells the shop what one ingredient adds up to.</p>
+  </div>
+  <div class="plate" id="plate-8-3">
+    <p class="plate-title"><b>Plate 8.3</b> · The bakery order</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="bakeCv" class="plane" aria-label="A grid of kilograms, flour along the east axis and sugar up the north axis. Slate steps of (3, 1), one for each tray of buns, then slate steps of (2, 2), one for each tray of cake, lead tip to tail to the grey-blue shopping list arrow."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Set the order. Each slate step is one tray: (3, 1) for buns, (2, 2) for cake. The grey-blue arrow is the shopping list.</p>
+        <div class="ctl">
+          <label for="bakeN">Trays of buns: <output id="bakeNOut">4</output></label>
+          <input type="range" id="bakeN" min="0" max="6" step="1" value="4">
+        </div>
+        <div class="ctl">
+          <label for="bakeM">Trays of cake: <output id="bakeMOut">5</output></label>
+          <input type="range" id="bakeM" min="0" max="6" step="1" value="5">
+        </div>
+        <dl class="ro">
+          <dt>Down the columns</dt><dd id="bakeCol"></dd>
+          <dt>Flour, across row 1</dt><dd id="bakeR1"></dd>
+          <dt>Sugar, across row 2</dt><dd id="bakeR2"></dd>
+          <dt>The bill, from the list</dt><dd id="bakeBill"></dd>
+          <dt>The bill, tray by tray</dt><dd id="bakeTray"></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Prices work the same way. Say flour costs 250 rupees a kilogram and sugar 300. The price list (250, 300) is one more row: its dot product with the shopping list is the bill. For 4 trays of buns and 5 of cake, 250 × 22 + 300 × 14 = 5,500 + 4,200 = 9,700 rupees.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: price each tray first, then add up the order. Is the bill still 9,700 rupees?</summary>
+    <p>Yes. A tray of buns costs 250 × 3 + 300 × 1 = 1,050 rupees and a tray of cake 250 × 2 + 300 × 2 = 1,100 rupees, so the order costs 4 × 1,050 + 5 × 1,100 = 4,200 + 5,500 = 9,700 rupees. Two tables used one after the other act as one table. <a href="../matrix-multiplication/#l3">Lesson 9, composition</a>, shows why, and finds that table.</p>
+  </details>
+  <div class="prose">
+    <p>A table may have more rows than columns: one row for each thing you want to count. A spreadsheet that multiplies a column of prices by a column of amounts and adds the products is computing one row of a matrix-vector product.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>The baker adds a third row to the table, for eggs: 6 per tray of buns and 4 per tray of cake. For the order (4, 5), what does the table now give?</p><div class="opts"><button class="opt" type="button" data-correct>Three numbers: 22 kg of flour, 14 kg of sugar and 44 eggs</button><button class="opt" type="button">Two numbers: the table still has two columns</button><button class="opt" type="button">44 eggs only: the new row replaces the other two</button></div><p class="fb" hidden aria-live="polite">Each row makes one number of the output: eggs are 6 × 4 + 4 × 5 = 24 + 20 = 44. The number of columns is the number of inputs; the number of rows is the number of outputs. This table takes in an arrow of two numbers and gives out an arrow of three.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Computing a matrix times a vector by rows, one number at a time</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">The rule row by row, one output number on its own, and the dot product as a matrix with one row.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The rule, row by row.</strong> The first number of <span class="vec">A</span><span class="vec">x</span> is row 1 dotted with <span class="vec">x</span>; the second is row 2 dotted with <span class="vec">x</span>.</p>
+      <div class="eq"><span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span>(<span class="m">x</span>, <span class="m">y</span>) = ((<span class="m">a</span>, <span class="m">b</span>) · (<span class="m">x</span>, <span class="m">y</span>), (<span class="m">c</span>, <span class="m">d</span>) · (<span class="m">x</span>, <span class="m">y</span>)) = (<span class="m">ax</span> + <span class="m">by</span>, <span class="m">cx</span> + <span class="m">dy</span>)</div>
+      <p>Either reading costs four multiplications and two additions. Neither is faster; they are the same work in a different order.</p>
+    </div></li>
+    <li><div>
+      <p><strong>One number on its own.</strong> To find only the second number of the output, you need only the second row. The height of <span class="vec">H</span><span class="vec">x</span> is (0, 1) · <span class="vec">x</span>, the height of <span class="vec">x</span>; the shop that sells only sugar needs only the sugar row. The column reading cannot do this: every column adds to every number.</p>
+    </div></li>
+    <li><div>
+      <p><strong>A dot product is a matrix with one row.</strong> The table <span class="mat"><span>3</span><span>4</span></span>, one row and two columns, sends (<span class="m">x</span>, <span class="m">y</span>) to the single number 3<span class="m">x</span> + 4<span class="m">y</span>, which is (3, 4) · (<span class="m">x</span>, <span class="m">y</span>). Books write the dot product <span class="vec">v</span> · <span class="vec">w</span> as <span class="vec">v</span><sup>T</sup><span class="vec">w</span>: the row form of <span class="vec">v</span> times the column <span class="vec">w</span>.</p>
+    </div></li>
+  </ol>
+  <div class="worked">
+    <p class="plate-title"><b>Worked example</b> · <span class="vec">S</span> times the partner <span class="vec">p</span>, both ways</p>
+    <p>Take <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> and lesson 3's partner <span class="vec">p</span> = (−1.5, −2). Down the columns: −1.5(2, 1) + (−2)(1, 2) = (−3, −1.5) + (−2, −4) = (−5, −5.5).</p>
+    <p>Across the rows: (2, 1) · (−1.5, −2) = −3 − 2 = −5, and (1, 2) · (−1.5, −2) = −1.5 − 4 = −5.5. The same (−5, −5.5).</p>
+    <p><span class="check">Check:</span> <span class="vec">p</span> = −0.5<span class="vec">v</span>, and lesson 7 found <span class="vec">S</span><span class="vec">v</span> = (10, 11). Scaling goes through the machine, so <span class="vec">S</span><span class="vec">p</span> = −0.5(10, 11) = (−5, −5.5).</p>
+  </div>
+  <div class="prose">
+    <p>In space a matrix has three rows of three numbers, and the output has three numbers, each a dot product of three products. The bakery's egg row in Layer 3 shows that rows and columns need not match in number: a table with three rows and two columns takes in two numbers and gives out three.</p>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">The row picture: lines of equal score</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Each row draws a family of parallel lines; the input sits where two lines cross, and the output lists their scores.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>The column reading has a picture: steps along the columns. The row reading has one too. Take the first row of <span class="vec">H</span>, (1, 1), and call its dot product with an input that input's score. Every input that scores 7 lies on one line, <span class="m">x</span> + <span class="m">y</span> = 7. Lesson 6's <a href="../dot-product/#challenge-6-1">Seed 6.1</a> found lines like this one: they stand at right angles to the row. The lines of score 6, 7, 8 and so on are parallel and evenly spaced, and the first number of the output says which of them the input sits on.</p>
+    <p>The second row draws a second family. The input sits where two lines cross, one from each family, and the output lists their two scores. So the two readings draw two pictures. The column picture carries the input's grid forward to the output. The row picture brings the output's grid back: the green line of score 7 is every input whose output has first number 7.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 8.4, press Rows (1, 2) and (2, 4). Do the two families of lines cross?</summary>
+    <p>No. (2, 4) = 2(1, 2), so the second score is always twice the first, and each grey-blue line lies on a green line. Only outputs (<span class="m">s</span>, 2<span class="m">s</span>) can be reached: the line through (1, 2), as lesson 7's Layer 5 found from the columns.</p>
+  </details>
+  <div class="plate" id="plate-8-4">
+    <p class="plate-title"><b>Plate 8.4</b> · Lines of equal score</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="lineCv" class="plane drag" tabindex="0" aria-label="The input plane. Green parallel lines are the inputs of equal score for row 1, and grey-blue parallel lines for row 2; the rows themselves are drawn as short arrows from the origin. The crimson input can be dragged; the two lines through it are drawn bold, and the input is labelled with their two scores."></canvas>
+        <p class="small" style="margin:0">Keyboard: the arrow keys move the crimson tip.</p>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Drag the crimson tip, or pick a machine. The green lines belong to row 1, the grey-blue lines to row 2, and the short arrows from the origin are the rows themselves. The two bold lines pass through the input, and the label beside it gives their scores.</p>
+        <div class="row" role="group" aria-label="Choose a machine">
+          <button class="tog" type="button" data-a="1,1,0,1" aria-pressed="true">H</button>
+          <button class="tog" type="button" data-a="2,1,1,2" aria-pressed="false">S</button>
+          <button class="tog" type="button" data-a="0,-1,1,0" aria-pressed="false">R</button>
+          <button class="tog" type="button" data-a="1,2,2,4" aria-pressed="false">Rows (1, 2) and (2, 4)</button>
+        </div>
+        <dl class="ro">
+          <dt>Row 1 score</dt><dd id="lineR1"></dd>
+          <dt>Row 2 score</dt><dd id="lineR2"></dd>
+          <dt>So the output is</dt><dd id="lineOut"></dd>
+        </dl>
+        <p class="status" id="lineStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Read backwards, the row picture asks a new question: given the output, where do the lines cross? <a href="#challenge-8-1">Challenge 8.1</a> answers it once for the shear. Lesson 11 asks it for every machine, and the rows that lie on one line are where the trouble starts.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Row 1 of a machine is (3, 4). Every input whose output has first number 10 lies on one line. Which line?</p><div class="opts"><button class="opt" type="button">The line along (3, 4), through the origin</button><button class="opt" type="button" data-correct>The line 3<span class="m">x</span> + 4<span class="m">y</span> = 10, at right angles to (3, 4) and 2 from the origin</button><button class="opt" type="button">No line: a circle of radius 10 round the origin</button></div><p class="fb" hidden aria-live="polite">The first number is (3, 4) · (<span class="m">x</span>, <span class="m">y</span>) = 3<span class="m">x</span> + 4<span class="m">y</span>, so the inputs scoring 10 satisfy 3<span class="m">x</span> + 4<span class="m">y</span> = 10. Moving along that line changes the input but not its dot product with (3, 4), so the line is at right angles to the row. Its nearest point to the origin is (1.2, 1.6), which is 2 from the origin, because 10 ÷ 5 = 2. A circle would hold the inputs of one length, not of one score.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Matrix-vector multiplication has two readings. Down the columns, <span class="vec">A</span><span class="vec">x</span> is a recipe of the columns; across the rows, each number of <span class="vec">A</span><span class="vec">x</span> is a row dotted with <span class="vec">x</span>. They agree because they add the same four products in a different order.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed and Branch</b></p>
+    <h2 id="ch-h">Two challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-8-1" data-level="seed" data-mode="ordered" data-answer="3, 2">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Work backwards with the rows</h3></div>
+  <p class="needs">Needs: this lesson (each row makes one number of the output).</p>
+  <p>The shear <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span> sends some input <span class="vec">x</span> to (5, 2). Use the rows of <span class="vec">H</span>, one at a time, to find <span class="vec">x</span>. Commit <span class="vec">x</span> as two numbers, the east component first.</p>
+  <form class="commit"><label><span>The input that lands on (5, 2)</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Call the input (<span class="m">x</span>, <span class="m">y</span>). The second row, (0, 1), makes the second number of the output. What does it say about the input?</p></details><details class="hint"><summary>Hint 2</summary><p>Row 2: 0 × <span class="m">x</span> + 1 × <span class="m">y</span> = 2, so <span class="m">y</span> = 2. Row 1: <span class="m">x</span> + <span class="m">y</span> = 5.</p></details><details class="hint"><summary>Hint 3</summary><p>Check your answer down the columns: <span class="m">x</span>(1, 0) + <span class="m">y</span>(1, 1) should be (5, 2).</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Row 2 says that 0 × <span class="m">x</span> + 1 × <span class="m">y</span> = 2, so <span class="m">y</span> = 2. Row 1 says that <span class="m">x</span> + <span class="m">y</span> = 5, so <span class="m">x</span> = 3. The input is <strong>(3, 2)</strong>. Down the columns: 3(1, 0) + 2(1, 1) = (5, 2), as required.</p><p>The row reading turned "which input lands on (5, 2)?" into two equations, one per row, and the shear's second row settled one unknown at once. In the row picture of Layer 5, the input is where the line of score 5 for row 1 crosses the line of score 2 for row 2. Lesson 11 asks this question of every machine, and <a href="../inverse-matrix/#l4">lesson 12, the inverse matrix</a>, builds a machine that answers it in one step.</p></details>
+</article>
+<article class="challenge" id="challenge-8-2" data-level="branch" data-mode="ordered" data-answer="2, 5, 5, 4">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Rows that match the columns</h3></div>
+  <p class="needs">Needs: this lesson (rows, columns and the transpose), and lesson 7 (the first column is where <span class="vec">i</span> lands).</p>
+  <p><span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> has a property that <span class="vec">H</span> lacks: its rows, read across, are the same two arrows as its columns, read down, in the same order. Which matrices <span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span> have this property? Then find the one with this property that sends <span class="vec">i</span> to (2, 5) and (1, 1) to (7, 9). Commit its four numbers, row by row.</p>
+  <form class="commit"><label><span>The four numbers, row by row</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write out the two rows and the two columns of <span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span>. Which entries have to be equal?</p></details><details class="hint"><summary>Hint 2</summary><p>Row 1 is (<span class="m">a</span>, <span class="m">b</span>) and column 1 is (<span class="m">a</span>, <span class="m">c</span>). The first column is where <span class="vec">i</span> lands.</p></details><details class="hint"><summary>Hint 3</summary><p>Once you know <span class="m">a</span>, <span class="m">b</span> and <span class="m">c</span>, read (1, 1) across the second row: <span class="m">c</span> + <span class="m">d</span> = 9.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The rows are (<span class="m">a</span>, <span class="m">b</span>) and (<span class="m">c</span>, <span class="m">d</span>); the columns are (<span class="m">a</span>, <span class="m">c</span>) and (<span class="m">b</span>, <span class="m">d</span>). They match exactly when <span class="m">b</span> = <span class="m">c</span>. Then the matrix reads the same across as down, so it equals its own transpose. Such a matrix is called <a href="../#term-symmetric">symmetric</a>, and lesson 20 is about what symmetry buys.</p><p>The first column is where <span class="vec">i</span> lands, so <span class="m">a</span> = 2 and <span class="m">c</span> = 5, and then <span class="m">b</span> = 5. Row 1 across (1, 1) gives 2 + 5 = 7, as stated. Row 2 across (1, 1) gives 5 + <span class="m">d</span> = 9, so <span class="m">d</span> = 4. The matrix is <span class="mat"><span>2</span><span>5</span><span>5</span><span>4</span></span>, committed as <strong>2, 5, 5, 4</strong>.</p><p>For a symmetric matrix, dotting the columns with the input gives the same answer as dotting the rows, so the slip of Check 3 does no harm. For <span class="vec">H</span> and <span class="vec">R</span> it does, because their transposes are different machines.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 9, composition</b></p>
+  <p>This lesson read one machine two ways. The next lesson runs one machine after another, as the bakery's prices ran after its table, and asks whether the order matters.</p>
+  <p class="exit">Why do the two readings have to agree?</p>
+  <p><a href="../matrix-multiplication/">Go on to lesson 9, composition</a>, where one machine runs after another and the two become one matrix.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page takes lesson 7's column reading of a matrix and adds the row reading, built from lesson 6's dot product. Its claim is that the two are one calculation, grouped two ways. It keeps the leaf's <span class="vec">v</span> = (3, 4), the partner <span class="vec">p</span>, and the house machines <span class="vec">H</span>, <span class="vec">S</span>, <span class="vec">R</span> and <span class="vec">P</span>.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 8.1 shows lesson 7's column picture, which the learner already trusts, with the input draggable. The row readouts stay closed until the hero prediction is committed, so the learner computes two dot products before seeing that they are the output.</li>
+      <li><strong>Why the hook uses <span class="vec">H</span>, not <span class="vec">S</span>.</strong> The rows of <span class="vec">S</span> are its columns, so the hook could not show which reading is which, and Branch 8.2 would be given away. The rows of <span class="vec">H</span>, (1, 1) and (0, 1), differ from its columns, and they state the shear's rule in words: the new east is east plus north, the new north is north.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks for the two dot products. Each distractor is a misconception: 4 and 7 swaps them, (3, 4) and (0, 4) multiply entry by entry, and 3 and 7 dot the columns. Layer 1 asks which entries decide the second number; Layer 3 asks whether pricing tray by tray gives the same bill; Layer 5 asks whether two families of lines cross.</li>
+      <li><strong>Misconception first.</strong> "Multiply entry by entry" is cleared in Layer 1 by the bakery's table, where the four products alone are of no use to the baker. The comparison breaks at negative amounts: an order is never −1 tray. "Dot the columns" is cleared in Layer 2, where it is shown to run the transpose.</li>
+      <li><strong>Statement.</strong> Layer 2 writes both readings as one equation and explains the agreement by the four products ax, by, cx and dy, added as two arrows or as two sums. The transpose is introduced lightly, as rows become columns, with a promise that lesson 15 gives it a meaning. sam.js gains <code>row</code>, <code>column</code> and <code>transpose</code>.</li>
+      <li><strong>Application.</strong> The bakery's table as a machine from orders to shopping lists, the bill as one more row, and the same bill priced tray by tray: a seed for lesson 9. The prices, 250 and 300 rupees a kilogram, and the quantities per tray are invented round numbers.</li>
+      <li><strong>Specifics.</strong> The rule row by row, the equal cost of the two readings, one output number from one row, and the dot product as a matrix with one row (<span class="vec">v</span><sup>T</sup><span class="vec">w</span>). The worked example uses <span class="vec">S</span><span class="vec">p</span> = (−5, −5.5), checked by the scaling rule of lesson 7.</li>
+      <li><strong>Exploration.</strong> The row picture: each row's inputs of equal score form parallel lines at right angles to the row, as in lesson 6's Seed 6.1. The input sits where two lines cross. A seed for lesson 11, where the row picture answers "which input lands on <span class="vec">b</span>?", and where rows on one line make that question fail.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a matrix times a vector multiplies entry by entry. Q2: a row of a table lists what one column item needs. Q3: the row and column readings can give different outputs (with the slip of dotting the columns as a distractor). Q4: the transpose holds the same numbers, so it is the same machine. Q5: the output has as many numbers as the matrix has columns. Q6: the inputs of equal score lie along the row, or on a circle.</li>
+      <li><strong>Challenges.</strong> Seed 8.1 is hard because the lesson always runs the machine forwards; the learner must use the rows backwards, as two equations, and notice that the shear's second row settles one unknown at once. Branch 8.2 is hard because it asks for a condition on all matrices before a calculation: the learner must compare rows with columns entry by entry to find b = c, then use the column reading for <span class="vec">i</span> and the row reading for (1, 1) in one problem.</li>
+      <li><strong>Plate purposes.</strong> Plate 8.1: one output, read down the columns and across the rows, for any input and four machines. Plate 8.2: the two readings make the same four products and only group them differently. Plate 8.3: a real table read both ways, with every step drawn as a tray. Plate 8.4: the row reading's own picture, lines of equal score that cross at the input.</li>
+      <li><strong>Choices recorded.</strong> Columns and their steps are drawn in slate, outputs in grey-blue, and the input in crimson, as in lesson 7. In Plate 8.4 row 1's lines are green and row 2's are grey-blue, because they are the output's grid lines brought back to the input. Plate 8.2 is a table, not a drawing, because its point is arithmetic.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 8.1 to 8.4. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, add, scale, dot, len, apply, row, column, transpose);
+   drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, pair = P.pair, clamp = P.clamp;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-9;
+var H = [1, 1, 0, 1];
+
+/* a number inside a product, with brackets round a negative: "(−1)" */
+function f(n){ return n < -EPS ? '(' + fmt(n) + ')' : fmt(n); }
+function nums(s){ return s.split(',').map(Number); }
+function same(A, B){ for (var k = 0; k < A.length; k++) if (Math.abs(A[k] - B[k]) > 1e-6) return false; return true; }
+function setMat(id, A){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k]); }); }
+function press(btns, attr, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b.getAttribute(attr)))); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+function tipLabel(p, s, q, col){
+  var L = len(q); if (L < 0.2) { label(p, s, q, col, 12, -12); return; }
+  var r = 0.6 / L; label(p, s, [q[0] * (1 + r), q[1] * (1 + r)], col);
+}
+/* "(1, 1) · (3, 4) = 3 + 4 = 7" */
+function dotLine(r, x){ return pair(r[0], r[1]) + ' · ' + pair(x[0], x[1]) + ' = ' + fmt(r[0] * x[0]) + ' + ' + f(r[1] * x[1]) + ' = ' + fmt(dot(r, x)); }
+/* the input handle: dragged, or moved with the arrow keys */
+function inputHandle(p, cv, get, set, lo, hi){
+  function snap(x){ return clamp(Math.round(x * 2) / 2, lo, hi); }
+  P.draggable(p, function(){ var x = get(); return [{ id: 0, x: x[0], y: x[1] }]; }, function(id, x, y){ set(vec(snap(x), snap(y))); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!d) return; e.preventDefault();
+    var x = get(); set(vec(snap(x[0] + d[0]), snap(x[1] + d[1])));
+  });
+}
+var NAMES = [['H, the shear', H], ['S', [2, 1, 1, 2]], ['R, the quarter turn', [0, -1, 1, 0]], ['P, the squash', [1, 0, 0, 0]]];
+
+/* ========== Plate 8.1: two readings of one output ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -5, x1: 12, y0: -5, y1: 12 });
+  var A = H.slice(), X = vec(3, 4), predicted = false, st = $('heroStatus'), ab = all('#plate-8-1 [data-a]');
+  function draw(){
+    var c1 = column(A, 1), c2 = column(A, 2), a = scale(X[0], c1), w = apply(A, X);
+    p.fit(); p.grid({ every: 2 });
+    p.line(0, 0, a[0], a[1], C.res, { w: 1.75, dash: [5, 4] });
+    p.line(a[0], a[1], w[0], w[1], C.res, { w: 1.75, dash: [5, 4] });
+    p.arrow(0, 0, X[0], X[1], C.v, { alpha: 0.9 });
+    p.dot(X[0], X[1], 6, C.v);
+    label(p, 'x', X, C.v, -14, -2);
+    p.arrow(0, 0, w[0], w[1], C.av, { w: 3 });
+    p.dot(w[0], w[1], 4.5, C.av);
+    if (len(w) > 0.5) tipLabel(p, NAMES.filter(function(n){ return same(n[1], A); })[0][0].charAt(0) + 'x', w, C.av);
+    p.arrow(0, 0, c1[0], c1[1], C.res, { w: 3.25 });
+    p.arrow(0, 0, c2[0], c2[1], C.res, { w: 3.25 });
+    tipLabel(p, 'i', c1, C.res); tipLabel(p, 'j', c2, C.res);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var c1 = column(A, 1), c2 = column(A, 2), w = apply(A, X), a = scale(X[0], c1), b = scale(X[1], c2);
+    setMat('heroM', A);
+    $('heroCol').textContent = fmt(X[0]) + ' × ' + pair(c1[0], c1[1]) + ' + ' + f(X[1]) + ' × ' + pair(c2[0], c2[1]) + ' = ' + pair(a[0], a[1]) + ' + ' + pair(b[0], b[1]) + ' = ' + pair(w[0], w[1]);
+    $('heroR1').textContent = predicted ? dotLine(row(A, 1), X) : 'answer the prediction first';
+    $('heroR2').textContent = predicted ? dotLine(row(A, 2), X) : 'answer the prediction first';
+    press(ab, 'data-a', function(v){ return same(nums(v), A); });
+    var name = NAMES.filter(function(n){ return same(n[1], A); })[0][0];
+    var off = w[0] < -5 || w[0] > 12 || w[1] < -5 || w[1] > 12;
+    st.textContent = 'This is ' + name + '. ' + (off ? 'The output ' + pair(w[0], w[1]) + ' is off the plate.' : predicted ? 'Both readings give ' + pair(w[0], w[1]) + '.' : 'The dashed steps follow the recipe along the two columns.');
+  }
+  ab.forEach(function(b){ b.addEventListener('click', function(){ A = nums(b.getAttribute('data-a')); update(); }); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  inputHandle(p, cv, function(){ return X; }, function(x){ X = x; update(); }, -4.5, 6);
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 8.2: four products, two sums ========== */
+(function(){
+  var A = H.slice(), X = vec(3, 4), g = 'col', st = $('prodStatus');
+  var ab = all('#plate-8-2 [data-a]'), xb = all('#plate-8-2 [data-x]'), gb = all('#plate-8-2 [data-g]');
+  var cells = { p11: [0, 0], p12: [0, 1], p21: [1, 0], p22: [1, 1] };
+  var SOFT = ['var(--eig-soft)', 'var(--res-soft)'];
+  function update(){
+    var pr = [[A[0] * X[0], A[1] * X[1]], [A[2] * X[0], A[3] * X[1]]], w = apply(A, X);
+    var c1 = scale(X[0], column(A, 1)), c2 = scale(X[1], column(A, 2));
+    /* each product cell: the multiplication on a small line, the product below it */
+    function cell(id, e, x, v){ var c = $(id).children; c[0].textContent = fmt(e) + ' × ' + f(x); c[2].textContent = fmt(v); }
+    cell('p11', A[0], X[0], pr[0][0]); cell('p12', A[1], X[1], pr[0][1]);
+    cell('p21', A[2], X[0], pr[1][0]); cell('p22', A[3], X[1], pr[1][1]);
+    $('s1').textContent = fmt(w[0]); $('s2').textContent = fmt(w[1]);
+    $('c1').textContent = pair(c1[0], c1[1]); $('c2').textContent = pair(c2[0], c2[1]); $('ct').textContent = pair(w[0], w[1]);
+    Object.keys(cells).forEach(function(id){
+      var rc = cells[id]; $(id).style.background = SOFT[g === 'col' ? rc[1] : rc[0]];
+    });
+    $('c1').style.background = g === 'col' ? SOFT[0] : ''; $('c2').style.background = g === 'col' ? SOFT[1] : '';
+    $('s1').style.background = g === 'row' ? SOFT[0] : ''; $('s2').style.background = g === 'row' ? SOFT[1] : '';
+    $('ct').style.fontWeight = '600';
+    setMat('prodM', A);
+    $('prodCol').textContent = pair(c1[0], c1[1]) + ' + ' + pair(c2[0], c2[1]) + ' = ' + pair(w[0], w[1]);
+    $('prodRow').textContent = '(' + fmt(pr[0][0]) + ' + ' + f(pr[0][1]) + ', ' + fmt(pr[1][0]) + ' + ' + f(pr[1][1]) + ') = ' + pair(w[0], w[1]);
+    st.textContent = g === 'col'
+      ? 'Down the columns: each shaded column of products is one arrow, and the two arrows add to ' + pair(w[0], w[1]) + '.'
+      : 'Across the rows: each shaded row of products adds to one number of the output, ' + pair(w[0], w[1]) + '.';
+    press(ab, 'data-a', function(v){ return same(nums(v), A); });
+    press(xb, 'data-x', function(v){ return same(nums(v), X); });
+    press(gb, 'data-g', function(v){ return v === g; });
+  }
+  ab.forEach(function(b){ b.addEventListener('click', function(){ A = nums(b.getAttribute('data-a')); update(); }); });
+  xb.forEach(function(b){ b.addEventListener('click', function(){ X = nums(b.getAttribute('data-x')); update(); }); });
+  gb.forEach(function(b){ b.addEventListener('click', function(){ g = b.getAttribute('data-g'); update(); }); });
+  update();
+})();
+
+/* ========== Plate 8.3: the bakery order ========== */
+(function(){
+  var cv = $('bakeCv'), p = new P.Plane(cv, { x0: -3, x1: 33, y0: -3, y1: 33 });
+  var B = matrix(vec(3, 1), vec(2, 2)), PRICE = vec(250, 300), n = 4, m = 5;
+  var sn = $('bakeN'), sm = $('bakeM');
+  function money(k){ return String(Math.round(k)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function grid(){
+    var c = p.ctx, k;
+    for (k = 0; k <= 30; k += 5){ p.line(k, -3, k, 33, C.grid, { w: 1 }); p.line(-3, k, 33, k, C.grid, { w: 1 }); }
+    p.line(-3, 0, 33, 0, C.muted, { w: 1.25, alpha: 0.6 }); p.line(0, -3, 0, 33, C.muted, { w: 1.25, alpha: 0.6 });
+    c.save(); c.fillStyle = C.muted; c.font = '10.5px ' + P.MONO;
+    c.textAlign = 'center'; c.textBaseline = 'top';
+    for (k = 10; k <= 30; k += 10) c.fillText(String(k), p.X(k), p.Y(0) + 4);
+    c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (k = 10; k <= 30; k += 10) c.fillText(String(k), p.X(0) - 5, p.Y(k));
+    c.font = '11px ' + P.MONO;
+    c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText('flour, kg', p.W - 6, p.Y(0) - 4);
+    c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText('sugar, kg', p.X(0) + 6, 6);
+    c.restore();
+  }
+  function draw(){
+    var at = vec(0, 0), k, t1 = column(B, 1), t2 = column(B, 2), w = apply(B, vec(n, m));
+    p.fit(); grid();
+    for (k = 0; k < n; k++){ var nx = add(at, t1); p.arrow(at[0], at[1], nx[0], nx[1], C.res, { w: 2.25, head: 9 }); at = nx; }
+    for (k = 0; k < m; k++){ var mx = add(at, t2); p.arrow(at[0], at[1], mx[0], mx[1], C.res, { w: 2.25, head: 9, alpha: 0.7 }); at = mx; }
+    if (n + m > 0){ p.arrow(0, 0, w[0], w[1], C.av, { w: 3.25 }); p.dot(w[0], w[1], 4.5, C.av); }
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var X = vec(n, m), w = apply(B, X), t1 = column(B, 1), t2 = column(B, 2), per = [dot(PRICE, t1), dot(PRICE, t2)];
+    $('bakeNOut').textContent = n; $('bakeMOut').textContent = m;
+    $('bakeCol').textContent = n + ' × (3, 1) + ' + m + ' × (2, 2) = ' + pair(w[0], w[1]) + ' kg';
+    $('bakeR1').textContent = '3 × ' + n + ' + 2 × ' + m + ' = ' + fmt(dot(row(B, 1), X)) + ' kg';
+    $('bakeR2').textContent = '1 × ' + n + ' + 2 × ' + m + ' = ' + fmt(dot(row(B, 2), X)) + ' kg';
+    $('bakeBill').textContent = '250 × ' + w[0] + ' + 300 × ' + w[1] + ' = ' + money(dot(PRICE, w)) + ' rupees';
+    $('bakeTray').textContent = n + ' × ' + money(per[0]) + ' + ' + m + ' × ' + money(per[1]) + ' = ' + money(dot(per, X)) + ' rupees';
+  }
+  sn.addEventListener('input', function(){ n = +sn.value; update(); });
+  sm.addEventListener('input', function(){ m = +sm.value; update(); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 8.4: lines of equal score ========== */
+(function(){
+  var cv = $('lineCv'), p = new P.Plane(cv, { x0: -7, x1: 9, y0: -7, y1: 9 });
+  var A = H.slice(), X = vec(3, 4), st = $('lineStatus'), ab = all('#plate-8-4 [data-a]');
+  /* the lines r · x = k for whole k, and the line through the input drawn bold */
+  function family(r, col, s){
+    var L2 = dot(r, r); if (L2 < EPS) return;
+    var d = vec(-r[1], r[0]), lo = -40, hi = 40, k;
+    for (k = lo; k <= hi; k++){ var o = scale(k / L2, r); p.fullLine(d[0], d[1], col, { ox: o[0], oy: o[1], w: 1.1, alpha: 0.35 }); }
+    var q = scale(s / L2, r);
+    p.fullLine(d[0], d[1], col, { ox: q[0], oy: q[1], w: 2.5, alpha: 0.95 });
+  }
+  function draw(){
+    var r1 = row(A, 1), r2 = row(A, 2), s1 = dot(r1, X), s2 = dot(r2, X);
+    p.fit(); p.grid({ every: 2 });
+    family(r2, C.av, s2); family(r1, C.eig, s1);
+    if (len(r1) > EPS) p.arrow(0, 0, r1[0], r1[1], C.eig, { w: 3 });
+    if (len(r2) > EPS) p.arrow(0, 0, r2[0], r2[1], C.av, { w: 3 });
+    p.arrow(0, 0, X[0], X[1], C.v, { alpha: 0.85 });
+    p.dot(X[0], X[1], 6, C.v);
+    label(p, fmt(s1) + ', ' + fmt(s2), X, C.ink, 0, -18);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var r1 = row(A, 1), r2 = row(A, 2), s1 = dot(r1, X), s2 = dot(r2, X);
+    $('lineR1').textContent = dotLine(r1, X);
+    $('lineR2').textContent = dotLine(r2, X);
+    $('lineOut').textContent = pair(s1, s2);
+    press(ab, 'data-a', function(v){ return same(nums(v), A); });
+    var par = Math.abs(r1[0] * r2[1] - r1[1] * r2[0]) < EPS;
+    st.className = 'status ' + (par ? 'off' : 'on');
+    st.textContent = par
+      ? 'The two rows lie on one line, so the two families are parallel: the second score is always ' + fmt(dot(r1, r2) / dot(r1, r1)) + ' times the first.'
+      : 'The input sits where the green line of score ' + fmt(s1) + ' crosses the grey-blue line of score ' + fmt(s2) + '.';
+  }
+  ab.forEach(function(b){ b.addEventListener('click', function(){ A = nums(b.getAttribute('data-a')); update(); }); });
+  inputHandle(p, cv, function(){ return X; }, function(x){ X = x; update(); }, -6, 8);
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

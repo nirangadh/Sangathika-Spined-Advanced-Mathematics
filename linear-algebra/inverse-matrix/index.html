@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Inverse matrix: how to undo a matrix, visually | Sangathika</title>
+<meta name="description" content="The inverse matrix undoes a matrix: it sends every output back to its input. Run a machine and its undo, and find which machines cannot be undone.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/inverse-matrix/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Inverse matrix: how to undo a matrix, visually">
+<meta property="og:description" content="The inverse matrix undoes a matrix: it sends every output back to its input. Run a machine and its undo, and find which machines cannot be undone.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/inverse-matrix/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-inverse-matrix.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Inverse matrix lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Inverse matrix","description":"The inverse matrix undoes a matrix: it sends every output back to its input. Run a machine and its undo, and find which machines cannot be undone.","url":"https://www.sangathika.com/linear-algebra/inverse-matrix/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"inverse","url":"https://www.sangathika.com/linear-algebra/#term-inverse"},{"@type":"DefinedTerm","name":"invertible","url":"https://www.sangathika.com/linear-algebra/#term-invertible"},{"@type":"DefinedTerm","name":"identity matrix","url":"https://www.sangathika.com/linear-algebra/#term-identity-matrix"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":12,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://www.sangathika.com/assets/cards/linear-algebra-inverse-matrix.png","competencyRequired":[{"@type":"DefinedTerm","name":"matrix multiplication"},{"@type":"DefinedTerm","name":"determinant"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Inverse matrix","item":"https://www.sangathika.com/linear-algebra/inverse-matrix/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 12</p>
+    <h1>Inverse: the inverse matrix</h1>
+    <p class="idea">The <strong>inverse matrix</strong> undoes a matrix: it sends every output back to the input it came from.</p>
+    <p class="lede">Can every machine be run backwards? In the plate, a machine moves lesson 7's letter F. Pick a machine and run it, then run its undo and watch the grid return. Some machines can be undone and some cannot, and lesson 10's determinant decides which.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The shear <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span> slants the F. The squash <span class="vec">P</span> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>0</span></span> flattens it onto the east axis. Which of the two can be undone, so that some machine puts every point back?</p><div class="opts"><button class="opt" type="button">Both: run each one backwards</button><button class="opt" type="button" data-correct><span class="vec">H</span> only</button><button class="opt" type="button"><span class="vec">P</span> only: a squash is simpler than a slant</button><button class="opt" type="button">Neither: a matrix cannot be run backwards</button></div><p class="fb" hidden aria-live="polite"><span class="vec">H</span> slides every point east by its height, so a slide west by its height puts every point back. <span class="vec">P</span> sends (2, 1) and (2, 3) to the same point, (2, 0). A machine sends each input to one place, so no machine can send (2, 0) back to both. Lesson 10's determinant tells the two apart: det <span class="vec">H</span> = 1, and det <span class="vec">P</span> = 0. Now run the undo in the plate, for <span class="vec">H</span> and then for <span class="vec">P</span>.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../matrix-multiplication/">lesson 9, composition</a>: the product <span class="vec">B</span><span class="vec">A</span> runs <span class="vec">A</span> first, then <span class="vec">B</span>, and <span class="vec">I</span> is the machine that does nothing; <a href="../determinant/">lesson 10, the determinant</a>: det <span class="vec">A</span> = 0 when the machine crushes the plane.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every arrow. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-12-1">
+    <p class="plate-title"><b>Plate 12.1</b> · Run A then A⁻¹</p>
+    <canvas id="heroCv" class="plane" aria-label="A square grid with the letter F at the origin, drawn as a dashed crimson outline. A grey-blue copy of the F and a faint grey-blue grid show where the machine has taken them so far. Slate arrows show where i and j have gone. The slider runs the machine, then its undo."></canvas>
+    <div class="row" role="group" aria-label="Choose a machine">
+      <button class="tog" type="button" data-a="1,1,0,1" aria-pressed="true"><span class="vec">H</span>, the shear</button>
+      <button class="tog" type="button" data-a="2,1,1,2" aria-pressed="false"><span class="vec">S</span></button>
+      <button class="tog" type="button" data-a="0,-1,1,0" aria-pressed="false"><span class="vec">R</span>, the turn</button>
+      <button class="tog" type="button" data-a="3,-1,4,1" aria-pressed="false">Columns <span class="vec">v</span> and <span class="vec">w</span></button>
+      <button class="tog" type="button" data-a="1,0,0,0" aria-pressed="false"><span class="vec">P</span>, the squash</button>
+    </div>
+    <div class="ctl">
+      <label for="heroT">Run the machine, then its undo: <output id="heroTOut">start</output></label>
+      <div class="row" style="flex-wrap:nowrap">
+        <button class="btn" id="heroPlay" type="button">Play</button>
+        <input type="range" id="heroT" min="0" max="2" step="0.01" value="0" aria-label="How far the machine and its undo have run">
+      </div>
+    </div>
+    <dl class="ro">
+      <dt>The machine <span class="vec">A</span></dt><dd><span class="mat" id="heroM"><span></span><span></span><span></span><span></span></span></dd>
+      <dt>det <span class="vec">A</span></dt><dd id="heroDet"></dd>
+      <dt>The undo, <span class="vec">A</span>⁻¹</dt><dd id="heroInv"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 12.1: pick a machine, then press Play or drag the slider. The first half runs the machine; the second half runs its undo. The dashed crimson F is where the letter starts.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</a></li><li><span title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</span></li><li class="built current"><a href="../inverse-matrix/" title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse" aria-current="page">12</a></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li><span title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</span></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li><span title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</span></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 10 and 9</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>What does det = 0 do to the grid?</p><div class="opts"><button class="opt" type="button">It turns the grid a quarter turn</button><button class="opt" type="button" data-correct>It crushes the whole plane onto a line, or onto the origin</button><button class="opt" type="button">Nothing: the grid stays where it is</button></div><p class="fb" hidden aria-live="polite">The determinant is how much a machine stretches area, and 0 means every square lands on a flat parallelogram: the plane lands on a line, or on the origin, as <a href="../determinant/#l2">Layer 2 of lesson 10, the determinant</a> showed. This lesson asks whether a crushed plane can ever be spread out again.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Lesson 9 ran the quarter turn <span class="vec">R</span> again and again. After how many runs was the letter F back where it started?</p><div class="opts"><button class="opt" type="button">2</button><button class="opt" type="button" data-correct>4</button><button class="opt" type="button">Never: each run moves it further</button></div><p class="fb" hidden aria-live="polite">Four quarter turns make a full turn, so <span class="vec">R</span>⁴ = <span class="vec">I</span>, the machine that does nothing, as in <a href="../matrix-multiplication/#l5">Layer 5 of lesson 9, composition</a>. Two runs give the half turn. So three more quarter turns put back whatever one quarter turn moved. This lesson looks for that undo in a single machine.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Undoing a machine</a></li>
+    <li><a href="#l2"><span>2</span>The formula, and when it exists</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: the bakery backwards</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: why the formula works</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: almost crushed</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Undoing a machine, and when it cannot be done</h2>
+  </div>
+  <div class="prose">
+    <p>To undo a machine <span class="vec">A</span> is to find a machine <span class="vec">B</span> that puts every point back: run <span class="vec">A</span>, then <span class="vec">B</span>, and nothing has moved. In lesson 9's language, <span class="vec">B</span><span class="vec">A</span> = <span class="vec">I</span>, where <span class="vec">I</span> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>1</span></span> does nothing. Books call <span class="vec">I</span> the <a href="../#term-identity-matrix">identity matrix</a>. The undo is the <a href="../#term-inverse">inverse matrix</a> of <span class="vec">A</span>, written <span class="vec">A</span>⁻¹ and read "<span class="vec">A</span> inverse". A matrix that has an inverse is called <a href="../#term-invertible">invertible</a>; a matrix with none is called singular.</p>
+    <p>The shear <span class="vec">H</span> sends (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span> + <span class="m">y</span>, <span class="m">y</span>): every point slides east by its height. To undo it, slide every point west by its height, (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span> − <span class="m">y</span>, <span class="m">y</span>). That machine sends <span class="vec">i</span> to (1, 0) and <span class="vec">j</span> to (−1, 1), so <span class="vec">H</span>⁻¹ = <span class="mat"><span>1</span><span>−1</span><span>0</span><span>1</span></span>. Run <span class="vec">H</span>, then <span class="vec">H</span>⁻¹, and the F of Plate 12.1 is back where it began.</p>
+    <p>The squash <span class="vec">P</span> sends (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span>, 0). It sends (2, 1) and (2, 3) to the same point, (2, 0), and with them every point of the upright line through (2, 0). Whatever machine runs after <span class="vec">P</span> sends (2, 0) to one place. It cannot send it back to (2, 1) and to (2, 3) at once. Lesson 7's tests give a second reason: <span class="vec">P</span> sends <span class="vec">j</span> to the origin, and every machine keeps the origin where it is. Once <span class="vec">j</span> has landed on (0, 0), no machine can bring it back to (0, 1).</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 12.2, can you choose a machine <span class="vec">B</span> that lifts the flattened F off its line, so that it has some area again?</summary>
+    <p>No. Drag the columns of <span class="vec">B</span> anywhere: the green F is always a flat stick. <span class="vec">B</span><span class="vec">P</span> sends <span class="vec">j</span> to <span class="vec">B</span>(0, 0) = (0, 0), so its second column is always zero, and its two columns always lie on one line.</p>
+  </details>
+  <div class="plate" id="plate-12-2">
+    <p class="plate-title"><b>Plate 12.2</b> · Try to undo P</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="tryCv" class="plane drag" tabindex="0" aria-label="A square grid. The letter F at the origin is drawn as a dashed crimson outline, and the squash P has flattened it onto the east axis as a grey-blue stick. A green stick shows where a second machine B then sends the flattened F. Two crimson dots at 2, 1 and 2, 3 both drop to the grey-blue dot at 2, 0. Two slate arrows from the origin show where B sends i and j; their tips can be dragged."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Drag the tips of the slate arrows to choose where <span class="vec">B</span> sends <span class="vec">i</span> and <span class="vec">j</span>, or pick a machine. <span class="vec">P</span> runs first, then <span class="vec">B</span>. Try to bring the F back.</p>
+        <p class="small" style="margin:0">Keyboard: the arrow keys move where <span class="vec">i</span> lands; hold Shift to move where <span class="vec">j</span> lands.</p>
+        <div class="row" role="group" aria-label="Choose the second machine B">
+          <button class="tog" type="button" data-b="1,0,0,1" aria-pressed="false">Doing nothing, <span class="vec">I</span></button>
+          <button class="tog" type="button" data-b="1,0,0,2" aria-pressed="true">Stretch north by 2</button>
+          <button class="tog" type="button" data-b="2,1,1,2" aria-pressed="false"><span class="vec">S</span></button>
+          <button class="tog" type="button" data-b="1,0,1,1" aria-pressed="false">Slant north</button>
+        </div>
+        <dl class="ro">
+          <dt><span class="vec">B</span></dt><dd><span class="mat" id="tryB"><span></span><span></span><span></span><span></span></span></dd>
+          <dt><span class="vec">B</span><span class="vec">P</span>, <span class="vec">P</span> first</dt><dd><span class="mat" id="tryBP"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>(2, 1) and (2, 3) end at</dt><dd id="tryEnd"></dd>
+        </dl>
+        <p class="status" id="tryStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Lost a little, or lost a whole line</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A shop</p>
+        <h3>Rounding a bill</h3>
+        <p>A shop rounds every bill to the nearest 100 rupees. Bills of 1,180 and 1,240 rupees both become 1,200. Told only "1,200", nobody can say which bill it was.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A machine</p>
+        <h3>The squash <span class="vec">P</span></h3>
+        <p>(2, 1) and (2, 3) both land on (2, 0). Told only (2, 0), nobody can say which point it was: it could be (2, <span class="m">y</span>) for any <span class="m">y</span> at all.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>So a machine cannot be undone when two inputs share one output. The comparison breaks in one place. Rounding loses only a little: the bill was within 50 rupees of 1,200. A machine never loses only a little. If it sends two inputs to one output, it sends their difference to the origin, by lesson 7's rule that sums go to sums. Then it sends every multiple of that difference to the origin too. For <span class="vec">P</span>, the difference of (2, 3) and (2, 1) is (0, 2), and the whole north axis lands on (0, 0). A machine loses a whole line, or nothing.</p>
+      <p>Lesson 10 named the machines that lose a line: their determinant is 0, and the plane lands on a line or on the origin. So a machine with det <span class="vec">A</span> = 0 has no inverse. Layer 2 shows that every other machine has one.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>The machine <span class="mat"><span>1</span><span>2</span><span>2</span><span>4</span></span> sends (2, 0) and (0, 1) to the same point, (2, 4). Can any machine undo it?</p><div class="opts"><button class="opt" type="button">Yes: run the same machine backwards</button><button class="opt" type="button">Yes, if the undo stretches enough to spread the plane out again</button><button class="opt" type="button" data-correct>No: (2, 4) would have to go back to two places at once</button></div><p class="fb" hidden aria-live="polite">Any machine sends (2, 4) to one place, so it cannot return both (2, 0) and (0, 1). The determinant agrees: 1 × 4 − 2 × 2 = 0, so the columns (1, 2) and (2, 4) lie on one line and the plane is crushed onto it. No stretch helps: a stretch of a line is still a line.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p><span class="vec">R</span> turns every arrow a quarter turn anticlockwise. Which machine undoes it?</p><div class="opts"><button class="opt" type="button"><span class="vec">R</span> again: run it a second time</button><button class="opt" type="button" data-correct>The quarter turn clockwise, <span class="mat"><span>0</span><span>1</span><span>−1</span><span>0</span></span></button><button class="opt" type="button">The mirror <span class="vec">M</span> = <span class="mat"><span>−1</span><span>0</span><span>0</span><span>1</span></span></button></div><p class="fb" hidden aria-live="polite">To undo a turn, turn back. The quarter turn clockwise sends <span class="vec">i</span> to (0, −1) and <span class="vec">j</span> to (1, 0), and it is <span class="vec">R</span>³ from the warm-up. Running <span class="vec">R</span> again gives <span class="vec">R</span>², the half turn, not <span class="vec">I</span>. Undoing means doing the same again only for a few machines, such as a mirror, which is its own undo; <span class="vec">M</span> flips the plane and does not undo a turn. Notice that <span class="vec">R</span>⁻¹ has the rows of <span class="vec">R</span> as its columns: lesson 17 says why that holds for every turn.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The inverse of a 2 × 2 matrix, and when it exists</h2>
+  </div>
+  <div class="prose">
+    <p>The inverse matrix of <span class="vec">A</span> is the matrix <span class="vec">A</span>⁻¹ with <span class="vec">A</span>⁻¹<span class="vec">A</span> = <span class="vec">I</span>: run <span class="vec">A</span>, then <span class="vec">A</span>⁻¹, and every point is back. It exists exactly when det <span class="vec">A</span> is not 0. For the matrix with rows (<span class="m">a</span>, <span class="m">b</span>) and (<span class="m">c</span>, <span class="m">d</span>),</p>
+  </div>
+  <div class="eq big" aria-label="The inverse of the matrix a, b, c, d equals 1 over a d minus b c, times the matrix d, minus b, minus c, a.">
+    <span style="white-space:nowrap"><span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span>⁻¹</span> &nbsp;=&nbsp; <span style="white-space:nowrap">(1 ÷ (<span class="m">ad</span> − <span class="m">bc</span>)) <span class="mat"><span class="m">d</span><span>−<span class="m">b</span></span><span>−<span class="m">c</span></span><span class="m">a</span></span></span>
+  </div>
+  <div class="prose">
+    <p>In words: swap the two numbers on the diagonal from top left to bottom right, change the signs of the other two, and divide every entry by the determinant. Layer 4 shows why this works. The division is where a crushed machine fails: when det <span class="vec">A</span> = 0 there is nothing to divide by, and Layer 1 showed that no undo exists at all.</p>
+    <p>Check it on <span class="vec">H</span>: det <span class="vec">H</span> = 1, so <span class="vec">H</span>⁻¹ = <span class="mat"><span>1</span><span>−1</span><span>0</span><span>1</span></span>, the slide west of Layer 1. Check it on <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span>: det <span class="vec">S</span> = 3, so <span class="vec">S</span>⁻¹ = <span class="mat"><span>2/3</span><span>−1/3</span><span>−1/3</span><span>2/3</span></span>. <span class="vec">S</span> sends <span class="vec">i</span> to (2, 1), and <span class="vec">S</span>⁻¹ sends (2, 1) to (4/3 − 1/3, −2/3 + 2/3) = (1, 0): back to <span class="vec">i</span>.</p>
+    <p><strong>Not one over each entry.</strong> A matrix is not a number, and dividing 1 by each entry does not undo it. The determinant is the one number that the swapped matrix is divided by. Because every area is multiplied by det <span class="vec">A</span> on the way out, it must be divided by det <span class="vec">A</span> on the way back.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: <span class="vec">S</span> sends (1, 1) to (3, 3). Where does <span class="vec">S</span>⁻¹ send (3, 3)?</summary>
+    <p>Back to (1, 1): that is what undoing means. By the formula, <span class="vec">S</span>⁻¹(3, 3) = (2 − 1, −1 + 2) = (1, 1). Press <span class="vec">S</span> in Plate 12.1 and run it to the end: the corner of every grid square returns the same way.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>inverse</code>: the formula above, and <code>null</code> when the determinant is 0, because a crushed plane cannot be uncrushed.</p>
+<pre><code>var S = matrix(vec(2, 1), vec(1, 2));
+inverse(matrix(vec(1, 0), vec(1, 1)))   // [1, -1, 0, 1]: the slide west undoes H
+inverse(S)                              // [0.667, -0.333, -0.333, 0.667], to 3 places: 2/3, -1/3, -1/3, 2/3
+compose(inverse(S), S)                  // [1, 0, 0, 1], to rounding: the undo after S does nothing
+inverse(matrix(vec(1, 0), vec(0, 0)))   // null: det P = 0, and nothing undoes P</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Which matrix undoes <span class="mat"><span>4</span><span>3</span><span>1</span><span>1</span></span>?</p><div class="opts"><button class="opt" type="button"><span class="mat"><span>1/4</span><span>1/3</span><span>1</span><span>1</span></span>: one over each entry</button><button class="opt" type="button" data-correct><span class="mat"><span>1</span><span>−3</span><span>−1</span><span>4</span></span></button><button class="opt" type="button"><span class="mat"><span>1</span><span>3</span><span>1</span><span>4</span></span>: swap the diagonal</button></div><p class="fb" hidden aria-live="polite">The determinant is 4 × 1 − 3 × 1 = 1. Swap 4 and 1, change the signs of 3 and 1, and divide by 1: <span class="mat"><span>1</span><span>−3</span><span>−1</span><span>4</span></span>. Check: it sends the first column, (4, 1), to (4 − 3, −4 + 4) = (1, 0). One over each entry sends (4, 1) to (1 + 1/3, 4 + 1) = (4/3, 5), not (1, 0). Swapping without changing the signs gives a product of <span class="mat"><span>7</span><span>6</span><span>8</span><span>7</span></span>, not <span class="vec">I</span>.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A machine <span class="vec">A</span> has det <span class="vec">A</span> = 4. By what number does its inverse multiply area?</p><div class="opts"><button class="opt" type="button">4: the undo is the same size of machine</button><button class="opt" type="button">−4: the undo reverses the sign</button><button class="opt" type="button" data-correct>1/4</button></div><p class="fb" hidden aria-live="polite"><span class="vec">A</span> multiplies every area by 4. To put every shape back, its area must come back to what it was, so the undo multiplies every area by 1/4. A negative determinant would mean a flip, and the undo of a machine that keeps the turning order keeps it too. In numbers: det <span class="vec">A</span> × det <span class="vec">A</span>⁻¹ = det <span class="vec">I</span> = 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: the bakery worked backwards and pairs of letters hidden by a machine, why the formula works in both orders, and what happens to the inverse as a machine comes close to crushing the plane. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Inverses at work: the bakery backwards, and secret pairs</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find an order from a shopping list, and hide two letters in two numbers.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>The bakery, backwards.</strong> Lesson 8's bakery turned an order into a shopping list with the table <span class="vec">T</span> = <span class="mat"><span>3</span><span>2</span><span>1</span><span>2</span></span>: a tray of buns needs 3 kg of flour and 1 kg of sugar, a tray of cake 2 kg of each, and the order (4, 5) needs (22, 14). At the end of the day the baker knows only what left the store: 22 kg of flour and 14 kg of sugar. Which order was baked?</p>
+    <p>det <span class="vec">T</span> = 3 × 2 − 2 × 1 = 4, so <span class="vec">T</span>⁻¹ = (1 ÷ 4) <span class="mat"><span>2</span><span>−2</span><span>−1</span><span>3</span></span>. Then <span class="vec">T</span>⁻¹(22, 14) = (1 ÷ 4)(44 − 28, −22 + 42) = (1 ÷ 4)(16, 20) = (4, 5): 4 trays of buns and 5 of cake. The inverse turns a shopping list back into an order.</p>
+    <p><strong>Secret pairs.</strong> Number the letters A = 0, B = 1, and so on up to Z = 25. A machine can hide a pair of letters in a pair of numbers. With <span class="vec">K</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>1</span></span>, the word OK, the pair (14, 10), is sent as <span class="vec">K</span>(14, 10) = (38, 24). det <span class="vec">K</span> = 2 − 1 = 1, so <span class="vec">K</span>⁻¹ = <span class="mat"><span>1</span><span>−1</span><span>−1</span><span>2</span></span>, with no fractions: whoever knows <span class="vec">K</span> can undo every pair, and (38, 24) goes back to (38 − 24, −38 + 48) = (14, 10).</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the next pair to arrive is (22, 15). Which two letters were sent?</summary>
+    <p>HI. <span class="vec">K</span>⁻¹(22, 15) = (22 − 15, −22 + 30) = (7, 8), and 7 is H, 8 is I. Check forwards: <span class="vec">K</span>(7, 8) = (14 + 8, 7 + 8) = (22, 15).</p>
+  </details>
+  <div class="prose">
+    <p>Two things keep this from being a real cipher. The numbers sent grow past 25, so they are no longer letters, and they give clues about the letters. Arithmetic that wraps round at 26, as a clock wraps round at 12, keeps every number a letter. The Modular arithmetic leaf teaches that arithmetic, and the Hill cipher, a fruit of this leaf, puts it to work. The Canopy challenge below takes the first step.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Another day, 16 kg of flour and 8 kg of sugar left the bakery's store. Which order was baked, as (trays of buns, trays of cake)?</p><div class="opts"><button class="opt" type="button">(64, 32): run the table on the list</button><button class="opt" type="button" data-correct>(4, 2)</button><button class="opt" type="button">(2, 4)</button></div><p class="fb" hidden aria-live="polite"><span class="vec">T</span>⁻¹(16, 8) = (1 ÷ 4)(32 − 16, −16 + 24) = (1 ÷ 4)(16, 8) = (4, 2). Check forwards: 4 trays of buns and 2 of cake need 3 × 4 + 2 × 2 = 16 kg of flour and 4 + 2 × 2 = 8 kg of sugar. Running the table again on the list turns kilograms into nonsense; working backwards needs the inverse. (2, 4) would need 14 kg of flour.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Why the formula works, in both orders</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Swap and change signs to get det A times I, divide, and undo from either side.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>Swap, change signs, divide.</strong> Call <span class="vec">N</span> the matrix <span class="mat"><span class="m">d</span><span>−<span class="m">b</span></span><span>−<span class="m">c</span></span><span class="m">a</span></span>. Multiply <span class="vec">N</span> by <span class="vec">A</span> as lesson 9 did, each entry a row of <span class="vec">N</span> dotted with a column of <span class="vec">A</span>:</p>
+      <div class="eq" aria-label="N A equals the matrix d a minus b c, d b minus b d, minus c a plus a c, minus c b plus a d, which equals a d minus b c times I."><span style="white-space:nowrap"><span class="vec">N</span><span class="vec">A</span> = <span class="mat"><span><span class="m">da</span> − <span class="m">bc</span></span><span><span class="m">db</span> − <span class="m">bd</span></span><span>−<span class="m">ca</span> + <span class="m">ac</span></span><span>−<span class="m">cb</span> + <span class="m">ad</span></span></span></span> &nbsp;=&nbsp; <span style="white-space:nowrap">(<span class="m">ad</span> − <span class="m">bc</span>) <span class="vec">I</span></span></div>
+      <p>The zeros are no accident. Row 1 of <span class="vec">N</span>, (<span class="m">d</span>, −<span class="m">b</span>), is at right angles to the second column of <span class="vec">A</span>, (<span class="m">b</span>, <span class="m">d</span>): their dot product is <span class="m">db</span> − <span class="m">bd</span> = 0, as in lesson 6. So <span class="vec">N</span><span class="vec">A</span> is det <span class="vec">A</span> times <span class="vec">I</span>. It brings every point back to its own line through the origin, but det <span class="vec">A</span> times as far out. Dividing by det <span class="vec">A</span> finishes the job.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Both orders.</strong> Multiply the other way round: <span class="vec">A</span><span class="vec">N</span> = <span class="mat"><span><span class="m">ad</span> − <span class="m">bc</span></span><span>−<span class="m">ab</span> + <span class="m">ba</span></span><span><span class="m">cd</span> − <span class="m">dc</span></span><span>−<span class="m">cb</span> + <span class="m">da</span></span></span> = (<span class="m">ad</span> − <span class="m">bc</span>) <span class="vec">I</span> as well. So <span class="vec">A</span><span class="vec">A</span>⁻¹ = <span class="vec">I</span> too: the undo can run first, and <span class="vec">A</span> then undoes the undo. Lesson 9 found that order usually matters, so this is worth saying: a machine and its inverse swap.</p>
+    </div></li>
+    <li><div>
+      <p><strong>A question asked backwards, in one step.</strong> Lesson 8's Seed asked which input <span class="vec">H</span> sends to (5, 2), and found it row by row. The inverse answers at once: <span class="vec">H</span>⁻¹(5, 2) = (5 − 2, 2) = (3, 2). In general, if <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> and <span class="vec">A</span> has an inverse, then <span class="vec">x</span> = <span class="vec">A</span>⁻¹<span class="vec">b</span>. Lesson 11, systems Ax = b, asks the same question of every machine, including the ones with no inverse.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: in Plate 12.3, pick the mirror <span class="vec">M</span>, with det <span class="vec">M</span> = −1. After step 2, before the division, where is the F?</summary>
+    <p>Turned half way round, upside down at the origin. <span class="vec">N</span><span class="vec">M</span> = −1 × <span class="vec">I</span>, which sends every point to the other side of the origin. Dividing by −1 turns it back.</p>
+  </details>
+  <div class="plate" id="plate-12-3">
+    <p class="plate-title"><b>Plate 12.3</b> · Swap, change signs, divide</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="stepCv" class="plane" aria-label="A square grid with a small letter F at the origin, drawn as a dashed crimson outline. A faint grey-blue F shows where the machine A sends it. A green F shows where the swapped and sign-changed matrix then takes it, and after the division it sits exactly on the dashed crimson outline."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a machine, then go through the three steps. <span class="vec">N</span> is <span class="vec">A</span> with its diagonal swapped and the other two signs changed. Step 2 brings the F back to its own lines, det <span class="vec">A</span> times too big; step 3 divides, and <span class="vec">N</span> ÷ det <span class="vec">A</span> is <span class="vec">A</span>⁻¹.</p>
+        <div class="row" role="group" aria-label="Choose a machine">
+          <span class="small">Machine:</span>
+          <button class="tog" type="button" data-m="2,1,1,2" aria-pressed="true"><span class="vec">S</span></button>
+          <button class="tog" type="button" data-m="1,1,0,1" aria-pressed="false"><span class="vec">H</span></button>
+          <button class="tog" type="button" data-m="1,-1,1,1" aria-pressed="false">Turn and stretch</button>
+          <button class="tog" type="button" data-m="-1,0,0,1" aria-pressed="false"><span class="vec">M</span>, the mirror</button>
+          <button class="tog" type="button" data-m="1,0,0,0" aria-pressed="false"><span class="vec">P</span></button>
+        </div>
+        <div class="row" role="group" aria-label="Choose a step">
+          <span class="small">Step:</span>
+          <button class="tog" type="button" data-step="1" aria-pressed="false">1. Run <span class="vec">A</span></button>
+          <button class="tog" type="button" data-step="2" aria-pressed="false">2. Run <span class="vec">N</span></button>
+          <button class="tog" type="button" data-step="3" aria-pressed="true">3. Divide by det <span class="vec">A</span></button>
+        </div>
+        <dl class="ro">
+          <dt><span class="vec">A</span></dt><dd><span class="mat" id="stepA"><span></span><span></span><span></span><span></span></span></dd>
+          <dt><span class="vec">N</span></dt><dd><span class="mat" id="stepN"><span></span><span></span><span></span><span></span></span></dd>
+          <dt><span class="vec">N</span><span class="vec">A</span></dt><dd><span class="mat" id="stepNA"><span></span><span></span><span></span><span></span></span></dd>
+          <dt><span class="vec">N</span> ÷ det <span class="vec">A</span></dt><dd id="stepInv"></dd>
+        </dl>
+        <p class="status" id="stepStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="worked">
+    <p class="plate-title"><b>Worked example</b> · columns <span class="vec">v</span> and <span class="vec">w</span></p>
+    <p>Take <span class="vec">A</span> with columns <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1): <span class="vec">A</span> = <span class="mat"><span>3</span><span>−1</span><span>4</span><span>1</span></span>. Its determinant is 3 × 1 − (−1) × 4 = 7, the number lesson 3 found that every recipe of <span class="vec">v</span> and <span class="vec">w</span> divides by. So <span class="vec">A</span>⁻¹ = (1 ÷ 7) <span class="mat"><span>1</span><span>1</span><span>−4</span><span>3</span></span>.</p>
+    <p><span class="vec">A</span>⁻¹(2, 5) = (1 ÷ 7)(2 + 5, −8 + 15) = (1, 1): lesson 4's one recipe, (2, 5) = <span class="vec">v</span> + <span class="vec">w</span>. <span class="vec">A</span>⁻¹(5, 2) = (1 ÷ 7)(5 + 2, −20 + 6) = (1, −2): lesson 5's coordinates of (5, 2) in the basis <span class="vec">v</span>, <span class="vec">w</span>.</p>
+    <p><span class="check">Check:</span> <span class="vec">A</span>(1, −2) = 1 × (3, 4) − 2 × (−1, 1) = (5, 2).</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Run <span class="vec">A</span>⁻¹ first, then <span class="vec">A</span>. What does the pair do?</p><div class="opts"><button class="opt" type="button">Nothing useful: an undo only works after the machine it undoes</button><button class="opt" type="button" data-correct>Nothing at all: <span class="vec">A</span><span class="vec">A</span>⁻¹ = <span class="vec">I</span></button><button class="opt" type="button">It runs <span class="vec">A</span> twice</button></div><p class="fb" hidden aria-live="polite"><span class="vec">A</span><span class="vec">N</span> is det <span class="vec">A</span> times <span class="vec">I</span>, just as <span class="vec">N</span><span class="vec">A</span> is, so <span class="vec">A</span><span class="vec">A</span>⁻¹ = <span class="vec">A</span>⁻¹<span class="vec">A</span> = <span class="vec">I</span>. A machine and its inverse undo each other from either side. Try it with <span class="vec">H</span>: slide west by the height, then east by the height, and every point is back.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">The undo reads the grid, until the grid is almost crushed</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">The inverse gives each point's recipe in the grid of the columns, and grows without limit as the columns close up.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>The worked example found that <span class="vec">A</span>⁻¹ gives coordinates. <span class="vec">A</span> sends the recipe (<span class="m">x</span><sub>1</sub>, <span class="m">x</span><sub>2</sub>) to <span class="m">x</span><sub>1</sub> copies of its first column plus <span class="m">x</span><sub>2</sub> copies of its second, as lesson 7 showed. So <span class="vec">A</span>⁻¹ takes a point <span class="vec">y</span> back to its recipe in the grid of <span class="vec">A</span>'s columns: lesson 5's coordinates. Plate 12.4 draws that grid, the point and its recipe.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 12.4, press Nearly on one line, or drag <span class="vec">j</span> close to the line of <span class="vec">i</span>. What happens to the entries of <span class="vec">A</span>⁻¹?</summary>
+    <p>They grow without limit. With columns (2, 1) and (2, 1.2), det <span class="vec">A</span> = 2 × 1.2 − 2 × 1 = 0.4 and <span class="vec">A</span>⁻¹ = <span class="mat"><span>3</span><span>−5</span><span>−2.5</span><span>5</span></span>. The grid squares are thin slivers, and a small move of the point changes its recipe a lot. When the columns meet on one line, the grid has collapsed and there is no inverse at all.</p>
+  </details>
+  <div class="plate" id="plate-12-4">
+    <p class="plate-title"><b>Plate 12.4</b> · Undo reads the grid</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="gridCv" class="plane drag" tabindex="0" aria-label="A square grid. A faint grey-blue grid is drawn from the two slate columns of A. A crimson point y can be dragged, and dashed slate steps along the two columns show its recipe, which is A inverse times y. The tips of the columns can be dragged too."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Drag the crimson point, or the tips of the slate columns, or pick a pair. The dashed steps are the recipe that lands on the point: <span class="vec">A</span>⁻¹ times the point.</p>
+        <p class="small" style="margin:0">Keyboard: the arrow keys move the point; hold Shift to move where <span class="vec">j</span> lands.</p>
+        <div class="row" role="group" aria-label="Choose the columns">
+          <button class="tog" type="button" data-g="3,-1,4,1,5,2" aria-pressed="true">Columns <span class="vec">v</span> and <span class="vec">w</span></button>
+          <button class="tog" type="button" data-g="2,1,1,2,3,3" aria-pressed="false"><span class="vec">S</span></button>
+          <button class="tog" type="button" data-g="2,2,1,1.2,2,1" aria-pressed="false">Nearly on one line</button>
+          <button class="tog" type="button" data-g="2,4,1,2,2,1" aria-pressed="false">On one line</button>
+        </div>
+        <dl class="ro">
+          <dt>det <span class="vec">A</span></dt><dd id="gridDet"></dd>
+          <dt><span class="vec">A</span>⁻¹</dt><dd id="gridInv"></dd>
+          <dt>The point <span class="vec">y</span></dt><dd id="gridY"></dd>
+          <dt>Its recipe, <span class="vec">A</span>⁻¹<span class="vec">y</span></dt><dd id="gridX"></dd>
+        </dl>
+        <p class="status" id="gridStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Nearly crushed is nearly impossible to undo. In the slivered grid, the point (2, 1) has the recipe (1, 0), and the point (2, 1.2), a step of 0.2 away, has the recipe (0, 1). Numbers measured in the world are never exact, so a machine whose determinant is close to 0 is hard to undo in practice, even though its inverse exists.</p>
+    <p>At det <span class="vec">A</span> = 0 the slivers have closed: the grid is one line, most points have no recipe at all, and each point on the line has endlessly many. That is the crushed plane from lesson 10, seen from the other side.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The inverse matrix undoes a matrix: <span class="vec">A</span>⁻¹<span class="vec">A</span> = <span class="vec">A</span><span class="vec">A</span>⁻¹ = <span class="vec">I</span>. Swap the diagonal, change the other two signs and divide by <span class="m">ad</span> − <span class="m">bc</span>; it exists exactly when the determinant is not 0, and it reads each point's recipe in the grid of the columns.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-12-1" data-level="seed" data-mode="ordered" data-answer="0.12, 0.16, -0.16, 0.12">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Undo a turn and a stretch</h3></div>
+  <p class="needs">Needs: this lesson (an undo puts every point back), and lesson 9 (the machine below, from its Seed).</p>
+  <p>Lesson 9's Seed found the machine <span class="vec">A</span> = <span class="mat"><span>3</span><span>−4</span><span>4</span><span>3</span></span>. It turns every arrow 53.13° anticlockwise and makes it 5 times as long: it sends <span class="vec">i</span> to (3, 4), the 3-4-5 triangle. Without the formula, find <span class="vec">A</span>⁻¹ from what <span class="vec">A</span> does to the picture. Enter its four entries row by row, as decimals.</p>
+  <form class="commit"><label><span>Top left, top right, bottom left, bottom right</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>To undo a turn followed by a stretch, undo both: turn back by 53.13°, and shrink every length 5 times.</p></details><details class="hint"><summary>Hint 2</summary><p>Turning back by 53.13° sends <span class="vec">i</span> to (0.6, −0.8), because it sends (3, 4) to (5, 0). Where does it send <span class="vec">j</span>?</p></details><details class="hint"><summary>Hint 3</summary><p>The turn back sends <span class="vec">j</span> to (0.8, 0.6). Now shrink both by 5. The results are the columns of <span class="vec">A</span>⁻¹.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The undo turns back by 53.13° and divides every length by 5. The turn back sends <span class="vec">i</span> to (0.6, −0.8) and <span class="vec">j</span> to (0.8, 0.6); shrinking by 5 gives (0.12, −0.16) and (0.16, 0.12). These are the columns, so <span class="vec">A</span>⁻¹ = <span class="mat"><span>0.12</span><span>0.16</span><span>−0.16</span><span>0.12</span></span>: row by row, <strong>0.12, 0.16, −0.16, 0.12</strong>.</p><p>The formula agrees: det <span class="vec">A</span> = 9 + 16 = 25, and (1 ÷ 25) <span class="mat"><span>3</span><span>4</span><span>−4</span><span>3</span></span> is the same matrix. Its determinant is 0.0144 + 0.0256 = 0.04 = 1/25, as Check 4 expects. Notice that the turn back, <span class="mat"><span>0.6</span><span>0.8</span><span>−0.8</span><span>0.6</span></span>, has the rows of the turn as its columns: lesson 17 shows that this holds for every turn.</p></details>
+</article>
+<article class="challenge" id="challenge-12-2" data-level="branch" data-mode="ordered" data-answer="0, 1, -1, 1">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Undo two machines</h3></div>
+  <p class="needs">Needs: this lesson (inverses, and <span class="vec">H</span>⁻¹ from Layer 1), Check 2 (<span class="vec">R</span>⁻¹, the quarter turn clockwise), and lesson 9 (a product runs right to left).</p>
+  <p>Lesson 9 found <span class="vec">H</span><span class="vec">R</span> = <span class="mat"><span>1</span><span>−1</span><span>1</span><span>0</span></span>: the quarter turn <span class="vec">R</span> first, then the shear <span class="vec">H</span>. Using only <span class="vec">H</span>⁻¹ = <span class="mat"><span>1</span><span>−1</span><span>0</span><span>1</span></span> and <span class="vec">R</span>⁻¹ = <span class="mat"><span>0</span><span>1</span><span>−1</span><span>0</span></span>, and no formula, build (<span class="vec">H</span><span class="vec">R</span>)⁻¹. Enter its four entries row by row.</p>
+  <form class="commit"><label><span>Top left, top right, bottom left, bottom right</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p><span class="vec">H</span><span class="vec">R</span> runs <span class="vec">R</span> first and <span class="vec">H</span> last. To undo it, which of the two must you undo first?</p></details><details class="hint"><summary>Hint 2</summary><p>Undo <span class="vec">H</span> first, then <span class="vec">R</span>: run <span class="vec">H</span>⁻¹, then <span class="vec">R</span>⁻¹. Written as a product, with the first machine on the right, that is <span class="vec">R</span>⁻¹<span class="vec">H</span>⁻¹.</p></details><details class="hint"><summary>Hint 3</summary><p>Build <span class="vec">R</span>⁻¹<span class="vec">H</span>⁻¹ column by column, as in lesson 9: its columns are where <span class="vec">R</span>⁻¹ sends (1, 0) and (−1, 1).</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>To take off socks and then shoes, take off the shoes first: the last step on is the first step off. So (<span class="vec">H</span><span class="vec">R</span>)⁻¹ = <span class="vec">R</span>⁻¹<span class="vec">H</span>⁻¹, which runs <span class="vec">H</span>⁻¹ first. Its columns are where <span class="vec">R</span>⁻¹ sends the columns of <span class="vec">H</span>⁻¹: (1, 0) goes to (0, −1), and (−1, 1) goes to (1, 1). So (<span class="vec">H</span><span class="vec">R</span>)⁻¹ = <span class="mat"><span>0</span><span>1</span><span>−1</span><span>1</span></span>: row by row, <strong>0, 1, −1, 1</strong>.</p><p>The formula agrees: det(<span class="vec">H</span><span class="vec">R</span>) = 1 × 0 − (−1) × 1 = 1, and swapping and changing signs gives the same matrix. The other order, <span class="vec">H</span>⁻¹<span class="vec">R</span>⁻¹ = <span class="mat"><span>1</span><span>1</span><span>−1</span><span>0</span></span>, does not undo <span class="vec">H</span><span class="vec">R</span>. In general (<span class="vec">A</span><span class="vec">B</span>)⁻¹ = <span class="vec">B</span>⁻¹<span class="vec">A</span>⁻¹, because brackets never matter (lesson 9, Layer 4): <span class="vec">B</span>⁻¹<span class="vec">A</span>⁻¹<span class="vec">A</span><span class="vec">B</span> = <span class="vec">B</span>⁻¹<span class="vec">I</span><span class="vec">B</span> = <span class="vec">I</span>. Lesson 9's Layer 5 also found that <span class="vec">H</span><span class="vec">R</span> comes back after 6 runs, so 5 more runs undo one: (<span class="vec">H</span><span class="vec">R</span>)⁵ is this same matrix.</p></details>
+</article>
+<article class="challenge" id="challenge-12-3" data-level="canopy" data-mode="ordered" data-answer="15, 17, 20, 9">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Letters on a dial</h3></div>
+  <p class="needs">Needs: this lesson (the formula, with its division by the determinant), Layer 3 (letters as numbers), and arithmetic that wraps round, which the Modular arithmetic leaf will teach; everything you need of it is below.</p>
+  <p>Number the letters A = 0 to Z = 25, and work on a dial of 26: after every sum or product, keep only the remainder on division by 26, so 27 becomes 1 and −1 becomes 25. The machine <span class="vec">K</span> = <span class="mat"><span>3</span><span>3</span><span>2</span><span>5</span></span> hides pairs of letters this way. On the plane, <span class="vec">K</span>⁻¹ divides by det <span class="vec">K</span> = 9, but the dial has no fractions. Find the undo of <span class="vec">K</span> on the dial: a matrix of whole numbers from 0 to 25 that, after <span class="vec">K</span>, gives <span class="vec">I</span> once the remainders are taken. Enter its four entries row by row.</p>
+  <form class="commit"><label><span>Top left, top right, bottom left, bottom right</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Dividing by 9 means finding a number that undoes multiplying by 9. On the dial, which whole number <span class="m">m</span> makes 9 × <span class="m">m</span> leave remainder 1?</p></details><details class="hint"><summary>Hint 2</summary><p>9 × 3 = 27 = 26 + 1, so on the dial, multiplying by 3 is dividing by 9. Swap and change signs as usual: <span class="mat"><span>5</span><span>−3</span><span>−2</span><span>3</span></span>. Then multiply by 3 instead of dividing by 9.</p></details><details class="hint"><summary>Hint 3</summary><p>3 × <span class="mat"><span>5</span><span>−3</span><span>−2</span><span>3</span></span> = <span class="mat"><span>15</span><span>−9</span><span>−6</span><span>9</span></span>. Now bring each negative number onto the dial by adding 26.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>On the dial, 9 × 3 = 27 leaves remainder 1, so multiplying by 3 does what dividing by 9 does on the plane. Swap, change signs and multiply by 3: 3 × <span class="mat"><span>5</span><span>−3</span><span>−2</span><span>3</span></span> = <span class="mat"><span>15</span><span>−9</span><span>−6</span><span>9</span></span>, and on the dial −9 is 17 and −6 is 20. The undo is <span class="mat"><span>15</span><span>17</span><span>20</span><span>9</span></span>: row by row, <strong>15, 17, 20, 9</strong>.</p><p>Check: the undo times <span class="vec">K</span> is <span class="mat"><span>79</span><span>130</span><span>78</span><span>105</span></span>, and the remainders are <span class="mat"><span>1</span><span>0</span><span>0</span><span>1</span></span>. In use: HI is (7, 8); <span class="vec">K</span> sends it to (45, 54), which on the dial is (19, 2), the letters TC. The undo sends (19, 2) to (319, 398), which on the dial is (7, 8): HI again.</p><p>On the plane, every determinant except 0 can be divided by. On the dial of 26 that is no longer true. No whole number <span class="m">m</span> makes 2 × <span class="m">m</span> leave remainder 1, because 2 × <span class="m">m</span> is even and so is 26; and 13 × <span class="m">m</span> always leaves 0 or 13. So a machine whose determinant is even, or a multiple of 13, cannot be undone on the dial, although it can be on the plane. The Modular arithmetic leaf will show which numbers have a partner and how to find it quickly, and the Hill cipher fruit uses exactly this machine-and-undo to hide messages.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 13, elimination</b></p>
+  <p>This lesson found the machine that undoes another, and found that it exists exactly when the determinant is not 0. Lesson 13 changes the equations of a system step by step without changing the answer. Lesson 11, systems Ax = b, asks which input a machine sends to a given point, including for the machines that this lesson cannot undo. On the way to the Hill cipher, the Modular arithmetic leaf teaches the arithmetic of the dial.</p>
+  <p class="exit">Why can a crushed plane not be uncrushed?</p>
+  <p class="small">Lessons 11 and 13 are still to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page asks one question of lesson 7's machine: can it be run backwards? It builds the answer from lessons 9 and 10. Undoing is a product, <span class="vec">B</span><span class="vec">A</span> = <span class="vec">I</span>, and the determinant decides whether an undo exists. It keeps the leaf's <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1), the house machines <span class="vec">S</span>, <span class="vec">H</span>, <span class="vec">R</span>, <span class="vec">M</span> and <span class="vec">P</span>, lesson 7's letter F and lesson 8's bakery. On the Cipher route this lesson follows lesson 10, not lesson 11, so its need comes from the warm-up's undo (<span class="vec">R</span>³ puts back <span class="vec">R</span>) and from hidden letters in Layer 3, not from a system asking to be solved.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 12.1 runs a machine and then its undo before the word inverse appears. Before the hero prediction is committed, the slider stops after the machine; the undo and its matrix open after it.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which of <span class="vec">H</span> and <span class="vec">P</span> can be undone. Layer 1 asks whether any <span class="vec">B</span> can lift the flattened F (Plate 12.2); Layer 2 asks where <span class="vec">S</span>⁻¹ sends (3, 3); Layer 3 asks which letters (22, 15) hides; Layer 4 asks where the F is after <span class="vec">N</span><span class="vec">M</span>; Layer 5 asks what happens to <span class="vec">A</span>⁻¹ as the columns close up.</li>
+      <li><strong>Misconception first.</strong> "Every machine can be undone" is cleared in Layer 1, before the formula, by a pair: a shop that rounds bills against the squash <span class="vec">P</span>. The pair breaks because rounding loses a little, while a machine loses a whole line or nothing, which is lesson 7's sums rule. "The inverse is one over each entry" is cleared in Layer 2 and targeted by Check 3.</li>
+      <li><strong>Principle.</strong> An undo is <span class="vec">B</span> with <span class="vec">B</span><span class="vec">A</span> = <span class="vec">I</span>. <span class="vec">H</span>⁻¹ is found from the picture (slide west by the height). <span class="vec">P</span> has no undo for two reasons: two inputs share an output, and <span class="vec">j</span> lands on the origin, which every machine keeps. Names: identity matrix, inverse matrix, invertible, singular.</li>
+      <li><strong>Statement.</strong> <span class="vec">A</span>⁻¹ = (1 ÷ (<span class="m">ad</span> − <span class="m">bc</span>)) <span class="mat"><span class="m">d</span><span>−<span class="m">b</span></span><span>−<span class="m">c</span></span><span class="m">a</span></span>, checked on <span class="vec">H</span> and <span class="vec">S</span>; it exists exactly when det <span class="vec">A</span> is not 0. sam.js gains <code>inverse</code>, which returns <code>null</code> at det 0.</li>
+      <li><strong>Application.</strong> Lesson 8's bakery worked backwards: <span class="vec">T</span>⁻¹(22, 14) = (4, 5). Pairs of letters hidden by <span class="vec">K</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>1</span></span>, det 1, whose inverse has whole numbers. The quantities, prices and letter numbering are the page's own; A = 0 to Z = 25 is the usual numbering for ciphers of this kind.</li>
+      <li><strong>Specifics.</strong> <span class="vec">N</span><span class="vec">A</span> = <span class="vec">A</span><span class="vec">N</span> = (det <span class="vec">A</span>) <span class="vec">I</span>, with the zeros explained as dot products at right angles (lesson 6). Both orders give <span class="vec">I</span>. <span class="vec">x</span> = <span class="vec">A</span>⁻¹<span class="vec">b</span> answers lesson 8's Seed in one step. The worked example, columns <span class="vec">v</span> and <span class="vec">w</span>, recovers lesson 4's recipe (1, 1) for (2, 5) and lesson 5's coordinates (1, −2) of (5, 2), and names lesson 3's 7 as the determinant being divided out.</li>
+      <li><strong>Exploration.</strong> The inverse reads coordinates in the grid of the columns (lesson 5). As the columns close up the inverse grows without limit: columns (2, 1) and (2, 1.2), det 0.4, inverse with entries up to 5, and a move of 0.2 changes the recipe from (1, 0) to (0, 1). This is stated as a practical caution, without the term condition number.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a crushing machine can be undone by stretching (columns (1, 2) and (2, 4), det 0). Q2: the undo is the same machine run again (<span class="vec">R</span>; <span class="vec">R</span>² is the half turn). Q3: the inverse is one over each entry, or the diagonal swapped without the signs. Q4: the inverse has the same determinant, or its negative (it is 1/4). Q5: working backwards runs the table again (bakery, (16, 8) gives (4, 2)). Q6: an inverse works only after the machine it undoes.</li>
+      <li><strong>Challenges.</strong> Seed 12.1 is hard because it forbids the formula: the learner must undo a turn and a stretch as two pictures, using lesson 9's 3-4-5 machine; it also plants the transpose as the undo of a turn (lesson 17). Branch 12.2 is hard because the natural order, <span class="vec">H</span>⁻¹<span class="vec">R</span>⁻¹, is wrong; it needs lesson 9's right-to-left reading and the socks-and-shoes rule. Canopy 12.3 is hard because the dial has no fractions: dividing by 9 must be reinvented as multiplying by 3, and the solution shows that on the dial an invertible machine needs more than det not 0. It seeds the Modular arithmetic leaf and the Hill cipher fruit; the cross-leaf names are plain text until those pages exist.</li>
+      <li><strong>Plate purposes.</strong> Plate 12.1: a machine and its undo, and the squash that cannot be undone. Plate 12.2: no second machine lifts the flattened F, because <span class="vec">B</span><span class="vec">P</span> always sends <span class="vec">j</span> to the origin. Plate 12.3: swap and change signs give det <span class="vec">A</span> times <span class="vec">I</span>, and dividing finishes the undo. Plate 12.4: the inverse as the recipe of a point in the grid of the columns, and its growth as the grid is crushed.</li>
+      <li><strong>Choices recorded.</strong> The F and every input are crimson and dashed; every image and moved grid grey-blue; columns slate; the result of the undo in Plates 12.2 and 12.3 green, as a special direction would be, because it is the picture that should match the dashed crimson start. Plate 12.1 leaves out the mirror, because a mirror blended in from doing nothing passes through a crushed machine (lesson 10, Layer 5); the quarter turn is drawn turning through its angle, as in lesson 9.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 12.1 to 12.4. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, len, matrix, apply, column, compose, det, inverse);
+   drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, pair = P.pair, clamp = P.clamp;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-9, I2 = matrix(vec(1, 0), vec(0, 1)), R = matrix(vec(0, 1), vec(-1, 0));
+var NAMED = [['H, the shear', matrix(vec(1, 0), vec(1, 1))], ['S', matrix(vec(2, 1), vec(1, 2))], ['R, the quarter turn', R],
+  ['the matrix with columns v and w', matrix(vec(3, 4), vec(-1, 1))], ['P, the squash', matrix(vec(1, 0), vec(0, 0))]];
+/* the outline of lesson 7's letter F */
+var F = [[0, 0], [0.8, 0], [0.8, 2.2], [2.4, 2.2], [2.4, 3], [0.8, 3], [0.8, 4.2], [3, 4.2], [3, 5], [0, 5]];
+function scaled(k){ return F.map(function(q){ return [k * q[0], k * q[1]]; }); }
+
+function nums(s){ return s.split(',').map(Number); }
+function same(A, B){ for (var k = 0; k < 4; k++) if (Math.abs(A[k] - B[k]) > 1e-6) return false; return true; }
+function setMat(id, A){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k]); }); }
+/* a readout that holds a matrix, or a short line when there is none */
+function setInv(id, A, none){
+  var dd = $(id); dd.textContent = '';
+  if (!A){ dd.textContent = none; return; }
+  var m = document.createElement('span'); m.className = 'mat'; m.style.whiteSpace = 'nowrap';
+  A.forEach(function(x){ var s = document.createElement('span'); s.textContent = fmt(x); m.appendChild(s); });
+  dd.appendChild(m);
+}
+function press(btns, attr, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b.getAttribute(attr)))); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+function tipLabel(p, s, q, col){
+  var L = len(q); if (L < 0.2){ label(p, s, q, col, 12, -12); return; }
+  var r = 0.55 / L; label(p, s, [q[0] * (1 + r), q[1] * (1 + r)], col);
+}
+function shape(p, pts, fill, stroke, dash, alpha){
+  var c = p.ctx; c.save(); c.beginPath();
+  pts.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+  c.closePath();
+  if (fill){ c.fillStyle = fill; c.globalAlpha = alpha == null ? 0.35 : alpha; c.fill(); c.globalAlpha = 1; }
+  if (stroke){ c.strokeStyle = stroke; c.lineWidth = 2; if (dash) c.setLineDash(dash); c.stroke(); }
+  c.restore();
+}
+/* the moved grid: every grid line carried by the matrix A */
+function moved(p, A, n, alpha){
+  var c = p.ctx, k;
+  c.save(); c.strokeStyle = C.av; c.globalAlpha = alpha; c.lineWidth = 1.1;
+  for (k = -n; k <= n; k++){
+    var a = apply(A, [k, -n]), b = apply(A, [k, n]), d = apply(A, [-n, k]), e = apply(A, [n, k]);
+    c.beginPath(); c.moveTo(p.X(a[0]), p.Y(a[1])); c.lineTo(p.X(b[0]), p.Y(b[1]));
+    c.moveTo(p.X(d[0]), p.Y(d[1])); c.lineTo(p.X(e[0]), p.Y(e[1])); c.stroke();
+  }
+  c.restore();
+}
+function columns(p, A, col, names){
+  var a = column(A, 1), b = column(A, 2);
+  p.arrow(0, 0, a[0], a[1], col, { w: 3 }); p.arrow(0, 0, b[0], b[1], col, { w: 3 });
+  if (names){ tipLabel(p, names[0], a, col); tipLabel(p, names[1], b, col); }
+}
+/* part of the way through a machine: a turn turns through its angle, any other machine is blended in from I */
+function partway(A, s){
+  if (same(A, R)){ var a = s * Math.PI / 2; return [Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a)]; }
+  return [1 + s * (A[0] - 1), s * A[1], s * A[2], 1 + s * (A[3] - 1)];
+}
+function partback(A, s){
+  if (same(A, R)){ var a = -s * Math.PI / 2; return [Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a)]; }
+  return partway(inverse(A), s);
+}
+
+/* ========== Plate 12.1: run A then A inverse ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -4, x1: 8, y0: -2.5, y1: 9.5 });
+  var FF = scaled(0.5), A = NAMED[0][1], t = 0, predicted = false, raf = 0;
+  var slider = $('heroT'), btn = $('heroPlay'), st = $('heroStatus'), mb = all('#plate-12-1 [data-a]');
+  function shown(){ return predicted ? t : Math.min(t, 1); }
+  function now(){
+    var u = shown();
+    if (u <= 1) return partway(A, u);
+    if (!inverse(A)) return A;
+    return compose(partback(A, u - 1), A);
+  }
+  function draw(){
+    var B = now();
+    p.fit(); p.grid({ every: 2 });
+    moved(p, B, 14, 0.22);
+    shape(p, FF.map(function(q){ return apply(B, q); }), C.av, C.av, null, 0.35);
+    shape(p, FF, null, C.v, [6, 4]);
+    columns(p, B, C.res, ['i', 'j']);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var u = shown(), inv = inverse(A), d = det(A), name = NAMED.filter(function(n){ return same(n[1], A); })[0];
+    setMat('heroM', A);
+    $('heroDet').textContent = fmt(d);
+    if (!predicted) $('heroInv').textContent = 'answer the prediction first'; else setInv('heroInv', inv, 'none: det A = 0');
+    press(mb, 'data-a', function(v){ return same(nums(v), A); });
+    $('heroTOut').textContent = u < 0.005 ? 'start' : u < 0.995 ? 'the machine is running' : u < 1.005 ? 'after the machine' : u < 1.995 ? 'the undo is running' : 'after the machine and its undo';
+    var who = name ? name[0] : 'this machine';
+    if (!predicted && t > 1.005) st.textContent = 'Answer the prediction above, then run the undo.';
+    else if (u < 0.005) st.textContent = 'Start: the letter F and the plain grid. Press Play or drag the slider.';
+    else if (u < 0.995) st.textContent = 'The machine is running: ' + who + '.';
+    else if (u < 1.005) st.textContent = (Math.abs(d) < EPS ? 'P has flattened the F onto the east axis. Every point of each upright line has landed on one point.' : 'The machine has run: ' + who + '.') + (predicted ? ' Now run the undo.' : ' Answer the prediction above, then run the undo.');
+    else if (!inv) st.textContent = 'Nothing undoes P: no machine can spread the flat F out again, because each of its points came from a whole upright line.';
+    else if (u < 1.995) st.textContent = 'The undo is running: every point is on its way back.';
+    else st.textContent = 'The machine, then its undo: every point is back where it started, and the grid is the plain grid again.';
+    st.className = 'status ' + (u > 1.005 && !inv ? 'off' : '');
+  }
+  function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; btn.textContent = 'Play'; }
+  function play(){
+    var end = predicted ? 2 : 1;
+    if (P.reduceMotion){ t = end; slider.value = t; update(); return; }
+    stop(); t = 0; var start = 0; btn.textContent = 'Playing';
+    function step(ts){
+      if (!start) start = ts;
+      var w = Math.min(1, (ts - start) / (2100 * end)), e = w < 0.5 ? 2 * w * w : 1 - Math.pow(-2 * w + 2, 2) / 2;
+      t = end * e; slider.value = t; update();
+      if (w < 1) raf = requestAnimationFrame(step); else { raf = 0; btn.textContent = 'Play'; }
+    }
+    raf = requestAnimationFrame(step);
+  }
+  btn.addEventListener('click', play);
+  slider.addEventListener('input', function(){ stop(); t = +slider.value; update(); });
+  mb.forEach(function(b){ b.addEventListener('click', function(){ var q = nums(b.getAttribute('data-a')); A = [q[0], q[1], q[2], q[3]]; play(); if (raf === 0) update(); }); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.watch(cv, draw); update();
+  if (P.reduceMotion){ t = 1; slider.value = 1; update(); } else setTimeout(play, 700);
+})();
+
+/* ========== Plate 12.2: try to undo P ========== */
+(function(){
+  var cv = $('tryCv'), p = new P.Plane(cv, { x0: -3.5, x1: 6.5, y0: -3.5, y1: 6.5 });
+  var PS = matrix(vec(1, 0), vec(0, 0)), FF = scaled(0.5), c = [vec(1, 0), vec(0, 2)];
+  var st = $('tryStatus'), bb = all('#plate-12-2 [data-b]');
+  var IN = [vec(2, 1), vec(2, 3)];
+  function B(){ return matrix(c[0], c[1]); }
+  function snap(x){ return clamp(Math.round(x * 2) / 2, -3, 6); }
+  function draw(){
+    var BB = B(), BP = compose(BB, PS), m = apply(PS, IN[0]), e = apply(BB, m);
+    p.fit(); p.grid({ every: 2 });
+    shape(p, FF, null, C.v, [6, 4]);
+    shape(p, FF.map(function(q){ return apply(PS, q); }), null, C.av);
+    var flat = FF.map(function(q){ return apply(BP, q); });
+    shape(p, flat, C.eig, C.eig, null, 0.4);
+    p.line(flat[0][0], flat[0][1], apply(BP, [1.5, 0])[0], apply(BP, [1.5, 0])[1], C.eig, { w: 4 });
+    IN.forEach(function(q){ p.line(q[0], q[1], m[0], m[1], C.v, { dash: [3, 4], alpha: 0.8 }); p.dot(q[0], q[1], 5, C.v); });
+    p.dot(m[0], m[1], 5, C.av);
+    p.dot(e[0], e[1], 5.5, C.eig);
+    columns(p, BB, C.res, ['i', 'j']);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var BB = B(), BP = compose(BB, PS), e = apply(BB, apply(PS, IN[0]));
+    setMat('tryB', BB); setMat('tryBP', BP);
+    $('tryEnd').textContent = 'both at ' + pair(e[0], e[1]);
+    press(bb, 'data-b', function(v){ return same(nums(v), BB); });
+    st.className = 'status off';
+    st.textContent = 'B P sends j to B(0, 0) = (0, 0), so its second column is zero: the green F is still a flat stick, and (2, 1) and (2, 3) still share one point.';
+  }
+  bb.forEach(function(b){ b.addEventListener('click', function(){ var q = nums(b.getAttribute('data-b')); c = [vec(q[0], q[2]), vec(q[1], q[3])]; update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: c[0][0], y: c[0][1] }, { id: 1, x: c[1][0], y: c[1][1] }]; },
+    function(id, x, y){ c[id] = vec(snap(x), snap(y)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var dd = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!dd) return; e.preventDefault();
+    var id = e.shiftKey ? 1 : 0; c[id] = vec(snap(c[id][0] + dd[0]), snap(c[id][1] + dd[1])); update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 12.3: swap, change signs, divide ========== */
+(function(){
+  var cv = $('stepCv'), p = new P.Plane(cv, { x0: -5, x1: 5, y0: -5, y1: 5 });
+  var FF = scaled(0.3), A = matrix(vec(2, 1), vec(1, 2)), s = 3, st = $('stepStatus');
+  var mb = all('#plate-12-3 [data-m]'), sb = all('#plate-12-3 [data-step]');
+  function N(){ return [A[3], -A[1], -A[2], A[0]]; }
+  function draw(){
+    var NA = compose(N(), A), d = det(A), inv = inverse(A);
+    p.fit(); p.grid({ every: 1 });
+    shape(p, FF.map(function(q){ return apply(A, q); }), C.av, C.av, null, s === 1 ? 0.35 : 0.12);
+    shape(p, FF, null, C.v, [6, 4]);
+    if (s === 2){
+      if (Math.abs(d) < EPS) p.dot(0, 0, 6, C.eig);
+      else shape(p, FF.map(function(q){ return apply(NA, q); }), C.eig, C.eig, null, 0.35);
+    }
+    if (s === 3 && inv) shape(p, FF.map(function(q){ return apply(compose(inv, A), q); }), C.eig, C.eig, null, 0.35);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var d = det(A), inv = inverse(A), NA = compose(N(), A);
+    setMat('stepA', A); setMat('stepN', N()); setMat('stepNA', NA);
+    setInv('stepInv', inv, 'none: det A = 0, nothing to divide by');
+    press(mb, 'data-m', function(v){ return same(nums(v), A); });
+    press(sb, 'data-step', function(v){ return +v === s; });
+    st.className = 'status ' + (Math.abs(d) < EPS && s > 1 ? 'off' : '');
+    if (s === 1) st.textContent = 'Step 1: A has moved the F. Its determinant is ' + fmt(d) + '.';
+    else if (s === 2) st.textContent = Math.abs(d) < EPS ? 'Step 2: N A is the zero matrix. The whole F has gone to the origin.'
+      : 'Step 2: N A = ' + fmt(d) + ' × I. The F is back on its own lines' + (d < 0 ? ', turned half way round,' : '') + (Math.abs(Math.abs(d) - 1) < EPS ? ' at its own size.' : ' ' + fmt(Math.abs(d)) + ' times its size.');
+    else st.textContent = Math.abs(d) < EPS ? 'Step 3: det A = 0, so there is nothing to divide by. P has no inverse.'
+      : 'Step 3: dividing by ' + fmt(d) + ' gives the inverse. The green F sits exactly on the dashed start.';
+  }
+  mb.forEach(function(b){ b.addEventListener('click', function(){ var q = nums(b.getAttribute('data-m')); A = [q[0], q[1], q[2], q[3]]; update(); }); });
+  sb.forEach(function(b){ b.addEventListener('click', function(){ s = +b.getAttribute('data-step'); update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 12.4: undo reads the grid ========== */
+(function(){
+  var cv = $('gridCv'), p = new P.Plane(cv, { x0: -4, x1: 8, y0: -4, y1: 8 });
+  var c = [vec(3, 4), vec(-1, 1)], y = vec(5, 2), st = $('gridStatus'), gb = all('#plate-12-4 [data-g]');
+  function A(){ return matrix(c[0], c[1]); }
+  function snapC(x){ return clamp(Math.round(x * 10) / 10, -3.5, 7.5); }
+  function snapY(x){ return clamp(Math.round(x * 2) / 2, -3.5, 7.5); }
+  function draw(){
+    var M = A(), inv = inverse(M);
+    p.fit(); p.grid({ every: 2 });
+    if (inv) moved(p, M, 16, 0.28);
+    else if (len(c[0]) > EPS || len(c[1]) > EPS){ var u = len(c[0]) > EPS ? c[0] : c[1]; p.fullLine(u[0], u[1], C.av, { w: 2.5, alpha: 0.6 }); }
+    columns(p, M, C.res, ['i', 'j']);
+    if (inv){
+      var x = apply(inv, y), a = [x[0] * c[0][0], x[0] * c[0][1]];
+      p.line(0, 0, a[0], a[1], C.res, { dash: [6, 4], w: 2.2 });
+      p.line(a[0], a[1], y[0], y[1], C.res, { dash: [6, 4], w: 2.2 });
+      p.dot(a[0], a[1], 3.5, C.res);
+    }
+    p.dot(y[0], y[1], 7, C.v, { ring: true });
+    label(p, 'y', y, C.v, 14, -12);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var M = A(), d = det(M), inv = inverse(M);
+    $('gridDet').textContent = fmt(d);
+    setInv('gridInv', inv, 'none: det A = 0');
+    $('gridY').textContent = pair(y[0], y[1]);
+    if (inv){ var x = apply(inv, y); $('gridX').textContent = pair(x[0], x[1]) + ': ' + fmt(x[0]) + ' of the first column and ' + fmt(x[1]) + ' of the second'; }
+    else $('gridX').textContent = 'no single recipe';
+    press(gb, 'data-g', function(v){ var q = nums(v); return same([q[0], q[1], q[2], q[3]], M) && Math.abs(q[4] - y[0]) < 1e-6 && Math.abs(q[5] - y[1]) < 1e-6; });
+    var big = inv ? Math.max.apply(null, inv.map(Math.abs)) : 0;
+    st.className = 'status ' + (!inv ? 'off' : '');
+    st.textContent = !inv ? 'The columns lie on one line: the grid has collapsed, and A has no inverse. Most points have no recipe, and each point on the line has endlessly many.'
+      : Math.abs(d) < 1 ? 'The columns are close to one line: the grid squares are slivers of area ' + fmt(Math.abs(d)) + ', and A inverse has entries as large as ' + fmt(big) + '.'
+      : 'Each grid square has area ' + fmt(Math.abs(d)) + '. A inverse reads the recipe of the point in this grid.';
+  }
+  gb.forEach(function(b){ b.addEventListener('click', function(){ var q = nums(b.getAttribute('data-g')); c = [vec(q[0], q[2]), vec(q[1], q[3])]; y = vec(q[4], q[5]); update(); }); });
+  P.draggable(p, function(){ return [{ id: 2, x: y[0], y: y[1] }, { id: 0, x: c[0][0], y: c[0][1] }, { id: 1, x: c[1][0], y: c[1][1] }]; },
+    function(id, x, yy){ if (id === 2) y = vec(snapY(x), snapY(yy)); else c[id] = vec(snapC(x), snapC(yy)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var dd = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (!dd) return; e.preventDefault();
+    if (e.shiftKey) c[1] = vec(snapC(c[1][0] + 0.1 * dd[0]), snapC(c[1][1] + 0.1 * dd[1]));
+    else y = vec(snapY(y[0] + 0.5 * dd[0]), snapY(y[1] + 0.5 * dd[1]));
+    update();
+  });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

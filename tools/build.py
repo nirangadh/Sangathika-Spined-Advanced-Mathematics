@@ -130,6 +130,9 @@ def pages():
         for p in L.get("pages", []):
             if p.get("status") == "built":
                 recs.append(lesson_record(L, p))
+        for f in L.get("fruit", []):
+            if f.get("status") == "built":
+                recs.append(fruit_record(L, f))
     return recs
 
 def lesson_name(p):
@@ -162,8 +165,34 @@ def lesson_record(L, p):
         "path": path, "url": url, "og_type": "article", "card": card,
         "title": f"{p['seo_title']} | Sangathika", "og_title": p["seo_title"], "description": p["description"],
         "card_alt": f"The opening plate of the {lesson_name(p)} lesson",
-        "noindex": False, "lesson": (L["slug"], p["number"]),
+        "noindex": False, "lesson": (L["slug"], p["number"]), "entry": p,
         "jsonld": {"@context": "https://schema.org", "@graph": [lr, breadcrumb([("Sangathika", ORIGIN + "/"), (L["seo_name"], leaf_url), (lesson_name(p), url)])]},
+    }
+
+def fruit_record(L, f):
+    """A built fruit: an application at /<leaf>/applications/<slug>/, with the head of a lesson but no
+    position in the leaf, naming every lesson it needs (prerequisites) in competencyRequired."""
+    leaf_url = f"{ORIGIN}/{L['slug']}/"
+    url = f"{leaf_url}applications/{f['slug']}/"
+    path = ROOT / L["slug"] / "applications" / f["slug"] / "index.html"
+    card = f"{L['slug']}-{f['slug']}"
+    by_num = {q["number"]: q for q in L.get("pages", [])}
+    teaches = [{"@type": "DefinedTerm", "name": t, "url": f"{leaf_url}#term-{term_slug(t)}"} for t in f.get("teaches", [])]
+    needs = [{"@type": "DefinedTerm", "name": by_num[n]["standard_term"]} for n in f.get("prerequisites", []) if n in by_num]
+    lr = {"@type": "LearningResource", "name": lesson_name(f), "description": f["description"], "url": url,
+          "inLanguage": SITE["language"], "learningResourceType": "interactive lesson",
+          "educationalLevel": "first-year undergraduate", "teaches": teaches,
+          "isPartOf": {"@type": "Course", "name": L["seo_name"], "url": leaf_url},
+          "author": {"@id": PERSON_ID}, "license": LICENCE_URL, "isAccessibleForFree": True,
+          "datePublished": f["published"], "dateModified": lastmod(path), "image": f"{ORIGIN}/assets/cards/{card}.png"}
+    if needs:
+        lr["competencyRequired"] = needs
+    return {
+        "path": path, "url": url, "og_type": "article", "card": card,
+        "title": f"{f['seo_title']} | Sangathika", "og_title": f["seo_title"], "description": f["description"],
+        "card_alt": f"The opening plate of the {lesson_name(f)} fruit",
+        "noindex": False, "fruit": (L["slug"], f["slug"]), "entry": f,
+        "jsonld": {"@context": "https://schema.org", "@graph": [lr, breadcrumb([("Sangathika", ORIGIN + "/"), (L["seo_name"], leaf_url), (lesson_name(f), url)])]},
     }
 
 def breadcrumb(items):
@@ -376,15 +405,22 @@ def pages_table(leaf):
             '<th>Challenges</th><th>Hands forward</th></tr></thead><tbody>\n' + "\n".join(rows) + "\n</tbody></table>")
 
 def fruit_table(leaf):
+    """The leaf's applications. A built fruit is linked, with a link to each of its demos; the rest are coming."""
     if not leaf.get("fruit"):
         return ""
-    rows = "\n".join(f'<tr class="coming"><td class="t" data-l="Application">{esc(b["title"])} <span class="chip">coming</span></td><td data-l="Brief">{b["brief"]}</td>'
-                     f'<td data-l="Needs">{esc(b["needs"])}</td></tr>'
-                     for b in leaf["fruit"])
+    def row(b):
+        if b.get("status") == "built":
+            href = f'applications/{b["slug"]}/'
+            demos = "".join(f'<a href="{href}#plate-{d["k"]}">{esc(d["name"])}</a>' for d in b.get("demos", []))
+            return (f'<tr><td class="t" data-l="Application"><a href="{href}">{esc(b["title"])}</a></td><td data-l="Brief">{b["brief"]}</td>'
+                    f'<td class="demos" data-l="Demos">{demos}</td><td data-l="Needs">{esc(b["needs"])}</td></tr>')
+        return (f'<tr class="coming"><td class="t" data-l="Application">{esc(b["title"])} <span class="chip">coming</span></td><td data-l="Brief">{b["brief"]}</td>'
+                f'<td class="demos" data-l="Demos"></td><td data-l="Needs">{esc(b["needs"])}</td></tr>')
+    rows = "\n".join(row(b) for b in leaf["fruit"])
     return f"""<section id="fruit">
 <h2>Fruit: applications that hang from this leaf</h2>
 <p>A fruit is an application. Each one hangs from the lessons it needs, and it is built once those lessons exist.</p>
-<table class="pages"><thead><tr><th>Application</th><th>Brief</th><th>Needs</th></tr></thead><tbody>
+<table class="pages"><thead><tr><th>Application</th><th>Brief</th><th>Demos</th><th>Needs</th></tr></thead><tbody>
 {rows}
 </tbody></table>
 </section>"""
@@ -576,7 +612,7 @@ def cards(recs):
             jobs[L["slug"]] = card_html(leaf_svg(L), L["seo_name"], strip_tags(L["brief"]))
     jobs["_icon180"] = TOUCH
     jobs["_favicon"] = FAVICON
-    lessons = {r["card"]: r for r in recs if r.get("lesson")}
+    lessons = {r["card"]: r for r in recs if r.get("lesson") or r.get("fruit")}
     for name, r in lessons.items():
         jobs[name] = ("LESSON", r["path"].read_text(encoding="utf-8"))
     def digest(v):
@@ -596,8 +632,7 @@ def cards(recs):
         for k, h in todo.items():
             if isinstance(h, tuple):
                 r = lessons[k]
-                L = LEAVES[r["lesson"][0]]
-                p = [q for q in L["pages"] if q["number"] == r["lesson"][1]][0]
+                p = r["entry"]
                 pg = b.new_page(viewport={"width": 1200, "height": 900}, color_scheme="light", reduced_motion="reduce")
                 pg.goto(base + r["path"].relative_to(ROOT).parent.as_posix() + "/"); pg.wait_for_timeout(900)
                 shot = pg.locator(p["card"]).screenshot()

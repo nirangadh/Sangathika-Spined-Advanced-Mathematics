@@ -85,9 +85,57 @@ function matrix(a, b){ return [a[0], b[0], a[1], b[1]]; }
 // (x, y) is x steps of i and y steps of j, and the machine keeps that recipe, with i and j moved.
 function apply(A, v){ return [A[0] * v[0] + A[1] * v[1], A[2] * v[0] + A[3] * v[1]]; }
 
-// page 10: det. How much the matrix scales area: (top-left)(bottom-right) minus (top-right)(bottom-left).
-// (Used early by page 18; page 10 introduces it properly.)
+// page 08: row. Row k of a matrix (k = 1 or 2), read across, as an arrow. Each output number of
+// apply is one row's dot product with the input: apply(A, v) equals [dot(row(A, 1), v), dot(row(A, 2), v)].
+function row(A, k){ return k === 1 ? [A[0], A[1]] : [A[2], A[3]]; }
+
+// page 08: column. Column k of a matrix (k = 1 or 2), read down: where i (k = 1) or j (k = 2) lands.
+function column(A, k){ return k === 1 ? [A[0], A[2]] : [A[1], A[3]]; }
+
+// page 08: transpose. Rows become columns: the first row of A is the first column of its transpose.
+function transpose(A){ return [A[0], A[2], A[1], A[3]]; }
+
+// page 09: compose. One machine after another is a machine. compose(A, B) is B first, then A, written AB:
+// its columns are where A sends the columns of B, because they are where i and j end up.
+function compose(A, B){ return matrix(apply(A, column(B, 1)), apply(A, column(B, 2))); }
+
+// fruit, homogeneous coordinates: lift. A point of the plane, written one floor up: (x, y) becomes
+// (x, y, 1). A 3 x 3 matrix is a list of nine numbers read row by row, as the 2 x 2 ones are.
+function lift(v){ return [v[0], v[1], 1]; }
+
+// fruit, homogeneous coordinates: drop. Back down to the plane: divide by the last number, which is 1
+// for every point that a slide or a lifted machine has moved, and keep the first two.
+function drop(p){ return [p[0] / p[2], p[1] / p[2]]; }
+
+// fruit, homogeneous coordinates: affine. The machine A, followed by a slide by t, as one 3 x 3 matrix:
+// A in the top left, t in the last column, and the bottom row (0, 0, 1), which keeps the 1 a 1.
+function affine(A, t){ return [A[0], A[1], t[0], A[2], A[3], t[1], 0, 0, 1]; }
+
+// fruit, homogeneous coordinates: slide. A slide by t: the machine that does nothing, then t.
+function slide(t){ return affine(matrix(vec(1, 0), vec(0, 1)), t); }
+
+// fruit, homogeneous coordinates: apply3. A 3 x 3 matrix moves a point: each output number is one row
+// dotted with the input, as page 8 read a 2 x 2 matrix.
+function apply3(M, p){ return [dot(M.slice(0, 3), p), dot(M.slice(3, 6), p), dot(M.slice(6, 9), p)]; }
+
+// fruit, homogeneous coordinates: compose3. B first, then A, as page 9's compose: column k of the
+// product is A times column k of B. The three columns are then written out row by row.
+function compose3(A, B){
+  var c = [0, 1, 2].map(function(k){ return apply3(A, [B[k], B[3 + k], B[6 + k]]); });
+  return [c[0][0], c[1][0], c[2][0], c[0][1], c[1][1], c[2][1], c[0][2], c[1][2], c[2][2]];
+}
+
+// page 10: det. How much the matrix stretches area: (top-left)(bottom-right) minus (top-right)(bottom-left).
+// Negative when the machine flips the plane, and zero when it crushes the plane onto a line or a point.
 function det(A){ return A[0] * A[3] - A[1] * A[2]; }
+
+// page 12: inverse. The machine that undoes A: swap the two numbers on the main diagonal, change the
+// signs of the other two, and divide by det(A). Null when det(A) is 0, because a crushed plane cannot be uncrushed.
+function inverse(A){
+  var d = det(A);
+  if (Math.abs(d) < 1e-9) return null;
+  return [A[3], -A[1], -A[2], A[0]].map(function(x){ return x / d + 0; });   // + 0 writes -0 as 0
+}
 
 // page 18: eigen. The directions a matrix only stretches, from det(A - λI) = 0.
 // Returns the trace, determinant, discriminant, a kind ('two', 'one', 'scalar', 'complex')

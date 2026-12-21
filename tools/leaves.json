@@ -352,35 +352,64 @@
      "title": "Matrix times vector",
      "standard_term": "matrix-vector multiplication",
      "slug": "matrix-vector-multiplication",
-     "status": "planned",
-     "brief": "Ax can be read as a combination of columns or as dot products with rows.",
+     "status": "built",
+     "brief": "<b>Matrix-vector multiplication</b> finds Ax two ways: as a combination of the columns, or as dot products with the rows.",
      "demos": [
       {
        "k": 1,
-       "name": "Two readings of Sv"
+       "name": "Two readings of one output"
+      },
+      {
+       "k": 2,
+       "name": "Four products, two sums"
+      },
+      {
+       "k": 3,
+       "name": "The bakery order"
+      },
+      {
+       "k": 4,
+       "name": "Lines of equal score"
       }
      ],
      "levels": [
       "Seed",
       "Branch"
      ],
-     "forward": "the transpose, lightly, with a promise"
+     "forward": "each output number as a row dotted with the input, and the transpose",
+     "seo_title": "Matrix-vector multiplication: columns and rows",
+     "description": "Matrix-vector multiplication finds Ax two ways: from the columns or from the rows. Compute one output both ways and see why they agree.",
+     "idea": "Matrix-vector multiplication finds Ax two ways: as a combination of the columns, or as dot products with the rows.",
+     "prerequisites": [
+      6,
+      7
+     ],
+     "teaches": [
+      "matrix-vector multiplication",
+      "transpose"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-20"
     },
     {
      "number": 9,
      "title": "Composition",
      "standard_term": "matrix multiplication",
      "slug": "matrix-multiplication",
-     "status": "planned",
-     "brief": "Two matrices applied one after another make one matrix, and the order matters.",
+     "status": "built",
+     "brief": "<b>Matrix multiplication</b> turns two matrices, applied one after the other, into one matrix, and the order matters.",
      "demos": [
       {
        "k": 1,
-       "name": "Rotate then shear"
+       "name": "Turn then shear, shear then turn"
       },
       {
        "k": 2,
-       "name": "Shear then rotate"
+       "name": "Build the product"
+      },
+      {
+       "k": 3,
+       "name": "Run it again"
       }
      ],
      "levels": [
@@ -388,19 +417,44 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "matrix multiplication, derived not memorised"
+     "forward": "matrix multiplication, derived not memorised",
+     "seo_title": "Matrix multiplication as composition, visually",
+     "description": "Matrix multiplication turns two matrices, applied one after the other, into one matrix. Run a turn and a shear in both orders and compare.",
+     "idea": "Matrix multiplication turns two matrices, applied one after the other, into one matrix, and the order matters.",
+     "prerequisites": [
+      7,
+      8
+     ],
+     "teaches": [
+      "matrix multiplication",
+      "composition"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-21"
     },
     {
      "number": 10,
      "title": "Determinant",
      "standard_term": "determinant",
      "slug": "determinant",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>determinant</b> is how much a matrix stretches area.",
      "demos": [
       {
        "k": 1,
        "name": "Square to parallelogram"
+      },
+      {
+       "k": 2,
+       "name": "One factor for every shape"
+      },
+      {
+       "k": 3,
+       "name": "Box minus corners"
+      },
+      {
+       "k": 4,
+       "name": "Turn one column past the other"
       }
      ],
      "levels": [
@@ -408,7 +462,19 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "det = 0 collapses the plane"
+     "forward": "det = 0 collapses the plane",
+     "seo_title": "Determinant: how much a matrix stretches area",
+     "description": "The determinant is how much a matrix stretches area. Drag two columns, watch the unit square become a parallelogram, and predict its area.",
+     "idea": "The determinant is how much a matrix stretches area.",
+     "prerequisites": [
+      7,
+      9
+     ],
+     "teaches": [
+      "determinant"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-21"
     },
     {
      "number": 11,
@@ -438,8 +504,8 @@
      "title": "Inverse",
      "standard_term": "inverse matrix",
      "slug": "inverse-matrix",
-     "status": "planned",
-     "brief": "The <b>inverse</b> is the matrix that undoes A, when undoing is possible.",
+     "status": "built",
+     "brief": "The <b>inverse matrix</b> undoes a matrix: it sends every output back to the input it came from.",
      "demos": [
       {
        "k": 1,
@@ -448,6 +514,14 @@
       {
        "k": 2,
        "name": "Try to undo P"
+      },
+      {
+       "k": 3,
+       "name": "Swap, change signs, divide"
+      },
+      {
+       "k": 4,
+       "name": "Undo reads the grid"
       }
      ],
      "levels": [
@@ -455,7 +529,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "a crushed plane cannot be uncrushed"
+     "forward": "a crushed plane cannot be uncrushed",
+     "seo_title": "Inverse matrix: how to undo a matrix, visually",
+     "description": "The inverse matrix undoes a matrix: it sends every output back to its input. Run a machine and its undo, and find which machines cannot be undone.",
+     "idea": "The inverse matrix undoes a matrix: it sends every output back to the input it came from.",
+     "prerequisites": [
+      9,
+      10
+     ],
+     "teaches": [
+      "inverse",
+      "invertible",
+      "identity matrix"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-21"
     },
     {
      "number": 13,
@@ -669,8 +757,48 @@
    "fruit": [
     {
      "title": "Homogeneous coordinates",
-     "brief": "Translation is not a linear transformation, so graphics adds one coordinate to make it one.",
-     "needs": "lesson 9"
+     "standard_term": "homogeneous coordinates",
+     "slug": "homogeneous-coordinates",
+     "status": "built",
+     "brief": "<b>Homogeneous coordinates</b> write a point (x, y) as (x, y, 1), so that a translation becomes a matrix.",
+     "needs": "lesson 9",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Slide the rail"
+      },
+      {
+       "k": 2,
+       "name": "Turn and slide in one matrix"
+      },
+      {
+       "k": 3,
+       "name": "Turn about a pin"
+      },
+      {
+       "k": 4,
+       "name": "One floor up"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "Homogeneous coordinates: the translation matrix",
+     "description": "Homogeneous coordinates write a point (x, y) as (x, y, 1), so that a translation becomes a matrix. Slide and turn a shape with one product.",
+     "idea": "Homogeneous coordinates write a point (x, y) as (x, y, 1), so that a translation becomes a matrix.",
+     "prerequisites": [
+      7,
+      8,
+      9
+     ],
+     "teaches": [
+      "homogeneous coordinates",
+      "translation"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-21"
     },
     {
      "title": "Hill cipher",
@@ -775,9 +903,39 @@
      "def": "Numbers set out in rows and columns. The columns of a 2 × 2 matrix say where i = (1, 0) and j = (0, 1) land, and that decides a linear transformation."
     },
     {
+     "term": "matrix-vector multiplication",
+     "page": 8,
+     "def": "Finding Ax: x copies of the first column plus y copies of the second. Read across, each number of Ax is one row of A dotted with x."
+    },
+    {
+     "term": "transpose",
+     "page": 8,
+     "def": "The matrix whose columns are the rows of A, written Aᵀ: rows become columns. It holds the same numbers but is usually a different machine."
+    },
+    {
+     "term": "composition",
+     "page": 9,
+     "def": "Running one machine after another. The result is itself a machine, written AB when B runs first."
+    },
+    {
+     "term": "matrix multiplication",
+     "page": 9,
+     "def": "Finding the matrix AB of B followed by A: each column of AB is A times a column of B, so each entry is a row of A dotted with a column of B."
+    },
+    {
+     "term": "translation",
+     "page": 9,
+     "def": "A slide: every point moves by the same arrow. It is not a linear transformation, because it moves the origin. Taught in the homogeneous coordinates fruit, which hangs from lesson 9."
+    },
+    {
+     "term": "homogeneous coordinates",
+     "page": 9,
+     "def": "A point (x, y) written as (x, y, 1). A translation then becomes a 3 × 3 matrix, so slides and machines multiply into one matrix. Taught in the homogeneous coordinates fruit, which hangs from lesson 9."
+    },
+    {
      "term": "determinant",
      "page": 10,
-     "def": "How much the machine stretches area; negative means a flip, zero means the plane collapses."
+     "def": "How much a matrix stretches area: ad − bc for the matrix with rows (a, b) and (c, d). It is negative when the matrix flips the plane, and zero when it crushes the plane onto a line or a point."
     },
     {
      "term": "system",
@@ -787,7 +945,17 @@
     {
      "term": "inverse",
      "page": 12,
-     "def": "The machine that undoes A; it exists only when the determinant is not zero."
+     "def": "The inverse matrix A⁻¹ undoes the matrix A: A⁻¹A = AA⁻¹ = I. It exists exactly when the determinant of A is not 0."
+    },
+    {
+     "term": "invertible",
+     "page": 12,
+     "def": "Having an inverse. A matrix is invertible exactly when its determinant is not 0; a matrix with no inverse is called singular."
+    },
+    {
+     "term": "identity matrix",
+     "page": 12,
+     "def": "The matrix I, with 1 on the main diagonal and 0 elsewhere, that does nothing: IA = AI = A."
     },
     {
      "term": "elimination",
