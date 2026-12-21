@@ -50,3 +50,13 @@ function timesMap(a, n){
   for (var k = 0; k < n; k++) out.push(mod(a * k, n));
   return out;
 }
+
+// page 05: gcd. The greatest common divisor of a and b: the largest whole number that
+// divides both. Euclid's algorithm: a number divides a and b exactly when it divides b and
+// mod(a, b), so the pair (a, b) is replaced by (b, mod(a, b)) until the second number is 0.
+// gcd(26, 10) runs 26, 10, 6, 4, 2, 0 and is 2; gcd(3, 26) is 1, so 3 and 26 are coprime.
+function gcd(a, b){
+  a = Math.abs(a); b = Math.abs(b);
+  while (b !== 0){ var r = mod(a, b); a = b; b = r; }
+  return a;
+}

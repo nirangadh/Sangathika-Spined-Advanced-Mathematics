@@ -1301,7 +1301,7 @@
      "title": "Greatest common divisor",
      "standard_term": "Euclidean algorithm",
      "slug": "euclidean-algorithm",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>Euclidean algorithm</b> finds the greatest common divisor by taking remainders until one is zero.",
      "demos": [
       {
@@ -1322,7 +1322,22 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "gcd(a, n) = 1 decides which multipliers shuffle"
+     "forward": "gcd(a, n) = 1 decides which multipliers shuffle",
+     "seo_title": "Euclidean algorithm: gcd by cutting squares",
+     "description": "The Euclidean algorithm finds the greatest common divisor by taking remainders until one is zero. Cut squares from a rectangle, predict, then see why.",
+     "idea": "The Euclidean algorithm finds the greatest common divisor by taking remainders until one is zero.",
+     "prerequisites": [
+      1,
+      4
+     ],
+     "teaches": [
+      "Euclidean algorithm",
+      "greatest common divisor",
+      "coprime",
+      "least common multiple"
+     ],
+     "card": "#rectSvg",
+     "published": "2026-12-22"
     },
     {
      "number": 6,
@@ -1697,6 +1712,26 @@
      "term": "multiplicative cipher",
      "page": 4,
      "def": "A cipher that multiplies the number of every letter by the same key on the alphabet dial, A = 0 to Z = 25. Only the 12 keys that shuffle the dial can be undone: 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23 and 25."
+    },
+    {
+     "term": "Euclidean algorithm",
+     "page": 5,
+     "def": "A way to find the greatest common divisor of two whole numbers by taking remainders: gcd(<i>a</i>, <i>b</i>) = gcd(<i>b</i>, <i>a</i> mod <i>b</i>), until the remainder is 0. Also called Euclid's algorithm."
+    },
+    {
+     "term": "greatest common divisor",
+     "page": 5,
+     "def": "The largest whole number that divides both of two whole numbers, written gcd(<i>a</i>, <i>b</i>): gcd(26, 10) = 2. Also called the highest common factor."
+    },
+    {
+     "term": "coprime",
+     "page": 5,
+     "def": "Two whole numbers are coprime when their greatest common divisor is 1: no whole number above 1 divides both. Times <i>a</i> shuffles a dial of <i>n</i> exactly when <i>a</i> and <i>n</i> are coprime."
+    },
+    {
+     "term": "least common multiple",
+     "page": 5,
+     "def": "The smallest whole number above 0 that both of two whole numbers divide, written lcm(<i>a</i>, <i>b</i>) = <i>a</i> × <i>b</i> ÷ gcd(<i>a</i>, <i>b</i>): lcm(26, 10) = 130."
     }
    ]
   },
