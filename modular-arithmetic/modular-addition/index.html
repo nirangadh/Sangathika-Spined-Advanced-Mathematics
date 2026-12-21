@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="modular-arithmetic">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Modular addition: the Caesar shift, visually | Sangathika</title>
+<meta name="description" content="Modular addition adds and wraps, so a shift by k is undone by a shift by n − k. Turn a Caesar wheel, predict the undo, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/modular-arithmetic/modular-addition/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Modular addition: the Caesar shift, visually">
+<meta property="og:description" content="Modular addition adds and wraps, so a shift by k is undone by a shift by n − k. Turn a Caesar wheel, predict the undo, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/modular-arithmetic/modular-addition/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/modular-arithmetic-modular-addition.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Adding on the dial: modular addition lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Adding on the dial: modular addition","description":"Modular addition adds and wraps, so a shift by k is undone by a shift by n − k. Turn a Caesar wheel, predict the undo, then see why.","url":"https://www.sangathika.com/modular-arithmetic/modular-addition/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"modular addition","url":"https://www.sangathika.com/modular-arithmetic/#term-modular-addition"},{"@type":"DefinedTerm","name":"additive inverse","url":"https://www.sangathika.com/modular-arithmetic/#term-additive-inverse"},{"@type":"DefinedTerm","name":"Caesar cipher","url":"https://www.sangathika.com/modular-arithmetic/#term-caesar-cipher"}],"isPartOf":{"@type":"Course","name":"Modular arithmetic","url":"https://www.sangathika.com/modular-arithmetic/"},"position":3,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-22","dateModified":"2026-12-22","image":"https://www.sangathika.com/assets/cards/modular-arithmetic-modular-addition.png","competencyRequired":[{"@type":"DefinedTerm","name":"modulo operation"},{"@type":"DefinedTerm","name":"congruence modulo n"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Modular arithmetic","item":"https://www.sangathika.com/modular-arithmetic/"},{"@type":"ListItem","position":3,"name":"Adding on the dial: modular addition","item":"https://www.sangathika.com/modular-arithmetic/modular-addition/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Modular arithmetic</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Modular arithmetic · lesson 3</p>
+    <h1>Adding on the dial: modular addition</h1>
+    <p class="idea"><strong>Modular addition</strong> adds and wraps, so a shift by <span class="m">k</span> is undone by a shift by <span style="white-space:nowrap"><span class="m">n</span> − <span class="m">k</span></span>.</p>
+    <p class="lede">How do you undo a secret shift? Turn the inner ring of the wheel by 3, and every letter of a message moves 3 places on: HELLO becomes KHOOR. Type a message of your own. Then predict which forward shift brings it back.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The wheel has shifted every letter 3 places on. You may only turn it forwards again. Which second shift brings the message back?</p><div class="opts"><button class="opt" type="button">3 again</button><button class="opt" type="button" data-correct>23</button><button class="opt" type="button">None: only a backward turn can undo it</button></div><p class="fb" hidden aria-live="polite">3 + 23 = 26, one whole turn of the alphabet dial, and a whole turn changes nothing. So a shift by 3 and then a shift by 23 land every letter where it began. Turning back by 3 works too, and it is the same move: on this dial −3 and 23 are one mark. A second shift by 3 makes a shift by 6, which hides the message further. Now type 23 under Shift again in the plate.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../modulo-operation/">lesson 1, the dial: the modulo operation</a>, where <span class="m">a</span> mod <span class="m">n</span> is the mark where <span class="m">a</span> lands; and <a href="../congruence-modulo-n/">lesson 2, congruence modulo <span class="m">n</span></a>, where <span class="m">a</span> ≡ <span class="m">b</span> (mod <span class="m">n</span>) says that <span class="m">a</span> and <span class="m">b</span> land on the same mark.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. A <a href="../#term-dial">dial</a> is a circle with <span class="m">n</span> marks round its rim, numbered 0 to <span class="m">n</span> − 1 clockwise from the top. A <a href="../#term-mark">mark</a> is one of those places. To <a href="../#term-wrap">wrap</a> is to go on past the last mark to 0, or back past 0 to the last mark. The alphabet is a dial of 26, with A = 0 to Z = 25.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-3-1">
+    <p class="plate-title"><b>Plate 3.1</b> · The Caesar wheel</p>
+    <svg id="wheelSvg" viewBox="0 0 530 530" role="img" aria-labelledby="wheelTitle" tabindex="0" style="width:100%;max-width:30rem;height:auto;aspect-ratio:1/1;align-self:center;display:block">
+      <metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata>
+      <title id="wheelTitle">A Caesar wheel: an outer ring of the letters A to Z, and an inner ring of the same letters that can turn. The inner ring is turned 3 places, so under each outer letter sits the letter 3 places on: D under A, E under B, and A under X. The top pair is ringed, crimson on the outer letter and grey-blue on the inner one, and the shift is written in the centre.</title>
+      <circle cx="265" cy="265" r="252" style="fill:var(--bark-tint, var(--surface));stroke:var(--ink);stroke-width:3"/>
+      <path d="M289.5 63.5L295.4 14.8M337.0 75.2L354.4 29.4M380.3 97.9L408.2 57.6M416.9 130.4L453.6 97.9M444.7 170.7L488.1 147.9M462.1 216.4L509.7 204.7M468.0 265.0L517.0 265.0M462.1 313.6L509.7 325.3M444.7 359.3L488.1 382.1M416.9 399.6L453.6 432.1M380.3 432.1L408.2 472.4M337.0 454.8L354.4 500.6M289.5 466.5L295.4 515.2M240.5 466.5L234.6 515.2M193.0 454.8L175.6 500.6M149.7 432.1L121.8 472.4M113.1 399.6L76.4 432.1M85.3 359.3L41.9 382.1M67.9 313.6L20.3 325.3M62.0 265.0L13.0 265.0M67.9 216.4L20.3 204.7M85.3 170.7L41.9 147.9M113.1 130.4L76.4 97.9M149.7 97.9L121.8 57.6M193.0 75.2L175.6 29.4M240.5 63.5L234.6 14.8" style="stroke:var(--rule);stroke-width:1.5"/>
+      <circle id="wheelTopOut" cx="265" cy="38" r="21" style="fill:var(--paper);stroke:var(--v);stroke-width:3.5"/>
+      <text x="265.0" y="38.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">A</text>
+      <text x="319.3" y="44.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">B</text>
+      <text x="370.5" y="64.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">C</text>
+      <text x="415.5" y="95.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">D</text>
+      <text x="451.8" y="136.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">E</text>
+      <text x="477.2" y="184.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">F</text>
+      <text x="490.3" y="237.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">G</text>
+      <text x="490.3" y="292.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">H</text>
+      <text x="477.2" y="345.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">I</text>
+      <text x="451.8" y="394.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">J</text>
+      <text x="415.5" y="434.9" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">K</text>
+      <text x="370.5" y="466.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">L</text>
+      <text x="319.3" y="485.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">M</text>
+      <text x="265.0" y="492.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">N</text>
+      <text x="210.7" y="485.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">O</text>
+      <text x="159.5" y="466.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">P</text>
+      <text x="114.5" y="434.9" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">Q</text>
+      <text x="78.2" y="394.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">R</text>
+      <text x="52.8" y="345.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">S</text>
+      <text x="39.7" y="292.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">T</text>
+      <text x="39.7" y="237.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">U</text>
+      <text x="52.8" y="184.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">V</text>
+      <text x="78.2" y="136.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">W</text>
+      <text x="114.5" y="95.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">X</text>
+      <text x="159.5" y="64.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">Y</text>
+      <text x="210.7" y="44.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">Z</text>
+      <g id="wheelIn" transform="rotate(-41.54 265 265)">
+      <circle cx="265" cy="265" r="200" style="fill:var(--paper);stroke:var(--ink);stroke-width:2.5"/>
+      <path d="M283.1 116.1L289.1 66.5M318.2 124.7L335.9 78.0M350.2 141.6L378.6 100.4M377.3 165.5L414.7 132.4M397.8 195.3L442.1 172.1M410.6 229.1L459.2 217.1M415.0 265.0L465.0 265.0M410.6 300.9L459.2 312.9M397.8 334.7L442.1 357.9M377.3 364.5L414.7 397.6M350.2 388.4L378.6 429.6M318.2 405.3L335.9 452.0M283.1 413.9L289.1 463.5M246.9 413.9L240.9 463.5M211.8 405.3L194.1 452.0M179.8 388.4L151.4 429.6M152.7 364.5L115.3 397.6M132.2 334.7L87.9 357.9M119.4 300.9L70.8 312.9M115.0 265.0L65.0 265.0M119.4 229.1L70.8 217.1M132.2 195.3L87.9 172.1M152.7 165.5L115.3 132.4M179.8 141.6L151.4 100.4M211.8 124.7L194.1 78.0M246.9 116.1L240.9 66.5" style="stroke:var(--rule);stroke-width:1.5"/>
+      <circle cx="265" cy="265" r="150" style="fill:none;stroke:var(--res);stroke-width:2"/>
+      <text class="win" x="265.0" y="89.0" transform="rotate(41.54 265.0 89.0)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">A</text>
+      <text class="win" x="307.1" y="94.1" transform="rotate(41.54 307.1 94.1)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">B</text>
+      <text class="win" x="346.8" y="109.2" transform="rotate(41.54 346.8 109.2)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">C</text>
+      <text class="win" x="381.7" y="133.3" transform="rotate(41.54 381.7 133.3)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">D</text>
+      <text class="win" x="409.8" y="165.0" transform="rotate(41.54 409.8 165.0)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">E</text>
+      <text class="win" x="429.6" y="202.6" transform="rotate(41.54 429.6 202.6)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">F</text>
+      <text class="win" x="439.7" y="243.8" transform="rotate(41.54 439.7 243.8)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">G</text>
+      <text class="win" x="439.7" y="286.2" transform="rotate(41.54 439.7 286.2)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">H</text>
+      <text class="win" x="429.6" y="327.4" transform="rotate(41.54 429.6 327.4)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">I</text>
+      <text class="win" x="409.8" y="365.0" transform="rotate(41.54 409.8 365.0)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">J</text>
+      <text class="win" x="381.7" y="396.7" transform="rotate(41.54 381.7 396.7)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">K</text>
+      <text class="win" x="346.8" y="420.8" transform="rotate(41.54 346.8 420.8)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">L</text>
+      <text class="win" x="307.1" y="435.9" transform="rotate(41.54 307.1 435.9)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">M</text>
+      <text class="win" x="265.0" y="441.0" transform="rotate(41.54 265.0 441.0)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">N</text>
+      <text class="win" x="222.9" y="435.9" transform="rotate(41.54 222.9 435.9)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">O</text>
+      <text class="win" x="183.2" y="420.8" transform="rotate(41.54 183.2 420.8)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">P</text>
+      <text class="win" x="148.3" y="396.7" transform="rotate(41.54 148.3 396.7)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">Q</text>
+      <text class="win" x="120.2" y="365.0" transform="rotate(41.54 120.2 365.0)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">R</text>
+      <text class="win" x="100.4" y="327.4" transform="rotate(41.54 100.4 327.4)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">S</text>
+      <text class="win" x="90.3" y="286.2" transform="rotate(41.54 90.3 286.2)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">T</text>
+      <text class="win" x="90.3" y="243.8" transform="rotate(41.54 90.3 243.8)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">U</text>
+      <text class="win" x="100.4" y="202.6" transform="rotate(41.54 100.4 202.6)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">V</text>
+      <text class="win" x="120.2" y="165.0" transform="rotate(41.54 120.2 165.0)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">W</text>
+      <text class="win" x="148.3" y="133.3" transform="rotate(41.54 148.3 133.3)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">X</text>
+      <text class="win" x="183.2" y="109.2" transform="rotate(41.54 183.2 109.2)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">Y</text>
+      <text class="win" x="222.9" y="94.1" transform="rotate(41.54 222.9 94.1)" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">Z</text>
+      </g>
+      <circle id="wheelTopIn" cx="265" cy="89" r="19" style="fill:none;stroke:var(--av);stroke-width:3.5"/>
+      <path d="M265 112L257 124L273 124Z" style="fill:var(--v)"/>
+      <text id="wheelK" x="265" y="250" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:64px;fill:var(--v)">+3</text>
+      <text id="wheelSub" x="265" y="302" text-anchor="middle" dominant-baseline="central" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:17px;fill:var(--muted)">A becomes D</text>
+    </svg>
+    <div class="row" role="group" aria-label="Turn the inner ring">
+      <button class="btn" type="button" id="wheelBack">Turn back 1</button>
+      <button class="btn" type="button" id="wheelOn">Turn on 1</button>
+      <button class="tog" type="button" data-k="3" aria-pressed="true">Shift by 3</button>
+      <button class="tog" type="button" data-k="13" aria-pressed="false">Shift by 13</button>
+      <button class="tog" type="button" data-k="0" aria-pressed="false">Shift by 0</button>
+    </div>
+    <form class="commit" id="msgForm">
+      <label><span>The message, in letters A to Z</span><input id="msgIn" type="text" autocomplete="off" spellcheck="false" maxlength="40" value="HELLO WORLD"></label>
+      <button class="btn primary" type="submit">Shift it</button>
+    </form>
+    <dl class="ro">
+      <dt>Numbers</dt><dd id="wMsgN"></dd>
+      <dt>Shifted</dt><dd id="wSecN"></dd>
+      <dt>Secret</dt><dd id="wSec"></dd>
+    </dl>
+    <form class="commit" id="againForm">
+      <label><span>Shift again: shift the secret forwards by</span><input id="againIn" type="text" inputmode="numeric" autocomplete="off" value="23"></label>
+      <button class="btn primary" type="submit">Shift again</button>
+    </form>
+    <dl class="ro">
+      <dt>Both shifts</dt><dd id="wBack">not shifted again yet</dd>
+    </dl>
+    <p class="status" id="wheelStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 3.1: turn the inner ring, type a message, and read the secret off the inner ring. Shift again opens once you have answered the prediction. When the wheel has focus, the arrow keys turn the inner ring one place.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../modulo-operation/" title="Lesson 1: The dial" aria-label="Lesson 1: The dial">01</a></li><li class="built"><a href="../congruence-modulo-n/" title="Lesson 2: Congruence" aria-label="Lesson 2: Congruence">02</a></li><li class="built current"><a href="../modular-addition/" title="Lesson 3: Adding on the dial" aria-label="Lesson 3: Adding on the dial" aria-current="page">03</a></li><li><span title="Lesson 4: Multiplying on the dial" aria-label="Lesson 4: Multiplying on the dial">04</span></li><li><span title="Lesson 5: Greatest common divisor" aria-label="Lesson 5: Greatest common divisor">05</span></li><li><span title="Lesson 6: Euclid backwards" aria-label="Lesson 6: Euclid backwards">06</span></li><li><span title="Lesson 7: Inverses on the dial" aria-label="Lesson 7: Inverses on the dial">07</span></li><li><span title="Lesson 8: Solving on the dial" aria-label="Lesson 8: Solving on the dial">08</span></li><li><span title="Lesson 9: Primes and factors" aria-label="Lesson 9: Primes and factors">09</span></li><li><span title="Lesson 10: Pythagorean triples" aria-label="Lesson 10: Pythagorean triples">10</span></li><li><span title="Lesson 11: Two dials at once" aria-label="Lesson 11: Two dials at once">11</span></li><li><span title="Lesson 12: Powers on the dial" aria-label="Lesson 12: Powers on the dial">12</span></li><li><span title="Lesson 13: Fermat&#x27;s little theorem" aria-label="Lesson 13: Fermat&#x27;s little theorem">13</span></li><li><span title="Lesson 14: Counting the units" aria-label="Lesson 14: Counting the units">14</span></li><li><span title="Lesson 15: Order and primitive roots" aria-label="Lesson 15: Order and primitive roots">15</span></li><li><span title="Lesson 16: The hard direction" aria-label="Lesson 16: The hard direction">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 1 and 2</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>On the week dial, a dial of 7, which number lands on the same mark as −4?</p><div class="opts"><button class="opt" type="button">4: drop the minus sign</button><button class="opt" type="button" data-correct>3</button><button class="opt" type="button">−3</button></div><p class="fb" hidden aria-live="polite">−4 + 7 = 3, so −4 ≡ 3 (mod 7): both land on mark 3. Dropping the minus sign gives 4, which lands on mark 4, and so does −3, because −3 + 7 = 4. Lesson 2 stacked the number line in whole turns, and −4 and 24 sat in one column, in <a href="../congruence-modulo-n/#plate-2-2">Plate 2.2 of lesson 2, congruence modulo <span class="m">n</span></a>. This lesson adds numbers by their marks.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>On the alphabet dial, A = 0 to Z = 25, which letter is 27?</p><div class="opts"><button class="opt" type="button">None: the dial stops at Z</button><button class="opt" type="button">Z: the last letter</button><button class="opt" type="button" data-correct>B</button></div><p class="fb" hidden aria-live="polite">27 = 1 × 26 + 1, so 27 mod 26 = 1, the letter B: one step past Z wraps round to A, and one more is B. <a href="../modulo-operation/#l3">Layer 3 of lesson 1, the modulo operation</a>, counted three letters on from Y the same way. This lesson turns that count into a cipher.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Adding is turning</a></li>
+    <li><a href="#l2"><span>2</span>The rule, and how to undo a shift</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: Caesar, ROT13 and trying every key</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: the addition table and long sums</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: stepping round the dial</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">How modular addition works: adding is turning</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 2 compared two numbers on one dial. This lesson adds them. On the alphabet dial, a shift by 3 turns every letter 3 marks on. H, which is 7, lands on 10, the letter K. Y, which is 24, goes past Z and wraps: 24 + 3 = 27, and 27 lands on mark 1, the letter B. Adding on a dial of <span class="m">n</span> marks and taking the remainder is called <a href="../#term-modular-addition">modular addition</a>, or addition modulo <span class="m">n</span>.</p>
+    <p><strong>Turns add.</strong> A turn by 3 and then a turn by 23 is a turn by 26 in all, and 26 is one whole turn of the alphabet dial, which ends where it began. That is why 23 undid 3 in the plate. Any two shifts, one after the other, make one shift: by their sum.</p>
+    <p><strong>Whole turns can be dropped at any time.</strong> A clock at 9 o'clock waits 50 hours. You may add first: 9 + 50 = 59, and 59 lands on mark 11. Or you may drop the whole turns of 50 first: 50 = 4 × 12 + 2, so the wait lands like a wait of 2 hours, and 9 + 2 = 11. The same mark, because 4 whole turns change nothing. So to add on a dial, the marks are enough.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3.2, pick 1,000 + 2,000 on the week dial. 1,000 lands on mark 6 and 2,000 on mark 5. Where does 3,000 land?</summary>
+    <p>On mark 4. The marks add to 6 + 5 = 11, which wraps once more to 4. Adding the whole numbers first agrees: 3,000 = 428 × 7 + 4.</p>
+  </details>
+  <div class="plate" id="plate-3-2">
+    <p class="plate-title"><b>Plate 3.2</b> · Add the remainders</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg id="sumSvg" viewBox="0 0 320 320" role="img" aria-labelledby="sumTitle" tabindex="0" style="width:100%;max-width:22rem;height:auto;aspect-ratio:1/1;display:block;align-self:center"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="sumTitle">A dial of n marks with two routes to the answer. The inner crimson route turns first by the mark of a, then by the mark of b, or by the inverse of that mark when taking away. The outer grey-blue route goes straight to the mark of the whole answer. Both end on one mark, ringed green.</title></svg>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Two roads to one answer. The crimson road adds the two marks; the grey-blue road works out the whole answer and then finds its mark. Type two whole numbers, or pick a sum.</p>
+        <p class="small" style="margin:0">Keyboard: when the dial has focus, the arrow keys change <span class="m">b</span> by 1.</p>
+        <div class="ctl">
+          <label for="sumN">Marks on the dial, <span class="m">n</span>: <output id="sumNOut"></output></label>
+          <input type="range" id="sumN" min="2" max="30" step="1" value="12">
+        </div>
+        <div class="row" role="group" aria-label="Add or take away">
+          <button class="tog" type="button" data-op="1" aria-pressed="true">add</button>
+          <button class="tog" type="button" data-op="-1" aria-pressed="false">take away</button>
+        </div>
+        <div class="row" role="group" aria-label="Choose a sum">
+          <button class="tog" type="button" data-s="9,50,12,1" aria-pressed="true">9 + 50 on the clock</button>
+          <button class="tog" type="button" data-s="1000,2000,7,1" aria-pressed="false">1,000 + 2,000 on the week</button>
+          <button class="tog" type="button" data-s="25,4,26,1" aria-pressed="false">Z + 4 on the alphabet</button>
+          <button class="tog" type="button" data-s="4,9,12,-1" aria-pressed="false">4 − 9 on the clock</button>
+        </div>
+        <div class="row">
+          <label class="small" for="sumA" style="display:flex;flex-direction:column;gap:.2rem;flex:1 1 6rem"><span>The number <span class="m">a</span></span><input id="sumA" type="text" inputmode="numeric" autocomplete="off" value="9" style="font:inherit;font-size:1rem;padding:.4rem .55rem;border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink)"></label>
+          <label class="small" for="sumB" style="display:flex;flex-direction:column;gap:.2rem;flex:1 1 6rem"><span>The number <span class="m">b</span></span><input id="sumB" type="text" inputmode="numeric" autocomplete="off" value="50" style="font:inherit;font-size:1rem;padding:.4rem .55rem;border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink)"></label>
+        </div>
+        <dl class="ro">
+          <dt>Marks first</dt><dd id="sumR"></dd>
+          <dt>Whole answer first</dt><dd id="sumW"></dd>
+        </dl>
+        <p class="status" id="sumStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>The last digit of a sum, and the mark of a sum</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A sum by hand</p>
+        <h3>The last digit</h3>
+        <p>To find the last digit of 4,786 + 3,159, nobody adds the whole numbers. 6 + 9 = 15 ends in 5, so the sum ends in 5. The full sum, 7,945, agrees. The tens and hundreds cannot change the last digit.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A dial</p>
+        <h3>The mark</h3>
+        <p>To find where 1,000 + 2,000 lands on the week dial, add the marks: 6 + 5 = 11, which lands on 4. The whole turns inside each number cannot change the mark.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both throw away what cannot matter. The last digit is the mark on the dial of 10, and tens, hundreds and thousands are whole turns of 10. So the rule you already use for last digits is modular addition on the dial of 10. You do not have to add the whole numbers first and reduce at the end: reduce first, in the middle or at the end, and every road lands on the same mark.</p>
+      <p>The comparison breaks in one place. On the dial of 10, the mark is printed in the number, as its last digit. On other dials it is not: the mark of 1,000 on the week dial needs a division first. After that, the rule is the same on every dial.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>On the clock, a dial of 12, 38 lands on mark 2 and 51 lands on mark 3. Where does 38 + 51 land?</p><div class="opts"><button class="opt" type="button">The marks cannot tell: you must add 38 + 51 first</button><button class="opt" type="button" data-correct>On mark 5</button><button class="opt" type="button">On mark 6: 2 × 3</button></div><p class="fb" hidden aria-live="polite">The whole turns inside 38 and 51 change nothing, so the marks are enough: 2 + 3 = 5. Adding first agrees: 38 + 51 = 89 = 7 × 12 + 5. Adding first is allowed, but never needed. Multiplying the marks answers a different question, which lesson 4 takes up.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>A clock shows 7 o'clock. Which wait brings it to the same hour as a wait of 5 hours?</p><div class="opts"><button class="opt" type="button">A wait of 12 hours</button><button class="opt" type="button">A wait of 7 hours</button><button class="opt" type="button" data-correct>A wait of 17 hours</button></div><p class="fb" hidden aria-live="polite">17 = 12 + 5: one whole turn and then the same 5 hours, so both waits end at 12 o'clock, the top mark 0, because 7 + 5 = 12. Only the mark of the wait matters. A wait of 12 hours is a whole turn and leaves the clock at 7; a wait of 7 hours ends at 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The rule of modular addition, and how to undo a shift</h2>
+  </div>
+  <div class="prose">
+    <p>For whole numbers <span class="m">a</span> and <span class="m">b</span> and a dial of <span class="m">n</span> marks:</p>
+  </div>
+  <div class="eq big" aria-label="a plus b, mod n, equals a mod n plus b mod n, all mod n.">
+    <span style="white-space:nowrap">(<span class="m">a</span> + <span class="m">b</span>) mod <span class="m">n</span></span> <span style="white-space:nowrap">= (<span class="m">a</span> mod <span class="m">n</span> + <span class="m">b</span> mod <span class="m">n</span>) mod <span class="m">n</span></span>
+  </div>
+  <div class="prose">
+    <p>The last mod <span class="m">n</span> is needed because two marks can add up past the last mark: on the clock, 7 + 8 = 15, which lands on 3.</p>
+    <p><strong>Why it always works.</strong> Write <span class="m">a</span> = <span class="m">q</span> × <span class="m">n</span> + <span class="m">r</span> and <span class="m">b</span> = <span class="m">p</span> × <span class="m">n</span> + <span class="m">s</span>, as lesson 1 did. Then <span class="m">a</span> + <span class="m">b</span> = (<span class="m">q</span> + <span class="m">p</span>) × <span class="m">n</span> + (<span class="m">r</span> + <span class="m">s</span>). The whole turns of <span class="m">a</span> and <span class="m">b</span> add up to whole turns, which change nothing. Only <span class="m">r</span> + <span class="m">s</span> is left, and it may wrap once more.</p>
+    <p><strong>Congruences add.</strong> Lesson 2 took this on trust. If <span class="m">a</span> ≡ <span class="m">b</span> and <span class="m">c</span> ≡ <span class="m">d</span> (mod <span class="m">n</span>), then <span class="m">a</span> + <span class="m">c</span> ≡ <span class="m">b</span> + <span class="m">d</span> (mod <span class="m">n</span>), because (<span class="m">a</span> + <span class="m">c</span>) − (<span class="m">b</span> + <span class="m">d</span>) = (<span class="m">a</span> − <span class="m">b</span>) + (<span class="m">c</span> − <span class="m">d</span>), and whole turns plus whole turns are whole turns. In particular <span class="m">a</span> + 1 ≡ <span class="m">b</span> + 1, which answers the first half of lesson 2's closing question. The second half, whether 2<span class="m">a</span> ≡ 2<span class="m">b</span>, waits for lesson 4.</p>
+    <p><strong>Undoing a shift.</strong> A shift by <span class="m">k</span> is undone by a shift by <span class="m">n</span> − <span class="m">k</span>, because <span class="m">k</span> + (<span class="m">n</span> − <span class="m">k</span>) = <span class="m">n</span>, one whole turn. The mark <span class="m">n</span> − <span class="m">k</span> is called the <a href="../#term-additive-inverse">additive inverse</a> of <span class="m">k</span>: the mark that adds to <span class="m">k</span> to make 0. It is also written −<span class="m">k</span>, because −<span class="m">k</span> ≡ <span class="m">n</span> − <span class="m">k</span> (mod <span class="m">n</span>). On the alphabet dial, −3 and 23 are one mark.</p>
+    <p><strong>Taking away is adding.</strong> So the dial needs no new operation to undo an addition. Taking <span class="m">b</span> away is adding the inverse of <span class="m">b</span>: <span class="m">a</span> − <span class="m">b</span> ≡ <span class="m">a</span> + (<span class="m">n</span> − <span class="m">b</span>) (mod <span class="m">n</span>). On the clock, 2 − 5 is 2 + 7 = 9: five hours before 2 o'clock is 9 o'clock.</p>
+    <p><strong>Letters as numbers.</strong> The wheel of Plate 3.1 is modular addition on the alphabet dial. Turn the letters into numbers, add the shift to each and wrap, then turn the numbers back into letters. A shift of every letter by the same amount is called a <a href="../#term-caesar-cipher">Caesar cipher</a>, or a shift cipher.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3.2, pick 4 − 9 on the clock. Where does it land, and what does the crimson road add in place of taking 9 away?</summary>
+    <p>On mark 7. Taking 9 away is adding its inverse, 12 − 9 = 3, and 4 + 3 = 7. Nine hours before 4 o'clock is 7 o'clock.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds three functions to the leaf's library, <a href="../sam.js">sam.js</a>: <code>toNumbers</code> turns letters into marks of the alphabet dial, <code>toLetters</code> turns marks back into letters, and <code>caesar</code> adds the shift to each mark with <code>mod</code> from lesson 1.</p>
+<pre><code>toNumbers("HELLO")               // [7, 4, 11, 11, 14]
+toLetters([10, 7, 14, 14, 17])   // "KHOOR"
+caesar("HELLO WORLD", 3)         // "KHOORZRUOG": the space is dropped
+caesar("KHOOR", 23)              // "HELLO": 3 + 23 = 26, a whole turn
+caesar("KHOOR", -3)              // "HELLO": -3 lands on the same mark as 23</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>On the clock, a dial of 12, where does 3 − 8 land?</p><div class="opts"><button class="opt" type="button">On mark 5</button><button class="opt" type="button" data-correct>On mark 7</button><button class="opt" type="button">Nowhere: −5 is not a mark</button></div><p class="fb" hidden aria-live="polite">Taking 8 away is adding its inverse, 12 − 8 = 4, and 3 + 4 = 7. In whole numbers, 3 − 8 = −5, and −5 lands on mark 7, because −5 + 12 = 7: eight hours before 3 o'clock is 7 o'clock. Mark 5 drops the minus sign, which turns the wrong way. Every whole number, negative ones too, lands on a mark.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>What is <code>caesar("YES", 3)</code>?</p><div class="opts"><button class="opt" type="button" data-correct>"BHV"</button><button class="opt" type="button">"VBP"</button><button class="opt" type="button">No answer: Y has no letter 3 places on</button></div><p class="fb" hidden aria-live="polite">Y is 24, and 24 + 3 = 27 wraps to 1, the letter B. E is 4, which becomes 7, H; S is 18, which becomes 21, V. "VBP" is a shift by 3 the other way, which is <code>caesar("YES", -3)</code> or <code>caesar("YES", 23)</code>. On a dial every letter has a letter 3 places on, because the alphabet wraps.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: Caesar's own shift, the shift by 13 that undoes itself, and why every shift cipher is weak; the addition table and long sums done by reducing as you go; and walks round the dial in equal steps. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">The Caesar cipher, ROT13, and trying every key</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Meet Caesar's shift of three, the shift that undoes itself, and the weakness of every shift cipher.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Caesar's shift.</strong> The Roman writer Suetonius, in his life of Julius Caesar, written early in the second century, says that Caesar wrote his confidential letters in cipher. The letters were changed so that D, the fourth letter, stood for A, and so on through the alphabet. That is a shift by 3, and every shift cipher is called a Caesar cipher after it. The Latin alphabet of Caesar's time had 23 letters, so his dial had 23 marks; the idea is the same on any dial.</p>
+    <p><strong>ROT13.</strong> On the dial of 26, a shift by 13 is its own undo, because 13 + 13 = 26. Shifting twice gives the message back, so one button both hides and shows. In the early 1980s, people writing on Usenet, an early network of discussion groups, shifted the punchlines of jokes by 13, and later the endings of films, so that nobody read them by accident. The shift is called ROT13, for rotate by 13. It hides; it does not protect.</p>
+    <p><strong>Every key can be tried.</strong> A shift cipher on 26 letters has only 26 keys, the shifts 0 to 25, and the shift by 0 hides nothing. Anyone who finds a hidden message can try the other 25 in a few minutes and keep the one that makes sense. The Counting leaf, still to be written, asks how many keys a cipher needs before trying them all takes too long. Lessons 4 to 7 of this leaf build towards a stronger cipher on the same dial.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: what does a shift by 13 do to URYYB?</summary>
+    <p>It gives HELLO. URYYB is HELLO shifted by 13, and a second shift by 13 makes 26, a whole turn. Set the wheel of Plate 3.1 to 13 to see the pairs: N sits under A, and A under N.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Apart from the shift by 0, which shift on the alphabet dial is its own undo?</p><div class="opts"><button class="opt" type="button">1</button><button class="opt" type="button" data-correct>13</button><button class="opt" type="button">25</button></div><p class="fb" hidden aria-live="polite">13 + 13 = 26, one whole turn, so shifting by 13 twice changes nothing. A shift by 25 is undone by a shift by 1, and a shift by 1 by a shift by 25, because 25 + 1 = 26: they undo each other, not themselves. On the dial of 26, 13 is the only mark other than 0 that is its own inverse, because it sits exactly half a turn round.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">The addition table, and long sums on the dial</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See why every row of the addition table holds each mark once, and add a long list by reducing as you go.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The addition table.</strong> On the week dial, the table lists every sum of two marks, wrapped. The row for 3 reads 3 + 0, 3 + 1, and so on up to 3 + 6: that is 3, 4, 5, 6, 0, 1, 2.</p>
+      <div class="tbl-wrap"><table>
+        <caption class="small">Addition modulo 7: the mark where the row number plus the column number lands.</caption>
+        <thead><tr><th scope="col">+</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><th scope="row">1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>0</td></tr>
+          <tr><th scope="row">2</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>0</td><td>1</td></tr>
+          <tr><th scope="row">3</th><td>3</td><td>4</td><td>5</td><td>6</td><td>0</td><td>1</td><td>2</td></tr>
+          <tr><th scope="row">4</th><td>4</td><td>5</td><td>6</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+          <tr><th scope="row">5</th><td>5</td><td>6</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+          <tr><th scope="row">6</th><td>6</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+        </tbody>
+      </table></div>
+    </div></li>
+    <li><div>
+      <p><strong>Each mark once in every row.</strong> The row for <span class="m">k</span> is the shift by <span class="m">k</span>, read mark by mark. A shift can be undone, by <span class="m">n</span> − <span class="m">k</span>, so no two marks can land on one mark: the undo would then have to send that one mark back to two places. So every row, and every column, holds each mark exactly once. Lesson 4 of this leaf, multiplying on the dial, builds the multiplication table and finds rows where this fails.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Long sums: reduce as you go.</strong> To add a long list on a dial, replace each number by its mark and wrap after every step, and the numbers stay small. On the week dial, 17 + 28 + 39 + 46 + 55 has the marks 3, 0, 4, 4 and 6. Then 3 + 0 = 3; 3 + 4 = 7, which is 0; 0 + 4 = 4; and 4 + 6 = 10, which is 3. The whole sum, 185 = 26 × 7 + 3, lands on mark 3 too.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: where does 100 + 200 + 300 + 400 land on the week dial?</summary>
+    <p>On mark 6. The marks are 2, 4, 6 and 1, because 98, 196, 294 and 399 are multiples of 7. 2 + 4 + 6 + 1 = 13, which lands on 6. <span class="check">Check:</span> 1,000 = 142 × 7 + 6.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>The row for 5 in the addition table of the clock lists 5 + 0, 5 + 1, and so on up to 5 + 11, each wrapped. How many times does mark 4 appear in that row?</p><div class="opts"><button class="opt" type="button">Never: 4 is less than 5</button><button class="opt" type="button" data-correct>Once</button><button class="opt" type="button">Twice</button></div><p class="fb" hidden aria-live="polite">5 + 11 = 16 wraps to 4, and no other column gives 4: the row reads 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4. Adding wraps, so a sum can land below where it started. And a shift can be undone, so it never sends two marks to one: each mark appears exactly once.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Stepping round the dial: which marks equal steps reach</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Step round a dial by the same amount again and again, and count the marks you visit.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Start at 0 and add the same <span class="m">k</span> again and again. On the clock, steps of 5 visit 0, 5, 10, 3, 8, 1, 6, 11, 4, 9, 2 and 7, and then return to 0: all 12 marks. Steps of 4 visit only 0, 4 and 8 before they return. Joining the marks in order draws a star in the first case and a triangle in the second.</p>
+    <p>The walk returns to 0 when the steps so far add up to whole turns. Steps of 4 reach 12 after 3 steps; steps of 5 first reach a multiple of 12 at 60, after 12 steps. The rule: steps of <span class="m">k</span> on a dial of <span class="m">n</span> visit <span class="m">n</span> ÷ <span class="m">d</span> marks, where <span class="m">d</span> is the largest number that divides both <span class="m">k</span> and <span class="m">n</span>. For 4 and 12, <span class="m">d</span> = 4, and 12 ÷ 4 = 3 marks; for 5 and 12, <span class="m">d</span> = 1, and the walk visits all 12. Lesson 5 of this leaf gives <span class="m">d</span> its name and a fast way to find it. Adding <span class="m">k</span> again and again is also multiplying by a count of steps, the subject of lesson 4.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3.3, how many marks of the clock do steps of 8 visit?</summary>
+    <p>3: 0, 8 and 4. The largest number that divides both 8 and 12 is 4, and 12 ÷ 4 = 3. Steps of 8 are steps of 4 taken backwards, because 8 ≡ −4 (mod 12).</p>
+  </details>
+  <div class="plate" id="plate-3-3">
+    <p class="plate-title"><b>Plate 3.3</b> · Step round the dial</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg id="stepSvg" viewBox="0 0 320 320" role="img" aria-labelledby="stepTitle" tabindex="0" style="width:100%;max-width:22rem;height:auto;aspect-ratio:1/1;display:block;align-self:center"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="stepTitle">A dial of n marks. Starting from mark 0, ringed green, crimson lines join each mark to the mark k further on, and every mark the walk visits is filled grey-blue. When the walk returns to 0, the lines close into a star or a polygon.</title></svg>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose a dial and a step. Step once, or run the walk until it returns to 0, and count the marks it visits.</p>
+        <p class="small" style="margin:0">Keyboard: when the dial has focus, the right arrow takes one step and the left arrow takes one back.</p>
+        <div class="ctl">
+          <label for="stepN">Marks on the dial, <span class="m">n</span>: <output id="stepNOut"></output></label>
+          <input type="range" id="stepN" min="2" max="30" step="1" value="12">
+        </div>
+        <div class="ctl">
+          <label for="stepK">Step, <span class="m">k</span>: <output id="stepKOut"></output></label>
+          <input type="range" id="stepK" min="1" max="29" step="1" value="5">
+        </div>
+        <div class="row" role="group" aria-label="Choose a walk">
+          <button class="tog" type="button" data-w="5,12" aria-pressed="true">by 5 on the clock</button>
+          <button class="tog" type="button" data-w="4,12" aria-pressed="false">by 4 on the clock</button>
+          <button class="tog" type="button" data-w="3,26" aria-pressed="false">by 3 on the alphabet</button>
+          <button class="tog" type="button" data-w="10,26" aria-pressed="false">by 10 on the alphabet</button>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="stepOne">Step once</button>
+          <button class="btn primary" type="button" id="stepAll">Walk until back at 0</button>
+          <button class="tog" type="button" id="stepClear">Start again</button>
+        </div>
+        <dl class="ro">
+          <dt>Marks visited</dt><dd id="stepList"></dd>
+          <dt>How many</dt><dd id="stepCount"></dd>
+        </dl>
+        <p class="status" id="stepStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Modular addition adds and wraps: (<span class="m">a</span> + <span class="m">b</span>) mod <span class="m">n</span> depends only on the marks of <span class="m">a</span> and <span class="m">b</span>, so whole turns can be dropped at any step. Every shift by <span class="m">k</span> has an undo, the shift by its additive inverse <span class="m">n</span> − <span class="m">k</span>, and taking away is adding that inverse.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-3-1" data-level="seed" data-mode="number" data-answer="5">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Two shifts make one</h3></div>
+  <p class="needs">Needs: this lesson (Layer 1, turns add).</p>
+  <p>A message is shifted by 11 on the alphabet dial, and then the result is shifted again by 20. The two steps together are one shift. By how much? Enter a number from 0 to 25.</p>
+  <form class="commit"><label><span>The single shift</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Follow one letter. It turns 11 marks on, and then 20 more.</p></details><details class="hint"><summary>Hint 2</summary><p>11 + 20 = 31. Is 31 a mark of the alphabet dial?</p></details><details class="hint"><summary>Hint 3</summary><p>Drop one whole turn of 26 from 31.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Turns add: 11 + 20 = 31, and 31 = 1 × 26 + 5, so the two steps are one shift by <strong>5</strong>. Follow A: it becomes L, letter 11, and then L becomes F, because 11 + 20 = 31 lands on 5. A shift by 5 sends A straight to F.</p><p>So doing a shift cipher twice is no safer than doing it once: it is one shift cipher, with the key 5. To undo both steps at once, shift by 26 − 5 = 21.</p></details>
+</article>
+<article class="challenge" id="challenge-3-2" data-level="branch" data-mode="number" data-answer="19">
+  <div class="chead"><span class="chip branch">Branch</span><h3>The most common letter</h3></div>
+  <p class="needs">Needs: this lesson (Layer 2, undoing a shift), and a fact about English: in most English text, E is the most common letter.</p>
+  <p>A long English message was hidden with a shift cipher, and the key is lost. In the hidden text, X is by far the most common letter. Which shift <span class="m">k</span> was most likely used? Enter a number from 0 to 25.</p>
+  <form class="commit"><label><span>The shift</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A shift moves every copy of a letter to the same new letter. So the most common letter of the message has probably become the most common letter of the hidden text.</p></details><details class="hint"><summary>Hint 2</summary><p>E is 4 and X is 23. Which shift sends 4 to 23?</p></details><details class="hint"><summary>Hint 3</summary><p>4 + <span class="m">k</span> ≡ 23 (mod 26). Take 4 away from both sides.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>E has most likely become X, so 4 + <span class="m">k</span> ≡ 23 (mod 26), and <span class="m">k</span> = 23 − 4 = <strong>19</strong>. To read the message, shift it by the inverse, 26 − 19 = 7, which sends X back to E: 23 + 7 = 30 lands on 4.</p><p>One count of letters replaced 25 trials. It works because a shift moves every letter by the same amount, so the pattern of the letter counts survives, only turned round the dial. It can fail on a short message, where E may not be the most common letter; then the second most common letter, often T, is the next thing to try.</p></details>
+</article>
+<article class="challenge" id="challenge-3-3" data-level="canopy" data-mode="number" data-answer="676">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Two rounds, four keys</h3></div>
+  <p class="needs">Needs: this lesson (Layer 1, turns add), and counting pairs of choices, which the Counting leaf, still to be written, will teach.</p>
+  <p>Alice hides a message in two rounds. In round 1 she shifts the 1st, 3rd, 5th and later odd-placed letters by <span class="m">a</span>, and the 2nd, 4th, 6th and later even-placed letters by <span class="m">b</span>. In round 2 she does the same to the result with two new shifts, <span class="m">c</span> and <span class="m">d</span>. Each of <span class="m">a</span>, <span class="m">b</span>, <span class="m">c</span> and <span class="m">d</span> is chosen from 0 to 25, so she says an attacker faces 26 × 26 × 26 × 26 = 456,976 keys. How many different ciphers can her two rounds actually make?</p>
+  <form class="commit"><label><span>The number of different ciphers</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Follow one letter in an odd place. Which shifts does it meet, and in what order?</p></details><details class="hint"><summary>Hint 2</summary><p>It meets <span class="m">a</span> and then <span class="m">c</span>, and two shifts make one: <span class="m">a</span> + <span class="m">c</span>, wrapped. Letters in even places meet <span class="m">b</span> and then <span class="m">d</span>.</p></details><details class="hint"><summary>Hint 3</summary><p>So the two rounds are one round with two shifts, one for odd places and one for even places. How many pairs of shifts are there?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>An odd-placed letter is shifted by <span class="m">a</span> and then by <span class="m">c</span>, which is one shift by (<span class="m">a</span> + <span class="m">c</span>) mod 26; an even-placed letter is shifted by (<span class="m">b</span> + <span class="m">d</span>) mod 26. So the two rounds make the same cipher as one round with a pair of shifts. Each of the pair can be any of the 26 marks, and every pair can occur, so there are 26 × 26 = <strong>676</strong> different ciphers, not 456,976. Each of them is made by 676 different choices of <span class="m">a</span>, <span class="m">b</span>, <span class="m">c</span> and <span class="m">d</span>, since 456,976 ÷ 676 = 676.</p><p>The invention is to see that the second round adds nothing. An attacker need not even try all 676 pairs: the letters in odd places form one shift cipher and the letters in even places another, and each can be broken by counting letters, as in the Branch challenge. A cipher that uses several shifts in turn, set by a key word, is known as the Vigenère cipher; doing it twice with keys of the same length is no stronger than doing it once.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 4, multiplying on the dial</b></p>
+  <p>This lesson added on the dial, found that every shift has an undo, and turned the alphabet into a cipher. Lesson 4, modular multiplication, multiplies on the dial. It shows that multiplying congruent numbers gives congruent products, the other half of what lesson 2 took on trust, and it finds multipliers that send two letters to one, so that no undo exists. On the way to the Hill cipher in Linear Algebra, lessons 4 to 7 of this leaf come next.</p>
+  <p class="exit">Shifting adds. What happens to the alphabet if every letter is multiplied by 2 instead?</p>
+  <p class="small">Lesson 4 is still to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>Lessons 1 and 2 gave each number its mark and compared two numbers by their marks. This lesson is the first to compute with marks: it adds them, proves the half of lesson 2's trusted rule that concerns sums, and names the additive inverse. The shift cipher carries the lesson, because it makes the undo question urgent and because the alphabet dial, A = 0 to Z = 25, is the dial on which the Hill cipher fruit is built. Multiplication is kept for lesson 4, because it is where the dial first merges marks and an undo can fail.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 3.1 lets the learner turn the wheel and shift a message before the words modular addition or inverse appear. The second shift waits for the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which forward shift undoes a shift by 3. Layer 1 asks where 1,000 + 2,000 lands on the week dial; Layer 2 asks where 4 − 9 lands on the clock; Layer 3 asks what a shift by 13 does to URYYB; Layer 4 asks where 100 + 200 + 300 + 400 lands on the week dial; Layer 5 asks how many marks of the clock steps of 8 visit.</li>
+      <li><strong>Misconception first.</strong> "You must add the whole numbers first and reduce only at the end" is cleared in Layer 1 by a pair: the last digit of a sum, which every learner finds from the last digits alone, against the mark of a sum on the week dial. The pair breaks because the last digit is the mark of the dial of 10 printed in the number, while on other dials the mark needs a division first. The second misconception, that undoing needs a new operation, subtraction, is cleared in Layer 2: taking away is adding the inverse.</li>
+      <li><strong>Principle.</strong> Adding is turning; turns add; whole turns can be dropped at any step, so the marks are enough. Names: modular addition, with addition modulo n as its other name.</li>
+      <li><strong>Statement.</strong> (a + b) mod n = (a mod n + b mod n) mod n, proved from a = qn + r; congruences add, which answers the first half of lesson 2's exit question; the additive inverse n − k, written −k; a − b ≡ a + (n − b). sam.js gains <code>toNumbers</code>, <code>toLetters</code> and <code>caesar</code>, and <code>caesar</code> calls <code>mod</code> from lesson 1.</li>
+      <li><strong>Application.</strong> Caesar's shift of three, from Suetonius, Life of Julius Caesar, section 56, read in J. C. Rolfe's translation for the Loeb Classical Library (1914) and paraphrased here; the Latin alphabet of the time had 23 letters. ROT13, used on Usenet from the early 1980s to hide punchlines and later spoilers. Every shift cipher falls to 25 trials; the Counting leaf is named in plain text.</li>
+      <li><strong>Specifics.</strong> The addition table of the week dial, an HTML table as the leaf allows for arithmetic; every row holds each mark once, because a shift can be undone, which lesson 4 contrasts with the multiplication table. Long sums reduced as they go.</li>
+      <li><strong>Exploration.</strong> Steps of k on a dial of n visit n ÷ d marks, with d the largest number dividing both, named only so; a seed for lesson 4 (repeated adding is multiplying) and lesson 5 (the greatest common divisor).</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the marks cannot give the mark of a sum, or the marks should be multiplied (38 + 51 on the clock). Q2: only the mark of a wait matters, not its size (17 hours against 5). Q3: subtraction on a dial drops the sign, or a negative answer is no mark (3 − 8 on the clock). Q4: a shift runs past Z with no letter, or runs the wrong way (<code>caesar("YES", 3)</code>). Q5: confusing a pair of inverses with a mark that is its own inverse (13 against 1 and 25). Q6: a sum cannot land below where it started, or a row repeats a mark.</li>
+      <li><strong>Challenges.</strong> Seed 3.1 is hard because the learner must think of two shifts as one turn and then wrap the total. Branch 3.2 is hard because it needs a reframe the page does not state: the most common letter survives a shift, so one count of letters replaces trying every key; it then needs subtraction on the dial. Canopy 3.3 is hard because the large count of keys is a decoy: the learner must invent the view that two rounds collapse into one, place by place, and then count pairs, which the Counting leaf will teach.</li>
+      <li><strong>Plate purposes.</strong> Plate 3.1: a shift cipher as two rings of the alphabet dial, one turned against the other, and the undo as a further turn that completes a whole turn. Plate 3.2: the mark of a sum or a difference reached two ways, by the marks and by the whole answer, always meeting; taking away is drawn as adding the inverse. Plate 3.3: repeated steps of k round a dial of n, whose closed path shows how many marks the steps reach.</li>
+      <li><strong>Choices recorded.</strong> The number being added, the given letter and the walk are crimson, where it lands grey-blue, the dial slate, and the mark where two roads meet green, as the leaf's roadmap sets. Every number on the page was computed by script. The Canopy asks about two rounds of alternating shifts rather than two plain shifts, so that its answer does not repeat the Seed's.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 3.1 to 3.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (mod, toNumbers, toLetters, caesar); helpers from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+/* a point at radius r, a fraction t of a turn clockwise from the top */
+function polar(cx, cy, r, t){ var w = t * 2 * Math.PI; return [cx + r * Math.sin(w), cy - r * Math.cos(w)]; }
+/* whole numbers written for people: a true minus sign and thousands separated by commas */
+function num(n){ return (n < 0 ? '−' : '') + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function par(n){ return n < 0 ? '(' + num(n) + ')' : num(n); }
+function whole(s){ var m = String(s).replace(/[−–]/g, '-').replace(/[,\s]/g, '').match(/^-?\d+$/); return m ? parseInt(m[0], 10) : null; }
+function quot(a, n){ return (a - mod(a, n)) / n; }
+function unit(svg, vb){ var w = svg.getBoundingClientRect().width; return w > 0 ? vb / w : 1; }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",ui-monospace,monospace';
+var still = !!P.reduceMotion;
+
+/* ========== Plate 3.1: the Caesar wheel ========== */
+(function(){
+  var svg = $('wheelSvg'), ring = $('wheelIn'), st = $('wheelStatus'), C = 265, STEP = 360 / 26;
+  var letters = all('#wheelIn text.win'), kb = all('#plate-3-1 [data-k]');
+  var k = 3, shown = -3 * STEP, predicted = false, secret = '', raf = 0;
+  function setTurn(rho){
+    shown = rho;
+    ring.setAttribute('transform', 'rotate(' + rho.toFixed(2) + ' ' + C + ' ' + C + ')');
+    letters.forEach(function(t){ t.setAttribute('transform', 'rotate(' + (-rho).toFixed(2) + ' ' + t.getAttribute('x') + ' ' + t.getAttribute('y') + ')'); });
+  }
+  function turnTo(target){
+    cancelAnimationFrame(raf);
+    if (still){ setTurn(target); return; }
+    var from = shown, t0 = null;
+    function frame(ts){
+      if (t0 === null) t0 = ts;
+      var u = Math.min(1, (ts - t0) / 260), e = u * (2 - u);
+      setTurn(from + (target - from) * e);
+      if (u < 1) raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function words(text, s){ return text.toUpperCase().split(/\s+/).map(function(w){ return caesar(w, s); }).filter(function(w){ return w.length; }).join(' '); }
+  function msg(){ return $('msgIn').value; }
+  function show(){
+    var m = msg(), ns = toNumbers(m);
+    secret = words(m, k);
+    $('wheelK').textContent = '+' + k;
+    $('wheelSub').textContent = 'A becomes ' + toLetters([k]);
+    $('wMsgN').textContent = ns.length ? ns.join(', ') : 'no letters yet';
+    $('wSecN').textContent = ns.length ? ns.map(function(x){ return mod(x + k, 26); }).join(', ') : '';
+    $('wSec').textContent = secret || 'no letters yet';
+    press(kb, function(b){ return +b.getAttribute('data-k') === k; });
+    if (!ns.length){ st.className = 'status off'; st.textContent = 'Type a message with at least one letter from A to Z.'; return; }
+    st.className = 'status';
+    st.textContent = k === 0 ? 'A shift by 0 changes nothing: every letter sits over itself.'
+      : 'Shift by ' + k + ': every letter turns ' + k + (k === 1 ? ' mark' : ' marks') + ' on, and letters past Z wrap round to A.';
+  }
+  function setK(v){ k = mod(v, 26); var cur = Math.round(-shown / STEP), d = mod(k - cur, 26); if (d > 13) d -= 26; turnTo(shown - d * STEP); show(); $('wBack').textContent = 'not shifted again yet'; }
+  $('wheelBack').addEventListener('click', function(){ setK(k - 1); });
+  $('wheelOn').addEventListener('click', function(){ setK(k + 1); });
+  kb.forEach(function(b){ b.addEventListener('click', function(){ setK(+b.getAttribute('data-k')); }); });
+  $('msgForm').addEventListener('submit', function(e){ e.preventDefault(); show(); $('wBack').textContent = 'not shifted again yet'; });
+  $('msgIn').addEventListener('input', function(){ show(); $('wBack').textContent = 'not shifted again yet'; });
+  $('againForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!predicted){ st.className = 'status off'; st.textContent = 'Answer the prediction above first, then shift the secret again.'; return; }
+    var j = whole($('againIn').value);
+    if (j === null || Math.abs(j) > 999){ st.className = 'status off'; st.textContent = 'Type a whole number from −999 to 999, such as 23.'; return; }
+    if (!secret){ show(); return; }
+    var back = words(secret, j), plain = words(msg(), 0), total = k + j, m = mod(total, 26);
+    $('wBack').textContent = back;
+    if (back === plain && m === 0){ st.className = 'status on'; st.textContent = 'Back to the message: ' + k + ' + ' + par(j) + ' = ' + num(total) + (total === 0 ? '' : ', which lands on 0') + '. Whole turns change nothing.'; }
+    else { st.className = 'status off'; st.textContent = 'Still hidden: ' + k + ' + ' + par(j) + ' = ' + num(total) + ', which lands on ' + m + ', so the two shifts make one shift by ' + m + '. To come back, the total must be a whole number of turns.'; }
+  });
+  svg.addEventListener('keydown', function(e){
+    var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (d){ e.preventDefault(); setK(k + d); }
+  });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; }); });
+  setTurn(shown); show();
+})();
+
+/* ========== Plate 3.2: add the remainders ========== */
+(function(){
+  var svg = $('sumSvg'), st = $('sumStatus'), C0 = 160, RD = 96;
+  var nIn = $('sumN'), aIn = $('sumA'), bIn = $('sumB'), ob = all('#plate-3-2 [data-op]'), sb = all('#plate-3-2 [data-s]');
+  var n = 12, a = 9, b = 50, op = 1, layer = mk('g', {}, svg);
+  function arc(r, t0, t1){
+    if (t1 - t0 >= 0.9999) t1 = t0 + 0.9999;
+    var p0 = polar(C0, C0, r, t0), p1 = polar(C0, C0, r, t1), big = t1 - t0 > 0.5 ? 1 : 0;
+    return 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 ' + big + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1);
+  }
+  function draw(){
+    while (layer.firstChild) layer.removeChild(layer.firstChild);
+    var k = Math.min(Math.max(1, unit(svg, 320)), 1.35), ra = mod(a, n), rb = op > 0 ? mod(b, n) : mod(-b, n), end = mod(ra + rb, n);
+    mk('circle', { cx: C0, cy: C0, r: RD, style: 'fill:var(--paper);stroke:var(--res);stroke-width:2' }, layer);
+    var every = n > 20 && k > 1.15 ? 2 : 1;
+    for (var m = 0; m < n; m++){
+      var p0 = polar(C0, C0, RD - 7, m / n), p1 = polar(C0, C0, RD, m / n), pl = polar(C0, C0, RD - 22, m / n);
+      mk('line', { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], style: 'stroke:var(--res);stroke-width:2' }, layer);
+      if (m % every === 0 || m === end) mk('text', { x: pl[0], y: pl[1], 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + ((n > 16 ? 11 : 15) * k).toFixed(1) + 'px;fill:' + (m === end ? 'var(--eig)' : 'var(--ink)') + ';font-weight:' + (m === end ? 700 : 400) }, layer).textContent = String(m);
+    }
+    /* the crimson road: the mark of a, then the mark of b (or its inverse) */
+    if (ra > 0) mk('path', { d: arc(RD + 12, 0, ra / n), style: 'fill:none;stroke:var(--v);stroke-width:5;stroke-linecap:round' }, layer);
+    if (rb > 0) mk('path', { d: arc(RD + 12, ra / n, (ra + rb) / n), style: 'fill:none;stroke:var(--v);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 7' }, layer);
+    /* the grey-blue road: straight to the mark of the whole answer */
+    if (end > 0) mk('path', { d: arc(RD + 26, 0, end / n), style: 'fill:none;stroke:var(--av);stroke-width:4;stroke-linecap:round' }, layer);
+    var pe = polar(C0, C0, RD + 19, end / n), ps = polar(C0, C0, RD + 19, 0);
+    mk('circle', { cx: ps[0], cy: ps[1], r: 4, style: 'fill:var(--res)' }, layer);
+    mk('circle', { cx: pe[0], cy: pe[1], r: 11, style: 'fill:none;stroke:var(--eig);stroke-width:3.5' }, layer);
+    mk('text', { x: C0, y: C0 - 10, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: MONO + ';font-size:' + (13 * k).toFixed(1) + 'px;fill:var(--muted)' }, layer).textContent = 'lands on';
+    mk('text', { x: C0, y: C0 + 14, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + (26 * k).toFixed(1) + 'px;font-weight:700;fill:var(--eig)' }, layer).textContent = String(end);
+  }
+  function update(){
+    var sign = op > 0 ? ' + ' : ' − ', ra = mod(a, n), rbm = mod(b, n), w = a + op * b, rw = mod(w, n), qw = quot(w, n);
+    $('sumNOut').textContent = String(n);
+    if (op > 0) $('sumR').textContent = num(a) + ' lands on ' + ra + ', ' + num(b) + ' on ' + rbm + ': ' + ra + ' + ' + rbm + ' = ' + (ra + rbm) + ', mark ' + mod(ra + rbm, n);
+    else $('sumR').textContent = num(a) + ' lands on ' + ra + '; taking ' + num(b) + ' away adds its inverse, ' + mod(-b, n) + ': ' + ra + ' + ' + mod(-b, n) + ' = ' + (ra + mod(-b, n)) + ', mark ' + mod(ra + mod(-b, n), n);
+    $('sumW').textContent = num(a) + sign + par(b) + ' = ' + num(w) + ' = ' + par(qw) + ' × ' + n + ' + ' + rw + ', mark ' + rw;
+    press(ob, function(x){ return +x.getAttribute('data-op') === op; });
+    press(sb, function(x){ var v = x.getAttribute('data-s').split(','); return +v[0] === a && +v[1] === b && +v[2] === n && +v[3] === op; });
+    st.className = 'status on';
+    st.textContent = 'Both roads land on mark ' + rw + '. The whole turns inside ' + num(a) + ' and ' + num(b) + ' change nothing.';
+    draw();
+  }
+  function read(){
+    var va = whole(aIn.value), vb = whole(bIn.value);
+    if (va === null || vb === null || Math.abs(va) > 999999999 || Math.abs(vb) > 999999999){ st.className = 'status off'; st.textContent = 'Type whole numbers from −999,999,999 to 999,999,999, such as 9 and 50.'; return; }
+    a = va; b = vb; update();
+  }
+  [aIn, bIn].forEach(function(el){
+    el.addEventListener('change', read);
+    el.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); read(); } });
+  });
+  nIn.addEventListener('input', function(){ n = +nIn.value; update(); });
+  ob.forEach(function(x){ x.addEventListener('click', function(){ op = +x.getAttribute('data-op'); update(); }); });
+  sb.forEach(function(x){ x.addEventListener('click', function(){ var v = x.getAttribute('data-s').split(','); a = +v[0]; b = +v[1]; n = +v[2]; op = +v[3]; nIn.value = n; aIn.value = num(a); bIn.value = num(b); update(); }); });
+  svg.addEventListener('keydown', function(e){
+    var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!d) return; e.preventDefault(); b += d; bIn.value = num(b); update();
+  });
+  P.watch(svg, draw); update();
+})();
+
+/* ========== Plate 3.3: step round the dial ========== */
+(function(){
+  var svg = $('stepSvg'), st = $('stepStatus'), C0 = 160, RD = 118;
+  var nIn = $('stepN'), kIn = $('stepK'), wb = all('#plate-3-3 [data-w]');
+  var n = 12, k = 5, path = [0], layer = mk('g', {}, svg), timer = 0;
+  function closed(){ return path.length > 1 && path[path.length - 1] === 0; }
+  function draw(){
+    while (layer.firstChild) layer.removeChild(layer.firstChild);
+    var s = Math.min(Math.max(1, unit(svg, 320)), 1.35);
+    mk('circle', { cx: C0, cy: C0, r: RD, style: 'fill:var(--paper);stroke:var(--res);stroke-width:2' }, layer);
+    var seen = {};
+    path.forEach(function(m){ seen[m] = true; });
+    for (var i = 1; i < path.length; i++){
+      var p0 = polar(C0, C0, RD, path[i - 1] / n), p1 = polar(C0, C0, RD, path[i] / n);
+      mk('line', { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], style: 'stroke:var(--v);stroke-width:2.5;stroke-linecap:round' }, layer);
+    }
+    var every = n > 20 && s > 1.15 ? 2 : 1;
+    for (var m = 0; m < n; m++){
+      var p = polar(C0, C0, RD, m / n), pl = polar(C0, C0, RD + 18, m / n);
+      mk('circle', { cx: p[0], cy: p[1], r: (n > 20 ? 4.5 : 6) * s, style: seen[m] ? 'fill:var(--av)' : 'fill:var(--paper);stroke:var(--res);stroke-width:1.5' }, layer);
+      if (m % every === 0 || seen[m]) mk('text', { x: pl[0], y: pl[1], 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + ((n > 16 ? 11 : 14) * s).toFixed(1) + 'px;fill:' + (seen[m] ? 'var(--ink)' : 'var(--muted)') }, layer).textContent = String(m);
+    }
+    var p0z = polar(C0, C0, RD, 0);
+    mk('circle', { cx: p0z[0], cy: p0z[1], r: 11 * s, style: 'fill:none;stroke:var(--eig);stroke-width:3' }, layer);
+    var last = path[path.length - 1], pc = polar(C0, C0, RD, last / n);
+    if (!closed() && path.length > 1) mk('circle', { cx: pc[0], cy: pc[1], r: 10 * s, style: 'fill:none;stroke:var(--v);stroke-width:3' }, layer);
+  }
+  function report(){
+    var marks = closed() ? path.slice(0, -1) : path, steps = path.length - 1;
+    $('stepNOut').textContent = String(n); $('stepKOut').textContent = String(k);
+    $('stepList').textContent = marks.join(', ');
+    $('stepCount').textContent = marks.length + ' of ' + n + ' marks';
+    press(wb, function(x){ var v = x.getAttribute('data-w').split(','); return +v[0] === k && +v[1] === n; });
+    if (closed()){
+      var turns = k * steps / n;
+      st.className = 'status on';
+      st.textContent = 'Back at 0 after ' + steps + (steps === 1 ? ' step' : ' steps') + ': ' + steps + ' × ' + k + ' = ' + (steps * k) + ', which is ' + turns + (turns === 1 ? ' whole turn' : ' whole turns') + '. The walk visits ' + marks.length + ' of the ' + n + ' marks.';
+    } else {
+      st.className = 'status';
+      st.textContent = steps ? 'At mark ' + path[path.length - 1] + ' after ' + steps + (steps === 1 ? ' step' : ' steps') + '. Not back at 0 yet.' : 'At mark 0. Step once, or walk until the steps return to 0.';
+    }
+    draw();
+  }
+  function stepOnce(){ if (closed()) return false; path.push(mod(path[path.length - 1] + k, n)); report(); return true; }
+  function reset(){ clearTimeout(timer); path = [0]; report(); }
+  function walk(){
+    clearTimeout(timer);
+    if (closed()) path = [0];
+    if (still){ while (stepOnce()){} return; }
+    (function go(){ if (stepOnce()) timer = setTimeout(go, 220); })();
+  }
+  function setNK(nn, kk){ n = nn; k = Math.max(1, Math.min(n - 1, kk)); nIn.value = n; kIn.max = String(Math.max(1, n - 1)); kIn.value = k; reset(); }
+  nIn.addEventListener('input', function(){ setNK(+nIn.value, k); });
+  kIn.addEventListener('input', function(){ setNK(n, +kIn.value); });
+  wb.forEach(function(x){ x.addEventListener('click', function(){ var v = x.getAttribute('data-w').split(','); setNK(+v[1], +v[0]); }); });
+  $('stepOne').addEventListener('click', function(){ clearTimeout(timer); stepOnce(); });
+  $('stepAll').addEventListener('click', walk);
+  $('stepClear').addEventListener('click', reset);
+  svg.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ e.preventDefault(); clearTimeout(timer); stepOnce(); }
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); clearTimeout(timer); if (path.length > 1){ path.pop(); report(); } }
+  });
+  P.watch(svg, draw); setNK(12, 5);
+})();
+});
+</script>
+</body>
+</html>
