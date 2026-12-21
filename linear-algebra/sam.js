@@ -129,6 +129,14 @@ function compose3(A, B){
 // Negative when the machine flips the plane, and zero when it crushes the plane onto a line or a point.
 function det(A){ return A[0] * A[3] - A[1] * A[2]; }
 
+// page 12: inverse. The machine that undoes A: swap the two numbers on the main diagonal, change the
+// signs of the other two, and divide by det(A). Null when det(A) is 0, because a crushed plane cannot be uncrushed.
+function inverse(A){
+  var d = det(A);
+  if (Math.abs(d) < 1e-9) return null;
+  return [A[3], -A[1], -A[2], A[0]].map(function(x){ return x / d + 0; });   // + 0 writes -0 as 0
+}
+
 // page 18: eigen. The directions a matrix only stretches, from det(A - λI) = 0.
 // Returns the trace, determinant, discriminant, a kind ('two', 'one', 'scalar', 'complex')
 // and the eigenvalue and unit direction of each eigenvector it finds.

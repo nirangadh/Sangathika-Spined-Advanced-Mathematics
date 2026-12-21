@@ -316,7 +316,7 @@ compose3(R3, T)                                   // [0, -1, -1,  1, 0, 2,  0, 0
       <p>The arithmetic agrees with the picture. Place minus place has last number 1 − 1 = 0: a move, the tip minus the tail of lesson 1. Place plus move has 1 + 0 = 1: a place. Place plus place has last number 2, which is not a place at all until it is halved: the midpoint of two places has last number 1.</p>
     </div></li>
     <li><div>
-      <p><strong>Undo a slide.</strong> The slide by (−<span class="m">a</span>, −<span class="m">b</span>) puts back what the slide by (<span class="m">a</span>, <span class="m">b</span>) moved, and the block rule agrees: [<span class="vec">I</span> <span class="vec">t</span>] [<span class="vec">I</span> −<span class="vec">t</span>] = [<span class="vec">I</span> &nbsp; −<span class="vec">t</span> + <span class="vec">t</span>] = [<span class="vec">I</span> <span class="vec">0</span>], the matrix that does nothing. Lesson 12 asks which machines can be undone at all.</p>
+      <p><strong>Undo a slide.</strong> The slide by (−<span class="m">a</span>, −<span class="m">b</span>) puts back what the slide by (<span class="m">a</span>, <span class="m">b</span>) moved, and the block rule agrees: [<span class="vec">I</span> <span class="vec">t</span>] [<span class="vec">I</span> −<span class="vec">t</span>] = [<span class="vec">I</span> &nbsp; −<span class="vec">t</span> + <span class="vec">t</span>] = [<span class="vec">I</span> <span class="vec">0</span>], the matrix that does nothing. <a href="../../inverse-matrix/">Lesson 12, the inverse matrix</a>, asks which machines can be undone at all.</p>
     </div></li>
   </ol>
   <div class="worked">
@@ -408,7 +408,7 @@ compose3(R3, T)                                   // [0, -1, -1,  1, 0, 2,  0, 0
   <p class="result" hidden aria-live="polite"></p>
   <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Run the two steps backwards, last step first. Which point does the slide by (2, 1) send to (0, 0)?</p></details><details class="hint"><summary>Hint 2</summary><p>The slide sends (−2, −1) to the origin. Which point does <span class="vec">R</span> turn to (−2, −1)?</p></details><details class="hint"><summary>Hint 3</summary><p><span class="vec">R</span> sends (<span class="m">x</span>, <span class="m">y</span>) to (−<span class="m">y</span>, <span class="m">x</span>). Solve −<span class="m">y</span> = −2 and <span class="m">x</span> = −1.</p></details></div>
   <p class="hint-count">Hints used: 0 of 3</p>
-  <details class="solution" hidden><summary>Solution</summary><p>Undo the steps in the reverse order. The slide by (2, 1) sends (−2, −1) to the origin, and <span class="vec">R</span> turns (−1, 2) to (−2, −1). So the point is <strong>(−1, 2)</strong>.</p><p>Check with the matrix, row by row: 0 × (−1) − 1 × 2 + 2 × 1 = 0, and 1 × (−1) + 0 × 2 + 1 × 1 = 0. Running steps backwards in reverse order, last step first, is how lesson 12 undoes a whole machine at once.</p></details>
+  <details class="solution" hidden><summary>Solution</summary><p>Undo the steps in the reverse order. The slide by (2, 1) sends (−2, −1) to the origin, and <span class="vec">R</span> turns (−1, 2) to (−2, −1). So the point is <strong>(−1, 2)</strong>.</p><p>Check with the matrix, row by row: 0 × (−1) − 1 × 2 + 2 × 1 = 0, and 1 × (−1) + 0 × 2 + 1 × 1 = 0. Running steps backwards in reverse order, last step first, is how <a href="../../inverse-matrix/">lesson 12, the inverse matrix</a>, undoes a whole machine at once.</p></details>
 </article>
 <article class="challenge" id="challenge-2" data-level="branch" data-mode="ordered" data-answer="1, -2">
   <div class="chead"><span class="chip branch">Branch</span><h3>Turn, slide, turn back</h3></div>
@@ -434,7 +434,7 @@ compose3(R3, T)                                   // [0, -1, -1,  1, 0, 2,  0, 0
 
 <section class="next" id="next" aria-label="Next lesson">
   <p class="eyebrow">Next · <b>lesson 10, determinant</b></p>
-  <p>This fruit lifted the plane one floor up, so that a slide became a matrix and every move a screen makes became one product. The route goes on to <a href="../../determinant/">lesson 10, determinant</a>, which gives every machine one number: how much it stretches area. A slide never changes the area of a shape, and its 3 × 3 matrix is a shear of space. Lesson 10 finds the plane's version of that number, and lesson 12 uses it to decide which machines can be undone.</p>
+  <p>This fruit lifted the plane one floor up, so that a slide became a matrix and every move a screen makes became one product. The route goes on to <a href="../../determinant/">lesson 10, determinant</a>, which gives every machine one number: how much it stretches area. A slide never changes the area of a shape, and its 3 × 3 matrix is a shear of space. Lesson 10 finds the plane's version of that number, and <a href="../../inverse-matrix/">lesson 12, the inverse matrix</a>, uses it to decide which machines can be undone.</p>
   <p class="exit">Why must the last number of a point be exactly 1?</p>
   <p><a href="../../determinant/">Go on to lesson 10, determinant</a>, where every machine gets one number: how much it stretches area.</p>
 </section>

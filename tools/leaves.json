@@ -504,8 +504,8 @@
      "title": "Inverse",
      "standard_term": "inverse matrix",
      "slug": "inverse-matrix",
-     "status": "planned",
-     "brief": "The <b>inverse</b> is the matrix that undoes A, when undoing is possible.",
+     "status": "built",
+     "brief": "The <b>inverse matrix</b> undoes a matrix: it sends every output back to the input it came from.",
      "demos": [
       {
        "k": 1,
@@ -514,6 +514,14 @@
       {
        "k": 2,
        "name": "Try to undo P"
+      },
+      {
+       "k": 3,
+       "name": "Swap, change signs, divide"
+      },
+      {
+       "k": 4,
+       "name": "Undo reads the grid"
       }
      ],
      "levels": [
@@ -521,7 +529,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "a crushed plane cannot be uncrushed"
+     "forward": "a crushed plane cannot be uncrushed",
+     "seo_title": "Inverse matrix: how to undo a matrix, visually",
+     "description": "The inverse matrix undoes a matrix: it sends every output back to its input. Run a machine and its undo, and find which machines cannot be undone.",
+     "idea": "The inverse matrix undoes a matrix: it sends every output back to the input it came from.",
+     "prerequisites": [
+      9,
+      10
+     ],
+     "teaches": [
+      "inverse",
+      "invertible",
+      "identity matrix"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-21"
     },
     {
      "number": 13,
@@ -923,7 +945,17 @@
     {
      "term": "inverse",
      "page": 12,
-     "def": "The machine that undoes A; it exists only when the determinant is not zero."
+     "def": "The inverse matrix A⁻¹ undoes the matrix A: A⁻¹A = AA⁻¹ = I. It exists exactly when the determinant of A is not 0."
+    },
+    {
+     "term": "invertible",
+     "page": 12,
+     "def": "Having an inverse. A matrix is invertible exactly when its determinant is not 0; a matrix with no inverse is called singular."
+    },
+    {
+     "term": "identity matrix",
+     "page": 12,
+     "def": "The matrix I, with 1 on the main diagonal and 0 elsewhere, that does nothing: IA = AI = A."
     },
     {
      "term": "elimination",
