@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="modular-arithmetic">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Modular multiplication: times tables on a dial | Sangathika</title>
+<meta name="description" content="Modular multiplication multiplies and wraps; some multipliers shuffle the marks, and others merge them. Multiply the alphabet, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/modular-arithmetic/modular-multiplication/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Modular multiplication: times tables on a dial">
+<meta property="og:description" content="Modular multiplication multiplies and wraps; some multipliers shuffle the marks, and others merge them. Multiply the alphabet, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/modular-arithmetic/modular-multiplication/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/modular-arithmetic-modular-multiplication.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Multiplying on the dial: modular multiplication lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Multiplying on the dial: modular multiplication","description":"Modular multiplication multiplies and wraps; some multipliers shuffle the marks, and others merge them. Multiply the alphabet, predict, then see why.","url":"https://www.sangathika.com/modular-arithmetic/modular-multiplication/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"modular multiplication","url":"https://www.sangathika.com/modular-arithmetic/#term-modular-multiplication"},{"@type":"DefinedTerm","name":"multiplicative cipher","url":"https://www.sangathika.com/modular-arithmetic/#term-multiplicative-cipher"}],"isPartOf":{"@type":"Course","name":"Modular arithmetic","url":"https://www.sangathika.com/modular-arithmetic/"},"position":4,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-22","dateModified":"2026-12-22","image":"https://www.sangathika.com/assets/cards/modular-arithmetic-modular-multiplication.png","competencyRequired":[{"@type":"DefinedTerm","name":"modulo operation"},{"@type":"DefinedTerm","name":"modular addition"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Modular arithmetic","item":"https://www.sangathika.com/modular-arithmetic/"},{"@type":"ListItem","position":3,"name":"Multiplying on the dial: modular multiplication","item":"https://www.sangathika.com/modular-arithmetic/modular-multiplication/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Modular arithmetic</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Modular arithmetic · lesson 4</p>
+    <h1>Multiplying on the dial: modular multiplication</h1>
+    <p class="idea"><strong>Modular multiplication</strong> multiplies and wraps; some multipliers shuffle the marks, and others merge them.</p>
+    <p class="lede">Can every multiplier hide a message? The wheel multiplies every letter by 3 on the alphabet dial: B, which is 1, becomes D, which is 3, and HELLO becomes VMHHQ. Type a message of your own. Then predict what happens when the multiplier is 2.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Every letter of a message is multiplied by 2 on the alphabet dial, A = 0 to Z = 25. Can the secret still be read back, letter for letter?</p><div class="opts"><button class="opt" type="button">Yes: halve every number to undo it</button><button class="opt" type="button" data-correct>No: two letters land on each letter it reaches</button><button class="opt" type="button">Yes, but only for the letters A to M</button></div><p class="fb" hidden aria-live="polite">Times 2 sends A (0) to A, and N (13) to 26, which wraps to 0: A again. B (1) becomes C (2), and so does O (14), because 28 wraps to 2. Every letter that times 2 reaches is reached from two letters, and the 13 letters with odd numbers are never reached at all. A secret C could have been B or O, and halving cannot say which. Times 3 reaches every letter once. Now press Times 2 in the plate and read the secret back.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../modulo-operation/">lesson 1, the dial: the modulo operation</a>, where <span class="m">a</span> mod <span class="m">n</span> is the mark where <span class="m">a</span> lands; and <a href="../modular-addition/">lesson 3, adding on the dial: modular addition</a>, where a shift by <span class="m">k</span> always has an undo.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. A <a href="../#term-dial">dial</a> is a circle with <span class="m">n</span> marks round its rim, numbered 0 to <span class="m">n</span> − 1 clockwise from the top. A <a href="../#term-mark">mark</a> is one of those places. To <a href="../#term-wrap">wrap</a> is to go on past the last mark to 0. The alphabet is a dial of 26, with A = 0 to Z = 25. Two more house words, shuffle and merge, are met in Layer 1.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-4-1">
+    <p class="plate-title"><b>Plate 4.1</b> · Multiply the alphabet</p>
+    <svg id="mulSvg" viewBox="0 0 530 530" role="img" aria-labelledby="mulTitle" tabindex="0" style="width:100%;max-width:30rem;height:auto;aspect-ratio:1/1;align-self:center;display:block">
+      <metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata>
+      <title id="mulTitle">A cipher wheel for multiplying: an outer ring of the letters A to Z, and an inner ring that shows, under each letter, the letter it becomes when its number is multiplied by 3 on the alphabet dial: A under A, D under B, G under C, and B under J. The letter B is ringed crimson and the D under it grey-blue, and the multiplier is written in the centre.</title>
+      <circle cx="265" cy="265" r="252" style="fill:var(--bark-tint, var(--surface));stroke:var(--ink);stroke-width:3"/>
+      <path d="M289.5 63.5L295.4 14.8M337.0 75.2L354.4 29.4M380.3 97.9L408.2 57.6M416.9 130.4L453.6 97.9M444.7 170.7L488.1 147.9M462.1 216.4L509.7 204.7M468.0 265.0L517.0 265.0M462.1 313.6L509.7 325.3M444.7 359.3L488.1 382.1M416.9 399.6L453.6 432.1M380.3 432.1L408.2 472.4M337.0 454.8L354.4 500.6M289.5 466.5L295.4 515.2M240.5 466.5L234.6 515.2M193.0 454.8L175.6 500.6M149.7 432.1L121.8 472.4M113.1 399.6L76.4 432.1M85.3 359.3L41.9 382.1M67.9 313.6L20.3 325.3M62.0 265.0L13.0 265.0M67.9 216.4L20.3 204.7M85.3 170.7L41.9 147.9M113.1 130.4L76.4 97.9M149.7 97.9L121.8 57.6M193.0 75.2L175.6 29.4M240.5 63.5L234.6 14.8" style="stroke:var(--rule);stroke-width:1.5"/>
+      <text class="wout" x="265.0" y="38.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">A</text>
+      <text class="wout" x="319.3" y="44.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">B</text>
+      <text class="wout" x="370.5" y="64.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">C</text>
+      <text class="wout" x="415.5" y="95.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">D</text>
+      <text class="wout" x="451.8" y="136.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">E</text>
+      <text class="wout" x="477.2" y="184.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">F</text>
+      <text class="wout" x="490.3" y="237.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">G</text>
+      <text class="wout" x="490.3" y="292.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">H</text>
+      <text class="wout" x="477.2" y="345.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">I</text>
+      <text class="wout" x="451.8" y="394.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">J</text>
+      <text class="wout" x="415.5" y="434.9" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">K</text>
+      <text class="wout" x="370.5" y="466.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">L</text>
+      <text class="wout" x="319.3" y="485.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">M</text>
+      <text class="wout" x="265.0" y="492.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">N</text>
+      <text class="wout" x="210.7" y="485.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">O</text>
+      <text class="wout" x="159.5" y="466.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">P</text>
+      <text class="wout" x="114.5" y="434.9" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">Q</text>
+      <text class="wout" x="78.2" y="394.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">R</text>
+      <text class="wout" x="52.8" y="345.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">S</text>
+      <text class="wout" x="39.7" y="292.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">T</text>
+      <text class="wout" x="39.7" y="237.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">U</text>
+      <text class="wout" x="52.8" y="184.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">V</text>
+      <text class="wout" x="78.2" y="136.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">W</text>
+      <text class="wout" x="114.5" y="95.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">X</text>
+      <text class="wout" x="159.5" y="64.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">Y</text>
+      <text class="wout" x="210.7" y="44.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">Z</text>
+      <circle cx="265" cy="265" r="200" style="fill:var(--paper);stroke:var(--ink);stroke-width:2.5"/>
+      <path d="M283.1 116.1L289.1 66.5M318.2 124.7L335.9 78.0M350.2 141.6L378.6 100.4M377.3 165.5L414.7 132.4M397.8 195.3L442.1 172.1M410.6 229.1L459.2 217.1M415.0 265.0L465.0 265.0M410.6 300.9L459.2 312.9M397.8 334.7L442.1 357.9M377.3 364.5L414.7 397.6M350.2 388.4L378.6 429.6M318.2 405.3L335.9 452.0M283.1 413.9L289.1 463.5M246.9 413.9L240.9 463.5M211.8 405.3L194.1 452.0M179.8 388.4L151.4 429.6M152.7 364.5L115.3 397.6M132.2 334.7L87.9 357.9M119.4 300.9L70.8 312.9M115.0 265.0L65.0 265.0M119.4 229.1L70.8 217.1M132.2 195.3L87.9 172.1M152.7 165.5L115.3 132.4M179.8 141.6L151.4 100.4M211.8 124.7L194.1 78.0M246.9 116.1L240.9 66.5" style="stroke:var(--rule);stroke-width:1.5"/>
+      <circle cx="265" cy="265" r="150" style="fill:none;stroke:var(--res);stroke-width:2"/>
+      <text class="win" x="265.0" y="89.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">A</text>
+      <text class="win" x="307.1" y="94.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">D</text>
+      <text class="win" x="346.8" y="109.2" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">G</text>
+      <text class="win" x="381.7" y="133.3" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">J</text>
+      <text class="win" x="409.8" y="165.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">M</text>
+      <text class="win" x="429.6" y="202.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">P</text>
+      <text class="win" x="439.7" y="243.8" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">S</text>
+      <text class="win" x="439.7" y="286.2" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">V</text>
+      <text class="win" x="429.6" y="327.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">Y</text>
+      <text class="win" x="409.8" y="365.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">B</text>
+      <text class="win" x="381.7" y="396.7" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">E</text>
+      <text class="win" x="346.8" y="420.8" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">H</text>
+      <text class="win" x="307.1" y="435.9" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">K</text>
+      <text class="win" x="265.0" y="441.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">N</text>
+      <text class="win" x="222.9" y="435.9" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">Q</text>
+      <text class="win" x="183.2" y="420.8" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">T</text>
+      <text class="win" x="148.3" y="396.7" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">W</text>
+      <text class="win" x="120.2" y="365.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">Z</text>
+      <text class="win" x="100.4" y="327.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">C</text>
+      <text class="win" x="90.3" y="286.2" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">F</text>
+      <text class="win" x="90.3" y="243.8" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">I</text>
+      <text class="win" x="100.4" y="202.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">L</text>
+      <text class="win" x="120.2" y="165.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">O</text>
+      <text class="win" x="148.3" y="133.3" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">R</text>
+      <text class="win" x="183.2" y="109.2" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">U</text>
+      <text class="win" x="222.9" y="94.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">X</text>
+      <g id="mulRings">
+        <circle cx="319.3" cy="44.6" r="21" style="fill:none;stroke:var(--v);stroke-width:3.5"/>
+        <circle cx="307.1" cy="94.1" r="19" style="fill:none;stroke:var(--av);stroke-width:3.5"/>
+      </g>
+      <text id="mulA" x="265" y="250" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:64px;fill:var(--v)">×3</text>
+      <text id="mulSub" x="265" y="302" text-anchor="middle" dominant-baseline="central" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:17px;fill:var(--muted)">B becomes D</text>
+    </svg>
+    <div class="row" role="group" aria-label="Choose the multiplier">
+      <button class="btn" type="button" id="mulDown">Multiplier − 1</button>
+      <button class="btn" type="button" id="mulUp">Multiplier + 1</button>
+      <button class="tog" type="button" data-a="3" aria-pressed="true">Times 3</button>
+      <button class="tog" type="button" data-a="2" aria-pressed="false">Times 2</button>
+      <button class="tog" type="button" data-a="1" aria-pressed="false">Times 1</button>
+    </div>
+    <form class="commit" id="mulForm">
+      <label><span>The message, in letters A to Z</span><input id="mulIn" type="text" autocomplete="off" spellcheck="false" maxlength="40" value="HELLO WORLD"></label>
+      <button class="btn primary" type="submit">Multiply it</button>
+    </form>
+    <dl class="ro">
+      <dt>Numbers</dt><dd id="mMsgN"></dd>
+      <dt>Multiplied</dt><dd id="mSecN"></dd>
+      <dt>Secret</dt><dd id="mSec"></dd>
+      <dt>Read back</dt><dd id="mBack"></dd>
+      <dt>Reached</dt><dd id="mReach"></dd>
+    </dl>
+    <p class="status" id="mulStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 4.1: choose a multiplier, type a message, and read the secret off the inner ring. Read back lists, for each secret letter, every letter that could have made it. Times 2 opens once you have answered the prediction. When the wheel has focus, the left and right arrow keys choose a letter and the up and down arrow keys change the multiplier.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../modulo-operation/" title="Lesson 1: The dial" aria-label="Lesson 1: The dial">01</a></li><li class="built"><a href="../congruence-modulo-n/" title="Lesson 2: Congruence" aria-label="Lesson 2: Congruence">02</a></li><li class="built"><a href="../modular-addition/" title="Lesson 3: Adding on the dial" aria-label="Lesson 3: Adding on the dial">03</a></li><li class="built current"><a href="../modular-multiplication/" title="Lesson 4: Multiplying on the dial" aria-label="Lesson 4: Multiplying on the dial" aria-current="page">04</a></li><li><span title="Lesson 5: Greatest common divisor" aria-label="Lesson 5: Greatest common divisor">05</span></li><li><span title="Lesson 6: Euclid backwards" aria-label="Lesson 6: Euclid backwards">06</span></li><li><span title="Lesson 7: Inverses on the dial" aria-label="Lesson 7: Inverses on the dial">07</span></li><li><span title="Lesson 8: Solving on the dial" aria-label="Lesson 8: Solving on the dial">08</span></li><li><span title="Lesson 9: Primes and factors" aria-label="Lesson 9: Primes and factors">09</span></li><li><span title="Lesson 10: Pythagorean triples" aria-label="Lesson 10: Pythagorean triples">10</span></li><li><span title="Lesson 11: Two dials at once" aria-label="Lesson 11: Two dials at once">11</span></li><li><span title="Lesson 12: Powers on the dial" aria-label="Lesson 12: Powers on the dial">12</span></li><li><span title="Lesson 13: Fermat&#x27;s little theorem" aria-label="Lesson 13: Fermat&#x27;s little theorem">13</span></li><li><span title="Lesson 14: Counting the units" aria-label="Lesson 14: Counting the units">14</span></li><li><span title="Lesson 15: Order and primitive roots" aria-label="Lesson 15: Order and primitive roots">15</span></li><li><span title="Lesson 16: The hard direction" aria-label="Lesson 16: The hard direction">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 2 and 3</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Is 39 ≡ 13 (mod 26)?</p><div class="opts"><button class="opt" type="button" data-correct>Yes: 39 − 13 = 26, one whole turn</button><button class="opt" type="button">No: 39 is not a mark of the alphabet dial</button><button class="opt" type="button">No: 39 and 13 are different numbers</button></div><p class="fb" hidden aria-live="polite">39 − 13 = 26, a whole turn, so 39 and 13 land on the same mark, the letter N. A number does not need to be a mark to land on one, and congruent numbers are usually different numbers. Lesson 2 stacked the number line in whole turns so that such numbers share a column, in <a href="../congruence-modulo-n/#plate-2-2">Plate 2.2 of lesson 2, congruence modulo <span class="m">n</span></a>. This lesson finds that 2 × 13 = 26 lands on 0.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>On the clock, a dial of 12, steps of 4 from 0 visit which marks before they return to 0?</p><div class="opts"><button class="opt" type="button">Every mark: 4 is not 0</button><button class="opt" type="button" data-correct>0, 4 and 8</button><button class="opt" type="button">0, 4, 8, 12 and 16</button></div><p class="fb" hidden aria-live="polite">4, 8, and then 12, which is a whole turn and lands on 0. So the walk visits only 0, 4 and 8, and 12 and 16 are not marks of the clock: they land on 0 and 4. The walk is in <a href="../modular-addition/#plate-3-3">Plate 3.3 of lesson 3, modular addition</a>. After <span class="m">k</span> steps the walk is at 4 × <span class="m">k</span>, so this lesson calls it multiplying by 4.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Times a is a machine on the marks</a></li>
+    <li><a href="#l2"><span>2</span>The rule, and when a multiplier merges</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: the multiplicative cipher</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: the multiplication table and long products</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: times-table circles</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">How modular multiplication works: shuffle or merge</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 3 turned every letter by the same amount. This lesson multiplies every letter by the same number. Times 3 on the alphabet dial sends B (1) to D (3) and C (2) to G (6). J (9) goes to 27, which wraps to 1, the letter B. Multiplying on a dial of <span class="m">n</span> marks and taking the remainder is called <a href="../#term-modular-multiplication">modular multiplication</a>, or multiplication modulo <span class="m">n</span>.</p>
+    <p><strong>Times <span class="m">a</span> is a machine on the marks.</strong> Each mark goes in, and one mark comes out. Two things can happen. In a <a href="../#term-shuffle">shuffle</a>, different marks always come out as different marks, so every mark is reached exactly once: the marks are only put in a new order. Times 3 on the alphabet dial is a shuffle. In a <a href="../#term-merge">merge</a>, two different marks come out as one, so some marks are never reached. Times 2 on the alphabet dial is a merge: it sends A (0) and N (13) both to A, and it reaches only the 13 even marks.</p>
+    <p><strong>A merge cannot be undone.</strong> If the secret letter is A, nothing in it tells you whether the message had A or N. A shuffle can be undone, because each secret letter came from exactly one letter. Lesson 7 of this leaf finds the undo.</p>
+    <p><strong>This is new.</strong> On the number line, doubling never sends two numbers to one, and only 0 doubles to 0. On the dial of 26, 2 × 13 = 26, which lands on 0: two marks that are not 0 multiply to 0. Doubling winds the dial round itself twice, and its second half lands on its first. Linear Algebra met the same split. A machine that crushes the plane onto a line, with determinant 0 in <a href="../../linear-algebra/determinant/">lesson 10 of that leaf, the determinant</a>, has no undo, as <a href="../../linear-algebra/inverse-matrix/">lesson 12, the inverse matrix</a>, showed. A merge is the dial's crushed plane.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Dealing cards by skips, and multiplying on a dial</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A card table</p>
+        <h3>Dealing by skips</h3>
+        <p>Six players sit at seats 0 to 5. The dealer gives card 0 to seat 0, then moves 5 seats on for each next card: seats 0, 5, 4, 3, 2, 1. Every player gets one card. A dealer who moves 2 seats on gives cards to seats 0, 2, 4, 0, 2, 4. Three players get two cards, and three get none.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A dial</p>
+        <h3>Times a</h3>
+        <p>Times 5 on the dial of 6 sends the marks 0 to 5 to 0, 5, 4, 3, 2, 1: a shuffle. Times 2 sends them to 0, 2, 4, 0, 2, 4: a merge. 0 and 3 land together, and so do 1 and 4, and 2 and 5.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>They are the same rule. After <span class="m">k</span> cards the dealer has moved <span class="m">k</span> × <span class="m">a</span> seats, so card <span class="m">k</span> goes to the mark of <span class="m">k</span> × <span class="m">a</span>. Dealing by skips is lesson 3's walk, and the walk is multiplication.</p>
+      <p>The comparison breaks at the repair. A dealer who skips seats can move one seat further at the end of each round, and every player still gets a fair hand. A cipher has no such repair: once two letters land on one, nothing done afterwards can tell them apart.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 4.2, pick times 4 on the dial of 10. How many of the 10 marks does it reach?</summary>
+    <p>5: the marks 0, 4, 8, 2 and 6. Times 4 sends 5 to 20, which lands on 0, so marks 5 apart land together: 0 and 5, 1 and 6, and so on. Ten marks land in pairs on five.</p>
+  </details>
+  <div class="plate" id="plate-4-2">
+    <p class="plate-title"><b>Plate 4.2</b> · Shuffle or merge?</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg id="mapSvg" viewBox="0 0 320 320" role="img" aria-labelledby="mapTitle" tabindex="0" style="width:100%;max-width:22rem;height:auto;aspect-ratio:1/1;display:block;align-self:center"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="mapTitle">Two rings of the same n marks. A line runs from each mark k on the outer ring to the mark a × k on the inner ring. The chosen mark and its line are crimson; other marks that land on the same inner mark have grey-blue lines. Inner marks that are reached are filled grey-blue, and marks never reached are left empty.</title></svg>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Each outer mark is sent to an inner mark. Choose a dial and a multiplier, and look for inner marks with two lines, or none.</p>
+        <p class="small" style="margin:0">Keyboard: when the dial has focus, the left and right arrow keys choose a mark, and the up and down arrow keys change <span class="m">a</span>. A tap on an outer mark chooses it.</p>
+        <div class="ctl">
+          <label for="mapN">Marks on the dial, <span class="m">n</span>: <output id="mapNOut"></output></label>
+          <input type="range" id="mapN" min="2" max="30" step="1" value="26">
+        </div>
+        <div class="ctl">
+          <label for="mapA">Multiplier, <span class="m">a</span>: <output id="mapAOut"></output></label>
+          <input type="range" id="mapA" min="0" max="25" step="1" value="2">
+        </div>
+        <div class="row" role="group" aria-label="Choose a multiplier and a dial">
+          <button class="tog" type="button" data-m="2,26" aria-pressed="true">times 2 on the alphabet</button>
+          <button class="tog" type="button" data-m="3,26" aria-pressed="false">times 3 on the alphabet</button>
+          <button class="tog" type="button" data-m="4,10" aria-pressed="false">times 4 on 10</button>
+          <button class="tog" type="button" data-m="6,9" aria-pressed="false">times 6 on 9</button>
+          <button class="tog" type="button" data-m="5,12" aria-pressed="false">times 5 on the clock</button>
+        </div>
+        <dl class="ro">
+          <dt>Lands on</dt><dd id="mapList"></dd>
+          <dt>Reached</dt><dd id="mapCount"></dd>
+          <dt>Chosen</dt><dd id="mapSel"></dd>
+        </dl>
+        <p class="status" id="mapStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Times 4 on the clock, a dial of 12, sends 1 to 4. Which other mark does it also send to 4?</p><div class="opts"><button class="opt" type="button">Mark 2</button><button class="opt" type="button" data-correct>Mark 7</button><button class="opt" type="button">None: different marks land on different marks</button></div><p class="fb" hidden aria-live="polite">4 × 7 = 28 = 2 × 12 + 4, so 7 lands on 4, just as 1 does. So do 4 and 10: 16 and 40 also land on 4. Times 4 is a merge on the clock, and it reaches only 0, 4 and 8. Mark 2 goes to 8. Different marks landing on different marks is what a shuffle does, and times 4 on the clock is not one.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>On the alphabet dial, which product lands on 0?</p><div class="opts"><button class="opt" type="button" data-correct>2 × 13</button><button class="opt" type="button">3 × 9</button><button class="opt" type="button">5 × 5</button></div><p class="fb" hidden aria-live="polite">2 × 13 = 26, one whole turn, so it lands on 0, although neither 2 nor 13 is 0. On the number line a product of two numbers that are not 0 is never 0; on a dial it can be. 3 × 9 = 27 lands on 1, and 5 × 5 = 25 lands on 25.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The rule of modular multiplication, and when a multiplier merges</h2>
+  </div>
+  <div class="prose">
+    <p>For whole numbers <span class="m">a</span> and <span class="m">b</span> and a dial of <span class="m">n</span> marks:</p>
+  </div>
+  <div class="eq big" aria-label="a times b, mod n, equals a mod n times b mod n, all mod n.">
+    <span style="white-space:nowrap">(<span class="m">a</span> × <span class="m">b</span>) mod <span class="m">n</span></span> <span style="white-space:nowrap">= (<span class="m">a</span> mod <span class="m">n</span> × <span class="m">b</span> mod <span class="m">n</span>) mod <span class="m">n</span></span>
+  </div>
+  <div class="prose">
+    <p>The last mod <span class="m">n</span> is needed because a product of two marks can wrap many times: on the clock, 7 × 8 = 56 = 4 × 12 + 8, which lands on 8.</p>
+    <p><strong>Why it always works.</strong> Write <span class="m">a</span> = <span class="m">q</span> × <span class="m">n</span> + <span class="m">r</span> and <span class="m">b</span> = <span class="m">p</span> × <span class="m">n</span> + <span class="m">s</span>, as lesson 1 did. Multiply out: <span class="m">a</span> × <span class="m">b</span> = (<span class="m">q</span> × <span class="m">p</span> × <span class="m">n</span> + <span class="m">q</span> × <span class="m">s</span> + <span class="m">p</span> × <span class="m">r</span>) × <span class="m">n</span> + <span class="m">r</span> × <span class="m">s</span>. Everything but <span class="m">r</span> × <span class="m">s</span> is whole turns, which change nothing. So the marks are enough, as they were for sums.</p>
+    <p><strong>Congruences multiply.</strong> If <span class="m">a</span> ≡ <span class="m">b</span> and <span class="m">c</span> ≡ <span class="m">d</span> (mod <span class="m">n</span>), then <span class="m">a</span> × <span class="m">c</span> ≡ <span class="m">b</span> × <span class="m">d</span> (mod <span class="m">n</span>), because <span class="m">a</span> × <span class="m">c</span> − <span class="m">b</span> × <span class="m">d</span> = <span class="m">a</span> × (<span class="m">c</span> − <span class="m">d</span>) + <span class="m">d</span> × (<span class="m">a</span> − <span class="m">b</span>), and both parts are whole turns. In particular 2<span class="m">a</span> ≡ 2<span class="m">b</span>, the second half of lesson 2's closing question. With lesson 3, this proves the rule that lesson 2 took on trust for casting out nines.</p>
+    <p><strong>When times <span class="m">a</span> merges.</strong> Times <span class="m">a</span> shuffles a dial of <span class="m">n</span> exactly when no whole number above 1 divides both <span class="m">a</span> and <span class="m">n</span>. Nothing above 1 divides both 3 and 26, so times 3 shuffles the alphabet dial; 2 divides both 2 and 26, so times 2 merges. One half of the rule is quick to see. If <span class="m">d</span> above 1 divides both, the mark <span class="m">n</span> ÷ <span class="m">d</span> is not 0, but <span class="m">a</span> × (<span class="m">n</span> ÷ <span class="m">d</span>) = (<span class="m">a</span> ÷ <span class="m">d</span>) × <span class="m">n</span> is whole turns, so it lands on 0, together with 0. For times 2 on the alphabet dial, that mark is 13. Lessons 5 and 7 of this leaf prove the other half.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 4.2, pick times 6 on the dial of 9. Shuffle or merge, and which marks does it reach?</summary>
+    <p>A merge: 3 divides both 6 and 9. It reaches only 0, 6 and 3, and the mark 9 ÷ 3 = 3 lands on 0, because 6 × 3 = 18 is two whole turns.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds one function to the leaf's library, <a href="../sam.js">sam.js</a>: <code>timesMap(a, n)</code> lists where each mark 0 to <span class="m">n</span> − 1 lands under times <span class="m">a</span>, using <code>mod</code> from lesson 1.</p>
+<pre><code>timesMap(5, 6)      // [0, 5, 4, 3, 2, 1]: every mark once, a shuffle
+timesMap(2, 6)      // [0, 2, 4, 0, 2, 4]: 0 and 3 both land on 0, a merge
+timesMap(2, 26)[13] // 0: 2 × 13 = 26, one whole turn
+toLetters(toNumbers("HELLO").map(x => mod(3 * x, 26)))   // "VMHHQ"</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>On the week dial, a dial of 7, 100 lands on mark 2 and 200 lands on mark 4. Where does 100 × 200 land?</p><div class="opts"><button class="opt" type="button" data-correct>On mark 1</button><button class="opt" type="button">On mark 6: 2 + 4</button><button class="opt" type="button">The marks cannot tell: you must multiply first</button></div><p class="fb" hidden aria-live="polite">The marks are enough: 2 × 4 = 8, which wraps to 1. Multiplying first agrees: 100 × 200 = 20,000 = 2,857 × 7 + 1. Adding the marks gives the mark of the sum, 300, not of the product.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>Which multiplier shuffles the clock, a dial of 12?</p><div class="opts"><button class="opt" type="button">6</button><button class="opt" type="button">8</button><button class="opt" type="button" data-correct>7</button></div><p class="fb" hidden aria-live="polite">No whole number above 1 divides both 7 and 12, so times 7 reaches every mark once: 0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5. 6 and 12 share 6, and times 6 sends 2 to 12, which lands on 0. 8 and 12 share 4, and times 8 sends 3 to 24, which lands on 0. A shared divisor above 1 always merges.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: a cipher that multiplies, and the twelve keys that work; the multiplication table, where rows repeat, and long products done by reducing as you go; and the curves that times tables draw round a dial. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">The multiplicative cipher, and its twelve keys</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Hide a message by multiplying, and find which keys can be undone.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>A cipher that multiplies.</strong> Turn the letters into numbers, multiply each by a key, wrap on the alphabet dial, and turn the numbers back into letters. This is called a <a href="../#term-multiplicative-cipher">multiplicative cipher</a>. With the key 3, H (7) becomes 21, the letter V, and L (11) becomes 33, which wraps to 7, the letter H.</p>
+    <p><strong>Only shuffles are keys.</strong> A key that merges loses letters, so the person who receives the secret cannot read it either. The keys that shuffle the alphabet dial are the multipliers that share no divisor above 1 with 26 = 2 × 13: every odd number from 1 to 25 except 13. That makes 12 keys: 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23 and 25. The key 1 changes nothing, so only 11 of them hide anything.</p>
+    <p><strong>Fewer keys than the shift.</strong> The shift cipher of lesson 3 had 26 keys, and this cipher has 12. Neither is safe: both can be broken by trying every key. Lesson 7 of this leaf joins a multiplication and a shift into one cipher, and shows how to undo it. On the way to the Hill cipher in Linear Algebra, the key becomes a matrix, and it can be undone exactly when its determinant shuffles the dial.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: what does the multiplicative cipher with the key 3 make of HELLO?</summary>
+    <p>VMHHQ. H (7) becomes 21, V; E (4) becomes 12, M; L (11) becomes 33, which wraps to 7, H; and O (14) becomes 42, which wraps to 16, Q. Plate 4.1 shows it at the start.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Which of these is a key that the multiplicative cipher on 26 letters can use?</p><div class="opts"><button class="opt" type="button">13: it is odd</button><button class="opt" type="button" data-correct>15</button><button class="opt" type="button">24</button></div><p class="fb" hidden aria-live="polite">15 = 3 × 5 shares no divisor above 1 with 26 = 2 × 13, so times 15 shuffles the dial. Being odd is not enough: 13 divides both 13 and 26, and times 13 sends every even letter to A and every odd letter to N. 24 is even, so it shares 2 with 26, and times 24 sends N (13) to 312 = 12 × 26, which lands on A, together with A itself.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">The multiplication table, and long products on the dial</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See rows of the multiplication table repeat, and multiply big numbers by reducing as you go.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The multiplication table.</strong> On the dial of 6, the table lists every product of two marks, wrapped. The row for <span class="m">k</span> is times <span class="m">k</span>, read mark by mark.</p>
+      <div class="tbl-wrap"><table>
+        <caption class="small">Multiplication modulo 6: the mark where the row number times the column number lands.</caption>
+        <thead><tr><th scope="col">×</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">1</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+          <tr><th scope="row">2</th><td>0</td><td>2</td><td>4</td><td>0</td><td>2</td><td>4</td></tr>
+          <tr><th scope="row">3</th><td>0</td><td>3</td><td>0</td><td>3</td><td>0</td><td>3</td></tr>
+          <tr><th scope="row">4</th><td>0</td><td>4</td><td>2</td><td>0</td><td>4</td><td>2</td></tr>
+          <tr><th scope="row">5</th><td>0</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+    </div></li>
+    <li><div>
+      <p><strong>Rows that repeat.</strong> In the addition table of lesson 3, every row held each mark once, because every shift has an undo. Here only the rows for 1 and 5 do: they are the shuffles. The rows for 2, 3 and 4 repeat marks and miss others, and the row for 0 sends everything to 0. Zeros appear inside the table too: 2 × 3 = 6 and 3 × 4 = 12 both land on 0. On the week dial, a dial of 7, nothing above 1 divides 7 and a mark from 1 to 6, so every row but the row for 0 is a shuffle. Lesson 9 of this leaf returns to dials like 7, whose number is prime.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Long products: reduce as you go.</strong> To multiply big numbers on a dial, replace each by its mark first, and wrap after every step. On the week dial, 123 = 17 × 7 + 4 lands on 4, and 456 = 65 × 7 + 1 lands on 1. So 123 × 456 lands on 4 × 1 = 4, without the long multiplication.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: lesson 2 checked 123 × 456 = 56,088 by casting out nines. Where does 56,088 land on the week dial?</summary>
+    <p>On mark 4, because the marks of 123 and 456 multiply to 4 × 1 = 4. <span class="check">Check:</span> 56,088 = 8,012 × 7 + 4.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>In the multiplication table of the dial of 6, how many rows hold each mark exactly once?</p><div class="opts"><button class="opt" type="button" data-correct>2: the rows for 1 and 5</button><button class="opt" type="button">5: every row but the row for 0</button><button class="opt" type="button">6: every row, as in the addition table</button></div><p class="fb" hidden aria-live="polite">Only 1 and 5 share no divisor above 1 with 6, so only their rows are shuffles. The row for 2 reads 0, 2, 4, 0, 2, 4; the row for 3 reads 0, 3, 0, 3, 0, 3; the row for 4 reads 0, 4, 2, 0, 4, 2. The addition table had every row a shuffle; the multiplication table does not.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Times-table circles: the curves a times table draws</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Join each mark to its multiple round a dial with many marks, and watch curves appear.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Draw a dial with many marks, and join each mark <span class="m">k</span> to the mark <span class="m">a</span> × <span class="m">k</span> with a straight line. On a dial of 10, times 2 joins 1 to 2, 2 to 4, 3 to 6 and 4 to 8; then 5 goes to 10, which lands on 0, and 6 goes to 12, which lands on 2. The lines are one row of the times table, drawn.</p>
+    <p>With few marks the lines look like a tangle. With 200 marks, a shape appears that no single line draws: the lines crowd together along a curve. Times 2 draws a heart shape, called a cardioid. Times 3 draws a curve with two points, called a nephroid, from the Greek for kidney. Times 4 draws a curve with three points. Mathematicians call these curves epicycloids: the path of a point on a small wheel that rolls round the outside of a larger one.</p>
+    <p>Times <span class="m">a</span> and times <span class="m">a</span> + <span class="m">n</span> draw the same lines, because they are congruent multipliers. On a dial of 200, times 201 joins every mark to itself and draws nothing.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 4.3, times 2 on a dial of 200 draws a curve with one point, and times 3 a curve with two. How many points does times 5 draw?</summary>
+    <p>4. The points grow by one with each multiplier: times <span class="m">a</span> draws a curve with <span class="m">a</span> − 1 points. Set <span class="m">a</span> to 5 on a dial of 200 to see them.</p>
+  </details>
+  <div class="plate" id="plate-4-3">
+    <p class="plate-title"><b>Plate 4.3</b> · Times-table circle</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg id="tableSvg" viewBox="0 0 320 320" role="img" aria-labelledby="tableTitle" tabindex="0" style="width:100%;max-width:22rem;height:auto;aspect-ratio:1/1;display:block;align-self:center"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="tableTitle">A dial of n marks, with a straight crimson line from each mark k to the mark a × k. With many marks, the lines crowd along a curve: a heart shape for times 2, a curve with two points for times 3.</title></svg>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose a dial and a multiplier. Every mark is joined to its multiple. Draw the lines one at a time to see the curve build up.</p>
+        <p class="small" style="margin:0">Keyboard: when the dial has focus, the up and down arrow keys change <span class="m">a</span>, and the left and right arrow keys change <span class="m">n</span>.</p>
+        <div class="ctl">
+          <label for="tabN">Marks on the dial, <span class="m">n</span>: <output id="tabNOut"></output></label>
+          <input type="range" id="tabN" min="2" max="300" step="1" value="200">
+        </div>
+        <div class="ctl">
+          <label for="tabA">Multiplier, <span class="m">a</span>: <output id="tabAOut"></output></label>
+          <input type="range" id="tabA" min="0" max="60" step="1" value="2">
+        </div>
+        <div class="row" role="group" aria-label="Choose a times table">
+          <button class="tog" type="button" data-t="2,10" aria-pressed="false">times 2 on 10</button>
+          <button class="tog" type="button" data-t="2,200" aria-pressed="true">times 2 on 200</button>
+          <button class="tog" type="button" data-t="3,200" aria-pressed="false">times 3 on 200</button>
+          <button class="tog" type="button" data-t="4,200" aria-pressed="false">times 4 on 200</button>
+          <button class="tog" type="button" data-t="3,26" aria-pressed="false">times 3 on the alphabet</button>
+        </div>
+        <div class="row">
+          <button class="btn primary" type="button" id="tabSlow">Draw one line at a time</button>
+        </div>
+        <dl class="ro">
+          <dt>Lines</dt><dd id="tabLines"></dd>
+          <dt>First lines</dt><dd id="tabFirst"></dd>
+        </dl>
+        <p class="status" id="tabStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Modular multiplication multiplies and wraps: (<span class="m">a</span> × <span class="m">b</span>) mod <span class="m">n</span> depends only on the marks of <span class="m">a</span> and <span class="m">b</span>. Times <span class="m">a</span> shuffles the marks when no number above 1 divides both <span class="m">a</span> and <span class="m">n</span>, and otherwise it merges them, and a merge has no undo.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-4-1" data-level="seed" data-mode="number" data-answer="8">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The last digit</h3></div>
+  <p class="needs">Needs: this lesson (Layer 2, the marks are enough), and lesson 3 (the last digit is the mark on the dial of 10).</p>
+  <p>Without working out the whole product, find the last digit of 2026 × 1999 × 7.</p>
+  <form class="commit"><label><span>The last digit</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The last digit of a number is its mark on the dial of 10.</p></details><details class="hint"><summary>Hint 2</summary><p>The marks of 2026 and 1999 on the dial of 10 are 6 and 9. Multiply the marks, and wrap.</p></details><details class="hint"><summary>Hint 3</summary><p>6 × 9 = 54 lands on 4. Now multiply by 7, and wrap again.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>On the dial of 10 only the last digits matter: 6 × 9 = 54 lands on 4, and 4 × 7 = 28 lands on <strong>8</strong>. The whole product is 2026 × 1999 × 7 = 28,349,818, which ends in 8.</p><p>Every step kept the numbers below 100, however large the factors. Reducing as you go is how computers find the remainders of products too large to write down, which lesson 12 of this leaf, powers on the dial, uses for powers.</p></details>
+</article>
+<article class="challenge" id="challenge-4-2" data-level="branch" data-mode="set" data-answer="1, 3, 7, 9">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Digits that shuffle</h3></div>
+  <p class="needs">Needs: this lesson (Layers 1 and 2, shuffle or merge), and the last digit as the mark on the dial of 10.</p>
+  <p>Take a digit <span class="m">d</span> from 0 to 9, and write the last digits of <span class="m">d</span> × 0, <span class="m">d</span> × 1, and so on up to <span class="m">d</span> × 9. For which digits are these ten last digits all different? Enter every such digit.</p>
+  <form class="commit"><label><span>The digits, separated by commas</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Try <span class="m">d</span> = 2: the last digits are 0, 2, 4, 6, 8, 0, 2, 4, 6, 8. Is that a shuffle or a merge of the dial of 10?</p></details><details class="hint"><summary>Hint 2</summary><p>Ten different last digits means times <span class="m">d</span> shuffles the dial of 10. When does a multiplier shuffle?</p></details><details class="hint"><summary>Hint 3</summary><p>10 = 2 × 5. Throw out every digit that shares 2 or 5 with 10, and 0.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The last digits are the marks of the dial of 10, so the question asks which multipliers shuffle that dial: those that share no divisor above 1 with 10 = 2 × 5. They are <strong>1, 3, 7 and 9</strong>. For 7 the last digits run 0, 7, 4, 1, 8, 5, 2, 9, 6, 3, all ten. The even digits share 2 with 10, and 5 shares 5: times 5 gives only 0 and 5.</p><p>The reframe is to see a familiar pattern in the times tables as a question about a dial. The same four digits are the only last digits a prime above 5 can have, for the same reason: such a prime shares no divisor with 10.</p></details>
+</article>
+<article class="challenge" id="challenge-4-3" data-level="canopy" data-mode="ordered" data-answer="2, 22">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>A machine that merges pairs of letters</h3></div>
+  <p class="needs">Needs: this lesson (a merge), and two lessons of the Linear Algebra leaf: <a href="../../linear-algebra/matrix-vector-multiplication/">lesson 8, matrix-vector multiplication</a>, and <a href="../../linear-algebra/determinant/">lesson 10, the determinant</a>.</p>
+  <p>A machine hides pairs of letters on the alphabet dial. A pair is a vector <span style="white-space:nowrap">(<span class="m">x</span>, <span class="m">y</span>)</span>, with A = 0 to Z = 25. The machine <span class="vec">K</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>7</span></span> sends it to <span style="white-space:nowrap">(2<span class="m">x</span> + <span class="m">y</span>,</span> <span style="white-space:nowrap"><span class="m">x</span> + 7<span class="m">y</span>)</span>, with both parts wrapped on the dial of 26. <span class="vec">K</span> sends AA to AA. Find the pair beginning with C that <span class="vec">K</span> also sends to AA. Enter its two numbers in order.</p>
+  <form class="commit"><label><span>The two numbers of the pair, in order</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>C is 2. Write the pair as (2, <span class="m">y</span>) and work out where <span class="vec">K</span> sends it.</p></details><details class="hint"><summary>Hint 2</summary><p><span class="vec">K</span> sends (2, <span class="m">y</span>) to (4 + <span class="m">y</span>, 2 + 7<span class="m">y</span>). Both parts must land on 0.</p></details><details class="hint"><summary>Hint 3</summary><p>4 + <span class="m">y</span> lands on 0 only for <span class="m">y</span> = 22. Check the second part with that <span class="m">y</span>.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>For (2, <span class="m">y</span>), the first part 4 + <span class="m">y</span> lands on 0 only when <span class="m">y</span> = 22. Then the second part is 2 + 7 × 22 = 156 = 6 × 26, which lands on 0 too. So <span class="vec">K</span> sends (<strong>2, 22</strong>), the pair CW, to (26, 156), which is AA. A secret AA could have been AA or CW.</p><p>CW is not alone. Every pair (<span class="m">x</span>, <span class="m">y</span>) with <span class="m">x</span> even and <span class="m">y</span> landing where −2<span class="m">x</span> lands goes to AA: 13 pairs in all, one for each even first letter. The reason is the determinant. det <span class="vec">K</span> = 2 × 7 − 1 × 1 = 13, and 13 is a merging multiplier of the alphabet dial, since 13 × 2 lands on 0. On the plane, determinant 0 crushes the plane onto a line; on the dial, a determinant that merges crushes the pairs. The invention is to carry the determinant from the plane to the dial: a machine of letters can be undone only if its determinant shuffles the dial, the test that the Hill cipher in Linear Algebra will use.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 5, greatest common divisor</b></p>
+  <p>This lesson multiplied on the dial, proved that congruences multiply, and split the multipliers into shuffles and merges. A shared divisor above 1 makes a merge. Lesson 5, the Euclidean algorithm, finds the greatest common divisor of two numbers by taking remainders, fast, even when the numbers are too large to factorise. On the way to the Hill cipher in Linear Algebra, lessons 5 to 7 of this leaf come next.</p>
+  <p class="exit">Times 2 on the dial of 26 merges marks, and times 3 does not. What decides it?</p>
+  <p class="small">Lesson 5 is still to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>Lessons 1 to 3 placed numbers on the dial, compared them and added them; every addition had an undo. This lesson multiplies, and finds the first operation on the dial that can lose information. The split between shuffles and merges is the reason a cipher key can fail, which is why lessons 5 to 7 exist on the route to the Hill cipher. The lesson proves the half of lesson 2's trusted rule that concerns products, and half of the shuffle rule; the other half waits for the greatest common divisor (lesson 5) and the inverse (lesson 7).</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 4.1 lets the learner multiply a message by 3 before the words modular multiplication, shuffle or merge appear. Times 2 waits for the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks whether a message multiplied by 2 can be read back. Layer 1 asks how many marks times 4 reaches on the dial of 10; Layer 2 asks what times 6 does on the dial of 9; Layer 3 asks what the key 3 makes of HELLO; Layer 4 asks where 56,088 lands on the week dial; Layer 5 asks how many points times 5 draws.</li>
+      <li><strong>Misconception first.</strong> "Multiplying always scrambles, so any multiplier makes a cipher" and "a product of two marks that are not 0 is not 0" are cleared in Layer 1 by the alphabet dial (A and N merge; 2 × 13 lands on 0) and by a pair: dealing cards round a table by skips against times a on the dial of 6. They are the same rule; the pair breaks at the repair, because a dealer can move one seat further each round, while a merged cipher cannot be repaired.</li>
+      <li><strong>Principle.</strong> Times a as a machine on the marks; a shuffle reaches every mark once, a merge sends two marks to one and has no undo. A merge is the dial's crushed plane, linked to Linear Algebra lessons 10 and 12.</li>
+      <li><strong>Statement.</strong> (a × b) mod n = (a mod n × b mod n) mod n, proved from a = qn + r; congruences multiply, which answers the second half of lesson 2's exit question and completes the proof of casting out nines; times a shuffles exactly when no number above 1 divides both a and n, with the merging half proved and the other half left to lessons 5 and 7. sam.js gains <code>timesMap</code>, which calls <code>mod</code>.</li>
+      <li><strong>Application.</strong> The multiplicative cipher and its 12 keys, the odd numbers from 1 to 25 except 13, computed by script; it has fewer keys than the shift cipher. Lesson 7's affine cipher and the Hill cipher are named in plain text.</li>
+      <li><strong>Specifics.</strong> The multiplication table of the dial of 6, an HTML table as the leaf allows for arithmetic, against lesson 3's addition table: only the rows for 1 and 5 are shuffles, and products of marks that are not 0 can land on 0. Prime dials named as a seed for lesson 9. Long products reduced as they go, on 123 × 456, the product lesson 2 checked by casting out nines.</li>
+      <li><strong>Exploration.</strong> Times-table circles: chords from k to ak. Their envelopes are epicycloids; times 2 gives a cardioid, times 3 a nephroid and times 4 a curve with three cusps, as described in the paper "How much string to string a cardioid?" (arXiv 2311.15101), and checked by drawing them. The count a − 1 of points was checked by drawing for a up to 6.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: different marks always land on different marks (times 4 on the clock sends 1 and 7 to 4). Q2: a product of marks that are not 0 is not 0 (2 × 13 on the alphabet dial). Q3: the marks cannot give the mark of a product, or the marks should be added. Q4: any multiplier that is not 0 shuffles (6, 8 and 7 on the clock). Q5: every odd key works on 26 letters (13 does not). Q6: every row of the multiplication table is a shuffle, as in the addition table.</li>
+      <li><strong>Challenges.</strong> Seed 4.1 is hard because the page never works a last digit of a product: the learner must see the last digit as the mark on the dial of 10 and multiply marks twice. Branch 4.2 is hard because it needs a reframe: a familiar pattern in the times tables is the shuffle rule on the dial of 10. Canopy 4.3 is hard because it crosses leaves: the learner must run a matrix on pairs of letters, find a second pair that lands on AA, and invent the link between a merging determinant and a machine that merges pairs.</li>
+      <li><strong>Plate purposes.</strong> Plate 4.1: multiplication as a substitution wheel, in which a merge shows as the same letter under two letters and a secret that cannot be read back. Plate 4.2: times a as lines from every mark to its image, so that a merge shows as two lines into one mark and marks with none. Plate 4.3: the times table of a large dial drawn as chords, whose crowding draws curves.</li>
+      <li><strong>Choices recorded.</strong> The chosen mark and its line are crimson, where it lands grey-blue, the dial slate, as the leaf's roadmap sets; the leaf's green is not used here, because no mark is special. Every number on the page was computed by script. The last-digit example the roadmap placed in Layer 3 was left out, so that the Seed is not worked on the page.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 4.1 to 4.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (mod, toNumbers, toLetters, timesMap); helpers from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+/* a point at radius r, a fraction t of a turn clockwise from the top */
+function polar(cx, cy, r, t){ var w = t * 2 * Math.PI; return [cx + r * Math.sin(w), cy - r * Math.cos(w)]; }
+function unit(svg, vb){ var w = svg.getBoundingClientRect().width; return w > 0 ? vb / w : 1; }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+function others(map, k){ var o = []; map.forEach(function(m, j){ if (j !== k && m === map[k]) o.push(j); }); return o; }
+function reached(map){ var s = {}; map.forEach(function(m){ s[m] = true; }); return Object.keys(s).length; }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var still = !!P.reduceMotion;
+
+/* ========== Plate 4.1: multiply the alphabet ========== */
+(function(){
+  var svg = $('mulSvg'), st = $('mulStatus'), rings = $('mulRings'), C = 265, RO = 227, RI = 176;
+  var ins = all('#mulSvg text.win'), ab = all('#plate-4-1 [data-a]');
+  var a = 3, sel = 1, predicted = false;
+  function draw(){
+    var map = timesMap(a, 26), same = others(map, sel);
+    ins.forEach(function(t, k){ t.textContent = toLetters([map[k]]); });
+    clear(rings);
+    same.forEach(function(j){
+      var po = polar(C, C, RO, j / 26), pi = polar(C, C, RI, j / 26);
+      mk('circle', { cx: po[0].toFixed(1), cy: po[1].toFixed(1), r: 21, style: 'fill:none;stroke:var(--v);stroke-width:2.5;stroke-dasharray:5 4' }, rings);
+      mk('circle', { cx: pi[0].toFixed(1), cy: pi[1].toFixed(1), r: 19, style: 'fill:none;stroke:var(--av);stroke-width:2.5;stroke-dasharray:5 4' }, rings);
+    });
+    var so = polar(C, C, RO, sel / 26), si = polar(C, C, RI, sel / 26);
+    mk('circle', { cx: so[0].toFixed(1), cy: so[1].toFixed(1), r: 21, style: 'fill:none;stroke:var(--v);stroke-width:3.5' }, rings);
+    mk('circle', { cx: si[0].toFixed(1), cy: si[1].toFixed(1), r: 19, style: 'fill:none;stroke:var(--av);stroke-width:3.5' }, rings);
+    $('mulA').textContent = '×' + a;
+    var line = toLetters([sel]) + ' becomes ' + toLetters([map[sel]]);
+    if (same.length === 1) line += ', and so does ' + toLetters(same);
+    else if (same.length > 1) line += ', and so do ' + same.length + ' more';
+    $('mulSub').textContent = line;
+    press(ab, function(b){ return +b.getAttribute('data-a') === a; });
+  }
+  function readBack(word, map){
+    var one = true, parts = toNumbers(word).map(function(x){
+      var src = []; map.forEach(function(m, j){ if (m === mod(a * x, 26)) src.push(j); });
+      if (src.length > 1) one = false;
+      return src.length === 1 ? toLetters(src) : src.length <= 3 ? src.map(function(j){ return toLetters([j]); }).join('/') : 'any of ' + src.length;
+    });
+    return one ? parts.join('') : parts.join(' ');
+  }
+  function show(){
+    var map = timesMap(a, 26), words = $('mulIn').value.toUpperCase().split(/\s+/).filter(function(w){ return toNumbers(w).length; });
+    var ns = toNumbers(words.join(''));
+    draw();
+    $('mMsgN').textContent = ns.length ? ns.join(', ') : 'no letters yet';
+    $('mSecN').textContent = ns.length ? ns.map(function(x){ return mod(a * x, 26); }).join(', ') : '';
+    $('mSec').textContent = ns.length ? words.map(function(w){ return toLetters(toNumbers(w).map(function(x){ return map[x]; })); }).join(' ') : 'no letters yet';
+    $('mBack').textContent = ns.length ? words.map(function(w){ return readBack(w, map); }).join(reached(map) === 26 ? ' ' : ' · ') : '';
+    var r = reached(map);
+    $('mReach').textContent = r + ' of 26 letters';
+    if (!ns.length){ st.className = 'status off'; st.textContent = 'Type a message with at least one letter from A to Z.'; return; }
+    if (r === 26){ st.className = 'status on'; st.textContent = 'Times ' + a + ' reaches every letter once, so each secret letter came from one letter, and the secret reads back.'; }
+    else { st.className = 'status off'; st.textContent = 'Times ' + a + ' reaches only ' + r + ' of the 26 letters, each from ' + (26 / r) + ' letters, so the secret cannot be read back.'; }
+  }
+  function setA(v){
+    v = mod(v, 26);
+    if (v === 2 && !predicted){ st.className = 'status off'; st.textContent = 'Answer the prediction above first, then multiply by 2.'; return; }
+    a = v; show();
+  }
+  $('mulDown').addEventListener('click', function(){ setA(a - 1); });
+  $('mulUp').addEventListener('click', function(){ setA(a + 1); });
+  ab.forEach(function(b){ b.addEventListener('click', function(){ setA(+b.getAttribute('data-a')); }); });
+  $('mulForm').addEventListener('submit', function(e){ e.preventDefault(); show(); });
+  $('mulIn').addEventListener('input', show);
+  svg.addEventListener('keydown', function(e){
+    var s = { ArrowRight: 1, ArrowLeft: -1 }[e.key], m = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (s){ e.preventDefault(); sel = mod(sel + s, 26); draw(); }
+    if (m){ e.preventDefault(); setA(a + m); }
+  });
+  svg.addEventListener('click', function(e){
+    var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * 530 / r.width - C, y = (e.clientY - r.top) * 530 / r.height - C;
+    if (Math.sqrt(x * x + y * y) < 150) return;
+    sel = mod(Math.round(Math.atan2(x, -y) / (2 * Math.PI) * 26), 26); draw();
+  });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; }); });
+  show();
+})();
+
+/* ========== Plate 4.2: shuffle or merge? ========== */
+(function(){
+  var svg = $('mapSvg'), st = $('mapStatus'), C0 = 160, RO = 124, RI = 80;
+  var nIn = $('mapN'), aIn = $('mapA'), mb = all('#plate-4-2 [data-m]');
+  var n = 26, a = 2, sel = 1, layer = mk('g', {}, svg);
+  function draw(){
+    clear(layer);
+    var s = Math.min(Math.max(1, unit(svg, 320)), 1.35), map = timesMap(a, n), hit = {}, same = others(map, sel);
+    map.forEach(function(m){ hit[m] = (hit[m] || 0) + 1; });
+    mk('circle', { cx: C0, cy: C0, r: RO, style: 'fill:none;stroke:var(--rule);stroke-width:1.5' }, layer);
+    mk('circle', { cx: C0, cy: C0, r: RI, style: 'fill:none;stroke:var(--rule);stroke-width:1.5' }, layer);
+    var front = [];
+    for (var k = 0; k < n; k++){
+      var p0 = polar(C0, C0, RO - 5, k / n), p1 = polar(C0, C0, RI + 5, map[k] / n);
+      var isSel = k === sel, isSame = same.indexOf(k) >= 0;
+      var ln = { x1: p0[0].toFixed(1), y1: p0[1].toFixed(1), x2: p1[0].toFixed(1), y2: p1[1].toFixed(1), style: isSel ? 'stroke:var(--v);stroke-width:3.5;stroke-linecap:round' : isSame ? 'stroke:var(--av);stroke-width:3;stroke-linecap:round' : 'stroke:var(--mist);stroke-width:1.2' };
+      if (isSel || isSame) front.push(ln); else mk('line', ln, layer);
+    }
+    front.forEach(function(ln){ mk('line', ln, layer); });
+    var rDot = (n > 20 ? 4.5 : 6) * s, every = n > 20 && s > 1.15 ? 2 : 1, small = (n > 16 ? 10.5 : 13) * s;
+    for (var m = 0; m < n; m++){
+      var po = polar(C0, C0, RO, m / n), pl = polar(C0, C0, RO + 15 * s, m / n);
+      mk('circle', { cx: po[0], cy: po[1], r: rDot, 'data-k': m, style: m === sel ? 'fill:var(--v)' : 'fill:var(--paper);stroke:var(--res);stroke-width:1.5' }, layer);
+      if (m % every === 0 || m === sel) mk('text', { x: pl[0], y: pl[1], 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + small.toFixed(1) + 'px;fill:var(--ink)' }, layer).textContent = String(m);
+      var pi = polar(C0, C0, RI, m / n), pt = polar(C0, C0, RI - 14 * s, m / n);
+      mk('circle', { cx: pi[0], cy: pi[1], r: rDot * 0.85, style: hit[m] ? 'fill:var(--av)' : 'fill:var(--paper);stroke:var(--res);stroke-width:1.5' }, layer);
+      if (n <= 12 || m === map[sel]) mk('text', { x: pt[0], y: pt[1], 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + (small * 0.9).toFixed(1) + 'px;fill:' + (m === map[sel] ? 'var(--ink)' : 'var(--muted)') + ';font-weight:' + (m === map[sel] ? 700 : 400) }, layer).textContent = String(m);
+    }
+  }
+  function update(){
+    var map = timesMap(a, n), r = reached(map), same = others(map, sel);
+    $('mapNOut').textContent = String(n); $('mapAOut').textContent = String(a);
+    $('mapList').textContent = map.join(', ');
+    $('mapCount').textContent = r + ' of ' + n + ' marks';
+    $('mapSel').textContent = sel + ' × ' + a + ' = ' + (sel * a) + ', mark ' + map[sel] + (same.length ? '; also from ' + same.join(', ') : '; from no other mark');
+    press(mb, function(x){ var v = x.getAttribute('data-m').split(','); return +v[0] === a && +v[1] === n; });
+    if (r === n){ st.className = 'status on'; st.textContent = 'A shuffle: times ' + a + ' reaches all ' + n + ' marks, each exactly once.'; }
+    else { st.className = 'status off'; st.textContent = 'A merge: times ' + a + ' reaches ' + r + ' of the ' + n + ' marks, each from ' + (n / r) + ' marks, and ' + (n - r) + (n - r === 1 ? ' mark is' : ' marks are') + ' never reached.'; }
+    draw();
+  }
+  function setNA(nn, aa){ n = nn; aIn.max = String(n - 1); a = Math.max(0, Math.min(n - 1, aa)); nIn.value = n; aIn.value = a; if (sel >= n) sel = 1 % n; update(); }
+  nIn.addEventListener('input', function(){ setNA(+nIn.value, a); });
+  aIn.addEventListener('input', function(){ a = +aIn.value; update(); });
+  mb.forEach(function(x){ x.addEventListener('click', function(){ var v = x.getAttribute('data-m').split(','); setNA(+v[1], +v[0]); }); });
+  svg.addEventListener('keydown', function(e){
+    var s = { ArrowRight: 1, ArrowLeft: -1 }[e.key], m = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (s){ e.preventDefault(); sel = mod(sel + s, n); update(); }
+    if (m){ e.preventDefault(); a = mod(a + m, n); aIn.value = a; update(); }
+  });
+  svg.addEventListener('click', function(e){
+    var t = e.target; if (t && t.getAttribute && t.getAttribute('data-k') !== null){ sel = +t.getAttribute('data-k'); update(); }
+  });
+  P.watch(svg, draw); setNA(26, 2);
+})();
+
+/* ========== Plate 4.3: times-table circle ========== */
+(function(){
+  var svg = $('tableSvg'), st = $('tabStatus'), C0 = 160, RD = 140;
+  var nIn = $('tabN'), aIn = $('tabA'), tb = all('#plate-4-3 [data-t]');
+  var n = 200, a = 2, layer = mk('g', {}, svg), timer = 0, upto = -1;
+  function draw(){
+    clear(layer);
+    var s = Math.min(Math.max(1, unit(svg, 320)), 1.35), map = timesMap(a, n), last = upto < 0 ? n : upto;
+    mk('circle', { cx: C0, cy: C0, r: RD, style: 'fill:none;stroke:var(--res);stroke-width:1.5' }, layer);
+    var w = n > 120 ? 0.7 : n > 40 ? 1 : 1.6, d = '';
+    for (var k = 0; k < last; k++){
+      if (map[k] === k) continue;
+      var p0 = polar(C0, C0, RD, k / n), p1 = polar(C0, C0, RD, map[k] / n);
+      d += 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + 'L' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1);
+    }
+    if (d) mk('path', { d: d, style: 'fill:none;stroke:var(--v);stroke-width:' + w + ';stroke-opacity:' + (n > 120 ? 0.75 : 0.9) }, layer);
+    if (n <= 60){
+      for (var m = 0; m < n; m++){
+        var p = polar(C0, C0, RD, m / n), pl = polar(C0, C0, RD + 11 * s, m / n);
+        mk('circle', { cx: p[0], cy: p[1], r: (n > 30 ? 2 : 3) * s, style: 'fill:var(--res)' }, layer);
+        if (n <= 30) mk('text', { x: pl[0], y: pl[1], 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + ((n > 16 ? 9 : 11) * s).toFixed(1) + 'px;fill:var(--muted)' }, layer).textContent = String(m);
+      }
+    }
+  }
+  function report(){
+    var map = timesMap(a, n), first = [];
+    for (var k = 1; k < Math.min(n, 6); k++) first.push(k + ' to ' + map[k]);
+    $('tabNOut').textContent = String(n); $('tabAOut').textContent = String(a);
+    $('tabLines').textContent = n + ' marks, each joined to its multiple by ' + a;
+    $('tabFirst').textContent = first.join(', ') + (n > 6 ? ', …' : '');
+    press(tb, function(x){ var v = x.getAttribute('data-t').split(','); return +v[0] === a && +v[1] === n; });
+    st.className = 'status';
+    st.textContent = mod(a, n) === 1 ? 'Times ' + a + ' lands every mark on itself on a dial of ' + n + ', so there are no lines to draw.' : 'Times ' + a + ' on a dial of ' + n + ': a line from every mark k to the mark of ' + a + ' × k.';
+    draw();
+  }
+  function stop(){ clearTimeout(timer); upto = -1; }
+  function setNA(nn, aa){ stop(); n = nn; a = aa; nIn.value = n; aIn.value = a; report(); }
+  nIn.addEventListener('input', function(){ setNA(+nIn.value, a); });
+  aIn.addEventListener('input', function(){ setNA(n, +aIn.value); });
+  tb.forEach(function(x){ x.addEventListener('click', function(){ var v = x.getAttribute('data-t').split(','); setNA(+v[1], +v[0]); }); });
+  $('tabSlow').addEventListener('click', function(){
+    stop();
+    if (still){ report(); return; }
+    upto = 0;
+    var gap = Math.max(8, Math.round(2400 / n));
+    (function go(){ upto++; draw(); if (upto < n) timer = setTimeout(go, gap); else upto = -1; })();
+  });
+  svg.addEventListener('keydown', function(e){
+    var da = { ArrowUp: 1, ArrowDown: -1 }[e.key], dn = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (da){ e.preventDefault(); setNA(n, Math.max(0, Math.min(60, a + da))); }
+    if (dn){ e.preventDefault(); setNA(Math.max(2, Math.min(300, n + dn)), a); }
+  });
+  P.watch(svg, draw); setNA(200, 2);
+})();
+});
+</script>
+</body>
+</html>

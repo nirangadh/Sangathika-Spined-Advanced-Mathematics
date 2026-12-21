@@ -1260,7 +1260,7 @@
      "title": "Multiplying on the dial",
      "standard_term": "modular multiplication",
      "slug": "modular-multiplication",
-     "status": "planned",
+     "status": "built",
      "brief": "<b>Modular multiplication</b> multiplies and wraps; some multipliers shuffle the marks, and others merge them.",
      "demos": [
       {
@@ -1281,7 +1281,20 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "times 2 merges marks on the dial of 26, and times 3 does not"
+     "forward": "times 2 merges marks on the dial of 26, and times 3 does not",
+     "seo_title": "Modular multiplication: times tables on a dial",
+     "description": "Modular multiplication multiplies and wraps; some multipliers shuffle the marks, and others merge them. Multiply the alphabet, predict, then see why.",
+     "idea": "Modular multiplication multiplies and wraps; some multipliers shuffle the marks, and others merge them.",
+     "prerequisites": [
+      1,
+      3
+     ],
+     "teaches": [
+      "modular multiplication",
+      "multiplicative cipher"
+     ],
+     "card": "#mulSvg",
+     "published": "2026-12-22"
     },
     {
      "number": 5,
@@ -1664,6 +1677,26 @@
      "term": "Caesar cipher",
      "page": 3,
      "def": "A cipher that shifts every letter of a message by the same number of marks round the alphabet dial, A = 0 to Z = 25. Also called a shift cipher; the shift by 13 is called ROT13."
+    },
+    {
+     "term": "modular multiplication",
+     "page": 4,
+     "def": "Multiplying on a dial of <i>n</i> marks and wrapping: (<i>a</i> × <i>b</i>) mod <i>n</i>, which depends only on the marks of <i>a</i> and <i>b</i>. Also called multiplication modulo <i>n</i>."
+    },
+    {
+     "term": "shuffle",
+     "page": 4,
+     "def": "The house word for a multiplication on a dial that sends different marks to different marks, so every mark is reached once and the multiplication can be undone. Times 3 on the alphabet dial is a shuffle."
+    },
+    {
+     "term": "merge",
+     "page": 4,
+     "def": "The house word for a multiplication on a dial that sends two different marks to one mark, so some marks are never reached and nothing can undo it. Times 2 on the alphabet dial merges A and N."
+    },
+    {
+     "term": "multiplicative cipher",
+     "page": 4,
+     "def": "A cipher that multiplies the number of every letter by the same key on the alphabet dial, A = 0 to Z = 25. Only the 12 keys that shuffle the dial can be undone: 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23 and 25."
     }
    ]
   },

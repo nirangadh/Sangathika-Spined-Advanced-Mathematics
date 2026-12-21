@@ -40,3 +40,13 @@ function toLetters(list){
 function caesar(text, k){
   return toLetters(toNumbers(text).map(function(x){ return mod(x + k, 26); }));
 }
+
+// page 04: timesMap. Times a as a machine on the marks of a dial of n: the list of where
+// each mark 0 to n - 1 lands. Every mark appears once in a shuffle; in a merge some appear
+// twice or more and others never. timesMap(5, 6) is [0, 5, 4, 3, 2, 1]; timesMap(2, 6) is
+// [0, 2, 4, 0, 2, 4].
+function timesMap(a, n){
+  var out = [];
+  for (var k = 0; k < n; k++) out.push(mod(a * k, n));
+  return out;
+}
