@@ -1177,7 +1177,7 @@
      "title": "Congruence",
      "standard_term": "congruence modulo n",
      "slug": "congruence-modulo-n",
-     "status": "planned",
+     "status": "built",
      "brief": "Two integers are <b>congruent modulo n</b> when they land on the same mark of the dial.",
      "demos": [
       {
@@ -1198,7 +1198,20 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "a ≡ b exactly when n divides a − b"
+     "forward": "a ≡ b exactly when n divides a − b",
+     "seo_title": "Congruence modulo n: a ≡ b (mod n), visually",
+     "description": "Two integers are congruent modulo n when they land on the same mark of the dial. Drop numbers on a week dial, predict, then see why.",
+     "idea": "Two integers are congruent modulo n when they land on the same mark of the dial.",
+     "prerequisites": [
+      1
+     ],
+     "teaches": [
+      "congruence modulo n",
+      "residue class",
+      "casting out nines"
+     ],
+     "card": "#weekSvg",
+     "published": "2026-12-21"
     },
     {
      "number": 3,
@@ -1607,6 +1620,21 @@
      "term": "wrap",
      "page": 1,
      "def": "The house word for going on past the last mark of a dial to 0, or back past 0 to the last mark."
+    },
+    {
+     "term": "congruence modulo n",
+     "page": 2,
+     "def": "Two whole numbers <i>a</i> and <i>b</i> are congruent modulo <i>n</i>, written <i>a</i> ≡ <i>b</i> (mod <i>n</i>), when they land on the same mark of a dial of <i>n</i> marks: exactly when <i>n</i> divides <i>a</i> − <i>b</i>. Also called modular congruence."
+    },
+    {
+     "term": "residue class",
+     "page": 2,
+     "def": "The family of every whole number that lands on one mark of a dial of <i>n</i>: for mark 3 of the dial of 7, the numbers …, −4, 3, 10, 17, …"
+    },
+    {
+     "term": "casting out nines",
+     "page": 2,
+     "def": "A check on a product done by hand: every number is congruent to its digit sum modulo 9, so the marks of the factors, multiplied, must match the mark of the product. A product that fails is wrong; one that passes may still be wrong."
     }
    ]
   },

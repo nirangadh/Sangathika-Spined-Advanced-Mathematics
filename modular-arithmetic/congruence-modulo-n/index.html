@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="modular-arithmetic">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Congruence modulo n: a ≡ b (mod n), visually | Sangathika</title>
+<meta name="description" content="Two integers are congruent modulo n when they land on the same mark of the dial. Drop numbers on a week dial, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/modular-arithmetic/congruence-modulo-n/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Congruence modulo n: a ≡ b (mod n), visually">
+<meta property="og:description" content="Two integers are congruent modulo n when they land on the same mark of the dial. Drop numbers on a week dial, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/modular-arithmetic/congruence-modulo-n/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/modular-arithmetic-congruence-modulo-n.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Congruence modulo n lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Congruence modulo n","description":"Two integers are congruent modulo n when they land on the same mark of the dial. Drop numbers on a week dial, predict, then see why.","url":"https://www.sangathika.com/modular-arithmetic/congruence-modulo-n/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"congruence modulo n","url":"https://www.sangathika.com/modular-arithmetic/#term-congruence-modulo-n"},{"@type":"DefinedTerm","name":"residue class","url":"https://www.sangathika.com/modular-arithmetic/#term-residue-class"},{"@type":"DefinedTerm","name":"casting out nines","url":"https://www.sangathika.com/modular-arithmetic/#term-casting-out-nines"}],"isPartOf":{"@type":"Course","name":"Modular arithmetic","url":"https://www.sangathika.com/modular-arithmetic/"},"position":2,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://www.sangathika.com/assets/cards/modular-arithmetic-congruence-modulo-n.png","competencyRequired":[{"@type":"DefinedTerm","name":"modulo operation"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Modular arithmetic","item":"https://www.sangathika.com/modular-arithmetic/"},{"@type":"ListItem","position":3,"name":"Congruence modulo n","item":"https://www.sangathika.com/modular-arithmetic/congruence-modulo-n/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Modular arithmetic</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Modular arithmetic · lesson 2</p>
+    <h1>Congruence modulo <span class="m">n</span></h1>
+    <p class="idea">Two integers are <strong>congruent modulo <span class="m">n</span></strong> when they land on the same mark of the dial.</p>
+    <p class="lede">When do two different numbers count as the same? 3 days, 10 days and 17 days after a Monday are three different days, but all three are Thursdays. In the plate, drop numbers on the week dial and watch where they pile up. Then predict where 100 lands.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Count days from a Monday, which is mark 0 of the week dial. Do day 100 and day 2 land on the same mark?</p><div class="opts"><button class="opt" type="button">No: 100 and 2 are different numbers</button><button class="opt" type="button" data-correct>Yes</button><button class="opt" type="button">Only if 100 is a multiple of 7</button></div><p class="fb" hidden aria-live="polite">100 − 2 = 98 = 14 × 7, so exactly 14 whole weeks lie between the two days, and whole turns change nothing. Both land on mark 2, a Wednesday. Different numbers can land on one mark: that is what this lesson is about. 100 is not a multiple of 7, and it does not need to be. What matters is the difference between the two numbers. Now drop 100 and 2 in the plate.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../modulo-operation/">lesson 1, the dial: the modulo operation</a>: <span class="m">a</span> mod <span class="m">n</span> is the mark where <span class="m">a</span> lands, from 0 to <span class="m">n</span> − 1, for negative numbers too.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. A <a href="../#term-dial">dial</a> is a circle with <span class="m">n</span> marks round its rim, numbered 0 to <span class="m">n</span> − 1 clockwise from the top. A <a href="../#term-mark">mark</a> is one of those places. To <a href="../#term-wrap">wrap</a> is to go on past the last mark to 0, or back past 0 to the last mark.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-2-1">
+    <p class="plate-title"><b>Plate 2.1</b> · Same mark</p>
+    <svg id="weekSvg" viewBox="0 0 530 530" role="img" aria-labelledby="weekTitle" tabindex="0" style="width:100%;max-width:30rem;height:auto;aspect-ratio:1/1;align-self:center;display:block">
+      <metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata>
+      <title id="weekTitle">The week as a dial of 7 marks, numbered 0 to 6 clockwise from Monday at the top. A crimson hand points at the mark of the next number to drop. Dropped numbers pile up outside the rim beside the mark they land on, each in a grey-blue ring.</title>
+      <circle cx="265" cy="265" r="142" style="fill:var(--bark-tint, var(--surface));stroke:var(--ink);stroke-width:3"/>
+      <circle cx="265" cy="265" r="130" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>
+      <g id="weekHand" transform="rotate(154.29 265 265)"><line x1="265" y1="277" x2="265" y2="225" style="stroke:var(--v);stroke-width:7;stroke-linecap:round"/><path d="M265 209L274 229L256 229Z" style="fill:var(--v)"/></g>
+      <path d="M265.0 150.0L265.0 135.0M354.9 193.3L366.6 183.9M377.1 290.6L391.7 293.9M314.9 368.6L321.4 382.1M215.1 368.6L208.6 382.1M152.9 290.6L138.3 293.9M175.1 193.3L163.4 183.9" style="stroke:var(--res);stroke-width:3.5;stroke-linecap:round"/>
+      <text x="265.0" y="165.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:30px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px">0</text>
+      <text x="343.2" y="202.7" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:30px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px">1</text>
+      <text x="362.5" y="287.3" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:30px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px">2</text>
+      <text x="308.4" y="355.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:30px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px">3</text>
+      <text x="221.6" y="355.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:30px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px">4</text>
+      <text x="167.5" y="287.3" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:30px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px">5</text>
+      <text x="186.8" y="202.7" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:30px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px">6</text>
+      <text x="265.0" y="195.0" text-anchor="middle" dominant-baseline="central" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:3px">Mon</text>
+      <text x="319.7" y="221.4" text-anchor="middle" dominant-baseline="central" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:3px">Tue</text>
+      <text x="333.2" y="280.6" text-anchor="middle" dominant-baseline="central" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:3px">Wed</text>
+      <text x="295.4" y="328.1" text-anchor="middle" dominant-baseline="central" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:3px">Thu</text>
+      <text x="234.6" y="328.1" text-anchor="middle" dominant-baseline="central" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:3px">Fri</text>
+      <text x="196.8" y="280.6" text-anchor="middle" dominant-baseline="central" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:3px">Sat</text>
+      <text x="210.3" y="221.4" text-anchor="middle" dominant-baseline="central" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:3px">Sun</text>
+      <circle cx="265" cy="265" r="9" style="fill:var(--ink)"/><circle cx="265" cy="265" r="3" style="fill:var(--paper)"/>
+      <g id="weekPile"></g>
+    </svg>
+    <div class="row" role="group" aria-label="Drop a number on the week dial">
+      <button class="btn" type="button" data-drop="3">Drop 3</button>
+      <button class="btn" type="button" data-drop="10">Drop 10</button>
+      <button class="btn" type="button" data-drop="17">Drop 17</button>
+      <button class="btn" type="button" data-drop="-4">Drop −4</button>
+      <button class="btn" type="button" data-drop="24">Drop 24</button>
+      <button class="btn" type="button" data-drop="2">Drop 2</button>
+      <button class="tog" type="button" id="weekClear">Empty the dial</button>
+    </div>
+    <form class="commit" id="dropForm">
+      <label><span>Drop any whole number from −9,999 to 9,999</span><input id="dropN" type="text" inputmode="numeric" autocomplete="off" value="100"></label>
+      <button class="btn primary" type="submit">Drop</button>
+    </form>
+    <dl class="ro">
+      <dt>Dropped last</dt><dd id="weekLast"></dd>
+      <dt>Lands on</dt><dd id="weekAt"></dd>
+      <dt>Also there</dt><dd id="weekFam"></dd>
+      <dt>Difference</dt><dd id="weekDiff"></dd>
+    </dl>
+    <p class="status" id="weekStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 2.1: drop numbers on the week dial, with Monday as mark 0, and watch which ones pile up on one mark. Dropping 100 opens once you have answered the prediction. When the dial has focus, the arrow keys turn the crimson hand one mark and Enter drops its number.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../modulo-operation/" title="Lesson 1: The dial" aria-label="Lesson 1: The dial">01</a></li><li class="built current"><a href="../congruence-modulo-n/" title="Lesson 2: Congruence" aria-label="Lesson 2: Congruence" aria-current="page">02</a></li><li><span title="Lesson 3: Adding on the dial" aria-label="Lesson 3: Adding on the dial">03</span></li><li><span title="Lesson 4: Multiplying on the dial" aria-label="Lesson 4: Multiplying on the dial">04</span></li><li><span title="Lesson 5: Greatest common divisor" aria-label="Lesson 5: Greatest common divisor">05</span></li><li><span title="Lesson 6: Euclid backwards" aria-label="Lesson 6: Euclid backwards">06</span></li><li><span title="Lesson 7: Inverses on the dial" aria-label="Lesson 7: Inverses on the dial">07</span></li><li><span title="Lesson 8: Solving on the dial" aria-label="Lesson 8: Solving on the dial">08</span></li><li><span title="Lesson 9: Primes and factors" aria-label="Lesson 9: Primes and factors">09</span></li><li><span title="Lesson 10: Pythagorean triples" aria-label="Lesson 10: Pythagorean triples">10</span></li><li><span title="Lesson 11: Two dials at once" aria-label="Lesson 11: Two dials at once">11</span></li><li><span title="Lesson 12: Powers on the dial" aria-label="Lesson 12: Powers on the dial">12</span></li><li><span title="Lesson 13: Fermat&#x27;s little theorem" aria-label="Lesson 13: Fermat&#x27;s little theorem">13</span></li><li><span title="Lesson 14: Counting the units" aria-label="Lesson 14: Counting the units">14</span></li><li><span title="Lesson 15: Order and primitive roots" aria-label="Lesson 15: Order and primitive roots">15</span></li><li><span title="Lesson 16: The hard direction" aria-label="Lesson 16: The hard direction">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 1 and Linear Algebra lesson 12</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>On the clock, a dial of 12, which number lands on the same mark as 5?</p><div class="opts"><button class="opt" type="button">15</button><button class="opt" type="button" data-correct>17</button><button class="opt" type="button">−5</button></div><p class="fb" hidden aria-live="polite">17 = 1 × 12 + 5: one whole turn past 5, so it lands on mark 5. 15 lands on mark 3, and −5 lands on mark 7, because −5 + 12 = 7. Lesson 1 wound the number line round the dial and saw each mark collect a family of numbers, in <a href="../modulo-operation/#plate-1-2">Plate 1.2 of lesson 1, the modulo operation</a>. This lesson gives those families their name.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p><a href="../../linear-algebra/inverse-matrix/#l3">Linear Algebra lesson 12, the inverse matrix</a>, numbered the letters A = 0 to Z = 25. On this alphabet dial of 26, which letter is −1?</p><div class="opts"><button class="opt" type="button">B: drop the minus sign</button><button class="opt" type="button" data-correct>Z</button><button class="opt" type="button">None: no letter is negative</button></div><p class="fb" hidden aria-live="polite">−1 = (−1) × 26 + 25, so −1 mod 26 = 25, the letter Z: one step back from A wraps round to the end. Dropping the minus sign gives 1, which is one step forward, B. Every whole number is a letter on this dial, as <a href="../modulo-operation/#l2">Layer 2 of lesson 1, the modulo operation</a>, showed for −3, the letter X.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Same mark, whole turns apart</a></li>
+    <li><a href="#l2"><span>2</span>The sign a ≡ b (mod n)</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: casting out nines</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: why digit sums work</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: the dial of 1 and the dial of 11</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">What congruence means: the same mark, whole turns apart</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 1 asked where one number lands. This lesson asks when two numbers land on the same mark. On the week dial, 3, 10, 17, 24 and −4 all land on mark 3, a Thursday. Two whole numbers that land on the same mark of a dial of <span class="m">n</span> marks are called <a href="../#term-congruence-modulo-n">congruent modulo <span class="m">n</span></a>. The idea is also called modular congruence. Calendars, clocks and every cipher in this leaf compare numbers this way.</p>
+    <p><strong>The same mark means the difference is whole turns.</strong> From 10 to 17 is 7 days: one whole turn of the week, which ends where it began. From −4 to 24 is 28 days: 4 whole turns. The other way round works too: 3 − 17 = −14, two whole turns back. So two numbers land on the same mark exactly when their difference is a whole number of turns: 0, <span class="m">n</span>, 2<span class="m">n</span> and so on, or −<span class="m">n</span>, −2<span class="m">n</span> and so on. In one word, a multiple of <span class="m">n</span>.</p>
+    <p>Why exactly then? If <span class="m">a</span> and <span class="m">b</span> land on the same mark, a walk from <span class="m">b</span> to <span class="m">a</span> starts and ends on that mark, so it is whole turns. And if the walk from <span class="m">b</span> to <span class="m">a</span> is whole turns, it ends where it started, so <span class="m">a</span> lands where <span class="m">b</span> does.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 2.2, the number line is cut into rows of 7, one whole turn per row. In which column do 10, 17 and 24 sit? How many rows apart are 10 and 24?</summary>
+    <p>All three sit in column 3, the column of mark 3. 10 and 17 are one row apart, and 10 and 24 two rows apart, because 24 − 10 = 14 is two whole turns. Each row is one turn, so numbers a whole number of turns apart sit one above the other.</p>
+  </details>
+  <div class="plate" id="plate-2-2">
+    <p class="plate-title"><b>Plate 2.2</b> · Families on the line</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg id="famSvg" viewBox="0 0 520 380" role="img" aria-labelledby="famTitle" tabindex="0" style="width:100%;height:auto;aspect-ratio:52/38;display:block;cursor:pointer"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="famTitle">The number line cut into rows of n numbers, one whole turn per row, and stacked, so that each column holds every number that lands on one mark. The number a is filled crimson, the number b is ringed grey-blue, and the column of a is shaded; it turns green when b shares it.</title></svg>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">The number line runs left to right along each row and on into the next row. Every row is one whole turn of the dial, so each column is a family: every number in it lands on the same mark. Choose a dial, then tap two numbers.</p>
+        <p class="small" style="margin:0">Keyboard: when the grid has focus, the left and right arrows move <span class="m">a</span> by 1, and the up and down arrows move it by a whole turn.</p>
+        <div class="ctl">
+          <label for="famN">Marks on the dial, <span class="m">n</span>: <output id="famNOut"></output></label>
+          <input type="range" id="famN" min="2" max="12" step="1" value="7">
+        </div>
+        <div class="row" role="group" aria-label="What a tap chooses">
+          <span class="small">A tap chooses:</span>
+          <button class="tog" type="button" data-pick="a" aria-pressed="true">the number <span class="m">a</span></button>
+          <button class="tog" type="button" data-pick="b" aria-pressed="false">the number <span class="m">b</span></button>
+        </div>
+        <div class="row" role="group" aria-label="Choose a pair">
+          <button class="tog" type="button" data-p="17,10,7" aria-pressed="true">17 and 10, dial of 7</button>
+          <button class="tog" type="button" data-p="17,10,5" aria-pressed="false">17 and 10, dial of 5</button>
+          <button class="tog" type="button" data-p="24,-4,7" aria-pressed="false">24 and −4, dial of 7</button>
+        </div>
+        <dl class="ro">
+          <dt><span class="m">a</span> lands on</dt><dd id="famA"></dd>
+          <dt><span class="m">b</span> lands on</dt><dd id="famB"></dd>
+          <dt><span class="m">a</span> − <span class="m">b</span></dt><dd id="famD"></dd>
+          <dt><code>congruent(a, b, n)</code></dt><dd id="famC"></dd>
+        </dl>
+        <p class="status" id="famStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>The same weekday, not the same day</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A calendar</p>
+        <h3>Two Mondays</h3>
+        <p>21 December 2026 and 28 December 2026 are both Mondays. They are different days, a week apart, but they share a name. Nobody thinks the two dates are equal.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A dial</p>
+        <h3>Two numbers on one mark</h3>
+        <p>17 and 10 are different numbers, 7 apart, but they land on the same mark of the dial of 7. Calling them congruent modulo 7 says exactly that, and no more.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both say: the same place, different numbers. So congruent does not mean equal: 17 is not 10. Nor must one of the two be a remainder. Neither 17 nor 10 is a mark of the dial of 7, since its marks run 0 to 6, and still they are congruent.</p>
+      <p>The comparison breaks in one place. Weekday names exist only for the dial of 7. Congruence works on every dial, so it must always say which one. On the dial of 5, 17 lands on mark 2 and 10 lands on mark 0, so there they are not congruent. Two numbers are never simply congruent; they are congruent modulo some <span class="m">n</span>.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>On a dial of 9 marks, are 23 and 14 congruent?</p><div class="opts"><button class="opt" type="button">No: 23 and 14 are different numbers</button><button class="opt" type="button">No: neither number is a mark of the dial of 9</button><button class="opt" type="button" data-correct>Yes: both land on mark 5</button></div><p class="fb" hidden aria-live="polite">23 = 2 × 9 + 5 and 14 = 1 × 9 + 5, so both land on mark 5, and 23 − 14 = 9 is one whole turn. Congruent numbers are different numbers on the same mark, like two Mondays a week apart. Neither of them needs to be a mark itself.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>29 and 5 land on the same mark of a dial of <span class="m">n</span> marks. Which could <span class="m">n</span> be?</p><div class="opts"><button class="opt" type="button">5</button><button class="opt" type="button">7</button><button class="opt" type="button" data-correct>8</button></div><p class="fb" hidden aria-live="polite">29 − 5 = 24, and the two numbers share a mark exactly when 24 is whole turns. 24 = 3 × 8, so on the dial of 8 both land on mark 5. 24 is not a multiple of 5 or of 7: on the dial of 5, 29 lands on mark 4 and 5 on mark 0; on the dial of 7, they land on marks 1 and 5.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Congruence modulo n as a sign: a ≡ b (mod n)</h2>
+  </div>
+  <div class="prose">
+    <p>For whole numbers <span class="m">a</span> and <span class="m">b</span> and a dial of <span class="m">n</span> marks, write</p>
+  </div>
+  <div class="eq big" aria-label="a is congruent to b modulo n.">
+    <span style="white-space:nowrap"><span class="m">a</span> ≡ <span class="m">b</span> (mod <span class="m">n</span>)</span>
+  </div>
+  <div class="prose">
+    <p>and read it "<span class="m">a</span> is congruent to <span class="m">b</span> modulo <span class="m">n</span>". The sign ≡ has three bars, to tell it apart from =. These three sentences say the same thing, and checking any one of them is enough:</p>
+    <ol>
+      <li><strong>The same mark:</strong> <span class="m">a</span> mod <span class="m">n</span> = <span class="m">b</span> mod <span class="m">n</span>.</li>
+      <li><strong>Whole turns apart:</strong> <span class="m">n</span> divides <span class="m">a</span> − <span class="m">b</span>, which means <span class="m">a</span> − <span class="m">b</span> = <span class="m">k</span> × <span class="m">n</span> for some whole number <span class="m">k</span>.</li>
+      <li><strong>One is the other plus whole turns:</strong> <span class="m">a</span> = <span class="m">b</span> + <span class="m">k</span> × <span class="m">n</span>.</li>
+    </ol>
+    <p>For the hook, 100 − 2 = 98 = 14 × 7, so 100 ≡ 2 (mod 7). For the pile on mark 3 of the week, 24 ≡ 17 ≡ 10 ≡ 3 ≡ −4 (mod 7). Negative numbers join in the same way: −4 − 3 = −7 = (−1) × 7.</p>
+    <p><strong>Two uses of mod.</strong> In lesson 1, <span class="m">a</span> mod <span class="m">n</span> is an operation: it gives a number, the mark. In <span class="m">a</span> ≡ <span class="m">b</span> (mod <span class="m">n</span>), the "(mod <span class="m">n</span>)" in brackets does nothing to <span class="m">b</span>. It names the dial for the whole sentence. So 17 ≡ 10 (mod 7) is true, although 17 mod 7 is 3, not 10. The two uses meet in one fact: every number is congruent to its own mark, so 17 ≡ 3 (mod 7).</p>
+    <p><strong>Families.</strong> Congruence modulo <span class="m">n</span> sorts all the whole numbers into families, one for each mark. The family of mark 3 on the week dial is …, −11, −4, 3, 10, 17, 24, …: every number that is 3 more than a multiple of 7. These families are called <a href="../#term-residue-class">residue classes</a>; residue means what is left over, the remainder. In Plate 2.2 each family is a column.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 2.2, set the dial to 12 and choose 23 and −1. Are they congruent modulo 12?</summary>
+    <p>Yes. 23 − (−1) = 24 = 2 × 12, so they sit in the same column, mark 11, two rows apart. On a clock, 23:00 and one hour before midnight are the same hour.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds <code>congruent</code> to the leaf's library, <a href="../sam.js">sam.js</a>. It calls <code>mod</code> from lesson 1 on the difference: two numbers are congruent exactly when their difference lands on mark 0.</p>
+<pre><code>congruent(100, 2, 7)        // true: 100 - 2 = 98 = 14 × 7
+congruent(17, 10, 7)        // true: 7 is one whole turn
+congruent(17, 10, 5)        // false: 7 is not a multiple of 5
+congruent(-4, 24, 7)        // true: -4 - 24 = -28 = (-4) × 7
+mod(17, 7) === mod(10, 7)   // true: the same test, mark by mark</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Which sentence is true?</p><div class="opts"><button class="opt" type="button">−5 ≡ 5 (mod 7)</button><button class="opt" type="button" data-correct>−5 ≡ 2 (mod 7)</button><button class="opt" type="button">No negative number is congruent to a positive one</button></div><p class="fb" hidden aria-live="polite">−5 − 2 = −7 = (−1) × 7, one whole turn back, so −5 ≡ 2 (mod 7): −5 lands on mark 2, because −5 + 7 = 2. Dropping the minus sign moves the number: −5 − 5 = −10, which is not a multiple of 7. Every family holds negative and positive numbers alike.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>17 ≡ 10 (mod 7) is true. Is 17 ≡ 10 (mod 5) true?</p><div class="opts"><button class="opt" type="button">Yes: numbers that are congruent once are congruent on every dial</button><button class="opt" type="button" data-correct>No: 17 − 10 = 7, which is not a multiple of 5</button><button class="opt" type="button">Yes: 17 and 10 are both more than 5</button></div><p class="fb" hidden aria-live="polite">A congruence always belongs to one dial. On the dial of 5, 17 lands on mark 2 and 10 lands on mark 0. Their difference, 7, is one whole turn of the dial of 7, but on the dial of 5 it is one turn and 2 steps more. Being more than 5 only means both numbers wrap at least once.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: casting out nines, a check on a product by hand; why a number is congruent to its digit sum modulo 9; and the smallest dial, where every number is congruent, and the dial of 11, where 10 ≡ −1. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Casting out nines: checking a product by hand</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Check a long multiplication with digit sums, and see what the check cannot catch.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>A number is congruent to its digit sum modulo 9.</strong> 56,088 has the digit sum 5 + 6 + 0 + 8 + 8 = 27, and 56,088 − 27 = 56,061 = 6,229 × 9. So 56,088 ≡ 27 (mod 9): both land on mark 0 of the dial of 9. Layer 4 shows why this always works. Here it is put to use.</p>
+    <p><a href="../#term-casting-out-nines">Casting out nines</a> checks a product without doing it again. Take the claim 123 × 456 = 56,088. The digit sums put 123 on mark 6, since 1 + 2 + 3 = 6, and 456 on mark 6 too, since 4 + 5 + 6 = 15 and 15 lands on 6. On a dial, the marks of two numbers can be multiplied in place of the numbers; lesson 4 of this leaf, multiplying on the dial, shows why. 6 × 6 = 36, and 36 lands on mark 0. The claimed answer's digit sum, 27, lands on mark 0 too. The marks agree, so the product passes.</p>
+    <p><strong>A pass is not a proof.</strong> If the marks differ, the product is certainly wrong. If they agree, it may still be wrong. Swap two digits of the answer, 56,808 for 56,088, and the digit sum is still 27: the check passes. Any mistake that changes the answer by a multiple of 9 slips through, such as 56,097 = 56,088 + 9.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 2.3, does the claim 123 × 456 = 56,089 pass?</summary>
+    <p>No. 56,089 has the digit sum 28, which lands on mark 1, while the two factors give mark 0. The answer is out by 1, and the check catches it.</p>
+  </details>
+  <div class="plate" id="plate-2-3">
+    <p class="plate-title"><b>Plate 2.3</b> · Casting out nines</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg id="nineSvg" viewBox="0 0 320 320" role="img" aria-labelledby="nineTitle" tabindex="0" style="width:100%;max-width:22rem;height:auto;aspect-ratio:1/1;display:block;align-self:center"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="nineTitle">A dial of 9 marks. A crimson ring marks where the two factors' marks multiply to, and a grey-blue ring marks where the claimed product lands. When the two rings meet, the mark turns green and the product passes.</title></svg>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Type two factors and a claimed product, or pick a claim. The table finds each number's digit sum and its mark on the dial of 9.</p>
+        <p class="small" style="margin:0">Keyboard: when the dial has focus, the arrow keys change the claimed product by 1.</p>
+        <div class="row" role="group" aria-label="Choose a claim">
+          <button class="tog" type="button" data-c="123,456,56088" aria-pressed="true">123 × 456 = 56,088</button>
+          <button class="tog" type="button" data-c="123,456,56808" aria-pressed="false">123 × 456 = 56,808</button>
+          <button class="tog" type="button" data-c="123,456,56089" aria-pressed="false">123 × 456 = 56,089</button>
+        </div>
+        <div class="row">
+          <label class="small" for="nineX" style="display:flex;flex-direction:column;gap:.2rem;flex:1 1 6rem"><span>First factor</span><input id="nineX" type="text" inputmode="numeric" autocomplete="off" value="123" style="font:inherit;font-size:1rem;padding:.4rem .55rem;border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink)"></label>
+          <label class="small" for="nineY" style="display:flex;flex-direction:column;gap:.2rem;flex:1 1 6rem"><span>Second factor</span><input id="nineY" type="text" inputmode="numeric" autocomplete="off" value="456" style="font:inherit;font-size:1rem;padding:.4rem .55rem;border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink)"></label>
+          <label class="small" for="nineP" style="display:flex;flex-direction:column;gap:.2rem;flex:1 1 8rem"><span>Claimed product</span><input id="nineP" type="text" inputmode="numeric" autocomplete="off" value="56,088" style="font:inherit;font-size:1rem;padding:.4rem .55rem;border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink)"></label>
+        </div>
+        <table id="nineTbl">
+          <thead><tr><th scope="col">Number</th><th scope="col">Digit sum</th><th scope="col">Mark</th></tr></thead>
+          <tbody>
+            <tr><td id="nX"></td><td id="nXs"></td><td id="nXm"></td></tr>
+            <tr><td id="nY"></td><td id="nYs"></td><td id="nYm"></td></tr>
+            <tr><td colspan="2">The two marks multiplied</td><td id="nXY"></td></tr>
+            <tr><td id="nP"></td><td id="nPs"></td><td id="nPm"></td></tr>
+          </tbody>
+        </table>
+        <dl class="ro">
+          <dt>The true product</dt><dd id="nTrue"></dd>
+        </dl>
+        <p class="status" id="nineStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>What does casting out nines say about the claim 234 × 5 = 1,180?</p><div class="opts"><button class="opt" type="button">It passes, so the claim is right</button><button class="opt" type="button" data-correct>It fails, so the claim is wrong</button><button class="opt" type="button">Nothing: one factor has a single digit</button></div><p class="fb" hidden aria-live="polite">234 has the digit sum 9, which lands on mark 0, and 0 times any mark is 0. The claim 1,180 has the digit sum 10, which lands on mark 1. The marks differ, so the claim is certainly wrong; the true product is 1,170. A single digit is a digit sum already, so the check works the same way. Had the marks agreed, the check would only have said "perhaps right".</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Why digit sums work, and why every number has one family</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See why 10 ≡ 1 (mod 9) makes the digit sum test work, and count the families of a dial.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>10 lands on 1.</strong> 10 = 1 × 9 + 1, so 10 ≡ 1 (mod 9). Then 100 = 99 + 1 and 1,000 = 999 + 1, and 99 and 999 are multiples of 9. So every power of 10 lands on mark 1 of the dial of 9.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Put 1 in place of each power of 10.</strong> 56,088 = 5 × 10,000 + 6 × 1,000 + 0 × 100 + 8 × 10 + 8. On one dial, congruences can be added and multiplied: if <span class="m">a</span> ≡ <span class="m">b</span> and <span class="m">c</span> ≡ <span class="m">d</span>, then <span class="m">a</span> + <span class="m">c</span> ≡ <span class="m">b</span> + <span class="m">d</span> and <span class="m">a</span> × <span class="m">c</span> ≡ <span class="m">b</span> × <span class="m">d</span>. Lessons 3 and 4 of this leaf prove it; here it is taken on trust. Putting 1 in place of each power of 10 gives 5 + 6 + 0 + 8 + 8 = 27, so 56,088 ≡ 27 (mod 9). That is the digit sum rule. It holds on the dial of 3 as well, because 10 ≡ 1 (mod 3) too.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Every number is in exactly one family.</strong> Each whole number lands on exactly one mark (lesson 1). So congruence modulo <span class="m">n</span> sorts the whole numbers into exactly <span class="m">n</span> families, and no number is in two of them. Three facts make it a fair sorting, and each is plain on the dial: <span class="m">a</span> ≡ <span class="m">a</span>, since a number shares its own mark; if <span class="m">a</span> ≡ <span class="m">b</span> then <span class="m">b</span> ≡ <span class="m">a</span>; and if <span class="m">a</span> ≡ <span class="m">b</span> and <span class="m">b</span> ≡ <span class="m">c</span>, then <span class="m">a</span> ≡ <span class="m">c</span>, since all three share the mark of <span class="m">b</span>.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: on which mark of the dial of 9 does 1,000,000 land?</summary>
+    <p>Mark 1. Its digit sum is 1. <span class="check">Check:</span> 999,999 = 111,111 × 9, and 1,000,000 is one more.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Congruence modulo 9 sorts all the whole numbers into families. How many families are there?</p><div class="opts"><button class="opt" type="button">10: one for each digit, 0 to 9</button><button class="opt" type="button" data-correct>9</button><button class="opt" type="button">Endlessly many: one for each number</button></div><p class="fb" hidden aria-live="polite">One family for each mark of the dial of 9: the marks 0 to 8. The digit 9 is not a mark of its own, because 9 ≡ 0 (mod 9): 9 lands on the top mark, as a whole turn does. Each family holds endlessly many numbers, but there are only 9 families, and every number is in exactly one.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">The smallest dial, and a dial where 10 ≡ −1</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Meet the dial where every number is congruent, and the dial of 11, where the powers of 10 take turns.</span><span class="mins">about 2 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>The dial of 1.</strong> A dial with one mark has only mark 0. Every whole number lands there, so any two whole numbers are congruent modulo 1, and one family holds them all. A congruence modulo 1 is always true, so it says nothing. The dial of 2 is the first that sorts: two families, the even numbers on mark 0 and the odd numbers on mark 1.</p>
+    <p><strong>A family member can be negative.</strong> On the dial of 11, 10 ≡ −1, because 10 − (−1) = 11. Then 100 = 10 × 10 ≡ (−1) × (−1) = 1, and 1,000 ≡ −1 again. The powers of 10 take turns between 1 and −1 on the dial of 11. Layer 4 turned 10 ≡ 1 (mod 9) into a test for 9. The Canopy challenge below asks what 10 ≡ −1 (mod 11) turns into.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: where does 1,000 land on the dial of 11?</summary>
+    <p>On mark 10. 1,000 = 90 × 11 + 10, and mark 10 is −1 on this dial, as the turn-taking says.</p>
+  </details>
+    </div>
+  </details>
+  <p class="oneline">Two whole numbers are congruent modulo <span class="m">n</span>, <span class="m">a</span> ≡ <span class="m">b</span> (mod <span class="m">n</span>), when they land on the same mark of a dial of <span class="m">n</span>: exactly when <span class="m">n</span> divides <span class="m">a</span> − <span class="m">b</span>. Congruence always names its dial, sorts the whole numbers into <span class="m">n</span> families, and lets a number be replaced by any member of its family, as casting out nines does.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-2-1" data-level="seed" data-mode="number" data-answer="6">
+  <div class="chead"><span class="chip seed">Seed</span><h3>A festival 1,000 days away</h3></div>
+  <p class="needs">Needs: this lesson (congruence modulo 7), and lesson 1 (the week as a dial of 7, Monday = 0).</p>
+  <p>Today is a Monday. A festival is 1,000 days from today. On the week dial, with Monday = 0, on which mark does the festival fall? Enter the mark, a number from 0 to 6.</p>
+  <form class="commit"><label><span>The mark</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You could divide 1,000 by 7. There is a shorter road: find a multiple of 7 very close to 1,000.</p></details><details class="hint"><summary>Hint 2</summary><p>1,001 = 7 × 143. So 1,000 is one day short of a whole number of weeks.</p></details><details class="hint"><summary>Hint 3</summary><p>1,000 ≡ −1 (mod 7). Which day is one day before a Monday, and which mark is it?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>1,001 = 7 × 143, a multiple of 7, so 1,000 ≡ −1 (mod 7). One day back from Monday wraps round to Sunday, which is <strong>mark 6</strong>: −1 ≡ 6 (mod 7). Long division agrees: 1,000 = 142 × 7 + 6.</p><p>The short road is the point of congruence. Every member of a family does the same job on the dial, so you may use whichever member is easiest. Here −1 was easier than 6. (1,001 = 7 × 11 × 13, which makes 1,000 ≡ −1 on the dials of 11 and 13 as well.)</p></details>
+</article>
+<article class="challenge" id="challenge-2-2" data-level="branch" data-mode="number" data-answer="5">
+  <div class="chead"><span class="chip branch">Branch</span><h3>The smudged digit</h3></div>
+  <p class="needs">Needs: this lesson, and Layer 3 (casting out nines).</p>
+  <p>A product was copied with one digit smudged: 4,213 × 27 = 113,7?1. The product as written passes casting out nines. Which digit is under the smudge?</p>
+  <form class="commit"><label><span>The digit</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Find the marks of 4,213 and 27 on the dial of 9, and multiply them.</p></details><details class="hint"><summary>Hint 2</summary><p>4,213 has the digit sum 10, which lands on mark 1, and 27 lands on mark 0. So the product must land on mark 0.</p></details><details class="hint"><summary>Hint 3</summary><p>The known digits of 113,7?1 add up to 13. Which single digit makes 13 + ? land on mark 0 of the dial of 9?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>4,213 lands on mark 1 and 27 on mark 0, so the product lands on 1 × 0 = 0. The digits 1, 1, 3, 7 and 1 add up to 13, so 13 + ? must be a multiple of 9. A digit is 0 to 9, so 13 + ? lies from 13 to 22, and the only multiple of 9 there is 18. The smudge is <strong>5</strong>, and the true product is 4,213 × 27 = 113,751.</p><p>Here casting out nines did more than check: it found a digit. That needs luck. Had the missing digit been 0 or 9, both would have fitted, because 0 ≡ 9 (mod 9), and the check could not have chosen between them.</p></details>
+</article>
+<article class="challenge" id="challenge-2-3" data-level="canopy" data-mode="number" data-answer="4">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>A test for 11</h3></div>
+  <p class="needs">Needs: this lesson (Layers 4 and 5), the rule that congruences can be added and multiplied (lessons 3 and 4 of this leaf, still to be written), and invention.</p>
+  <p>Layer 5 found 10 ≡ −1 (mod 11). Invent a test for 11 from it, as Layer 4 built the digit sum test for 9 from 10 ≡ 1 (mod 9). Then use your test: on which mark of the dial of 11 does 7,654,321 land?</p>
+  <form class="commit"><label><span>The mark</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write 7,654,321 as 7 × 1,000,000 + 6 × 100,000 + … + 2 × 10 + 1. On the dial of 11, each power of 10 lands on 1 or on −1. Which ones land where?</p></details><details class="hint"><summary>Hint 2</summary><p>1, 100, 10,000 and 1,000,000 land on 1; 10, 1,000 and 100,000 land on −1. So add and take away the digits in turn, starting from the right with a plus.</p></details><details class="hint"><summary>Hint 3</summary><p>1 − 2 + 3 − 4 + 5 − 6 + 7. Where does the total land on the dial of 11?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Putting 1 and −1 in place of the powers of 10 gives 1 − 2 + 3 − 4 + 5 − 6 + 7 = 4, so 7,654,321 ≡ 4 (mod 11): <strong>mark 4</strong>. Long division agrees: 7,654,321 = 695,847 × 11 + 4.</p><p>The test: a number is congruent modulo 11 to the alternating sum of its digits, taken from the right with a plus on the last digit. So 11 divides a number exactly when that sum lands on 0. For 918,082 the sum is 2 − 8 + 0 − 8 + 1 − 9 = −22 = (−2) × 11, and indeed 918,082 = 11 × 83,462. This test catches a mistake that casting out nines misses: two neighbouring digits swapped change the alternating sum by twice their difference, which is never a multiple of 11 unless the two digits are equal.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 3, adding on the dial</b></p>
+  <p>This lesson called two numbers on the same mark congruent, <span class="m">a</span> ≡ <span class="m">b</span> (mod <span class="m">n</span>), and used it to check a product by hand. Lesson 3, modular addition, adds on the dial. It shows that adding congruent numbers gives congruent sums, which Layer 4 took on trust, and it turns the alphabet dial into a cipher that shifts every letter by the same amount. On the way to the Hill cipher in Linear Algebra, lessons 3 to 7 of this leaf come next.</p>
+  <p class="exit">If <span class="m">a</span> ≡ <span class="m">b</span> (mod <span class="m">n</span>), is <span class="m">a</span> + 1 ≡ <span class="m">b</span> + 1? Is 2<span class="m">a</span> ≡ 2<span class="m">b</span>?</p>
+  <p class="small">Lesson 3 is still to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>Lesson 1 gave each number its mark. This lesson compares two numbers by their marks and writes the comparison as a sign, ≡, which every later lesson of the leaf and the Hill cipher fruit use. It is kept apart from lesson 1 because the relation and the operation are different things that share the word mod, and learners who meet both at once tend to read 17 ≡ 10 (mod 7) as "10 is the remainder of 17". The week dial carries the lesson, because a weekday is the congruence class every learner already uses.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 2.1 lets the learner pile numbers on the week dial before the word congruent appears. Dropping 100 waits for the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks whether day 100 and day 2 share a mark. Layer 1 asks where 10, 17 and 24 sit in the stacked rows of Plate 2.2; Layer 2 asks whether 23 and −1 are congruent modulo 12; Layer 3 asks whether 123 × 456 = 56,089 passes; Layer 4 asks where 1,000,000 lands modulo 9; Layer 5 asks where 1,000 lands modulo 11.</li>
+      <li><strong>Misconception first.</strong> "a ≡ b means a equals b" and "b must be the remainder of a" are cleared in Layer 1 by a pair: two Mondays, 21 and 28 December 2026, against 17 and 10 on the dial of 7. Both are the same place with different numbers; the pair breaks because weekday names belong to the dial of 7 alone, while congruence works on every dial and must name it. Layer 2 then separates the operation a mod n from the bracket (mod n).</li>
+      <li><strong>Principle.</strong> The same mark means the difference is whole turns, in both directions. Names: congruent modulo n, with modular congruence as its other name.</li>
+      <li><strong>Statement.</strong> a ≡ b (mod n) in three equal forms: a mod n = b mod n; n divides a − b; a = b + kn. Residue classes are named once. sam.js gains <code>congruent(a, b, n)</code>, defined as <code>mod(a - b, n) === 0</code>.</li>
+      <li><strong>Application.</strong> Casting out nines on 123 × 456 = 56,088, and what it cannot catch: a swap of digits, or any error by a multiple of 9. The step that marks can be multiplied in place of numbers is stated and attributed to lesson 4.</li>
+      <li><strong>Specifics.</strong> 10 ≡ 1 (mod 9) gives the digit sum rule, with the rule that congruences can be added and multiplied taken on trust from lessons 3 and 4; it holds modulo 3 too. The relation sorts the numbers into exactly n families; reflexive, symmetric and transitive are described in words, without their names.</li>
+      <li><strong>Exploration.</strong> The dial of 1, where every congruence is true and says nothing; the dial of 2 as even and odd; 10 ≡ −1 (mod 11), the seed of the Canopy.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: congruent numbers must be equal, or one must be a mark (23 and 14 modulo 9). Q2: the difference decides the dial (29 and 5, so n = 8). Q3: a negative number is congruent to its positive (−5 and 5 modulo 7), or to no positive number. Q4: a congruence holds on every dial once it holds on one. Q5: what a failed casting out nines means (234 × 5 = 1,180). Q6: the number of families modulo 9 is 10, or endless.</li>
+      <li><strong>Challenges.</strong> Seed 2.1 is hard because the fast road, 1,001 = 7 × 143 so 1,000 ≡ −1, uses a family member that is not the remainder; long division also works, more slowly. Branch 2.2 is hard because it runs the check backwards, from a passing product to a missing digit, and needs the argument that only one digit fits. Canopy 2.3 is hard because it needs invention: the alternating sum is not stated anywhere on the page and must be built from 10 ≡ −1 (mod 11) by the pattern of Layer 4.</li>
+      <li><strong>Plate purposes.</strong> Plate 2.1: different numbers pile up on one mark of the week dial, and the difference between two on one mark is whole weeks. Plate 2.2: the number line cut into whole turns and stacked, so each column is a residue class and congruent numbers sit one above the other. Plate 2.3: casting out nines as two marks on the dial of 9 that must meet, with the true product beside it to show that a pass is not a proof.</li>
+      <li><strong>Choices recorded.</strong> The number being placed is crimson, where it lands grey-blue, the dial slate, and a shared column or a passing check green, as the leaf's roadmap sets. 21 and 28 December 2026 were checked to be Mondays by a calendar computation, and every number on the page was computed by script. The Canopy commits a mark, not the quotient of a division, so that the answer needs the invented test or an honest long division; the roadmap's 918,082 appears in its solution.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 2.1 to 2.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (mod, congruent); helpers from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+/* a point at radius r, a fraction t of a turn clockwise from the top */
+function polar(cx, cy, r, t){ var w = t * 2 * Math.PI; return [cx + r * Math.sin(w), cy - r * Math.cos(w)]; }
+/* whole numbers written for people: a true minus sign and thousands separated by commas */
+function num(n){ return (n < 0 ? '−' : '') + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function par(n){ return n < 0 ? '(' + num(n) + ')' : num(n); }
+function whole(s){ var m = String(s).replace(/[−–]/g, '-').replace(/[,\s]/g, '').match(/^-?\d+$/); return m ? parseInt(m[0], 10) : null; }
+function quot(a, n){ return (a - mod(a, n)) / n; }
+function turns(q){ var k = Math.abs(q); return num(k) + (k === 1 ? ' whole turn' : ' whole turns') + (q < 0 ? ' back' : ''); }
+function unit(svg, vb){ var w = svg.getBoundingClientRect().width; return w > 0 ? vb / w : 1; }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",ui-monospace,monospace';
+var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+/* ========== Plate 2.1: same mark ========== */
+(function(){
+  var svg = $('weekSvg'), pile = $('weekPile'), hand = $('weekHand'), st = $('weekStatus');
+  var C = 265, drops = [], cur = 3, predicted = false, SLOTS = 5, R0 = 158, STEP = 23.5;
+  function aim(){ hand.setAttribute('transform', 'rotate(' + (mod(cur, 7) * 360 / 7).toFixed(2) + ' ' + C + ' ' + C + ')'); }
+  function draw(){
+    while (pile.firstChild) pile.removeChild(pile.firstChild);
+    var last = drops.length ? drops[drops.length - 1] : null;
+    for (var m = 0; m < 7; m++){
+      var here = drops.filter(function(x){ return mod(x, 7) === m; });
+      var show = here.length > SLOTS ? here.slice(here.length - (SLOTS - 1)) : here;
+      var extra = here.length - show.length;
+      var slot = 0;
+      if (extra > 0){
+        var pe = polar(C, C, R0 + STEP * (SLOTS - 1), m / 7);
+        mk('text', { x: pe[0], y: pe[1], 'text-anchor': 'middle', 'dominant-baseline': 'central', style: MONO + ';font-size:13px;fill:var(--muted)' }, pile).textContent = '+' + extra;
+      }
+      show.forEach(function(x){
+        var p = polar(C, C, R0 + STEP * slot, m / 7), s = num(x), me = x === last && slot === show.length - 1;
+        mk('circle', { cx: p[0], cy: p[1], r: 12, style: 'fill:var(--surface);stroke:' + (me ? 'var(--v)' : 'var(--av)') + ';stroke-width:' + (me ? 3 : 2) }, pile);
+        mk('text', { x: p[0], y: p[1], 'text-anchor': 'middle', 'dominant-baseline': 'central',
+          style: MONO + ';font-size:' + (s.length > 3 ? (s.length > 4 ? 7.5 : 9.5) : 12) + 'px;font-weight:700;fill:' + (me ? 'var(--v)' : 'var(--ink)') }, pile).textContent = s;
+        slot++;
+      });
+    }
+  }
+  function readouts(){
+    var last = drops.length ? drops[drops.length - 1] : null;
+    if (last === null){
+      $('weekLast').textContent = 'nothing yet'; $('weekAt').textContent = ''; $('weekFam').textContent = ''; $('weekDiff').textContent = '';
+      st.className = 'status';
+      st.textContent = 'The dial is empty. Drop 3, 10, 17, −4 and 24, and watch where they land.';
+      return;
+    }
+    var r = mod(last, 7), q = quot(last, 7);
+    var same = drops.slice(0, -1).filter(function(x){ return congruent(x, last, 7); });
+    $('weekLast').textContent = num(last);
+    $('weekAt').textContent = 'mark ' + r + ', a ' + DAYS[r] + ': ' + num(last) + ' = ' + par(q) + ' × 7 + ' + r;
+    $('weekFam').textContent = same.length ? same.filter(function(x, i, s){ return s.indexOf(x) === i; }).map(num).join(', ') : 'nothing else yet';
+    if (same.length){
+      var prev = same[same.length - 1], d = last - prev;
+      $('weekDiff').textContent = num(last) + ' − ' + par(prev) + ' = ' + num(d) + ' = ' + par(d / 7) + ' × 7';
+      st.className = 'status on';
+      if ((last === 100 && prev === 2) || (last === 2 && prev === 100))
+        st.textContent = '100 and 2 share mark 2, a Wednesday: 100 − 2 = 98 = 14 × 7. Fourteen whole weeks apart, so the dial cannot tell them apart.';
+      else
+        st.textContent = num(last) + ' lands on mark ' + r + ', with ' + num(prev) + '. Their difference, ' + num(d) + ', is ' + turns(d / 7) + ' of the week.';
+    } else {
+      $('weekDiff').textContent = 'no other number on this mark yet';
+      st.className = 'status';
+      st.textContent = num(last) + ' lands on mark ' + r + ', a ' + DAYS[r] + ', after ' + turns(q) + '. Nothing else is on this mark yet.';
+    }
+  }
+  function place(v){
+    if (v === 100 && !predicted){ st.className = 'status off'; st.textContent = 'Answer the prediction above first, then drop 100.'; return; }
+    cur = v; aim();
+    drops.push(v); if (drops.length > 40) drops.shift();
+    draw(); readouts();
+  }
+  all('#plate-2-1 [data-drop]').forEach(function(b){ b.addEventListener('click', function(){ place(+b.getAttribute('data-drop')); }); });
+  $('weekClear').addEventListener('click', function(){ drops = []; draw(); readouts(); });
+  $('dropForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = whole($('dropN').value);
+    if (v === null || Math.abs(v) > 9999){ st.className = 'status off'; st.textContent = 'Type a whole number from −9,999 to 9,999, such as 100 or −4.'; return; }
+    place(v);
+  });
+  svg.addEventListener('keydown', function(e){
+    var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (d){ e.preventDefault(); cur = Math.max(-9999, Math.min(9999, cur + d)); $('dropN').value = num(cur); aim();
+      st.className = 'status'; st.textContent = 'The hand points at mark ' + mod(cur, 7) + ', where ' + num(cur) + ' lands. Press Enter to drop it.'; return; }
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); place(cur); }
+  });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; }); });
+  aim(); draw(); readouts();
+})();
+
+/* ========== Plate 2.2: families on the line ========== */
+(function(){
+  var svg = $('famSvg'), n = 7, a = 17, b = 10, pick = 'a', st = $('famStatus');
+  var nIn = $('famN'), pb = all('#plate-2-2 [data-p]'), kb = all('#plate-2-2 [data-pick]');
+  var layer = mk('g', {}, svg), LEFT = 78, TOP = 34, ROWS = 6, CH = 56, W = 432;
+  function fit(){ var k = Math.max(1, unit(svg, 520)); LEFT = Math.max(78, Math.round(14 + 12 * k * 4.4)); W = 510 - LEFT; }
+  function lo(){ return -2 * n; }
+  function hi(){ return 4 * n - 1; }
+  function clampv(v){ return Math.max(lo(), Math.min(hi(), v)); }
+  function cell(v){ var r = mod(v, n), q = quot(v, n), cw = Math.min(64, W / n); return { x: LEFT + r * cw, y: TOP + (q + 2) * CH, w: cw }; }
+  function draw(){
+    fit();
+    while (layer.firstChild) layer.removeChild(layer.firstChild);
+    var k = Math.max(1, unit(svg, 520)), cw = Math.min(64, W / n), same = congruent(a, b, n), ca = cell(a);
+    mk('rect', { x: ca.x + 2, y: TOP - 2, width: cw - 4, height: ROWS * CH + 4, rx: 6, style: 'fill:' + (same ? 'var(--eig-soft)' : 'var(--res-soft)') }, layer);
+    for (var m = 0; m < n; m++){
+      mk('text', { x: LEFT + (m + 0.5) * cw, y: TOP - 14, 'text-anchor': 'middle', style: MONO + ';font-size:' + (12 * k).toFixed(1) + 'px;fill:' + (m === mod(a, n) ? 'var(--av)' : 'var(--muted)') + ';font-weight:' + (m === mod(a, n) ? 700 : 400) }, layer).textContent = String(m);
+    }
+    mk('text', { x: 8, y: TOP - 14, style: MONO + ';font-size:' + (12 * k).toFixed(1) + 'px;fill:var(--muted)' }, layer).textContent = 'mark';
+    for (var q = -2; q < ROWS - 2; q++){
+      var y = TOP + (q + 2) * CH;
+      mk('line', { x1: LEFT, y1: y, x2: LEFT + n * cw, y2: y, style: 'stroke:var(--rule);stroke-width:1' }, layer);
+      mk('text', { x: 8, y: y + CH / 2, 'dominant-baseline': 'central', style: MONO + ';font-size:' + (12 * k).toFixed(1) + 'px;fill:var(--muted)' }, layer).textContent = 'turn ' + num(q);
+    }
+    mk('line', { x1: LEFT, y1: TOP + ROWS * CH, x2: LEFT + n * cw, y2: TOP + ROWS * CH, style: 'stroke:var(--rule);stroke-width:1' }, layer);
+    for (var v = lo(); v <= hi(); v++){
+      var c = cell(v), cx = c.x + cw / 2, cy = c.y + CH / 2, isA = v === a, isB = v === b;
+      var hit = mk('rect', { x: c.x + 1, y: c.y + 1, width: cw - 2, height: CH - 2, 'data-v': v, style: 'fill:transparent' }, layer);
+      mk('title', {}, hit).textContent = num(v);
+      if (isA) mk('circle', { cx: cx, cy: cy, r: Math.min(cw, CH) * 0.38, 'data-v': v, style: 'fill:var(--v)' }, layer);
+      if (isB) mk('circle', { cx: cx, cy: cy, r: Math.min(cw, CH) * 0.38 + (isA ? 4 : 0), 'data-v': v, style: 'fill:none;stroke:var(--av);stroke-width:3' }, layer);
+      var fs = Math.min(17, cw * 0.42) * Math.min(k, 1.5);
+      mk('text', { x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'data-v': v,
+        style: FONT + ';font-size:' + fs.toFixed(1) + 'px;pointer-events:none;font-weight:' + (isA || isB ? 700 : 400) + ';fill:' + (isA ? 'var(--paper)' : isB ? 'var(--av)' : 'var(--ink)') }, layer).textContent = num(v);
+    }
+    if (same && a !== b){
+      var pa = cell(a), pbb = cell(b), x = pa.x + cw - 6, y1 = Math.min(pa.y, pbb.y) + CH / 2, y2 = Math.max(pa.y, pbb.y) + CH / 2;
+      mk('path', { d: 'M' + x + ' ' + y1 + 'h5V' + y2 + 'h-5', style: 'fill:none;stroke:var(--eig);stroke-width:2.5' }, layer);
+    }
+  }
+  function update(){
+    a = clampv(a); b = clampv(b); draw();
+    var ra = mod(a, n), rb = mod(b, n), d = a - b, qd = quot(d, n), rd = mod(d, n), ok = congruent(a, b, n);
+    $('famNOut').textContent = String(n);
+    $('famA').textContent = 'mark ' + ra + ': ' + num(a) + ' = ' + par(quot(a, n)) + ' × ' + n + ' + ' + ra;
+    $('famB').textContent = 'mark ' + rb + ': ' + num(b) + ' = ' + par(quot(b, n)) + ' × ' + n + ' + ' + rb;
+    $('famD').textContent = num(a) + ' − ' + par(b) + ' = ' + num(d) + ' = ' + par(qd) + ' × ' + n + ' + ' + rd;
+    $('famC').textContent = String(ok);
+    press(pb, function(x){ var v = x.getAttribute('data-p').split(','); return +v[0] === a && +v[1] === b && +v[2] === n; });
+    press(kb, function(x){ return x.getAttribute('data-pick') === pick; });
+    if (ok){ st.className = 'status on'; st.textContent = a === b ? 'a and b are the same number, so of course they share a mark: the difference is 0 whole turns.' : num(a) + ' ≡ ' + num(b) + ' (mod ' + n + '): the same column, mark ' + ra + ', and ' + turns(qd) + ' apart.'; }
+    else { st.className = 'status off'; st.textContent = num(a) + ' and ' + num(b) + ' are not congruent modulo ' + n + ': they land on marks ' + ra + ' and ' + rb + ', and their difference is ' + turns(qd) + ' and ' + rd + (rd === 1 ? ' step' : ' steps') + ' more.'; }
+  }
+  nIn.addEventListener('input', function(){ n = +nIn.value; update(); });
+  kb.forEach(function(x){ x.addEventListener('click', function(){ pick = x.getAttribute('data-pick'); update(); }); });
+  pb.forEach(function(x){ x.addEventListener('click', function(){ var v = x.getAttribute('data-p').split(','); n = +v[2]; nIn.value = n; a = +v[0]; b = +v[1]; update(); }); });
+  svg.addEventListener('click', function(e){
+    var t = e.target.getAttribute && e.target.getAttribute('data-v');
+    if (t === null || t === undefined) return;
+    if (pick === 'a') a = +t; else b = +t;
+    update();
+  });
+  svg.addEventListener('keydown', function(e){
+    var d = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -n, ArrowDown: n }[e.key];
+    if (!d) return; e.preventDefault(); var v = a + d; if (v >= lo() && v <= hi()){ a = v; update(); }
+  });
+  P.watch(svg, draw); update();
+})();
+
+/* ========== Plate 2.3: casting out nines ========== */
+(function(){
+  var svg = $('nineSvg'), st = $('nineStatus'), cb = all('#plate-2-3 [data-c]');
+  var xIn = $('nineX'), yIn = $('nineY'), pIn = $('nineP'), C0 = 160, RD = 108, x = 123, y = 456, p = 56088;
+  var base = mk('g', {}, svg), front = mk('g', {}, svg);
+  function dsum(v){ return String(v).split('').reduce(function(s, c){ return s + (+c); }, 0); }
+  function drawDial(){
+    while (base.firstChild) base.removeChild(base.firstChild);
+    var k = Math.max(1, unit(svg, 320));
+    mk('circle', { cx: C0, cy: C0, r: RD, style: 'fill:var(--paper);stroke:var(--res);stroke-width:2' }, base);
+    for (var m = 0; m < 9; m++){
+      var p0 = polar(C0, C0, RD - 9, m / 9), p1 = polar(C0, C0, RD, m / 9), pl = polar(C0, C0, RD - 30, m / 9);
+      mk('line', { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], style: 'stroke:var(--res);stroke-width:2.5' }, base);
+      mk('text', { x: pl[0], y: pl[1], 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + (20 * Math.min(k, 1.3)).toFixed(1) + 'px;fill:var(--ink)' }, base).textContent = String(m);
+    }
+  }
+  function drawMarks(mx, mp){
+    while (front.firstChild) front.removeChild(front.firstChild);
+    var k = Math.max(1, unit(svg, 320)), pxm = polar(C0, C0, RD + 22, mx / 9), ppm = polar(C0, C0, RD + 22, mp / 9);
+    if (mx === mp){
+      mk('circle', { cx: pxm[0], cy: pxm[1], r: 13 * Math.min(k, 1.3), style: 'fill:var(--eig)' }, front);
+    } else {
+      mk('circle', { cx: pxm[0], cy: pxm[1], r: 12 * Math.min(k, 1.3), style: 'fill:none;stroke:var(--v);stroke-width:3' }, front);
+      mk('circle', { cx: ppm[0], cy: ppm[1], r: 12 * Math.min(k, 1.3), style: 'fill:none;stroke:var(--av);stroke-width:3' }, front);
+    }
+    var t = mk('text', { x: C0, y: C0, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: MONO + ';font-size:' + (13 * Math.min(k, 1.3)).toFixed(1) + 'px;fill:' + (mx === mp ? 'var(--eig)' : 'var(--v)') + ';font-weight:700' }, front);
+    t.textContent = mx === mp ? 'passes' : 'fails';
+  }
+  function show(){
+    var sx = dsum(x), sy = dsum(y), sp = dsum(p), mx = mod(x, 9), my = mod(y, 9), mp = mod(p, 9), mxy = mod(mx * my, 9), truth = x * y;
+    $('nX').textContent = num(x); $('nXs').textContent = num(sx); $('nXm').textContent = String(mx);
+    $('nY').textContent = num(y); $('nYs').textContent = num(sy); $('nYm').textContent = String(my);
+    $('nXY').textContent = mx + ' × ' + my + ' = ' + (mx * my) + ', so ' + mxy;
+    $('nP').textContent = num(p) + ', claimed'; $('nPs').textContent = num(sp); $('nPm').textContent = String(mp);
+    $('nTrue').textContent = num(truth) + (truth === p ? ': the claim is right' : ': the claim is wrong');
+    drawMarks(mxy, mp);
+    press(cb, function(b){ var v = b.getAttribute('data-c').split(','); return +v[0] === x && +v[1] === y && +v[2] === p; });
+    if (mxy !== mp){ st.className = 'status off'; st.textContent = 'Fails: the factors give mark ' + mxy + ', but the claim lands on mark ' + mp + '. The claim is certainly wrong.'; }
+    else if (truth === p){ st.className = 'status on'; st.textContent = 'Passes: both land on mark ' + mp + ', and here the claim is right.'; }
+    else { st.className = 'status on'; st.textContent = 'Passes: both land on mark ' + mp + ', yet the claim is wrong. It is out by ' + num(Math.abs(p - truth)) + ', a multiple of 9, so the dial of 9 cannot see the mistake.'; }
+  }
+  function read(){
+    var vx = whole(xIn.value), vy = whole(yIn.value), vp = whole(pIn.value);
+    if (vx === null || vy === null || vp === null || vx < 0 || vy < 0 || vp < 0 || vx > 9999999 || vy > 9999999 || vp > 999999999999999){
+      st.className = 'status off'; st.textContent = 'Type whole numbers from 0 up: factors up to 9,999,999 and a claimed product up to 15 digits.'; return;
+    }
+    x = vx; y = vy; p = vp; show();
+  }
+  [xIn, yIn, pIn].forEach(function(el){
+    el.addEventListener('change', read);
+    el.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); read(); } });
+  });
+  cb.forEach(function(b){ b.addEventListener('click', function(){ var v = b.getAttribute('data-c').split(','); xIn.value = num(+v[0]); yIn.value = num(+v[1]); pIn.value = num(+v[2]); read(); }); });
+  svg.addEventListener('keydown', function(e){
+    var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!d) return; e.preventDefault(); if (p + d < 0) return; p += d; pIn.value = num(p); show();
+  });
+  P.watch(svg, function(){ drawDial(); show(); });
+  drawDial(); show();
+})();
+});
+</script>
+</body>
+</html>
