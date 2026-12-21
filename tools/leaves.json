@@ -1344,7 +1344,7 @@
      "title": "Euclid backwards",
      "standard_term": "extended Euclidean algorithm",
      "slug": "extended-euclidean-algorithm",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>extended Euclidean algorithm</b> writes gcd(a, b) as xa + yb by running Euclid backwards.",
      "demos": [
       {
@@ -1365,7 +1365,19 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "1 = xa + yn, which hides an undo"
+     "forward": "1 = xa + yn, which hides an undo",
+     "seo_title": "Extended Euclidean algorithm: Bézout's identity",
+     "description": "The extended Euclidean algorithm writes gcd(a, b) as xa + yb by running Euclid backwards. Jump by 26s and 9s, predict, then see why.",
+     "idea": "The extended Euclidean algorithm writes gcd(a, b) as xa + yb by running Euclid backwards.",
+     "prerequisites": [
+      5
+     ],
+     "teaches": [
+      "extended Euclidean algorithm",
+      "Bézout's identity"
+     ],
+     "card": "#jumpSvg",
+     "published": "2026-12-22"
     },
     {
      "number": 7,
@@ -1732,6 +1744,16 @@
      "term": "least common multiple",
      "page": 5,
      "def": "The smallest whole number above 0 that both of two whole numbers divide, written lcm(<i>a</i>, <i>b</i>) = <i>a</i> × <i>b</i> ÷ gcd(<i>a</i>, <i>b</i>): lcm(26, 10) = 130."
+    },
+    {
+     "term": "extended Euclidean algorithm",
+     "page": 6,
+     "def": "A way to write the greatest common divisor of two whole numbers as <i>xa</i> + <i>yb</i>, with whole amounts <i>x</i> and <i>y</i>, by running Euclid's ladder and reading it backwards: 2 = 2 × 26 − 5 × 10."
+    },
+    {
+     "term": "Bézout's identity",
+     "page": 6,
+     "def": "For whole numbers <i>a</i> and <i>b</i>, not both 0, there are whole numbers <i>x</i> and <i>y</i>, some of them negative, with <i>xa</i> + <i>yb</i> = gcd(<i>a</i>, <i>b</i>). So jumps of <i>a</i> and <i>b</i>, forwards and back, reach exactly the multiples of gcd(<i>a</i>, <i>b</i>)."
     }
    ]
   },

@@ -60,3 +60,19 @@ function gcd(a, b){
   while (b !== 0){ var r = mod(a, b); a = b; b = r; }
   return a;
 }
+
+// page 06: egcd. The extended Euclidean algorithm: the greatest common divisor g of a and b,
+// with whole amounts x and y such that x a + y b = g (Bézout's identity). It runs Euclid's
+// ladder and carries, beside each remainder r, the amounts that make r from a and b. The first
+// two rows are a = 1 a + 0 b and b = 0 a + 1 b; each new row is the row two above, take away
+// q times the row just above, where q is the quotient that made the new remainder.
+// egcd(26, 10) is [2, 2, -5], since 2 × 26 - 5 × 10 = 2; egcd(26, 9) is [1, -1, 3].
+function egcd(a, b){
+  var r0 = Math.abs(a), r1 = Math.abs(b), x0 = 1, x1 = 0, y0 = 0, y1 = 1;
+  while (r1 !== 0){
+    var r2 = mod(r0, r1), q = (r0 - r2) / r1;
+    var x2 = x0 - q * x1, y2 = y0 - q * y1;
+    r0 = r1; r1 = r2; x0 = x1; x1 = x2; y0 = y1; y1 = y2;
+  }
+  return [r0, a < 0 ? 0 - x0 : x0, b < 0 ? 0 - y0 : y0];
+}
