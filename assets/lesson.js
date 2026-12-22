@@ -22,7 +22,10 @@ var lessons = state.lessons || (state.lessons = {});
 var rec = lessons[slug] || (lessons[slug] = { a: {} });
 if (!rec.a) rec.a = {};
 var h1 = document.querySelector('h1');
-try { localStorage.setItem('sam-last', JSON.stringify({ leaf: leaf, slug: slug, title: h1 ? h1.textContent.trim() : '' })); } catch (e) {}
+/* the tree page's Continue link names the numbered lesson opened last; a fruit, at
+   <leaf>/applications/<slug>/, is not a numbered lesson, so it leaves that link alone */
+var isFruit = location.pathname.split('/').indexOf('applications') >= 0;
+if (!isFruit) try { localStorage.setItem('sam-last', JSON.stringify({ leaf: leaf, slug: slug, title: h1 ? h1.textContent.trim() : '' })); } catch (e) {}
 
 /* check questions carry data-check="1" to "6" and sit at the end of the layer they test.
    The tally in #check counts them across the page. The core check is done when every

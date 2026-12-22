@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Hill cipher: encrypting with a matrix mod 26 | Sangathika</title>
+<meta name="description" content="The Hill cipher multiplies pairs of letters by a matrix modulo 26. Seal a message, predict which keys can be undone, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/applications/hill-cipher/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Hill cipher: encrypting with a matrix mod 26">
+<meta property="og:description" content="The Hill cipher multiplies pairs of letters by a matrix modulo 26. Seal a message, predict which keys can be undone, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/applications/hill-cipher/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-hill-cipher.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Hill cipher fruit">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Hill cipher","description":"The Hill cipher multiplies pairs of letters by a matrix modulo 26. Seal a message, predict which keys can be undone, then see why.","url":"https://www.sangathika.com/linear-algebra/applications/hill-cipher/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"Hill cipher","url":"https://www.sangathika.com/linear-algebra/#term-hill-cipher"},{"@type":"DefinedTerm","name":"known-plaintext attack","url":"https://www.sangathika.com/linear-algebra/#term-known-plaintext-attack"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-22","dateModified":"2026-12-22","image":"https://www.sangathika.com/assets/cards/linear-algebra-hill-cipher.png","competencyRequired":[{"@type":"DefinedTerm","name":"matrix-vector multiplication"},{"@type":"DefinedTerm","name":"determinant"},{"@type":"DefinedTerm","name":"inverse matrix"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Hill cipher","item":"https://www.sangathika.com/linear-algebra/applications/hill-cipher/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../../assets/sam.css">
+<link rel="stylesheet" href="../../../assets/lesson.css">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<style>
+/* Plate 2: one row per pair, numbers in the mono face so the columns line up */
+.lesson table.sealtab th,.lesson table.sealtab td{white-space:nowrap;padding:.4rem .4rem .4rem 0}
+.lesson table.sealtab td{font-family:var(--f-mono);font-size:.76rem;font-variant-numeric:tabular-nums}
+.lesson table.sealtab th{font-size:.64rem;letter-spacing:0}
+.lesson table.sealtab td b{font-weight:600}
+.routes a{white-space:nowrap}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../../assets/site.js" defer></script>
+<script src="../../../assets/lesson.js" defer></script>
+<script src="../../../assets/plane.js" defer></script>
+<script src="../../../modular-arithmetic/sam.js" defer></script>
+<script src="../../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · fruit</p>
+    <h1>Hill cipher</h1>
+    <p class="idea">The <strong>Hill cipher</strong> multiplies pairs of letters by a matrix modulo 26; the inverse matrix modulo 26 undoes it.</p>
+    <p class="lede">How can a matrix keep a message secret? A shift or a multiplier sends E to the same letter every time, so counting letters breaks it. In 1929 Lester Hill changed letters in pairs instead. In the plate, each small square of the board is one pair of letters, and the key moves every pair to another pair.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>On the plane, lesson 12 can undo the key <span class="mat"><span>3</span><span>1</span><span>1</span><span>1</span></span>: its determinant is 2, not 0. On the dial of 26, can a message sealed with it always be opened?</p><div class="opts"><button class="opt" type="button">Yes: its determinant is not 0, so its inverse undoes it</button><button class="opt" type="button" data-correct>No: two different pairs can seal to the same pair</button><button class="opt" type="button">Yes, once every number is divided by 2</button></div><p class="fb" hidden aria-live="polite">The key merges pairs. AA and NN both seal to AA: NN is (13, 13), and the key sends it to (3 × 13 + 13, 13 + 13) = (52, 26), which is two whole turns and one whole turn. A reader who receives AA cannot tell which pair was sent. Lesson 12's inverse divides by 2, and the dial has no halves: 2 has no partner on the dial of 26. Choose this key in the plate and press Seal every pair: it reaches only half of the board, and every square it reaches comes from two pairs.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../../matrix-vector-multiplication/">lesson 8, matrix times vector</a>: a matrix moves a vector; <a href="../../determinant/">lesson 10, determinant</a>: the determinant of a product is the product of the determinants; <a href="../../inverse-matrix/">lesson 12, the inverse matrix</a>: swap, change signs, divide by the determinant. From the Modular arithmetic leaf: <a href="../../../modular-arithmetic/modular-multiplication/">lesson 4, modular multiplication</a>: some multipliers merge marks; <a href="../../../modular-arithmetic/modular-inverse/">lesson 7, the modular inverse</a>: a mark undoes times <span class="m">a</span> exactly when <span class="m">a</span> has a partner on the dial. This fruit hangs from lesson 12.</p>
+    <p class="onramp"><b>New here?</b> This fruit uses a few house words. A <a href="../../#term-machine">machine</a> is a matrix, read by what it does to every arrow. The <a href="../../../modular-arithmetic/#term-dial">dial</a> is a circle of <a href="../../../modular-arithmetic/#term-mark">marks</a>; the alphabet dial has 26 marks, A = 0 to Z = 25, and numbers <a href="../../../modular-arithmetic/#term-wrap">wrap</a> round it. A key <a href="../../../modular-arithmetic/#term-merge">merges</a> when it sends two pairs to one.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1">
+    <p class="plate-title"><b>Plate 1</b> · Seal every pair</p>
+    <canvas id="boardCv" class="plane" tabindex="0" aria-label="A square board of 26 by 26 small squares. Each square is one pair of letters: the first letter runs east from A to Z, the second runs north from A to Z. The pairs of the message MEET ME AT NOON are crimson; the pairs they seal to are grey-blue rings. One chosen pair has a larger crimson ring; tap a square or use the arrow keys to choose another. Once the prediction is answered, Seal every pair shades every square the key reaches."></canvas>
+    <div class="row" role="group" aria-label="Choose a key">
+      <button class="tog" type="button" data-k="3,-4,4,3" aria-pressed="true">This fruit's key <span class="vec">K</span></button>
+      <button class="tog" type="button" data-k="3,1,1,1" aria-pressed="false">Key <span class="mat"><span>3</span><span>1</span><span>1</span><span>1</span></span></button>
+      <button class="tog" type="button" data-k="2,1,1,7" aria-pressed="false">Key <span class="mat"><span>2</span><span>1</span><span>1</span><span>7</span></span></button>
+      <button class="tog" type="button" data-k="3,3,2,5" aria-pressed="false">Lesson 12's key <span class="mat"><span>3</span><span>3</span><span>2</span><span>5</span></span></button>
+    </div>
+    <div class="row">
+      <button class="btn" id="boardAll" type="button" aria-pressed="false">Seal every pair</button>
+    </div>
+    <dl class="ro">
+      <dt>Key</dt><dd><span class="mat" id="boardK"><span></span><span></span><span></span><span></span></span></dd>
+      <dt>Determinant</dt><dd id="boardDet"></dd>
+      <dt>Chosen pair</dt><dd id="boardPair"></dd>
+      <dt>Same seal</dt><dd id="boardSame"></dd>
+      <dt>Board</dt><dd id="boardCount"></dd>
+      <dt>Message</dt><dd id="boardMsg"></dd>
+    </dl>
+    <p class="status" id="boardStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1: choose a key, tap a square or use the arrow keys to choose a pair, and press Seal every pair. A square is one pair of letters: the first letter along the bottom, the second up the side.</figcaption>
+  </figure>
+</header>
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 12, and lesson 7 of Modular arithmetic</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>On the plane, which matrix undoes the 3-4-5 machine <span class="mat"><span>3</span><span>−4</span><span>4</span><span>3</span></span>, the turn and stretch of lesson 9's Seed?</p><div class="opts"><button class="opt" type="button" data-correct>(1 ÷ 25) <span class="mat"><span>3</span><span>4</span><span>−4</span><span>3</span></span></button><button class="opt" type="button"><span class="mat"><span>1/3</span><span>−1/4</span><span>1/4</span><span>1/3</span></span></button><button class="opt" type="button"><span class="mat"><span>3</span><span>4</span><span>−4</span><span>3</span></span></button></div><p class="fb" hidden aria-live="polite">Swap the diagonal, change the signs of the other two, and divide by the determinant, 3 × 3 − (−4) × 4 = 25. That gives 0.12, 0.16, −0.16 and 0.12, the answer to <a href="../../inverse-matrix/#challenge-12-1">the Seed of lesson 12, the inverse matrix</a>. One over each entry is not an undo, and the swap without the division stretches by 25 again.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>On the alphabet dial of 26 marks, which mark undoes times 25?</p><div class="opts"><button class="opt" type="button">1/25: the dial divides like a calculator</button><button class="opt" type="button" data-correct>25 itself</button><button class="opt" type="button">1</button></div><p class="fb" hidden aria-live="polite">25 × 25 = 625 = 24 × 26 + 1, so times 25 after times 25 lands on 1: 25 is its own partner, as <a href="../../../modular-arithmetic/modular-inverse/#plate-7-2">Plate 7.2 of lesson 7, the modular inverse</a>, shows. The dial has no fractions, so 1/25 is no mark. 25 is 1 step before a whole turn, so it is −1 on the dial, and −1 times −1 is 1.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Fruit layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Letters in pairs</a></li>
+    <li><a href="#l2"><span>2</span>The inverse modulo 26</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: a whole message</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: computing and counting keys</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: why a matrix cipher breaks</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Letters in pairs: a matrix on the alphabet dial</h2>
+  </div>
+  <div class="prose">
+    <p>The ciphers of the Modular arithmetic leaf change one letter at a time. A shift, a multiplier or both send E to the same letter every time. E is the most common letter of English, so the most common letter of a long secret gives the key away, as <a href="../../../modular-arithmetic/modular-addition/#challenge-3-2">the Branch of lesson 3, modular addition</a>, found. The <a href="../../#term-hill-cipher">Hill cipher</a>, published by Lester Hill in 1929, changes letters in pairs. It is a polygraphic cipher: one that changes letters in groups, not one by one.</p>
+    <p>Cut the message into pairs: MEET ME AT NOON becomes ME, ET, ME, AT, NO, ON. A pair is two marks of the alphabet dial, so it is a vector: ME is (12, 4). The key is a matrix. This fruit's key is <span class="vec">K</span> = <span class="mat"><span>3</span><span>−4</span><span>4</span><span>3</span></span>, the 3-4-5 machine of <a href="../../matrix-multiplication/#challenge-9-1">lesson 9's Seed</a>. Multiply the pair by the key, as lesson 8 multiplies a vector, and wrap each number round the dial:</p>
+  </div>
+  <div class="eq big" aria-label="K times 12, 4 equals 3 times 12 minus 4 times 4, which is 20, and 4 times 12 plus 3 times 4, which is 60. On the dial, 20 and 60 land on 20 and 8: the pair U I."><span style="white-space:nowrap"><span class="mat"><span>3</span><span>−4</span><span>4</span><span>3</span></span><span class="mat col"><span>12</span><span>4</span></span></span> = <span class="mat col"><span>20</span><span>60</span></span> → <span class="mat col"><span>20</span><span>8</span></span> = UI</div>
+  <div class="prose">
+    <p>Row 1 gives 3 × 12 − 4 × 4 = 20, and row 2 gives 4 × 12 + 3 × 4 = 60. 60 is two whole turns and 8, so it lands on 8, the letter I. ME is sealed as UI. That is the whole cipher: seal each pair with the key, and wrap. The receiver needs a second key that undoes the first on the dial, and Layer 2 finds it.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A book of pairs, or four numbers</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">On paper</p>
+        <h3>A code book of pairs</h3>
+        <p>A list of all 676 pairs, AA to ZZ, each with a secret pair chosen at random beside it. The sender and the receiver each keep a copy, and look every pair up.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A machine</p>
+        <h3>The key <span class="vec">K</span></h3>
+        <p>Four numbers decide every pair: <span class="vec">K</span> sends (<span class="m">x</span>, <span class="m">y</span>) to (3<span class="m">x</span> − 4<span class="m">y</span>, 4<span class="m">x</span> + 3<span class="m">y</span>), wrapped. The sender and the receiver keep only the key.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both send every pair to a pair, and both hide single letters: E no longer has one secret letter. The comparison breaks in one place. A code book can be any shuffle of the 676 pairs. A key is a machine, so it keeps lesson 7's rule that sums go to sums: the seal of ME plus the seal of AT is the seal of ME + AT. That rule makes the key short, and Layer 5 shows why it is also a weakness.</p>
+    </div>
+  </div>
+
+  <details class="predict">
+    <summary>Predict first: in MEET, the first E sits in the pair ME and the second in ET. Do they become the same secret letter?</summary>
+    <p>No. ME seals to UI and ET seals to OV, so the first E becomes I and the second becomes O. The same letter changes with its partner, so counting letters no longer finds the key. Plate 2 shows every pair of the message.</p>
+  </details>
+  <div class="plate" id="plate-2">
+    <p class="plate-title"><b>Plate 2</b> · Seal and open, pair by pair</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <p class="small" style="margin:0 0 .4rem">One row per pair: its marks, the key times the pair, the result wrapped onto the dial with its letters, and the pair the undo key opens.</p>
+        <div class="tbl-wrap"><table class="sealtab">
+          <thead><tr><th scope="col">Pair</th><th scope="col">Marks</th><th scope="col">Key times</th><th scope="col">On the dial</th><th scope="col">Opened</th></tr></thead>
+          <tbody id="sealBody"></tbody>
+        </table></div>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Type a message and choose a key. Spaces and signs are dropped, and an X is added if the count of letters is odd.</p>
+        <form class="commit" id="sealForm">
+          <label><span>The message, in letters A to Z</span><input type="text" id="sealMsg" value="MEET ME AT NOON" maxlength="40" autocomplete="off" spellcheck="false"></label>
+        </form>
+        <div class="row" role="group" aria-label="Choose a key">
+          <button class="tog" type="button" data-k="3,-4,4,3" aria-pressed="true"><span class="vec">K</span></button>
+          <button class="tog" type="button" data-k="2,1,1,1" aria-pressed="false">Lesson 12's pair key <span class="mat"><span>2</span><span>1</span><span>1</span><span>1</span></span></button>
+          <button class="tog" type="button" data-k="3,1,1,1" aria-pressed="false"><span class="mat"><span>3</span><span>1</span><span>1</span><span>1</span></span></button>
+        </div>
+        <dl class="ro">
+          <dt>Key on the dial</dt><dd><span class="mat" id="sealK"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>Undo key</dt><dd id="sealU"></dd>
+          <dt>Secret</dt><dd id="sealSecret"></dd>
+          <dt>Opened</dt><dd id="sealOpen"></dd>
+        </dl>
+        <p class="status" id="sealStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Seal the pair BA with the key <span class="vec">K</span> = <span class="mat"><span>3</span><span>−4</span><span>4</span><span>3</span></span>. Which pair comes out?</p><div class="opts"><button class="opt" type="button" data-correct>DE</button><button class="opt" type="button">DW</button><button class="opt" type="button">DA</button></div><p class="fb" hidden aria-live="polite">BA is (1, 0), and the key sends (1, 0) to its first column, (3, 4): the letters D and E. DW comes from reading the first row, (3, −4), as if it were the column, which runs the transpose. DA treats each letter on its own, times 3, as a single-letter cipher would.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Seal EA and EB with <span class="vec">K</span>. Does the letter E become the same secret letter in both?</p><div class="opts"><button class="opt" type="button">Yes: E always becomes M</button><button class="opt" type="button" data-correct>No: E becomes M in EA, and I in EB</button><button class="opt" type="button">No: E becomes Q in EA, and T in EB</button></div><p class="fb" hidden aria-live="polite">EA is (4, 0), which seals to (12, 16), MQ. EB is (4, 1), which seals to (12 − 4, 16 + 3) = (8, 19), IT. The first letter of a secret pair depends on both letters of the message pair, so E becomes M once and I once. Q and T are the second letters of the secret pairs, not the letters that E became.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Opening the message: the inverse matrix modulo 26</h2>
+  </div>
+  <div class="prose">
+    <p>To open the message, the receiver needs a key <span class="vec">U</span> that undoes <span class="vec">K</span> on the dial: <span class="vec">U</span><span class="vec">K</span> must land on the identity matrix <span class="vec">I</span>, entry by entry. <a href="../../inverse-matrix/#l2">Lesson 12</a> found the undo on the plane: swap the diagonal, change the signs of the other two, and divide by the determinant. Here det <span class="vec">K</span> = 3 × 3 − (−4) × 4 = 25, so on the plane <span class="vec">K</span>⁻¹ = (1 ÷ 25) <span class="mat"><span>3</span><span>4</span><span>−4</span><span>3</span></span>.</p>
+    <p>The dial has no fractions. <a href="../../../modular-arithmetic/modular-inverse/#l1">Lesson 7 of Modular arithmetic</a> replaced dividing by a number with multiplying by its partner, the mark that makes 1 with it. The partner of 25 is 25 itself. So the undo key is 25 × <span class="mat"><span>3</span><span>4</span><span>−4</span><span>3</span></span> = <span class="mat"><span>75</span><span>100</span><span>−100</span><span>75</span></span>, wrapped onto the dial:</p>
+  </div>
+  <div class="eq big" aria-label="K inverse modulo 26 is the matrix with rows 23, 22 and 4, 23."><span class="vec">K</span>⁻¹ ≡ <span class="mat"><span>23</span><span>22</span><span>4</span><span>23</span></span> (mod 26)</div>
+  <div class="prose">
+    <p>This is the inverse matrix modulo 26. Check it on UI, which is (20, 8): 23 × 20 + 22 × 8 = 636 lands on 12, and 4 × 20 + 23 × 8 = 264 lands on 4. That is ME again. Since 25 is −1 on the dial, this undo key is simply <span class="vec">K</span>⁻¹ ≡ −<span class="mat"><span>3</span><span>4</span><span>−4</span><span>3</span></span>.</p>
+    <p><strong>The rule.</strong> A key <span class="vec">K</span> = <span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span> can be undone on the dial of 26 exactly when det <span class="vec">K</span> has a partner there: when it lands on one of the twelve marks 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23 and 25, the odd marks other than 13. Then <span class="vec">K</span>⁻¹ ≡ <span class="m">e</span> <span class="mat"><span class="m">d</span><span>−<span class="m">b</span></span><span>−<span class="m">c</span></span><span class="m">a</span></span>, where <span class="m">e</span> is the partner of det <span class="vec">K</span>. Why only then: if some key <span class="vec">U</span> undoes <span class="vec">K</span>, then <span class="vec">U</span><span class="vec">K</span> lands on <span class="vec">I</span>, and <a href="../../determinant/#l4">lesson 10's product rule</a> gives det <span class="vec">U</span> × det <span class="vec">K</span> = det(<span class="vec">U</span><span class="vec">K</span>), which lands on det <span class="vec">I</span> = 1. So det <span class="vec">U</span> is a partner of det <span class="vec">K</span>.</p>
+    <p>A key without such a determinant <a href="../../../modular-arithmetic/#term-merge">merges</a>, as times 2 merged A and N in <a href="../../../modular-arithmetic/modular-multiplication/#l1">lesson 4 of Modular arithmetic</a>. The key <span class="mat"><span>3</span><span>1</span><span>1</span><span>1</span></span> of the hook has determinant 2. On the plane it has an inverse, <span class="mat"><span>0.5</span><span>−0.5</span><span>−0.5</span><span>1.5</span></span>; on the dial there are no halves. In Plate 1 it reaches only the squares whose two marks add up to an even number, a chequerboard, and each of them from two pairs.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: where does the undo key <span class="mat"><span>23</span><span>22</span><span>4</span><span>23</span></span> send the secret pair CF?</summary>
+    <p>To AT. CF is (2, 5): 23 × 2 + 22 × 5 = 156 = 6 × 26 lands on 0, and 4 × 2 + 23 × 5 = 123 lands on 19. (0, 19) is AT, the pair that <span class="vec">K</span> sealed as CF. Plate 2's last column opens every pair this way.</p>
+  </details>
+  <div class="incode">
+    <p>The same idea, as code. This fruit loads two libraries: this leaf's <a href="../../sam.js">sam.js</a> and the <a href="../../../modular-arithmetic/sam.js">Modular arithmetic sam.js</a>, which holds <code>mod</code>, <code>modInverse</code>, <code>toNumbers</code> and <code>toLetters</code>. This leaf's library gains two functions with this fruit: <code>inverseMod</code>, lesson 12's <code>inverse</code> with the division replaced by the partner of the determinant, and <code>hill</code>, which seals a text pair by pair.</p>
+<pre><code>var K = matrix(vec(3, 4), vec(-4, 3));        // [3, -4, 4, 3]: the 3-4-5 machine, as a key
+det(K)                                         // 25
+modInverse(det(K), 26)                         // 25: 25 × 25 = 625 lands on 1
+inverseMod(K, 26)                              // [23, 22, 4, 23]: the undo key on the dial
+hill("MEET ME AT NOON", K)                     // "UIOVUICFJQQR"
+hill("UIOVUICFJQQR", inverseMod(K, 26))        // "MEETMEATNOON"
+inverseMod(matrix(vec(3, 1), vec(1, 1)), 26)   // null: det 2 has no partner on the dial</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Which of these keys cannot be undone on the dial of 26?</p><div class="opts"><button class="opt" type="button" data-correct><span class="mat"><span>3</span><span>1</span><span>1</span><span>1</span></span></button><button class="opt" type="button"><span class="mat"><span>2</span><span>1</span><span>1</span><span>1</span></span></button><button class="opt" type="button"><span class="mat"><span>3</span><span>−4</span><span>4</span><span>3</span></span></button></div><p class="fb" hidden aria-live="polite">Their determinants are 2, 1 and 25. All three are not 0, so all three can be undone on the plane. On the dial only 1 and 25 have partners; 2 is even, and an even determinant merges pairs, as AA and NN merged in the hook.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A key has determinant 7. On the plane its inverse divides by 7. On the dial of 26, what replaces dividing by 7?</p><div class="opts"><button class="opt" type="button">Dividing by 7: the entries become fractions such as 1/7</button><button class="opt" type="button" data-correct>Multiplying by 15</button><button class="opt" type="button">Multiplying by 19, since 7 + 19 = 26</button><button class="opt" type="button">Multiplying by 7 again</button></div><p class="fb" hidden aria-live="polite">7 × 15 = 105 = 4 × 26 + 1, so 15 is the partner of 7, as lesson 7 of Modular arithmetic found by Euclid's ladder. Multiplying by 15 does on the dial what dividing by 7 does on the plane. 19 undoes adding 7, not multiplying by it. Fractions are not marks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this fruit. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: sealing a whole message, computing and counting the keys, and why a matrix cipher breaks. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The end of the route, and the promise to the next lesson</a>, are at the end of this page.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Sealing a whole message, and what the pairs still give away</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">How a real message is sealed, and why pairs that repeat are a clue.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>The sender's rules.</strong> Drop the spaces and signs, write every letter as a capital, and add an X when the count of letters is odd, so that the last letter has a partner. HELLO becomes HE LL OX, and <span class="vec">K</span> seals it as FO PZ CV. The receiver opens the pairs and reads HELLOX, and the X is plainly not part of the word.</p>
+    <p><strong>What still repeats.</strong> ATTACK AT DAWN becomes the pairs AT, TA, CK, AT, DA, WN, and <span class="vec">K</span> seals them as CF, FY, SM, CF, JM, OX. The pair AT is sent twice, so CF appears twice. The Hill cipher hides the counts of letters, but it keeps the counts of pairs. English has favourite pairs, such as TH and HE, so with enough secret text an attacker can count the secret pairs, as lesson 3 of Modular arithmetic counted single letters. A larger key helps: a 3 × 3 key seals letters in threes, and it can be undone exactly when its determinant has a partner on the dial, for the same reason as in Layer 2.</p>
+    <p><strong>History.</strong> Hill published the cipher in 1929, in The American Mathematical Monthly. Its weaknesses were soon plain and it never saw serious use. Its lasting idea is that a cipher can be built from algebra: a key you can compute with, and an undo you can compute.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: <span class="vec">K</span> seals NO as JQ. Does ON, the same two letters the other way round, seal to QJ?</summary>
+    <p>No: ON seals to QR. NO is (13, 14) and ON is (14, 13); the key sends them to (9, 16) and (16, 17). Swapping the letters of a pair does not swap the letters of its seal, because each secret letter mixes both message letters.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A single-letter cipher is broken by counting letters. What can an attacker still count in a long secret sealed with a 2 × 2 Hill key?</p><div class="opts"><button class="opt" type="button">Letters: E still becomes one letter</button><button class="opt" type="button" data-correct>Pairs: the same message pair always seals to the same secret pair</button><button class="opt" type="button">Nothing: every count is hidden</button></div><p class="fb" hidden aria-live="polite">The key seals a pair the same way every time, so AT became CF twice in ATTACK AT DAWN. Common English pairs, such as TH and HE, become common secret pairs. Single letters are hidden, because a letter's seal depends on its partner, but the counts of pairs survive.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Computing the undo key, and counting the keys that work</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">The undo key in three steps, which determinants work, and how many keys can be undone.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The undo key in three steps.</strong> Find det <span class="vec">K</span> and wrap it. Find its partner <span class="m">e</span>, by lesson 7's ladder or from the twelve pairs 1 and 1, 3 and 9, 5 and 21, 7 and 15, 11 and 19, 17 and 23, 25 and 25. Multiply <span class="mat"><span class="m">d</span><span>−<span class="m">b</span></span><span>−<span class="m">c</span></span><span class="m">a</span></span> by <span class="m">e</span> and wrap every entry.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Which determinants work.</strong> det <span class="vec">K</span> = <span class="m">ad</span> − <span class="m">bc</span> must be odd and not a multiple of 13. It is even exactly when <span class="m">ad</span> and <span class="m">bc</span> are both even or both odd, since an odd number minus an odd number is even. So a key fails when both of its products are odd, or both are even.</p>
+    </div></li>
+    <li><div>
+      <p><strong>How many keys.</strong> There are 26<sup>4</sup> = 456,976 matrices with entries from 0 to 25. A computer that tries every one finds 157,248 whose determinant has a partner, about 34 in every 100. Lesson 4 of Modular arithmetic found 12 usable multipliers for single letters; pairs give far more keys, and the Counting leaf, still to be written, asks how many keys are enough.</p>
+    </div></li>
+  </ol>
+  <div class="worked">
+    <p class="plate-title"><b>Worked example</b> · the undo key of <span class="mat"><span>2</span><span>3</span><span>1</span><span>4</span></span></p>
+    <p>The determinant is 2 × 4 − 3 × 1 = 5, and the partner of 5 is 21, since 5 × 21 = 105 = 4 × 26 + 1. Swap and change signs: <span class="mat"><span>4</span><span>−3</span><span>−1</span><span>2</span></span>. Times 21: <span class="mat"><span>84</span><span>−63</span><span>−21</span><span>42</span></span>, which wraps to <span class="mat"><span>6</span><span>15</span><span>5</span><span>16</span></span>.</p>
+    <p><span class="check">Check:</span> <span class="mat"><span>2</span><span>3</span><span>1</span><span>4</span></span><span class="mat"><span>6</span><span>15</span><span>5</span><span>16</span></span> = <span class="mat"><span>27</span><span>78</span><span>26</span><span>79</span></span>, and 27 and 79 land on 1 while 78 and 26 land on 0: the identity matrix, on the dial.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Every entry of a key is odd, for example <span class="mat"><span>5</span><span>3</span><span>7</span><span>1</span></span>. Can such a key be undone on the dial of 26?</p><div class="opts"><button class="opt" type="button">Yes, always: the marks with partners are odd, so odd entries make good keys</button><button class="opt" type="button" data-correct>Never</button><button class="opt" type="button">Only when its determinant is not 13</button></div><p class="fb" hidden aria-live="polite">With every entry odd, <span class="m">ad</span> and <span class="m">bc</span> are both odd, so <span class="m">ad</span> − <span class="m">bc</span> is even, and an even determinant has no partner on the dial. For the example, 5 × 1 − 3 × 7 = −16. The partner rule is about the determinant, not about the entries.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Why a matrix cipher breaks: sums survive the seal</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A key keeps sums, so a few pairs whose seals are known give the whole key away.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Layer 1's code book broke at one place: a key keeps sums. <span class="vec">K</span>(<span class="vec">p</span> + <span class="vec">q</span>) = <span class="vec">K</span><span class="vec">p</span> + <span class="vec">K</span><span class="vec">q</span> on the plane, by lesson 7, and wrapping keeps it, because congruences add and multiply (lessons 3 and 4 of Modular arithmetic). Plate 3 puts the key beside a code book.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: ME seals to UI and AT seals to CF. ME + AT is MX on the dial. What does MX seal to?</summary>
+    <p>WN. UI + CF = (20 + 2, 8 + 5) = (22, 13), the letters W and N, and sealing MX directly gives the same. Nobody had to look MX up: its seal follows from two others.</p>
+  </details>
+  <div class="plate" id="plate-3">
+    <p class="plate-title"><b>Plate 3</b> · Sums survive the seal</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="sumCv" class="plane" tabindex="0" aria-label="The board of 26 by 26 pairs. Two chosen pairs, p and q, are crimson, and their sum on the dial is a green square. Their seals are grey-blue rings, and a grey-blue ring with a green centre marks the sum of the two seals. Tap a square or use the arrow keys to move the chosen pair."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose which pair to move, then tap a square or use the arrow keys. Switch between the key <span class="vec">K</span> and a code book that shuffles the pairs at random.</p>
+        <div class="row" role="group" aria-label="Seal with">
+          <button class="tog" type="button" data-s="key" aria-pressed="true">Seal with <span class="vec">K</span></button>
+          <button class="tog" type="button" data-s="book" aria-pressed="false">Seal with a code book</button>
+        </div>
+        <div class="row" role="group" aria-label="Move">
+          <button class="tog" type="button" data-w="p" aria-pressed="true">Move <span class="vec">p</span></button>
+          <button class="tog" type="button" data-w="q" aria-pressed="false">Move <span class="vec">q</span></button>
+        </div>
+        <dl class="ro">
+          <dt><span class="vec">p</span> and <span class="vec">q</span></dt><dd id="sumPQ"></dd>
+          <dt><span class="vec">p</span> + <span class="vec">q</span></dt><dd id="sumS"></dd>
+          <dt>Seal of <span class="vec">p</span> + seal of <span class="vec">q</span></dt><dd id="sumA"></dd>
+          <dt>Seal of <span class="vec">p</span> + <span class="vec">q</span></dt><dd id="sumB"></dd>
+        </dl>
+        <p class="status" id="sumStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>So a spy who learns a few message pairs and their seals learns much more. If the spy learns what BA and AB seal to, the key is read off at once: BA is (1, 0) and seals to the first column of <span class="vec">K</span>, (3, 4), which is DE; AB is (0, 1) and seals to the second column, (−4, 3), which lands on (22, 3), WD. Every other pair is a recipe of BA and AB, as in <a href="../../linear-combinations/">lesson 2, linear combinations</a>, and the seal keeps recipes. An attack that uses message letters whose secret letters are known is a <a href="../../#term-known-plaintext-attack">known-plaintext attack</a>. A letter that begins with a date or a greeting hands the spy such pairs. Modern ciphers mix steps like the Hill key with steps that do not keep sums, so that this attack fails.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The Hill cipher seals each pair of letters with a key matrix and wraps it onto the dial of 26. It can be opened exactly when the key's determinant has a partner on the dial, and the undo key is lesson 12's inverse, with that partner in place of the division.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1" data-level="seed" data-mode="ordered" data-answer="1, 23, 0, 1">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Undo a slant</h3></div>
+  <p class="needs">Needs: this fruit (Layer 2), <a href="../../linear-transformations/">lesson 7</a> (the slant) and lesson 3 of Modular arithmetic (a step back is a step forward).</p>
+  <p>The key <span class="mat"><span>1</span><span>3</span><span>0</span><span>1</span></span> is lesson 7's slant: it sends (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span> + 3<span class="m">y</span>, <span class="m">y</span>). Find the key that undoes it on the dial of 26, from what the slant does and without the formula. Commit its four entries row by row, each from 0 to 25.</p>
+  <form class="commit"><label><span>The undo key, row by row</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The slant adds 3<span class="m">y</span> to the first mark and leaves the second alone. What would put the first mark back?</p></details><details class="hint"><summary>Hint 2</summary><p>Take 3<span class="m">y</span> away again. On the dial, taking 3 away is adding which mark?</p></details><details class="hint"><summary>Hint 3</summary><p>−3 lands on 23. Write the machine that sends (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span> + 23<span class="m">y</span>, <span class="m">y</span>).</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Undo the slant by slanting back: (<span class="m">x</span>, <span class="m">y</span>) goes to (<span class="m">x</span> − 3<span class="m">y</span>, <span class="m">y</span>), and −3 lands on 23. The undo key is <strong><span class="mat"><span>1</span><span>23</span><span>0</span><span>1</span></span></strong>, committed as 1, 23, 0, 1.</p><p>Check: <span class="mat"><span>1</span><span>3</span><span>0</span><span>1</span></span><span class="mat"><span>1</span><span>23</span><span>0</span><span>1</span></span> = <span class="mat"><span>1</span><span>26</span><span>0</span><span>1</span></span>, and 26 lands on 0. The formula agrees: the determinant is 1, its own partner, and <span class="mat"><span>1</span><span>−3</span><span>0</span><span>1</span></span> wraps to the same key. <a href="../../inverse-matrix/#l1">Lesson 12</a> found the plane's undo of the shear the same way, from the picture.</p></details>
+</article>
+<article class="challenge" id="challenge-2" data-level="branch" data-mode="number" data-answer="12">
+  <div class="chead"><span class="chip branch">Branch</span><h3>A family of keys</h3></div>
+  <p class="needs">Needs: this fruit (Layer 2), <a href="../../determinant/">lesson 10</a> (the determinant) and lesson 7 of Modular arithmetic (the twelve marks with partners).</p>
+  <p>Consider the 26 keys <span class="mat"><span class="m">a</span><span>1</span><span>1</span><span>1</span></span>, one for each <span class="m">a</span> from 0 to 25. How many of them can be undone on the dial of 26?</p>
+  <form class="commit"><label><span>How many keys</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the determinant in terms of <span class="m">a</span>.</p></details><details class="hint"><summary>Hint 2</summary><p>The determinant is <span class="m">a</span> − 1. Which marks have a partner on the dial of 26?</p></details><details class="hint"><summary>Hint 3</summary><p>The odd marks other than 13. As <span class="m">a</span> runs from 0 to 25, <span class="m">a</span> − 1 lands once on every mark.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The determinant is <span class="m">a</span> × 1 − 1 × 1 = <span class="m">a</span> − 1. As <span class="m">a</span> runs from 0 to 25, <span class="m">a</span> − 1 lands once on every mark of the dial (for <span class="m">a</span> = 0 it is −1, which lands on 25). The key can be undone exactly when that mark has a partner, and 12 marks do. So <strong>12</strong> keys work: <span class="m">a</span> = 0, 2, 4, 6, 8, 10, 12, 16, 18, 20, 22 and 24.</p><p>Every odd <span class="m">a</span> fails, because <span class="m">a</span> − 1 is even, and so does <span class="m">a</span> = 14, because <span class="m">a</span> − 1 = 13. A whole family of matrices became one question about a single mark, which is what the determinant is for.</p></details>
+</article>
+<article class="challenge" id="challenge-3" data-level="canopy" data-mode="ordered" data-answer="5, 2, 4, 3">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>The spy's first four letters</h3></div>
+  <p class="needs">Needs: this fruit (Layer 5), <a href="../../matrix-multiplication/">lesson 9</a> (a product, column by column), <a href="../../inverse-matrix/">lesson 12</a> (the inverse) and <a href="../../../modular-arithmetic/modular-inverse/">lesson 7 of Modular arithmetic</a> (the partner of a mark).</p>
+  <p>A message sealed with an unknown 2 × 2 Hill key begins HELP, and its secret begins ROHL. Find the key. Commit its four entries row by row, each from 0 to 25.</p>
+  <form class="commit"><label><span>The key, row by row</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the two message pairs HE and LP as the columns of one matrix <span class="vec">P</span>, and the two secret pairs RO and HL as the columns of <span class="vec">C</span>. Which equation joins the key, <span class="vec">P</span> and <span class="vec">C</span>?</p></details><details class="hint"><summary>Hint 2</summary><p>The key times <span class="vec">P</span> lands on <span class="vec">C</span>, column by column, as in lesson 9. <span class="vec">P</span> = <span class="mat"><span>7</span><span>11</span><span>4</span><span>15</span></span> has determinant 61, which lands on 9. Does 9 have a partner?</p></details><details class="hint"><summary>Hint 3</summary><p>The partner of 9 is 3. Find the undo of <span class="vec">P</span> on the dial, then multiply: the key is <span class="vec">C</span> times that undo.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>HE is (7, 4) and LP is (11, 15); RO is (17, 14) and HL is (7, 11). As columns, <span class="vec">P</span> = <span class="mat"><span>7</span><span>11</span><span>4</span><span>15</span></span> and <span class="vec">C</span> = <span class="mat"><span>17</span><span>7</span><span>14</span><span>11</span></span>, and the key sends each column of <span class="vec">P</span> to the column of <span class="vec">C</span> beside it, so the key times <span class="vec">P</span> lands on <span class="vec">C</span>. The determinant of <span class="vec">P</span> is 7 × 15 − 11 × 4 = 61, which lands on 9, whose partner is 3. So the undo of <span class="vec">P</span> is 3 × <span class="mat"><span>15</span><span>−11</span><span>−4</span><span>7</span></span> = <span class="mat"><span>45</span><span>−33</span><span>−12</span><span>21</span></span>, which wraps to <span class="mat"><span>19</span><span>19</span><span>14</span><span>21</span></span>.</p><p>The key is <span class="vec">C</span> times that undo: <span class="mat"><span>17</span><span>7</span><span>14</span><span>11</span></span><span class="mat"><span>19</span><span>19</span><span>14</span><span>21</span></span> = <span class="mat"><span>421</span><span>470</span><span>420</span><span>497</span></span>, which wraps to <strong><span class="mat"><span>5</span><span>2</span><span>4</span><span>3</span></span></strong>, committed as 5, 2, 4, 3. Check: it sends (7, 4) to (43, 40), which lands on (17, 14), RO, and (11, 15) to (85, 89), which lands on (7, 11), HL.</p><p>The invention is to stack the known pairs side by side, so that one matrix product holds them all. It works only when the known pairs themselves can be undone on the dial; two known pairs whose matrix has an even determinant would leave several keys possible. With a 3 × 3 key, three known triples do the same work.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>the end of Route 1, and lesson 8 of Modular arithmetic</b></p>
+  <p>This fruit ends the Cipher route: from lesson 1's arrow to a cipher that seals pairs with a matrix and opens them with its inverse on the dial. A key whose determinant has no partner merges pairs, and then a secret pair has more than one reading. Lesson 8 of the Modular arithmetic leaf, linear congruences, counts how many inputs share one output on the dial, and lesson 11 of this leaf, systems <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span>, asks the same question on the plane. Both are still to be written.</p>
+  <p class="exit">The key <span class="mat"><span>3</span><span>1</span><span>1</span><span>1</span></span> seals AA and NN to the same pair. Given one pair it sealed, how many message pairs could have made it?</p>
+  <p class="small routes">The lessons of the Cipher route, in the order they were built. Linear algebra: <a href="../../vectors/">1, vectors</a>; <a href="../../linear-combinations/">2, linear combinations</a>; <a href="../../span/">3, span</a>; <a href="../../linear-independence/">4, linear independence</a>; <a href="../../basis-and-coordinates/">5, basis and coordinates</a>; <a href="../../dot-product/">6, dot product</a>; <a href="../../linear-transformations/">7, linear transformations</a>; <a href="../../matrix-vector-multiplication/">8, matrix-vector multiplication</a>; <a href="../../matrix-multiplication/">9, matrix multiplication</a>; <a href="../homogeneous-coordinates/">the homogeneous coordinates fruit</a>; <a href="../../determinant/">10, determinant</a>; <a href="../../inverse-matrix/">12, inverse matrix</a>. Modular arithmetic: <a href="../../../modular-arithmetic/modulo-operation/">1, the modulo operation</a>; <a href="../../../modular-arithmetic/congruence-modulo-n/">2, congruence modulo n</a>; <a href="../../../modular-arithmetic/modular-addition/">3, modular addition</a>; <a href="../../../modular-arithmetic/modular-multiplication/">4, modular multiplication</a>; <a href="../../../modular-arithmetic/euclidean-algorithm/">5, the Euclidean algorithm</a>; <a href="../../../modular-arithmetic/extended-euclidean-algorithm/">6, the extended Euclidean algorithm</a>; <a href="../../../modular-arithmetic/modular-inverse/">7, the modular inverse</a>.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>This fruit hangs from lesson 12 and ends Route 1, the Cipher route. It is not counted among the leaf's 21 lessons. It joins two leaves: the inverse matrix of Linear Algebra and the modular inverse of Modular arithmetic. Its claim is that lesson 12's formula survives on the dial with one change, the division by the determinant becomes multiplication by its partner, and that the formula then exists exactly when the determinant has a partner. Its key is lesson 9's 3-4-5 machine, <span class="vec">K</span> = [3 −4; 4 3], whose determinant 25 is −1 on the dial, so that the undo key is simply −[3 4; −4 3]. It keeps lesson 12's numbering A = 0 to Z = 25, and it uses a different key from lesson 12's Canopy, [3 3; 2 5], which appears only as a preset in Plate 1.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1 shows the whole board of 676 pairs. A learner chooses a key and a pair and sees where it goes before any formula. Seal every pair, and the pairs that share a seal, stay closed until the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks whether a key that lesson 12 can undo on the plane, det 2, can always be opened on the dial; its distractors are the over-reading of lesson 12 and the wish to divide by 2. Layer 1 asks whether the two Es of MEET seal to one letter; Layer 2 asks where the undo key sends CF; Layer 3 asks whether NO and ON seal to swapped pairs; Layer 5 asks for the seal of a sum.</li>
+      <li><strong>Misconception first.</strong> "A matrix that can be undone on the plane can be undone on the dial" is cleared by the hook. "A pair cipher changes each letter on its own" is cleared in Layer 1 by a code book of pairs against the key; the comparison breaks because a code book may be any shuffle, while a key keeps sums, which Layer 5 turns into the attack.</li>
+      <li><strong>Statement.</strong> The inverse matrix modulo 26: <span class="vec">K</span>⁻¹ ≡ <span class="m">e</span>[<span class="m">d</span> −<span class="m">b</span>; −<span class="m">c</span> <span class="m">a</span>], with <span class="m">e</span> the partner of det <span class="vec">K</span>; it exists exactly when det <span class="vec">K</span> is odd and not a multiple of 13. The "only if" half is proved from lesson 10's product rule; the "if" half is the formula, which works because [<span class="m">d</span> −<span class="m">b</span>; −<span class="m">c</span> <span class="m">a</span>]<span class="vec">K</span> = (det <span class="vec">K</span>)<span class="vec">I</span>, as lesson 12's Layer 4 showed. sam.js gains <code>inverseMod</code> and <code>hill</code>, and the page loads the Modular arithmetic library for <code>mod</code>, <code>modInverse</code>, <code>toNumbers</code> and <code>toLetters</code>.</li>
+      <li><strong>Application.</strong> The sender's rules (capitals, no spaces, an X to pad), the pair counts that survive, larger keys, and the history: Hill's paper of 1929 in The American Mathematical Monthly, and the cipher's lack of serious use.</li>
+      <li><strong>Specifics.</strong> The undo key in three steps, the parity of the determinant, and the count of usable keys: 157,248 of the 456,976 matrices with entries 0 to 25, found by trying every one. The worked example [2 3; 1 4] has determinant 5, partner 21, and undo key [6 15; 5 16].</li>
+      <li><strong>Exploration.</strong> A key keeps sums, so its seals of BA and AB are its columns, and two known pairs that can be undone give the key away: the known-plaintext attack, set as the Canopy rather than worked on the page.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a key acts on each letter on its own, or is read by rows (BA seals to DE). Q2: each letter has one secret letter (E becomes M and I). Q3: a key with a determinant other than 0 can always be undone on the dial. Q4: on the dial one divides by the determinant, or uses the shift that undoes it (det 7 needs times 15). Q5: the Hill cipher hides every count (pair counts survive). Q6: odd entries make good keys (every all-odd key has an even determinant).</li>
+      <li><strong>Challenges.</strong> Seed 1 is hard because it forbids the formula: the learner must read the slant as an action, undo the action, and wrap −3 to 23. Branch 2 is hard because a family of 26 matrices must be reframed as one question about the mark <span class="m">a</span> − 1, with <span class="m">a</span> = 0 and <span class="m">a</span> = 14 as the traps. Canopy 3 needs the invention of stacking known pairs as columns, so that the key is <span class="vec">C</span><span class="vec">P</span>⁻¹ on the dial; it crosses into Modular arithmetic for the partner of 9.</li>
+      <li><strong>Plate purposes.</strong> Plate 1: a key moves every one of the 676 pairs; a key whose determinant has a partner fills the board, one whose determinant is even makes a chequerboard, and one with determinant 13 reaches 52 squares, each from 13 pairs. Plate 2: sealing and opening, pair by pair, as arithmetic, so it is an HTML table inside the plate. Plate 3: the seal of a sum is the sum of the seals for a key, and not for a code book.</li>
+      <li><strong>Choices recorded.</strong> The page is a fruit, so its plates are numbered 1 to 3 without a lesson number and it carries no lesson strip; its eyebrow says fruit. Message pairs and chosen pairs are crimson, seals grey-blue, sums and the undo green, the board slate. Sources: Hill's publication in 1929 in The American Mathematical Monthly, its weakness to known plaintext and its lack of serious use are from K. Pommerening's Cryptology course notes (Johannes Gutenberg University Mainz), chapter on linear ciphers; every number on the page was computed by script with the two libraries. The code book in Plate 3 is a fixed shuffle made by the page, not a real code book.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1 to 3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../../sam.js (det, apply, inverseMod, hill) and
+   ../../../modular-arithmetic/sam.js (mod, modInverse, toNumbers, toLetters);
+   drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, attr, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b.getAttribute(attr)))); }); }
+function setMat(id, A){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k]); }); }
+function keyOf(b){ return b.getAttribute('data-k').split(',').map(Number); }
+function seal(K, q){ var w = apply(K, q); return [mod(w[0], 26), mod(w[1], 26)]; }
+function name(q){ return toLetters(q); }
+function nums(q){ return '(' + q[0] + ', ' + q[1] + ')'; }
+var MSG = toNumbers('MEET ME AT NOON'), MPAIRS = [];
+for (var i = 0; i < MSG.length; i += 2) MPAIRS.push([MSG[i], MSG[i + 1]]);
+
+/* the board of 26 by 26 pairs: first letter east, second letter north */
+function board(cv){ return new P.Plane(cv, { x0: -2.2, x1: 26, y0: -2.2, y1: 26 }); }
+function cell(p, q, col, alpha){
+  var c = p.ctx, u = p.unit();
+  c.save(); c.globalAlpha = alpha; c.fillStyle = col;
+  c.fillRect(p.X(q[0] - 0.5) + 0.5, p.Y(q[1] + 0.5) + 0.5, u - 1, u - 1); c.restore();
+}
+function drawBoard(p){
+  var c = p.ctx, u = p.unit(), k;
+  c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+  for (k = 0; k <= 26; k++){
+    var x = Math.round(p.X(k - 0.5)) + 0.5, y = Math.round(p.Y(k - 0.5)) + 0.5;
+    c.moveTo(x, p.Y(25.5)); c.lineTo(x, p.Y(-0.5)); c.moveTo(p.X(-0.5), y); c.lineTo(p.X(25.5), y);
+  }
+  c.stroke();
+  c.strokeStyle = C.res; c.lineWidth = 1.5; c.strokeRect(p.X(-0.5), p.Y(25.5), 26 * u, 26 * u);
+  c.fillStyle = C.muted; c.font = (u >= 15 ? '10.5px ' : '9.5px ') + P.MONO; c.textAlign = 'center'; c.textBaseline = 'middle';
+  var step = u >= 15 ? 1 : 5;
+  for (k = 0; k < 26; k += step){ var L = String.fromCharCode(65 + k); c.fillText(L, p.X(k), p.Y(-1.2)); c.fillText(L, p.X(-1.2), p.Y(k)); }
+  if (step > 1){ c.fillText('Z', p.X(25), p.Y(-1.2)); c.fillText('Z', p.X(-1.2), p.Y(25)); }
+  c.restore();
+}
+function ring(p, q, col, rad, dash, lw){
+  var c = p.ctx; c.save(); if (dash) c.setLineDash(dash);
+  c.strokeStyle = col; c.lineWidth = lw || 2; c.beginPath(); c.arc(p.X(q[0]), p.Y(q[1]), rad, 0, Math.PI * 2); c.stroke(); c.restore();
+}
+function tapCell(p, e){
+  var r = p.cv.getBoundingClientRect(), w = p.inv(e.clientX - r.left, e.clientY - r.top);
+  var x = Math.round(w.x), y = Math.round(w.y);
+  return (x >= 0 && x < 26 && y >= 0 && y < 26) ? [x, y] : null;
+}
+function arrows(e, q){
+  var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+  if (!d) return null; e.preventDefault(); return [mod(q[0] + d[0], 26), mod(q[1] + d[1], 26)];
+}
+
+/* ========== Plate 1: seal every pair ========== */
+(function(){
+  var cv = $('boardCv'), p = board(cv), kb = all('#plate-1 [data-k]'), allBtn = $('boardAll'), st = $('boardStatus');
+  var K = [3, -4, 4, 3], cur = [12, 4], predicted = false, showAll = false;
+  function counts(){ var m = {}, x, y; for (x = 0; x < 26; x++) for (y = 0; y < 26; y++){ var s = seal(K, [x, y]) + ''; m[s] = (m[s] || 0) + 1; } return m; }
+  function draw(){
+    p.fit(); drawBoard(p);
+    var u = p.unit(), rad = Math.max(3, u * 0.42);
+    if (predicted && showAll){
+      var m = counts();
+      Object.keys(m).forEach(function(s){ var q = s.split(',').map(Number); cell(p, q, C.av, m[s] > 1 ? 0.8 : 0.35); });
+    }
+    MPAIRS.forEach(function(q){ cell(p, q, C.v, 0.9); });
+    MPAIRS.forEach(function(q){ ring(p, seal(K, q), C.av, rad, null, 2); });
+    var s = seal(K, cur);
+    if (predicted){
+      for (var x = 0; x < 26; x++) for (var y = 0; y < 26; y++){
+        if ((x !== cur[0] || y !== cur[1]) && seal(K, [x, y]) + '' === s + '') ring(p, [x, y], C.v, rad + 2, [3, 3], 1.75);
+      }
+    }
+    p.dot(s[0], s[1], rad + 1, C.av, { ring: true, lw: 3, fill: C['res-soft'] });
+    ring(p, cur, C.v, rad + 4, null, 3);
+  }
+  function update(){
+    draw();
+    var s = seal(K, cur), w = apply(K, cur), d = det(K), e = modInverse(d, 26), m = counts(), n = Object.keys(m).length;
+    var same = [];
+    for (var x = 0; x < 26; x++) for (var y = 0; y < 26; y++) if (seal(K, [x, y]) + '' === s + '') same.push(name([x, y]));
+    setMat('boardK', K);
+    $('boardDet').textContent = fmt(d) + (d === mod(d, 26) ? '' : ', which lands on ' + mod(d, 26)) + (e === null ? ': no partner on the dial' : ': its partner is ' + e);
+    $('boardPair').textContent = name(cur) + ' = ' + nums(cur) + ' → (' + fmt(w[0]) + ', ' + fmt(w[1]) + ') → ' + nums(s) + ' = ' + name(s);
+    $('boardSame').textContent = predicted ? (same.length > 6 ? same.slice(0, 6).join(', ') + ' and ' + (same.length - 6) + ' more' : same.join(', ')) : 'answer the prediction first';
+    $('boardCount').textContent = predicted ? n + ' of 676 pairs reached' + (n < 676 ? ', each from ' + (676 / n) + ' pairs' : ', each from one pair') : 'answer the prediction first';
+    $('boardMsg').textContent = 'MEET ME AT NOON → ' + hill('MEET ME AT NOON', K) + (inverseMod(K, 26) ? '' : ', which no key opens');
+    press(kb, 'data-k', function(v){ return v === K.join(','); });
+    allBtn.setAttribute('aria-pressed', String(showAll));
+    allBtn.disabled = !predicted;
+    st.className = 'status' + (predicted && showAll && n === 676 ? ' on' : '');
+    st.textContent = !predicted ? 'The crimson squares are the pairs of the message, and the grey-blue rings are their seals. Answer the prediction to seal every pair.'
+      : !showAll ? 'Press Seal every pair to shade every square this key reaches.'
+      : n === 676 ? 'Every square is reached once: the key shuffles the 676 pairs, so every secret pair can be opened.'
+      : 'Only ' + n + ' squares are reached, each from ' + (676 / n) + ' pairs: the key merges, and a secret pair has ' + (676 / n) + ' readings.';
+  }
+  kb.forEach(function(b){ b.addEventListener('click', function(){ K = keyOf(b); update(); }); });
+  allBtn.addEventListener('click', function(){ showAll = !showAll; update(); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; showAll = true; update(); }); });
+  cv.addEventListener('click', function(e){ var q = tapCell(p, e); if (q){ cur = q; update(); } });
+  cv.addEventListener('keydown', function(e){ var q = arrows(e, cur); if (q){ cur = q; update(); } });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 2: seal and open, pair by pair ========== */
+(function(){
+  var kb = all('#plate-2 [data-k]'), inp = $('sealMsg'), body = $('sealBody'), st = $('sealStatus');
+  var K = [3, -4, 4, 3];
+  function td(s, bold){ var e = document.createElement('td'); if (bold){ var b = document.createElement('b'); b.textContent = s; e.appendChild(b); } else e.textContent = s; return e; }
+  function nm(q){ return '(' + fmt(q[0]) + ', ' + fmt(q[1]) + ')'; }
+  function update(){
+    var m = toNumbers(inp.value); if (m.length % 2) m.push(23);
+    var U = inverseMod(K, 26), Kd = K.map(function(x){ return mod(x, 26); });
+    body.textContent = '';
+    for (var i = 0; i < m.length; i += 2){
+      var q = [m[i], m[i + 1]], w = apply(K, q), s = [mod(w[0], 26), mod(w[1], 26)], tr = document.createElement('tr');
+      tr.appendChild(td(name(q), true)); tr.appendChild(td(nm(q))); tr.appendChild(td(nm(w)));
+      tr.appendChild(td(nm(s) + ' ' + name(s))); tr.appendChild(td(U ? name(seal(U, s)) : '?', true));
+      body.appendChild(tr);
+    }
+    setMat('sealK', Kd);
+    var ud = $('sealU'); ud.textContent = '';
+    if (U){ var mt = document.createElement('span'); mt.className = 'mat'; U.forEach(function(x){ var s = document.createElement('span'); s.textContent = String(x); mt.appendChild(s); }); ud.appendChild(mt); }
+    else ud.textContent = 'none: det ' + det(K) + ' has no partner on the dial';
+    var sec = m.length ? hill(inp.value, K) : '';
+    $('sealSecret').textContent = sec || 'type a message';
+    $('sealOpen').textContent = U && sec ? hill(sec, U) : (sec ? 'cannot be opened' : '');
+    press(kb, 'data-k', function(v){ return v === K.join(','); });
+    st.className = 'status' + (U ? ' on' : '');
+    st.textContent = !m.length ? 'Type some letters.' : U ? 'Every pair opens: the undo key sends each secret pair back.'
+      : 'This key merges pairs, so no undo key exists: a secret pair can come from two message pairs.';
+  }
+  kb.forEach(function(b){ b.addEventListener('click', function(){ K = keyOf(b); update(); }); });
+  inp.addEventListener('input', update);
+  $('sealForm').addEventListener('submit', function(e){ e.preventDefault(); update(); });
+  update();
+})();
+
+/* ========== Plate 3: sums survive the seal ========== */
+(function(){
+  var cv = $('sumCv'), p = board(cv), sb = all('#plate-3 [data-s]'), wb = all('#plate-3 [data-w]'), st = $('sumStatus');
+  var K = [3, -4, 4, 3], how = 'key', which = 'p', pq = { p: [12, 4], q: [0, 19] };
+  /* a code book: a fixed shuffle of the 676 pairs, made from a simple repeatable sequence */
+  var BOOK = (function(){
+    var a = [], s = 2026, i, j, t;
+    for (i = 0; i < 676; i++) a.push(i);
+    for (i = 675; i > 0; i--){ s = (s * 1103515245 + 12345) % 2147483648; j = s % (i + 1); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  })();
+  function S(q){ if (how === 'key') return seal(K, q); var k = BOOK[q[0] * 26 + q[1]]; return [Math.floor(k / 26), k % 26]; }
+  function plus(a, b){ return [mod(a[0] + b[0], 26), mod(a[1] + b[1], 26)]; }
+  function draw(){
+    p.fit(); drawBoard(p);
+    var u = p.unit(), rad = Math.max(3, u * 0.42), sum = plus(pq.p, pq.q), sa = plus(S(pq.p), S(pq.q)), sbq = S(sum);
+    cell(p, pq.p, C.v, 0.9); cell(p, pq.q, C.v, 0.9); cell(p, sum, C.eig, 0.9);
+    ring(p, S(pq.p), C.av, rad, null, 2); ring(p, S(pq.q), C.av, rad, null, 2);
+    p.dot(sbq[0], sbq[1], rad + 1, C.av, { ring: true, lw: 3, fill: C['eig-soft'] });
+    ring(p, sa, C.eig, rad + 4, [3, 3], 2);
+    ring(p, pq[which], C.v, rad + 4, null, 3);
+    p.text('p', pq.p[0], pq.p[1], C.v, { dy: -rad - 10, font: P.VFONT });
+    p.text('q', pq.q[0], pq.q[1], C.v, { dy: -rad - 10, font: P.VFONT });
+  }
+  function update(){
+    draw();
+    var sum = plus(pq.p, pq.q), sa = plus(S(pq.p), S(pq.q)), sbq = S(sum), ok = sa[0] === sbq[0] && sa[1] === sbq[1];
+    $('sumPQ').textContent = name(pq.p) + ' ' + nums(pq.p) + ' and ' + name(pq.q) + ' ' + nums(pq.q);
+    $('sumS').textContent = name(sum) + ' ' + nums(sum);
+    $('sumA').textContent = name(S(pq.p)) + ' + ' + name(S(pq.q)) + ' = ' + name(sa) + ' ' + nums(sa);
+    $('sumB').textContent = name(sbq) + ' ' + nums(sbq);
+    press(sb, 'data-s', function(v){ return v === how; }); press(wb, 'data-w', function(v){ return v === which; });
+    st.className = 'status' + (ok ? ' on' : '');
+    st.textContent = how === 'key' ? (ok ? 'The same pair both ways: the key keeps sums, for every p and q.' : 'The two differ.')
+      : ok ? 'This time the two agree, by chance. Move p or q: a code book keeps no rule.' : 'The two differ: a code book keeps no rule, so knowing two seals tells nothing about a third.';
+  }
+  sb.forEach(function(b){ b.addEventListener('click', function(){ how = b.getAttribute('data-s'); update(); }); });
+  wb.forEach(function(b){ b.addEventListener('click', function(){ which = b.getAttribute('data-w'); update(); }); });
+  cv.addEventListener('click', function(e){ var q = tapCell(p, e); if (q){ pq[which] = q; update(); } });
+  cv.addEventListener('keydown', function(e){ var q = arrows(e, pq[which]); if (q){ pq[which] = q; update(); } });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

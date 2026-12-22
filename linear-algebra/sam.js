@@ -137,6 +137,29 @@ function inverse(A){
   return [A[3], -A[1], -A[2], A[0]].map(function(x){ return x / d + 0; });   // + 0 writes -0 as 0
 }
 
+// fruit, Hill cipher: inverseMod. Page 12's inverse, on a dial of n marks: swap the diagonal, change the
+// signs of the other two, and multiply by the partner of det(A) instead of dividing by det(A), wrapping
+// every entry onto the dial. Null when det(A) has no partner on the dial, because then the key merges pairs.
+// It calls mod and modInverse from the Modular arithmetic library, so a page that uses it loads both.
+function inverseMod(A, n){
+  var e = modInverse(det(A), n);
+  if (e === null) return null;
+  return [A[3], -A[1], -A[2], A[0]].map(function(x){ return mod(e * x, n); });
+}
+
+// fruit, Hill cipher: hill. Seal a text with a 2 x 2 key K on the alphabet dial: the letters become
+// marks (A = 0 to Z = 25), an X is added if the count is odd, each pair (x, y) is moved by K as page 8
+// moves a vector, and the result is wrapped back onto the dial. Opening is sealing with inverseMod(K, 26).
+function hill(text, K){
+  var m = toNumbers(text), out = [];
+  if (m.length % 2) m.push(23);
+  for (var i = 0; i < m.length; i += 2){
+    var w = apply(K, [m[i], m[i + 1]]);
+    out.push(mod(w[0], 26), mod(w[1], 26));
+  }
+  return toLetters(out);
+}
+
 // page 18: eigen. The directions a matrix only stretches, from det(A - λI) = 0.
 // Returns the trace, determinant, discriminant, a kind ('two', 'one', 'scalar', 'complex')
 // and the eigenvalue and unit direction of each eigenvector it finds.

@@ -325,7 +325,7 @@ mod(modInverse(9, 26) * 4, 26)   // 12: 9x ≡ 4 gives x = 12</code></pre>
   <div class="prose">
     <p><strong>The multiplicative cipher, undone.</strong> Lesson 4's cipher multiplies every letter by a key. The receiver multiplies by the inverse of the key: VMHHQ OQZHJ, times 9, is HELLO WORLD again. Only the twelve keys with an inverse can be undone, as lesson 4 found by looking.</p>
     <p><strong>The affine cipher.</strong> Multiply, then shift: <span class="m">x</span> → 5<span class="m">x</span> + 8. D, which is 3, becomes 5 × 3 + 8 = 23, which is X, and DIAL becomes XWIL. To undo it, take the steps back in the opposite order: first take away 8, then multiply by 21, the inverse of 5. The undo is <span class="m">y</span> → 21(<span class="m">y</span> − 8). X, which is 23, goes to 21 × 15 = 315 = 12 × 26 + 3, which is D again. The multiplier must be one of the twelve marks with an inverse, and the shift may be any of 26, so the affine cipher has 12 × 26 = 312 keys.</p>
-    <p><strong>The determinant 9, in Linear Algebra.</strong> In <a href="../../linear-algebra/inverse-matrix/#challenge-12-3">the Canopy of lesson 12 of the Linear Algebra leaf, the inverse matrix</a>, a key matrix with determinant 9 was undone on the alphabet dial by multiplying by 3 where the plane would divide by 9. Now the reason is plain: 9 × 3 = 27 lands on 1, so 3 is the inverse of 9. A matrix key can be undone on the dial exactly when its determinant has an inverse there. That is the Hill cipher, a fruit of the Linear Algebra leaf that is still to be written.</p>
+    <p><strong>The determinant 9, in Linear Algebra.</strong> In <a href="../../linear-algebra/inverse-matrix/#challenge-12-3">the Canopy of lesson 12 of the Linear Algebra leaf, the inverse matrix</a>, a key matrix with determinant 9 was undone on the alphabet dial by multiplying by 3 where the plane would divide by 9. Now the reason is plain: 9 × 3 = 27 lands on 1, so 3 is the inverse of 9. A matrix key can be undone on the dial exactly when its determinant has an inverse there. That is <a href="../../linear-algebra/applications/hill-cipher/">the Hill cipher, a fruit of the Linear Algebra leaf</a>.</p>
   </div>
   <details class="predict">
     <summary>Predict first: in Plate 7.3, with the key <span class="m">x</span> → 5<span class="m">x</span> + 8, which letters stay where they are?</summary>
@@ -478,9 +478,10 @@ mod(modInverse(9, 26) * 4, 26)   // 12: 9x ≡ 4 gives x = 12</code></pre>
 
 <section class="next" id="next" aria-label="Next lesson">
   <p class="eyebrow">Next · <b>lesson 8, solving on the dial</b></p>
-  <p>This lesson found the mark that undoes times <span class="m">a</span>, showed that it exists exactly when gcd(<span class="m">a</span>, <span class="m">n</span>) = 1, and built it from the extended Euclidean algorithm. Lesson 8, linear congruences, asks what can still be solved when there is no inverse. This lesson also ends this leaf's part of the route to the Hill cipher: that fruit of the Linear Algebra leaf hides pairs of letters with a matrix key on the alphabet dial, and undoes it with the inverse of its determinant.</p>
+  <p>This lesson found the mark that undoes times <span class="m">a</span>, showed that it exists exactly when gcd(<span class="m">a</span>, <span class="m">n</span>) = 1, and built it from the extended Euclidean algorithm. Lesson 8, linear congruences, asks what can still be solved when there is no inverse. This lesson also ends this leaf's part of the route to <a href="../../linear-algebra/applications/hill-cipher/">the Hill cipher</a>: that fruit of the Linear Algebra leaf hides pairs of letters with a matrix key on the alphabet dial, and undoes it with the inverse of its determinant.</p>
   <p class="exit">Times 2 has no inverse on the dial of 26. Can 2<span class="m">x</span> ≡ 6 (mod 26) still be solved?</p>
-  <p class="small">Lesson 8 and the Hill cipher fruit are still to be written.</p>
+  <p class="small">Lesson 8 is still to be written.</p>
+  <p><a href="../../linear-algebra/applications/hill-cipher/">Go on to the Hill cipher fruit</a>, which seals pairs of letters with a matrix and opens them with its inverse on the dial.</p>
 </section>
 
 <section aria-label="For the teacher">

@@ -802,8 +802,44 @@
     },
     {
      "title": "Hill cipher",
-     "brief": "A cipher is a matrix that can be undone mod 26.",
-     "needs": "lesson 12; Modular arithmetic lessons 1 to 7"
+     "standard_term": "Hill cipher",
+     "slug": "hill-cipher",
+     "status": "built",
+     "brief": "The <b>Hill cipher</b> multiplies pairs of letters by a matrix modulo 26; the inverse matrix modulo 26 undoes it.",
+     "needs": "lesson 12; Modular arithmetic lessons 1 to 7",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Seal every pair"
+      },
+      {
+       "k": 2,
+       "name": "Seal and open, pair by pair"
+      },
+      {
+       "k": 3,
+       "name": "Sums survive the seal"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "Hill cipher: encrypting with a matrix mod 26",
+     "description": "The Hill cipher multiplies pairs of letters by a matrix modulo 26. Seal a message, predict which keys can be undone, then see why.",
+     "idea": "The Hill cipher multiplies pairs of letters by a matrix modulo 26; the inverse matrix modulo 26 undoes it.",
+     "prerequisites": [
+      8,
+      10,
+      12
+     ],
+     "teaches": [
+      "Hill cipher",
+      "known-plaintext attack"
+     ],
+     "card": "#boardCv",
+     "published": "2026-12-22"
     },
     {
      "title": "Regression",
@@ -925,12 +961,14 @@
     {
      "term": "translation",
      "page": 9,
-     "def": "A slide: every point moves by the same arrow. It is not a linear transformation, because it moves the origin. Taught in the homogeneous coordinates fruit, which hangs from lesson 9."
+     "def": "A slide: every point moves by the same arrow. It is not a linear transformation, because it moves the origin. Taught in the homogeneous coordinates fruit, which hangs from lesson 9.",
+     "fruit": "homogeneous-coordinates"
     },
     {
      "term": "homogeneous coordinates",
      "page": 9,
-     "def": "A point (x, y) written as (x, y, 1). A translation then becomes a 3 × 3 matrix, so slides and machines multiply into one matrix. Taught in the homogeneous coordinates fruit, which hangs from lesson 9."
+     "def": "A point (x, y) written as (x, y, 1). A translation then becomes a 3 × 3 matrix, so slides and machines multiply into one matrix. Taught in the homogeneous coordinates fruit, which hangs from lesson 9.",
+     "fruit": "homogeneous-coordinates"
     },
     {
      "term": "determinant",
@@ -956,6 +994,18 @@
      "term": "identity matrix",
      "page": 12,
      "def": "The matrix I, with 1 on the main diagonal and 0 elsewhere, that does nothing: IA = AI = A."
+    },
+    {
+     "term": "Hill cipher",
+     "page": 12,
+     "fruit": "hill-cipher",
+     "def": "A cipher that seals letters in pairs, or larger groups, by multiplying them by a key matrix and wrapping round the dial of 26. It is undone by the inverse matrix modulo 26, which exists exactly when the key's determinant has a partner on the dial. Taught in the Hill cipher fruit, which hangs from lesson 12."
+    },
+    {
+     "term": "known-plaintext attack",
+     "page": 12,
+     "fruit": "hill-cipher",
+     "def": "Finding a cipher's key from message letters whose secret letters are known. A matrix key keeps sums, so a few known pairs give the whole key away. Taught in the Hill cipher fruit, which hangs from lesson 12."
     },
     {
      "term": "elimination",

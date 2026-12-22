@@ -30,13 +30,7 @@
 <link rel="stylesheet" href="../../../assets/lesson.css">
 <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../assets/icon-180.png">
-<style>
-/* a 3 x 3 matrix: the 2 x 2 bracket of lesson.css with three columns */
-.mat.m3{grid-template-columns:repeat(3,auto)}
-</style>
-<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
-/* a fruit is not a numbered lesson: keep the tree page's Continue link on the lesson opened last */
-try{window.samLastKept=localStorage.getItem('sam-last')}catch(e){}</script>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script src="../../../assets/site.js" defer></script>
 <script src="../../../assets/lesson.js" defer></script>
 <script src="../../../assets/plane.js" defer></script>
@@ -470,8 +464,6 @@ compose3(R3, T)                                   // [0, -1, -1,  1, 0, 2,  0, 0
    space onto the canvas as lesson 5's Plate 5.3 does. */
 document.addEventListener('DOMContentLoaded', function(){
 'use strict';
-/* a fruit is not a numbered lesson: put back the lesson the tree page's Continue link names */
-try { if (window.samLastKept === null) localStorage.removeItem('sam-last'); else if (typeof window.samLastKept === 'string') localStorage.setItem('sam-last', window.samLastKept); } catch (e) {}
 var P = window.PL, C = P.C, fmt = P.fmt, pair = P.pair;
 function $(id){ return document.getElementById(id); }
 function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
