@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="modular-arithmetic">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Extended Euclidean algorithm: Bézout&#x27;s identity | Sangathika</title>
+<meta name="description" content="The extended Euclidean algorithm writes gcd(a, b) as xa + yb by running Euclid backwards. Jump by 26s and 9s, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/modular-arithmetic/extended-euclidean-algorithm/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Extended Euclidean algorithm: Bézout&#x27;s identity">
+<meta property="og:description" content="The extended Euclidean algorithm writes gcd(a, b) as xa + yb by running Euclid backwards. Jump by 26s and 9s, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/modular-arithmetic/extended-euclidean-algorithm/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/modular-arithmetic-extended-euclidean-algorithm.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Euclid backwards: extended Euclidean algorithm lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Euclid backwards: extended Euclidean algorithm","description":"The extended Euclidean algorithm writes gcd(a, b) as xa + yb by running Euclid backwards. Jump by 26s and 9s, predict, then see why.","url":"https://www.sangathika.com/modular-arithmetic/extended-euclidean-algorithm/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"extended Euclidean algorithm","url":"https://www.sangathika.com/modular-arithmetic/#term-extended-euclidean-algorithm"},{"@type":"DefinedTerm","name":"Bézout's identity","url":"https://www.sangathika.com/modular-arithmetic/#term-b-zout-s-identity"}],"isPartOf":{"@type":"Course","name":"Modular arithmetic","url":"https://www.sangathika.com/modular-arithmetic/"},"position":6,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-22","dateModified":"2026-12-22","image":"https://www.sangathika.com/assets/cards/modular-arithmetic-extended-euclidean-algorithm.png","competencyRequired":[{"@type":"DefinedTerm","name":"Euclidean algorithm"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Modular arithmetic","item":"https://www.sangathika.com/modular-arithmetic/"},{"@type":"ListItem","position":3,"name":"Euclid backwards: extended Euclidean algorithm","item":"https://www.sangathika.com/modular-arithmetic/extended-euclidean-algorithm/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Modular arithmetic</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Modular arithmetic · lesson 6</p>
+    <h1>Euclid backwards: the extended Euclidean algorithm</h1>
+    <p class="idea">The <strong>extended Euclidean algorithm</strong> writes gcd(<span class="m">a</span>, <span class="m">b</span>) as <span class="m">xa</span> + <span class="m">yb</span> by running Euclid backwards.</p>
+    <p class="lede">Stand at 0 on a number line. You may jump forwards or backwards, as often as you like, but every jump is 26 long or 9 long. Can you land on 1? Try it in the plate, then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Jumps of 26 and of 9, forwards or backwards, starting at 0. Can you land on 1?</p><div class="opts"><button class="opt" type="button">No: every jump is at least 9 long</button><button class="opt" type="button" data-correct>Yes</button><button class="opt" type="button">Only after more than 100 jumps</button></div><p class="fb" hidden aria-live="polite">Yes, in 4 jumps. Three jumps of 9 forwards reach 27, and one jump of 26 back lands on 1: 3 × 9 − 26 = 1. A long jump back can undo most of a run of short jumps forwards. Now press Show the smallest place, and then try jumps of 26 and 10: they never land on 1.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../euclidean-algorithm/">lesson 5, greatest common divisor: the Euclidean algorithm</a>, where a ladder of divisions finds gcd(<span class="m">a</span>, <span class="m">b</span>), and every common divisor of two numbers divides each remainder.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses five house words. A <a href="../#term-dial">dial</a> is a circle with <span class="m">n</span> marks round its rim, numbered 0 to <span class="m">n</span> − 1 clockwise from the top. A <a href="../#term-mark">mark</a> is one of those places. To <a href="../#term-wrap">wrap</a> is to go on past the last mark to 0. Times <span class="m">a</span> is a <a href="../#term-shuffle">shuffle</a> when it sends different marks to different marks, and a <a href="../#term-merge">merge</a> when it sends two marks to one.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-6-1">
+    <p class="plate-title"><b>Plate 6.1</b> · Jumps of 26 and 9</p>
+    <svg id="jumpSvg" viewBox="0 0 560 200" role="img" aria-labelledby="jumpTitle" tabindex="0" style="width:100%;max-width:34rem;height:auto;aspect-ratio:56/20;align-self:center;display:block">
+      <metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata>
+      <title id="jumpTitle">A number line from −20 to 20 with a crimson dot at 0, where you stand, and a dashed green ring at 1, the place to reach. Each jump is drawn as an arc above the line, and every place you have landed on keeps a grey-blue dot.</title>
+      <g id="jumpLayer">
+        <line x1="20" y1="140" x2="540" y2="140" style="stroke:var(--ink);stroke-width:1.5"/>
+        <circle cx="280" cy="140" r="8" style="fill:var(--v)"/>
+        <circle cx="293" cy="140" r="11" style="fill:none;stroke:var(--eig);stroke-width:2;stroke-dasharray:4 3"/>
+        <text x="280" y="170" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:20px;fill:var(--ink)">0</text>
+      </g>
+    </svg>
+    <div class="row" role="group" aria-label="Jump">
+      <button class="btn" type="button" id="jLongBack">Long jump back</button>
+      <button class="btn" type="button" id="jShortBack">Short jump back</button>
+      <button class="btn" type="button" id="jShortOn">Short jump on</button>
+      <button class="btn" type="button" id="jLongOn">Long jump on</button>
+    </div>
+    <div class="row" role="group" aria-label="Find the smallest place, or start again">
+      <button class="btn primary" type="button" id="jShow">Show the smallest place</button>
+      <button class="btn" type="button" id="jZero">Start again at 0</button>
+    </div>
+    <div class="row" role="group" aria-label="Choose two jumps">
+      <button class="tog" type="button" data-j="26,9" aria-pressed="true">26 and 9</button>
+      <button class="tog" type="button" data-j="26,10" aria-pressed="false">26 and 10</button>
+      <button class="tog" type="button" data-j="15,6" aria-pressed="false">15 and 6</button>
+      <button class="tog" type="button" data-j="7,5" aria-pressed="false">7 and 5</button>
+    </div>
+    <form class="commit" id="jumpForm">
+      <label><span>Long jump, 2 to 60</span><input id="jA" type="text" inputmode="numeric" autocomplete="off" value="26"></label>
+      <label><span>Short jump, 1 to 60</span><input id="jB" type="text" inputmode="numeric" autocomplete="off" value="9"></label>
+      <button class="btn" type="submit">Use these jumps</button>
+    </form>
+    <dl class="ro">
+      <dt>Jumps</dt><dd id="jCount"></dd>
+      <dt>Place</dt><dd id="jPlace"></dd>
+      <dt>Smallest</dt><dd id="jBest"></dd>
+    </dl>
+    <p class="status" id="jumpStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 6.1: jump forwards or backwards by the long jump or the short jump, and look for the smallest place above 0 that you can land on. Smallest is the smallest place above 0 you have landed on so far. Show the smallest place starts again at 0 and jumps there for you, once you have answered the prediction. When the line has focus, the right and left arrow keys make a short jump on or back, and the up and down arrow keys a long jump on or back.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../modulo-operation/" title="Lesson 1: The dial" aria-label="Lesson 1: The dial">01</a></li><li class="built"><a href="../congruence-modulo-n/" title="Lesson 2: Congruence" aria-label="Lesson 2: Congruence">02</a></li><li class="built"><a href="../modular-addition/" title="Lesson 3: Adding on the dial" aria-label="Lesson 3: Adding on the dial">03</a></li><li class="built"><a href="../modular-multiplication/" title="Lesson 4: Multiplying on the dial" aria-label="Lesson 4: Multiplying on the dial">04</a></li><li class="built"><a href="../euclidean-algorithm/" title="Lesson 5: Greatest common divisor" aria-label="Lesson 5: Greatest common divisor">05</a></li><li class="built current"><a href="../extended-euclidean-algorithm/" title="Lesson 6: Euclid backwards" aria-label="Lesson 6: Euclid backwards" aria-current="page">06</a></li><li class="built"><a href="../modular-inverse/" title="Lesson 7: Inverses on the dial" aria-label="Lesson 7: Inverses on the dial">07</a></li><li><span title="Lesson 8: Solving on the dial" aria-label="Lesson 8: Solving on the dial">08</span></li><li><span title="Lesson 9: Primes and factors" aria-label="Lesson 9: Primes and factors">09</span></li><li><span title="Lesson 10: Pythagorean triples" aria-label="Lesson 10: Pythagorean triples">10</span></li><li><span title="Lesson 11: Two dials at once" aria-label="Lesson 11: Two dials at once">11</span></li><li><span title="Lesson 12: Powers on the dial" aria-label="Lesson 12: Powers on the dial">12</span></li><li><span title="Lesson 13: Fermat&#x27;s little theorem" aria-label="Lesson 13: Fermat&#x27;s little theorem">13</span></li><li><span title="Lesson 14: Counting the units" aria-label="Lesson 14: Counting the units">14</span></li><li><span title="Lesson 15: Order and primitive roots" aria-label="Lesson 15: Order and primitive roots">15</span></li><li><span title="Lesson 16: The hard direction" aria-label="Lesson 16: The hard direction">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 4 and 5</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Euclid's ladder for 26 and 9 begins 26 = 2 × 9 + 8, then 9 = 1 × 8 + 1. What is gcd(26, 9)?</p><div class="opts"><button class="opt" type="button">8, the first remainder</button><button class="opt" type="button" data-correct>1, so 26 and 9 are coprime</button><button class="opt" type="button">9, the smaller number</button></div><p class="fb" hidden aria-live="polite">The next line is 8 = 8 × 1 + 0, so the last remainder that is not 0 is 1. No whole number above 1 divides both 26 and 9. Run the ladder yourself in <a href="../euclidean-algorithm/#plate-5-2">Plate 5.2 of lesson 5, the Euclidean algorithm</a>. This lesson reads the same two lines upwards.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Which of these multipliers shuffles the alphabet dial, a dial of 26?</p><div class="opts"><button class="opt" type="button">Times 2</button><button class="opt" type="button">Times 13</button><button class="opt" type="button" data-correct>Times 9</button></div><p class="fb" hidden aria-live="polite">2 and 13 both divide 26, so each merges: 2 × 13 = 26 lands on 0, and so does 0. gcd(9, 26) = 1, so times 9 sends different letters to different letters, as <a href="../modular-multiplication/#plate-4-2">Plate 4.2 of lesson 4, modular multiplication</a>, shows. A shuffle can be undone, and <a href="../modular-inverse/">lesson 7, the modular inverse,</a> finds the multiplier that undoes it.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Jumps reach the multiples of the gcd</a></li>
+    <li><a href="#l2"><span>2</span>Read the ladder backwards</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: coins and jugs</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: one answer, or many?</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: whole points on a line</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">What the extended Euclidean algorithm finds: the places jumps can reach</h2>
+  </div>
+  <div class="prose">
+    <p>Jumps of 26 and 9 land on 1, because 3 × 9 − 26 = 1. Jumps of 26 and 10 never do. Which places can two jumps reach? The answer is a fact called <a href="../#term-b-zout-s-identity">Bézout's identity</a>, and the way to find the jumps is the <a href="../#term-extended-euclidean-algorithm">extended Euclidean algorithm</a>.</p>
+    <p><strong>Every place is a multiple of the greatest common divisor.</strong> Let <span class="m">g</span> = gcd(<span class="m">a</span>, <span class="m">b</span>). Every jump is a multiple of <span class="m">g</span>, and adding or taking away multiples of <span class="m">g</span> leaves a multiple of <span class="m">g</span>. So jumps of 26 and 10, where <span class="m">g</span> = 2, land only on even places.</p>
+    <p><strong>The greatest common divisor itself is a place.</strong> Each remainder in Euclid's ladder is made by taking a multiple of one number away from the number before it. 26 = 2 × 10 + 6 says that 6 = 26 − 2 × 10: two jumps of 10 back from 26. The next remainder, 4, is 10 − 6, and so on down to the last one that is not 0, which is <span class="m">g</span>. Every number on the ladder is some 26s and some 10s, so <span class="m">g</span> is too. Once you can land on <span class="m">g</span>, you can land on every multiple of it, by repeating the same jumps.</p>
+    <p>So two jumps <span class="m">a</span> and <span class="m">b</span> reach exactly the multiples of gcd(<span class="m">a</span>, <span class="m">b</span>). That is Bézout's identity: there are whole numbers <span class="m">x</span> and <span class="m">y</span> with <span class="m">xa</span> + <span class="m">yb</span> = gcd(<span class="m">a</span>, <span class="m">b</span>).</p>
+    <p><strong>This is new: amounts may be negative.</strong> It is tempting to think two jumps reach only the multiples of each, or their sums: 9, 18, 26, 27, 35 and so on. That is right when every jump goes forwards. Here a jump may go back, so an amount may be negative, as the −1 in 3 × 9 − 1 × 26 is, and then the gaps fill in down to <span class="m">g</span>.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Arrows with any amounts, and jumps with whole amounts</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Linear algebra</p>
+        <h3>Scale an arrow by any number</h3>
+        <p>In <a href="../../linear-algebra/linear-combinations/">lesson 2 of the Linear Algebra leaf, linear combinations</a>, an amount can be any number. On a line, one arrow of 26 already reaches every point: 1/26 of it reaches 1. Its <a href="../../linear-algebra/span/">span, in lesson 3 of that leaf</a>, is the whole line.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Whole jumps</p>
+        <h3>Jump a whole number of times</h3>
+        <p>Here an amount must be a whole number, forwards or back. One jump size alone reaches only its multiples. Two sizes reach the multiples of their greatest common divisor, which is a single step.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both ask which points some amounts of the given steps reach. The comparison breaks at fractions: with whole amounts no step can be cut into pieces, so the smallest place is not 0 but gcd(<span class="m">a</span>, <span class="m">b</span>), and finding the amounts that reach it takes an algorithm.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 6.1, choose jumps of 15 and 6. Can you land on 9? On 10?</summary>
+    <p>On 9, yes: 15 − 6 = 9. On 10, never: gcd(15, 6) = 3, and every place is a multiple of 3. The smallest place above 0 is 3 = 15 − 2 × 6.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>You jump forwards or backwards by 12 or by 18, starting at 0. Which places can you land on?</p><div class="opts"><button class="opt" type="button">Only the multiples of 12 and the multiples of 18</button><button class="opt" type="button" data-correct>Every multiple of 6, and nothing else</button><button class="opt" type="button">Every whole number, since you may jump both ways</button></div><p class="fb" hidden aria-live="polite">gcd(12, 18) = 6. 18 − 12 = 6 is a place, so every multiple of 6 is a place: 30 = 18 + 12 is neither a multiple of 12 nor of 18, but it is a multiple of 6. Both jumps are multiples of 6, so no place between the multiples of 6 can be reached, whichever way you jump.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>3 × 9 − 26 = 1. How can jumps of 26 and 9 land on 5?</p><div class="opts"><button class="opt" type="button" data-correct>15 jumps of 9 forwards and 5 jumps of 26 back</button><button class="opt" type="button">5 jumps of 9 forwards and 1 jump of 26 back</button><button class="opt" type="button">They cannot: 5 is not a multiple of 9 or of 26</button></div><p class="fb" hidden aria-live="polite">Do the jumps for 1 five times over: 5 × (3 × 9 − 26) = 15 × 9 − 5 × 26 = 135 − 130 = 5. Five jumps of 9 and one back reach 45 − 26 = 19, not 5. Every multiple of gcd(26, 9) = 1, which is every whole number, can be reached.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The extended Euclidean algorithm: read the ladder backwards</h2>
+  </div>
+  <div class="prose">
+    <p>For whole numbers <span class="m">a</span> and <span class="m">b</span>, not both 0, there are whole numbers <span class="m">x</span> and <span class="m">y</span>, some of them negative, with</p>
+  </div>
+  <div class="eq big" aria-label="x times a plus y times b equals the greatest common divisor of a and b.">
+    <span class="m">xa</span> + <span class="m">yb</span> = gcd(<span class="m">a</span>, <span class="m">b</span>)
+  </div>
+  <div class="prose">
+    <p><strong>Euclid backwards.</strong> Run Euclid's ladder, and write each line with its remainder alone on one side. For 26 and 10, lesson 5's ladder gives 6 = 26 − 2 × 10, 4 = 10 − 6 and 2 = 6 − 4. Start from the last of these and replace each remainder by the line that made it, climbing one rung at a time:</p>
+  </div>
+  <div class="eq" aria-label="2 equals 6 minus 4, which is 6 minus the bracket 10 minus 6, which is 2 times 6 minus 10, which is 2 times the bracket 26 minus 2 times 10, minus 10, which is 2 times 26 minus 5 times 10.">
+    2 = 6 − 4<br>= 6 − (10 − 6) = 2 × 6 − 10<br>= 2 × (26 − 2 × 10) − 10<br>= 2 × 26 − 5 × 10
+  </div>
+  <div class="prose">
+    <p>Check it: 52 − 50 = 2. Two jumps of 26 forwards and five jumps of 10 back land on 2, the greatest common divisor. So <span class="m">x</span> = 2 and <span class="m">y</span> = −5.</p>
+    <p><strong>The table, in one pass.</strong> Climbing back needs the whole ladder first. A computer instead carries the amounts down with the ladder. Each row holds a remainder <span class="m">r</span> and amounts <span class="m">x</span> and <span class="m">y</span> with <span class="m">r</span> = <span class="m">x</span> × 26 + <span class="m">y</span> × 10. The first two rows are 26 = 1 × 26 + 0 × 10 and 10 = 0 × 26 + 1 × 10. Each new row is the row two above, take away <span class="m">q</span> times the row just above, where <span class="m">q</span> is the quotient of the division that made the new remainder.</p>
+  </div>
+  <div class="tbl-wrap"><table>
+    <caption class="small">The extended Euclidean algorithm for 26 and 10: in every row, r = x × 26 + y × 10.</caption>
+    <thead><tr><th scope="col">r</th><th scope="col">q</th><th scope="col">x</th><th scope="col">y</th><th scope="col">Check</th></tr></thead>
+    <tbody>
+      <tr><td>26</td><td></td><td>1</td><td>0</td><td>26</td></tr>
+      <tr><td>10</td><td></td><td>0</td><td>1</td><td>10</td></tr>
+      <tr><td>6</td><td>2</td><td>1</td><td>−2</td><td>26 − 20</td></tr>
+      <tr><td>4</td><td>1</td><td>−1</td><td>3</td><td>−26 + 30</td></tr>
+      <tr><td>2</td><td>1</td><td>2</td><td>−5</td><td>52 − 50</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+    <p>The row for 6 is the row for 26 take away 2 times the row for 10, because 6 = 26 − 2 × 10. The next remainder would be 0, so the last row holds the answer: gcd(26, 10) = 2, with <span class="m">x</span> = 2 and <span class="m">y</span> = −5, as climbing back found.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 6.2, run 240 and 46 to the top. What is the greatest common divisor, and how is it made?</summary>
+    <p>The ladder is 240 = 5 × 46 + 10, 46 = 4 × 10 + 6, 10 = 1 × 6 + 4, 6 = 1 × 4 + 2 and 4 = 2 × 2 + 0, so gcd(240, 46) = 2. Climbing back gives 2 = 47 × 46 − 9 × 240: 2,162 − 2,160 = 2.</p>
+  </details>
+  <div class="plate" id="plate-6-2">
+    <p class="plate-title"><b>Plate 6.2</b> · Back up the ladder</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg id="ladSvg" viewBox="0 0 400 260" role="img" aria-labelledby="ladTitle" tabindex="0" style="width:100%;max-width:24rem;height:auto;aspect-ratio:40/26;display:block;align-self:center"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="ladTitle">The numbers of Euclid's ladder as bars, one under the other, the greatest common divisor last, in green. Climbing back, the two numbers that the greatest common divisor is written with are marked crimson and grey-blue, each with its amount beside it, one rung higher at each step.</title></svg>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Type two whole numbers and climb back up their ladder one step at a time. Each step replaces the lower number by the line that made it.</p>
+        <p class="small" style="margin:0">Keyboard: when the bars have focus, the up arrow key climbs one step and the down arrow key goes one step back down.</p>
+        <form class="commit" id="lForm">
+          <label><span>First number, <span class="m">a</span></span><input id="lA" type="text" inputmode="numeric" autocomplete="off" value="26"></label>
+          <label><span>Second number, <span class="m">b</span></span><input id="lB" type="text" inputmode="numeric" autocomplete="off" value="10"></label>
+          <button class="btn" type="submit">Start with these</button>
+        </form>
+        <div class="row" role="group" aria-label="Climb the ladder">
+          <button class="btn primary" type="button" id="lNext">Climb one step</button>
+          <button class="btn" type="button" id="lRun">Climb to the top</button>
+        </div>
+        <div class="row" role="group" aria-label="Choose two numbers">
+          <button class="tog" type="button" data-l="26,10" aria-pressed="true">26 and 10</button>
+          <button class="tog" type="button" data-l="26,9" aria-pressed="false">26 and 9</button>
+          <button class="tog" type="button" data-l="99,78" aria-pressed="false">99 and 78</button>
+          <button class="tog" type="button" data-l="240,46" aria-pressed="false">240 and 46</button>
+        </div>
+        <dl class="ro">
+          <dt>Ladder</dt><dd id="lDown"></dd>
+          <dt>Climb</dt><dd id="lUp"></dd>
+          <dt>Result</dt><dd id="lRes"></dd>
+        </dl>
+        <p class="status" id="lStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds one function to the leaf's library, <a href="../sam.js">sam.js</a>: <code>egcd(a, b)</code> runs the table above and returns three numbers, [<span class="m">g</span>, <span class="m">x</span>, <span class="m">y</span>], with <span class="m">xa</span> + <span class="m">yb</span> = <span class="m">g</span>. It uses <code>mod</code> from lesson 1 for each remainder, and its <span class="m">g</span> is <code>gcd(a, b)</code> from lesson 5.</p>
+<pre><code>egcd(26, 10)       // [2, 2, -5]: 2 × 26 − 5 × 10 = 2
+egcd(26, 9)        // [1, -1, 3]: −26 + 3 × 9 = 1, the landing on 1
+egcd(240, 46)      // [2, -9, 47]
+var r = egcd(99, 78);       // [3, -11, 14]
+r[1] * 99 + r[2] * 78       // 3, which is gcd(99, 78)</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Euclid's ladder for 17 and 5 is 17 = 3 × 5 + 2, then 5 = 2 × 2 + 1. Read it backwards: 1 = 5 − 2 × 2 = 5 − 2 × (17 − 3 × 5). What is that, collected?</p><div class="opts"><button class="opt" type="button">5 × 5 − 2 × 17</button><button class="opt" type="button" data-correct>7 × 5 − 2 × 17</button><button class="opt" type="button">2 × 17 − 7 × 5</button></div><p class="fb" hidden aria-live="polite">5 − 2 × (17 − 3 × 5) = 5 − 2 × 17 + 6 × 5 = 7 × 5 − 2 × 17, and 35 − 34 = 1. The first choice forgets the 5 that was already there, and gives 25 − 34 = −9. The third has every sign turned round, and gives −1.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>In the table for 99 and 78, the row for 78 reads <span class="m">x</span> = 0, <span class="m">y</span> = 1, and the row for 21 reads <span class="m">x</span> = 1, <span class="m">y</span> = −1. The next division is 78 = 3 × 21 + 15. What is the row for 15?</p><div class="opts"><button class="opt" type="button" data-correct><span class="m">x</span> = −3, <span class="m">y</span> = 4</button><button class="opt" type="button"><span class="m">x</span> = 3, <span class="m">y</span> = −4</button><button class="opt" type="button"><span class="m">x</span> = −3, <span class="m">y</span> = −2</button></div><p class="fb" hidden aria-live="polite">15 = 78 − 3 × 21, so the row for 15 is the row for 78 take away 3 times the row for 21: <span class="m">x</span> = 0 − 3 × 1 = −3 and <span class="m">y</span> = 1 − 3 × (−1) = 4. Check: −3 × 99 + 4 × 78 = −297 + 312 = 15. The second choice takes the rows away the wrong way round and makes −15; the third loses a sign and makes −453.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: paying with two coins, and measuring with two jugs; why the amounts are never the only ones; and the whole-number points on a straight line. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Bézout's identity at work: coins with change, and two jugs</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Pay an exact amount with two kinds of coin, and measure an exact amount with two jugs.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Coins, with change.</strong> You hold only 5-rupee coins, and the stall keeper holds only 2-rupee coins. Can you pay exactly 1 rupee? Yes: give one 5-rupee coin and take two 2-rupee coins back. 1 = 5 − 2 × 2, and Bézout's identity with gcd(5, 2) = 1 says that every whole amount can be paid this way. A coin you give counts forwards, a coin you get back counts backwards. If you held 10-rupee notes and the stall keeper only 4-rupee coins, gcd(10, 4) = 2, and only even amounts could be paid.</p>
+    <p><strong>Two jugs.</strong> You have a 9-litre jug, a 4-litre jug and a tap, and no marks on either jug. Fill the 9-litre jug, then fill the 4-litre jug from it twice, emptying the small jug each time. 1 litre is left in the large jug: 1 = 9 − 2 × 4. Each fill of the large jug from the tap counts forwards, and each fill of the small jug from the large one counts backwards. With jugs whose sizes share a divisor above 1, such as 6 and 4 litres, only the multiples of that divisor can be measured.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: with the same jugs of 9 and 4 litres, can you leave exactly 6 litres in the large jug? How?</summary>
+    <p>Yes: 6 = 2 × 9 − 3 × 4. Fill the large jug from the tap twice in all, and fill the small jug from it three times in all. Fill 9 and fill the small jug from it twice, emptying it each time: 1 litre is left. Pour that 1 into the small jug. Fill 9 again and top up the small jug, which takes 3 litres: 6 litres are left in the large jug.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>You hold only 10-rupee notes, and the stall keeper gives change only in 4-rupee coins. Which of these can you pay exactly?</p><div class="opts"><button class="opt" type="button">5 rupees</button><button class="opt" type="button" data-correct>6 rupees</button><button class="opt" type="button">3 rupees</button></div><p class="fb" hidden aria-live="polite">6 = 10 − 4: give one note and take one coin back. gcd(10, 4) = 2, so every amount you can pay is even, and 5 and 3 cannot be paid, however many notes and coins change hands.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">A longer climb, and why the answer is never the only one</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Climb back up a five-rung ladder, then find every other pair of amounts that works.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The ladder for 99 and 78.</strong> 99 = 1 × 78 + 21, 78 = 3 × 21 + 15, 21 = 1 × 15 + 6, 15 = 2 × 6 + 3 and 6 = 2 × 3 + 0. So gcd(99, 78) = 3.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Climb back.</strong> 3 = 15 − 2 × 6 = 15 − 2 × (21 − 15) = 3 × 15 − 2 × 21. Then 3 × (78 − 3 × 21) − 2 × 21 = 3 × 78 − 11 × 21. Then 3 × 78 − 11 × (99 − 78) = 14 × 78 − 11 × 99. Check: 1,092 − 1,089 = 3. So <span class="m">x</span> = −11 and <span class="m">y</span> = 14.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Other amounts work too.</strong> Take 26 more jumps of 99 forwards and 33 more jumps of 78 back. That adds 26 × 99 − 33 × 78 = 2,574 − 2,574 = 0, so you land on 3 again: 15 × 99 − 19 × 78 = 3. The numbers 26 and 33 are 78 ÷ 3 and 99 ÷ 3. Any whole number of such swaps works, forwards or back, so every answer is <span class="m">x</span> = −11 + 26<span class="m">k</span> and <span class="m">y</span> = 14 − 33<span class="m">k</span> for a whole number <span class="m">k</span>. The algorithm returns one of them, with small amounts.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: 2 × 26 − 5 × 10 = 2. Give another pair of amounts, with <span class="m">y</span> above 0.</summary>
+    <p>Here the swap is 10 ÷ 2 = 5 jumps of 26 against 26 ÷ 2 = 13 jumps of 10. Take 5 jumps of 26 away and add 13 jumps of 10: <span class="m">x</span> = −3 and <span class="m">y</span> = 8, and −78 + 80 = 2.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>26 × 2 + 10 × (−5) = 2. Which other pair of amounts also makes 26<span class="m">x</span> + 10<span class="m">y</span> = 2?</p><div class="opts"><button class="opt" type="button"><span class="m">x</span> = 4, <span class="m">y</span> = −10</button><button class="opt" type="button" data-correct><span class="m">x</span> = 7, <span class="m">y</span> = −18</button><button class="opt" type="button"><span class="m">x</span> = 3, <span class="m">y</span> = −6</button></div><p class="fb" hidden aria-live="polite">Add 5 to <span class="m">x</span> and take 13 from <span class="m">y</span>: 5 more jumps of 26 add 130, and 13 more jumps of 10 back take 130 away, so they cancel. 7 × 26 − 18 × 10 = 182 − 180 = 2. Doubling both amounts makes 4, not 2. Adding 1 to <span class="m">x</span> and taking 1 from <span class="m">y</span> adds 26 − 10 = 16, and makes 18.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Whole points on a straight line</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See the whole-number answers of <span class="m">ax</span> + <span class="m">by</span> = <span class="m">c</span> as evenly spaced grid points on a line.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>The pairs (<span class="m">x</span>, <span class="m">y</span>) with <span class="m">ax</span> + <span class="m">by</span> = <span class="m">c</span> are the points of a straight line. The pairs of whole numbers are the grid points on it. Plate 6.3 marks them.</p>
+    <p><strong>When there are none.</strong> For whole <span class="m">x</span> and <span class="m">y</span>, <span class="m">ax</span> + <span class="m">by</span> is a multiple of <span class="m">g</span> = gcd(<span class="m">a</span>, <span class="m">b</span>), by Layer 1. So if <span class="m">g</span> does not divide <span class="m">c</span>, the line passes between the grid points and never through one.</p>
+    <p><strong>When there are some.</strong> If <span class="m">g</span> divides <span class="m">c</span>, take the amounts from <code>egcd(a, b)</code> and multiply both by <span class="m">c</span> ÷ <span class="m">g</span>: that is one grid point on the line. Layer 4's swap gives the rest. Moving <span class="m">b</span> ÷ <span class="m">g</span> along <span class="m">x</span> and <span class="m">a</span> ÷ <span class="m">g</span> back along <span class="m">y</span> keeps <span class="m">ax</span> + <span class="m">by</span> the same. So the grid points on the line are evenly spaced, one step of (<span class="m">b</span> ÷ <span class="m">g</span>, −<span class="m">a</span> ÷ <span class="m">g</span>) apart, without end in both directions.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 6.3, choose 4<span class="m">x</span> + 6<span class="m">y</span> = 7. How many grid points lie on the line?</summary>
+    <p>None. 4<span class="m">x</span> + 6<span class="m">y</span> is even for every whole <span class="m">x</span> and <span class="m">y</span>, since gcd(4, 6) = 2, and 7 is odd. With 10 in place of 7, the grid points are (1, 1), (4, −1), (−2, 3) and so on, one step of (3, −2) apart.</p>
+  </details>
+  <div class="plate" id="plate-6-3">
+    <p class="plate-title"><b>Plate 6.3</b> · Whole points on a line</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="lineCv" class="plane" tabindex="0" aria-label="A grid from −10 to 10 in both directions, with the crimson line a x plus b y equals c across it. The grid points that lie on the line are green dots, and a grey-blue arrow joins one of them to the next."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Set <span class="m">a</span>, <span class="m">b</span> and <span class="m">c</span>, and look for grid points on the line <span class="m">ax</span> + <span class="m">by</span> = <span class="m">c</span>.</p>
+        <p class="small" style="margin:0">Keyboard: when the grid has focus, the up and down arrow keys change <span class="m">c</span> by 1.</p>
+        <div class="ctl">
+          <label for="pA"><span class="m">a</span>: <output id="pAOut"></output></label>
+          <input type="range" id="pA" min="1" max="12" step="1" value="4">
+        </div>
+        <div class="ctl">
+          <label for="pB"><span class="m">b</span>: <output id="pBOut"></output></label>
+          <input type="range" id="pB" min="1" max="12" step="1" value="6">
+        </div>
+        <div class="ctl">
+          <label for="pC"><span class="m">c</span>: <output id="pCOut"></output></label>
+          <input type="range" id="pC" min="-20" max="20" step="1" value="10">
+        </div>
+        <div class="row" role="group" aria-label="Choose a line">
+          <button class="tog" type="button" data-p="4,6,10" aria-pressed="true">4x + 6y = 10</button>
+          <button class="tog" type="button" data-p="4,6,7" aria-pressed="false">4x + 6y = 7</button>
+          <button class="tog" type="button" data-p="2,5,1" aria-pressed="false">2x + 5y = 1</button>
+          <button class="tog" type="button" data-p="3,4,10" aria-pressed="false">3x + 4y = 10</button>
+        </div>
+        <dl class="ro">
+          <dt>Line</dt><dd id="pLine"></dd>
+          <dt>gcd</dt><dd id="pG"></dd>
+          <dt>One point</dt><dd id="pOne"></dd>
+          <dt>Step</dt><dd id="pStep"></dd>
+          <dt>In view</dt><dd id="pView"></dd>
+        </dl>
+        <p class="status" id="pStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Jumps of <span class="m">a</span> and <span class="m">b</span>, forwards and back, reach exactly the multiples of gcd(<span class="m">a</span>, <span class="m">b</span>). The extended Euclidean algorithm finds the amounts: run Euclid's ladder, then climb back up it, so that <span class="m">xa</span> + <span class="m">yb</span> = gcd(<span class="m">a</span>, <span class="m">b</span>).</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-6-1" data-level="seed" data-mode="ordered" data-answer="-4, 15">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Seven and the alphabet</h3></div>
+  <p class="needs">Needs: this lesson (Layer 2, reading the ladder backwards).</p>
+  <p>Find whole numbers <span class="m">x</span> and <span class="m">y</span> with 26<span class="m">x</span> + 7<span class="m">y</span> = 1 and 0 ≤ <span class="m">y</span> &lt; 26. Enter <span class="m">x</span>, then <span class="m">y</span>.</p>
+  <form class="commit"><label><span>The two numbers, x then y</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Run Euclid's ladder for 26 and 7 first.</p></details><details class="hint"><summary>Hint 2</summary><p>26 = 3 × 7 + 5, 7 = 1 × 5 + 2, 5 = 2 × 2 + 1. Start the climb from 1 = 5 − 2 × 2.</p></details><details class="hint"><summary>Hint 3</summary><p>The climb gives 1 = 3 × 26 − 11 × 7, so <span class="m">y</span> = −11, which is not between 0 and 25. Use Layer 4's swap: 7 jumps of 26 against 26 jumps of 7.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Climb back: 1 = 5 − 2 × 2 = 5 − 2 × (7 − 5) = 3 × 5 − 2 × 7 = 3 × (26 − 3 × 7) − 2 × 7 = 3 × 26 − 11 × 7. Check: 78 − 77 = 1.</p><p>That has <span class="m">y</span> = −11. Take 7 jumps of 26 away and add 26 jumps of 7, which cancel: <span class="m">x</span> = 3 − 7 = −4 and <span class="m">y</span> = −11 + 26 = 15. Check: −104 + 105 = 1. So the answer is <strong><span class="m">x</span> = −4, <span class="m">y</span> = 15</strong>, and it is the only one with <span class="m">y</span> from 0 to 25, because the next swap moves <span class="m">y</span> by 26.</p><p>7 × 15 = 105 lands on 1 on the alphabet dial. <a href="../modular-inverse/">Lesson 7 of this leaf, the modular inverse,</a> reads that as an undo.</p></details>
+</article>
+<article class="challenge" id="challenge-6-2" data-level="branch" data-mode="set" data-answer="1, 2, 4, 7">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Coins, and no change</h3></div>
+  <p class="needs">Needs: this lesson (Layer 1, the places jumps reach, and Layer 3, coins).</p>
+  <p>A shop sells things at every whole price from 1 to 20 rupees. You hold as many 3-rupee and 5-rupee coins as you like, but the shop gives no change. Which prices can you not pay exactly? Enter them all.</p>
+  <form class="commit"><label><span>The prices you cannot pay</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>gcd(3, 5) = 1, so with change every price could be paid. Without change, both amounts must be 0 or more.</p></details><details class="hint"><summary>Hint 2</summary><p>List the prices you can pay: 3, 5, 6, 8, 9, 10, and so on.</p></details><details class="hint"><summary>Hint 3</summary><p>Once three prices in a row can be paid, every higher price can too: add one more 3-rupee coin to each.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>With only 3s: 3, 6, 9, 12, 15, 18. With one 5: 5, 8, 11, 14, 17, 20. With two 5s: 10, 13, 16, 19. That covers every price from 8 to 20, and 3, 5 and 6 below it. The prices you cannot pay are <strong>1, 2, 4 and 7</strong>.</p><p>The reframe: Bézout's identity says 1 = 2 × 3 − 5, but that needs a coin back, and here every amount must be 0 or more. From 8 on, three prices in a row (8, 9, 10) can be paid, so adding 3s covers every price above them. For two coprime coins <span class="m">a</span> and <span class="m">b</span>, the largest price that cannot be paid is <span class="m">ab</span> − <span class="m">a</span> − <span class="m">b</span>, here 15 − 3 − 5 = 7.</p></details>
+</article>
+<article class="challenge" id="challenge-6-3" data-level="canopy" data-mode="number" data-answer="8">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Grid points near the origin</h3></div>
+  <p class="needs">Needs: this lesson (Layer 5, whole points on a line), <a href="../../linear-algebra/vectors/">lesson 1 of the Linear Algebra leaf, vectors</a>, for the 3-4-5 triangle, and <a href="../../linear-algebra/dot-product/#challenge-6-1">the Seed of lesson 6 of that leaf, the dot product</a>, for the line 3<span class="m">x</span> + 4<span class="m">y</span> = 10.</p>
+  <p>How many grid points (<span class="m">x</span>, <span class="m">y</span>), with <span class="m">x</span> and <span class="m">y</span> whole numbers, lie on the line 3<span class="m">x</span> + 4<span class="m">y</span> = 10 and at most 20 from the origin?</p>
+  <form class="commit"><label><span>Number of grid points</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>(2, 1) is on the line. By Layer 5, the next grid points are one step of (4, −3) apart. How long is that step?</p></details><details class="hint"><summary>Hint 2</summary><p>The point of the line nearest the origin is (1.2, 1.6), 2 from the origin, as the Linear Algebra Seed found. How far along the line from it is (2, 1)?</p></details><details class="hint"><summary>Hint 3</summary><p>A point <span class="m">m</span> along the line from (1.2, 1.6) is √(4 + <span class="m">m</span>²) from the origin, by Pythagoras, and the grid points sit at <span class="m">m</span> = 1 + 5<span class="m">k</span>.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>egcd(3, 4) is [1, −1, 1], so 3 × (−10) + 4 × 10 = 10, and (−10, 10) is a grid point; (2, 1) is another, 3 steps along. The step (4, −3) is 5 long: the 3-4-5 triangle. The line crosses (1.2, 1.6), its nearest point to the origin, and (2, 1) − (1.2, 1.6) = (0.8, −0.6), which is 1 long and points along the step. So the grid points sit at <span class="m">m</span> = 1 + 5<span class="m">k</span> along the line from (1.2, 1.6), and are √(4 + <span class="m">m</span>²) from the origin.</p><p>At most 20 means 4 + <span class="m">m</span>² ≤ 400, so <span class="m">m</span>² ≤ 396 and <span class="m">m</span> runs from −19.9 to 19.9. The values 1 + 5<span class="m">k</span> in that range are −19, −14, −9, −4, 1, 6, 11 and 16: <strong>8</strong> grid points, from (−14, 13) to (14, −8). Checked by a search of every grid point on the line: none lies exactly 20 away.</p><p>The invention is to split each distance into two parts at right angles: the fixed 2 out to the line, from the dot product, and a distance along the line that grows by 5 a step, from the 3-4-5 triangle.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 7, inverses on the dial</b></p>
+  <p>This lesson showed that jumps of <span class="m">a</span> and <span class="m">b</span> reach exactly the multiples of their greatest common divisor, and found the amounts by climbing back up Euclid's ladder: <span class="m">xa</span> + <span class="m">yb</span> = gcd(<span class="m">a</span>, <span class="m">b</span>). <a href="../modular-inverse/">Lesson 7, the modular inverse</a>, reads such a line on a dial, where whole turns of <span class="m">n</span> vanish, and finds in it the multiplier that undoes another. It is the last lesson of this leaf on the way to the Hill cipher in Linear Algebra.</p>
+  <p class="exit">26<span class="m">x</span> + 3<span class="m">y</span> = 1 has a solution. What does <span class="m">y</span> do to the letters of the alphabet dial?</p>
+  <p><a href="../modular-inverse/">Go on to lesson 7, the modular inverse</a>, where a second multiplier unscrambles the alphabet, and a line from the extended Euclidean algorithm becomes an undo.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>Lesson 5 found the greatest common divisor by Euclid's ladder and proved half of lesson 4's rule: every mark that times a reaches on a dial of n is a multiple of gcd(a, n). This lesson proves the other half by Bézout's identity, that the gcd itself is a mix of a and b, so every multiple of it is reached. It finds the amounts by reading the ladder backwards, and then by the table that a computer runs. Lesson 7 reads xa + yn = 1 on the dial of n as xa ≡ 1, an undo. Lessons 6 and 7 complete the Modular arithmetic part of the route to the Hill cipher.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 6.1 lets the learner jump by 26s and 9s and try to land on 1 before Bézout or the extended algorithm are named. The button that jumps to the smallest place waits for the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks whether jumps of 26 and 9 can land on 1. Layer 1 asks about 9 and 10 with jumps of 15 and 6; Layer 2 asks the climb for 240 and 46; Layer 3 asks how to leave 6 litres with jugs of 9 and 4; Layer 4 asks for a second pair of amounts for 26 and 10; Layer 5 asks how many grid points lie on 4x + 6y = 7.</li>
+      <li><strong>Misconception first.</strong> "Jumps of a and b reach only the multiples of each, or their sums" is cleared in Layer 1: amounts may be negative, and then the jumps reach every multiple of the gcd. A pair, arrows scaled by any amount (Linear Algebra lessons 2 and 3) against whole jumps, shows the same question; it breaks at fractions, which is why the smallest place is the gcd, not 0.</li>
+      <li><strong>Principle.</strong> Every place is a multiple of the gcd, and the gcd is a place because each rung of Euclid's ladder is a mix of the two numbers; together, Bézout's identity.</li>
+      <li><strong>Statement.</strong> xa + yb = gcd(a, b); back-substitution for 26 and 10, 2 = 2 × 26 − 5 × 10; the table that carries x and y beside each remainder, each row the row two above take away q times the row just above. sam.js gains <code>egcd</code>, which calls <code>mod</code>.</li>
+      <li><strong>Application.</strong> Paying with two kinds of coin when change is given (5 and 2 rupees; 10 and 4 rupees, even amounts only); measuring with jugs of 9 and 4 litres, 1 = 9 − 2 × 4 and 6 = 2 × 9 − 3 × 4.</li>
+      <li><strong>Specifics.</strong> The climb for 99 and 78, 3 = 14 × 78 − 11 × 99, and the family of all answers, x = −11 + 26k and y = 14 − 33k, from the swap of 78 ÷ 3 jumps of 99 against 99 ÷ 3 jumps of 78.</li>
+      <li><strong>Exploration.</strong> The whole-number answers of ax + by = c as grid points on a line: none unless the gcd divides c, and otherwise evenly spaced by (b ÷ g, −a ÷ g).</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: two jumps reach only their own multiples, or everything. Q2: the amounts for 1 cannot be scaled to reach another place. Q3: collecting terms when climbing back (a dropped term, a turned sign). Q4: the table's rule applied the wrong way round. Q5: with change, any amount can be paid even when the coins share a divisor. Q6: doubling the amounts, or moving them by equal steps, keeps the sum.</li>
+      <li><strong>Challenges.</strong> Seed 6.1 is hard because the climb gives y = −11, and the learner must use the swap to bring y between 0 and 25; the answer 15 is the inverse of 7 on the alphabet dial, which lesson 7 names. Branch 6.2 is hard because it needs a reframe: Bézout allows negative amounts, and a shop that gives no change does not, so the learner must count only amounts of 0 or more. Canopy 6.3 is hard because it crosses leaves and needs invention: the distance from the origin splits into the fixed 2 out to the line, from the Linear Algebra dot product Seed, and a distance along the line that grows by the 5 of the 3-4-5 triangle.</li>
+      <li><strong>Plate purposes.</strong> Plate 6.1: Bézout's identity as places on a number line that two jump sizes can reach, with 1 reachable for 26 and 9 and never for 26 and 10. Plate 6.2: the back-substitution as a climb up lesson 5's ladder, with the two rungs in use and their amounts marked at each step. Plate 6.3: the whole-number answers of ax + by = c as grid points on a line, absent when the gcd does not divide c, and evenly spaced when it does.</li>
+      <li><strong>Sources.</strong> Bézout's identity and the extended Euclidean algorithm are derived on the page. The largest amount that coins of 3 and 5 cannot pay, ab − a − b, is stated in the Branch solution and checked there by listing; it is the standard result for two coprime coins, found by Sylvester in 1884, checked against the encyclopaedia article on the coin problem and the arXiv paper "An inductive proof of the Frobenius coin problem of two denominations" (2308.03050). The jug puzzle is a traditional one.</li>
+      <li><strong>Choices recorded.</strong> The given jumps and the place you stand are crimson, the places landed on and the second rung grey-blue, and the greatest common divisor and the grid points green, as special marks. Every number on the page was computed by script, and the Canopy's count of 8 was checked by a search of every grid point on the line.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 6.1 to 6.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (mod, gcd, egcd); helpers from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+function big(x){ return (x < 0 ? '−' : '') + Math.abs(Number(x)).toLocaleString('en-GB'); }
+function whole(s){ s = String(s).replace(/[\s,]/g, ''); return /^\d+$/.test(s) ? Number(s) : NaN; }
+/* a sum of terms [amount, text], written with the positive terms first: 2 × 26 − 5 × 10 */
+function sumText(terms){
+  var t = terms.filter(function(p){ return p[0] !== 0; });
+  t = t.filter(function(p){ return p[0] > 0; }).concat(t.filter(function(p){ return p[0] < 0; }));
+  return t.map(function(p, i){
+    var c = Math.abs(p[0]), body = c === 1 ? p[1] : big(c) + ' × ' + p[1];
+    if (i === 0) return (p[0] < 0 ? '−' : '') + body;
+    return (p[0] < 0 ? ' − ' : ' + ') + body;
+  }).join('') || '0';
+}
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var still = !!P.reduceMotion;
+
+/* ========== Plate 6.1: jumps of two sizes on a number line ========== */
+(function(){
+  var svg = $('jumpSvg'), layer = $('jumpLayer'), st = $('jumpStatus'), jb = all('#plate-6-1 [data-j]');
+  var A = 26, B = 9, pos = 0, na = 0, nb = 0, last = null, seen = {}, predicted = false, timer = 0, shown = false;
+  function X(v, c){ return 280 + (v - c) * 520 / 40; }
+  function draw(){
+    clear(layer);
+    var c = Math.round(pos / 10) * 10, lo = c - 20, hi = c + 20;
+    mk('line', { x1: 20, y1: 140, x2: 540, y2: 140, style: 'stroke:var(--ink);stroke-width:1.5' }, layer);
+    for (var v = lo; v <= hi; v++){
+      var big5 = v % 5 === 0, ten = v % 10 === 0;
+      mk('line', { x1: X(v, c), y1: 140 - (ten ? 8 : big5 ? 6 : 3), x2: X(v, c), y2: 140 + (ten ? 8 : big5 ? 6 : 3), style: 'stroke:var(--res);stroke-width:' + (v === 0 ? 2.5 : 1) }, layer);
+      if (ten) mk('text', { x: X(v, c), y: 170, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:20px;fill:var(--ink)' }, layer).textContent = big(v);
+    }
+    if (1 >= lo && 1 <= hi) mk('circle', { cx: X(1, c), cy: 140, r: 11, style: 'fill:none;stroke:var(--eig);stroke-width:2;stroke-dasharray:4 3' }, layer);
+    Object.keys(seen).forEach(function(k){ var v = +k; if (v >= lo && v <= hi && v !== pos) mk('circle', { cx: X(v, c), cy: 140, r: 5, style: 'fill:var(--av)' }, layer); });
+    if (last !== null){
+      var x0 = X(last, c), x1 = X(pos, c), h = Math.min(90, 18 + Math.abs(x1 - x0) * 0.4);
+      mk('path', { d: 'M' + x0.toFixed(1) + ' 132 Q' + ((x0 + x1) / 2).toFixed(1) + ' ' + (132 - 2 * h).toFixed(1) + ' ' + x1.toFixed(1) + ' 132', style: 'fill:none;stroke:var(--v);stroke-width:2;stroke-dasharray:5 4' }, layer);
+      var lx = Math.max(40, Math.min(520, (x0 + x1) / 2));
+      mk('text', { x: lx, y: Math.max(14, 132 - h - 10), 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:19px;fill:var(--v)' }, layer).textContent = (pos > last ? '+' : '−') + Math.abs(pos - last);
+    }
+    mk('circle', { cx: X(pos, c), cy: 140, r: 8, style: 'fill:var(--v)' }, layer);
+    if (pos % 10 !== 0) mk('text', { x: X(pos, c), y: 170, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:20px;fill:var(--v);font-weight:700' }, layer).textContent = big(pos);
+  }
+  function countText(n, size){ if (!n) return ''; var k = Math.abs(n); return k + ' of ' + size + (n > 0 ? ' on' : ' back'); }
+  function report(){
+    var parts = [countText(na, A), countText(nb, B)].filter(Boolean);
+    $('jCount').textContent = parts.length ? parts.join(', ') : 'none yet';
+    $('jPlace').textContent = (na || nb) ? sumText([[na, String(A)], [nb, String(B)]]) + ' = ' + big(pos) : '0';
+    var best = Object.keys(seen).map(Number).filter(function(v){ return v > 0; }).sort(function(p, q){ return p - q; })[0];
+    $('jBest').textContent = best === undefined ? 'no place above 0 yet' : big(best);
+    press(jb, function(b){ var v = b.getAttribute('data-j').split(','); return +v[0] === A && +v[1] === B; });
+    var g = gcd(A, B);
+    if (shown && pos === g){ st.className = 'status on'; st.textContent = 'The smallest place above 0 is ' + g + ' = gcd(' + A + ', ' + B + '): ' + sumText([[na, String(A)], [nb, String(B)]]) + ' = ' + g + '.'; }
+    else if (pos === 1){ st.className = 'status on'; st.textContent = 'You are on 1: ' + sumText([[na, String(A)], [nb, String(B)]]) + ' = 1.'; }
+    else { st.className = 'status'; st.textContent = 'Jumps of ' + A + ' and ' + B + '. You are on ' + big(pos) + '.'; }
+    draw();
+  }
+  function jump(da, db){
+    var np = pos + da * A + db * B;
+    if (Math.abs(np) > 9999){ st.className = 'status off'; st.textContent = 'Stay between −9,999 and 9,999.'; return; }
+    last = pos; pos = np; na += da; nb += db; seen[pos] = true; report();
+  }
+  function reset(){ clearTimeout(timer); pos = 0; na = 0; nb = 0; last = null; seen = { 0: true }; shown = false; }
+  function setJ(a, b){ A = a; B = b; $('jA').value = a; $('jB').value = b; reset(); report(); }
+  function showWay(){
+    if (!predicted){ st.className = 'status off'; st.textContent = 'Answer the prediction above first.'; return; }
+    reset();
+    var r = egcd(A, B), q = [], i;
+    for (i = 0; i < Math.abs(r[1]); i++) q.push([Math.sign(r[1]), 0]);
+    for (i = 0; i < Math.abs(r[2]); i++) q.push([0, Math.sign(r[2])]);
+    q.sort(function(p, s){ return (s[0] + s[1]) - (p[0] + p[1]); });
+    if (still || q.length > 80){ q.forEach(function(s){ pos += s[0] * A + s[1] * B; na += s[0]; nb += s[1]; seen[pos] = true; }); last = null; shown = true; report(); return; }
+    report();
+    (function go(){
+      var s = q.shift(); if (!s) return;
+      if (!q.length) shown = true;
+      jump(s[0], s[1]);
+      if (q.length) timer = setTimeout(go, 320);
+    })();
+  }
+  $('jLongOn').addEventListener('click', function(){ jump(1, 0); });
+  $('jLongBack').addEventListener('click', function(){ jump(-1, 0); });
+  $('jShortOn').addEventListener('click', function(){ jump(0, 1); });
+  $('jShortBack').addEventListener('click', function(){ jump(0, -1); });
+  $('jShow').addEventListener('click', showWay);
+  $('jZero').addEventListener('click', function(){ reset(); report(); });
+  jb.forEach(function(b){ b.addEventListener('click', function(){ var v = b.getAttribute('data-j').split(','); setJ(+v[0], +v[1]); }); });
+  $('jumpForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var a = whole($('jA').value), b = whole($('jB').value);
+    if (!(a >= 2 && a <= 60 && b >= 1 && b <= 60)){ st.className = 'status off'; st.textContent = 'Use a long jump from 2 to 60 and a short jump from 1 to 60.'; return; }
+    setJ(a, b);
+  });
+  svg.addEventListener('keydown', function(e){
+    var k = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowUp: [1, 0], ArrowDown: [-1, 0] }[e.key];
+    if (k){ e.preventDefault(); jump(k[0], k[1]); }
+  });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; }); });
+  setJ(26, 9);
+})();
+
+/* ========== Plate 6.2: back up the ladder ========== */
+(function(){
+  var svg = $('ladSvg'), st = $('lStatus'), lb = all('#plate-6-2 [data-l]'), layer = mk('g', {}, svg);
+  var nums = [], qs = [], steps = [], up = 0;
+  /* nums r0, r1, ..., rn with rn the gcd; qs[i] is the quotient in r(i-1) = q r(i) + r(i+1) */
+  function plan(a, b){
+    nums = [a, b]; qs = [null];
+    while (nums[nums.length - 1] !== 0){
+      var x = nums[nums.length - 2], y = nums[nums.length - 1], r = mod(x, y);
+      qs.push((x - r) / y); nums.push(r);
+    }
+    nums.pop();
+    var n = nums.length - 1;
+    steps = [];
+    if (n === 1){ steps.push({ j: 1, s: 0, t: 1, sub: '', res: '0 × ' + big(nums[0]) + ' + 1 × ' + big(nums[1]) }); return; }
+    /* g = s × r(j-1) + t × r(j), starting from the last line with a remainder that is not 0 */
+    var j = n - 1, s = 1, t = -qs[n - 1];
+    steps.push({ j: j, s: s, t: t, sub: '', res: sumText([[s, big(nums[j - 1])], [t, big(nums[j])]]) });
+    while (j > 1){
+      var q = qs[j - 1], inner = '(' + big(nums[j - 2]) + ' − ' + (q === 1 ? '' : big(q) + ' × ') + big(nums[j - 1]) + ')';
+      var subst = sumText([[s, big(nums[j - 1])], [t, inner]]);
+      var ns = t, nt = s - t * q;
+      j--; s = ns; t = nt;
+      steps.push({ j: j, s: s, t: t, sub: subst, res: sumText([[s, big(nums[j - 1])], [t, big(nums[j])]]) });
+    }
+  }
+  function draw(){
+    clear(layer);
+    var n = nums.length, gap = Math.min(40, 248 / n), h = Math.max(4, gap * 0.62), top = (260 - n * gap) / 2;
+    var cur = up ? steps[up - 1] : null;
+    nums.forEach(function(v, i){
+      var y = top + i * gap, w = Math.max(2, 230 * v / nums[0]), coef = null, col = 'var(--res-soft)', tcol = 'var(--ink)';
+      if (i === n - 1){ col = 'var(--eig)'; tcol = 'var(--eig)'; }
+      if (cur && i === cur.j - 1){ col = 'var(--v)'; coef = cur.s; tcol = 'var(--v)'; }
+      if (cur && i === cur.j){ col = 'var(--av)'; coef = cur.t; tcol = 'var(--av)'; }
+      mk('rect', { x: 8, y: y, width: w, height: h, rx: 2, style: 'fill:' + col }, layer);
+      mk('text', { x: 14 + w, y: y + h / 2, 'dominant-baseline': 'central', style: FONT + ';font-size:' + Math.min(17, Math.max(10, gap * 0.6)).toFixed(1) + 'px;fill:' + tcol + ';font-weight:' + (coef !== null || i === n - 1 ? 700 : 400) }, layer).textContent = big(v) + (coef !== null ? '   × ' + (coef < 0 ? '(' + big(coef) + ')' : big(coef)) : '');
+    });
+  }
+  function report(){
+    var n = nums.length - 1, down = $('lDown'), upBox = $('lUp'); clear(down); clear(upBox);
+    for (var i = 1; i < n; i++){ var d = document.createElement('div'); d.textContent = big(nums[i + 1]) + ' = ' + big(nums[i - 1]) + ' − ' + (qs[i] === 1 ? '' : big(qs[i]) + ' × ') + big(nums[i]); down.appendChild(d); }
+    if (n === 1){ var d1 = document.createElement('div'); d1.textContent = big(nums[0]) + ' = ' + big(qs[1]) + ' × ' + big(nums[1]) + ' + 0'; down.appendChild(d1); }
+    for (var k = 0; k < up; k++){
+      var S = steps[k];
+      if (S.sub){ var e1 = document.createElement('div'); e1.textContent = '= ' + S.sub; upBox.appendChild(e1); }
+      var e2 = document.createElement('div'); e2.textContent = (k === 0 ? big(nums[n]) + ' = ' : '= ') + S.res; upBox.appendChild(e2);
+    }
+    if (!up) upBox.textContent = 'not started';
+    var done = up === steps.length, F = steps[steps.length - 1];
+    if (done){
+      var x = F.s, y = F.t;
+      $('lRes').textContent = big(nums[n]) + ' = ' + (x === 0 ? F.res : sumText([[x, big(nums[0])], [y, big(nums[1])]])) + '. Check: ' + big(x * nums[0]) + ' + ' + (y * nums[1] < 0 ? '(' + big(y * nums[1]) + ')' : big(y * nums[1])) + ' = ' + big(x * nums[0] + y * nums[1]) + '.';
+      st.className = 'status on'; st.textContent = 'At the top: the greatest common divisor, ' + big(nums[n]) + ', written with ' + big(nums[0]) + ' and ' + big(nums[1]) + ' alone.';
+    } else {
+      $('lRes').textContent = 'not at the top yet';
+      st.className = 'status'; st.textContent = up ? 'Next: replace ' + big(nums[steps[up - 1].j]) + ' by the line that made it.' : 'Start from the last line: gcd(' + big(nums[0]) + ', ' + big(nums[1]) + ') = ' + big(nums[n]) + '.';
+    }
+    press(lb, function(b){ var v = b.getAttribute('data-l').split(','); return +v[0] === nums[0] && +v[1] === nums[1]; });
+    draw();
+  }
+  function setAB(a, b, note){
+    var x = Math.max(a, b), y = Math.min(a, b);
+    $('lA').value = x; $('lB').value = y; plan(x, y); up = 0; report();
+    if (note){ st.className = 'status'; st.textContent = note; }
+  }
+  $('lForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var a = whole($('lA').value), b = whole($('lB').value);
+    if (!(a >= 1 && b >= 1 && a <= 1e9 && b <= 1e9)){ st.className = 'status off'; st.textContent = 'Use two whole numbers from 1 to 1,000,000,000.'; return; }
+    setAB(a, b, b > a ? 'The larger number is put first.' : '');
+  });
+  $('lNext').addEventListener('click', function(){ if (up < steps.length){ up++; report(); } });
+  $('lRun').addEventListener('click', function(){ up = steps.length; report(); });
+  lb.forEach(function(b){ b.addEventListener('click', function(){ var v = b.getAttribute('data-l').split(','); setAB(+v[0], +v[1]); }); });
+  svg.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowUp'){ e.preventDefault(); if (up < steps.length){ up++; report(); } }
+    if (e.key === 'ArrowDown'){ e.preventDefault(); if (up > 0){ up--; report(); } }
+  });
+  setAB(26, 10);
+})();
+
+/* ========== Plate 6.3: whole points on a line ========== */
+(function(){
+  var cv = $('lineCv'), st = $('pStatus'), pb = all('#plate-6-3 [data-p]');
+  var p = new P.Plane(cv, { x0: -10, x1: 10, y0: -10, y1: 10 });
+  var a = 4, b = 6, c = 10;
+  function lhs(){ return (a === 1 ? '' : a) + 'x + ' + (b === 1 ? '' : b) + 'y'; }
+  function lineText(){ return lhs() + ' = ' + big(c); }
+  function draw(){
+    p.fit(); p.grid({ every: 2, names: ['x', 'y'] });
+    var L = a * a + b * b;
+    p.fullLine(b, -a, P.C.v, { ox: c * a / L, oy: c * b / L, w: 2.25 });
+    var g = gcd(a, b);
+    if (mod(c, g) !== 0) return;
+    var pts = [];
+    for (var x = -10; x <= 10; x++){ var yy = (c - a * x) / b; if (Number.isInteger(yy) && yy >= -10 && yy <= 10) pts.push([x, yy]); }
+    pts.sort(function(u, v){ return (u[0] * u[0] + u[1] * u[1]) - (v[0] * v[0] + v[1] * v[1]); });
+    if (pts.length){
+      var s = pts[0], dx = b / g, dy = -a / g;
+      if (Math.abs(s[0] + dx) <= 10 && Math.abs(s[1] + dy) <= 10) p.arrow(s[0], s[1], s[0] + dx, s[1] + dy, P.C.av, { w: 2.5 });
+      else if (Math.abs(s[0] - dx) <= 10 && Math.abs(s[1] - dy) <= 10) p.arrow(s[0], s[1], s[0] - dx, s[1] - dy, P.C.av, { w: 2.5 });
+    }
+    pts.forEach(function(q){ p.dot(q[0], q[1], 5.5, P.C.eig); });
+  }
+  function report(){
+    $('pAOut').textContent = String(a); $('pBOut').textContent = String(b); $('pCOut').textContent = big(c);
+    $('pA').value = a; $('pB').value = b; $('pC').value = c;
+    var g = gcd(a, b), r = egcd(a, b), ok = mod(c, g) === 0;
+    $('pLine').textContent = lineText();
+    $('pG').textContent = 'gcd(' + a + ', ' + b + ') = ' + g + (ok ? ', which divides ' : ', which does not divide ') + big(c);
+    var n = 0;
+    for (var x = -10; x <= 10; x++){ var yy = (c - a * x) / b; if (Number.isInteger(yy) && yy >= -10 && yy <= 10) n++; }
+    if (ok){
+      var k = c / g;
+      $('pOne').textContent = '(' + big(r[1] * k) + ', ' + big(r[2] * k) + '), from egcd(' + a + ', ' + b + ') = [' + r.map(big).join(', ') + '] times ' + big(k);
+      $('pStep').textContent = '(' + big(b / g) + ', ' + big(-a / g) + ')';
+      $('pView').textContent = n + (n === 1 ? ' grid point' : ' grid points');
+      st.className = 'status on'; st.textContent = 'Grid points on the line, one step of (' + big(b / g) + ', ' + big(-a / g) + ') apart.';
+    } else {
+      $('pOne').textContent = 'none'; $('pStep').textContent = 'none'; $('pView').textContent = '0 grid points';
+      st.className = 'status off'; st.textContent = 'No grid point: ' + lhs() + ' is a multiple of ' + g + ' for every whole x and y, and ' + big(c) + ' is not.';
+    }
+    press(pb, function(x){ var v = x.getAttribute('data-p').split(','); return +v[0] === a && +v[1] === b && +v[2] === c; });
+    draw();
+  }
+  $('pA').addEventListener('input', function(){ a = +$('pA').value; report(); });
+  $('pB').addEventListener('input', function(){ b = +$('pB').value; report(); });
+  $('pC').addEventListener('input', function(){ c = +$('pC').value; report(); });
+  pb.forEach(function(x){ x.addEventListener('click', function(){ var v = x.getAttribute('data-p').split(','); a = +v[0]; b = +v[1]; c = +v[2]; report(); }); });
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowUp' && c < 20){ e.preventDefault(); c++; report(); }
+    if (e.key === 'ArrowDown' && c > -20){ e.preventDefault(); c--; report(); }
+  });
+  P.watch(cv, draw); report();
+})();
+});
+</script>
+</body>
+</html>

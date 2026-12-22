@@ -214,68 +214,94 @@ class Layers(html.parser.HTMLParser):
                 if self.stack[i][0] == tag:
                     del self.stack[i:]; break
 
-LIBRARY = ("vec", "add", "sub", "scale", "len", "bearing", "combine", "zeroRecipe", "independent", "isBasis", "coords", "dot", "angle", "matrix", "apply", "row", "column", "transpose", "det", "eigen", "inverse", "compose", "lift", "drop", "affine", "slide", "apply3", "compose3", "mod", "congruent", "toNumbers", "toLetters", "caesar")
+LIBRARY = ("vec", "add", "sub", "scale", "len", "bearing", "combine", "zeroRecipe", "independent", "isBasis", "coords", "dot", "angle", "matrix", "apply", "row", "column", "transpose", "det", "eigen", "inverse", "compose", "lift", "drop", "affine", "slide", "apply3", "compose3", "mod", "congruent", "toNumbers", "toLetters", "caesar", "timesMap", "gcd", "egcd", "modInverse", "inverseMod", "hill")
+
+def library_defined(path, t):
+    """Every function defined by the sam.js files a page loads (a fruit may load two leaves' libraries)."""
+    defined = set()
+    for src in re.findall(r'<script src="([^"]*sam\.js)"', t):
+        lib = (path.parent / src).resolve()
+        if lib.exists():
+            defined |= set(re.findall(r"^function (\w+)\(", lib.read_text(encoding="utf-8"), flags=re.M))
+    return defined
+
+def check_contract(L, pgd, path, strip=None):
+    """The page contract, for a lesson or a built fruit. A fruit has no number: its plates are
+    #plate-K and its challenges challenge-K, it carries no lesson strip, and it always has a warm-up."""
+    where = rel(path)
+    if not path.exists():
+        fails.append(f"built page missing: {where}"); return
+    t = path.read_text(encoding="utf-8")
+    fruit = strip is None
+    name = f"fruit {pgd['slug']}" if fruit else f"page {pgd['number']}"
+    for f in ("seo_title", "description", "idea", "teaches", "demos", "levels", "card", "published") + (("prerequisites",) if fruit else ()):
+        if f not in pgd: fails.append(f"leaves.json {name} lacks {f}")
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", t, flags=re.S)
+    if not h1 or pgd["standard_term"].lower() not in re.sub(r"<[^>]+>", "", h1.group(1)).lower():
+        fails.append(f"h1 does not contain the standard term '{pgd['standard_term']}': {where}")
+    if not fruit:
+        m = re.search(r"<!-- sam:midrib -->\n(.*?)\n<!-- /sam:midrib -->", t, flags=re.S)
+        if not m or m.group(1) != strip:
+            fails.append(f"lesson strip out of date (run tools/build.py): {where}")
+    elif "<!-- sam:midrib -->" in t:
+        fails.append(f"a fruit carries no lesson strip: {where}")
+    if (fruit or pgd["number"] > 1) and 'id="warm-up"' not in t:
+        fails.append(f"no warm-up: {where}")
+    # six check questions, each at the end of the layer it tests; the tally sits in #check
+    nums = sorted(re.findall(r'<div class="q" data-check="(\d)">', t))
+    if nums != list("123456"):
+        fails.append(f"a lesson holds check questions 1 to 6, once each (found {''.join(nums) or 'none'}): {where}")
+    chk = re.search(r'<section[^>]*id="check".*?</section>', t, flags=re.S)
+    if not chk or "data-check-score" not in chk.group(0):
+        fails.append(f"no core-path card (section#check with the tally): {where}")
+    lay = Layers(); lay.feed(t)
+    if lay.core < 1:
+        fails.append(f"no check question on the core path (outside the deeper layers): {where}")
+    if lay.loose:
+        fails.append(f"{lay.loose} check question(s) outside a layer's check block: {where}")
+    for d in re.findall(r'<details class="deeper">\s*<summary>(.*?)</summary>', t, flags=re.S):
+        if 'class="what"' not in d or 'class="mins"' not in d:
+            fails.append(f"a deeper layer whose summary lacks its one-line brief or its minutes: {where}")
+    if lay.deeper and "data-open-layers" not in t:
+        fails.append(f"deeper layers without the open-every-layer button: {where}")
+    levels = set(re.findall(r'class="challenge"[^>]*data-level="(\w+)"', t))
+    for need in ("seed", "branch"):
+        if need not in levels: fails.append(f"no {need} challenge: {where}")
+    for lv in pgd.get("levels", []):
+        if lv.lower() not in levels: fails.append(f"leaves.json lists a {lv} challenge the page lacks: {where}")
+    for ch in re.finditer(r'<article class="challenge".*?</article>', t, flags=re.S):
+        c = ch.group(0)
+        if c.count('class="hint"') != 3 or 'class="solution"' not in c or 'class="commit"' not in c:
+            fails.append(f"challenge without three hints, a commit box and a solution: {where}")
+        cid = re.search(r'id="([^"]*)"', c).group(1)
+        if not re.fullmatch(r"challenge-%s\d+" % ("" if fruit else str(pgd["number"]) + "-"), cid):
+            fails.append(f"challenge id {cid} does not follow the {'fruit' if fruit else 'lesson'} form: {where}")
+    for d in pgd.get("demos", []):
+        anchor = f"plate-{d['k']}" if fruit else f"plate-{pgd['number']}-{d['k']}"
+        if f'id="{anchor}"' not in t:
+            fails.append(f"demo anchor {anchor} missing: {where}")
+    for need, why in (('id="next"', "footer promise"), ('class="notes"', "teacher note"),
+                      ('../../assets/lesson.js', "lesson.js"), ('../../assets/site.js', "site.js"), ('../sam.js', "the leaf library")):
+        if need not in t: fails.append(f"no {why}: {where}")
+    defined = library_defined(path, t)
+    for fn in LIBRARY:
+        if re.search(r"(function\s+" + fn + r"\s*\(|(const|let|var)\s+" + fn + r"\s*=)", t):
+            fails.append(f"page redefines library function {fn}: {where}")
+    for call in set(re.findall(r"\b(" + "|".join(LIBRARY) + r")\(", re.sub(r"<pre>.*?</pre>", "", t, flags=re.S))):
+        if call not in defined and not re.search(r"\.\s*" + call + r"\(", t):
+            fails.append(f"page calls {call}() which the libraries it loads do not define: {where}")
 
 def check_lessons():
+    """Every built lesson, and every built fruit, against the page contract."""
     strips = build.expected_midribs()
     for L in build.LEAVES.values():
-        lib = ROOT / L["slug"] / "sam.js"
-        defined = set(re.findall(r"^function (\w+)\(", lib.read_text(encoding="utf-8"), flags=re.M)) if lib.exists() else set()
         for pgd in L.get("pages", []):
-            if pgd.get("status") != "built": continue
-            path = ROOT / L["slug"] / pgd["slug"] / "index.html"
-            where = rel(path)
-            if not path.exists():
-                fails.append(f"built page missing: {where}"); continue
-            t = path.read_text(encoding="utf-8")
-            for f in ("seo_title", "description", "idea", "teaches", "demos", "levels", "card", "published"):
-                if f not in pgd: fails.append(f"leaves.json page {pgd['number']} lacks {f}")
-            h1 = re.search(r"<h1[^>]*>(.*?)</h1>", t, flags=re.S)
-            if not h1 or pgd["standard_term"].lower() not in re.sub(r"<[^>]+>", "", h1.group(1)).lower():
-                fails.append(f"h1 does not contain the standard term '{pgd['standard_term']}': {where}")
-            m = re.search(r"<!-- sam:midrib -->\n(.*?)\n<!-- /sam:midrib -->", t, flags=re.S)
-            if not m or m.group(1) != strips[path]:
-                fails.append(f"lesson strip out of date (run tools/build.py): {where}")
-            if pgd["number"] > 1 and 'id="warm-up"' not in t:
-                fails.append(f"no warm-up: {where}")
-            # six check questions, each at the end of the layer it tests; the tally sits in #check
-            nums = sorted(re.findall(r'<div class="q" data-check="(\d)">', t))
-            if nums != list("123456"):
-                fails.append(f"a lesson holds check questions 1 to 6, once each (found {''.join(nums) or 'none'}): {where}")
-            chk = re.search(r'<section[^>]*id="check".*?</section>', t, flags=re.S)
-            if not chk or "data-check-score" not in chk.group(0):
-                fails.append(f"no core-path card (section#check with the tally): {where}")
-            lay = Layers(); lay.feed(t)
-            if lay.core < 1:
-                fails.append(f"no check question on the core path (outside the deeper layers): {where}")
-            if lay.loose:
-                fails.append(f"{lay.loose} check question(s) outside a layer's check block: {where}")
-            for d in re.findall(r'<details class="deeper">\s*<summary>(.*?)</summary>', t, flags=re.S):
-                if 'class="what"' not in d or 'class="mins"' not in d:
-                    fails.append(f"a deeper layer whose summary lacks its one-line brief or its minutes: {where}")
-            if lay.deeper and "data-open-layers" not in t:
-                fails.append(f"deeper layers without the open-every-layer button: {where}")
-            levels = set(re.findall(r'class="challenge"[^>]*data-level="(\w+)"', t))
-            for need in ("seed", "branch"):
-                if need not in levels: fails.append(f"no {need} challenge: {where}")
-            for lv in pgd.get("levels", []):
-                if lv.lower() not in levels: fails.append(f"leaves.json lists a {lv} challenge the page lacks: {where}")
-            for ch in re.finditer(r'<article class="challenge".*?</article>', t, flags=re.S):
-                c = ch.group(0)
-                if c.count('class="hint"') != 3 or 'class="solution"' not in c or 'class="commit"' not in c:
-                    fails.append(f"challenge without three hints, a commit box and a solution: {where}")
-            for d in pgd.get("demos", []):
-                if f'id="plate-{pgd["number"]}-{d["k"]}"' not in t:
-                    fails.append(f"demo anchor plate-{pgd['number']}-{d['k']} missing: {where}")
-            for need, why in (('id="next"', "footer promise"), ('class="notes"', "teacher note"),
-                              ('../../assets/lesson.js', "lesson.js"), ('../../assets/site.js', "site.js"), ('../sam.js', "the leaf library")):
-                if need not in t: fails.append(f"no {why}: {where}")
-            for fn in LIBRARY:
-                if re.search(r"(function\s+" + fn + r"\s*\(|(const|let|var)\s+" + fn + r"\s*=)", t):
-                    fails.append(f"page redefines library function {fn}: {where}")
-            for call in set(re.findall(r"\b(" + "|".join(LIBRARY) + r")\(", re.sub(r"<pre>.*?</pre>", "", t, flags=re.S))):
-                if call not in defined and not re.search(r"\.\s*" + call + r"\(", t):
-                    fails.append(f"page calls {call}() which sam.js does not define: {where}")
+            if pgd.get("status") == "built":
+                path = ROOT / L["slug"] / pgd["slug"] / "index.html"
+                check_contract(L, pgd, path, strips.get(path, ""))
+        for f in L.get("fruit", []):
+            if f.get("status") == "built":
+                check_contract(L, f, ROOT / L["slug"] / "applications" / f["slug"] / "index.html")
 
 # ------------------------------------------------------------ the sunflower mark
 

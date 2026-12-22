@@ -802,8 +802,44 @@
     },
     {
      "title": "Hill cipher",
-     "brief": "A cipher is a matrix that can be undone mod 26.",
-     "needs": "lesson 12; Modular arithmetic lessons 1 to 7"
+     "standard_term": "Hill cipher",
+     "slug": "hill-cipher",
+     "status": "built",
+     "brief": "The <b>Hill cipher</b> multiplies pairs of letters by a matrix modulo 26; the inverse matrix modulo 26 undoes it.",
+     "needs": "lesson 12; Modular arithmetic lessons 1 to 7",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Seal every pair"
+      },
+      {
+       "k": 2,
+       "name": "Seal and open, pair by pair"
+      },
+      {
+       "k": 3,
+       "name": "Sums survive the seal"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "Hill cipher: encrypting with a matrix mod 26",
+     "description": "The Hill cipher multiplies pairs of letters by a matrix modulo 26. Seal a message, predict which keys can be undone, then see why.",
+     "idea": "The Hill cipher multiplies pairs of letters by a matrix modulo 26; the inverse matrix modulo 26 undoes it.",
+     "prerequisites": [
+      8,
+      10,
+      12
+     ],
+     "teaches": [
+      "Hill cipher",
+      "known-plaintext attack"
+     ],
+     "card": "#boardCv",
+     "published": "2026-12-22"
     },
     {
      "title": "Regression",
@@ -925,12 +961,14 @@
     {
      "term": "translation",
      "page": 9,
-     "def": "A slide: every point moves by the same arrow. It is not a linear transformation, because it moves the origin. Taught in the homogeneous coordinates fruit, which hangs from lesson 9."
+     "def": "A slide: every point moves by the same arrow. It is not a linear transformation, because it moves the origin. Taught in the homogeneous coordinates fruit, which hangs from lesson 9.",
+     "fruit": "homogeneous-coordinates"
     },
     {
      "term": "homogeneous coordinates",
      "page": 9,
-     "def": "A point (x, y) written as (x, y, 1). A translation then becomes a 3 × 3 matrix, so slides and machines multiply into one matrix. Taught in the homogeneous coordinates fruit, which hangs from lesson 9."
+     "def": "A point (x, y) written as (x, y, 1). A translation then becomes a 3 × 3 matrix, so slides and machines multiply into one matrix. Taught in the homogeneous coordinates fruit, which hangs from lesson 9.",
+     "fruit": "homogeneous-coordinates"
     },
     {
      "term": "determinant",
@@ -956,6 +994,18 @@
      "term": "identity matrix",
      "page": 12,
      "def": "The matrix I, with 1 on the main diagonal and 0 elsewhere, that does nothing: IA = AI = A."
+    },
+    {
+     "term": "Hill cipher",
+     "page": 12,
+     "fruit": "hill-cipher",
+     "def": "A cipher that seals letters in pairs, or larger groups, by multiplying them by a key matrix and wrapping round the dial of 26. It is undone by the inverse matrix modulo 26, which exists exactly when the key's determinant has a partner on the dial. Taught in the Hill cipher fruit, which hangs from lesson 12."
+    },
+    {
+     "term": "known-plaintext attack",
+     "page": 12,
+     "fruit": "hill-cipher",
+     "def": "Finding a cipher's key from message letters whose secret letters are known. A matrix key keeps sums, so a few known pairs give the whole key away. Taught in the Hill cipher fruit, which hangs from lesson 12."
     },
     {
      "term": "elimination",
@@ -1260,7 +1310,7 @@
      "title": "Multiplying on the dial",
      "standard_term": "modular multiplication",
      "slug": "modular-multiplication",
-     "status": "planned",
+     "status": "built",
      "brief": "<b>Modular multiplication</b> multiplies and wraps; some multipliers shuffle the marks, and others merge them.",
      "demos": [
       {
@@ -1281,14 +1331,27 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "times 2 merges marks on the dial of 26, and times 3 does not"
+     "forward": "times 2 merges marks on the dial of 26, and times 3 does not",
+     "seo_title": "Modular multiplication: times tables on a dial",
+     "description": "Modular multiplication multiplies and wraps; some multipliers shuffle the marks, and others merge them. Multiply the alphabet, predict, then see why.",
+     "idea": "Modular multiplication multiplies and wraps; some multipliers shuffle the marks, and others merge them.",
+     "prerequisites": [
+      1,
+      3
+     ],
+     "teaches": [
+      "modular multiplication",
+      "multiplicative cipher"
+     ],
+     "card": "#mulSvg",
+     "published": "2026-12-22"
     },
     {
      "number": 5,
      "title": "Greatest common divisor",
      "standard_term": "Euclidean algorithm",
      "slug": "euclidean-algorithm",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>Euclidean algorithm</b> finds the greatest common divisor by taking remainders until one is zero.",
      "demos": [
       {
@@ -1309,14 +1372,29 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "gcd(a, n) = 1 decides which multipliers shuffle"
+     "forward": "gcd(a, n) = 1 decides which multipliers shuffle",
+     "seo_title": "Euclidean algorithm: gcd by cutting squares",
+     "description": "The Euclidean algorithm finds the greatest common divisor by taking remainders until one is zero. Cut squares from a rectangle, predict, then see why.",
+     "idea": "The Euclidean algorithm finds the greatest common divisor by taking remainders until one is zero.",
+     "prerequisites": [
+      1,
+      4
+     ],
+     "teaches": [
+      "Euclidean algorithm",
+      "greatest common divisor",
+      "coprime",
+      "least common multiple"
+     ],
+     "card": "#rectSvg",
+     "published": "2026-12-22"
     },
     {
      "number": 6,
      "title": "Euclid backwards",
      "standard_term": "extended Euclidean algorithm",
      "slug": "extended-euclidean-algorithm",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>extended Euclidean algorithm</b> writes gcd(a, b) as xa + yb by running Euclid backwards.",
      "demos": [
       {
@@ -1337,14 +1415,26 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "1 = xa + yn, which hides an undo"
+     "forward": "1 = xa + yn, which hides an undo",
+     "seo_title": "Extended Euclidean algorithm: Bézout's identity",
+     "description": "The extended Euclidean algorithm writes gcd(a, b) as xa + yb by running Euclid backwards. Jump by 26s and 9s, predict, then see why.",
+     "idea": "The extended Euclidean algorithm writes gcd(a, b) as xa + yb by running Euclid backwards.",
+     "prerequisites": [
+      5
+     ],
+     "teaches": [
+      "extended Euclidean algorithm",
+      "Bézout's identity"
+     ],
+     "card": "#jumpSvg",
+     "published": "2026-12-22"
     },
     {
      "number": 7,
      "title": "Inverses on the dial",
      "standard_term": "modular inverse",
      "slug": "modular-inverse",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>modular inverse</b> of a is the mark that undoes multiplication by a on the dial.",
      "demos": [
       {
@@ -1365,7 +1455,20 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "division on the dial, for the Hill cipher"
+     "forward": "division on the dial, for the Hill cipher",
+     "seo_title": "Modular inverse: dividing on a dial, visually",
+     "description": "The modular inverse of a is the mark that undoes multiplication by a on the dial. Unscramble the alphabet, predict, then see why.",
+     "idea": "The modular inverse of a is the mark that undoes multiplication by a on the dial.",
+     "prerequisites": [
+      4,
+      6
+     ],
+     "teaches": [
+      "modular inverse",
+      "affine cipher"
+     ],
+     "card": "#unSvg",
+     "published": "2026-12-22"
     },
     {
      "number": 8,
@@ -1664,6 +1767,66 @@
      "term": "Caesar cipher",
      "page": 3,
      "def": "A cipher that shifts every letter of a message by the same number of marks round the alphabet dial, A = 0 to Z = 25. Also called a shift cipher; the shift by 13 is called ROT13."
+    },
+    {
+     "term": "modular multiplication",
+     "page": 4,
+     "def": "Multiplying on a dial of <i>n</i> marks and wrapping: (<i>a</i> × <i>b</i>) mod <i>n</i>, which depends only on the marks of <i>a</i> and <i>b</i>. Also called multiplication modulo <i>n</i>."
+    },
+    {
+     "term": "shuffle",
+     "page": 4,
+     "def": "The house word for a multiplication on a dial that sends different marks to different marks, so every mark is reached once and the multiplication can be undone. Times 3 on the alphabet dial is a shuffle."
+    },
+    {
+     "term": "merge",
+     "page": 4,
+     "def": "The house word for a multiplication on a dial that sends two different marks to one mark, so some marks are never reached and nothing can undo it. Times 2 on the alphabet dial merges A and N."
+    },
+    {
+     "term": "multiplicative cipher",
+     "page": 4,
+     "def": "A cipher that multiplies the number of every letter by the same key on the alphabet dial, A = 0 to Z = 25. Only the 12 keys that shuffle the dial can be undone: 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23 and 25."
+    },
+    {
+     "term": "Euclidean algorithm",
+     "page": 5,
+     "def": "A way to find the greatest common divisor of two whole numbers by taking remainders: gcd(<i>a</i>, <i>b</i>) = gcd(<i>b</i>, <i>a</i> mod <i>b</i>), until the remainder is 0. Also called Euclid's algorithm."
+    },
+    {
+     "term": "greatest common divisor",
+     "page": 5,
+     "def": "The largest whole number that divides both of two whole numbers, written gcd(<i>a</i>, <i>b</i>): gcd(26, 10) = 2. Also called the highest common factor."
+    },
+    {
+     "term": "coprime",
+     "page": 5,
+     "def": "Two whole numbers are coprime when their greatest common divisor is 1: no whole number above 1 divides both. Times <i>a</i> shuffles a dial of <i>n</i> exactly when <i>a</i> and <i>n</i> are coprime."
+    },
+    {
+     "term": "least common multiple",
+     "page": 5,
+     "def": "The smallest whole number above 0 that both of two whole numbers divide, written lcm(<i>a</i>, <i>b</i>) = <i>a</i> × <i>b</i> ÷ gcd(<i>a</i>, <i>b</i>): lcm(26, 10) = 130."
+    },
+    {
+     "term": "extended Euclidean algorithm",
+     "page": 6,
+     "def": "A way to write the greatest common divisor of two whole numbers as <i>xa</i> + <i>yb</i>, with whole amounts <i>x</i> and <i>y</i>, by running Euclid's ladder and reading it backwards: 2 = 2 × 26 − 5 × 10."
+    },
+    {
+     "term": "Bézout's identity",
+     "page": 6,
+     "def": "For whole numbers <i>a</i> and <i>b</i>, not both 0, there are whole numbers <i>x</i> and <i>y</i>, some of them negative, with <i>xa</i> + <i>yb</i> = gcd(<i>a</i>, <i>b</i>). So jumps of <i>a</i> and <i>b</i>, forwards and back, reach exactly the multiples of gcd(<i>a</i>, <i>b</i>)."
+    },
+    {
+     "term": "modular inverse",
+     "page": 7,
+     "def": "The mark <i>b</i> with <i>ab</i> ≡ 1 (mod <i>n</i>), written <i>a</i>⁻¹, so that times <i>b</i> undoes times <i>a</i> on a dial of <i>n</i>. It exists exactly when gcd(<i>a</i>, <i>n</i>) = 1: on the alphabet dial the inverse of 3 is 9. Also called the modular multiplicative inverse."
+    },
+    {
+     "term": "affine cipher",
+     "page": 7,
+     "def": "A cipher that multiplies the number of every letter by a key and then shifts it, <i>x</i> → <i>ax</i> + <i>b</i> on the alphabet dial. It is undone by <i>y</i> → <i>a</i>⁻¹(<i>y</i> − <i>b</i>), so <i>a</i> must have an inverse, and there are 12 × 26 = 312 keys."
     }
    ]
   },

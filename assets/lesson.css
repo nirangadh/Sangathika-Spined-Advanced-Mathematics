@@ -105,6 +105,7 @@
 .mat::before{left:0;border-right:none}
 .mat::after{right:0;border-left:none}
 .mat.col{grid-template-columns:auto}
+.mat.m3{grid-template-columns:repeat(3,auto)}
 .eq{font-family:var(--f-display);font-size:1.3rem;display:flex;align-items:center;gap:.45em;flex-wrap:wrap;padding:.6rem 0;overflow-x:auto}
 .eq.big{font-size:clamp(1.9rem,5vw,2.6rem);gap:.3em}
 .matin{display:inline-grid;grid-template-columns:repeat(2,4.6rem);gap:.4rem .6rem;padding:.4rem .7rem;position:relative}

@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="modular-arithmetic">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Euclidean algorithm: gcd by cutting squares | Sangathika</title>
+<meta name="description" content="The Euclidean algorithm finds the greatest common divisor by taking remainders until one is zero. Cut squares from a rectangle, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/modular-arithmetic/euclidean-algorithm/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Euclidean algorithm: gcd by cutting squares">
+<meta property="og:description" content="The Euclidean algorithm finds the greatest common divisor by taking remainders until one is zero. Cut squares from a rectangle, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/modular-arithmetic/euclidean-algorithm/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/modular-arithmetic-euclidean-algorithm.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Greatest common divisor: Euclidean algorithm lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Greatest common divisor: Euclidean algorithm","description":"The Euclidean algorithm finds the greatest common divisor by taking remainders until one is zero. Cut squares from a rectangle, predict, then see why.","url":"https://www.sangathika.com/modular-arithmetic/euclidean-algorithm/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"Euclidean algorithm","url":"https://www.sangathika.com/modular-arithmetic/#term-euclidean-algorithm"},{"@type":"DefinedTerm","name":"greatest common divisor","url":"https://www.sangathika.com/modular-arithmetic/#term-greatest-common-divisor"},{"@type":"DefinedTerm","name":"coprime","url":"https://www.sangathika.com/modular-arithmetic/#term-coprime"},{"@type":"DefinedTerm","name":"least common multiple","url":"https://www.sangathika.com/modular-arithmetic/#term-least-common-multiple"}],"isPartOf":{"@type":"Course","name":"Modular arithmetic","url":"https://www.sangathika.com/modular-arithmetic/"},"position":5,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-22","dateModified":"2026-12-22","image":"https://www.sangathika.com/assets/cards/modular-arithmetic-euclidean-algorithm.png","competencyRequired":[{"@type":"DefinedTerm","name":"modulo operation"},{"@type":"DefinedTerm","name":"modular multiplication"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Modular arithmetic","item":"https://www.sangathika.com/modular-arithmetic/"},{"@type":"ListItem","position":3,"name":"Greatest common divisor: Euclidean algorithm","item":"https://www.sangathika.com/modular-arithmetic/euclidean-algorithm/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Modular arithmetic</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Modular arithmetic · lesson 5</p>
+    <h1>Greatest common divisor: the Euclidean algorithm</h1>
+    <p class="idea">The <strong>Euclidean algorithm</strong> finds the greatest common divisor by taking remainders until one is zero.</p>
+    <p class="lede">What is the largest square tile that covers a 26 by 10 rectangle exactly, with no gap and no overlap? Cut the largest square you can from the rectangle. Then cut the largest square you can from what is left, and go on. Predict where it stops.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>You cut the largest square you can from a 26 by 10 rectangle, again and again, until nothing is left. What size are the last squares?</p><div class="opts"><button class="opt" type="button">1 by 1: in the end only small squares fit</button><button class="opt" type="button" data-correct>2 by 2</button><button class="opt" type="button">6 by 6: what is left after two squares of 10</button></div><p class="fb" hidden aria-live="polite">Two squares of 10 leave a 6 by 10 rectangle. One square of 6 leaves 6 by 4, one square of 4 leaves 2 by 4, and two squares of 2 finish it. The last squares are 2 by 2, and 2 is the largest number that divides both 26 and 10. The 6 by 10 piece is not a square, so the cutting goes on past it. Now go on cutting in the plate.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../modulo-operation/">lesson 1, the dial: the modulo operation</a>, where <span class="m">a</span> = <span class="m">q</span> × <span class="m">n</span> + <span class="m">r</span> gives the remainder <span class="m">r</span>; and <a href="../modular-multiplication/">lesson 4, multiplying on the dial: modular multiplication</a>, where a shared divisor above 1 makes a multiplier merge.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses five house words. A <a href="../#term-dial">dial</a> is a circle with <span class="m">n</span> marks round its rim, numbered 0 to <span class="m">n</span> − 1 clockwise from the top. A <a href="../#term-mark">mark</a> is one of those places. To <a href="../#term-wrap">wrap</a> is to go on past the last mark to 0. Times <span class="m">a</span> is a <a href="../#term-shuffle">shuffle</a> when it sends different marks to different marks, and a <a href="../#term-merge">merge</a> when it sends two marks to one.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-5-1">
+    <p class="plate-title"><b>Plate 5.1</b> · Cut squares from a rectangle</p>
+    <svg id="rectSvg" viewBox="0 0 560 260" role="img" aria-labelledby="rectTitle" tabindex="0" style="width:100%;max-width:34rem;height:auto;aspect-ratio:56/26;align-self:center;display:block">
+      <metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata>
+      <title id="rectTitle">A rectangle 26 units wide and 10 units high, ready to be cut. Each cut takes off the largest square that fits: two squares of side 10, then squares of side 6, 4 and 2. The last squares, of side 2, are drawn green.</title>
+      <g id="rectLayer">
+        <rect x="30" y="33.8" width="500" height="192.3" style="fill:var(--surface);stroke:var(--v);stroke-width:3"/>
+        <text x="280" y="18" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:22px;fill:var(--ink)">26</text>
+        <text x="14" y="130" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:22px;fill:var(--ink)">10</text>
+      </g>
+    </svg>
+    <div class="row" role="group" aria-label="Cut the rectangle">
+      <button class="btn primary" type="button" id="cutOne">Cut the largest square</button>
+      <button class="btn" type="button" id="cutAll">Cut to the end</button>
+      <button class="btn" type="button" id="cutBack">Put one back</button>
+    </div>
+    <div class="row" role="group" aria-label="Choose a rectangle">
+      <button class="tog" type="button" data-r="26,10" aria-pressed="true">26 by 10</button>
+      <button class="tog" type="button" data-r="13,5" aria-pressed="false">13 by 5</button>
+      <button class="tog" type="button" data-r="30,18" aria-pressed="false">30 by 18</button>
+      <button class="tog" type="button" data-r="24,16" aria-pressed="false">24 by 16</button>
+    </div>
+    <form class="commit" id="rectForm">
+      <label><span>Width, 1 to 60</span><input id="rW" type="text" inputmode="numeric" autocomplete="off" value="26"></label>
+      <label><span>Height, 1 to 60</span><input id="rH" type="text" inputmode="numeric" autocomplete="off" value="10"></label>
+      <button class="btn" type="submit">Draw this rectangle</button>
+    </form>
+    <dl class="ro">
+      <dt>Cut</dt><dd id="rSq"></dd>
+      <dt>Left</dt><dd id="rLeft"></dd>
+      <dt>Divisions</dt><dd id="rLad"></dd>
+    </dl>
+    <p class="status" id="rectStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 5.1: cut the largest square from what is left, one square at a time, and watch the sizes shrink. Each finished size is one division, listed under Divisions. On the 26 by 10 rectangle, the cutting goes past the two squares of 10 once you have answered the prediction. When the rectangle has focus, the right arrow key cuts a square and the left arrow key puts one back.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../modulo-operation/" title="Lesson 1: The dial" aria-label="Lesson 1: The dial">01</a></li><li class="built"><a href="../congruence-modulo-n/" title="Lesson 2: Congruence" aria-label="Lesson 2: Congruence">02</a></li><li class="built"><a href="../modular-addition/" title="Lesson 3: Adding on the dial" aria-label="Lesson 3: Adding on the dial">03</a></li><li class="built"><a href="../modular-multiplication/" title="Lesson 4: Multiplying on the dial" aria-label="Lesson 4: Multiplying on the dial">04</a></li><li class="built current"><a href="../euclidean-algorithm/" title="Lesson 5: Greatest common divisor" aria-label="Lesson 5: Greatest common divisor" aria-current="page">05</a></li><li class="built"><a href="../extended-euclidean-algorithm/" title="Lesson 6: Euclid backwards" aria-label="Lesson 6: Euclid backwards">06</a></li><li class="built"><a href="../modular-inverse/" title="Lesson 7: Inverses on the dial" aria-label="Lesson 7: Inverses on the dial">07</a></li><li><span title="Lesson 8: Solving on the dial" aria-label="Lesson 8: Solving on the dial">08</span></li><li><span title="Lesson 9: Primes and factors" aria-label="Lesson 9: Primes and factors">09</span></li><li><span title="Lesson 10: Pythagorean triples" aria-label="Lesson 10: Pythagorean triples">10</span></li><li><span title="Lesson 11: Two dials at once" aria-label="Lesson 11: Two dials at once">11</span></li><li><span title="Lesson 12: Powers on the dial" aria-label="Lesson 12: Powers on the dial">12</span></li><li><span title="Lesson 13: Fermat&#x27;s little theorem" aria-label="Lesson 13: Fermat&#x27;s little theorem">13</span></li><li><span title="Lesson 14: Counting the units" aria-label="Lesson 14: Counting the units">14</span></li><li><span title="Lesson 15: Order and primitive roots" aria-label="Lesson 15: Order and primitive roots">15</span></li><li><span title="Lesson 16: The hard direction" aria-label="Lesson 16: The hard direction">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 3 and 4</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Times 6 on the dial of 9: 3 divides both 6 and 9. What does times 6 do?</p><div class="opts"><button class="opt" type="button">It shuffles: 6 is not 0</button><button class="opt" type="button" data-correct>It merges: 3 lands on 0, together with 0</button><button class="opt" type="button">It merges: 6 lands on 0</button></div><p class="fb" hidden aria-live="polite">6 × 3 = 18, two whole turns, so the mark 3 lands on 0, and so does 0. Times 6 reaches only 0, 6 and 3. A shared divisor above 1 always makes a merge, as <a href="../modular-multiplication/#plate-4-2">Plate 4.2 of lesson 4, modular multiplication</a>, shows. 6 itself lands on 36, which is 0 as well; but the reason is the shared 3, not that 6 is special.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Steps of 10 round the alphabet dial, a dial of 26, start at 0. How many different marks do they visit?</p><div class="opts"><button class="opt" type="button">26: every mark, since 10 is not 0</button><button class="opt" type="button">10</button><button class="opt" type="button" data-correct>13: the even marks</button></div><p class="fb" hidden aria-live="polite">10, 20, then 30, which wraps to 4, then 14, 24, 34, which wraps to 8, and so on: only even marks, all 13 of them. Lesson 3 counted them as 26 ÷ 2, where 2 is the largest number that divides both 10 and 26; the walk is in <a href="../modular-addition/#plate-3-3">Plate 3.3 of lesson 3, modular addition</a>. This lesson names that number and finds it fast.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>A common divisor survives each cut</a></li>
+    <li><a href="#l2"><span>2</span>The algorithm, and coprime numbers</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: gears and fractions</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: why it stops, and how fast</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: jumps of two sizes</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">How the Euclidean algorithm works: a common divisor survives each cut</h2>
+  </div>
+  <div class="prose">
+    <p>The squares that come off the 26 by 10 rectangle have sides 10, 6, 4 and 2. The last squares, 2 by 2, tile the whole rectangle with no gap, and no larger square does. 2 is the largest whole number that divides both 26 and 10. It is called their <a href="../#term-greatest-common-divisor">greatest common divisor</a>, written gcd(26, 10) = 2; British schools often call it the highest common factor. Finding it by taking remainders is the <a href="../#term-euclidean-algorithm">Euclidean algorithm</a>, or Euclid's algorithm.</p>
+    <p><strong>A common divisor survives each cut.</strong> Suppose a number <span class="m">d</span> divides both 26 and 10. Taking away a multiple of <span class="m">d</span> from a multiple of <span class="m">d</span> leaves a multiple of <span class="m">d</span>, so <span class="m">d</span> divides 26 − 10 = 16, and 16 − 10 = 6. That is the remainder of 26 ÷ 10. It works backwards too: a number that divides 10 and 6 divides 10 + 10 + 6 = 26. So the pairs 26 and 10, and 10 and 6, have exactly the same common divisors, and the same greatest one. Each cut in Plate 5.1 swaps a pair for a smaller pair with the same greatest common divisor, until the pair is a square and its side divides both.</p>
+    <p><strong>This is new: no factorising.</strong> At school you may have found it by writing each number as a product of primes: 26 = 2 × 13 and 10 = 2 × 5 share 2. That works for small numbers. Euclid never factorises; he needs only remainders. For numbers with hundreds of digits nobody knows a fast way to find the factors, and some ciphers, such as RSA, rely on that. Euclid's algorithm still finishes in a few divisions for each digit, as Layer 4 shows.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Measuring with rods, and taking remainders</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Two rods</p>
+        <h3>Lay the short rod along the long one</h3>
+        <p>A rod of 26 cm and a rod of 10 cm. Lay the short rod along the long one as often as it fits, and keep the piece left over: 6 cm. Lay that piece along the 10 cm rod: 4 cm is left; then 2 cm, which fits into 4 cm exactly. A rod of 2 cm measures both rods with nothing left over.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Two whole numbers</p>
+        <h3>Take remainders</h3>
+        <p>26 ÷ 10 leaves 6, 10 ÷ 6 leaves 4, 6 ÷ 4 leaves 2, and 4 ÷ 2 leaves 0. The last remainder that is not 0 is 2, which is gcd(26, 10).</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>They are the same process. Euclid wrote it down about 2,300 years ago, in Book VII of his Elements, by taking the smaller away again and again; a division takes it away as many times as it fits, in one step.</p>
+      <p>The comparison breaks at the end. With whole numbers, each remainder is a whole number smaller than the one before, so the remainders must reach 0. Lengths need not stop: the side and the diagonal of a square leave smaller and smaller pieces forever, and no rod, however short, measures both. Book X of the Elements uses this as its test for two lengths with no common measure.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 5.1, choose 13 by 5. What size are the last squares?</summary>
+    <p>1 by 1. Two squares of 5 leave 3 by 5; then squares of 3, of 2, and two of 1. No whole number above 1 divides both 13 and 5, so only unit squares tile the rectangle.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>84 = 2 × 36 + 12. Every number that divides both 84 and 36 must also divide which of these?</p><div class="opts"><button class="opt" type="button" data-correct>12, the remainder</button><button class="opt" type="button">2, the quotient</button><button class="opt" type="button">7, since 7 divides 84</button></div><p class="fb" hidden aria-live="polite">12 = 84 − 36 − 36, and taking multiples of a number from a multiple of it leaves a multiple of it. The numbers that divide both 84 and 36 are 1, 2, 3, 4, 6 and 12, and each of them divides 12. The quotient 2 is not divided by 3, 4, 6 or 12, and 7 does not divide 36.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>You cut the largest squares from a 21 by 9 rectangle until nothing is left. What size are the last squares, and why?</p><div class="opts"><button class="opt" type="button">9 by 9: the shorter side always fits</button><button class="opt" type="button" data-correct>3 by 3: 3 is the largest number that divides both 21 and 9</button><button class="opt" type="button">1 by 1: the last squares are always 1 by 1</button></div><p class="fb" hidden aria-live="polite">Two squares of 9 leave a 3 by 9 rectangle, and three squares of 3 finish it. The last squares tile the whole rectangle, and their side is gcd(21, 9) = 3. Squares of 9 do not finish the job, and the last squares are 1 by 1 only when the two sides share no divisor above 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The Euclidean algorithm, step by step, and coprime numbers</h2>
+  </div>
+  <div class="prose">
+    <p>For whole numbers <span class="m">a</span> and <span class="m">b</span>, with <span class="m">b</span> above 0:</p>
+  </div>
+  <div class="eq big" aria-label="gcd of a and b equals gcd of b and a mod b, and gcd of a and 0 is a.">
+    <span style="white-space:nowrap">gcd(<span class="m">a</span>, <span class="m">b</span>) = gcd(<span class="m">b</span>, <span class="m">a</span> mod <span class="m">b</span>),</span> <span style="white-space:nowrap">gcd(<span class="m">a</span>, 0) = <span class="m">a</span></span>
+  </div>
+  <div class="prose">
+    <p><strong>The algorithm.</strong> Divide, keep the divisor and the remainder, and divide again, until the remainder is 0. The last remainder that is not 0 is the greatest common divisor. For 26 and 10:</p>
+  </div>
+  <div class="eq" aria-label="26 equals 2 times 10 plus 6; 10 equals 1 times 6 plus 4; 6 equals 1 times 4 plus 2; 4 equals 2 times 2 plus 0.">
+    26 = 2 × 10 + 6<br>10 = 1 × 6 + 4<br>6 = 1 × 4 + 2<br>4 = 2 × 2 + 0
+  </div>
+  <div class="prose">
+    <p>So gcd(26, 10) = 2. Each line is one size of square in Plate 5.1: the quotient counts the squares, and the remainder is the side of what is left. Two squares of 10, one of 6, one of 4, two of 2.</p>
+    <p><strong>Coprime.</strong> Two numbers whose greatest common divisor is 1 are called <a href="../#term-coprime">coprime</a>: no whole number above 1 divides both. 3 and 26 are coprime: 26 = 8 × 3 + 2, 3 = 1 × 2 + 1, 2 = 2 × 1 + 0.</p>
+    <p><strong>Lesson 4's rule, with its name.</strong> Times <span class="m">a</span> shuffles a dial of <span class="m">n</span> exactly when gcd(<span class="m">a</span>, <span class="m">n</span>) = 1. When <span class="m">g</span> = gcd(<span class="m">a</span>, <span class="m">n</span>) is above 1, times <span class="m">a</span> reaches only <span class="m">n</span> ÷ <span class="m">g</span> marks: times 2 on the alphabet dial reaches 26 ÷ 2 = 13. Lesson 3's walks follow the same count: steps of <span class="m">k</span> round a dial of <span class="m">n</span> visit <span class="m">n</span> ÷ gcd(<span class="m">k</span>, <span class="m">n</span>) marks.</p>
+    <p>Half of this is Layer 1's principle again. If times <span class="m">a</span> sends <span class="m">k</span> to the mark <span class="m">r</span>, then <span class="m">a</span> × <span class="m">k</span> = <span class="m">q</span> × <span class="m">n</span> + <span class="m">r</span>, so <span class="m">r</span> = <span class="m">a</span> × <span class="m">k</span> − <span class="m">q</span> × <span class="m">n</span>. <span class="m">g</span> divides <span class="m">a</span> and <span class="m">n</span>, so it divides <span class="m">r</span>: every mark that times <span class="m">a</span> reaches is a multiple of <span class="m">g</span>, and a dial of <span class="m">n</span> has only <span class="m">n</span> ÷ <span class="m">g</span> of them. <a href="../extended-euclidean-algorithm/">Lesson 6 of this leaf, the extended Euclidean algorithm,</a> shows that every one of them is reached, and <a href="../modular-inverse/">lesson 7, the modular inverse,</a> turns that into the undo of a shuffle.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 5.2, run 1,287 and 1,001. How many divisions, and what is the greatest common divisor?</summary>
+    <p>3 divisions: 1,287 = 1 × 1,001 + 286, then 1,001 = 3 × 286 + 143, then 286 = 2 × 143 + 0. The greatest common divisor is 143, which is 11 × 13, found without factorising either number.</p>
+  </details>
+  <div class="plate" id="plate-5-2">
+    <p class="plate-title"><b>Plate 5.2</b> · Run Euclid</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg id="barSvg" viewBox="0 0 400 260" role="img" aria-labelledby="barTitle" tabindex="0" style="width:100%;max-width:24rem;height:auto;aspect-ratio:40/26;display:block;align-self:center"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="barTitle">The numbers of Euclid's algorithm as bars, one under the other: the two numbers in crimson, then each remainder in grey-blue, shorter each time. When the remainder reaches 0, the last remainder that is not 0, the greatest common divisor, turns green.</title></svg>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Type two whole numbers, larger first, and run Euclid one division at a time. Each remainder becomes the divisor of the next line.</p>
+        <p class="small" style="margin:0">Keyboard: when the bars have focus, the right arrow key runs one division and the left arrow key takes one back.</p>
+        <form class="commit" id="eForm">
+          <label><span>First number, <span class="m">a</span></span><input id="eA" type="text" inputmode="numeric" autocomplete="off" value="26"></label>
+          <label><span>Second number, <span class="m">b</span></span><input id="eB" type="text" inputmode="numeric" autocomplete="off" value="10"></label>
+          <button class="btn" type="submit">Start with these</button>
+        </form>
+        <div class="row" role="group" aria-label="Run the algorithm">
+          <button class="btn primary" type="button" id="eNext">Next division</button>
+          <button class="btn" type="button" id="eRun">Run to the end</button>
+        </div>
+        <div class="row" role="group" aria-label="Choose two numbers">
+          <button class="tog" type="button" data-e="26,10" aria-pressed="true">26 and 10</button>
+          <button class="tog" type="button" data-e="1287,1001" aria-pressed="false">1,287 and 1,001</button>
+          <button class="tog" type="button" data-e="1000000,999999" aria-pressed="false">1,000,000 and 999,999</button>
+          <button class="tog" type="button" data-e="987654321,123456789" aria-pressed="false">987,654,321 and 123,456,789</button>
+        </div>
+        <dl class="ro">
+          <dt>Lines</dt><dd id="eLines"></dd>
+          <dt>Divisions</dt><dd id="eCount"></dd>
+          <dt>gcd</dt><dd id="eGcd"></dd>
+        </dl>
+        <p class="status" id="eStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds one function to the leaf's library, <a href="../sam.js">sam.js</a>: <code>gcd(a, b)</code> swaps the pair (<span class="m">a</span>, <span class="m">b</span>) for (<span class="m">b</span>, <code>mod(a, b)</code>) until the second number is 0, using <code>mod</code> from lesson 1.</p>
+<pre><code>gcd(26, 10)       // 2: the pairs run (26, 10), (10, 6), (6, 4), (4, 2), (2, 0)
+gcd(1287, 1001)   // 143
+gcd(3, 26)        // 1: coprime, so times 3 shuffles the alphabet dial
+26 / gcd(10, 26)  // 13: the marks that times 10 reaches on the alphabet dial
+new Set(timesMap(10, 26)).size   // 13 again, counted mark by mark</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>What is gcd(48, 18)?</p><div class="opts"><button class="opt" type="button">2: both numbers are even</button><button class="opt" type="button">12: the remainder of 48 ÷ 18</button><button class="opt" type="button" data-correct>6</button></div><p class="fb" hidden aria-live="polite">48 = 2 × 18 + 12, then 18 = 1 × 12 + 6, then 12 = 2 × 6 + 0. The last remainder that is not 0 is 6. 2 divides both, but it is not the greatest number that does. 12 is only the first remainder: it does not divide 18, so the algorithm goes on.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>gcd(12, 18) = 6. How many marks does times 12 reach on a dial of 18?</p><div class="opts"><button class="opt" type="button" data-correct>3: the marks 0, 12 and 6</button><button class="opt" type="button">6: the greatest common divisor</button><button class="opt" type="button">18: every mark</button></div><p class="fb" hidden aria-live="polite">Times 12 reaches 18 ÷ 6 = 3 marks, the multiples of 6: 12 × 1 = 12, 12 × 2 = 24, which lands on 6, and 12 × 3 = 36, which lands on 0. The greatest common divisor is the gap between the marks reached, not their number. Every mark is reached only when the greatest common divisor is 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: when two gears line up again, and fractions in lowest terms; why the algorithm must stop, and why even huge numbers need few divisions; and the places you can reach with jumps of two sizes. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">The least common multiple: gears, and fractions in lowest terms</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find when two gears line up again, and cut a fraction down to its lowest terms.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Two gears.</strong> A gear of 26 teeth turns a gear of 10 teeth. Mark one tooth of the large gear, and the slot it sits in on the small gear. After how many teeth does the marked tooth sit in the marked slot again? The count must be whole turns of both gears, so a multiple of 26 and of 10. The smallest such number is their <a href="../#term-least-common-multiple">least common multiple</a>, written lcm(26, 10). The multiples of 26 run 26, 52, 78, 104, 130, and 130 is the first that 10 divides. So the marks meet again after 130 teeth: 5 turns of the large gear and 13 turns of the small one.</p>
+    <p><strong>The greatest common divisor gives it at once.</strong> lcm(<span class="m">a</span>, <span class="m">b</span>) = <span class="m">a</span> × <span class="m">b</span> ÷ gcd(<span class="m">a</span>, <span class="m">b</span>). For 26 and 10: 260 ÷ 2 = 130, as the list found. The product 260 is always a common multiple, but not always the first: the shared divisor 2 is counted twice in it.</p>
+    <p><strong>Fractions in lowest terms.</strong> Dividing the top and the bottom of a fraction by their greatest common divisor leaves a fraction that cannot be cut down further: <span style="white-space:nowrap">26/10 = 13/5</span>, and <span style="white-space:nowrap">1,001/1,287 = 7/9</span>, because gcd(1,287, 1,001) = 143.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 5.3, choose gears of 24 and 16 teeth. How many turns does each gear make before the marks meet again?</summary>
+    <p>24 = 1 × 16 + 8 and 16 = 2 × 8 + 0, so gcd(24, 16) = 8 and lcm(24, 16) = 384 ÷ 8 = 48 teeth: 2 turns of the gear of 24 and 3 turns of the gear of 16.</p>
+  </details>
+  <div class="plate" id="plate-5-3">
+    <p class="plate-title"><b>Plate 5.3</b> · Two gears</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg id="gearSvg" viewBox="0 0 520 300" role="img" aria-labelledby="gearTitle" tabindex="0" style="width:100%;max-width:30rem;height:auto;aspect-ratio:52/30;display:block;align-self:center"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="gearTitle">Two gears that turn each other, one tooth at a time. One tooth of the left gear is crimson, and one slot of the right gear is marked grey-blue. They start together, where the gears meet.</title></svg>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose the teeth on each gear and turn them. The crimson tooth starts in the grey-blue slot. Count the teeth until it is back.</p>
+        <p class="small" style="margin:0">Keyboard: when the gears have focus, the right arrow key turns them one tooth on and the left arrow key one tooth back.</p>
+        <div class="ctl">
+          <label for="gA">Teeth on the left gear: <output id="gAOut"></output></label>
+          <input type="range" id="gA" min="6" max="40" step="1" value="26">
+        </div>
+        <div class="ctl">
+          <label for="gB">Teeth on the right gear: <output id="gBOut"></output></label>
+          <input type="range" id="gB" min="6" max="40" step="1" value="10">
+        </div>
+        <div class="row" role="group" aria-label="Turn the gears">
+          <button class="btn" type="button" id="gOne">Turn one tooth</button>
+          <button class="btn primary" type="button" id="gMeet">Turn until they meet</button>
+          <button class="btn" type="button" id="gZero">Start again</button>
+        </div>
+        <div class="row" role="group" aria-label="Choose two gears">
+          <button class="tog" type="button" data-g="26,10" aria-pressed="true">26 and 10</button>
+          <button class="tog" type="button" data-g="24,16" aria-pressed="false">24 and 16</button>
+          <button class="tog" type="button" data-g="13,5" aria-pressed="false">13 and 5</button>
+          <button class="tog" type="button" data-g="30,20" aria-pressed="false">30 and 20</button>
+        </div>
+        <dl class="ro">
+          <dt>Teeth</dt><dd id="gCount"></dd>
+          <dt>Left gear</dt><dd id="gTurnA"></dd>
+          <dt>Right gear</dt><dd id="gTurnB"></dd>
+        </dl>
+        <p class="status" id="gStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Gears of 12 and 18 teeth start with a marked tooth in a marked slot. After how many teeth are the marks together again?</p><div class="opts"><button class="opt" type="button">216: 12 × 18</button><button class="opt" type="button" data-correct>36</button><button class="opt" type="button">6: the greatest common divisor</button></div><p class="fb" hidden aria-live="polite">gcd(18, 12) = 6, since 18 = 1 × 12 + 6 and 12 = 2 × 6 + 0. So lcm(12, 18) = 216 ÷ 6 = 36 teeth: 3 turns of the gear of 12 and 2 turns of the gear of 18. 216 is a common multiple, but not the first one. 6 is not a whole turn of either gear.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Why Euclid's algorithm stops, and how fast</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See why the remainders must reach 0, and why even huge numbers need few divisions.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>A division is many subtractions at once.</strong> Euclid took the smaller number away again and again. For 1,000,000 and 3, that is 333,333 subtractions before 1 is left. One division does them all: 1,000,000 = 333,333 × 3 + 1. Then 3 = 3 × 1 + 0, so the greatest common divisor is 1.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The numbers halve every two divisions.</strong> Each remainder is smaller than the number before it. Better: it is less than half of the number two places before it. Take three numbers in a row, <span class="m">x</span>, <span class="m">y</span> and <span class="m">z</span>, where <span class="m">z</span> is the remainder of <span class="m">x</span> ÷ <span class="m">y</span>. If <span class="m">y</span> is at most half of <span class="m">x</span>, then <span class="m">z</span>, which is smaller than <span class="m">y</span>, is less than half of <span class="m">x</span>. If <span class="m">y</span> is more than half of <span class="m">x</span>, it fits into <span class="m">x</span> only once, and <span class="m">z</span> = <span class="m">x</span> − <span class="m">y</span> is less than half of <span class="m">x</span>. For 26 and 10, the run 26, 10, 6, 4, 2, 0 has 6 below half of 26, 4 below half of 10, and 2 below half of 6.</p>
+    </div></li>
+    <li><div>
+      <p><strong>So huge numbers need few divisions.</strong> If the smaller number is below 1,000, ten halvings bring the numbers below 1,000 ÷ 1,024, so to 0: at most 20 divisions. Each extra digit makes a number up to 10 times larger, and four halvings, 8 divisions, shrink it by 16, which is more than 10. So a digit costs at most 8 more divisions. Gabriel Lamé proved a sharper bound in 1844: never more than five divisions for each digit of the smaller number. For numbers of 300 digits, that is at most 1,500 divisions, which a computer does in a moment.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: in Plate 5.2, run 1,000,000 and 999,999. How many divisions?</summary>
+    <p>2. 1,000,000 = 1 × 999,999 + 1, and 999,999 = 999,999 × 1 + 0. The greatest common divisor is 1, so the two numbers are coprime. Any two whole numbers next to each other are coprime: a number that divides both divides their difference, 1.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>For 26 and 10 the numbers of Euclid's algorithm run 26, 10, 6, 4, 2, 0. Which is true of every such run?</p><div class="opts"><button class="opt" type="button">Each number is less than half of the number just before it</button><button class="opt" type="button" data-correct>Each number is less than half of the number two places before it</button><button class="opt" type="button">Each number is 2 less than the number before it</button></div><p class="fb" hidden aria-live="polite">Two divisions always at least halve the numbers, as this layer shows: 6 is less than half of 26, 4 less than half of 10, and 2 less than half of 6. One division need not: 4 is more than half of 6. Steps of 2 fail at once: from 26 to 10 the run drops by 16.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Jumps of two sizes: where can you land?</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Jump along the number line by 26s and 10s, and look for the smallest place you can land.</span><span class="mins">about 2 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Stand at 0 on the number line, and jump forwards or backwards by 26 or by 10, as often as you like. Every place you land is some 26s and some 10s, added and taken away.</p>
+    <p>The numbers of Euclid's ladder are such places. 6 = 26 − 2 × 10: two jumps of 10 back from 26. And 4 = 10 − 6 = 10 − (26 − 2 × 10) = 3 × 10 − 26. By Layer 1, 2 divides every jump, so every place you can land is even: no mix of 26s and 10s lands on an odd number.</p>
+    <p>The ladder has one more line: 2 = 6 − 4, and both 6 and 4 are already written with 26s and 10s. <a href="../extended-euclidean-algorithm/">Lesson 6 of this leaf, the extended Euclidean algorithm,</a> follows that thought to the end.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: with jumps of 15 and 6, what is the smallest place above 0 that you can land on?</summary>
+    <p>3, since 15 − 6 − 6 = 3. And 3 = gcd(15, 6) divides both jumps, so every place you can land is a multiple of 3, and nothing between 0 and 3 can be reached.</p>
+  </details>
+    </div>
+  </details>
+  <p class="oneline">The Euclidean algorithm swaps two numbers for the smaller one and the remainder, which have the same common divisors, until the remainder is 0; the last remainder that is not 0 is the greatest common divisor. Times <span class="m">a</span> shuffles a dial of <span class="m">n</span> exactly when gcd(<span class="m">a</span>, <span class="m">n</span>) = 1.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-5-1" data-level="seed" data-mode="number" data-answer="23">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Two numbers that hide their factors</h3></div>
+  <p class="needs">Needs: this lesson (Layer 2, the algorithm).</p>
+  <p>Find the greatest common divisor of 391 and 299.</p>
+  <form class="commit"><label><span>gcd(391, 299)</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Do not look for factors. Divide 391 by 299 and keep the remainder.</p></details><details class="hint"><summary>Hint 2</summary><p>391 = 1 × 299 + 92. Now divide 299 by 92.</p></details><details class="hint"><summary>Hint 3</summary><p>299 = 3 × 92 + 23. Does 23 divide 92?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>391 = 1 × 299 + 92, then 299 = 3 × 92 + 23, then 92 = 4 × 23 + 0. The last remainder that is not 0 is <strong>23</strong>.</p><p>Check by factors: 391 = 17 × 23 and 299 = 13 × 23. Finding those factors means trying the primes 2, 3, 5, 7, 11, 13 and 17 in turn; Euclid needed three divisions and no factor at all. Neither number is even, and neither ends in 0 or 5, so the small divisors a learner tries first give nothing.</p></details>
+</article>
+<article class="challenge" id="challenge-5-2" data-level="branch" data-mode="number" data-answer="52">
+  <div class="chead"><span class="chip branch">Branch</span><h3>The calendar round</h3></div>
+  <p class="needs">Needs: this lesson (Layer 2, the algorithm, and Layer 3, the least common multiple).</p>
+  <p>The Maya of Central America counted days in two cycles at once: a sacred count of 260 days and a year of 365 days. Each day had a name in both cycles, and the two names moved on together, one day at a time. After how many years of 365 days does the same pair of names come round again?</p>
+  <form class="commit"><label><span>Years of 365 days</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The two cycles are two gears, of 260 and 365 teeth, turning one tooth a day.</p></details><details class="hint"><summary>Hint 2</summary><p>Find gcd(365, 260) with Euclid's algorithm.</p></details><details class="hint"><summary>Hint 3</summary><p>The greatest common divisor is 5, so the pair comes round again after 260 × 365 ÷ 5 days. How many years of 365 days is that?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>365 = 1 × 260 + 105, 260 = 2 × 105 + 50, 105 = 2 × 50 + 5 and 50 = 10 × 5 + 0, so gcd(365, 260) = 5. The pair of names comes round again after lcm(260, 365) = 94,900 ÷ 5 = 18,980 days, which is 52 × 365: <strong>52</strong> years. Historians call this cycle the Calendar Round.</p><p>The reframe is to see two calendars as two gears: a day is one tooth, and a pair of names is a pair of teeth meeting. The round is 260 ÷ 5 = 52 years, and also 365 ÷ 5 = 73 sacred counts, since 18,980 = 73 × 260.</p></details>
+</article>
+<article class="challenge" id="challenge-5-3" data-level="canopy" data-mode="ordered" data-answer="89, 55">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>The slowest pair</h3></div>
+  <p class="needs">Needs: this lesson (Layer 4, how fast the algorithm is), and the trip counts of <a href="../../linear-algebra/linear-transformations/#challenge-7-3">the Canopy of lesson 7 of the Linear Algebra leaf, linear transformations</a>.</p>
+  <p>Take pairs of whole numbers <span class="m">a</span> and <span class="m">b</span> with 100 &gt; <span class="m">a</span> ≥ <span class="m">b</span> ≥ 1. Exactly one of these pairs makes Euclid's algorithm take more divisions than any other. Find it, and enter <span class="m">a</span>, then <span class="m">b</span>.</p>
+  <form class="commit"><label><span>The two numbers, a then b</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A division shrinks the numbers least when its quotient is 1, because then the remainder is as large as it can be.</p></details><details class="hint"><summary>Hint 2</summary><p>Build the slowest ladder from the bottom up. The last line must have a quotient of at least 2, so take 2 = 2 × 1 + 0. Give every line above it the quotient 1: each number is then the sum of the two below it.</p></details><details class="hint"><summary>Hint 3</summary><p>From 1 and 2 upwards: 3, 5, 8, 13, and so on. Stop before 100.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The pair is <strong>89 and 55</strong>, with 9 divisions: 89 = 1 × 55 + 34, 55 = 1 × 34 + 21, 34 = 1 × 21 + 13, 21 = 1 × 13 + 8, 13 = 1 × 8 + 5, 8 = 1 × 5 + 3, 5 = 1 × 3 + 2, 3 = 1 × 2 + 1 and 2 = 2 × 1 + 0. Checked by a search of every pair below 100: no other pair needs 9 divisions, and 11 pairs need 8.</p><p>The numbers 1, 2, 3, 5, 8, 13, 21, 34, 55 and 89 are the Fibonacci numbers, each the sum of the two before it: the same counts as the trips between the two towns in the Linear Algebra Canopy. Lamé's bound of 1844 comes from them: the smallest pair that needs a given number of divisions is always a pair of Fibonacci numbers in a row, and these grow by a factor of about 1.6 a step, so at most five steps fit into each digit. The invention is to run the algorithm backwards, choosing the worst quotient at every line.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 6, Euclid backwards</b></p>
+  <p>This lesson found the greatest common divisor by taking remainders, named coprime numbers, and gave lesson 4's rule its name: times <span class="m">a</span> shuffles a dial of <span class="m">n</span> exactly when gcd(<span class="m">a</span>, <span class="m">n</span>) = 1. <a href="../extended-euclidean-algorithm/">Lesson 6, the extended Euclidean algorithm</a>, reads the ladder backwards and writes the greatest common divisor with the two numbers themselves. That is the step that builds an undo for every shuffle, in <a href="../modular-inverse/">lesson 7, the modular inverse</a>. On the way to the Hill cipher in Linear Algebra, lessons 6 and 7 of this leaf come next.</p>
+  <p class="exit">gcd(26, 10) = 2. Can you write 2 using only 26s and 10s, added and taken away?</p>
+  <p><a href="../extended-euclidean-algorithm/">Go on to lesson 6, the extended Euclidean algorithm</a>, where jumps of 26 and 9 land on 1, and climbing back up Euclid's ladder finds the jumps.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>Lesson 4 split the multipliers of a dial into shuffles and merges, and proved that a shared divisor above 1 makes a merge. This lesson names that divisor, the greatest common divisor, and finds it by remainders, so that the rule can be stated exactly: times a shuffles a dial of n when gcd(a, n) = 1. The lesson proves that every mark times a reaches is a multiple of the gcd; the converse, that each multiple is reached, needs lesson 6, and the undo needs lesson 7. Lessons 5 to 7 lie on the route to the Hill cipher, whose key can be undone exactly when its determinant shuffles the alphabet dial.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 5.1 lets the learner cut squares from a rectangle before the words greatest common divisor or Euclidean algorithm appear. Cutting past the two squares of 10 waits for the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks the size of the last squares of a 26 by 10 rectangle. Layer 1 asks the last squares of 13 by 5; Layer 2 asks how many divisions 1,287 and 1,001 take; Layer 3 asks the turns of gears of 24 and 16; Layer 4 asks the divisions for 1,000,000 and 999,999; Layer 5 asks the smallest landing place for jumps of 15 and 6.</li>
+      <li><strong>Misconception first.</strong> "To find the greatest common divisor you must factorise both numbers" is cleared in Layer 1: Euclid needs only remainders, and factorising large numbers is believed to be hard, which some ciphers rely on. A pair, laying rods along each other against taking remainders, shows the same process; it breaks at the end, because lengths such as the side and the diagonal of a square never finish, while whole remainders must reach 0.</li>
+      <li><strong>Principle.</strong> A number divides a and b exactly when it divides b and the remainder of a ÷ b, so the pairs share every common divisor; each cut keeps the gcd.</li>
+      <li><strong>Statement.</strong> gcd(a, b) = gcd(b, a mod b) and gcd(a, 0) = a; the ladder for 26 and 10, matched line by line to the squares of Plate 5.1; coprime; lesson 4's rule restated with the gcd, and the count n ÷ gcd(a, n) of marks reached, with lesson 3's walks. sam.js gains <code>gcd</code>, which calls <code>mod</code>.</li>
+      <li><strong>Application.</strong> The least common multiple by gears, lcm(a, b) = a × b ÷ gcd(a, b), checked against the list of multiples; fractions in lowest terms.</li>
+      <li><strong>Specifics.</strong> Division as repeated subtraction (Euclid subtracted); the remainders at least halve every two divisions, proved in two cases; hence at most eight divisions per digit, and Lamé's sharper bound of five per digit of the smaller number (1844). The Fibonacci pairs are kept for the Canopy, so that the layer does not give it away.</li>
+      <li><strong>Exploration.</strong> Jumps of 26 and 10 land only on even places, and the ladder writes 6 and 4 with 26s and 10s: a seed for Bézout's identity in lesson 6.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the quotient, or a divisor of one number, carries the common divisors (only the remainder does). Q2: the shorter side, or 1, is always the last square. Q3: any common divisor is the greatest, or the algorithm stops at the first remainder. Q4: the gcd is the number of marks reached, rather than the gap between them. Q5: the product is the least common multiple. Q6: one division halves the numbers.</li>
+      <li><strong>Challenges.</strong> Seed 5.1 is hard because the numbers hide their factors (17 × 23 and 13 × 23), so a learner who tries to factorise is slowed, while Euclid takes three divisions. Branch 5.2 is hard because it needs a reframe: two calendars as two gears, and then the least common multiple of numbers too large to list multiples of by hand. Canopy 5.3 is hard because it needs invention and crosses leaves: the learner must build the slowest ladder from the bottom up, and meets the Fibonacci numbers of the Linear Algebra Canopy, the pairs behind Lamé's bound.</li>
+      <li><strong>Plate purposes.</strong> Plate 5.1: the algorithm as geometry, each cut a subtraction, each size of square a line of the ladder, and the last square the greatest common divisor. Plate 5.2: the ladder of divisions on any two numbers, with the shrinking numbers drawn as bars, so that the halving of Layer 4 can be seen. Plate 5.3: the least common multiple as the first time two gears return to their start together.</li>
+      <li><strong>Sources.</strong> Euclid's Elements, Book VII, propositions 1 and 2 (the algorithm by repeated subtraction), and Book X, proposition 2 (the test for lengths with no common measure), read in D. E. Joyce's edition at Clark University. Lamé's bound of 1844, as stated in the standard references on the Euclidean algorithm. The Calendar Round of 52 years, from the Smithsonian National Museum of the American Indian's pages on the Maya calendar.</li>
+      <li><strong>Choices recorded.</strong> The rectangle and the two numbers are crimson, remainders grey-blue, and the greatest common divisor green, as a special mark; the dial's slate draws the gear bodies. Every number on the page was computed by script, and the claim that only 89 and 55 need 9 divisions below 100 was checked by a search of every pair.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 5.1 to 5.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (mod, gcd); helpers from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function polar(cx, cy, r, t){ var w = t * 2 * Math.PI; return [cx + r * Math.sin(w), cy - r * Math.cos(w)]; }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+function big(x){ return Number(x).toLocaleString('en-GB'); }
+function whole(s){ s = String(s).replace(/[\s,]/g, ''); return /^\d+$/.test(s) ? Number(s) : NaN; }
+/* Euclid's ladder: one line [a, q, b, r] per division, a = q b + r */
+function ladderOf(a, b){
+  var out = [];
+  while (b !== 0){ var r = mod(a, b); out.push([a, (a - r) / b, b, r]); a = b; b = r; }
+  return out;
+}
+function lineText(L){ return big(L[0]) + ' = ' + big(L[1]) + ' × ' + big(L[2]) + ' + ' + big(L[3]); }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var still = !!P.reduceMotion;
+
+/* ========== Plate 5.1: cut squares from a rectangle ========== */
+(function(){
+  var svg = $('rectSvg'), layer = $('rectLayer'), st = $('rectStatus'), rb = all('#plate-5-1 [data-r]');
+  var W = 26, H = 10, cuts = 0, list = [], lines = [], predicted = false;
+  function plan(){
+    list = []; var x = 0, y = 0, w = W, h = H;
+    while (w > 0 && h > 0){
+      if (w >= h){ list.push([x, y, h]); x += h; w -= h; }
+      else { list.push([x, y, w]); y += w; h -= w; }
+    }
+    lines = ladderOf(Math.max(W, H), Math.min(W, H));
+  }
+  function left(k){
+    var x = 0, y = 0, w = W, h = H;
+    for (var i = 0; i < k; i++){ if (w >= h){ x += h; w -= h; } else { y += w; h -= w; } }
+    return [x, y, w, h];
+  }
+  function draw(){
+    clear(layer);
+    var s = Math.min(500 / W, 200 / H), x0 = (560 - W * s) / 2, y0 = 30 + (200 - H * s) / 2;
+    var done = cuts === list.length, g = gcd(W, H);
+    mk('rect', { x: x0, y: y0, width: W * s, height: H * s, style: 'fill:none;stroke:var(--ink);stroke-width:1' }, layer);
+    var rest = left(cuts);
+    if (!done) mk('rect', { x: x0 + rest[0] * s, y: y0 + rest[1] * s, width: rest[2] * s, height: rest[3] * s, style: 'fill:var(--surface);stroke:var(--v);stroke-width:3' }, layer);
+    for (var i = 0; i < cuts; i++){
+      var q = list[i], last = done && q[2] === g, newest = i === cuts - 1 && !done;
+      mk('rect', { x: x0 + q[0] * s, y: y0 + q[1] * s, width: q[2] * s, height: q[2] * s, style: last ? 'fill:var(--eig-soft);stroke:var(--eig);stroke-width:2.5' : 'fill:var(--res-soft);stroke:' + (newest ? 'var(--av);stroke-width:3.5' : 'var(--res);stroke-width:1.5') }, layer);
+      if (q[2] * s >= 26) mk('text', { x: x0 + (q[0] + q[2] / 2) * s, y: y0 + (q[1] + q[2] / 2) * s, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + Math.min(22, q[2] * s * 0.45).toFixed(1) + 'px;fill:' + (last ? 'var(--eig)' : 'var(--ink)') }, layer).textContent = String(q[2]);
+    }
+    mk('text', { x: 280, y: 18, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:22px;fill:var(--ink)' }, layer).textContent = String(W);
+    mk('text', { x: x0 - 16, y: y0 + H * s / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:22px;fill:var(--ink)' }, layer).textContent = String(H);
+  }
+  function report(){
+    var groups = [], k = 0;
+    lines.forEach(function(L){ var n = Math.min(L[1], Math.max(0, cuts - k)); if (n > 0) groups.push(n + ' of side ' + L[2]); k += L[1]; });
+    $('rSq').textContent = groups.length ? groups.join(', ') : 'nothing yet';
+    var rest = left(cuts);
+    $('rLeft').textContent = cuts === list.length ? 'nothing' : 'a ' + rest[2] + ' by ' + rest[3] + ' rectangle';
+    var shown = [], k2 = 0;
+    lines.forEach(function(L){ k2 += L[1]; if (cuts >= k2) shown.push(lineText(L)); });
+    var box = $('rLad'); clear(box);
+    shown.forEach(function(s){ var d = document.createElement('div'); d.textContent = s; d.style.whiteSpace = 'nowrap'; box.appendChild(d); });
+    if (!shown.length) box.textContent = 'none finished yet';
+    press(rb, function(b){ var v = b.getAttribute('data-r').split(','); return +v[0] === W && +v[1] === H; });
+    if (cuts === list.length){ st.className = 'status on'; st.textContent = 'Done. The last squares are ' + gcd(W, H) + ' by ' + gcd(W, H) + ', and they tile the whole ' + W + ' by ' + H + ' rectangle.'; }
+    else { st.className = 'status'; st.textContent = 'The largest square that fits next has side ' + Math.min(rest[2], rest[3]) + '.'; }
+    draw();
+  }
+  function gated(){ return W === 26 && H === 10 && cuts >= 2 && !predicted; }
+  function cut(){
+    if (cuts >= list.length) return;
+    if (gated()){ st.className = 'status off'; st.textContent = 'Answer the prediction above first, then go on cutting.'; return; }
+    cuts++; report();
+  }
+  function setWH(w, h){ W = Math.max(w, h); H = Math.min(w, h); cuts = 0; $('rW').value = W; $('rH').value = H; plan(); report(); }
+  $('cutOne').addEventListener('click', cut);
+  $('cutAll').addEventListener('click', function(){ while (cuts < list.length && !gated()) cuts++; report(); if (gated()) cut(); });
+  $('cutBack').addEventListener('click', function(){ if (cuts > 0){ cuts--; report(); } });
+  rb.forEach(function(b){ b.addEventListener('click', function(){ var v = b.getAttribute('data-r').split(','); setWH(+v[0], +v[1]); }); });
+  $('rectForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var w = whole($('rW').value), h = whole($('rH').value);
+    if (!(w >= 1 && w <= 60 && h >= 1 && h <= 60)){ st.className = 'status off'; st.textContent = 'Use whole numbers from 1 to 60 for both sides.'; return; }
+    setWH(w, h);
+  });
+  svg.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ e.preventDefault(); cut(); }
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); if (cuts > 0){ cuts--; report(); } }
+  });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; }); });
+  setWH(26, 10);
+})();
+
+/* ========== Plate 5.2: run Euclid ========== */
+(function(){
+  var svg = $('barSvg'), st = $('eStatus'), eb = all('#plate-5-2 [data-e]'), layer = mk('g', {}, svg);
+  var A = 26, B = 10, lines = [], step = 0;
+  function draw(){
+    clear(layer);
+    var nums = [A, B];
+    for (var i = 0; i < step; i++) nums.push(lines[i][3]);
+    var done = step === lines.length, n = nums.length, gap = Math.min(40, 248 / n), h = Math.max(4, gap * 0.62), top = (260 - n * gap) / 2;
+    nums.forEach(function(v, i){
+      var y = top + i * gap, w = Math.max(v > 0 ? 2 : 0, 250 * v / A);
+      var isG = done && i === n - 2, col = isG ? 'var(--eig)' : i < 2 ? 'var(--v)' : 'var(--av)';
+      if (w > 0) mk('rect', { x: 8, y: y, width: w, height: h, rx: 2, style: 'fill:' + col }, layer);
+      mk('text', { x: 14 + w, y: y + h / 2, 'dominant-baseline': 'central', style: FONT + ';font-size:' + Math.min(17, Math.max(10, gap * 0.6)).toFixed(1) + 'px;fill:' + (isG ? 'var(--eig)' : 'var(--ink)') + ';font-weight:' + (isG ? 700 : 400) }, layer).textContent = big(v);
+    });
+  }
+  function report(){
+    var box = $('eLines'); clear(box);
+    for (var i = 0; i < step; i++){ var d = document.createElement('div'); d.textContent = lineText(lines[i]); box.appendChild(d); }
+    if (!step) box.textContent = 'none yet';
+    $('eCount').textContent = step + ' of ' + lines.length;
+    var done = step === lines.length;
+    $('eGcd').textContent = done ? big(gcd(A, B)) + (gcd(A, B) === 1 ? ': the two numbers are coprime' : '') : 'not found yet';
+    press(eb, function(x){ var v = x.getAttribute('data-e').split(','); return +v[0] === A && +v[1] === B; });
+    if (done){ st.className = 'status on'; st.textContent = 'The remainder is 0. The last remainder that is not 0, ' + big(gcd(A, B)) + ', is the greatest common divisor.'; }
+    else { st.className = 'status'; st.textContent = 'Next: divide ' + big(step ? lines[step - 1][2] : A) + ' by ' + big(step ? lines[step - 1][3] : B) + '.'; }
+    draw();
+  }
+  function setAB(a, b, note){
+    A = Math.max(a, b); B = Math.min(a, b); lines = ladderOf(A, B); step = 0;
+    $('eA').value = A; $('eB').value = B; report();
+    if (note){ st.className = 'status'; st.textContent = note; }
+  }
+  $('eForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var a = whole($('eA').value), b = whole($('eB').value);
+    if (!(a >= 1 && b >= 1 && a <= 1e12 && b <= 1e12)){ st.className = 'status off'; st.textContent = 'Use two whole numbers from 1 to 1,000,000,000,000.'; return; }
+    setAB(a, b, b > a ? 'The larger number is put first.' : '');
+  });
+  $('eNext').addEventListener('click', function(){ if (step < lines.length){ step++; report(); } });
+  $('eRun').addEventListener('click', function(){ step = lines.length; report(); });
+  eb.forEach(function(x){ x.addEventListener('click', function(){ var v = x.getAttribute('data-e').split(','); setAB(+v[0], +v[1]); }); });
+  svg.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ e.preventDefault(); if (step < lines.length){ step++; report(); } }
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); if (step > 0){ step--; report(); } }
+  });
+  setAB(26, 10);
+})();
+
+/* ========== Plate 5.3: two gears ========== */
+(function(){
+  var svg = $('gearSvg'), st = $('gStatus'), gb = all('#plate-5-3 [data-g]'), layer = mk('g', {}, svg);
+  var TA = 26, TB = 10, s = 0, shown = 0, timer = 0;
+  function gearPath(cx, cy, r, m, t, off){
+    var p = 1 / t, d = '', ro = r + 0.9 * m, ri = r - 1.05 * m;
+    for (var i = 0; i < t; i++){
+      var c = off + i * p, pts = [[ri, c - 0.5 * p], [ri, c - 0.3 * p], [ro, c - 0.14 * p], [ro, c + 0.14 * p], [ri, c + 0.3 * p]];
+      pts.forEach(function(q, j){ var xy = polar(cx, cy, q[0], q[1]); d += (i === 0 && j === 0 ? 'M' : 'L') + xy[0].toFixed(1) + ' ' + xy[1].toFixed(1); });
+    }
+    return d + 'Z';
+  }
+  function draw(){
+    clear(layer);
+    var m = Math.min(500 / (TA + TB + 4), 270 / (Math.max(TA, TB) + 2.4), 12);
+    var rA = m * TA / 2, rB = m * TB / 2, xA = 260 - rB, xB = 260 + rA, cy = 150;
+    /* left gear turns clockwise: tooth i sits at a quarter turn, the meeting point, after i teeth */
+    var offA = 0.25 + shown / TA, offB = 0.75 - shown / TB;
+    mk('path', { d: gearPath(xA, cy, rA, m, TA, offA), style: 'fill:var(--surface);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round' }, layer);
+    mk('path', { d: gearPath(xB, cy, rB, m, TB, offB + 0.5 / TB), style: 'fill:var(--surface);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round' }, layer);
+    var tipA = polar(xA, cy, rA + 0.35 * m, offA), slotB = polar(xB, cy, rB - 0.6 * m, offB);
+    mk('line', { x1: xA, y1: cy, x2: tipA[0], y2: tipA[1], style: 'stroke:var(--v);stroke-width:' + Math.max(2, m * 0.35).toFixed(1) + ';stroke-linecap:round' }, layer);
+    mk('circle', { cx: tipA[0], cy: tipA[1], r: Math.max(3, m * 0.45), style: 'fill:var(--v)' }, layer);
+    mk('line', { x1: xB, y1: cy, x2: slotB[0], y2: slotB[1], style: 'stroke:var(--av);stroke-width:' + Math.max(2, m * 0.35).toFixed(1) + ';stroke-linecap:round' }, layer);
+    mk('circle', { cx: slotB[0], cy: slotB[1], r: Math.max(3, m * 0.45), style: 'fill:var(--av)' }, layer);
+    mk('circle', { cx: xA, cy: cy, r: Math.max(4, m * 0.6), style: 'fill:var(--res)' }, layer);
+    mk('circle', { cx: xB, cy: cy, r: Math.max(4, m * 0.6), style: 'fill:var(--res)' }, layer);
+    mk('text', { x: xA, y: Math.min(292, cy + rA + 1.6 * m + 6), 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:17px;fill:var(--ink)' }, layer).textContent = TA + ' teeth';
+    mk('text', { x: xB, y: Math.min(292, cy + rB + 1.6 * m + 6), 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:17px;fill:var(--ink)' }, layer).textContent = TB + ' teeth';
+  }
+  function turns(k, t){ var q = Math.floor(k / t), r = k - q * t, tt = r + (r === 1 ? ' tooth' : ' teeth'); return q === 0 ? tt : q + (q === 1 ? ' turn' : ' turns') + (r ? ' and ' + tt : ''); }
+  function report(){
+    var L = TA * TB / gcd(TA, TB);
+    $('gAOut').textContent = String(TA); $('gBOut').textContent = String(TB);
+    $('gCount').textContent = String(s);
+    $('gTurnA').textContent = turns(s, TA);
+    $('gTurnB').textContent = turns(s, TB);
+    press(gb, function(x){ var v = x.getAttribute('data-g').split(','); return +v[0] === TA && +v[1] === TB; });
+    if (s > 0 && s % L === 0){ st.className = 'status on'; st.textContent = 'Together again after ' + s + ' teeth: ' + turns(s, TA) + ' of the left gear and ' + turns(s, TB) + ' of the right. gcd(' + TA + ', ' + TB + ') = ' + gcd(TA, TB) + ', and ' + TA + ' × ' + TB + ' ÷ ' + gcd(TA, TB) + ' = ' + L + '.'; }
+    else { st.className = 'status'; st.textContent = s ? 'The crimson tooth is in slot ' + mod(s, TB) + ' of the right gear, not in the grey-blue slot.' : 'The crimson tooth sits in the grey-blue slot. Turn the gears.'; }
+  }
+  function animateTo(target){
+    clearTimeout(timer);
+    if (still){ shown = s = target; report(); draw(); return; }
+    var from = shown, steps = Math.abs(target - from), dur = Math.min(7000, Math.max(250, steps * 90)), t0 = performance.now();
+    s = target; report();
+    (function go(){
+      var f = Math.min(1, (performance.now() - t0) / dur);
+      shown = from + (target - from) * f; draw();
+      if (f < 1) timer = setTimeout(go, 16);
+    })();
+  }
+  function setT(a, b){ clearTimeout(timer); TA = a; TB = b; s = shown = 0; $('gA').value = a; $('gB').value = b; report(); draw(); }
+  $('gA').addEventListener('input', function(){ setT(+$('gA').value, TB); });
+  $('gB').addEventListener('input', function(){ setT(TA, +$('gB').value); });
+  $('gOne').addEventListener('click', function(){ animateTo(s + 1); });
+  $('gMeet').addEventListener('click', function(){ var L = TA * TB / gcd(TA, TB); animateTo((Math.floor(s / L) + 1) * L); });
+  $('gZero').addEventListener('click', function(){ setT(TA, TB); });
+  gb.forEach(function(x){ x.addEventListener('click', function(){ var v = x.getAttribute('data-g').split(','); setT(+v[0], +v[1]); }); });
+  svg.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ e.preventDefault(); animateTo(s + 1); }
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); if (s > 0) animateTo(s - 1); }
+  });
+  P.watch(svg, draw); setT(26, 10);
+})();
+});
+</script>
+</body>
+</html>

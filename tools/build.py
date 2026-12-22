@@ -429,8 +429,11 @@ def glossary(leaf):
     terms = leaf.get("glossary", [])
     if not terms:
         return '<p class="small">Every new word from this leaf appears here, with one sentence and the lesson that introduces it.</p>'
+    def where(t):
+        """The lesson that introduces a term, or "fruit" for a term that a fruit teaches (its "fruit" field)."""
+        return "fruit" if t.get("fruit") else f'lesson {t["page"]:02d}'
     return '<dl class="glossary">' + "".join(
-        f'<dt id="term-{term_slug(t["term"])}">{esc(t["term"])} <span class="small mono">lesson {t["page"]:02d}</span></dt><dd>{t["def"]}</dd>'
+        f'<dt id="term-{term_slug(t["term"])}">{esc(t["term"])} <span class="small mono">{where(t)}</span></dt><dd>{t["def"]}</dd>'
         for t in terms) + "</dl>"
 
 def use_in_course(leaf):
