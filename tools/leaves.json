@@ -1384,7 +1384,7 @@
      "title": "Inverses on the dial",
      "standard_term": "modular inverse",
      "slug": "modular-inverse",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>modular inverse</b> of a is the mark that undoes multiplication by a on the dial.",
      "demos": [
       {
@@ -1405,7 +1405,20 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "division on the dial, for the Hill cipher"
+     "forward": "division on the dial, for the Hill cipher",
+     "seo_title": "Modular inverse: dividing on a dial, visually",
+     "description": "The modular inverse of a is the mark that undoes multiplication by a on the dial. Unscramble the alphabet, predict, then see why.",
+     "idea": "The modular inverse of a is the mark that undoes multiplication by a on the dial.",
+     "prerequisites": [
+      4,
+      6
+     ],
+     "teaches": [
+      "modular inverse",
+      "affine cipher"
+     ],
+     "card": "#unSvg",
+     "published": "2026-12-22"
     },
     {
      "number": 8,
@@ -1754,6 +1767,16 @@
      "term": "Bézout's identity",
      "page": 6,
      "def": "For whole numbers <i>a</i> and <i>b</i>, not both 0, there are whole numbers <i>x</i> and <i>y</i>, some of them negative, with <i>xa</i> + <i>yb</i> = gcd(<i>a</i>, <i>b</i>). So jumps of <i>a</i> and <i>b</i>, forwards and back, reach exactly the multiples of gcd(<i>a</i>, <i>b</i>)."
+    },
+    {
+     "term": "modular inverse",
+     "page": 7,
+     "def": "The mark <i>b</i> with <i>ab</i> ≡ 1 (mod <i>n</i>), written <i>a</i>⁻¹, so that times <i>b</i> undoes times <i>a</i> on a dial of <i>n</i>. It exists exactly when gcd(<i>a</i>, <i>n</i>) = 1: on the alphabet dial the inverse of 3 is 9. Also called the modular multiplicative inverse."
+    },
+    {
+     "term": "affine cipher",
+     "page": 7,
+     "def": "A cipher that multiplies the number of every letter by a key and then shifts it, <i>x</i> → <i>ax</i> + <i>b</i> on the alphabet dial. It is undone by <i>y</i> → <i>a</i>⁻¹(<i>y</i> − <i>b</i>), so <i>a</i> must have an inverse, and there are 12 × 26 = 312 keys."
     }
    ]
   },

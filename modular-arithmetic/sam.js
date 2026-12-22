@@ -76,3 +76,13 @@ function egcd(a, b){
   }
   return [r0, a < 0 ? 0 - x0 : x0, b < 0 ? 0 - y0 : y0];
 }
+
+// page 07: modInverse. The modular inverse of a on a dial of n: the mark b, from 0 to n - 1,
+// with a b landing on 1, so that times b undoes times a. It exists exactly when gcd(a, n) = 1:
+// then egcd gives x a + y n = 1, and y n is whole turns, so x a lands on 1 and b is mod(x, n).
+// Otherwise times a merges, nothing undoes it, and modInverse returns null.
+// modInverse(3, 26) is 9, since 3 × 9 = 27 lands on 1; modInverse(2, 26) is null.
+function modInverse(a, n){
+  var r = egcd(mod(a, n), n);
+  return r[0] === 1 ? mod(r[1], n) : null;
+}

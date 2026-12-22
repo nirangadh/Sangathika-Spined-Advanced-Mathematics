@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="modular-arithmetic">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Modular inverse: dividing on a dial, visually | Sangathika</title>
+<meta name="description" content="The modular inverse of a is the mark that undoes multiplication by a on the dial. Unscramble the alphabet, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/modular-arithmetic/modular-inverse/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Modular inverse: dividing on a dial, visually">
+<meta property="og:description" content="The modular inverse of a is the mark that undoes multiplication by a on the dial. Unscramble the alphabet, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/modular-arithmetic/modular-inverse/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/modular-arithmetic-modular-inverse.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Inverses on the dial: modular inverse lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Inverses on the dial: modular inverse","description":"The modular inverse of a is the mark that undoes multiplication by a on the dial. Unscramble the alphabet, predict, then see why.","url":"https://www.sangathika.com/modular-arithmetic/modular-inverse/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"modular inverse","url":"https://www.sangathika.com/modular-arithmetic/#term-modular-inverse"},{"@type":"DefinedTerm","name":"affine cipher","url":"https://www.sangathika.com/modular-arithmetic/#term-affine-cipher"}],"isPartOf":{"@type":"Course","name":"Modular arithmetic","url":"https://www.sangathika.com/modular-arithmetic/"},"position":7,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-22","dateModified":"2026-12-22","image":"https://www.sangathika.com/assets/cards/modular-arithmetic-modular-inverse.png","competencyRequired":[{"@type":"DefinedTerm","name":"modular multiplication"},{"@type":"DefinedTerm","name":"extended Euclidean algorithm"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Modular arithmetic","item":"https://www.sangathika.com/modular-arithmetic/"},{"@type":"ListItem","position":3,"name":"Inverses on the dial: modular inverse","item":"https://www.sangathika.com/modular-arithmetic/modular-inverse/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Modular arithmetic</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Modular arithmetic · lesson 7</p>
+    <h1>Inverses on the dial: the modular inverse</h1>
+    <p class="idea">The <strong>modular inverse</strong> of <span class="m">a</span> is the mark that undoes multiplication by <span class="m">a</span> on the dial.</p>
+    <p class="lede">Can times 3 be undone on the alphabet dial, where there are no fractions? The wheel multiplies every letter by the key 3, so HELLO WORLD becomes VMHHQ OQZHJ. Then it multiplies the secret by a second number, the undo, and shows what comes back. Try a few undos, then predict. Such an undo exists exactly when gcd(<span class="m">a</span>, <span class="m">n</span>) = 1.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Every letter of a message was multiplied by 3 on the alphabet dial, A = 0 to Z = 25. Which multiplier brings every letter back?</p><div class="opts"><button class="opt" type="button">1/3, a third of every number</button><button class="opt" type="button">23, because 3 + 23 = 26</button><button class="opt" type="button" data-correct>9</button><button class="opt" type="button">3 again</button></div><p class="fb" hidden aria-live="polite">9. Times 3 and then times 9 is times 27, and 27 lands on 1, so every letter is multiplied by 1 and comes back where it was. 1/3 is not a mark, so it cannot be a multiplier on the dial. 23 undoes adding 3, not multiplying: 3 × 23 = 69 lands on 17. Times 3 again is times 9 in all, which scrambles further. Now press Try every undo.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../modular-multiplication/">lesson 4, multiplying on the dial: modular multiplication</a>, where times <span class="m">a</span> either shuffles the marks or merges them; and <a href="../extended-euclidean-algorithm/">lesson 6, Euclid backwards: the extended Euclidean algorithm</a>, where <span class="m">xa</span> + <span class="m">yb</span> = gcd(<span class="m">a</span>, <span class="m">b</span>).</p>
+    <p class="onramp"><b>New here?</b> This lesson uses five house words. A <a href="../#term-dial">dial</a> is a circle with <span class="m">n</span> marks round its rim, numbered 0 to <span class="m">n</span> − 1 clockwise from the top. A <a href="../#term-mark">mark</a> is one of those places. To <a href="../#term-wrap">wrap</a> is to go on past the last mark to 0. Times <span class="m">a</span> is a <a href="../#term-shuffle">shuffle</a> when it sends different marks to different marks, and a <a href="../#term-merge">merge</a> when it sends two marks to one. The alphabet is a dial of 26, with A = 0 to Z = 25.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-7-1">
+    <p class="plate-title"><b>Plate 7.1</b> · Unscramble the alphabet</p>
+    <svg id="unSvg" viewBox="0 0 530 530" role="img" aria-labelledby="unTitle" tabindex="0" style="width:100%;max-width:30rem;height:auto;aspect-ratio:1/1;align-self:center;display:block">
+      <metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata>
+      <title id="unTitle">A wheel for undoing: an outer ring of the letters A to Z, and an inner ring that shows, under each letter, the letter that comes back after multiplying by the key 3 and then by a second multiplier, the undo, on the alphabet dial. With the undo 1 the inner ring shows the secret: D under B, G under C. The letter B is ringed crimson and the letter under it grey-blue, and the two multipliers are written in the centre.</title>
+      <circle cx="265" cy="265" r="252" style="fill:var(--bark-tint, var(--surface));stroke:var(--ink);stroke-width:3"/>
+      <path d="M289.5 63.5L295.4 14.8M337.0 75.2L354.4 29.4M380.3 97.9L408.2 57.6M416.9 130.4L453.6 97.9M444.7 170.7L488.1 147.9M462.1 216.4L509.7 204.7M468.0 265.0L517.0 265.0M462.1 313.6L509.7 325.3M444.7 359.3L488.1 382.1M416.9 399.6L453.6 432.1M380.3 432.1L408.2 472.4M337.0 454.8L354.4 500.6M289.5 466.5L295.4 515.2M240.5 466.5L234.6 515.2M193.0 454.8L175.6 500.6M149.7 432.1L121.8 472.4M113.1 399.6L76.4 432.1M85.3 359.3L41.9 382.1M67.9 313.6L20.3 325.3M62.0 265.0L13.0 265.0M67.9 216.4L20.3 204.7M85.3 170.7L41.9 147.9M113.1 130.4L76.4 97.9M149.7 97.9L121.8 57.6M193.0 75.2L175.6 29.4M240.5 63.5L234.6 14.8" style="stroke:var(--rule);stroke-width:1.5"/>
+      <text class="wout" x="265.0" y="38.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">A</text>
+      <text class="wout" x="319.3" y="44.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">B</text>
+      <text class="wout" x="370.5" y="64.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">C</text>
+      <text class="wout" x="415.5" y="95.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">D</text>
+      <text class="wout" x="451.8" y="136.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">E</text>
+      <text class="wout" x="477.2" y="184.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">F</text>
+      <text class="wout" x="490.3" y="237.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">G</text>
+      <text class="wout" x="490.3" y="292.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">H</text>
+      <text class="wout" x="477.2" y="345.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">I</text>
+      <text class="wout" x="451.8" y="394.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">J</text>
+      <text class="wout" x="415.5" y="434.9" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">K</text>
+      <text class="wout" x="370.5" y="466.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">L</text>
+      <text class="wout" x="319.3" y="485.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">M</text>
+      <text class="wout" x="265.0" y="492.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">N</text>
+      <text class="wout" x="210.7" y="485.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">O</text>
+      <text class="wout" x="159.5" y="466.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">P</text>
+      <text class="wout" x="114.5" y="434.9" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">Q</text>
+      <text class="wout" x="78.2" y="394.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">R</text>
+      <text class="wout" x="52.8" y="345.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">S</text>
+      <text class="wout" x="39.7" y="292.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">T</text>
+      <text class="wout" x="39.7" y="237.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">U</text>
+      <text class="wout" x="52.8" y="184.5" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">V</text>
+      <text class="wout" x="78.2" y="136.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">W</text>
+      <text class="wout" x="114.5" y="95.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">X</text>
+      <text class="wout" x="159.5" y="64.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">Y</text>
+      <text class="wout" x="210.7" y="44.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:27px;fill:var(--ink)">Z</text>
+      <circle cx="265" cy="265" r="200" style="fill:var(--paper);stroke:var(--ink);stroke-width:2.5"/>
+      <path d="M283.1 116.1L289.1 66.5M318.2 124.7L335.9 78.0M350.2 141.6L378.6 100.4M377.3 165.5L414.7 132.4M397.8 195.3L442.1 172.1M410.6 229.1L459.2 217.1M415.0 265.0L465.0 265.0M410.6 300.9L459.2 312.9M397.8 334.7L442.1 357.9M377.3 364.5L414.7 397.6M350.2 388.4L378.6 429.6M318.2 405.3L335.9 452.0M283.1 413.9L289.1 463.5M246.9 413.9L240.9 463.5M211.8 405.3L194.1 452.0M179.8 388.4L151.4 429.6M152.7 364.5L115.3 397.6M132.2 334.7L87.9 357.9M119.4 300.9L70.8 312.9M115.0 265.0L65.0 265.0M119.4 229.1L70.8 217.1M132.2 195.3L87.9 172.1M152.7 165.5L115.3 132.4M179.8 141.6L151.4 100.4M211.8 124.7L194.1 78.0M246.9 116.1L240.9 66.5" style="stroke:var(--rule);stroke-width:1.5"/>
+      <circle cx="265" cy="265" r="150" style="fill:none;stroke:var(--res);stroke-width:2"/>
+      <text class="win" x="265.0" y="89.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">A</text>
+      <text class="win" x="307.1" y="94.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">D</text>
+      <text class="win" x="346.8" y="109.2" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">G</text>
+      <text class="win" x="381.7" y="133.3" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">J</text>
+      <text class="win" x="409.8" y="165.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">M</text>
+      <text class="win" x="429.6" y="202.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">P</text>
+      <text class="win" x="439.7" y="243.8" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">S</text>
+      <text class="win" x="439.7" y="286.2" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">V</text>
+      <text class="win" x="429.6" y="327.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">Y</text>
+      <text class="win" x="409.8" y="365.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">B</text>
+      <text class="win" x="381.7" y="396.7" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">E</text>
+      <text class="win" x="346.8" y="420.8" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">H</text>
+      <text class="win" x="307.1" y="435.9" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">K</text>
+      <text class="win" x="265.0" y="441.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">N</text>
+      <text class="win" x="222.9" y="435.9" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">Q</text>
+      <text class="win" x="183.2" y="420.8" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">T</text>
+      <text class="win" x="148.3" y="396.7" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">W</text>
+      <text class="win" x="120.2" y="365.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">Z</text>
+      <text class="win" x="100.4" y="327.4" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">C</text>
+      <text class="win" x="90.3" y="286.2" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">F</text>
+      <text class="win" x="90.3" y="243.8" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">I</text>
+      <text class="win" x="100.4" y="202.6" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">L</text>
+      <text class="win" x="120.2" y="165.0" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">O</text>
+      <text class="win" x="148.3" y="133.3" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">R</text>
+      <text class="win" x="183.2" y="109.2" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">U</text>
+      <text class="win" x="222.9" y="94.1" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:25px;font-weight:600;fill:var(--av)">X</text>
+      <g id="unRings">
+        <circle cx="319.3" cy="44.6" r="21" style="fill:none;stroke:var(--v);stroke-width:3.5"/>
+        <circle cx="307.1" cy="94.1" r="19" style="fill:none;stroke:var(--av);stroke-width:3.5"/>
+      </g>
+      <text id="unAB" x="265" y="238" text-anchor="middle" dominant-baseline="central" style="font-family:'STIX Two Text',Georgia,serif;font-size:54px"><tspan id="unA" style="fill:var(--v)">×3</tspan><tspan dx="14" id="unB" style="fill:var(--av)">×1</tspan></text>
+      <text id="unSub" x="265" y="292" text-anchor="middle" dominant-baseline="central" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:18px;fill:var(--muted)">3 × 1 = 3</text>
+      <text id="unSub2" x="265" y="320" text-anchor="middle" dominant-baseline="central" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:18px;fill:var(--muted)">B comes back as D</text>
+    </svg>
+    <div class="row" role="group" aria-label="Choose the key">
+      <button class="tog" type="button" data-key="3" aria-pressed="true">Key 3</button>
+      <button class="tog" type="button" data-key="7" aria-pressed="false">Key 7</button>
+      <button class="tog" type="button" data-key="2" aria-pressed="false">Key 2</button>
+    </div>
+    <div class="row" role="group" aria-label="Choose the undo">
+      <button class="btn" type="button" id="unDown">Undo − 1</button>
+      <button class="btn" type="button" id="unUp">Undo + 1</button>
+      <button class="tog" type="button" data-b="1" aria-pressed="true">Undo 1</button>
+      <button class="tog" type="button" data-b="23" aria-pressed="false">Undo 23</button>
+      <button class="tog" type="button" data-b="3" aria-pressed="false">Undo 3</button>
+    </div>
+    <div class="row" role="group" aria-label="Search for the undo">
+      <button class="btn primary" type="button" id="unTry">Try every undo</button>
+    </div>
+    <form class="commit" id="unForm">
+      <label><span>The message, in letters A to Z</span><input id="unIn" type="text" autocomplete="off" spellcheck="false" maxlength="40" value="HELLO WORLD"></label>
+      <button class="btn" type="submit">Use this message</button>
+    </form>
+    <dl class="ro">
+      <dt>Secret</dt><dd id="uSec"></dd>
+      <dt>Back</dt><dd id="uBack"></dd>
+      <dt>Product</dt><dd id="uProd"></dd>
+    </dl>
+    <p class="status" id="unStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 7.1: the key multiplies every letter, and the undo multiplies the secret again. The inner ring shows what comes back under each letter, and turns green when every letter comes back. Product is the key times the undo, and where it lands. Try every undo steps through the undos 1 to 25 for you, once you have answered the prediction. When the wheel has focus, the left and right arrow keys choose a letter and the up and down arrow keys change the undo.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../modulo-operation/" title="Lesson 1: The dial" aria-label="Lesson 1: The dial">01</a></li><li class="built"><a href="../congruence-modulo-n/" title="Lesson 2: Congruence" aria-label="Lesson 2: Congruence">02</a></li><li class="built"><a href="../modular-addition/" title="Lesson 3: Adding on the dial" aria-label="Lesson 3: Adding on the dial">03</a></li><li class="built"><a href="../modular-multiplication/" title="Lesson 4: Multiplying on the dial" aria-label="Lesson 4: Multiplying on the dial">04</a></li><li class="built"><a href="../euclidean-algorithm/" title="Lesson 5: Greatest common divisor" aria-label="Lesson 5: Greatest common divisor">05</a></li><li class="built"><a href="../extended-euclidean-algorithm/" title="Lesson 6: Euclid backwards" aria-label="Lesson 6: Euclid backwards">06</a></li><li class="built current"><a href="../modular-inverse/" title="Lesson 7: Inverses on the dial" aria-label="Lesson 7: Inverses on the dial" aria-current="page">07</a></li><li><span title="Lesson 8: Solving on the dial" aria-label="Lesson 8: Solving on the dial">08</span></li><li><span title="Lesson 9: Primes and factors" aria-label="Lesson 9: Primes and factors">09</span></li><li><span title="Lesson 10: Pythagorean triples" aria-label="Lesson 10: Pythagorean triples">10</span></li><li><span title="Lesson 11: Two dials at once" aria-label="Lesson 11: Two dials at once">11</span></li><li><span title="Lesson 12: Powers on the dial" aria-label="Lesson 12: Powers on the dial">12</span></li><li><span title="Lesson 13: Fermat&#x27;s little theorem" aria-label="Lesson 13: Fermat&#x27;s little theorem">13</span></li><li><span title="Lesson 14: Counting the units" aria-label="Lesson 14: Counting the units">14</span></li><li><span title="Lesson 15: Order and primitive roots" aria-label="Lesson 15: Order and primitive roots">15</span></li><li><span title="Lesson 16: The hard direction" aria-label="Lesson 16: The hard direction">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 5 and 6</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>2 × 26 − 5 × 10 = 2. On the alphabet dial, 26 is one whole turn. Where does −5 × 10 = −50 land?</p><div class="opts"><button class="opt" type="button" data-correct>On 2</button><button class="opt" type="button">Nowhere: −50 is off the dial</button><button class="opt" type="button">On 24</button></div><p class="fb" hidden aria-live="polite">−50 = −2 × 26 + 2, so −50 lands on 2. The 2 × 26 in the line is two whole turns, and on the dial whole turns vanish. Climb back up the ladder for 26 and 10 again in <a href="../extended-euclidean-algorithm/#plate-6-2">Plate 6.2 of lesson 6, the extended Euclidean algorithm</a>. This lesson reads such lines on the dial.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>gcd(26, 10) = 2. How many marks of the alphabet dial does times 10 reach?</p><div class="opts"><button class="opt" type="button">10</button><button class="opt" type="button" data-correct>13</button><button class="opt" type="button">26</button></div><p class="fb" hidden aria-live="polite">Times 10 reaches 26 ÷ gcd(26, 10) = 13 marks: the even ones. Every multiple of 10 is a multiple of 2, as <a href="../euclidean-algorithm/#plate-5-2">lesson 5, the Euclidean algorithm</a>, showed. So times 10 merges, sending two letters to each letter it reaches, and this lesson shows that nothing can undo it.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>An undo is a partner that makes 1</a></li>
+    <li><a href="#l2"><span>2</span>When the inverse exists</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: undoing ciphers</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: an inverse by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: dials where every mark has a partner</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">What the modular inverse is: a partner that makes 1</h2>
+  </div>
+  <div class="prose">
+    <p>Times 3 and then times 9 brings every letter of the alphabet dial back. <a href="../modular-multiplication/">Lesson 4, modular multiplication</a>, gives the reason: multiplying by 3 and then by 9 lands where multiplying by 3 × 9 = 27 lands, and 27 is one whole turn and 1 more. Times 1 moves nothing. So 9 is the <a href="../#term-modular-inverse">modular inverse</a> of 3 on the alphabet dial: a mark <span class="m">b</span> with <span class="m">ab</span> ≡ 1 (mod <span class="m">n</span>). It is also called the modular multiplicative inverse, and written <span class="m">a</span>⁻¹.</p>
+    <p><strong>One product decides.</strong> To check that times <span class="m">b</span> undoes times <span class="m">a</span>, there is no need to try every letter. Multiply the two numbers and see where <span class="m">ab</span> lands. If it lands on 1, every mark <span class="m">k</span> goes to <span class="m">abk</span>, which lands on <span class="m">k</span>. If it lands on another mark <span class="m">m</span>, every <span class="m">k</span> comes back as <span class="m">mk</span>, still scrambled.</p>
+    <p><strong>A merge has no undo.</strong> Times 2 sends A (0) and N (13) both to A, since 2 × 13 = 26 lands on 0. Whatever times <span class="m">b</span> does next, it sends that one A to one letter, so it cannot give back A for one and N for the other. In the same way, the squash in <a href="../../linear-algebra/inverse-matrix/">lesson 12 of the Linear Algebra leaf, the inverse matrix</a>, sent two points to one, and no machine could undo it. Only a shuffle can be undone.</p>
+    <p><strong>This is new: the inverse of 3 is not 1/3, and not 23.</strong> On a calculator, dividing by 3 undoes times 3. But 1/3 is not a mark: the dial holds only the whole numbers 0 to 25. And 23 is the undo of adding 3, from <a href="../modular-addition/">lesson 3, modular addition</a>, because 3 + 23 = 26 lands on 0. For multiplying, the target is 1, not 0, and 3 × 23 = 69 lands on 17.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Dividing on a calculator, and multiplying on the dial</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Calculator</p>
+        <h3>Divide by 3</h3>
+        <p>Times 3 is undone by times 1/3, because 3 × 1/3 = 1. Every number except 0 has such a partner, and for a whole number above 1 it is a fraction.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Dial</p>
+        <h3>Multiply by 9</h3>
+        <p>Times 3 is undone by times 9, because 3 × 9 = 27 lands on 1. The partner must be a mark, a whole number from 0 to 25, and some marks have none.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both look for a partner whose product with 3 is 1. The comparison breaks at fractions: the dial has none, so the partner is a whole number that makes 1 only after a wrap. And 2, which has the partner 1/2 on a calculator, has no partner on the alphabet dial at all.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 7.1, choose Key 2 and press Try every undo. Will any undo bring HELLO WORLD back?</summary>
+    <p>No. 2 × <span class="m">b</span> is even for every <span class="m">b</span>, and every even number lands on an even mark of the alphabet dial, never on 1. Times 2 merges, and all 25 tries leave letters merged.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>On the week dial, a dial of 7, which multiplier undoes times 2?</p><div class="opts"><button class="opt" type="button" data-correct>Times 4</button><button class="opt" type="button">Times 5, because 2 + 5 = 7</button><button class="opt" type="button">None: 2 does not divide 7</button></div><p class="fb" hidden aria-live="polite">2 × 4 = 8 = 7 + 1 lands on 1, so times 4 undoes times 2: mark 3 goes to 6, and 6 goes to 24, which lands on 3. Times 5 undoes adding 2, not multiplying: 2 × 5 = 10 lands on 3. Nothing needs to divide 7, because the partner makes 1 after a wrap.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Times 4 on the alphabet dial sends B (1) and O (14) both to E (4). Can any multiplier undo times 4?</p><div class="opts"><button class="opt" type="button">Yes: times 1/4</button><button class="opt" type="button">Yes: times 22, since 4 + 22 = 26</button><button class="opt" type="button" data-correct>No: whatever comes next sends E to one letter, not back to both</button></div><p class="fb" hidden aria-live="polite">4 × 14 = 56 = 2 × 26 + 4, so B and O both become E. Any multiplier then sends E to one letter, so B and O cannot both come back: times 4 merges. 1/4 is not a mark, and 22 undoes adding 4, not multiplying.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">When the modular inverse exists, and how to find it</h2>
+  </div>
+  <div class="prose">
+    <p>A mark <span class="m">a</span> has an inverse on a dial of <span class="m">n</span> exactly when <span class="m">a</span> and <span class="m">n</span> are <a href="../#term-coprime">coprime</a>:</p>
+  </div>
+  <div class="eq big" aria-label="a has an inverse modulo n exactly when the greatest common divisor of a and n is 1.">
+    <span class="m">ab</span> ≡ 1 (mod <span class="m">n</span>) for some <span class="m">b</span>, exactly when gcd(<span class="m">a</span>, <span class="m">n</span>) = 1
+  </div>
+  <div class="prose">
+    <p><strong>If gcd(<span class="m">a</span>, <span class="m">n</span>) = 1, lesson 6 builds the inverse.</strong> The extended Euclidean algorithm gives whole numbers <span class="m">x</span> and <span class="m">y</span> with <span class="m">xa</span> + <span class="m">yn</span> = 1. On the dial of <span class="m">n</span>, <span class="m">yn</span> is <span class="m">y</span> whole turns, and it vanishes: <span class="m">xa</span> lands on 1. So the inverse is <span class="m">x</span>, wrapped onto the dial. For 3 and 26, the climb gives 9 × 3 − 1 × 26 = 1, so 9 × 3 lands on 1.</p>
+    <p><strong>If gcd(<span class="m">a</span>, <span class="m">n</span>) = <span class="m">g</span> is more than 1, there is none.</strong> Every mark that times <span class="m">a</span> reaches is a multiple of <span class="m">g</span>, as <a href="../euclidean-algorithm/">lesson 5, the Euclidean algorithm</a>, showed. 1 is not a multiple of <span class="m">g</span>, so <span class="m">ab</span> never lands on 1.</p>
+    <p><strong>This finishes lesson 4's rule.</strong> When times <span class="m">a</span> has an inverse <span class="m">b</span>, it is a shuffle: if two marks <span class="m">j</span> and <span class="m">k</span> landed together, times <span class="m">b</span> would send them on to one mark, yet it sends <span class="m">aj</span> back to <span class="m">j</span> and <span class="m">ak</span> back to <span class="m">k</span>. So times <span class="m">a</span> shuffles a dial of <span class="m">n</span>, and can be undone, exactly when gcd(<span class="m">a</span>, <span class="m">n</span>) = 1.</p>
+    <p><strong>The twelve pairs of the alphabet dial.</strong> The marks coprime to 26 are the odd marks other than 13, and they pair up: 1 and 1, 3 and 9, 5 and 21, 7 and 15, 11 and 19, 17 and 23, 25 and 25. Each pair multiplies to a number that lands on 1: 5 × 21 = 105 = 4 × 26 + 1.</p>
+    <p><strong>Division on the dial.</strong> To divide by <span class="m">a</span>, multiply by its inverse. Which <span class="m">x</span> has 9<span class="m">x</span> ≡ 4 on the alphabet dial? Multiply both sides by 3, the inverse of 9: <span class="m">x</span> ≡ 12, the letter M. Check: 9 × 12 = 108 = 4 × 26 + 4. No fraction appears, and none is needed.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 7.2, choose the dial of 10. How many marks have a partner, and what is the partner of 3?</summary>
+    <p>Four marks: 1, 3, 7 and 9, the ones coprime to 10. The partner of 3 is 7, since 3 × 7 = 21 lands on 1. The marks 2, 4, 5, 6 and 8 share a divisor with 10, and 0 never has a partner.</p>
+  </details>
+  <div class="plate" id="plate-7-2">
+    <p class="plate-title"><b>Plate 7.2</b> · Pairs that make 1</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg id="pairSvg" viewBox="0 0 320 320" role="img" aria-labelledby="pairTitle" tabindex="0" style="width:100%;max-width:22rem;height:auto;aspect-ratio:1/1;display:block;align-self:center"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="pairTitle">A dial of n marks. Each mark that has an inverse is joined to its partner by a green chord, and a mark that is its own partner carries a small green ring. Marks with no partner are grey. The chosen mark is crimson and its partner grey-blue.</title></svg>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose a dial and a mark. Green chords join the pairs that multiply to 1; grey marks have no partner.</p>
+        <p class="small" style="margin:0">Keyboard: when the dial has focus, the left and right arrow keys choose a mark, and the up and down arrow keys change <span class="m">n</span>. A tap on a mark chooses it.</p>
+        <div class="ctl">
+          <label for="pairN">Marks on the dial, <span class="m">n</span>: <output id="pairNOut"></output></label>
+          <input type="range" id="pairN" min="2" max="30" step="1" value="26">
+        </div>
+        <div class="ctl">
+          <label for="pairA">Mark, <span class="m">a</span>: <output id="pairAOut"></output></label>
+          <input type="range" id="pairA" min="0" max="25" step="1" value="3">
+        </div>
+        <div class="row" role="group" aria-label="Choose a dial and a mark">
+          <button class="tog" type="button" data-p="26,3" aria-pressed="true">3 on the alphabet</button>
+          <button class="tog" type="button" data-p="26,4" aria-pressed="false">4 on the alphabet</button>
+          <button class="tog" type="button" data-p="10,3" aria-pressed="false">3 on 10</button>
+          <button class="tog" type="button" data-p="12,5" aria-pressed="false">5 on the clock</button>
+          <button class="tog" type="button" data-p="13,2" aria-pressed="false">2 on 13</button>
+        </div>
+        <dl class="ro">
+          <dt>gcd</dt><dd id="pG"></dd>
+          <dt>egcd</dt><dd id="pE"></dd>
+          <dt>Partner</dt><dd id="pInv"></dd>
+          <dt>With partners</dt><dd id="pCount"></dd>
+        </dl>
+        <p class="status" id="pairStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds one function to the leaf's library, <a href="../sam.js">sam.js</a>: <code>modInverse(a, n)</code> runs <code>egcd</code> from lesson 6 and wraps its <span class="m">x</span> onto the dial with <code>mod</code> from lesson 1. When gcd(<span class="m">a</span>, <span class="m">n</span>) is not 1 it returns <code>null</code>, because there is no inverse.</p>
+<pre><code>modInverse(3, 26)     // 9: 3 × 9 = 27 lands on 1
+modInverse(9, 26)     // 3: the pair works both ways
+modInverse(2, 26)     // null: gcd(2, 26) = 2, so times 2 merges
+modInverse(-3, 26)    // 17: −3 lands on 23, and 23 × 17 = 391 lands on 1
+mod(modInverse(9, 26) * 4, 26)   // 12: 9x ≡ 4 gives x = 12</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Which of these marks has an inverse on a dial of 15?</p><div class="opts"><button class="opt" type="button">6</button><button class="opt" type="button" data-correct>8</button><button class="opt" type="button">10</button></div><p class="fb" hidden aria-live="polite">gcd(8, 15) = 1, so 8 has an inverse: 2, since 8 × 2 = 16 lands on 1. gcd(6, 15) = 3 and gcd(10, 15) = 5, so every multiple of 6 lands on a multiple of 3, and every multiple of 10 on a multiple of 5, never on 1.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>On the alphabet dial, which <span class="m">x</span> has 3<span class="m">x</span> ≡ 7?</p><div class="opts"><button class="opt" type="button" data-correct><span class="m">x</span> = 11</button><button class="opt" type="button"><span class="m">x</span> = 21, since 3 × 7 = 21</button><button class="opt" type="button">None: 7 ÷ 3 is not a whole number</button></div><p class="fb" hidden aria-live="polite">Multiply both sides by 9, the inverse of 3: <span class="m">x</span> ≡ 63, which lands on 11. Check: 3 × 11 = 33 = 26 + 7. The second choice multiplies by 3 instead of dividing: 3 × 21 = 63 lands on 11, not 7. Division on the dial needs no whole-number quotient, only an inverse.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: undoing a cipher that multiplies and then shifts; finding an inverse by hand on a large dial; and the dials on which every mark but 0 has a partner. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">The modular inverse at work: undoing ciphers</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Undo a cipher that multiplies and then shifts, and see why 3 undid the determinant 9 in Linear Algebra.</span><span class="mins">about 7 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>The multiplicative cipher, undone.</strong> Lesson 4's cipher multiplies every letter by a key. The receiver multiplies by the inverse of the key: VMHHQ OQZHJ, times 9, is HELLO WORLD again. Only the twelve keys with an inverse can be undone, as lesson 4 found by looking.</p>
+    <p><strong>The affine cipher.</strong> Multiply, then shift: <span class="m">x</span> → 5<span class="m">x</span> + 8. D, which is 3, becomes 5 × 3 + 8 = 23, which is X, and DIAL becomes XWIL. To undo it, take the steps back in the opposite order: first take away 8, then multiply by 21, the inverse of 5. The undo is <span class="m">y</span> → 21(<span class="m">y</span> − 8). X, which is 23, goes to 21 × 15 = 315 = 12 × 26 + 3, which is D again. The multiplier must be one of the twelve marks with an inverse, and the shift may be any of 26, so the affine cipher has 12 × 26 = 312 keys.</p>
+    <p><strong>The determinant 9, in Linear Algebra.</strong> In <a href="../../linear-algebra/inverse-matrix/#challenge-12-3">the Canopy of lesson 12 of the Linear Algebra leaf, the inverse matrix</a>, a key matrix with determinant 9 was undone on the alphabet dial by multiplying by 3 where the plane would divide by 9. Now the reason is plain: 9 × 3 = 27 lands on 1, so 3 is the inverse of 9. A matrix key can be undone on the dial exactly when its determinant has an inverse there. That is the Hill cipher, a fruit of the Linear Algebra leaf that is still to be written.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 7.3, with the key <span class="m">x</span> → 5<span class="m">x</span> + 8, which letters stay where they are?</summary>
+    <p>L and Y. L is 11, and 5 × 11 + 8 = 63 lands on 11; Y is 24, and 5 × 24 + 8 = 128 lands on 24. That is why L comes out as L in XWIL. Asking which <span class="m">x</span> solves a congruence such as 5<span class="m">x</span> + 8 ≡ <span class="m">x</span> is the work of lesson 8.</p>
+  </details>
+  <div class="plate" id="plate-7-3">
+    <p class="plate-title"><b>Plate 7.3</b> · Undo an affine cipher</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <div class="tbl-wrap" id="afWrap"><table class="aftab">
+          <caption class="small">The first six letters of the message, enciphered by <span class="m">x</span> → <span class="m">ax</span> + <span class="m">b</span> and then deciphered by <span class="m">y</span> → <span class="m">a</span>⁻¹(<span class="m">y</span> − <span class="m">b</span>), one row per step.</caption>
+          <tbody id="afBody"></tbody>
+        </table></div>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose the multiplier <span class="m">a</span> and the shift <span class="m">b</span>, type a word, and follow each letter there and back.</p>
+        <p class="small" style="margin:0">Keyboard: the sliders take the arrow keys.</p>
+        <div class="ctl">
+          <label for="afA">Multiplier, <span class="m">a</span>: <output id="afAOut"></output></label>
+          <input type="range" id="afA" min="0" max="25" step="1" value="5">
+        </div>
+        <div class="ctl">
+          <label for="afB">Shift, <span class="m">b</span>: <output id="afBOut"></output></label>
+          <input type="range" id="afB" min="0" max="25" step="1" value="8">
+        </div>
+        <div class="row" role="group" aria-label="Choose a key">
+          <button class="tog" type="button" data-k="5,8" aria-pressed="true">5x + 8</button>
+          <button class="tog" type="button" data-k="3,1" aria-pressed="false">3x + 1</button>
+          <button class="tog" type="button" data-k="1,3" aria-pressed="false">x + 3</button>
+          <button class="tog" type="button" data-k="2,5" aria-pressed="false">2x + 5</button>
+        </div>
+        <form class="commit" id="afForm">
+          <label><span>The message, in letters A to Z</span><input id="afIn" type="text" autocomplete="off" spellcheck="false" maxlength="40" value="DIAL"></label>
+          <button class="btn" type="submit">Use this message</button>
+        </form>
+        <dl class="ro">
+          <dt>Key</dt><dd id="afKey"></dd>
+          <dt>Undo</dt><dd id="afUndo"></dd>
+          <dt>Secret</dt><dd id="afSec"></dd>
+          <dt>Back</dt><dd id="afBack"></dd>
+        </dl>
+        <p class="status" id="afStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>An affine cipher on the alphabet dial is <span class="m">x</span> → 3<span class="m">x</span> + 1. Which rule undoes it?</p><div class="opts"><button class="opt" type="button" data-correct><span class="m">y</span> → 9(<span class="m">y</span> − 1)</button><button class="opt" type="button"><span class="m">y</span> → 9<span class="m">y</span> − 1</button><button class="opt" type="button"><span class="m">y</span> → 23<span class="m">y</span> + 25</button></div><p class="fb" hidden aria-live="polite">Undo the last step first: take away 1, then multiply by 9, the inverse of 3. 9(3<span class="m">x</span> + 1 − 1) = 27<span class="m">x</span>, which lands on <span class="m">x</span>. The second rule undoes in the wrong order: 9(3<span class="m">x</span> + 1) − 1 = 27<span class="m">x</span> + 8 lands on <span class="m">x</span> + 8. The third uses the undos for adding, not for multiplying.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Finding a modular inverse by hand: Euclid's ladder, then one wrap</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find the inverse of 7 on the alphabet dial by climbing Euclid's ladder, then one on a dial of 100.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The ladder for 26 and 7.</strong> 26 = 3 × 7 + 5, 7 = 1 × 5 + 2 and 5 = 2 × 2 + 1. The last remainder that is not 0 is 1, so gcd(26, 7) = 1, and 7 has an inverse.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Climb back.</strong> 1 = 5 − 2 × 2 = 5 − 2 × (7 − 5) = 3 × 5 − 2 × 7. Then 3 × (26 − 3 × 7) − 2 × 7 = 3 × 26 − 11 × 7. Check: 78 − 77 = 1. <a href="../extended-euclidean-algorithm/#challenge-6-1">The Seed of lesson 6</a> reached the same line.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Wrap.</strong> 3 × 26 is three whole turns, so −11 × 7 lands on 1. −11 is not a mark, so add one turn: −11 + 26 = 15. Check: 7 × 15 = 105 = 4 × 26 + 1. The inverse of 7 is 15. In code, <code>egcd(7, 26)</code> is [1, −11, 3], and <code>modInverse(7, 26)</code> wraps the −11 to 15.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: which number from 0 to 99, multiplied by 17, ends in the digits 01?</summary>
+    <p>53, since 17 × 53 = 901. Ending in 01 means landing on 1 on the dial of 100, so the answer is the inverse of 17 there. The ladder is 100 = 5 × 17 + 15, 17 = 1 × 15 + 2 and 15 = 7 × 2 + 1. Climbing back gives 1 = 8 × 100 − 47 × 17, and −47 + 100 = 53.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Euclid's ladder for 37 and 6 is one line, 37 = 6 × 6 + 1, so 1 = 37 − 6 × 6. What is the inverse of 6 on a dial of 37?</p><div class="opts"><button class="opt" type="button">6</button><button class="opt" type="button" data-correct>31</button><button class="opt" type="button">There is none: 6 does not divide 37</button></div><p class="fb" hidden aria-live="polite">37 is one whole turn, so −6 × 6 lands on 1, and the inverse is −6, which wraps to 31. Check: 6 × 31 = 186 = 5 × 37 + 1. 6 × 6 = 36 lands on 36, not 1: the sign matters. An inverse needs gcd(6, 37) = 1, not that 6 divides 37.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Dials where every mark but 0 has a partner</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">On a prime dial every mark but 0 has an inverse; look for the marks that are their own partner.</span><span class="mins">about 2 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Prime dials.</strong> On the dial of 13, every mark from 1 to 12 has a partner: 1 and 1, 2 and 7, 3 and 9, 4 and 10, 5 and 8, 6 and 11, 12 and 12. The reason is that 13 is a prime number, divided only by 1 and by itself, so gcd(<span class="m">a</span>, 13) = 1 for every <span class="m">a</span> from 1 to 12. On the alphabet dial only 12 of the 25 marks from 1 to 25 have a partner, because 26 = 2 × 13. Lesson 9 of this leaf, primes and factors, and lesson 13, Fermat's little theorem, build on prime dials.</p>
+    <p><strong>Marks that are their own partner.</strong> In <a href="#plate-7-2">Plate 7.2</a> each pair is a chord, and a mark that is its own partner carries a small ring. 1 always is. So is <span class="m">n</span> − 1, the mark just before 0: (<span class="m">n</span> − 1) × (<span class="m">n</span> − 1) = <span class="m">n</span> × (<span class="m">n</span> − 2) + 1, which lands on 1. Times <span class="m">n</span> − 1 is times −1, which turns the dial over, and turning it over twice puts it back.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 7.2, choose the clock, a dial of 12. Which marks are their own partner?</summary>
+    <p>All four that have a partner: 1, 5, 7 and 11. 5 × 5 = 25 = 2 × 12 + 1, 7 × 7 = 49 = 4 × 12 + 1 and 11 × 11 = 121 = 10 × 12 + 1. On the clock, every undo is the same multiplier again.</p>
+  </details>
+    </div>
+  </details>
+  <p class="oneline">The modular inverse of <span class="m">a</span> on a dial of <span class="m">n</span> is the mark <span class="m">b</span> with <span class="m">ab</span> ≡ 1, and times <span class="m">b</span> undoes times <span class="m">a</span>. It exists exactly when gcd(<span class="m">a</span>, <span class="m">n</span>) = 1, and the extended Euclidean algorithm finds it: <span class="m">xa</span> + <span class="m">yn</span> = 1 makes <span class="m">x</span> the inverse, once it is wrapped onto the dial.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-7-1" data-level="seed" data-mode="number" data-answer="8">
+  <div class="chead"><span class="chip seed">Seed</span><h3>A partner on a dial of 31</h3></div>
+  <p class="needs">Needs: this lesson (Layer 1, a partner makes 1).</p>
+  <p>Find the inverse of 4 on a dial of 31 marks: the mark <span class="m">b</span> from 0 to 30 for which 4<span class="m">b</span> lands on 1.</p>
+  <form class="commit"><label><span>The inverse of 4</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You need 4<span class="m">b</span> to be one more than a whole number of turns: 4<span class="m">b</span> = 31<span class="m">k</span> + 1.</p></details><details class="hint"><summary>Hint 2</summary><p>Try <span class="m">k</span> = 1, 2 and 3. Which of 32, 63 and 94 is a multiple of 4?</p></details><details class="hint"><summary>Hint 3</summary><p>32 = 4 × 8.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>4 × 8 = 32 = 31 + 1, so 4 × 8 lands on 1, and the inverse of 4 is <strong>8</strong>.</p><p>Euclid gives the same: 31 = 7 × 4 + 3 and 4 = 1 × 3 + 1, so 1 = 4 − 3 = 4 − (31 − 7 × 4) = 8 × 4 − 31. The route is not Layer 4's: here one turn of 31 is enough, so looking at 31 + 1 is quicker than climbing a ladder. On a large dial, the ladder wins.</p></details>
+</article>
+<article class="challenge" id="challenge-7-2" data-level="branch" data-mode="ordered" data-answer="7, 3">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Two letters give the key away</h3></div>
+  <p class="needs">Needs: this lesson (Layer 2, division on the dial, and Layer 3, the affine cipher) and <a href="../modular-addition/">lesson 3, modular addition</a> (taking away).</p>
+  <p>A message was hidden with an affine cipher <span class="m">x</span> → <span class="m">ax</span> + <span class="m">b</span> on the alphabet dial, A = 0 to Z = 25. You learn that E became F and T became G. Find the key: enter <span class="m">a</span>, then <span class="m">b</span>, each from 0 to 25.</p>
+  <form class="commit"><label><span>The two numbers, a then b</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>E is 4, F is 5, T is 19 and G is 6. Write the two facts as 4<span class="m">a</span> + <span class="m">b</span> ≡ 5 and 19<span class="m">a</span> + <span class="m">b</span> ≡ 6.</p></details><details class="hint"><summary>Hint 2</summary><p>Take the first from the second. The shift <span class="m">b</span> vanishes, and 15<span class="m">a</span> ≡ 1 is left.</p></details><details class="hint"><summary>Hint 3</summary><p>15<span class="m">a</span> ≡ 1 says that <span class="m">a</span> is the inverse of 15. Then <span class="m">b</span> ≡ 5 − 4<span class="m">a</span>.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Taking 4<span class="m">a</span> + <span class="m">b</span> ≡ 5 from 19<span class="m">a</span> + <span class="m">b</span> ≡ 6 leaves 15<span class="m">a</span> ≡ 1, so <span class="m">a</span> is the inverse of 15, which is 7: 15 × 7 = 105 = 4 × 26 + 1. Then <span class="m">b</span> ≡ 5 − 28 = −23, which lands on 3. The key is <strong><span class="m">a</span> = 7, <span class="m">b</span> = 3</strong>.</p><p>Check: E (4) goes to 7 × 4 + 3 = 31, which lands on 5, F; T (19) goes to 7 × 19 + 3 = 136 = 5 × 26 + 6, which lands on 6, G. It is the only key that does both, because 15 has exactly one inverse on the dial.</p><p>The reframe: two letters you know give two congruences, and taking one from the other removes the shift, as taking away did in lesson 3. Then dividing by 15 is multiplying by its inverse. A guess that the two most common secret letters stand for E and T is often enough to break such a cipher.</p></details>
+</article>
+<article class="challenge" id="challenge-7-3" data-level="canopy" data-mode="number" data-answer="25">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Multiply all the partners</h3></div>
+  <p class="needs">Needs: this lesson (Layer 2, the twelve pairs, and Layer 5), and an idea of your own. <a href="../modular-multiplication/">Lesson 4, modular multiplication</a>, reduces as it goes, which also works, slowly.</p>
+  <p>Multiply together the twelve marks of the alphabet dial that have an inverse: 1 × 3 × 5 × 7 × 9 × 11 × 15 × 17 × 19 × 21 × 23 × 25. Where does the product land on the dial of 26?</p>
+  <form class="commit"><label><span>The mark where the product lands</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You may multiply and reduce after each step. There is a quicker way: what does a mark times its partner make?</p></details><details class="hint"><summary>Hint 2</summary><p>Group the twelve marks into partners: 3 with 9, 5 with 21, and so on. Each pair lands on 1.</p></details><details class="hint"><summary>Hint 3</summary><p>Which of the twelve marks are left without a different partner? Layer 5 names them.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Group the marks in pairs: 3 × 9, 5 × 21, 7 × 15, 11 × 19 and 17 × 23 each land on 1. Left alone are 1 and 25, each its own partner. So the product lands on 1 × 25 = 25, which is −1: the answer is <strong>25</strong>.</p><p>Reducing as you go gives the same, in eleven steps: the running marks are 3, 15, 1, 9, 21, 3, 25, 7, 17, 1 and 25.</p><p>The invention is to pair each mark with its partner, so that the pairs cancel and only the marks that are their own partner are left. On a prime dial of <span class="m">p</span> marks the same pairing leaves only 1 and <span class="m">p</span> − 1 (that no other mark is its own partner needs lesson 9), so 1 × 2 × … × (<span class="m">p</span> − 1) lands on <span class="m">p</span> − 1, which is −1. That fact is called Wilson's theorem.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 8, solving on the dial</b></p>
+  <p>This lesson found the mark that undoes times <span class="m">a</span>, showed that it exists exactly when gcd(<span class="m">a</span>, <span class="m">n</span>) = 1, and built it from the extended Euclidean algorithm. Lesson 8, linear congruences, asks what can still be solved when there is no inverse. This lesson also ends this leaf's part of the route to the Hill cipher: that fruit of the Linear Algebra leaf hides pairs of letters with a matrix key on the alphabet dial, and undoes it with the inverse of its determinant.</p>
+  <p class="exit">Times 2 has no inverse on the dial of 26. Can 2<span class="m">x</span> ≡ 6 (mod 26) still be solved?</p>
+  <p class="small">Lesson 8 and the Hill cipher fruit are still to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>Lesson 4 found that some multipliers merge the marks of a dial and some shuffle them, and stated that times a shuffles exactly when gcd(a, n) = 1. Lesson 5 proved the merging half, and lesson 6 found x and y with xa + yb = gcd(a, b). This lesson reads xa + yn = 1 on the dial of n, where yn is whole turns, so x is an undo: the modular inverse. It proves the shuffling half of lesson 4's rule, and gives division on the dial. It is the last Modular arithmetic lesson on the route to the Hill cipher fruit in Linear Algebra, which needs the inverse of a determinant on the alphabet dial.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 7.1 lets the learner try undos for the key 3 before the inverse is named. The button that tries every undo waits for the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which multiplier undoes times 3. Layer 1 asks whether any undo rescues the key 2; Layer 2 asks which marks of a dial of 10 have partners; Layer 3 asks which letters x → 5x + 8 leaves fixed; Layer 4 asks which number times 17 ends in 01; Layer 5 asks which marks of the clock are their own partners.</li>
+      <li><strong>Misconception first.</strong> "The inverse of 3 is 1/3, or 23" is cleared in Layer 1: 1/3 is not a mark, and 23 is the additive inverse from lesson 3. A pair, dividing on a calculator against multiplying on the dial, shows the same search for a partner whose product is 1; it breaks at fractions, which is why some marks have no partner.</li>
+      <li><strong>Principle.</strong> Times b after times a is times ab, by lesson 4, so b undoes a exactly when ab lands on 1. A merge cannot be undone, as Linear Algebra lesson 12's squash could not.</li>
+      <li><strong>Statement.</strong> a has an inverse modulo n exactly when gcd(a, n) = 1: egcd gives xa + yn = 1, and yn vanishes on the dial; with g = gcd(a, n) above 1 every multiple of a is a multiple of g. The shuffling half of lesson 4's rule follows. The twelve pairs of the alphabet dial; division as multiplying by the inverse. sam.js gains <code>modInverse</code>, which calls <code>egcd</code> and <code>mod</code>.</li>
+      <li><strong>Application.</strong> The multiplicative cipher undone; the affine cipher x → 5x + 8, DIAL to XWIL, undone by y → 21(y − 8), and its 312 keys; Linear Algebra lesson 12's Canopy, where 3 undid the determinant 9 because 9 × 3 = 27 lands on 1.</li>
+      <li><strong>Specifics.</strong> The inverse of 7 on the alphabet dial by the ladder and the climb, 1 = 3 × 26 − 11 × 7, wrapped to 15; the inverse of 17 on the dial of 100, 53, read as the number that ends 17 × 53 = 901 in 01.</li>
+      <li><strong>Exploration.</strong> On a prime dial every mark but 0 has a partner (the dial of 13); 1 and n − 1 are always their own partners; on the clock every partner is its own.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the inverse is the additive inverse, or must divide n. Q2: a merge can be undone by a fraction or by the additive inverse. Q3: any mark below n has an inverse. Q4: dividing on the dial means multiplying, or needs a whole quotient. Q5: an affine cipher is undone step by step in the same order. Q6: the sign of the amount from the ladder can be dropped, or an inverse needs a divisor.</li>
+      <li><strong>Challenges.</strong> Seed 7.1 is hard because the learner must turn "inverse" into "a multiple of 4 that is one more than a multiple of 31" without a ladder written out. Branch 7.2 is hard because it needs a reframe: two known letters give two congruences, and taking one from the other removes the shift before the inverse of 15 can be used. Canopy 7.3 is hard because it needs invention: pairing each mark with its partner turns twelve multiplications into the product of the marks that are their own partners; on a prime dial the same idea is Wilson's theorem.</li>
+      <li><strong>Plate purposes.</strong> Plate 7.1: the modular inverse as the second multiplier that brings every letter back, so that the inner ring matches the outer ring exactly when the product of the two multipliers lands on 1, and never for a key that merges. Plate 7.2: the inverse pairs of a dial as chords, with the marks that have no partner greyed, so that coprime marks and their partners can be seen and counted. Plate 7.3: the affine cipher and its undo step by step, so that the order of the undo steps and the inverse of the multiplier are visible letter by letter; it is a table inside the plate, because the plate's point is arithmetic.</li>
+      <li><strong>Sources.</strong> The modular inverse, its existence and division on the dial are derived on the page. The count of 312 affine keys is computed on the page. Wilson's theorem, named in the Canopy solution, was checked against the MathWorld and cut-the-knot pages on it, which prove it by the same pairing.</li>
+      <li><strong>Choices recorded.</strong> The key and the chosen mark are crimson, the undo and the partner grey-blue, and the pairs that make 1 green, as special marks. Every number on the page was computed by script with the leaf's sam.js, and the Branch's key was checked by a search of all 676 pairs (a, b).</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 7.1 to 7.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (mod, toNumbers, toLetters, timesMap, gcd, egcd, modInverse); helpers from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+/* a point at radius r, a fraction t of a turn clockwise from the top */
+function polar(cx, cy, r, t){ var w = t * 2 * Math.PI; return [cx + r * Math.sin(w), cy - r * Math.cos(w)]; }
+function unit(svg, vb){ var w = svg.getBoundingClientRect().width; return w > 0 ? vb / w : 1; }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+function num(x){ return (x < 0 ? '−' : '') + Math.abs(x).toLocaleString('en-GB'); }
+function wordsOf(s){ return String(s).toUpperCase().split(/\s+/).filter(function(w){ return toNumbers(w).length; }); }
+/* a sum of terms [amount, text], positive terms first: 9 × 3 − 1 × 26 */
+function sumText(terms){
+  var t = terms.filter(function(p){ return p[0] !== 0; });
+  t = t.filter(function(p){ return p[0] > 0; }).concat(t.filter(function(p){ return p[0] < 0; }));
+  return t.map(function(p, i){
+    var body = num(Math.abs(p[0])) + ' × ' + p[1];
+    if (i === 0) return (p[0] < 0 ? '−' : '') + body;
+    return (p[0] < 0 ? ' − ' : ' + ') + body;
+  }).join('') || '0';
+}
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var still = !!P.reduceMotion;
+
+/* ========== Plate 7.1: unscramble the alphabet ========== */
+(function(){
+  var svg = $('unSvg'), st = $('unStatus'), rings = $('unRings'), C = 265, RO = 227, RI = 176;
+  var ins = all('#unSvg text.win'), kb = all('#plate-7-1 [data-key]'), bb = all('#plate-7-1 [data-b]');
+  var a = 3, b = 1, sel = 1, predicted = false, timer = 0;
+  function draw(){
+    var m = mod(a * b, 26), map = timesMap(m, 26), home = m === 1;
+    ins.forEach(function(t, k){ t.textContent = toLetters([map[k]]); t.style.fill = home ? 'var(--eig)' : 'var(--av)'; });
+    clear(rings);
+    var so = polar(C, C, RO, sel / 26), si = polar(C, C, RI, sel / 26);
+    mk('circle', { cx: so[0].toFixed(1), cy: so[1].toFixed(1), r: 21, style: 'fill:none;stroke:var(--v);stroke-width:3.5' }, rings);
+    mk('circle', { cx: si[0].toFixed(1), cy: si[1].toFixed(1), r: 19, style: 'fill:none;stroke:' + (home ? 'var(--eig)' : 'var(--av)') + ';stroke-width:3.5' }, rings);
+    $('unA').textContent = '×' + a; $('unB').textContent = '×' + b;
+    $('unSub').textContent = a + ' × ' + b + ' = ' + (a * b) + (a * b >= 26 ? ', on ' + m : '');
+    $('unSub2').textContent = toLetters([sel]) + ' comes back as ' + toLetters([map[sel]]);
+    press(kb, function(x){ return +x.getAttribute('data-key') === a; });
+    press(bb, function(x){ return +x.getAttribute('data-b') === b; });
+  }
+  function show(){
+    var m = mod(a * b, 26), words = wordsOf($('unIn').value);
+    draw();
+    if (!words.length){ $('uSec').textContent = 'no letters yet'; $('uBack').textContent = ''; }
+    else {
+      var sec = words.map(function(w){ return toLetters(toNumbers(w).map(function(x){ return a * x; })); });
+      $('uSec').textContent = sec.join(' ');
+      $('uBack').textContent = sec.map(function(w){ return toLetters(toNumbers(w).map(function(y){ return b * y; })); }).join(' ');
+    }
+    $('uProd').textContent = a + ' × ' + b + ' = ' + (a * b) + ', which lands on ' + m;
+    if (m === 1){ st.className = 'status on'; st.textContent = 'Times ' + b + ' undoes times ' + a + ': ' + a + ' × ' + b + ' lands on 1, so every letter comes back.'; }
+    else if (gcd(a, 26) > 1){ st.className = 'status off'; st.textContent = 'Times ' + a + ' merges letters, so no undo brings them all back: ' + a + ' × ' + b + ' lands on ' + m + ', and no product with ' + a + ' lands on 1.'; }
+    else { st.className = 'status off'; st.textContent = 'Not yet: ' + a + ' × ' + b + ' lands on ' + m + ', so each letter comes back multiplied by ' + m + '.'; }
+  }
+  function stop(){ if (timer){ clearInterval(timer); timer = 0; } }
+  function setB(v){ stop(); b = mod(v, 26); show(); }
+  function tryAll(){
+    stop();
+    if (!predicted){ st.className = 'status off'; st.textContent = 'Answer the prediction above first, then try every undo.'; return; }
+    var target = modInverse(a, 26);
+    if (still){ b = target === null ? 25 : target; show(); if (target === null) st.textContent = 'None of the undos 1 to 25 brings the message back: times ' + a + ' merges.'; return; }
+    b = 1; show();
+    timer = setInterval(function(){
+      if (mod(a * b, 26) === 1 || b >= 25){
+        stop();
+        if (mod(a * b, 26) !== 1){ st.className = 'status off'; st.textContent = 'None of the undos 1 to 25 brings the message back: times ' + a + ' merges.'; }
+        return;
+      }
+      b += 1; show();
+    }, 260);
+  }
+  kb.forEach(function(x){ x.addEventListener('click', function(){ stop(); a = +x.getAttribute('data-key'); show(); }); });
+  bb.forEach(function(x){ x.addEventListener('click', function(){ setB(+x.getAttribute('data-b')); }); });
+  $('unDown').addEventListener('click', function(){ setB(b - 1); });
+  $('unUp').addEventListener('click', function(){ setB(b + 1); });
+  $('unTry').addEventListener('click', tryAll);
+  $('unForm').addEventListener('submit', function(e){ e.preventDefault(); show(); });
+  $('unIn').addEventListener('input', show);
+  svg.addEventListener('keydown', function(e){
+    var s = { ArrowRight: 1, ArrowLeft: -1 }[e.key], d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (s){ e.preventDefault(); sel = mod(sel + s, 26); draw(); }
+    if (d){ e.preventDefault(); setB(b + d); }
+  });
+  svg.addEventListener('click', function(e){
+    var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * 530 / r.width - C, y = (e.clientY - r.top) * 530 / r.height - C;
+    if (Math.sqrt(x * x + y * y) < 150) return;
+    sel = mod(Math.round(Math.atan2(x, -y) / (2 * Math.PI) * 26), 26); draw();
+  });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; }); });
+  show();
+})();
+
+/* ========== Plate 7.2: pairs that make 1 ========== */
+(function(){
+  var svg = $('pairSvg'), st = $('pairStatus'), C0 = 160, R = 120;
+  var nIn = $('pairN'), aIn = $('pairA'), pb = all('#plate-7-2 [data-p]');
+  var n = 26, a = 3, layer = mk('g', {}, svg);
+  function draw(){
+    clear(layer);
+    var s = Math.min(Math.max(1, unit(svg, 320)), 1.35), inv = modInverse(a, n);
+    mk('circle', { cx: C0, cy: C0, r: R, style: 'fill:none;stroke:var(--rule);stroke-width:1.5' }, layer);
+    for (var k = 1; k < n; k++){
+      var j = modInverse(k, n);
+      if (j === null || j < k) continue;
+      var p0 = polar(C0, C0, R, k / n), p1 = polar(C0, C0, R, j / n), mine = k === a || j === a;
+      if (j === k){
+        var pl = polar(C0, C0, R - 13, k / n);
+        mk('circle', { cx: pl[0].toFixed(1), cy: pl[1].toFixed(1), r: 7, style: 'fill:none;stroke:var(--eig);stroke-width:' + (mine ? 3.5 : 2) }, layer);
+      } else {
+        mk('line', { x1: p0[0].toFixed(1), y1: p0[1].toFixed(1), x2: p1[0].toFixed(1), y2: p1[1].toFixed(1), style: 'stroke:var(--eig);stroke-linecap:round;stroke-width:' + (mine ? 4 : 1.8) + ';opacity:' + (mine ? 1 : 0.75) }, layer);
+      }
+    }
+    var rDot = (n > 20 ? 5 : 6.5) * s, every = n > 20 && s > 1.15 ? 2 : 1, small = (n > 16 ? 11 : 13) * s;
+    for (var m = 0; m < n; m++){
+      var po = polar(C0, C0, R, m / n), pt = polar(C0, C0, R + 16 * s, m / n), unitMark = m > 0 && gcd(m, n) === 1;
+      var fill = m === a ? 'fill:var(--v)' : (inv !== null && m === inv) ? 'fill:var(--av)' : unitMark ? 'fill:var(--paper);stroke:var(--eig);stroke-width:2' : 'fill:var(--mist)';
+      mk('circle', { cx: po[0].toFixed(1), cy: po[1].toFixed(1), r: (m === a || m === inv) ? rDot * 1.25 : rDot, 'data-k': m, style: fill + ';cursor:pointer' }, layer);
+      if (m % every === 0 || m === a || m === inv) mk('text', { x: pt[0].toFixed(1), y: pt[1].toFixed(1), 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + small.toFixed(1) + 'px;fill:' + (unitMark || m === a ? 'var(--ink)' : 'var(--muted)') + ';font-weight:' + ((m === a || m === inv) ? 700 : 400) }, layer).textContent = String(m);
+    }
+  }
+  function update(){
+    var g = gcd(a, n), r = egcd(a, n), inv = modInverse(a, n), units = 0;
+    for (var k = 1; k < n; k++) if (gcd(k, n) === 1) units++;
+    $('pairNOut').textContent = String(n); $('pairAOut').textContent = String(a);
+    $('pG').textContent = 'gcd(' + a + ', ' + n + ') = ' + g;
+    $('pE').textContent = sumText([[r[1], a], [r[2], n]]) + ' = ' + g;
+    $('pInv').textContent = inv === null ? 'none: every multiple of ' + a + ' lands on a multiple of ' + g : inv + ', and ' + a + ' × ' + inv + ' = ' + num(a * inv) + ' lands on ' + mod(a * inv, n);
+    $('pCount').textContent = units + ' of the ' + (n - 1) + ' marks from 1 to ' + (n - 1);
+    press(pb, function(x){ var v = x.getAttribute('data-p').split(','); return +v[0] === n && +v[1] === a; });
+    if (inv !== null){ st.className = 'status on'; st.textContent = 'Times ' + a + ' is undone by times ' + inv + ' on this dial' + (inv === a ? ': ' + a + ' is its own partner.' : '.') + (units === n - 1 ? ' Every mark but 0 has a partner here.' : ''); }
+    else { st.className = 'status off'; st.textContent = a === 0 ? 'Times 0 sends every mark to 0, so 0 never has a partner.' : 'gcd(' + a + ', ' + n + ') = ' + g + ', so times ' + a + ' merges marks and has no partner.'; }
+    draw();
+  }
+  function set(nn, aa){ n = Math.max(2, Math.min(30, nn)); aIn.max = String(n - 1); a = mod(aa, n); nIn.value = n; aIn.value = a; update(); }
+  nIn.addEventListener('input', function(){ set(+nIn.value, a); });
+  aIn.addEventListener('input', function(){ a = +aIn.value; update(); });
+  pb.forEach(function(x){ x.addEventListener('click', function(){ var v = x.getAttribute('data-p').split(','); set(+v[0], +v[1]); }); });
+  svg.addEventListener('keydown', function(e){
+    var s = { ArrowRight: 1, ArrowLeft: -1 }[e.key], d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (s){ e.preventDefault(); set(n, a + s); }
+    if (d){ e.preventDefault(); set(n + d, a); }
+  });
+  svg.addEventListener('click', function(e){
+    var t = e.target; if (t && t.getAttribute && t.getAttribute('data-k') !== null) set(n, +t.getAttribute('data-k'));
+  });
+  P.watch(svg, draw); set(26, 3);
+})();
+
+/* ========== Plate 7.3: undo an affine cipher ========== */
+(function(){
+  var st = $('afStatus'), body = $('afBody'), aIn = $('afA'), bIn = $('afB'), kb = all('#plate-7-3 [data-k]');
+  var a = 5, b = 8;
+  function rowOf(label, cells, cls){
+    var tr = document.createElement('tr'), th = document.createElement('th');
+    th.scope = 'row'; th.textContent = label; th.style.textTransform = 'none'; tr.appendChild(th);
+    cells.forEach(function(c){ var td = document.createElement('td'); td.textContent = c; if (cls) td.style.cssText = 'color:var(--' + cls + ');font-weight:700'; tr.appendChild(td); });
+    body.appendChild(tr);
+  }
+  function update(){
+    var inv = modInverse(a, 26), words = wordsOf($('afIn').value), xs = toNumbers(words.join('')).slice(0, 6);
+    $('afAOut').textContent = String(a); $('afBOut').textContent = String(b);
+    var key = (a === 1 ? 'x' : a + 'x') + ' + ' + b;
+    $('afKey').textContent = 'x → ' + key;
+    $('afUndo').textContent = inv === null ? 'none: ' + a + ' has no inverse on the alphabet dial' : 'y → ' + (inv === 1 ? 'y − ' + b : inv + '(y − ' + b + ')');
+    press(kb, function(x){ var v = x.getAttribute('data-k').split(','); return +v[0] === a && +v[1] === b; });
+    while (body.firstChild) body.removeChild(body.firstChild);
+    if (!xs.length){ $('afSec').textContent = 'no letters yet'; $('afBack').textContent = ''; st.className = 'status off'; st.textContent = 'Type a message with at least one letter from A to Z.'; return; }
+    var ys = xs.map(function(x){ return mod(a * x + b, 26); });
+    rowOf('Letter', xs.map(function(x){ return toLetters([x]); }), 'v');
+    rowOf('x', xs.map(String));
+    rowOf(key, xs.map(function(x){ return String(a * x + b); }));
+    rowOf('Lands on', ys.map(String));
+    rowOf('Secret', ys.map(function(y){ return toLetters([y]); }), 'av');
+    rowOf('y − ' + b, ys.map(function(y){ return num(y - b); }));
+    if (inv === null){
+      rowOf('Back', ys.map(function(){ return '?'; }));
+    } else {
+      rowOf(inv + '(y − ' + b + ')', ys.map(function(y){ return num(inv * (y - b)); }));
+      rowOf('Lands on', ys.map(function(y){ return String(mod(inv * (y - b), 26)); }));
+      rowOf('Back', ys.map(function(y){ return toLetters([inv * (y - b)]); }), 'eig');
+    }
+    var sec = words.map(function(w){ return toLetters(toNumbers(w).map(function(x){ return a * x + b; })); });
+    $('afSec').textContent = sec.join(' ');
+    $('afBack').textContent = inv === null ? 'cannot be read back' : sec.map(function(w){ return toLetters(toNumbers(w).map(function(y){ return inv * (y - b); })); }).join(' ');
+    if (inv !== null){ st.className = 'status on'; st.textContent = 'Undo: take away ' + b + ', then multiply by ' + inv + ', the inverse of ' + a + '. Every letter comes back.'; }
+    else { st.className = 'status off'; st.textContent = 'gcd(' + a + ', 26) = ' + gcd(a, 26) + ', so times ' + a + ' merges letters, and no undo exists.'; }
+  }
+  aIn.addEventListener('input', function(){ a = +aIn.value; update(); });
+  bIn.addEventListener('input', function(){ b = +bIn.value; update(); });
+  kb.forEach(function(x){ x.addEventListener('click', function(){ var v = x.getAttribute('data-k').split(','); a = +v[0]; b = +v[1]; aIn.value = a; bIn.value = b; update(); }); });
+  $('afForm').addEventListener('submit', function(e){ e.preventDefault(); update(); });
+  $('afIn').addEventListener('input', update);
+  update();
+})();
+});
+</script>
+</body>
+</html>
