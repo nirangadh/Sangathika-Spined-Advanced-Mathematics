@@ -82,3 +82,30 @@ function totalProb(cases, chances){
   for (var i = 0; i < cases.length; i++) total += cases[i] * chances[i];
   return total;
 }
+
+// page 05: chainStep. One step of a Markov chain. M is the transition matrix, stored as
+// an array of rows, with column j listing where state j goes: the entry in row i,
+// column j is the chance of moving to state i, given that the chain is in state j now.
+// Each column adds up to 1. p is the split now, one chance per state; the answer is the
+// split one step later, M times p: each new chance is a row of M dotted with p, lesson 4's
+// law of total probability.
+// The two towns: chainStep([[0.9, 0.2], [0.1, 0.8]], [0.1, 0.9]) is [0.27, 0.73].
+function chainStep(M, p){
+  var next = [];
+  for (var i = 0; i < M.length; i++){
+    var total = 0;
+    for (var j = 0; j < p.length; j++) total += M[i][j] * p[j];
+    next.push(total);
+  }
+  return next;
+}
+
+// page 05: chainRun. n steps of the chain: chainStep applied n times, which is M to the
+// power n times p. Started from one state for certain, it gives a column of Mⁿ: the
+// chances of each state n steps after that state.
+// chainRun([[0.9, 0.2], [0.1, 0.8]], [1, 0], 2) is [0.83, 0.17] (shown as 0.8300000000000001).
+function chainRun(M, p, n){
+  var now = p.slice();
+  for (var k = 0; k < n; k++) now = chainStep(M, now);
+  return now;
+}

@@ -2781,7 +2781,7 @@
      "title": "Chance with no memory",
      "standard_term": "Markov chains",
      "slug": "markov-chains",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>Markov chain</b> moves between states at random, with chances that depend only on the present state.",
      "demos": [
       {
@@ -2802,7 +2802,24 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the two towns as a Markov chain, its matrix of chances and the split after n steps"
+     "forward": "the two towns as a Markov chain, its matrix of chances and the split after n steps",
+     "seo_title": "Markov chains: chance with no memory, visually",
+     "description": "A Markov chain moves between states at random, with chances that depend only on the present state. Follow one person for years, predict, then see why.",
+     "idea": "A Markov chain moves between states at random, with chances that depend only on the present state.",
+     "prerequisites": [
+      2,
+      3,
+      4
+     ],
+     "teaches": [
+      "Markov chain",
+      "state",
+      "Markov property",
+      "transition matrix",
+      "stochastic matrix"
+     ],
+     "card": "#followSvg",
+     "published": "2026-12-24"
     },
     {
      "number": 6,
@@ -3256,6 +3273,31 @@
      "term": "partition",
      "page": 4,
      "def": "A set of cases, or events, that do not overlap and together cover every outcome, so that exactly one of them happens in each try. Town A and Town B are a partition of the two towns' people."
+    },
+    {
+     "term": "Markov chain",
+     "page": 5,
+     "def": "A process that moves between states at random, step by step, where the chances of the next step depend only on the present state, not on the steps before. Also called a Markov process."
+    },
+    {
+     "term": "state",
+     "page": 5,
+     "def": "One of the places a Markov chain can be in at a step, such as Town A or Town B. At each step the chain is in exactly one state."
+    },
+    {
+     "term": "Markov property",
+     "page": 5,
+     "def": "The rule that the chances of a chain's next step depend only on its present state: knowing how it got there changes nothing. A chain has no memory."
+    },
+    {
+     "term": "transition matrix",
+     "page": 5,
+     "def": "The table of a Markov chain's step chances. In this leaf, column j lists where state j goes, so the entry in row i, column j is the chance of moving to state i from state j, and the split after one step is the matrix times the split now."
+    },
+    {
+     "term": "stochastic matrix",
+     "page": 5,
+     "def": "A matrix of chances, each from 0 to 1, whose columns each add up to 1 (in the other common convention, whose rows do). Every transition matrix is one."
     }
    ]
   },

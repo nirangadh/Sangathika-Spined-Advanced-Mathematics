@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="probability">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Markov chains: chance with no memory, visually | Sangathika</title>
+<meta name="description" content="A Markov chain moves between states at random, with chances that depend only on the present state. Follow one person for years, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/probability/markov-chains/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Markov chains: chance with no memory, visually">
+<meta property="og:description" content="A Markov chain moves between states at random, with chances that depend only on the present state. Follow one person for years, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/probability/markov-chains/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/probability-markov-chains.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Chance with no memory: Markov chains lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Chance with no memory: Markov chains","description":"A Markov chain moves between states at random, with chances that depend only on the present state. Follow one person for years, predict, then see why.","url":"https://www.sangathika.com/probability/markov-chains/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"Markov chain","url":"https://www.sangathika.com/probability/#term-markov-chain"},{"@type":"DefinedTerm","name":"state","url":"https://www.sangathika.com/probability/#term-state"},{"@type":"DefinedTerm","name":"Markov property","url":"https://www.sangathika.com/probability/#term-markov-property"},{"@type":"DefinedTerm","name":"transition matrix","url":"https://www.sangathika.com/probability/#term-transition-matrix"},{"@type":"DefinedTerm","name":"stochastic matrix","url":"https://www.sangathika.com/probability/#term-stochastic-matrix"}],"isPartOf":{"@type":"Course","name":"Probability","url":"https://www.sangathika.com/probability/"},"position":5,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-24","dateModified":"2026-12-24","image":"https://www.sangathika.com/assets/cards/probability-markov-chains.png","competencyRequired":[{"@type":"DefinedTerm","name":"probability distributions"},{"@type":"DefinedTerm","name":"conditional probability"},{"@type":"DefinedTerm","name":"law of total probability"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Probability","item":"https://www.sangathika.com/probability/"},{"@type":"ListItem","position":3,"name":"Chance with no memory: Markov chains","item":"https://www.sangathika.com/probability/markov-chains/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 5.1 to 5.3 in SVG */
+.psvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+#followSvg{max-width:440px;margin:0 auto}
+#stepSvg{max-width:480px;margin:0 auto}
+#dialSvg{max-width:480px;margin:0 auto}
+.lesson .slide-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.lesson .slide-row label{font-size:.9rem;color:var(--muted)}
+.lesson .slide-row input[type=range]{flex:1 1 12rem;width:auto}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Probability</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Probability · lesson 5</p>
+    <h1>Chance with no memory: Markov chains</h1>
+    <p class="idea">A <strong>Markov chain</strong> moves between states at random, with chances that depend only on the present state.</p>
+    <p class="lede">What happens to one person who moves at random, year after year, for a very long time? Follow one person in the two towns, starting in Town A. Press Next year a few times, then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Each year, a person in Town A moves to Town B with chance 0.1, and a person in Town B moves to Town A with chance 0.2. Over many years, what share of their years does this person spend in Town A?</p><div class="opts"><button class="opt" type="button" data-correct>About 2/3</button><button class="opt" type="button">About 1/2: two towns, a half each</button><button class="opt" type="button">About 0.9: they started in Town A and mostly stay</button><button class="opt" type="button">It depends on where they start, for ever</button></div><p class="fb" hidden aria-live="polite">About 2/3. In the long run, 20,000 of the 30,000 people live in Town A, two thirds of them, and one person followed for many years spends about the same share of their years there. The start is forgotten: Town A keeps a person for 10 years on average and Town B for 5, so Town A holds about twice as many of the years. The plate now offers runs of 300 years and more, with a dashed green line at 2/3.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../law-of-total-probability/">lesson 4, every road in: the law of total probability</a>, and <a href="../conditional-probability/">lesson 3, conditional probability</a>. Layer 2 uses <a href="../../linear-algebra/matrix-multiplication/">Linear Algebra lesson 9, matrix multiplication</a>. The two towns come from <a href="../../linear-algebra/eigenvectors/">Linear Algebra lesson 18, eigenvectors</a>, and <a href="../../linear-algebra/diagonalisation/">lesson 19, diagonalisation</a>, explains their 0.7; this lesson repeats the numbers it needs from there.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-share">share</a> is a probability read as a part of a whole, and <a href="../#term-room">the room</a> is the set of outcomes still possible once something is known.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-5-1">
+    <p class="plate-title"><b>Plate 5.1</b> · Follow one person</p>
+    <svg class="psvg" id="followSvg" viewBox="0 0 360 410" role="img" aria-labelledby="followTitle" style="aspect-ratio:360/410"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="followTitle">Two towns joined by a road, Town A on the left and Town B on the right, with the chances of moving and staying, and one person in the town they live in now. Below, a strip of the last 40 years, and a chart of the share of years spent in Town A so far.</title></svg>
+    <div class="row" role="group" aria-label="Move the person">
+      <button class="btn" type="button" id="oneYear">Next year</button>
+      <button class="tog" type="button" id="fixedRun">300 years: fixed run</button>
+      <button class="tog" type="button" id="moreRun">1,000 more years: new run</button>
+      <button class="tog" type="button" id="restart">Start again</button>
+    </div>
+    <dl class="ro">
+      <dt>Year</dt><dd id="fyYear"></dd>
+      <dt>Lives in</dt><dd id="fyTown"></dd>
+      <dt>In Town A</dt><dd id="fyShare"></dd>
+    </dl>
+    <p class="status" id="followStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 5.1: press Next year to move the person one year at random, with the chances on the road; the strip shows the last 40 years, crimson for Town A and slate for Town B, and the chart shows the share of their years spent in Town A so far. After the prediction, run 300 years, the same every time, then add 1,000 years at a time with new random numbers. Keyboard: every control is a button.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../probability-of-an-event/" title="Lesson 1: The share that counts" aria-label="Lesson 1: The share that counts">01</a></li><li class="built"><a href="../probability-distributions/" title="Lesson 2: Adding up to one" aria-label="Lesson 2: Adding up to one">02</a></li><li class="built"><a href="../conditional-probability/" title="Lesson 3: Changing the room" aria-label="Lesson 3: Changing the room">03</a></li><li class="built"><a href="../law-of-total-probability/" title="Lesson 4: Every road in" aria-label="Lesson 4: Every road in">04</a></li><li class="built current"><a href="../markov-chains/" title="Lesson 5: Chance with no memory" aria-label="Lesson 5: Chance with no memory" aria-current="page">05</a></li><li><span title="Lesson 6: Either or both" aria-label="Lesson 6: Either or both">06</span></li><li><span title="Lesson 7: No influence" aria-label="Lesson 7: No influence">07</span></li><li><span title="Lesson 8: Turning it round" aria-label="Lesson 8: Turning it round">08</span></li><li><span title="Lesson 9: Numbers from chance" aria-label="Lesson 9: Numbers from chance">09</span></li><li><span title="Lesson 10: The balance point" aria-label="Lesson 10: The balance point">10</span></li><li><span title="Lesson 11: How far from the middle" aria-label="Lesson 11: How far from the middle">11</span></li><li><span title="Lesson 12: Successes in n tries" aria-label="Lesson 12: Successes in n tries">12</span></li><li><span title="Lesson 13: Waiting for the first" aria-label="Lesson 13: Waiting for the first">13</span></li><li><span title="Lesson 14: The long run" aria-label="Lesson 14: The long run">14</span></li><li><span title="Lesson 15: Chance as area" aria-label="Lesson 15: Chance as area">15</span></li><li><span title="Lesson 16: The bell" aria-label="Lesson 16: The bell">16</span></li><li><span title="Lesson 17: Settling down" aria-label="Lesson 17: Settling down">17</span></li><li><span title="Lesson 18: Surprise in bits" aria-label="Lesson 18: Surprise in bits">18</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 4 and Linear Algebra lesson 18</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>This year the two towns' split is (0.27, 0.73): 0.27 of the people in Town A and 0.73 in Town B. By lesson 4's law, what share lives in Town A next year?</p><div class="opts"><button class="opt" type="button" data-correct>0.9 × 0.27 + 0.2 × 0.73 = 0.389</button><button class="opt" type="button">0.9 × 0.27 + 0.1 × 0.73 = 0.316: the first column of the matrix</button><button class="opt" type="button">0.27: the split stays as it is</button></div><p class="fb" hidden aria-live="polite">Two roads lead into Town A: staying there, 0.9 × 0.27 = 0.243, and moving in from Town B, 0.2 × 0.73 = 0.146. Together 0.389. The numbers 0.9 and 0.2 are the first row of the two towns' matrix, which gathers the roads into Town A. The first column, (0.9, 0.1), says where Town A's people go, not who arrives. <a href="../law-of-total-probability/#plate-4-3">Plate 4.3 of lesson 4, the law of total probability</a>, steps the split this way, year after year.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>In Linear Algebra lesson 18 the two towns settle at 20,000 people in Town A and 10,000 in Town B. What does the two towns' matrix <span class="m">M</span> do to that split?</p><div class="opts"><button class="opt" type="button" data-correct>It leaves it unchanged: an eigenvector with eigenvalue 1</button><button class="opt" type="button">It shrinks it by 0.7 each year</button><button class="opt" type="button">It moves it back towards the start, 3,000 in Town A</button></div><p class="fb" hidden aria-live="polite">Each year 10% of 20,000, which is 2,000, leave Town A, and 20% of 10,000, also 2,000, arrive. So the split does not change: M sends it to itself, an eigenvector with eigenvalue 1. The 0.7 is the other eigenvalue: it shrinks the gap between any split and this one, as <a href="../../linear-algebra/eigenvectors/#plate-18-3">Plate 18.3 of Linear Algebra lesson 18, eigenvectors</a>, shows. This lesson finds the same split in one person's years.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>States, steps and no memory</a></li>
+    <li><a href="#l2"><span>2</span>The transition matrix and its powers</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: weather, a web surfer and a poem</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: one person and 30,000</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: a chain that never settles</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">States, steps, and a chance that forgets the past</h2>
+  </div>
+  <div class="prose">
+    <p>The person in Plate 5.1 is always in one of two places, Town A or Town B. Each place is called a <a href="../#term-state">state</a>. Once a year the person takes a step: they stay, or they move. The chance of each step is a conditional chance from <a href="../conditional-probability/">lesson 3</a>, a share of the room "where the person is now": P(Town B next year | Town A now) = 0.1, and P(Town A next year | Town B now) = 0.2.</p>
+    <p>Those two chances are all the plate uses. It never looks at how many years the person has stayed, or where they lived before. The next step depends only on the present state. This is the <a href="../#term-markov-property">Markov property</a>, and a process with it is a <a href="../#term-markov-chain">Markov chain</a>, also called a Markov process, after the Russian mathematician A. A. Markov. Its chances are collected in a table called the transition matrix, which Layer 2 writes down.</p>
+    <p>A Markov chain has no memory, yet over many steps it settles into a pattern. In Plate 5.1 the share of years spent in Town A comes close to 2/3 as the years add up, whatever the first few years did. That is the long-run share of the 30,000 people in Town A. Layer 4 says why one person and 30,000 people agree.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 5.1, a person has just stayed in Town A for eight years in a row. Is a move now more likely than 0.1, because one is due?</summary>
+    <p>No. The chance of moving is 0.1 every year the person is in Town A, after one year there or after eighty. The chain does not count the years. Long stays happen often in Plate 5.1 because 0.9 is a large chance, not because the chain is building up to a move.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A board game, and two towns</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A game</p>
+        <h3>Snakes and ladders</h3>
+        <p>Where your counter goes next depends on the square it stands on and the roll of a die. How you reached that square, by a ladder or by a long walk, makes no difference to the next move.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Probability</p>
+        <h3>Two towns</h3>
+        <p>Where a person lives next year depends on the town they live in now and a random draw: 0.9 or 0.1 from Town A, 0.2 or 0.8 from Town B. How long they have lived there makes no difference.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both are Markov chains: the squares and the towns are states, and only the present state decides the chances of the next step. The comparison breaks in one place. The game ends when a counter reaches the last square, and it stays there. The towns never end, and a person can always move again. A chain that runs for ever is the kind whose long run this lesson asks about.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A person has lived in Town A for 20 years without moving. What is the chance that they move to Town B next year?</p><div class="opts"><button class="opt" type="button">Less than 0.1: after 20 years they have settled</button><button class="opt" type="button" data-correct>0.1</button><button class="opt" type="button">More than 0.1: after 20 years a move is due</button></div><p class="fb" hidden aria-live="polite">The chain has no memory: the chance of moving from Town A is 0.1 whenever the person is in Town A, however long they have been there. Real people may settle down, and a model that wanted that would need more states, such as "new in Town A" and "settled in Town A". The two towns' model does not.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The states are Town A and Town B. Which rule for the yearly moves makes a Markov chain?</p><div class="opts"><button class="opt" type="button" data-correct>A person in Town B moves with chance 0.2, whatever happened before</button><button class="opt" type="button">A person who moved last year never moves this year</button><button class="opt" type="button">A person moves only after 5 years in the same town</button></div><p class="fb" hidden aria-live="polite">In a Markov chain the next step depends on the present state alone. "Never moves the year after moving" needs last year as well as this year, and "after 5 years" needs the last five. Knowing only the town, you could not give the chance of moving, so neither rule is a Markov chain on these two states.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The transition matrix, and the split after n steps</h2>
+  </div>
+  <div class="prose">
+    <p>Write the chances of every step in one table, with a column for each state now and a row for each state next. Column j lists where a person in state j goes. This is the <a href="../#term-transition-matrix">transition matrix</a>, and for the two towns it is lesson 18's M:</p>
+  </div>
+  <div class="eq" aria-label="M equals the matrix with rows 0.9, 0.2 and 0.1, 0.8. Its first column is from Town A, its second from Town B; its first row is to Town A, its second to Town B.">
+    <span class="m">M</span> = <span class="mat"><span>0.9</span><span>0.2</span><span>0.1</span><span>0.8</span></span> <span class="small" style="white-space:nowrap">columns: from A, from B; rows: to A, to B</span>
+  </div>
+  <div class="prose">
+    <p>Each column is a distribution, because a person in a town goes somewhere: 0.9 + 0.1 = 1 and 0.2 + 0.8 = 1. A matrix whose entries are at least 0 and whose columns each add up to 1 is a <a href="../#term-stochastic-matrix">stochastic matrix</a>. Many probability books write the same table the other way round, with a row for each state now, so that the rows add up to 1 and the split is written as a row on the left. Both say the same thing; this leaf keeps columns as "from", as Linear Algebra lesson 18 and the Graphs leaf do.</p>
+    <p><strong>One step is lesson 4's law.</strong> If p is the split now, one chance per state, the split after one step is M p: each row of M gathers the roads into one state. From lesson 18's start, M (0.1, 0.9) = (0.27, 0.73).</p>
+    <p><strong>n steps are a power of M.</strong> Two steps are M (M p) = M² p, and n steps are M<sup>n</sup> p, M applied n times, as <a href="../../linear-algebra/matrix-multiplication/#l5">Linear Algebra lesson 9</a> wrote powers. The columns of M<sup>n</sup> say where each state goes in n steps. The first column of M² is M times the first column of M:</p>
+  </div>
+  <div class="eq" aria-label="M times the column 0.9, 0.1 equals 0.9 times 0.9 plus 0.2 times 0.1, and 0.1 times 0.9 plus 0.8 times 0.1, which is the column 0.83, 0.17.">
+    <span style="white-space:nowrap"><span class="m">M</span> <span class="mat col"><span>0.9</span><span>0.1</span></span></span> <span style="white-space:nowrap">= <span class="mat col"><span>0.9 × 0.9 + 0.2 × 0.1</span><span>0.1 × 0.9 + 0.8 × 0.1</span></span></span> <span style="white-space:nowrap">= <span class="mat col"><span>0.83</span><span>0.17</span></span></span>
+  </div>
+  <div class="prose">
+    <p>So a person in Town A now is in Town A two years later with chance 0.83, the entry in row 1, column 1 of M². It is not 0.9 × 0.9 = 0.81, the chance of staying both years: M² adds every way of being in Town A after two years, and staying twice is only one of them. A power of a matrix is not the power of each entry.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 5.2, start in Town A and press Next year many times. Does Town A's share drop to 0, keep falling below 2/3, or stop near 2/3?</summary>
+    <p>It stops near 2/3: 1, 0.9, 0.83, 0.781, 0.747 and onwards, each step closer to 2/3 ≈ 0.667 and never below it. From Town B it climbs to the same 2/3 from below. The same split comes out of every start.</p>
+  </details>
+  <div class="plate" id="plate-5-2">
+    <p class="plate-title"><b>Plate 5.2</b> · Step the split</p>
+    <svg class="psvg" id="stepSvg" viewBox="0 0 360 236" role="img" aria-labelledby="stepTitle" style="aspect-ratio:360/236"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="stepTitle">One bar for each year from year 0 to year 12, Town A's share in crimson at the bottom and Town B's in slate on top, with a dashed green line at two thirds.</title></svg>
+    <div class="slide-row"><label for="startA">Town A at the start</label><input type="range" id="startA" min="0" max="1" step="0.1" value="1"></div>
+    <div class="row" role="group" aria-label="Starting splits">
+      <button class="tog" type="button" data-start="1" aria-pressed="true">Town A</button>
+      <button class="tog" type="button" data-start="0" aria-pressed="false">Town B</button>
+      <button class="tog" type="button" data-start="0.1" aria-pressed="false">Lesson 18's start</button>
+      <button class="tog" type="button" data-start="long" aria-pressed="false">Long run</button>
+    </div>
+    <div class="row" role="group" aria-label="Years">
+      <button class="btn" type="button" id="stepOn">Next year</button>
+      <button class="tog" type="button" id="stepAll">Run to year 12</button>
+      <button class="tog" type="button" id="stepBack">Back to the start</button>
+    </div>
+    <dl class="ro">
+      <dt>Year n</dt><dd id="spYear"></dd>
+      <dt>Split</dt><dd id="spSplit"></dd>
+      <dt>M<sup>n</sup></dt><dd id="spPow"></dd>
+    </dl>
+    <p class="status" id="stepStatus" aria-live="polite"></p>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds two functions to the leaf's library, <a href="../sam.js">sam.js</a>. <code>chainStep</code> takes a transition matrix, stored as a list of rows with columns as "from", and the split now, and returns the split one step later, M p. <code>chainRun</code> takes n steps. Started from one state for certain, it gives a column of M<sup>n</sup>. Plates 5.1 to 5.3 call them.</p>
+<pre><code>var M = [[0.9, 0.2],                    // row 1: to Town A, from A and from B
+         [0.1, 0.8]];                   // row 2: to Town B
+chainStep(M, [0.1, 0.9])                // [0.27, 0.73]: lesson 4's year
+chainRun(M, [1, 0], 2)                  // [0.83, 0.17] up to rounding: column 1 of M²
+chainRun(M, [0, 1], 2)                  // [0.34, 0.66] up to rounding: column 2 of M²
+isDistribution(chainRun(M, [1, 0], 50)) // true: every split adds up to 1</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>A chain has two states, and its table is written as in this lesson, column j listing where state j goes. Which table can be its transition matrix?</p><div class="opts"><button class="opt" type="button"><span class="mat"><span>0.6</span><span>0.4</span><span>0.3</span><span>0.7</span></span>: each row adds up to 1</button><button class="opt" type="button" data-correct><span class="mat"><span>0.6</span><span>0.3</span><span>0.4</span><span>0.7</span></span></button><button class="opt" type="button"><span class="mat"><span>0.6</span><span>0.5</span><span>0.5</span><span>0.6</span></span>: every entry is a chance from 0 to 1</button></div><p class="fb" hidden aria-live="polite">With columns as "from", each column is where one state goes, so each column must add up to 1: 0.6 + 0.4 = 1 and 0.3 + 0.7 = 1. The first table adds up to 1 along its rows, which is the other convention; read with columns as "from", its first state would send 0.9 of its people somewhere. In the third, each column adds up to 1.1, so 10% more people than there are would be sent out.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A person lives in Town B now. What is the chance that they live in Town B two years from now?</p><div class="opts"><button class="opt" type="button">0.64: 0.8 × 0.8</button><button class="opt" type="button" data-correct>0.66</button><button class="opt" type="button">0.8: the chance of staying</button></div><p class="fb" hidden aria-live="polite">It is the entry in row 2, column 2 of M²: the second row of M, (0.1, 0.8), dotted with the second column, (0.2, 0.8), as Linear Algebra lesson 9 multiplies. 0.1 × 0.2 + 0.8 × 0.8 = 0.02 + 0.64 = 0.66. The 0.64 squares one entry of M, as if staying twice were the only way to be in Town B after two years. The 0.8 is one year, not two.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 4 and the sixth in Layer 5.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: weather, a web surfer and the poem on which Markov first counted his chains; why one person and 30,000 people follow the same split, and the long run as an eigenvector; and a chain on a dial that never settles. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to what comes next</a> is at the end of this lesson.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Weather, a web surfer, and the letters of a poem</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Meet three Markov chains: tomorrow's weather, a surfer clicking links, and vowels and consonants in a Russian poem.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Weather.</strong> The simplest weather model has two states, a dry day and a wet day, and a table of chances for tomorrow given today. It ignores last week, and it is still a fair first guess: a wet day is more often followed by a wet day than a dry one is. A better model adds states, such as a wet day after a dry one, so that the chain remembers a little by carrying it in its state.</p>
+    <p><strong>A web surfer.</strong> Take the web pages as states. A surfer on a page clicks one of its links at random, so the chance of each next page depends only on the page the surfer is on. That is a Markov chain on the web's graph, the little web of <a href="../../graphs/directed-graphs/">Graphs lesson 2, directed graphs</a>, on a vast scale. The share of time the surfer spends on each page in the long run is a way to rank the pages. The PageRank fruit of the Linear Algebra leaf, still to be written, builds the ranking this way.</p>
+    <p><strong>The letters of a poem.</strong> Markov first tested his chains on text. In a talk to the Imperial Academy of Sciences in St Petersburg on 23 January 1913, he reported a count, made by hand, of the first 20,000 letters of Pushkin's verse novel Eugene Onegin, with spaces and punctuation removed. Each letter is a state: a vowel or a consonant. He found 8,638 vowels, so a letter is a vowel with chance about 0.43. But only 1,104 of the pairs of neighbouring letters were two vowels.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: if each letter were a vowel with chance 0.43 whatever came before, about how many of the 19,999 pairs of neighbours would be two vowels? Is 1,104 near that?</summary>
+    <p>About 0.43 × 0.43 of them; with the exact share, (8,638/20,000)² × 19,999 ≈ 3,731, more than three times the 1,104 Markov counted. So the letters remember the letter before: after a vowel, the next letter is a vowel with chance only about 1,104/8,638 ≈ 0.13. A chain with two states, vowel and consonant, fits the text far better than letters drawn one by one.</p>
+  </details>
+  <div class="prose">
+    <p>Markov's point was that a chain of dependent trials still settles into stable shares, which until then had been shown only for independent ones. Today the same idea drives predictive text, which proposes the next word from the words just typed.</p>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">One person and 30,000 people, and the long run</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See why one person's chances and the shares of 30,000 people follow the same steps, and find the long run as an eigenvector.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>One split, two readings.</strong> <a href="../probability-distributions/#plate-2-3">Lesson 2</a> read the split (0.1, 0.9) two ways: as the shares of 30,000 people, and as one person's chances. A step of the chain keeps both readings. If 30,000 people each move with the same chances, independently, the shares next year are M times the shares now, and one person's chances next year are M times their chances now. So M<sup>n</sup> p gives both: the expected shares of everyone after n years, and the chances of one person.</p>
+    <p><strong>The long run.</strong> Lesson 18 found the split that M leaves unchanged: (2/3, 1/3), or 20,000 and 10,000 people. It is an eigenvector of M with eigenvalue 1. A split that one step leaves unchanged is called a stationary distribution; lesson 17 of this leaf, settling down, is about it. Every column of M<sup>n</sup> heads for (2/3, 1/3), so every start ends at the same split: the chain forgets where it began.</p>
+    <p><strong>How fast it forgets.</strong> From Town A, the chance of being in Town A after n years is</p>
+  </div>
+  <div class="eq" aria-label="P of Town A after n years, from Town A, equals two thirds plus one third times 0.7 to the power n.">
+    <span style="white-space:nowrap">P(Town A after n years | Town A now)</span> <span style="white-space:nowrap">= 2/3 + (1/3) × 0.7<sup>n</sup>,</span>
+  </div>
+  <div class="prose">
+    <p>where 0.7<sup>n</sup> means 0.7 multiplied by itself n times. At n = 1 it gives 2/3 + 0.7/3 = 0.9, and at n = 2 it gives 2/3 + 0.49/3 = 0.83, the entries of M and M² from Layer 2. The extra above 2/3 shrinks by 0.7 each year: 1/3, then 0.233, 0.163, 0.114 and onwards to 0. The 0.7 is lesson 18's second eigenvalue, and <a href="../../linear-algebra/diagonalisation/#l2">Linear Algebra lesson 19, diagonalisation</a>, explains why the gap shrinks by exactly that factor.</p>
+    <p><strong>One person's years.</strong> The hook asked something different: the share of one person's years spent in Town A. Each year the person is in Town A with a chance that heads for 2/3, so over many years about 2/3 of their years are spent there. That the share of one chain's time matches the stationary split holds for chains like this one, where every state can reach every other; it is stated here, not proved. The share settles slowly, because years in a row are alike: a stay in Town A lasts 10 years on average, so even 300 years hold only about 20 visits to each town.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: all 30,000 people start in Town B. About how many live in Town A after 20 years?</summary>
+    <p>About 20,000. From Town B the chance of Town A after n years is 2/3 − (2/3) × 0.7<sup>n</sup>, and 0.7<sup>20</sup> ≈ 0.0008, so the chance is about 0.6661 and the expected count about 19,984. The start in Town B is almost forgotten.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>One person starts in Town B and is followed for thousands of years. About what share of their years do they spend in Town A?</p><div class="opts"><button class="opt" type="button">About 1/3: they started in Town B</button><button class="opt" type="button" data-correct>About 2/3</button><button class="opt" type="button">About 0.2: the chance of leaving Town B</button></div><p class="fb" hidden aria-live="polite">About 2/3, the same as from Town A. The chance of Town A after n years heads for 2/3 from either start, so the start fades from the count of years, and one person's share of years matches the share of the 30,000 people in the long run. The 0.2 is the chance of one step out of Town B, not a share of years.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">A chain that goes round for ever</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Run a chain on a dial of 3 that never settles, then let it stay put sometimes and watch it settle at a third each.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Not every chain settles. Take the dial of 3 from <a href="../../modular-arithmetic/modulo-operation/">Modular arithmetic lesson 1</a>, with the marks 0, 1 and 2, as three states. At every step the chain moves one mark forward: 0 to 1, 1 to 2, 2 to 0. Each column of its transition matrix holds a single 1, so it is a stochastic matrix, yet nothing about it is random.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: start at mark 0 and always move one mark forward. After many steps, is the chain at each mark with chance 1/3?</summary>
+    <p>No. After step n it is at mark n mod 3 for certain, and the split goes round, (1, 0, 0), (0, 1, 0), (0, 0, 1), back to (1, 0, 0), for ever. In Plate 5.3, choose Always move and press Next step.</p>
+  </details>
+  <div class="plate" id="plate-5-3">
+    <p class="plate-title"><b>Plate 5.3</b> · Round the dial</p>
+    <svg class="psvg" id="dialSvg" viewBox="0 0 360 220" role="img" aria-labelledby="dialTitle" style="aspect-ratio:360/220"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="dialTitle">A dial with the marks 0, 1 and 2, arrows forward round the rim, each mark shaded by the chance of being there; beside it, three bars for the chances, with a dashed green line at one third.</title></svg>
+    <div class="slide-row"><label for="stayP">Chance of staying put</label><input type="range" id="stayP" min="0" max="1" step="0.1" value="0"></div>
+    <div class="row" role="group" aria-label="Rules">
+      <button class="tog" type="button" data-stay="0" aria-pressed="true">Always move</button>
+      <button class="tog" type="button" data-stay="0.5" aria-pressed="false">Stay half the time</button>
+    </div>
+    <div class="row" role="group" aria-label="Steps">
+      <button class="btn" type="button" id="dialOn">Next step</button>
+      <button class="tog" type="button" id="dialAll">Run 12 steps</button>
+      <button class="tog" type="button" id="dialBack">Back to the start</button>
+    </div>
+    <dl class="ro">
+      <dt>Step</dt><dd id="dlStep"></dd>
+      <dt>Split</dt><dd id="dlSplit"></dd>
+      <dt>Rule</dt><dd id="dlRule"></dd>
+    </dl>
+    <p class="status" id="dialStatus" aria-live="polite"></p>
+  </div>
+  <div class="prose">
+    <p>Now let the chain stay put with chance 1/2 and move forward with chance 1/2. From mark 0 the split goes (1, 0, 0), (0.5, 0.5, 0), (0.25, 0.5, 0.25), (0.25, 0.375, 0.375), and onwards to a third at each mark. A little chance of staying breaks the rhythm, and the start is forgotten. Each column of the new matrix still adds up to 1, and (1/3, 1/3, 1/3) is still the split it leaves unchanged; what changed is that the chain no longer goes round in step.</p>
+    <p>Chains can fail to settle in a second way. In <a href="../../graphs/connected-graphs/">Graphs lesson 3, connected graphs</a>, the little web has a trap: the pages A, B and C link to one another and never out. A surfer who falls in stays there, so where the surfer ends depends on where it started. Lesson 17 of this leaf, settling down, says which chains settle and to what; the PageRank fruit needs a chain with no trap and no rhythm, and it makes one.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>A chain on the dial of 3 starts at mark 0 and always moves one mark forward. After 301 steps, what is the chance that it is at mark 0?</p><div class="opts"><button class="opt" type="button">1/3: after so many steps it has settled</button><button class="opt" type="button" data-correct>0</button><button class="opt" type="button">1: it always comes back to mark 0</button></div><p class="fb" hidden aria-live="polite">301 = 3 × 100 + 1, so after 301 steps the chain is at mark 1 for certain, and the chance of mark 0 is 0. It comes back to mark 0 only at steps that are multiples of 3. Every column of its matrix adds up to 1, yet the chain never settles: a stochastic matrix alone does not make a chain forget its start.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A Markov chain moves between states at random, and the chances of the next step depend only on the present state. Its transition matrix M has a column for each state, adding up to 1; the split after n steps is M<sup>n</sup> times the split now, for one person or for 30,000. The two towns forget their start and settle at (2/3, 1/3), but not every chain settles.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-5-1" data-level="seed" data-mode="number" data-answer="0.6" data-tolerance="0.005">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Two days of weather</h3></div>
+  <p class="needs">Needs: this lesson (a Markov chain and its steps).</p>
+  <p>In a town's weather model, a sunny day is followed by a sunny day with chance 0.7, and a rainy day is followed by a sunny day with chance 0.5. Each day's weather depends only on the day before. Today is rainy. What is the chance that the day after tomorrow is sunny? Give a decimal.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>What are the states, and what is the split for tomorrow?</p></details><details class="hint"><summary>Hint 2</summary><p>Tomorrow is sunny with chance 0.5 and rainy with chance 0.5. Tomorrow's weather is the case for the day after.</p></details><details class="hint"><summary>Hint 3</summary><p>Add the roads: 0.5 × 0.7 (sunny tomorrow, sunny again) + 0.5 × 0.5 (rainy tomorrow, then sunny).</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The states are sunny and rainy. From rainy today, tomorrow is sunny with chance 0.5 and rainy with chance 0.5. The day after is sunny with chance 0.5 × 0.7 + 0.5 × 0.5 = 0.35 + 0.25 = <strong>0.6</strong>.</p><p>As a matrix with columns as "from", sunny then rainy: W = [0.7 0.5; 0.3 0.5]. The answer is the entry in row 1, column 2 of W², which is W times W's second column (0.5, 0.5). Each step is lesson 4's law, with the weather of the day before as the case.</p></details>
+</article>
+<article class="challenge" id="challenge-5-2" data-level="branch" data-mode="number" data-answer="0.024" data-tolerance="0.002">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Where were they in between?</h3></div>
+  <p class="needs">Needs: this lesson (M²) and lesson 3 (conditional probability), with a reframe this lesson does not state.</p>
+  <p>A person lives in Town A now. Two years from now, they live in Town A again. Given that, what is the chance that they lived in Town B in the year between? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>From Town A to Town A in two years has chance 0.83. Which year-by-year routes make up that 0.83?</p></details><details class="hint"><summary>Hint 2</summary><p>Two routes: A, A, A and A, B, A. Find the chance of each by multiplying along the route.</p></details><details class="hint"><summary>Hint 3</summary><p>The route through Town B has chance 0.1 × 0.2. The room is "in Town A after two years".</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The entry 0.83 of M² adds two routes from Town A to Town A: staying both years, 0.9 × 0.9 = 0.81, and leaving and coming back, 0.1 × 0.2 = 0.02. Given that the person is in Town A after two years, the room is the 0.83, and the share of it that went through Town B is 0.02/0.83 = 2/83 ≈ <strong>0.024</strong>.</p><p>The reframe is to split an entry of M² into its routes. The row times column rule of Linear Algebra lesson 9 does exactly that: each product in 0.9 × 0.9 + 0.2 × 0.1 is one route, through Town A or through Town B in the middle year. Then lesson 3's conditional probability turns the routes into chances given where the person ended. The answer, 0.024, is far below the plain chance of being in Town B next year, 0.1, because people in Town B rarely move back within a year.</p></details>
+</article>
+<article class="challenge" id="challenge-5-3" data-level="canopy" data-mode="number" data-answer="4">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>When the start is forgotten</h3></div>
+  <p class="needs">Needs: this lesson, <a href="../../linear-algebra/eigenvectors/#challenge-18-3">Linear Algebra lesson 18, eigenvectors</a> (its Canopy, any two towns), and <a href="../../linear-algebra/diagonalisation/">Linear Algebra lesson 19, diagonalisation</a>.</p>
+  <p>Two other towns, C and D. Each year 30% of Town C's people move to Town D, and 20% of Town D's people move to Town C. A person lives in Town C now. After how many years is the chance that they live in Town C first below 0.45? Give a whole number of years.</p>
+  <form class="commit"><label><span>The number of years</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Lesson 18's Canopy gives the long-run share of the first town as q/(p + q), and the factor by which the gap shrinks each year as 1 − p − q. Here p = 0.3 and q = 0.2.</p></details><details class="hint"><summary>Hint 2</summary><p>The long run is 0.2/0.5 = 0.4 and the factor 0.5. From Town C the chance starts at 1, so its gap above 0.4 starts at 0.6.</p></details><details class="hint"><summary>Hint 3</summary><p>The chance after n years is 0.4 + 0.6 × 0.5<sup>n</sup>. When is 0.6 × 0.5<sup>n</sup> first less than 0.05?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The transition matrix is [0.7 0.2; 0.3 0.8], with columns as "from". Its long-run split puts q/(p + q) = 0.2/0.5 = 0.4 in Town C, and its second eigenvalue is 1 − p − q = 0.5. In the eigen-grid of Linear Algebra lesson 19 the gap above 0.4 is multiplied by 0.5 each year, so from Town C the chance after n years is 0.4 + 0.6 × 0.5<sup>n</sup>: 0.7, 0.55, 0.475, 0.4375. It is first below 0.45 after <strong>4</strong> years. Running the matrix four times from (1, 0) gives the same numbers.</p><p>Without trying each year: 0.6 × 0.5<sup>n</sup> &lt; 0.05 means 0.5<sup>n</sup> &lt; 1/12, so 2<sup>n</sup> &gt; 12. The number n with 2<sup>n</sup> = 12 is a logarithm, about 3.58, which the Exponentials and logarithms leaf, still to be written, will name; the first whole year past it is 4. The larger the second eigenvalue, the slower a chain forgets its start: the two towns, with 0.7, need longer.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="What comes next">
+  <p class="eyebrow">Next · <b>the PageRank fruit, and lesson 6</b></p>
+  <p>This lesson followed one person from year to year and found a Markov chain: chances that depend only on the present state, a transition matrix whose columns add up to 1, the split after n steps as M<sup>n</sup> times the split now, and a long run that forgets the start, though not for every chain. The PageRank fruit of the Linear Algebra leaf runs the same kind of chain on the pages of the web, with a surfer in place of a person, and ranks each page by its long-run share. The next lesson of this leaf, lesson 6, either or both: the addition rule, turns back to single events.</p>
+  <p class="exit">A surfer follows a random link on every page. Which page does it visit most in the long run?</p>
+  <p class="small">The PageRank fruit and lesson 6 are still to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page turns lesson 4's one year into a chain of years. The two towns, with Linear Algebra lesson 18's values unchanged, become a Markov chain: two states, chances of a step that depend only on the present state, and the transition matrix M with columns as "from". Layer 2 joins lesson 4's law (one step, M p) to Linear Algebra lesson 9's powers (n steps, M<sup>n</sup> p); Layer 4 joins the long run to lesson 18's eigenvector with eigenvalue 1 and lesson 19's 0.7. It is the meeting point "Markov chain and the two towns" with Linear Algebra lessons 18 and 19, and the last lesson of this leaf that the PageRank fruit needs.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 5.1 moves one person year by year before any rule is stated. The long runs and the line at 2/3 open only after the prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks the long-run share of one person's years in Town A (about 2/3). Layer 1 asks whether a move is due after eight years in Town A (no); Layer 2 asks where Town A's share goes from Town A (it stops near 2/3, Plate 5.2); Layer 3 asks how many pairs of vowels independent letters would give (about 3,731, against Markov's 1,104); Layer 4 asks how many of 30,000 people who all start in Town B live in Town A after 20 years (about 20,000); Layer 5 asks whether the chain that always moves settles (no, Plate 5.3).</li>
+      <li><strong>Misconception first.</strong> "The chain remembers its past" is cleared in Layer 1, straight after the hook, with a predict and a pair: snakes and ladders against the two towns, where the next move depends only on where you stand. The pair breaks because the game ends at the last square, while the towns run for ever.</li>
+      <li><strong>Principle.</strong> States, steps, the chance of a step as a conditional chance given the present state, the Markov property, and the alternative name Markov process, in the second paragraph after the hook; the transition matrix is named there and written in Layer 2.</li>
+      <li><strong>Statement.</strong> M = [0.9 0.2; 0.1 0.8] with columns as "from", each column adding up to 1, named a stochastic matrix; the other convention, rows adding up to 1, named once; one step is M p, lesson 4; n steps are M<sup>n</sup> p, Linear Algebra lesson 9; the first column of M² is (0.83, 0.17), and 0.83 is not 0.81. sam.js gains <code>chainStep</code> and <code>chainRun</code>.</li>
+      <li><strong>Application.</strong> Weather with two states, and states that carry a little memory; a web surfer, with the PageRank fruit named in plain text; Markov's count of the first 20,000 letters of Eugene Onegin: 8,638 vowels and 1,104 pairs of two vowels, against about 3,731 for independent letters with the same share of vowels, so a vowel follows a vowel with chance about 1,104/8,638 ≈ 0.13. Source: Brian Hayes, "First Links in the Markov Chain", American Scientist, March–April 2013, which gives the counts, the date (23 January 1913) and the Imperial Academy of Sciences in St Petersburg. The conditional chance is computed from those counts (the last of the 20,000 letters makes no pair, which does not change 0.13).</li>
+      <li><strong>Specifics.</strong> One person's chances and 30,000 people's expected shares follow the same M<sup>n</sup> p; the long run (2/3, 1/3) is lesson 18's eigenvector with eigenvalue 1, named a stationary distribution in plain words and promised to lesson 17; from Town A, 2/3 + (1/3) 0.7<sup>n</sup>, with 0.7<sup>n</sup> read as repeated multiplication and the 0.7 left to Linear Algebra lesson 19. That one chain's share of time matches the stationary split (the ergodic theorem) is stated for chains where every state reaches every other, not proved. From Town B, 2/3 − (2/3) 0.7<sup>n</sup>: about 19,984 of 30,000 after 20 years.</li>
+      <li><strong>Exploration.</strong> A chain on the dial of 3 (Modular arithmetic lesson 1) that always moves one mark forward cycles for ever; with a chance 1/2 of staying put it settles at a third each: (1, 0, 0), (0.5, 0.5, 0), (0.25, 0.5, 0.25), (0.25, 0.375, 0.375). The trap of Graphs lesson 3 is the second way a chain can fail to forget its start. Seeds for lesson 17 and the PageRank fruit.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the chain remembers its history (0.1 after 20 years). Q2: a rule that needs last year is still a Markov chain on the two towns. Q3: the rows of the transition matrix add up to 1 in this convention (it is the columns). Q4: the entries of M<sup>n</sup> are the entries of M to the power n (0.66 against 0.64; Linear Algebra lesson 9's Check 6 returns). Q5: the long run depends on the start, or one person's share of years differs from the share of many people (2/3 from Town B). Q6: every chain settles (the dial of 3 after 301 steps).</li>
+      <li><strong>Challenges.</strong> Seed 5.1 is hard because the learner must see tomorrow's weather as the case for the day after: two steps of a chain from a state, 0.5 × 0.7 + 0.5 × 0.5 = 0.6. Branch 5.2 is hard because no layer splits an entry of M² into its routes, and the question then conditions on where the person ends: 0.02/0.83 = 2/83 ≈ 0.024 (tolerance 0.002, so that the unconditioned 0.02 is not accepted). Canopy 5.3 is hard because it crosses into Linear Algebra: the long run and the gap factor of two new towns come from lesson 18's Canopy, the closed form from lesson 19's eigen-grid, and the answer from an inequality that a logarithm solves (4 years; n &gt; 3.58). Every answer was confirmed with exact fractions and by running the matrix.</li>
+      <li><strong>Plate purposes.</strong> Plate 5.1: one person moving at random with no memory spends, over many years, a share of their years in Town A that settles near the long-run share of the 30,000 people, slowly. Plate 5.2: the split after n years is M<sup>n</sup> times the start, and every start heads for (2/3, 1/3); the readout shows M<sup>n</sup>, whose columns come to agree. Plate 5.3: a stochastic matrix alone does not make a chain settle; a chain that always moves round the dial of 3 cycles, and a chance of staying put makes it forget its start.</li>
+      <li><strong>Choices recorded.</strong> In the plates, crimson marks Town A or the chance being followed, slate marks Town B and the furniture, grey-blue the person and the road taken, and green something found (the long-run 2/3, the third on the dial). The fixed run of Plate 5.1 is the same every time (a seeded run); the runs of 1,000 more years use the browser's random numbers through <code>sampleFrom</code>, and no sentence on the page quotes the result of any run. The weather numbers and the towns C and D are invented. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 5.1 to 5.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (sampleFrom, chainStep, chainRun). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+/* a run that is the same every time: a small seeded generator (mulberry32) */
+function seeded(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function thousands(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function d3(x){ return (Math.round(x * 1000) / 1000).toFixed(3); }
+/* up to three decimals, without trailing zeros */
+function nm(x){ return String(Math.round(x * 1000) / 1000); }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+var SANS = 'font-family:"Open Sans",sans-serif';
+var M = [[0.9, 0.2], [0.1, 0.8]];         /* the two towns, columns as "from" */
+
+/* ========== Plate 5.1: follow one person ========== */
+(function(){
+  var svg = $('followSvg'), st = $('followStatus');
+  var predicted = false, town = 0, years = 0, inA = 0, hist = [], trace = [];
+  var MAXY = 10300;
+  /* the scene: two towns on either side of a road */
+  function house(x, y, w, h, fill){
+    mk('rect', { x: x, y: y, width: w, height: h, style: 'fill:' + fill + ';stroke:var(--ink);stroke-width:1.5' }, svg);
+    mk('path', { d: 'M' + (x - 3) + ' ' + y + 'L' + (x + w / 2) + ' ' + (y - h * 0.6) + 'L' + (x + w + 3) + ' ' + y + 'Z', style: 'fill:var(--surface);stroke:var(--ink);stroke-width:1.5' }, svg);
+    mk('rect', { x: x + w / 2 - 3, y: y + h - 9, width: 6, height: 9, style: 'fill:var(--ink)' }, svg);
+  }
+  var TX = { 0: 64, 1: 296 };
+  [0, 1].forEach(function(k){
+    var cx = TX[k];
+    mk('rect', { x: cx - 56, y: 34, width: 112, height: 80, rx: 8, style: 'fill:var(--surface);stroke:var(--res);stroke-width:1.5' }, svg);
+    house(cx - 44, 62, 20, 18, k === 0 ? 'var(--crimson-tint, var(--paper))' : 'var(--steel-tint, var(--paper))');
+    house(cx - 12, 56, 24, 22, k === 0 ? 'var(--crimson-tint, var(--paper))' : 'var(--steel-tint, var(--paper))');
+    house(cx + 22, 64, 18, 16, k === 0 ? 'var(--crimson-tint, var(--paper))' : 'var(--steel-tint, var(--paper))');
+    mk('text', { x: cx, y: 26, 'text-anchor': 'middle', style: SANS + ';font-size:15px;font-weight:700;fill:' + (k === 0 ? 'var(--v)' : 'var(--res)') }, svg, k === 0 ? 'Town A' : 'Town B');
+    mk('text', { x: cx, y: 134, 'text-anchor': 'middle', style: FONT + ';font-size:15px;fill:var(--ink)' }, svg, 'stay ' + (k === 0 ? '0.9' : '0.8'));
+  });
+  /* the road, with the two chances of moving */
+  mk('path', { d: 'M124 62H234l-8 -6m8 6l-8 6', style: 'fill:none;stroke:var(--ink);stroke-width:2' }, svg);
+  mk('path', { d: 'M236 92H126l8 -6m-8 6l8 6', style: 'fill:none;stroke:var(--ink);stroke-width:2' }, svg);
+  mk('text', { x: 180, y: 54, 'text-anchor': 'middle', style: FONT + ';font-size:15px;fill:var(--ink)' }, svg, 'move 0.1');
+  mk('text', { x: 180, y: 112, 'text-anchor': 'middle', style: FONT + ';font-size:15px;fill:var(--ink)' }, svg, 'move 0.2');
+  /* the person */
+  var person = mk('g', {}, svg);
+  mk('circle', { cx: 0, cy: 0, r: 9, style: 'fill:var(--paper);stroke:var(--av);stroke-width:2.5' }, person);
+  mk('circle', { cx: -3, cy: -2, r: 1.4, style: 'fill:var(--ink)' }, person);
+  mk('circle', { cx: 3, cy: -2, r: 1.4, style: 'fill:var(--ink)' }, person);
+  mk('path', { d: 'M-4 2.5q4 4 8 0', style: 'fill:none;stroke:var(--ink);stroke-width:1.5' }, person);
+  mk('path', { d: 'M0 9v10m-7 -6h14m-7 6l-6 8m6 -8l6 8', style: 'fill:none;stroke:var(--av);stroke-width:2.5' }, person);
+  /* the strip of the last 40 years */
+  var SY = 162;
+  mk('text', { x: 8, y: SY - 5, style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'the last 40 years');
+  var cells = [];
+  for (var i = 0; i < 40; i++) cells.push(mk('rect', { x: 8 + i * 8.6, y: SY, width: 7.4, height: 16, style: 'fill:none;stroke:var(--rule);stroke-width:1' }, svg));
+  /* the chart: share of years in Town A so far */
+  var CX0 = 40, CX1 = 344, CY0 = 378, CY1 = 218;
+  function cy(v){ return CY0 - (CY0 - CY1) * v; }
+  mk('line', { x1: CX0, y1: CY0, x2: CX1, y2: CY0, style: 'stroke:var(--res);stroke-width:1.5' }, svg);
+  mk('line', { x1: CX0, y1: CY0, x2: CX0, y2: CY1, style: 'stroke:var(--res);stroke-width:1.5' }, svg);
+  [[0, '0'], [0.5, '1/2'], [1, '1']].forEach(function(t){
+    mk('line', { x1: CX0 - 4, y1: cy(t[0]), x2: CX0, y2: cy(t[0]), style: 'stroke:var(--res);stroke-width:1.5' }, svg);
+    mk('text', { x: CX0 - 7, y: cy(t[0]) + 5, 'text-anchor': 'end', style: FONT + ';font-size:14px;fill:var(--muted)' }, svg, t[1]);
+  });
+  mk('text', { x: CX0, y: CY1 - 9, style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'share of years in Town A');
+  var xMax = mk('text', { x: CX1, y: CY0 + 19, 'text-anchor': 'end', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, '');
+  mk('text', { x: CX0, y: CY0 + 19, style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'year 1');
+  var guide = mk('line', { x1: CX0, y1: cy(2/3), x2: CX1, y2: cy(2/3), style: 'stroke:var(--eig);stroke-width:2;stroke-dasharray:6 4;display:none' }, svg);
+  var guideLab = mk('text', { x: CX0 - 7, y: cy(2/3) + 5, 'text-anchor': 'end', style: FONT + ';font-size:14px;fill:var(--eig);display:none' }, svg, '2/3');
+  var line = mk('polyline', { points: '', style: 'fill:none;stroke:var(--v);stroke-width:2' }, svg);
+  function step(rand){
+    town = sampleFrom([M[0][town], M[1][town]], rand);
+    years++; if (town === 0) inA++;
+    hist.push(inA / years);
+    trace.push(town); if (trace.length > 40) trace.shift();
+  }
+  function paint(){
+    var px = TX[town], py = 96;
+    person.setAttribute('transform', 'translate(' + px + ' ' + (py - 4) + ')');
+    cells.forEach(function(c, i){
+      var k = trace.length - 40 + i, v = k >= 0 ? trace[k] : null;
+      c.setAttribute('style', v === null ? 'fill:none;stroke:var(--rule);stroke-width:1' : 'fill:' + (v === 0 ? 'var(--v)' : 'var(--res)') + ';stroke:none');
+    });
+    var span = Math.max(years, 40), pts = [], stepN = Math.max(1, Math.floor(years / 600));
+    for (var j = 0; j < hist.length; j += stepN) pts.push((CX0 + (CX1 - CX0) * (j + 1) / span).toFixed(1) + ',' + cy(hist[j]).toFixed(1));
+    if (hist.length) pts.push((CX0 + (CX1 - CX0) * hist.length / span).toFixed(1) + ',' + cy(hist[hist.length - 1]).toFixed(1));
+    line.setAttribute('points', pts.join(' '));
+    xMax.textContent = 'year ' + thousands(span);
+    guide.style.display = predicted ? '' : 'none'; guideLab.style.display = predicted ? '' : 'none';
+    $('fyYear').textContent = thousands(years);
+    $('fyTown').textContent = town === 0 ? 'Town A' : 'Town B';
+    $('fyShare').textContent = years ? thousands(inA) + ' of ' + thousands(years) + ' years ≈ ' + d3(inA / years) : 'no years yet';
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  function reset(){ town = 0; years = 0; inA = 0; hist = []; trace = []; }
+  $('oneYear').addEventListener('click', function(){
+    if (years >= MAXY){ say('That is enough years for one chart: press Start again.', 'off'); return; }
+    var was = town; step(Math.random); paint();
+    say('Year ' + thousands(years) + ': the person ' + (was === town ? 'stays in Town ' + (town === 0 ? 'A' : 'B') : 'moves to Town ' + (town === 0 ? 'A' : 'B')) + '.' + (predicted ? '' : ' Try a few more years, then answer the prediction.'));
+  });
+  $('fixedRun').addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above the plate first: what share of their years does the person spend in Town A?', 'off'); return; }
+    reset(); var r = seeded(39); for (var i = 0; i < 300; i++) step(r);
+    paint(); say('300 years from Town A, the same run every time. The crimson line is the share of years in Town A so far; the green line is 2/3.', 'on');
+  });
+  $('moreRun').addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above the plate first.', 'off'); return; }
+    if (years >= MAXY){ say('That is enough years for one chart: press Start again.', 'off'); return; }
+    for (var i = 0; i < 1000; i++) step(Math.random);
+    paint(); say('1,000 more years with new random numbers. The share wanders less as the years add up.', 'on');
+  });
+  $('restart').addEventListener('click', function(){ reset(); paint(); say('Back to year 0, in Town A.'); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){
+    if (predicted) return;
+    predicted = true; paint();
+    say('The green line marks 2/3. Run 300 years, then add 1,000 years at a time.', 'on');
+  }); });
+  paint(); say('The person lives in Town A. Press Next year to move them one year at random.');
+})();
+
+/* ========== Plate 5.2: step the split ========== */
+(function(){
+  var svg = $('stepSvg'), st = $('stepStatus'), slider = $('startA'), sb = all('#plate-5-2 [data-start]');
+  var start = 1, preset = '1', year = 0, path = [];
+  var BASE = 196, H = 160, X0 = 26, W = 20, GAP = 6.2, LAST = 12;
+  function y(v){ return BASE - H * v; }
+  mk('line', { x1: X0 - 6, y1: BASE, x2: 352, y2: BASE, style: 'stroke:var(--res);stroke-width:2' }, svg);
+  var slots = [];
+  for (var n = 0; n <= LAST; n++){
+    var x = X0 + n * (W + GAP);
+    slots.push({ a: mk('rect', { x: x, y: BASE, width: W, height: 0, style: 'fill:var(--v)' }, svg),
+                 b: mk('rect', { x: x, y: BASE, width: W, height: 0, style: 'fill:var(--res)' }, svg),
+                 o: mk('rect', { x: x, y: y(1), width: W, height: H, style: 'fill:none;stroke:var(--rule);stroke-width:1' }, svg) });
+    mk('text', { x: x + W / 2, y: BASE + 16, 'text-anchor': 'middle', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, String(n));
+  }
+  mk('text', { x: 352, y: BASE + 32, 'text-anchor': 'end', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'year n');
+  mk('line', { x1: X0 - 6, y1: y(2/3), x2: 352, y2: y(2/3), style: 'stroke:var(--eig);stroke-width:2;stroke-dasharray:6 4' }, svg);
+  mk('text', { x: X0 - 8, y: y(2/3) + 5, 'text-anchor': 'end', style: FONT + ';font-size:13px;fill:var(--eig)' }, svg, '2/3');
+  mk('text', { x: X0, y: 20, style: SANS + ';font-size:13px;fill:var(--v);font-weight:700' }, svg, 'Town A');
+  mk('text', { x: X0 + 62, y: 20, style: SANS + ';font-size:13px;fill:var(--res);font-weight:700' }, svg, 'Town B');
+  var topLab = mk('text', { x: 352, y: 20, 'text-anchor': 'end', style: FONT + ';font-size:15px;fill:var(--v)' }, svg, '');
+  function powM(n){ var c1 = chainRun(M, [1, 0], n), c2 = chainRun(M, [0, 1], n); return [[c1[0], c2[0]], [c1[1], c2[1]]]; }
+  function paint(){
+    slots.forEach(function(s, n){
+      if (n < path.length){
+        var a = path[n][0];
+        s.a.setAttribute('y', y(a)); s.a.setAttribute('height', BASE - y(a));
+        s.b.setAttribute('y', y(1)); s.b.setAttribute('height', y(a) - y(1));
+      } else { s.a.setAttribute('height', 0); s.b.setAttribute('height', 0); }
+    });
+    var now = path[path.length - 1], P = powM(year);
+    topLab.textContent = 'Town A, year ' + year + ': ' + nm(now[0]);
+    $('spYear').textContent = String(year);
+    $('spSplit').textContent = '(' + nm(now[0]) + ', ' + nm(now[1]) + ')';
+    $('spPow').textContent = '[' + nm(P[0][0]) + ' ' + nm(P[0][1]) + '; ' + nm(P[1][0]) + ' ' + nm(P[1][1]) + ']';
+    press(sb, function(b){ return year === 0 && b.getAttribute('data-start') === preset; });
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  function begin(v, key){ start = v; preset = key; year = 0; path = [[v, 1 - v]]; slider.value = Math.round(v * 10) / 10; paint(); }
+  function next(){
+    if (year >= LAST) return false;
+    path.push(chainStep(M, path[path.length - 1])); year++; return true;
+  }
+  slider.addEventListener('input', function(){ begin(Math.round(Number(slider.value) * 10) / 10, null); say('At the start, Town A holds ' + nm(start) + ' of the people.'); });
+  sb.forEach(function(b){ b.addEventListener('click', function(){
+    var k = b.getAttribute('data-start');
+    begin(k === 'long' ? 2/3 : Number(k), k);
+    say(k === 'long' ? 'The long-run split: two thirds in Town A, one third in Town B.' : 'At the start, Town A holds ' + nm(start) + ' of the people.');
+  }); });
+  $('stepOn').addEventListener('click', function(){
+    if (!next()){ say('The plate shows 12 years. Press Back to the start, or choose another start.', 'off'); return; }
+    paint(); say('Year ' + year + ': the split is M to the power ' + year + ' times the start.', 'on');
+  });
+  $('stepAll').addEventListener('click', function(){ while (next()); paint(); say('Twelve years. The columns of M to the power 12 have almost come to agree.', 'on'); });
+  $('stepBack').addEventListener('click', function(){ begin(start, preset); say('Back to the start.'); });
+  begin(1, '1'); say('Start from Town A, Town B or any split, and step the years.');
+})();
+
+/* ========== Plate 5.3: round the dial ========== */
+(function(){
+  var svg = $('dialSvg'), st = $('dialStatus'), slider = $('stayP'), rb = all('#plate-5-3 [data-stay]');
+  var s = 0, step = 0, split = [1, 0, 0];
+  var C = [96, 112], R = 70;
+  function at(k, r){ var a = k * 2 * Math.PI / 3; return [C[0] + r * Math.sin(a), C[1] - r * Math.cos(a)]; }
+  mk('circle', { cx: C[0], cy: C[1], r: R, style: 'fill:var(--surface);stroke:var(--ink);stroke-width:2' }, svg);
+  /* arrows forward round the rim */
+  [0, 1, 2].forEach(function(k){
+    var a0 = k * 2 * Math.PI / 3 + 0.35, a1 = (k + 1) * 2 * Math.PI / 3 - 0.35, r = R + 12;
+    var p0 = [C[0] + r * Math.sin(a0), C[1] - r * Math.cos(a0)], p1 = [C[0] + r * Math.sin(a1), C[1] - r * Math.cos(a1)];
+    mk('path', { d: 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 0 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1), style: 'fill:none;stroke:var(--res);stroke-width:1.5' }, svg);
+    var t = [Math.cos(a1), Math.sin(a1)];
+    mk('path', { d: 'M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + 'l' + (-7 * t[0] + 4 * t[1]).toFixed(1) + ' ' + (-7 * t[1] - 4 * t[0]).toFixed(1) + 'M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + 'l' + (-7 * t[0] - 4 * t[1]).toFixed(1) + ' ' + (-7 * t[1] + 4 * t[0]).toFixed(1), style: 'fill:none;stroke:var(--res);stroke-width:1.5' }, svg);
+  });
+  mk('circle', { cx: C[0], cy: C[1], r: 3, style: 'fill:var(--ink)' }, svg);
+  var discs = [0, 1, 2].map(function(k){
+    var p = at(k, R);
+    var d = mk('circle', { cx: p[0], cy: p[1], r: 15, style: '' }, svg);
+    mk('text', { x: p[0], y: p[1] + 5, 'text-anchor': 'middle', style: FONT + ';font-size:16px;font-weight:700;fill:var(--ink)' }, svg, String(k));
+    return { d: d };
+  });
+  /* bars */
+  var BASE = 180, H = 136, BX = 216;
+  function y(v){ return BASE - H * v; }
+  mk('line', { x1: BX - 6, y1: BASE, x2: 352, y2: BASE, style: 'stroke:var(--res);stroke-width:2' }, svg);
+  mk('line', { x1: BX - 6, y1: y(1/3), x2: 352, y2: y(1/3), style: 'stroke:var(--eig);stroke-width:2;stroke-dasharray:6 4' }, svg);
+  mk('text', { x: 352, y: y(1/3) - 6, 'text-anchor': 'end', style: FONT + ';font-size:13px;fill:var(--eig)' }, svg, '1/3');
+  var bars = [0, 1, 2].map(function(k){
+    var x = BX + k * 44;
+    mk('text', { x: x + 16, y: BASE + 18, 'text-anchor': 'middle', style: FONT + ';font-size:16px;fill:var(--ink)' }, svg, String(k));
+    return { r: mk('rect', { x: x, y: BASE, width: 32, height: 0, style: 'fill:var(--v)' }, svg),
+             lab: mk('text', { x: x + 16, y: BASE, 'text-anchor': 'middle', style: FONT + ';font-size:14px;fill:var(--ink)' }, svg, '') };
+  });
+  mk('text', { x: 352, y: BASE + 34, 'text-anchor': 'end', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'mark');
+  var stepLab = mk('text', { x: BX - 6, y: 18, style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, '');
+  function dialMatrix(){ return [[s, 0, 1 - s], [1 - s, s, 0], [0, 1 - s, s]]; }
+  function paint(){
+    split.forEach(function(v, k){
+      discs[k].d.setAttribute('style', 'fill:var(--v);fill-opacity:' + (0.12 + 0.88 * v).toFixed(2) + ';stroke:var(--ink);stroke-width:1.5');
+      bars[k].r.setAttribute('y', y(v)); bars[k].r.setAttribute('height', BASE - y(v));
+      bars[k].lab.setAttribute('y', y(v) - 5); bars[k].lab.textContent = nm(v);
+    });
+    stepLab.textContent = 'step ' + step;
+    $('dlStep').textContent = String(step);
+    $('dlSplit').textContent = '(' + split.map(nm).join(', ') + ')';
+    $('dlRule').textContent = 'stay ' + nm(s) + ', forward ' + nm(1 - s);
+    press(rb, function(b){ return Math.abs(Number(b.getAttribute('data-stay')) - s) < 1e-9; });
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  function begin(v){ s = Math.round(v * 10) / 10; slider.value = s; step = 0; split = [1, 0, 0]; paint(); }
+  slider.addEventListener('input', function(){ begin(Number(slider.value)); say('The chain stays put with chance ' + nm(s) + ' and moves one mark forward with chance ' + nm(1 - s) + '. It starts at mark 0.'); });
+  rb.forEach(function(b){ b.addEventListener('click', function(){ begin(Number(b.getAttribute('data-stay'))); say('The chain stays put with chance ' + nm(s) + '. It starts at mark 0.'); }); });
+  $('dialOn').addEventListener('click', function(){ split = chainStep(dialMatrix(), split); step++; paint(); say('Step ' + step + '.', 'on'); });
+  $('dialAll').addEventListener('click', function(){ split = chainRun(dialMatrix(), split, 12); step += 12; paint(); say('Twelve more steps.', 'on'); });
+  $('dialBack').addEventListener('click', function(){ begin(s); say('Back to step 0, at mark 0.'); });
+  begin(0); say('The chain starts at mark 0. Press Next step.');
+})();
+});
+</script>
+</body>
+</html>
