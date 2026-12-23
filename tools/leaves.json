@@ -734,12 +734,20 @@
      "title": "Change of basis and diagonalisation",
      "standard_term": "diagonalisation",
      "slug": "diagonalisation",
-     "status": "planned",
-     "brief": "Read a matrix in the basis of its eigenvectors and it only stretches.",
+     "status": "built",
+     "brief": "<b>Diagonalisation</b> reads a matrix in the basis of its eigenvectors, where it only stretches: A = PDP⁻¹.",
      "demos": [
       {
        "k": 1,
        "name": "Switch to the eigen-grid"
+      },
+      {
+       "k": 2,
+       "name": "The towns in their own grid"
+      },
+      {
+       "k": 3,
+       "name": "Any grid you like"
       }
      ],
      "levels": [
@@ -747,7 +755,24 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "powers of A become easy"
+     "forward": "powers of A become easy",
+     "seo_title": "Diagonalisation and change of basis, visually",
+     "description": "Diagonalisation reads a matrix in the basis of its eigenvectors, where it only stretches. Switch grids, predict a power, then see why.",
+     "idea": "Diagonalisation reads a matrix in the basis of its eigenvectors, where it only stretches: A = PDP⁻¹.",
+     "prerequisites": [
+      5,
+      9,
+      12,
+      18
+     ],
+     "teaches": [
+      "diagonalisation",
+      "change of basis",
+      "diagonal matrix",
+      "trace"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-23"
     },
     {
      "number": 20,
@@ -1107,6 +1132,26 @@
      "term": "eigenvalue",
      "page": 18,
      "def": "The number λ that says how much a matrix stretches its eigenvector: <span class=\"vec\">Av</span> = λ<span class=\"vec\">v</span>."
+    },
+    {
+     "term": "change of basis",
+     "page": 19,
+     "def": "Moving from one grid to another: the arrows and machines stay the same, and only their numbers change."
+    },
+    {
+     "term": "diagonal matrix",
+     "page": 19,
+     "def": "A matrix whose entries off the main diagonal are all 0; it only stretches along its grid lines."
+    },
+    {
+     "term": "diagonalisation",
+     "page": 19,
+     "def": "Writing a matrix as A = PDP⁻¹, with its eigenvectors as the columns of P and its eigenvalues on the diagonal of D; possible when its eigenvectors make a basis."
+    },
+    {
+     "term": "trace",
+     "page": 19,
+     "def": "The sum of the main diagonal of a matrix; it is the same in every grid, and equals the sum of the eigenvalues."
     },
     {
      "term": "symmetric",

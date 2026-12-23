@@ -213,3 +213,23 @@ function eigen(A){
   out.kind = 'two'; out.pairs = [{ l: l1, v: unit(dir(l1)) }, { l: l2, v: unit(dir(l2)) }];
   return out;
 }
+
+// page 19: diagonalise. A matrix read in the grid of its eigenvectors: A = P D P⁻¹, with the eigenvectors as
+// the columns of P and the eigenvalues, in the same order, on the main diagonal of D. Null when A has no basis
+// of eigenvectors (one eigen-direction only, or none that is real), because then P has no inverse.
+function diagonalise(A){
+  var e = eigen(A);
+  if (e.kind === 'scalar') return { P: matrix(vec(1, 0), vec(0, 1)), D: A.slice() };
+  if (e.kind !== 'two') return null;
+  var a = e.pairs[0], b = e.pairs[1];
+  return { P: matrix(a.v, b.v), D: [a.l, 0, 0, b.l] };
+}
+
+// page 19: matrixPower. A run n times. When A can be diagonalised, A to the power n is P Dⁿ P⁻¹: in A A the
+// P⁻¹ P in the middle is I, so only the eigenvalues are raised to the power n. Otherwise compose A n times.
+function matrixPower(A, n){
+  var d = diagonalise(A), out = matrix(vec(1, 0), vec(0, 1));
+  if (d) return compose(d.P, compose([Math.pow(d.D[0], n), 0, 0, Math.pow(d.D[3], n)], inverse(d.P)));
+  for (var k = 0; k < n; k++) out = compose(A, out);
+  return out;
+}
