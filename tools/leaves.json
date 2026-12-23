@@ -2098,7 +2098,7 @@
      "title": "The graph as a table",
      "standard_term": "adjacency matrix",
      "slug": "adjacency-matrix",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>adjacency matrix</b> of a graph has a 1 where an edge joins two vertices, and 0 elsewhere.",
      "demos": [
       {
@@ -2119,7 +2119,22 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the graph as a matrix that passes scores along its arrows"
+     "forward": "the graph as a matrix that passes scores along its arrows",
+     "seo_title": "Adjacency matrix: a graph as a table of numbers",
+     "description": "The adjacency matrix of a graph has a 1 where an edge joins two vertices, and 0 elsewhere. Fill the table, predict its 1s, then see why.",
+     "idea": "The adjacency matrix of a graph has a 1 where an edge joins two vertices, and 0 elsewhere.",
+     "prerequisites": [
+      1,
+      2,
+      3
+     ],
+     "teaches": [
+      "adjacency matrix",
+      "spread",
+      "adjacency list"
+     ],
+     "card": "#fillBox",
+     "published": "2026-12-23"
     },
     {
      "number": 5,
@@ -2547,6 +2562,26 @@
      "term": "diameter",
      "page": 3,
      "def": "The most steps between any two vertices of a connected graph, each counted along a shortest path between them."
+    },
+    {
+     "term": "adjacency matrix",
+     "page": 4,
+     "def": "A table with a row and a column for each vertex, holding 1 where an edge joins the two and 0 elsewhere. In this leaf, column j lists where the edges of vertex j go."
+    },
+    {
+     "term": "spread",
+     "page": 4,
+     "def": "The house word for multiplying an adjacency matrix by a list of numbers, one per vertex: each vertex passes its number along every edge out of it, and collects what arrives."
+    },
+    {
+     "term": "adjacency list",
+     "page": 4,
+     "def": "Another way to store a graph: for each vertex, the list of vertices its edges go to. It takes less room than the matrix when edges are few."
+    },
+    {
+     "term": "weighted adjacency matrix",
+     "page": 4,
+     "def": "An adjacency matrix whose cells hold the weights on the edges instead of 1s, such as the shares of people that move between the two towns each year."
     }
    ]
   },

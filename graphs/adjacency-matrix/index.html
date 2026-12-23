@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="graphs">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Adjacency matrix: a graph as a table of numbers | Sangathika</title>
+<meta name="description" content="The adjacency matrix of a graph has a 1 where an edge joins two vertices, and 0 elsewhere. Fill the table, predict its 1s, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/graphs/adjacency-matrix/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Adjacency matrix: a graph as a table of numbers">
+<meta property="og:description" content="The adjacency matrix of a graph has a 1 where an edge joins two vertices, and 0 elsewhere. Fill the table, predict its 1s, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/graphs/adjacency-matrix/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/graphs-adjacency-matrix.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the The graph as a table: adjacency matrix lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The graph as a table: adjacency matrix","description":"The adjacency matrix of a graph has a 1 where an edge joins two vertices, and 0 elsewhere. Fill the table, predict its 1s, then see why.","url":"https://www.sangathika.com/graphs/adjacency-matrix/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"adjacency matrix","url":"https://www.sangathika.com/graphs/#term-adjacency-matrix"},{"@type":"DefinedTerm","name":"spread","url":"https://www.sangathika.com/graphs/#term-spread"},{"@type":"DefinedTerm","name":"adjacency list","url":"https://www.sangathika.com/graphs/#term-adjacency-list"}],"isPartOf":{"@type":"Course","name":"Graphs","url":"https://www.sangathika.com/graphs/"},"position":4,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://www.sangathika.com/assets/cards/graphs-adjacency-matrix.png","competencyRequired":[{"@type":"DefinedTerm","name":"vertices and edges"},{"@type":"DefinedTerm","name":"directed graphs"},{"@type":"DefinedTerm","name":"connected graph"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Graphs","item":"https://www.sangathika.com/graphs/"},{"@type":"ListItem","position":3,"name":"The graph as a table: adjacency matrix","item":"https://www.sangathika.com/graphs/adjacency-matrix/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* the dots and lines of every graph plate: a focus ring for the keyboard */
+.gsvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.gsvg .gv{cursor:grab;outline:none}
+.gsvg .gv .ring{opacity:0}
+.gsvg .gv:focus-visible .ring{opacity:1}
+/* Plate 4.1: a line is tapped through a wide clear stroke */
+.gsvg .gl{cursor:pointer;outline:none}
+.gsvg .gl .hit{stroke:transparent}
+.gsvg .gl:focus-visible .hit{stroke:var(--ink);stroke-opacity:.18}
+/* matrices wider than the shared 2 and 3 columns */
+.mat.m4{grid-template-columns:repeat(4,auto)}
+.mat.m5{grid-template-columns:repeat(5,auto)}
+/* the tables of Plates 4.1 and 4.2: one row and one column per vertex */
+.fillbox{display:flex;flex-direction:column;align-items:center;gap:.6rem;background:var(--paper)}
+.fillbox .gsvg{max-width:21rem}
+.lesson table.adj:not(.pages){width:auto;border-collapse:collapse;font-family:var(--f-mono);font-size:.95rem;margin:0 auto}
+.lesson table.adj:not(.pages) th,.lesson table.adj:not(.pages) td{padding:0;text-align:center;vertical-align:middle;border:1px solid var(--rule);width:2.3rem;height:2.1rem;letter-spacing:0;text-transform:none;font-size:.95rem}
+.lesson table.adj:not(.pages) th{font-family:var(--f-display);font-weight:700;color:var(--ink);background:var(--surface)}
+.lesson table.adj:not(.pages) th.corner{background:transparent;border-color:transparent}
+.lesson table.adj:not(.pages) .sum{font-family:var(--f-mono);font-weight:500;color:var(--muted);background:transparent}
+.adj td.z{color:var(--muted)}
+.adj td.one{font-weight:700;color:var(--ink)}
+.adj button{all:unset;box-sizing:border-box;display:block;width:100%;height:2.1rem;line-height:2.1rem;cursor:pointer;text-align:center}
+.adj button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.adj th.hv,.adj td.hv{box-shadow:inset 0 0 0 2px var(--v)}
+.adj th.hv{color:var(--v)}
+.adj th.ha,.adj td.ha{box-shadow:inset 0 0 0 2px var(--av)}
+.adj th.ha{color:var(--av)}
+.adj td.hv.ha{box-shadow:inset 0 0 0 2px var(--v),inset 0 0 0 4px var(--av)}
+.adj td.found{background:var(--eig-soft);box-shadow:inset 0 0 0 2px var(--eig)}
+.tlabel{font-size:.85rem;color:var(--muted);margin:0;text-align:center}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Graphs</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Graphs · lesson 4</p>
+    <h1>The graph as a table: the adjacency matrix</h1>
+    <p class="idea">The <strong>adjacency matrix</strong> of a graph has a 1 where an edge joins two vertices, and 0 elsewhere.</p>
+    <p class="lede">How can a table of numbers hold a whole graph? The plate shows the house of lesson 1 and a table with one row and one column for each of its five vertices. Every cell starts at 0. Tap a line of the house and the table records it. Drag the dots if you like, then predict before you fill the table.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The house has 6 edges. When every edge is in the table, how many 1s will the table hold?</p><div class="opts"><button class="opt" type="button">6, one for each edge</button><button class="opt" type="button">5, one for each vertex</button><button class="opt" type="button" data-correct>12</button><button class="opt" type="button">25, one in every cell</button></div><p class="fb" hidden aria-live="polite">12. Each edge fills two cells. The edge {A, B} joins A to B and B to A at once, so it puts a 1 in row A, column B and another in row B, column A. 6 edges make 12 1s, and the other 13 cells stay 0. Tap the lines in the plate, or press Enter every edge, to watch them arrive.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../vertices-and-edges/">lesson 1, vertices and edges</a>, <a href="../directed-graphs/">lesson 2, directed graphs</a> and <a href="../connected-graphs/">lesson 3, connected graphs</a>; and from Linear Algebra, <a href="../../linear-algebra/linear-transformations/">lesson 7, matrices as machines</a> and <a href="../../linear-algebra/matrix-vector-multiplication/">lesson 8, matrix times vector</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-dot">dot</a> is a vertex as it is drawn, a <a href="../#term-line">line</a> is an edge as it is drawn, an <a href="../#term-arrow">arrow</a> is an edge with a direction, and a page <a href="../#term-reach">reaches</a> another when a path joins them. From Linear Algebra it borrows the <a href="../../linear-algebra/#term-machine">machine</a>: a matrix read down its columns. One more house word, the spread, is met in Layer 2, where it is linked.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-4-1">
+    <p class="plate-title"><b>Plate 4.1</b> · Fill the table</p>
+    <div class="fillbox" id="fillBox">
+      <svg class="gsvg drag" id="fillSvg" viewBox="0 0 300 240" role="group" aria-labelledby="fillTitle" style="aspect-ratio:5/4"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="fillTitle">The house of lesson 1: a square A, B, C, D with a roof E joined to A and B, six lines in all.</title></svg>
+      <table class="adj" id="fillTable" aria-label="The adjacency matrix of the drawing: one row and one column for each vertex">
+        <thead><tr><th class="corner" scope="col"><span class="sr">Row, column</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td class="z"><button type="button" aria-label="Row A, column A">0</button></td><td class="z"><button type="button" aria-label="Row A, column B">0</button></td><td class="z"><button type="button" aria-label="Row A, column C">0</button></td><td class="z"><button type="button" aria-label="Row A, column D">0</button></td><td class="z"><button type="button" aria-label="Row A, column E">0</button></td></tr>
+          <tr><th scope="row">B</th><td class="z"><button type="button" aria-label="Row B, column A">0</button></td><td class="z"><button type="button" aria-label="Row B, column B">0</button></td><td class="z"><button type="button" aria-label="Row B, column C">0</button></td><td class="z"><button type="button" aria-label="Row B, column D">0</button></td><td class="z"><button type="button" aria-label="Row B, column E">0</button></td></tr>
+          <tr><th scope="row">C</th><td class="z"><button type="button" aria-label="Row C, column A">0</button></td><td class="z"><button type="button" aria-label="Row C, column B">0</button></td><td class="z"><button type="button" aria-label="Row C, column C">0</button></td><td class="z"><button type="button" aria-label="Row C, column D">0</button></td><td class="z"><button type="button" aria-label="Row C, column E">0</button></td></tr>
+          <tr><th scope="row">D</th><td class="z"><button type="button" aria-label="Row D, column A">0</button></td><td class="z"><button type="button" aria-label="Row D, column B">0</button></td><td class="z"><button type="button" aria-label="Row D, column C">0</button></td><td class="z"><button type="button" aria-label="Row D, column D">0</button></td><td class="z"><button type="button" aria-label="Row D, column E">0</button></td></tr>
+          <tr><th scope="row">E</th><td class="z"><button type="button" aria-label="Row E, column A">0</button></td><td class="z"><button type="button" aria-label="Row E, column B">0</button></td><td class="z"><button type="button" aria-label="Row E, column C">0</button></td><td class="z"><button type="button" aria-label="Row E, column D">0</button></td><td class="z"><button type="button" aria-label="Row E, column E">0</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="row" role="group" aria-label="Plate controls">
+      <button class="btn" type="button" id="fillAll">Enter every edge</button>
+      <button class="tog" type="button" id="fillReset">Start again</button>
+    </div>
+    <dl class="ro">
+      <dt>Edges</dt><dd id="fillEdges"></dd>
+      <dt>1s</dt><dd id="fillOnes"></dd>
+      <dt>Chosen</dt><dd id="fillChosen"></dd>
+    </dl>
+    <p class="status" id="fillStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 4.1: after the prediction, tap a line to enter its edge in the table, or tap a cell to draw the edge it names; tap again to take it out. The cells of the last edge entered are green. Tap a dot to choose it: it turns crimson, and its column is outlined. Drag a dot to move it; the table does not change. Keyboard: Tab to a dot, a line or a cell, and press Enter.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vertices-and-edges/" title="Lesson 1: Dots and lines" aria-label="Lesson 1: Dots and lines">01</a></li><li class="built"><a href="../directed-graphs/" title="Lesson 2: One-way streets" aria-label="Lesson 2: One-way streets">02</a></li><li class="built"><a href="../connected-graphs/" title="Lesson 3: Getting there" aria-label="Lesson 3: Getting there">03</a></li><li class="built current"><a href="../adjacency-matrix/" title="Lesson 4: The graph as a table" aria-label="Lesson 4: The graph as a table" aria-current="page">04</a></li><li><span title="Lesson 5: Counting walks" aria-label="Lesson 5: Counting walks">05</span></li><li><span title="Lesson 6: Shaking hands" aria-label="Lesson 6: Shaking hands">06</span></li><li><span title="Lesson 7: Euler&#x27;s bridges" aria-label="Lesson 7: Euler&#x27;s bridges">07</span></li><li><span title="Lesson 8: Trees" aria-label="Lesson 8: Trees">08</span></li><li><span title="Lesson 9: Searching in rings" aria-label="Lesson 9: Searching in rings">09</span></li><li><span title="Lesson 10: Shortest roads" aria-label="Lesson 10: Shortest roads">10</span></li><li><span title="Lesson 11: Colours apart" aria-label="Lesson 11: Colours apart">11</span></li><li><span title="Lesson 12: No crossings" aria-label="Lesson 12: No crossings">12</span></li><li><span title="Lesson 13: Two sides" aria-label="Lesson 13: Two sides">13</span></li><li><span title="Lesson 14: Wandering" aria-label="Lesson 14: Wandering">14</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 3 and Linear Algebra lesson 8</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>In the little web of lessons 2 and 3, which pages does A reach along the arrows?</p><div class="opts"><button class="opt" type="button" data-correct>A, B and C</button><button class="opt" type="button">All five: D links to C, so C and D are joined</button><button class="opt" type="button">Only B and C, its two arrows</button></div><p class="fb" hidden aria-live="polite">A reaches B and C by its two arrows, and itself, and nothing more, because no arrow leaves A, B and C: the trap of lesson 3. The arrow D → C runs into the trap, not out of it. <a href="../connected-graphs/#plate-3-3">Plate 3.3 of lesson 3, connected graphs</a>, lights what each page reaches. This lesson writes the same seven arrows into a table.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The machine <span class="mat"><span>2</span><span>1</span><span>0</span><span>3</span></span> has columns (2, 0) and (1, 3). What is the machine times (1, 1)?</p><div class="opts"><button class="opt" type="button" data-correct>(3, 3)</button><button class="opt" type="button">(2, 3), the numbers on its diagonal</button><button class="opt" type="button">(2, 0), its first column</button></div><p class="fb" hidden aria-live="polite">Times (1, 1) takes one of each column and adds them: (2, 0) + (1, 3) = (3, 3). Read across the rows, the same answer is each row added up: 2 + 1 = 3 and 0 + 3 = 3. <a href="../../linear-algebra/matrix-vector-multiplication/#plate-8-1">Plate 8.1 of Linear Algebra lesson 8, matrix times vector</a>, shows both readings. Here a table of 1s and 0s times a list of 1s will count arrows.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>A row and a column per vertex</a></li>
+    <li><a href="#l2"><span>2</span>Arrows into columns, and the spread</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: weights, and the two towns</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: labels, 1s and the diagonal</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: spreading again</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">A row and a column for every vertex</h2>
+  </div>
+  <div class="prose">
+    <p>The table in Plate 4.1 has one row and one column for each vertex, in the order A, B, C, D, E. The cell in row A, column B answers one question: is A joined to B? It holds 1 for yes and 0 for no. A table of numbers like this is a matrix, and because it records which vertices are adjacent, joined by an edge, it is called the <a href="../#term-adjacency-matrix">adjacency matrix</a> of the graph. It holds the whole graph: from the table alone you can draw every edge again.</p>
+    <p>An edge of the house has no direction. The edge {A, B} says that A is joined to B and, in the same breath, that B is joined to A. So it fills two cells, row A, column B and row B, column A, and the house's 6 edges give 12 1s. The two cells of an edge sit on opposite sides of the diagonal that runs from the top left to the bottom right, so the table reads the same across its rows as down its columns. A matrix like that is <a href="../../linear-algebra/#term-symmetric">symmetric</a>: it equals its own <a href="../../linear-algebra/#term-transpose">transpose</a>, as Linear Algebra lesson 8 put it. The diagonal itself holds row A, column A, and so on. It would record an edge from a vertex to itself, and a simple graph has none, so its diagonal is all 0s.</p>
+    <p>Read one column. Column C of the house has its 1s in rows B and D: the neighbours of C. A column lists a vertex's neighbours, and adds up to its degree. The house's columns add up to 3, 3, 2, 2 and 2, which make 12, the number of 1s.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A distance chart, and an adjacency matrix</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A road atlas</p>
+        <h3>The distance chart</h3>
+        <p>An atlas often has a chart of distances between towns: a row and a column for each town, and in each cell the distance between them. Most atlases print only half of it, a triangle, because the distance from A to B is the distance from B to A.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A graph</p>
+        <h3>The house as a table</h3>
+        <p>The adjacency matrix also has a row and a column for each vertex, and it too is the same on both sides of its diagonal. Each cell holds only 1 or 0.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both record every pair of towns once in each direction, and the chart's two halves agree for the same reason the house's do: a road, like a line, goes both ways. The comparison breaks at the half the atlas leaves out. The adjacency matrix keeps both halves and writes each edge twice, because for arrows the two halves will not agree: an arrow from A to B says nothing about B to A. That is why one edge of the house makes two 1s, not one.</p>
+      <p>The table also keeps nothing of the drawing. Drag the dots of Plate 4.1 into a tangle and not one cell changes, just as lesson 1 found that dragging changes the drawing and not the graph.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>You enter the house's edge {B, E} in an empty table. Which cells change from 0 to 1?</p><div class="opts"><button class="opt" type="button">Only row B, column E</button><button class="opt" type="button" data-correct>Row B, column E and row E, column B</button><button class="opt" type="button">Every cell of row B and of row E</button></div><p class="fb" hidden aria-live="polite">An edge with no direction joins B to E and E to B at once, so it fills the cell in row B, column E and the cell in row E, column B, one on each side of the diagonal. One edge, two 1s. The other cells of rows B and E belong to other pairs.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>You drag the dots of the house into a tangle in which three lines cross. What happens to its adjacency matrix?</p><div class="opts"><button class="opt" type="button">The crossings add 1s to the table</button><button class="opt" type="button">The 1s move, because the dots moved</button><button class="opt" type="button" data-correct>Nothing: the same pairs are joined, so every cell stays as it was</button></div><p class="fb" hidden aria-live="polite">The table records only which pairs are joined. Moving a dot moves no edge from one pair to another, and a crossing is not a vertex, so it has no row or column. The tangle and the house have the same table.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The adjacency matrix of a directed graph, and the spread</h2>
+  </div>
+  <div class="prose">
+    <p>An arrow goes one way, so it fills one cell. Which one is a choice, and this leaf makes it the way Linear Algebra reads a matrix: down its columns. In <a href="../../linear-algebra/linear-transformations/">lesson 7 of that leaf, matrices as machines</a>, column 1 of a machine is where the first input goes. Here <strong>column j lists where the arrows of vertex j go</strong>, so the entry in row i, column j is 1 when there is an arrow from j to i. The column says from, and the row says to.</p>
+    <p>Call the little web's adjacency matrix <span class="m">L</span>. Its columns are A, B, C, D, E in order, and so are its rows:</p>
+    <p class="eq"><span class="m">L</span> = <span class="mat m5"><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span></span></p>
+    <p>Column A holds 1s in rows B and C: the arrows A → B and A → C. Each column adds up to the page's out-degree, 2, 1, 1, 2 and 1, and each row adds up to its in-degree, 1, 1, 3, 1 and 1. Both lists add up to 7, the number of arrows.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: which column of <span class="m">L</span> holds the most 1s?</summary>
+    <p>Columns A and D, with 2 each: the pages with two arrows out. C is linked to by three pages, so it has the most 1s in its row, not its column. Choose A, then C, in Plate 4.2 to see the difference.</p>
+  </details>
+  <div class="plate" id="plate-4-2">
+    <p class="plate-title"><b>Plate 4.2</b> · Arrows into columns</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="gsvg drag" id="colSvg" viewBox="0 0 300 250" role="group" aria-labelledby="colTitle" style="aspect-ratio:6/5"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="colTitle">The little web: five pages, A to E, with seven arrows, A to B, A to C, B to C, C to A, D to C, D to E and E to D.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>Tap a page, or the letter at the top of its column. Its arrows out and its column turn crimson; its arrows in and its row turn grey-blue. You may also drag a page.</p>
+        <p class="tlabel">Columns: from. Rows: to.</p>
+        <div class="tbl-wrap">
+        <table class="adj" id="colTable" aria-label="The adjacency matrix L of the little web, with the sum of each row and column">
+          <thead><tr><th class="corner" scope="col"><span class="sr">To, from</span></th><th scope="col"><button type="button" data-p="A" aria-label="Choose column A">A</button></th><th scope="col"><button type="button" data-p="B" aria-label="Choose column B">B</button></th><th scope="col"><button type="button" data-p="C" aria-label="Choose column C">C</button></th><th scope="col"><button type="button" data-p="D" aria-label="Choose column D">D</button></th><th scope="col"><button type="button" data-p="E" aria-label="Choose column E">E</button></th><th class="sum" scope="col">in</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td class="z">0</td><td class="z">0</td><td class="one">1</td><td class="z">0</td><td class="z">0</td><td class="sum">1</td></tr>
+            <tr><th scope="row">B</th><td class="one">1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="sum">1</td></tr>
+            <tr><th scope="row">C</th><td class="one">1</td><td class="one">1</td><td class="z">0</td><td class="one">1</td><td class="z">0</td><td class="sum">3</td></tr>
+            <tr><th scope="row">D</th><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="one">1</td><td class="sum">1</td></tr>
+            <tr><th scope="row">E</th><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="one">1</td><td class="z">0</td><td class="sum">1</td></tr>
+            <tr><th class="sum" scope="row">out</th><td class="sum">2</td><td class="sum">1</td><td class="sum">1</td><td class="sum">2</td><td class="sum">1</td><td class="sum">7</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <dl class="ro">
+          <dt>Chosen</dt><dd id="colChosen"></dd>
+          <dt>Column</dt><dd id="colOut"></dd>
+          <dt>Row</dt><dd id="colIn"></dd>
+        </dl>
+        <p class="status" id="colStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>For arrows, rows and columns cannot be swapped. Turn <span class="m">L</span> over its diagonal and the 1 in row C, column D, the arrow D → C, moves to row D, column C, which would record an arrow C → D. The web has no such arrow: lesson 3 found that C cannot reach D at all. Many graph theory books write the table the other way round, with row i listing the arrows out of i. Their table is the transpose of this one, and either works if you say which you use. This leaf uses columns, as Linear Algebra and the two towns do. For a graph with lines the two agree, because its table is symmetric.</p>
+  </div>
+  <div class="sub" style="padding-top:0">
+    <h3>The matrix as a machine: the spread</h3>
+    <div class="prose">
+      <p>A matrix is a machine, so feed it a list: one number for each page. By <a href="../../linear-algebra/matrix-vector-multiplication/">Linear Algebra lesson 8</a>, entry i of the output is row i of the matrix times the list. Row C of <span class="m">L</span> has its 1s under A, B and D, so entry C adds up the numbers of A, B and D: the pages that link to C. Read down the columns instead, and each page sends its number along every arrow out of it. Both readings say the same thing: every page passes its number along its arrows, and every page collects what arrives. The house word for this step is a <a href="../#term-spread">spread</a>.</p>
+      <p>Spread a list of 1s, and each page collects one 1 for every arrow in: <span class="m">L</span> times (1, 1, 1, 1, 1) is (1, 1, 3, 1, 1), the in-degrees. Give the pages scores instead, and a spread hands each page the scores of the pages that link to it. The PageRank fruit of the Linear Algebra leaf, still to be written, ranks pages by spreading scores like this.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: every page starts with score 1. After one spread in Plate 4.3, which page holds the most?</summary>
+    <p>C, with 3: it collects the 1s of A, B and D, its three links in. Every other page has one link in and holds 1.</p>
+  </details>
+  <div class="plate" id="plate-4-3">
+    <p class="plate-title"><b>Plate 4.3</b> · Pass the scores</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="gsvg drag" id="passSvg" viewBox="0 0 300 250" role="group" aria-labelledby="passTitle" style="aspect-ratio:6/5"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="passTitle">The little web with a score written beside each page. The arrows that carried a score in the last spread are grey-blue.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>Choose the starting scores, then press Spread. Every page passes its score along each of its arrows, and each page's new score is what arrives. The arrows that carried a score turn grey-blue, and the page that now holds the most is green. Press Spread again to repeat. You may also drag a page.</p>
+        <p class="small">Keyboard: Tab to a button and press Enter. Tab to a page; the arrow keys move it.</p>
+        <div class="row" role="group" aria-label="Starting scores">
+          <button class="tog" type="button" data-s="ones" aria-pressed="true">Every page 1</button>
+          <button class="tog" type="button" data-s="d" aria-pressed="false">Only D, with 1</button>
+        </div>
+        <div class="row" role="group" aria-label="Plate controls">
+          <button class="btn" type="button" id="passGo">Spread</button>
+          <button class="tog" type="button" id="passReset">Start again</button>
+        </div>
+        <dl class="ro">
+          <dt>Spreads</dt><dd id="passN"></dd>
+          <dt>Scores</dt><dd id="passScores"></dd>
+          <dt>Total</dt><dd id="passTotal"></dd>
+        </dl>
+        <p class="status" id="passStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>A table is not the only way to store a graph. An <a href="../#term-adjacency-list">adjacency list</a> writes down, for each vertex, where its edges go: A: B, C; B: C; C: A; D: C, E; E: D. A graph with many vertices and few edges takes far less room that way, since the matrix spends a cell on every pair. The matrix is the form that a machine can multiply.</p>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds two functions to the leaf's library, <a href="../sam.js">sam.js</a>. <code>adjacency(G)</code> builds the adjacency matrix in the order of the vertex list, column = from and row = to; an edge with no direction fills both of its cells. <code>spread(A, x)</code> multiplies a matrix by a list, one number for each vertex. Plates 4.1 and 4.2 call <code>adjacency</code>, and Plate 4.3 calls both.</p>
+<pre><code>var W = { vertices: ["A", "B", "C", "D", "E"],
+          edges: [["A", "B"], ["A", "C"], ["B", "C"], ["C", "A"],
+                  ["D", "C"], ["D", "E"], ["E", "D"]],
+          directed: true };   // the little web
+var L = adjacency(W);
+L[2]                         // [1, 1, 0, 1, 0]: row C, from A, B and D
+spread(L, [1, 1, 1, 1, 1])   // [1, 1, 3, 1, 1], the in-degrees
+
+var H = { vertices: ["A", "B", "C", "D", "E"],
+          edges: [["A", "B"], ["B", "C"], ["C", "D"],
+                  ["D", "A"], ["A", "E"], ["B", "E"]],
+          directed: false };  // the house
+adjacency(H)[2]              // [0, 1, 0, 1, 0]: C's neighbours, B and D</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>In the adjacency matrix of a directed graph, written as this leaf writes it, the entry in row C, column A is 1. Which arrow does it record?</p><div class="opts"><button class="opt" type="button" data-correct>An arrow from A to C</button><button class="opt" type="button">An arrow from C to A</button><button class="opt" type="button">Arrows both ways between A and C</button></div><p class="fb" hidden aria-live="polite">The column says from and the row says to, so row C, column A is an arrow from A to C. An arrow from C to A would sit in row A, column C. For arrows the two cells are different: one can be 1 while the other is 0.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>Column D of the little web's matrix <span class="m">L</span> adds up to 2. What does the 2 count?</p><div class="opts"><button class="opt" type="button">The arrows into D</button><button class="opt" type="button" data-correct>The arrows out of D, to C and to E</button><button class="opt" type="button">The pages that D reaches</button></div><p class="fb" hidden aria-live="polite">Column D lists where D's arrows go: its 1s sit in rows C and E. So it adds up to D's out-degree, 2. The arrows into D are counted by row D, which holds a single 1, from E. D reaches all five pages, but most of them only through other pages.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: the two towns' matrix read as a graph with weights on its arrows; what changes when the vertices are relabelled, how many 1s a table holds, and what its diagonal records; and what happens when the scores are spread again and again. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Weights on the arrows: the two towns as an adjacency matrix</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Read the two towns' matrix as a graph with weights on its arrows, and see why their total stays the same.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Lesson 2 drew the two towns of <a href="../../linear-algebra/eigenvectors/#plate-18-3">Linear Algebra lesson 18, eigenvectors</a>, as two vertices with four arrows: each year 0.9 of Town A's people stay and 0.1 move to Town B, while 0.2 of Town B's people move to Town A and 0.8 stay. Linear Algebra wrote the same year as a matrix:</p>
+    <p class="eq"><span class="m">M</span> = <span class="mat"><span>0.9</span><span>0.2</span><span>0.1</span><span>0.8</span></span></p>
+    <p>Read it as this lesson reads a table. Column A lists where Town A's arrows go: 0.9 to A and 0.1 to B. Column B lists where Town B's arrows go. Instead of 1s, the cells hold the weights on the arrows, so <span class="m">M</span> is a <a href="../#term-weighted-adjacency-matrix">weighted adjacency matrix</a>, and the same convention, column = from, fits it with nothing changed.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: <span class="m">M</span> has numbers on its diagonal, 0.9 and 0.8. Which arrows do they record?</summary>
+    <p>The loops. Row A, column A records an arrow from Town A to Town A: the people who stay. A simple graph has no loops and a diagonal of 0s; the two towns have a loop at each town, so their diagonal is full.</p>
+  </details>
+  <div class="prose">
+    <p>Each column of <span class="m">M</span> adds up to 1, because every person goes somewhere. So a spread with <span class="m">M</span> moves people and never makes or loses any: <span class="m">M</span> times (3,000, 27,000) is (8,100, 21,900), still 30,000, as in Plate 2.3 of <a href="../directed-graphs/#plate-2-3">lesson 2, directed graphs</a>. The little web's columns add up to its out-degrees instead, so a page with two arrows out passes its score along both, whole. A fair ranking would split each page's score among its arrows, so that each column adds up to 1, as <span class="m">M</span>'s do. The PageRank fruit of the Linear Algebra leaf, still to be written, makes that split.</p>
+    <p>The Canopy challenge of <a href="../../linear-algebra/linear-transformations/#challenge-7-3">Linear Algebra lesson 7</a> already met an adjacency matrix: <span class="mat"><span>0</span><span>1</span><span>1</span><span>1</span></span> counted the trips of a traveller on the road between the towns and on Town B's ring road. The ring road leaves Town B and comes back to it: a loop, and the 1 in row B, column B.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Every page of the little web starts with score 1, a total of 5. After one spread with <span class="m">L</span>, what is the total?</p><div class="opts"><button class="opt" type="button">5: a spread only moves scores along the arrows</button><button class="opt" type="button" data-correct>7: each page passes its score along every arrow out, and the out-degrees add up to 7</button><button class="opt" type="button">10: every page passes its score to two pages</button></div><p class="fb" hidden aria-live="polite">A page with two arrows out passes its score along both, whole, so its 1 is counted twice; a page with one arrow passes it once. The total after the spread is 2 + 1 + 1 + 2 + 1 = 7, the sum of the out-degrees. The two towns keep their total only because each column of <span class="m">M</span> adds up to 1.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Relabelling, counting the 1s, and the diagonal</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See what a new order of the vertices does to the table, how many 1s it holds, and where the degrees are.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The order of the vertices is a choice.</strong> Swap the labels A and E of the house, so the roof is called A and the corner called E. The graph is the same, but the table changes: rows A and E swap places, and so do columns A and E. A row and a column always move together, because both belong to one vertex. Two graphs have the same shape, isomorphic in lesson 1's word, exactly when some new order of one graph's vertices turns its table into the other's.</p>
+    </div></li>
+    <li><div>
+      <p><strong>How many 1s.</strong> Each column adds up to a degree, or to an out-degree for arrows, so the 1s of a table number the degrees added up. For a graph with lines that is twice the number of edges, since each edge fills two cells: 12 for the house. For a directed graph it is the number of arrows, since each arrow fills one cell: 7 for the little web.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The diagonal records loops, not degrees.</strong> The entry in row A, column A records an edge from A to itself. A simple graph has no loops, so its diagonal is all 0s, however many edges each vertex has. The degree of a vertex is the sum of its column. A graph with loops, like the two towns, has entries on its diagonal, and those record the loops alone.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: after A and E of the house swap labels, what does column A add up to?</summary>
+    <p>2. The vertex now called A is the roof, joined to the two corners now called E and B, so its column holds two 1s. The old A, now called E, keeps its degree of 3 in column E.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>In the adjacency matrix of the house, what is the entry in row A, column A?</p><div class="opts"><button class="opt" type="button">3, the degree of A</button><button class="opt" type="button" data-correct>0: no edge joins A to itself; the degree of A, 3, is the sum of column A</button><button class="opt" type="button">1, because A is a vertex of the graph</button></div><p class="fb" hidden aria-live="polite">The diagonal entry for A answers whether A is joined to itself, and the house has no loops, so it is 0. The degree of A is read by adding up column A: 1s in rows B, D and E, so 3.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Spreading again and again</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Spread the little web's scores twice, then many times, and watch the trap of lesson 3 appear in the numbers.</span><span class="mins">about 2 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Start <a href="#plate-4-3">Plate 4.3</a> from every page 1 and press Spread twice. After one spread the scores are (1, 1, 3, 1, 1); after two they are (3, 1, 3, 1, 1). A now holds 3, although only C links to A: C held 3 after the first spread, and passed all of it on. Two spreads are one machine, <span class="m">L</span> times <span class="m">L</span>, written <span class="m">L</span>², as <a href="../../linear-algebra/matrix-multiplication/">Linear Algebra lesson 9, composition</a>, chains two machines into one.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: keep pressing Spread. What happens to the scores of D and E?</summary>
+    <p>They stay at 1 for ever. D collects only E's score and E only D's, so the two pass one 1 back and forth. Meanwhile A, B and C keep growing: after 10 spreads they hold 31, 23 and 41. Every score that enters the trap {A, B, C} stays there and is passed round and round.</p>
+  </details>
+  <div class="prose">
+    <p>That is the trap of <a href="../connected-graphs/">lesson 3</a>, seen in numbers: nothing leaves {A, B, C}, so a ranking by spreading piles up there. And <span class="m">L</span>² holds counts of its own: its entry in row A, column D is 1. Lesson 5 of this leaf says what it counts.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The adjacency matrix of a graph has a row and a column for each vertex, and a 1 where an edge joins them. Lines fill two cells, so the table is symmetric; arrows fill one, in the column of the vertex they leave and the row of the vertex they reach. Times a list, the matrix spreads each vertex's number along its arrows.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-4-1" data-level="seed" data-mode="number" data-answer="6">
+  <div class="chead"><span class="chip seed">Seed</span><h3>A table, read back</h3></div>
+  <p class="needs">Needs: this lesson, Layer 1.</p>
+  <p>A graph has this adjacency matrix, with its vertices in the order P, Q, R, S:</p>
+  <p class="eq"><span class="mat m4"><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span></span></p>
+  <p>How many edges does the graph have?</p>
+  <form class="commit"><label><span>The number of edges</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The table is symmetric. What does that tell you about the edges: do they have a direction?</p></details><details class="hint"><summary>Hint 2</summary><p>Count the 1s. How many cells does one edge fill?</p></details><details class="hint"><summary>Hint 3</summary><p>Every cell off the diagonal is 1. Which pairs of P, Q, R and S are joined?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The table is symmetric with 0s on its diagonal, so it belongs to a simple graph with lines. It holds 16 − 4 = 12 1s, and each edge fills two cells, so the graph has 12 ÷ 2 = <strong>6</strong> edges.</p><p>Read pair by pair, every cell off the diagonal is 1, so every pair of the four vertices is joined: PQ, PR, PS, QR, QS and RS. This is the complete graph on 4 vertices from lesson 1, whose 4 × 3 ÷ 2 = 6 edges agree with the count. The step is to read the graph from its table, the other way from the hook.</p></details>
+</article>
+<article class="challenge" id="challenge-4-2" data-level="branch" data-mode="number" data-answer="20">
+  <div class="chead"><span class="chip branch">Branch</span><h3>The total after a spread</h3></div>
+  <p class="needs">Needs: this lesson, Layer 2 (the spread), and lesson 2 (out-degree).</p>
+  <p>The pages of the little web start with the scores A = 1, B = 2, C = 3, D = 4 and E = 5, a total of 15. After one spread with <span class="m">L</span>, what is the total of the five scores?</p>
+  <form class="commit"><label><span>The total after one spread</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You may work out every new score by adding up what arrives at each page. Is there a quicker way to the total?</p></details><details class="hint"><summary>Hint 2</summary><p>Read the spread down the columns: each page sends its score along each of its arrows out. How many times is A's score sent?</p></details><details class="hint"><summary>Hint 3</summary><p>Each score is sent once for each arrow out of its page. Multiply each score by its page's out-degree, and add.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Each page sends its whole score along every arrow out of it, so each score arrives as many times as its page's out-degree. With out-degrees 2, 1, 1, 2 and 1, the new total is 1 × 2 + 2 × 1 + 3 × 1 + 4 × 2 + 5 × 1 = 2 + 2 + 3 + 8 + 5 = <strong>20</strong>.</p><p>Page by page, the new scores are A = 3 (from C), B = 1 (from A), C = 1 + 2 + 4 = 7 (from A, B and D), D = 5 (from E) and E = 4 (from D): 3 + 1 + 7 + 5 + 4 = 20. The two ways agree because they add the same seven arrivals, one per arrow, grouped by the page that sends or the page that receives.</p><p>The reframe is to read the spread down the columns, by sender, as Linear Algebra lesson 8 read a machine both ways. In matrix words, the total after a spread is the column sums of <span class="m">L</span> times the scores.</p></details>
+</article>
+<article class="challenge" id="challenge-4-3" data-level="canopy" data-mode="ordered" data-answer="18, 9, 3" data-tolerance="0.05">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Three towns</h3></div>
+  <p class="needs">Needs: this lesson, Layer 3, and <a href="../../linear-algebra/eigenvectors/">Linear Algebra lesson 18, eigenvectors</a>.</p>
+  <p>A new town, Town C, is built along the road past Town B, and 30,000 people live in the three towns. Each year 10% of Town A's people move to Town B and the rest stay. Town B sends 20% of its people to Town A and 10% to Town C, and the rest stay. Town C sends 30% of its people to Town B, and the rest stay. Which split of the 30,000 people does one year leave exactly as it was? Commit the three numbers in thousands of people, in the order A, B, C.</p>
+  <form class="commit"><label><span>A, B, C in thousands</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the year as a weighted adjacency matrix, column = from. Each column must add up to 1.</p></details><details class="hint"><summary>Hint 2</summary><p>A split that does not change must send as many people along each road one way as the other way. On the road between A and B, 10% of A's people go one way and 20% of B's go the other.</p></details><details class="hint"><summary>Hint 3</summary><p>So A holds twice as many people as B. On the road between B and C, 10% of B's people match 30% of C's, so B holds three times as many as C.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The year is the weighted adjacency matrix with columns A, B, C:</p><p class="eq"><span class="mat m3"><span>0.9</span><span>0.2</span><span>0</span><span>0.1</span><span>0.7</span><span>0.3</span><span>0</span><span>0.1</span><span>0.7</span></span></p><p>Each column adds up to 1, so the total stays 30,000. A split stays the same when, on each road, as many people move one way as the other. On the road between A and B, 0.1 × A = 0.2 × B, so A = 2B. On the road between B and C, 0.1 × B = 0.3 × C, so B = 3C. Then A + B + C = 6C + 3C + C = 10C = 30,000, so C = 3,000, B = 9,000 and A = 18,000: committed as <strong>18, 9, 3</strong>.</p><p>Check it as the matrix times the split: Town A gets 0.9 × 18,000 + 0.2 × 9,000 = 18,000; Town B gets 0.1 × 18,000 + 0.7 × 9,000 + 0.3 × 3,000 = 9,000; Town C gets 0.1 × 9,000 + 0.7 × 3,000 = 3,000. The matrix leaves the split where it is, so the split is an eigenvector with eigenvalue 1, as the two towns' 20,000 and 10,000 were in Linear Algebra lesson 18. The Probability leaf, still to be written, calls such a matrix a Markov chain and such a split its long-run share. What makes this hard is that it crosses two leaves: the graph gives the matrix, and the eigenvector gives the split.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 5, counting walks</b></p>
+  <p>This lesson wrote a graph as a table of 1s and 0s, read arrows into columns, and used the table as a machine that spreads scores along the arrows. Lesson 5 of this leaf, counting walks: powers of the adjacency matrix, asks what the table times itself counts. The PageRank fruit of the Linear Algebra leaf, still to be written, takes the spread further: it splits each page's score among its arrows and finds a way out of the trap.</p>
+  <p class="exit">The entry in row A, column D of <span class="m">L</span>² is 1. Which walk does it count?</p>
+  <p>Lesson 5, powers of the adjacency matrix, is the next to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page writes a graph as its adjacency matrix and meets Linear Algebra there. Lesson 3 ended by asking how a table of 0s and 1s could hold the little web; this lesson answers it and turns the table into a machine that spreads scores, the step the PageRank fruit builds on. The warm-up draws on lesson 3 (what A reaches in the little web) and on Linear Algebra lesson 8 (a machine times (1, 1), read by columns and by rows), since this lesson is the leaf's meeting point with Linear Algebra lessons 7 and 8.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 4.1 lets the learner drag the house before predicting; edges can be entered only after the prediction is committed. The name adjacency matrix comes after the learner has filled the table.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks how many 1s the house's table holds; Layer 2 asks which column of the little web's matrix holds the most 1s (Plate 4.2) and which page holds the most after one spread (Plate 4.3); Layer 3 asks what the two towns' diagonal records; Layer 4 asks what column A adds up to after a relabelling; Layer 5 asks what happens to D and E under repeated spreads.</li>
+      <li><strong>Misconception first.</strong> "One edge, one 1" is cleared in Layer 1, straight after the hook that raises it, by a pair: a road atlas's distance chart, which prints each pair once as a triangle, against the adjacency matrix, which keeps both halves. "For a directed graph rows and columns can be swapped" is cleared in Layer 2, where the transpose of the little web's matrix would record arrows the web does not have.</li>
+      <li><strong>Principle.</strong> A row and a column per vertex; two cells per edge; symmetric for a graph with lines; 0s on the diagonal of a simple graph; a column lists neighbours and adds up to a degree; the table ignores the drawing.</li>
+      <li><strong>Statement.</strong> The leaf's convention, column = from and row = to, the machine reading of Linear Algebra lesson 7, with the transpose convention of many graph theory books named once; the little web's matrix <span class="m">L</span>, columns adding to out-degrees and rows to in-degrees; the spread as matrix times list, read by rows (Linear Algebra lesson 8) and by columns; <span class="m">L</span> times a list of 1s gives the in-degrees; the adjacency list named once. sam.js gains <code>adjacency</code> and <code>spread</code>.</li>
+      <li><strong>Application.</strong> The two towns' <span class="m">M</span> as a weighted adjacency matrix with loops on its diagonal; columns adding to 1 keep the total; the little web's columns do not, so a fair ranking splits a page's score, the PageRank fruit's step, named in plain text; Linear Algebra lesson 7's Canopy matrix with Town B's ring road as a loop.</li>
+      <li><strong>Specifics.</strong> Relabelling moves a row and its column together, with isomorphism read through tables; the number of 1s is twice the edges or the number of arrows; the diagonal records loops, never degrees.</li>
+      <li><strong>Exploration.</strong> Two spreads as <span class="m">L</span>², by Linear Algebra lesson 9's composition; under repeated spreads from all 1s, D and E keep 1 while A, B and C grow (31, 23 and 41 after 10 spreads), the trap of lesson 3 in numbers. What <span class="m">L</span>² counts is left to lesson 5.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: one edge gives one 1. Q2: the table depends on the drawing. Q3: rows and columns mean the same for arrows. Q4: a column adds up to the in-degree. Q5: spreading keeps the total score. Q6: the diagonal holds the degrees.</li>
+      <li><strong>Challenges.</strong> Seed 4.1 is hard because every layer goes from a graph to its table; the learner must go back, and must remember to halve the 1s. Branch 4.2 is hard because no layer finds a total: the learner must read the spread down the columns, by sender, and see that each score is counted once per arrow out (column sums times scores). Canopy 4.3 is hard because it crosses leaves: the graph gives a 3 × 3 weighted adjacency matrix, and the unchanged split is its eigenvector with eigenvalue 1, found here by balancing the flow on each road. The split 18,000, 9,000 and 3,000 was checked as the matrix times the split, and it is the only one with total 30,000, since the matrix's eigenvalues are 1, 0.8 and 0.5.</li>
+      <li><strong>Plate purposes.</strong> Plate 4.1: a table records each edge of a graph with lines twice, symmetric about an empty diagonal, and does not change when the drawing does. Plate 4.2: for arrows, a column lists where a vertex's arrows go and adds up to its out-degree, while a row lists where its arrows come from and adds up to its in-degree. Plate 4.3: the matrix times a list of scores passes every score along every arrow; the total changes, and repeated spreads pile up in the trap.</li>
+      <li><strong>Choices recorded.</strong> The chosen vertex and its column, the arrows it sends, are crimson; its row, the arrows it receives, and arrows that carry a score are grey-blue; the cells of the last edge entered, and the page with the highest score, are green; the graph itself is slate, as the leaf's roadmap sets. The little web's matrix is called <span class="m">L</span>, not <span class="m">A</span>, because A names a page. Plate 4.3 offers no starting scores other than every page 1 and only D, so that the Branch is not read off it. PageRank was described by Sergey Brin and Lawrence Page in 1998; it is named here only as a fruit to come. Every number on the page was computed by script.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 4.1 to 4.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (adjacent, neighbours, adjacency, spread). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function copyPos(p){ var o = {}; for (var k in p) o[k] = [p[k][0], p[k][1]]; return o; }
+/* a list for people: A; A and B; A, B and C */
+function words(xs){ return xs.length ? (xs.length === 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]) : 'none'; }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var NAMES = ['A', 'B', 'C', 'D', 'E'];
+var HOUSE = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['A', 'E'], ['B', 'E']];
+var WEB = [['A', 'B'], ['A', 'C'], ['B', 'C'], ['C', 'A'], ['D', 'C'], ['D', 'E'], ['E', 'D']];
+var WEBPOS = { A: [58, 52], B: [58, 192], C: [152, 122], D: [246, 56], E: [246, 192] };
+
+/* An arrow from a to b, stopping at the rim of a dot of radius r. bend > 0 curves it to its
+   right, so two arrows between the same dots, one each way, are drawn apart. */
+function arrowPath(a, b, r, bend){
+  var dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+  var q = [(a[0] + b[0]) / 2 - uy * bend * 2, (a[1] + b[1]) / 2 + ux * bend * 2];
+  function at(t){ var s = 1 - t; return [s * s * a[0] + 2 * s * t * q[0] + t * t * b[0], s * s * a[1] + 2 * s * t * q[1] + t * t * b[1]]; }
+  var lo = 0.5, hi = 1;
+  for (var i = 0; i < 30; i++){ var mid = (lo + hi) / 2, p = at(mid); if (Math.hypot(p[0] - b[0], p[1] - b[1]) > r) lo = mid; else hi = mid; }
+  var tip = at(lo), t = lo, tx = 2 * (1 - t) * (q[0] - a[0]) + 2 * t * (b[0] - q[0]), ty = 2 * (1 - t) * (q[1] - a[1]) + 2 * t * (b[1] - q[1]);
+  var tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+  var L = 11, Wd = 5.5, base = [tip[0] - tx * L, tip[1] - ty * L];
+  var head = [tip, [base[0] - ty * Wd, base[1] + tx * Wd], [base[0] + ty * Wd, base[1] - tx * Wd]];
+  var stop = [tip[0] - tx * (L - 2), tip[1] - ty * (L - 2)];
+  return { d: 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' ' + stop[0].toFixed(1) + ' ' + stop[1].toFixed(1),
+           head: head.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') };
+}
+
+/* A drawing of a graph in an SVG. Each dot is a handle: dragging it moves it, tapping it calls
+   o.tap(name). A finger that starts anywhere else scrolls the page (lesson.css, .drag).
+   o.edges() gives what to draw: [u, v, colour, width, arrow, bend]. self.lines holds anything
+   tappable that sits above the edges and below the dots. */
+function Drawing(svg, o){
+  var self = this, W = o.w, H = o.h, R = o.r || 15;
+  self.pos = copyPos(o.pos); self.home = copyPos(o.pos);
+  var gE = mk('g', {}, svg), gL = mk('g', {}, svg), gV = mk('g', {}, svg), gX = mk('g', {}, svg), dots = {};
+  self.lines = gL; self.extra = gX; self.R = R;
+  o.names.forEach(function(v){
+    var g = mk('g', { 'class': 'gv', tabindex: 0, role: 'button', 'aria-label': (o.noun || 'Dot') + ' ' + v, 'data-v': v }, gV);
+    mk('circle', { 'class': 'ring', r: R + 6, style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3' }, g);
+    mk('circle', { r: R + 9, style: 'fill:transparent' }, g);
+    var c = mk('circle', { r: R }, g);
+    var t = mk('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + (R * 1.15).toFixed(1) + 'px;font-weight:700;pointer-events:none' }, g);
+    t.textContent = v;
+    dots[v] = { g: g, c: c, t: t };
+  });
+  self.draw = function(){
+    while (gE.firstChild) gE.removeChild(gE.firstChild);
+    o.edges().forEach(function(e){
+      var a = self.pos[e[0]], b = self.pos[e[1]];
+      if (e[4]){
+        var A = arrowPath(a, b, R + 2, e[5] || 0);
+        mk('path', { d: A.d, style: 'fill:none;stroke:' + e[2] + ';stroke-width:' + e[3] + ';stroke-linecap:round' }, gE);
+        mk('polygon', { points: A.head, style: 'fill:' + e[2] + ';stroke:' + e[2] + ';stroke-width:1;stroke-linejoin:round' }, gE);
+      } else {
+        mk('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], style: 'stroke:' + e[2] + ';stroke-width:' + e[3] + ';stroke-linecap:round' }, gE);
+      }
+    });
+    for (var v in dots){
+      var p = self.pos[v], s = o.dotStyle(v);
+      dots[v].g.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')');
+      dots[v].c.setAttribute('style', 'fill:' + s.fill + ';stroke:' + s.stroke + ';stroke-width:' + s.sw);
+      dots[v].t.setAttribute('fill', s.text);
+    }
+    if (o.after) o.after();
+  };
+  function toSvg(e){
+    var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
+  }
+  function place(v, x, y){
+    self.pos[v] = [P.clamp(x, R + 2, W - R - 2), P.clamp(y, R + 2, H - R - 2)];
+  }
+  var active = null, start = null, moved = false, queued = false;
+  function later(){ if (queued) return; queued = true; requestAnimationFrame(function(){ queued = false; self.draw(); if (o.moved) o.moved(); }); }
+  svg.addEventListener('pointerdown', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (!g || !svg.contains(g)) return;
+    active = g.getAttribute('data-v'); start = [e.clientX, e.clientY]; moved = false;
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault(); g.focus({ preventScroll: true });
+  });
+  svg.addEventListener('pointermove', function(e){
+    if (active === null) return;
+    if (!moved && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 6) return;
+    moved = true; var q = toSvg(e); place(active, q.x, q.y); later();
+  });
+  function end(){
+    if (active !== null && !moved && o.tap) o.tap(active);
+    active = null;
+  }
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', function(){ active = null; });
+  svg.addEventListener('touchstart', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (g) e.preventDefault();
+  }, { passive: false });
+  svg.addEventListener('keydown', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (!g) return;
+    var v = g.getAttribute('data-v');
+    var d = { ArrowRight: [8, 0], ArrowLeft: [-8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+    if (d){ e.preventDefault(); place(v, self.pos[v][0] + d[0], self.pos[v][1] + d[1]); self.draw(); if (o.moved) o.moved(); return; }
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if (o.tap) o.tap(v); }
+  });
+  self.reset = function(p){ self.pos = copyPos(p || self.home); self.draw(); };
+}
+var PLAIN = { fill: 'var(--paper)', stroke: 'var(--ink)', sw: 2.5, text: 'var(--ink)' };
+var CHOSEN = { fill: 'var(--v)', stroke: 'var(--v)', sw: 2.5, text: 'var(--paper)' };
+var NEAR = { fill: 'var(--paper)', stroke: 'var(--av)', sw: 5, text: 'var(--ink)' };
+var FOUND = { fill: 'var(--eig)', stroke: 'var(--eig)', sw: 2.5, text: 'var(--paper)' };
+function graphOf(names, edges, directed){ return { vertices: names.slice(), edges: edges.map(function(e){ return [e[0], e[1]]; }), directed: !!directed }; }
+function twoWayIn(G){ return function(u, v){ return G.edges.some(function(e){ return e[0] === v && e[1] === u; }); }; }
+
+/* ========== Plate 4.1: fill the table ========== */
+(function(){
+  var pos = { A: [90, 112], B: [210, 112], C: [210, 205], D: [90, 205], E: [150, 34] };
+  var G = graphOf(NAMES, HOUSE), entered = [], last = null, chosen = null, predicted = false, msg = '', st = $('fillStatus');
+  var cells = all('#fillTable tbody tr').map(function(tr){ return Array.prototype.slice.call(tr.querySelectorAll('td')); });
+  var heads = all('#fillTable thead th').slice(1);
+  function key(u, v){ return u < v ? u + v : v + u; }
+  function pairText(u, v){ return '{' + (u < v ? u + ', ' + v : v + ', ' + u) + '}'; }
+  function isEntered(u, v){ return entered.indexOf(key(u, v)) >= 0; }
+  function inHouse(u, v){ return HOUSE.some(function(e){ return key(e[0], e[1]) === key(u, v); }); }
+  function isHouse(){ return G.edges.length === HOUSE.length && HOUSE.every(function(e){ return adjacent(G, e[0], e[1]); }); }
+  function table(){ return adjacency(graphOf(NAMES, G.edges.filter(function(e){ return isEntered(e[0], e[1]); }))); }
+  var hits = [];
+  var view = new Drawing($('fillSvg'), { w: 300, h: 240, r: 16, pos: pos, names: NAMES,
+    edges: function(){
+      return G.edges.map(function(e){ var on = isEntered(e[0], e[1]); return [e[0], e[1], on ? 'var(--av)' : 'var(--res)', on ? 5 : 3]; });
+    },
+    dotStyle: function(v){
+      if (chosen === null) return PLAIN;
+      if (v === chosen) return CHOSEN;
+      return adjacent(G, chosen, v) ? NEAR : PLAIN;
+    },
+    after: function(){
+      if (!view) return;
+      hits.forEach(function(h){
+        var on = adjacent(G, h.u, h.v), a = view.pos[h.u], b = view.pos[h.v];
+        h.g.style.display = on ? '' : 'none';
+        h.g.setAttribute('tabindex', on ? '0' : '-1');
+        h.line.setAttribute('x1', a[0]); h.line.setAttribute('y1', a[1]); h.line.setAttribute('x2', b[0]); h.line.setAttribute('y2', b[1]);
+        h.g.setAttribute('aria-label', 'Line ' + h.u + ' to ' + h.v + (isEntered(h.u, h.v) ? ', in the table' : ', not in the table yet') + '. Press Enter to change it.');
+      });
+    },
+    tap: function(v){ chosen = chosen === v ? null : v; msg = ''; paint(); },
+    moved: function(){ msg = 'You moved a dot. Not one cell of the table changed.'; readouts(); }
+  });
+  NAMES.forEach(function(u, i){ NAMES.slice(i + 1).forEach(function(v){
+    var g = mk('g', { 'class': 'gl', role: 'button' }, view.lines);
+    var line = mk('line', { 'class': 'hit', 'stroke-width': 22, 'stroke-linecap': 'round' }, g);
+    g.addEventListener('click', function(){ toggle(u, v); });
+    g.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); toggle(u, v); } });
+    hits.push({ u: u, v: v, g: g, line: line });
+  }); });
+  function toggle(u, v){
+    if (!predicted){ msg = 'Answer the prediction first. Then fill the table.'; readouts(); return; }
+    if (u === v){ last = null; msg = 'Row ' + u + ', column ' + u + ' would record an edge from ' + u + ' to itself, a loop. A simple graph has none, so the diagonal stays 0.'; paint(); return; }
+    var k = key(u, v), i = entered.indexOf(k);
+    if (!adjacent(G, u, v)){
+      G.edges.push([u, v]); entered.push(k); last = k;
+      msg = 'You drew a new line, ' + pairText(u, v) + '. The house has no such edge, so this is no longer the house. It filled row ' + u + ', column ' + v + ' and row ' + v + ', column ' + u + '.';
+    } else if (i >= 0){
+      entered.splice(i, 1); last = null;
+      if (!inHouse(u, v)){
+        G.edges = G.edges.filter(function(e){ return key(e[0], e[1]) !== k; });
+        msg = 'The line ' + pairText(u, v) + ' is gone from the table and from the drawing.';
+      } else msg = 'The edge ' + pairText(u, v) + ' is out of the table again, and both its cells are back to 0.';
+    } else {
+      entered.push(k); last = k;
+      msg = 'The edge ' + pairText(u, v) + ' filled two cells: row ' + u + ', column ' + v + ' and row ' + v + ', column ' + u + '.';
+    }
+    paint();
+  }
+  cells.forEach(function(row, i){ row.forEach(function(td, j){
+    td.querySelector('button').addEventListener('click', function(){ toggle(NAMES[i], NAMES[j]); });
+  }); });
+  function readouts(){
+    var T = table(), ones = 0;
+    cells.forEach(function(row, i){ row.forEach(function(td, j){
+      var x = T[i][j], b = td.querySelector('button');
+      ones += x;
+      b.textContent = String(x);
+      td.className = (x ? 'one' : 'z') + (last && (key(NAMES[i], NAMES[j]) === last && i !== j) ? ' found' : '') + (chosen !== null && NAMES[j] === chosen ? ' hv' : '');
+    }); });
+    heads.forEach(function(th, j){ th.className = chosen !== null && NAMES[j] === chosen ? 'hv' : ''; });
+    $('fillEdges').textContent = G.edges.length + (isHouse() ? ' in the house' : ' drawn') + ', ' + entered.length + ' in the table';
+    $('fillOnes').textContent = ones + ' of 25 cells';
+    if (chosen === null) $('fillChosen').textContent = 'none: tap a dot';
+    else {
+      var j = NAMES.indexOf(chosen), col = T.reduce(function(s, r){ return s + r[j]; }, 0);
+      $('fillChosen').textContent = chosen + ': column ' + chosen + ' adds up to ' + col + '; degree ' + neighbours(G, chosen).length;
+    }
+    st.className = 'status';
+    if (msg){ st.textContent = msg; return; }
+    if (!predicted) st.textContent = 'Drag the dots if you like. Answer the prediction, then tap a line to enter its edge.';
+    else if (entered.length === G.edges.length && G.edges.length) st.textContent = 'Every edge is in the table: ' + ones + ' 1s, two for each of the ' + G.edges.length + ' edges, and the table reads the same across as down.';
+    else st.textContent = 'Tap a line to enter its edge, or tap a cell.';
+  }
+  function paint(){ view.draw(); readouts(); }
+  $('fillAll').addEventListener('click', function(){
+    if (!predicted){ msg = 'Answer the prediction first. Then fill the table.'; readouts(); return; }
+    entered = G.edges.map(function(e){ return key(e[0], e[1]); }); last = null; msg = ''; paint();
+  });
+  $('fillReset').addEventListener('click', function(){ G = graphOf(NAMES, HOUSE); entered = []; last = null; chosen = null; msg = ''; view.reset(pos); readouts(); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ if (!predicted){ predicted = true; msg = ''; paint(); } }); });
+  paint();
+})();
+
+/* ========== Plate 4.2: arrows into columns ========== */
+(function(){
+  var G = graphOf(NAMES, WEB, true), L = adjacency(G), two = twoWayIn(G), chosen = null, msg = '', st = $('colStatus');
+  var cells = all('#colTable tbody tr').slice(0, 5).map(function(tr){ return Array.prototype.slice.call(tr.querySelectorAll('td')).slice(0, 5); });
+  var colHeads = all('#colTable thead th').slice(1, 6), rowHeads = all('#colTable tbody th').slice(0, 5);
+  var view = new Drawing($('colSvg'), { w: 300, h: 250, r: 16, pos: WEBPOS, names: NAMES, noun: 'Page',
+    edges: function(){
+      return G.edges.map(function(e){
+        var col = 'var(--res)', w = 3;
+        if (e[0] === chosen){ col = 'var(--v)'; w = 4.5; }
+        else if (e[1] === chosen){ col = 'var(--av)'; w = 4.5; }
+        return [e[0], e[1], col, w, true, two(e[0], e[1]) ? 9 : 0];
+      });
+    },
+    dotStyle: function(v){ return v === chosen ? CHOSEN : PLAIN; },
+    tap: function(v){ choose(v); },
+    moved: function(){ msg = 'You moved a page. Its arrows follow it, and the table does not change.'; readouts(); }
+  });
+  function choose(v){ chosen = chosen === v ? null : v; msg = ''; paint(); }
+  all('#colTable [data-p]').forEach(function(b){ b.addEventListener('click', function(){ choose(b.getAttribute('data-p')); }); });
+  function readouts(){
+    var c = chosen === null ? -1 : NAMES.indexOf(chosen);
+    cells.forEach(function(row, i){ row.forEach(function(td, j){
+      td.className = (L[i][j] ? 'one' : 'z') + (j === c ? ' hv' : '') + (i === c ? ' ha' : '');
+    }); });
+    colHeads.forEach(function(th, j){ th.className = j === c ? 'hv' : ''; });
+    rowHeads.forEach(function(th, i){ th.className = i === c ? 'ha' : ''; });
+    if (c < 0){ $('colChosen').textContent = 'tap a page'; $('colOut').textContent = '\u2013'; $('colIn').textContent = '\u2013'; }
+    else {
+      var outs = NAMES.filter(function(v, i){ return L[i][c]; }), ins = NAMES.filter(function(v, j){ return L[c][j]; });
+      $('colChosen').textContent = chosen;
+      $('colOut').textContent = chosen + ': ' + (outs.length === 1 ? 'a 1 in row ' : '1s in rows ') + words(outs) + '; adds up to ' + outs.length;
+      $('colIn').textContent = chosen + ': ' + (ins.length === 1 ? 'a 1 in column ' : '1s in columns ') + words(ins) + '; adds up to ' + ins.length;
+    }
+    st.className = 'status';
+    if (msg) st.textContent = msg;
+    else if (c < 0) st.textContent = 'Tap a page, or the letter at the top of its column.';
+    else {
+      var o = NAMES.filter(function(v, i){ return L[i][c]; }), n = NAMES.filter(function(v, j){ return L[c][j]; });
+      st.textContent = chosen + ' sends arrows to ' + words(o) + ' (column ' + chosen + ') and receives arrows from ' + words(n) + ' (row ' + chosen + ').';
+    }
+  }
+  function paint(){ view.draw(); readouts(); }
+  paint();
+})();
+
+/* ========== Plate 4.3: pass the scores ========== */
+(function(){
+  var G = graphOf(NAMES, WEB, true), L = adjacency(G), two = twoWayIn(G), st = $('passStatus'), sb = all('#plate-4-3 [data-s]');
+  var STARTS = { ones: [1, 1, 1, 1, 1], d: [0, 0, 0, 1, 0] }, MAX = 12;
+  var mode = 'ones', x = STARTS.ones.slice(), before = null, n = 0, msg = '';
+  var OFF = { A: [0, -28], B: [0, 32], C: [0, 33], D: [0, -28], E: [0, 32] };
+  function sum(v){ return v.reduce(function(s, a){ return s + a; }, 0); }
+  var view = new Drawing($('passSvg'), { w: 300, h: 250, r: 16, pos: WEBPOS, names: NAMES, noun: 'Page',
+    edges: function(){
+      return G.edges.map(function(e){
+        var carried = before !== null && before[NAMES.indexOf(e[0])] > 0;
+        return [e[0], e[1], carried ? 'var(--av)' : 'var(--res)', carried ? 4.5 : 3, true, two(e[0], e[1]) ? 9 : 0];
+      });
+    },
+    dotStyle: function(v){
+      var top = Math.max.apply(null, x);
+      return n > 0 && top > 0 && x[NAMES.indexOf(v)] === top ? FOUND : PLAIN;
+    },
+    after: function(){
+      if (!view) return;
+      var g = view.extra;
+      while (g.firstChild) g.removeChild(g.firstChild);
+      NAMES.forEach(function(v, i){
+        var p = view.pos[v], o = OFF[v], y = p[1] + o[1];
+        if (y < 12) y = p[1] + 33;
+        if (y > 244) y = p[1] - 24;
+        var t = mk('text', { x: p[0].toFixed(1), y: y.toFixed(1), 'text-anchor': 'middle', style: 'font-family:var(--f-mono);font-size:16px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px' }, g);
+        t.textContent = String(x[i]);
+      });
+    },
+    tap: function(){ msg = 'Press Spread to pass every score along its arrows.'; readouts(); },
+    moved: function(){ msg = 'You moved a page. Its arrows and its score follow it.'; readouts(); }
+  });
+  function readouts(){
+    $('passN').textContent = String(n);
+    $('passScores').textContent = NAMES.map(function(v, i){ return v + '\u00a0' + x[i]; }).join(', ');
+    $('passTotal').textContent = String(sum(x)) + (before !== null ? ', from ' + sum(before) + ' before the last spread' : '');
+    press(sb, function(b){ return b.getAttribute('data-s') === mode; });
+    st.className = 'status';
+    if (msg) st.textContent = msg;
+    else if (n === 0) st.textContent = 'Press Spread to pass every score along its arrows.';
+    else {
+      var top = Math.max.apply(null, x), who = NAMES.filter(function(v, i){ return x[i] === top; });
+      st.textContent = 'Spread ' + n + ': the total went from ' + sum(before) + ' to ' + sum(x) + '. The most is ' + top + ', at ' + words(who) + '.';
+    }
+  }
+  function paint(){ view.draw(); readouts(); }
+  function restart(){ x = STARTS[mode].slice(); before = null; n = 0; msg = ''; }
+  $('passGo').addEventListener('click', function(){
+    if (n >= MAX){ msg = 'That is ' + MAX + ' spreads. Press Start again to begin from the starting scores.'; readouts(); return; }
+    before = x.slice(); x = spread(L, x); n++; msg = ''; paint();
+  });
+  $('passReset').addEventListener('click', function(){ restart(); view.reset(WEBPOS); readouts(); });
+  sb.forEach(function(b){ b.addEventListener('click', function(){ mode = b.getAttribute('data-s'); restart(); paint(); }); });
+  paint();
+})();
+});
+</script>
+</body>
+</html>

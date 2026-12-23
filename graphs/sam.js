@@ -76,3 +76,30 @@ function components(G){
   });
   return groups;
 }
+
+// page 04: adjacency. The adjacency matrix of G, as an array of rows, in the order of
+// G.vertices. Column j lists where the edges of vertex j go: the entry in row i, column j
+// is 1 when an edge runs from vertex j to vertex i, and 0 otherwise. An edge with no
+// direction runs both ways, so it fills two entries and the matrix is symmetric; an arrow
+// fills one. A loop [v, v] puts a 1 on the diagonal.
+// For the little web, adjacency(W)[2] is [1, 1, 0, 1, 0]: C is reached from A, B and D.
+function adjacency(G){
+  var n = G.vertices.length, out = [];
+  for (var i = 0; i < n; i++){ out.push([]); for (var j = 0; j < n; j++) out[i].push(0); }
+  G.edges.forEach(function(e){
+    var j = G.vertices.indexOf(e[0]), i = G.vertices.indexOf(e[1]);
+    out[i][j] = 1;
+    if (!G.directed) out[j][i] = 1;
+  });
+  return out;
+}
+
+// page 04: spread. The matrix A times the list x, one number per vertex. Read across the
+// rows, entry i adds up x[j] for every j with an edge into i, weighted by the entry A[i][j];
+// read down the columns, each vertex sends its number along every edge out of it.
+// For the little web, spread(adjacency(W), [1, 1, 1, 1, 1]) is [1, 1, 3, 1, 1], the in-degrees.
+function spread(A, x){
+  return A.map(function(row){
+    return row.reduce(function(s, a, j){ return s + a * x[j]; }, 0);
+  });
+}
