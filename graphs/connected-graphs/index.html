@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="graphs">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Connected graphs: paths, islands and reach | Sangathika</title>
+<meta name="description" content="A connected graph has a path along its edges between every pair of vertices. Spread the news, predict who hears it, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/graphs/connected-graphs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Connected graphs: paths, islands and reach">
+<meta property="og:description" content="A connected graph has a path along its edges between every pair of vertices. Spread the news, predict who hears it, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/graphs/connected-graphs/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/graphs-connected-graphs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Getting there: connected graph lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Getting there: connected graph","description":"A connected graph has a path along its edges between every pair of vertices. Spread the news, predict who hears it, then see why.","url":"https://www.sangathika.com/graphs/connected-graphs/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"path","url":"https://www.sangathika.com/graphs/#term-path"},{"@type":"DefinedTerm","name":"connected graph","url":"https://www.sangathika.com/graphs/#term-connected-graph"},{"@type":"DefinedTerm","name":"component","url":"https://www.sangathika.com/graphs/#term-component"},{"@type":"DefinedTerm","name":"strongly connected","url":"https://www.sangathika.com/graphs/#term-strongly-connected"}],"isPartOf":{"@type":"Course","name":"Graphs","url":"https://www.sangathika.com/graphs/"},"position":3,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://www.sangathika.com/assets/cards/graphs-connected-graphs.png","competencyRequired":[{"@type":"DefinedTerm","name":"vertices and edges"},{"@type":"DefinedTerm","name":"directed graphs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Graphs","item":"https://www.sangathika.com/graphs/"},{"@type":"ListItem","position":3,"name":"Getting there: connected graph","item":"https://www.sangathika.com/graphs/connected-graphs/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* the dots and lines of every graph plate: a focus ring for the keyboard */
+.gsvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.gsvg .gv{cursor:grab;outline:none}
+.gsvg .gv .ring{opacity:0}
+.gsvg .gv:focus-visible .ring{opacity:1}
+.hero-fig .gsvg{max-width:30rem;align-self:center}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Graphs</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Graphs · lesson 3</p>
+    <h1>Getting there: connected graphs</h1>
+    <p class="idea">A <strong>connected graph</strong> has a path along its edges between every pair of vertices.</p>
+    <p class="lede">Which villages can the news reach? The plate shows eight villages, P, Q, R, S, T, U, X and Y, and the seven roads between them. News starts at P and travels only along roads, one road at a time. Drag the villages if you like, then predict before the news sets off.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The news starts at P. Will it ever reach X?</p><div class="opts"><button class="opt" type="button">Yes: the road XY crosses the road ST</button><button class="opt" type="button">Yes: X is drawn close to S and T</button><button class="opt" type="button" data-correct>No</button><button class="opt" type="button">Only if it starts at S instead</button></div><p class="fb" hidden aria-live="polite">No. The news reaches Q and R in one step, S in two, T in three and U in four, and then it stops. X and Y never hear it. The road XY crosses ST in the drawing, but a crossing is not a village, and no road joins X or Y to any of the other six. Press Spread one step in the plate to watch it.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../vertices-and-edges/">lesson 1, dots and lines: vertices and edges</a>, where a graph keeps only which pairs are joined, and <a href="../directed-graphs/">lesson 2, one-way streets: directed graphs</a>, where an arrow goes one way only.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-dot">dot</a> is a vertex as it is drawn, a <a href="../#term-line">line</a> is an edge as it is drawn, and an <a href="../#term-arrow">arrow</a> is an edge with a direction. Two more, reach and island, are met in Layer 1, where they are linked.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-3-1">
+    <p class="plate-title"><b>Plate 3.1</b> · Spread the news</p>
+    <svg class="gsvg drag" id="newsSvg" viewBox="0 0 300 250" role="group" aria-labelledby="newsTitle" style="aspect-ratio:6/5"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="newsTitle">Eight villages drawn as dots, P, Q, R, S, T, U, X and Y, with seven roads: P to Q, P to R, Q to S, R to S, S to T, T to U, and X to Y, which is drawn across the road from S to T.</title></svg>
+    <div class="row" role="group" aria-label="Plate controls">
+      <button class="btn" type="button" id="newsStep">Spread one step</button>
+      <button class="tog" type="button" id="newsAll">Spread to the end</button>
+      <button class="tog" type="button" id="newsReset">Start again</button>
+    </div>
+    <dl class="ro">
+      <dt>Start</dt><dd id="newsStart"></dd>
+      <dt>Heard</dt><dd id="newsHeard"></dd>
+      <dt>Never</dt><dd id="newsNever"></dd>
+    </dl>
+    <p class="status" id="newsStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 3.1: drag a village to move it; the roads follow. After the prediction, press Spread one step: in each step the news crosses every road from a village that has heard it. The start is crimson, villages that have heard are grey-blue with the step at which they heard, and when the news stops, its whole island turns green. Tap a village to start the news there. Keyboard: Tab to a village, the arrow keys move it, and Enter makes it the start.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vertices-and-edges/" title="Lesson 1: Dots and lines" aria-label="Lesson 1: Dots and lines">01</a></li><li class="built"><a href="../directed-graphs/" title="Lesson 2: One-way streets" aria-label="Lesson 2: One-way streets">02</a></li><li class="built current"><a href="../connected-graphs/" title="Lesson 3: Getting there" aria-label="Lesson 3: Getting there" aria-current="page">03</a></li><li><span title="Lesson 4: The graph as a table" aria-label="Lesson 4: The graph as a table">04</span></li><li><span title="Lesson 5: Counting walks" aria-label="Lesson 5: Counting walks">05</span></li><li><span title="Lesson 6: Shaking hands" aria-label="Lesson 6: Shaking hands">06</span></li><li><span title="Lesson 7: Euler&#x27;s bridges" aria-label="Lesson 7: Euler&#x27;s bridges">07</span></li><li><span title="Lesson 8: Trees" aria-label="Lesson 8: Trees">08</span></li><li><span title="Lesson 9: Searching in rings" aria-label="Lesson 9: Searching in rings">09</span></li><li><span title="Lesson 10: Shortest roads" aria-label="Lesson 10: Shortest roads">10</span></li><li><span title="Lesson 11: Colours apart" aria-label="Lesson 11: Colours apart">11</span></li><li><span title="Lesson 12: No crossings" aria-label="Lesson 12: No crossings">12</span></li><li><span title="Lesson 13: Two sides" aria-label="Lesson 13: Two sides">13</span></li><li><span title="Lesson 14: Wandering" aria-label="Lesson 14: Wandering">14</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 1 and 2</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>In the house of lesson 1, which vertices are the neighbours of C?</p><div class="opts"><button class="opt" type="button" data-correct>B and D</button><button class="opt" type="button">A, B and D: every other corner of the square</button><button class="opt" type="button">B only</button></div><p class="fb" hidden aria-live="polite">C's edges are {B, C} and {C, D}, so its neighbours are B and D, and its degree is 2. A sits across the square from C, but no edge joins them. <a href="../vertices-and-edges/#plate-1-2">Plate 1.2 of lesson 1, vertices and edges</a>, shows the house's edge list. This lesson asks what C can reach through its neighbours.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>In the little web of lesson 2, C has in-degree 3 and out-degree 1. Which page does C link to?</p><div class="opts"><button class="opt" type="button" data-correct>A</button><button class="opt" type="button">B, because B links to C</button><button class="opt" type="button">D, because D links to C</button></div><p class="fb" hidden aria-live="polite">C's one arrow out is (C, A). B and D link to C, which adds to C's in-degree, but an arrow goes one way: neither link lets you go from C to B or to D. <a href="../directed-graphs/#plate-2-1">Plate 2.1 of lesson 2, directed graphs</a>, lights the four arrows at C.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Walks, paths and islands</a></li>
+    <li><a href="#l2"><span>2</span>Connected graphs, and reach along arrows</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: a road that cuts, and a trap</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: the fewest edges</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: how far news must travel</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">What reaching means: walks, paths and islands</h2>
+  </div>
+  <div class="prose">
+    <p>In Plate 3.1 the news moves from a village to a neighbour, then to a neighbour of that one, and so on. A list of vertices in which each one is joined by an edge to the next is a <a href="../#term-walk">walk</a>. P, Q, S, T is a walk from P to T in three steps. A walk may come back to a vertex: P, Q, P, R, S is a walk too. A walk that visits no vertex twice is a <a href="../#term-path">path</a>. Wherever there is a walk from one vertex to another there is also a path: cut out every stretch that leaves a vertex and comes back to it.</p>
+    <p>A vertex <a href="../#term-reach">reaches</a> another when a path joins them. Reach is the house word of this leaf; books also say reachability. Along lines, reach goes both ways, because a path from P to T, read backwards, is a path from T to P. So the villages fall into groups. Inside a group every village reaches every other, and no road leaves the group. The house word for such a group is an <a href="../#term-island">island</a>. The eight villages make two islands, {P, Q, R, S, T, U} and {X, Y}, and news that starts anywhere on an island reaches the whole island and nothing more.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A crossing on a map, and a crossing in a graph</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A road map</p>
+        <h3>Junction or flyover</h3>
+        <p>Where two roads cross on a map, they may meet at a junction, where a driver can turn, or pass over each other on a flyover, where nobody can. The map needs a symbol to say which.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A graph</p>
+        <h3>The eight villages</h3>
+        <p>Where two lines cross in a drawing of a graph, nothing happens. You can leave a line only at its ends, which are vertices.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both keep which roads you can take. The comparison breaks at the crossing. A map needs a symbol to tell a junction from a flyover; a graph needs none, because a crossing is never a vertex, as lesson 1 found. In a graph every crossing is a flyover. The road XY crosses ST, and news at T still cannot turn onto it. A village drawn close to another does not hear it either: only a road carries news. Drag X away from the crossing in Plate 3.1, and the graph does not change.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3.2, join U to X. How many islands are there then, and does every village reach every other?</summary>
+    <p>One island, and yes. U reaches X along the new road, so every village of P's island reaches X, and Y beyond it. One road has joined two islands into one.</p>
+  </details>
+  <div class="plate" id="plate-3-2">
+    <p class="plate-title"><b>Plate 3.2</b> · Islands</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="gsvg drag" id="islandSvg" viewBox="0 0 300 250" role="group" aria-labelledby="islandTitle" style="aspect-ratio:6/5"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="islandTitle">The eight villages of Plate 3.1 with their roads. The chosen village is crimson, and the rest of its island is green.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>Tap one village, then another, to build a road between them. Tap the same two again to close it. The chosen village is crimson, and the villages and roads of its island turn green. You may also drag a village.</p>
+        <p class="small">Keyboard: Tab to a village and press Enter to choose it, then Tab to a second village and press Enter. The arrow keys move a village.</p>
+        <div class="row" role="group" aria-label="Start from">
+          <button class="tog" type="button" data-i="hook" aria-pressed="true">The eight villages</button>
+          <button class="tog" type="button" data-i="none" aria-pressed="false">No roads</button>
+          <button class="tog" type="button" data-i="chain" aria-pressed="false">A chain</button>
+        </div>
+        <dl class="ro">
+          <dt>Roads</dt><dd id="islandRoads"></dd>
+          <dt>Islands</dt><dd id="islandCount"></dd>
+          <dt>Groups</dt><dd id="islandList"></dd>
+          <dt>Chosen</dt><dd id="islandChosen"></dd>
+        </dl>
+        <p class="status" id="islandStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>In a drawing of the villages, the road XY crosses the road ST. The news has reached T. Can it go on to X?</p><div class="opts"><button class="opt" type="button">Yes: the two roads meet where they cross</button><button class="opt" type="button" data-correct>No: no road joins T, or any village T reaches, to X or Y</button><button class="opt" type="button">Yes, if X is drawn close enough to T</button></div><p class="fb" hidden aria-live="polite">A crossing is a fact about the drawing, not a vertex, so news cannot turn there. From T the news reaches P, Q, R, S and U, and no road joins any of them to X or Y. Moving X closer to T changes only the drawing; a road would have to be built.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Which of these is a path from P to T in the eight villages?</p><div class="opts"><button class="opt" type="button">P, Q, S, R, P, Q, S, T</button><button class="opt" type="button" data-correct>P, Q, S, T</button><button class="opt" type="button">P, S, T</button></div><p class="fb" hidden aria-live="polite">P, Q, S, T uses the roads PQ, QS and ST and visits no village twice. The first list is a walk, since each step uses a road, but it comes back to P, Q and S, so it is not a path; cutting out the round trip from P back to P leaves P, Q, S, T. P, S, T is not a walk at all: no road joins P to S.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Connected graphs, components, and reach along arrows</h2>
+  </div>
+  <div class="prose">
+    <p>A graph is a <a href="../#term-connected-graph">connected graph</a> when every vertex reaches every other: for every pair of vertices there is a path between them. It asks for a path, not an edge. The house of lesson 1 is connected, although only 6 of its 10 pairs are joined: no edge joins A and C, and A, B, C is a path between them.</p>
+    <p>The islands of a graph are its <a href="../#term-component">components</a>. A component is a group of vertices in which every vertex reaches every other, and which reaches nothing outside itself. Every vertex lies in exactly one component, and a graph is connected exactly when it has one. The eight villages are not connected: their components are {P, Q, R, S, T, U} and {X, Y}.</p>
+  </div>
+  <div class="sub" style="padding-top:0">
+    <h3>Reach along arrows</h3>
+    <div class="prose">
+      <p>In a directed graph a path must follow its arrows, each from its tail to its head, so reach has a direction. In the little web of lesson 2, follow the arrows from A: A → B, B → C, C → A. A reaches A, B and C, and nothing more, because no arrow leaves those three pages. From D, the arrow D → C leads in among them and D → E leads to E, so D reaches all five pages.</p>
+      <p><strong>Reach along arrows is not mutual.</strong> D reaches C, and C does not reach D. That answers the question lesson 2 ended with: you cannot get from C back to D.</p>
+      <p>A directed graph is <a href="../#term-strongly-connected">strongly connected</a> when every vertex reaches every other along the arrows. The little web is not. Group the pages that reach each other both ways and you get its strongly connected groups, {A, B, C} and {D, E}. For a graph with lines the same grouping gives the components, since along lines reach always goes both ways.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3.3, from which pages of the little web can you reach every page?</summary>
+    <p>D and E. D reaches all five, as above, and E reaches D by its arrow and then everything D reaches. A, B and C reach only one another.</p>
+  </details>
+  <div class="plate" id="plate-3-3">
+    <p class="plate-title"><b>Plate 3.3</b> · One-way reach</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="gsvg drag" id="reachSvg" viewBox="0 0 300 250" role="group" aria-labelledby="reachTitle" style="aspect-ratio:6/5"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="reachTitle">The little web of lesson 2: five pages, A to E, with seven arrows, A to B, A to C, B to C, C to A, D to C, D to E and E to D. The chosen page is crimson, and the pages it reaches are ringed in grey-blue.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>Tap a page to choose it. It turns crimson, the pages it reaches along the arrows are ringed in grey-blue, and the arrows it can follow turn grey-blue. Ring the groups draws a green band round each strongly connected group. You may also drag a page.</p>
+        <p class="small">Keyboard: Tab to a page and press Enter to choose it. The arrow keys move it.</p>
+        <div class="row" role="group" aria-label="Plate controls">
+          <button class="tog" type="button" id="reachRing" aria-pressed="false">Ring the groups</button>
+          <button class="tog" type="button" id="reachReset">Put the pages back</button>
+        </div>
+        <dl class="ro">
+          <dt>Chosen</dt><dd id="reachChosen"></dd>
+          <dt>Reaches</dt><dd id="reachTo"></dd>
+          <dt>Reached by</dt><dd id="reachFrom"></dd>
+          <dt>Groups</dt><dd id="reachGroups"></dd>
+        </dl>
+        <p class="status" id="reachStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds two functions to the leaf's library, <a href="../sam.js">sam.js</a>. <code>reachable(G, v)</code> lists the vertices that v reaches, v itself included, following lines either way and arrows only from tail to head. <code>components(G)</code> groups the vertices that reach each other both ways: the islands of a graph with lines, and the strongly connected groups of a directed graph. Plates 3.2 and 3.3 call both, and Plate 3.1 spreads the news with <code>neighbours</code> from lesson 1.</p>
+<pre><code>var W = { vertices: ["A", "B", "C", "D", "E"],
+          edges: [["A", "B"], ["A", "C"], ["B", "C"], ["C", "A"],
+                  ["D", "C"], ["D", "E"], ["E", "D"]],
+          directed: true };   // the little web
+reachable(W, "A")    // ["A", "B", "C"]
+reachable(W, "D")    // ["A", "B", "C", "D", "E"]
+components(W)        // [["A", "B", "C"], ["D", "E"]]
+
+var V = { vertices: ["P", "Q", "R", "S", "T", "U", "X", "Y"],
+          edges: [["P", "Q"], ["P", "R"], ["Q", "S"], ["R", "S"],
+                  ["S", "T"], ["T", "U"], ["X", "Y"]],
+          directed: false };  // the eight villages
+components(V)        // [["P", "Q", "R", "S", "T", "U"], ["X", "Y"]]</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>A directed graph has an arrow from P to Q and an arrow from Q to R, and no other arrows. Which vertices can R reach?</p><div class="opts"><button class="opt" type="button">P and Q, back along the arrows</button><button class="opt" type="button" data-correct>Only R itself</button><button class="opt" type="button">Q, by the arrow between them</button></div><p class="fb" hidden aria-live="polite">No arrow starts at R, so R reaches no other vertex. P reaches Q and R, and Q reaches R. Along arrows a path goes from tail to head only, so the arrow from Q to R gives no way from R to Q.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A graph on 5 vertices is connected. Must every pair of its vertices be joined by an edge?</p><div class="opts"><button class="opt" type="button">Yes: connected means that every pair is joined</button><button class="opt" type="button" data-correct>No: every pair needs a path, which may pass through other vertices</button><button class="opt" type="button">Yes, unless the graph is directed</button></div><p class="fb" hidden aria-live="polite">Connected asks for a path between every pair, not an edge. The house is connected with only 6 of its 10 pairs joined. A graph in which every pair is joined by an edge is the complete graph of lesson 1, which is connected, but far from the only one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: a road whose closing cuts villages off, and a trap in the little web that a reader who only follows links can never leave; the fewest edges that join n vertices; and how many steps news needs, from the best place to start. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Where reach matters: a road that cuts, and a trap</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find the roads whose closing cuts villages off, then follow a reader through the little web into a trap.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Roads close: a flood, a landslide, a repair. A planner asks which single road, if it closed, would cut somebody off.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: which one road of the eight villages, if it closed, would cut the most villages off from P?</summary>
+    <p>ST. Without it, T and U can no longer be reached from P. Without TU, only U is cut off. Closing PQ, PR, QS or RS cuts nobody off, because those four roads form a ring, and the news can go round the other way. Try it in <a href="#plate-3-2">Plate 3.2</a>: tap S and then T to close their road.</p>
+  </details>
+  <div class="prose">
+    <p>An edge whose removal splits a component in two is called a <a href="../#term-bridge">bridge</a>, whatever it is made of. The eight villages have three bridges: ST, TU and XY. An edge that lies on a ring of edges is never a bridge, because the ring gives a second way round. A network that must not fail, of roads, pipes or cables, is given rings for that reason.</p>
+  </div>
+  <div class="sub" style="padding-top:0">
+    <h3>A trap in the little web</h3>
+    <div class="prose">
+      <p>Picture a reader on the little web who never types an address and only follows links. Start at D. The reader may go to E and back for a while, but sooner or later takes the arrow D → C. From then on every click stays among A, B and C, because no arrow leaves them. The reader is trapped.</p>
+      <p>A group of vertices that no arrow leaves is a trap: once inside, you never get out. {A, B, C} is a trap although an arrow comes into it from D. What makes a trap is that no arrow goes out; arrows coming in only bring more readers. A search engine that ranks pages by sending such a reader round the web meets this trap: in the end all the reader's time is spent on A, B and C, and D and E get none. The PageRank fruit of the Linear Algebra leaf, still to be written, repairs it.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>In a directed graph, two arrows come into the group {A, B, C} from D, and no arrow leaves it. Is it a trap for a reader who only follows links?</p><div class="opts"><button class="opt" type="button">No: arrows come into it, so it is open</button><button class="opt" type="button" data-correct>Yes: no arrow leaves it, so a reader inside never gets out</button><button class="opt" type="button">Only if no arrow comes into D</button></div><p class="fb" hidden aria-live="polite">A trap is decided by the arrows that leave a group, not by those that enter it. Arrows from D bring readers in; with no arrow out, none of them can leave. The little web's {A, B, C} is such a trap.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">The fewest edges that connect, and news as a method</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See why one edge never joins three islands, and count the fewest edges that connect n vertices.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>One edge, at most one island fewer.</strong> Start from the 8 villages with no roads: 8 islands, each a village on its own. Press No roads in <a href="#plate-3-2">Plate 3.2</a> to see them. Build a road. If its two ends lie on one island already, the islands stay as they were. If they lie on two islands, those two become one. An edge has only two ends, so it touches at most two islands: each new edge lowers the number of islands by 1 at most.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The fewest edges.</strong> To bring <span class="m">n</span> islands down to 1, a graph needs at least <span class="m">n</span> − 1 edges. So a connected graph on <span class="m">n</span> vertices has at least <span class="m">n</span> − 1 edges, and the 8 villages need at least 7 roads. Press A chain in Plate 3.2: 7 roads in a row join all 8 villages, and closing any one of them splits the chain into two islands. Lesson 8 of this leaf, trees, returns to connected graphs with exactly <span class="m">n</span> − 1 edges.</p>
+    </div></li>
+    <li><div>
+      <p><strong>News as a method.</strong> Plate 3.1 spreads the news in rings: first every neighbour of the start, then every new neighbour of those, until a step adds nobody. When it stops, the villages that heard are exactly the start's island. That is a way to find a component by hand, and <code>reachable</code> in sam.js works the same way. Lesson 9 of this leaf, breadth-first search, makes the rings its subject.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: the house has 5 vertices and 6 edges. What is the largest number of its edges you can remove and keep it connected?</summary>
+    <p>2. Five vertices need at least 4 edges to be connected, so at most 6 − 4 = 2 can go. Two can: remove AE and CD, and AB, BC, DA and BE still join all five vertices. Removing a third edge would leave 3, too few.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>A graph falls into 4 islands. You add one new edge. Can the graph now have 2 islands?</p><div class="opts"><button class="opt" type="button">Yes, if the edge is drawn across a line of a third island</button><button class="opt" type="button" data-correct>No: an edge has two ends, so it joins at most two islands, leaving 3 or 4</button><button class="opt" type="button">Yes, if the edge is long enough to reach three islands</button></div><p class="fb" hidden aria-live="polite">An edge joins its two ends and nothing else. If they lie on two islands, those become one and 3 remain; if they lie on one island, 4 remain. Crossing a line, or being drawn long, joins nothing, as Layer 1 found.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">How far the news must travel: the diameter</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find where the news should start to reach its island fastest, and the most steps it ever needs.</span><span class="mins">about 2 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>From P the news needs 4 steps to reach U. Start it somewhere else on P's island, by tapping a village in <a href="#plate-3-1">Plate 3.1</a>, and the count changes.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: from which village of P's island does the news reach the whole island in the fewest steps?</summary>
+    <p>S, in 2 steps: Q, R and T hear it in one, and P and U in two. From Q, R or T the news needs 3 steps, and from P or U it needs 4.</p>
+  </details>
+  <div class="prose">
+    <p>Count the steps between two vertices along a shortest path between them. The most steps between any two vertices of a connected graph is its <a href="../#term-diameter">diameter</a>. P's island has diameter 4: P and U are 4 steps apart, and no pair is further. The island {X, Y} has diameter 1. A graph that is not connected has a pair with no path at all, so its diameter is taken to be infinite, or is given island by island.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A path is a walk that visits no vertex twice, and a vertex reaches another when a path joins them. A connected graph has a path between every pair of vertices; any other graph falls into islands, its components. Along arrows reach has a direction, and pages that reach each other both ways form strongly connected groups.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-3-1" data-level="seed" data-mode="number" data-answer="7">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Three islands</h3></div>
+  <p class="needs">Needs: this lesson, Layer 4 (one edge, at most one island fewer).</p>
+  <p>A graph has 10 vertices and falls into exactly 3 islands. What is the fewest number of edges it can have?</p>
+  <form class="commit"><label><span>The fewest edges</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Start from the 10 vertices with no edges at all. How many islands is that?</p></details><details class="hint"><summary>Hint 2</summary><p>Each edge lowers the number of islands by 1 at most. How many islands must the edges take away?</p></details><details class="hint"><summary>Hint 3</summary><p>From 10 islands down to 3 is 7 fewer. Can 7 edges do it?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>10 vertices with no edges make 10 islands. Each edge joins at most two islands into one, so it lowers the count by 1 at most, and going from 10 islands to 3 takes at least 10 − 3 = <strong>7</strong> edges.</p><p>7 are enough. Split the vertices into groups of 4, 3 and 3 and lay each group out as a chain: 3 + 2 + 2 = 7 edges, and 3 islands. How the vertices are split does not matter: groups of 8, 1 and 1 need 7 + 0 + 0 = 7 edges as well.</p><p>Layer 4 counted down to 1 island. The step here is to stop at 3: the same count, read as islands taken away rather than as a rule for connected graphs.</p></details>
+</article>
+<article class="challenge" id="challenge-3-2" data-level="branch" data-mode="number" data-answer="6">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Close the trap</h3></div>
+  <p class="needs">Needs: this lesson, Layer 2 (strongly connected) and Layer 3 (the trap), and <a href="../directed-graphs/#plate-2-1">lesson 2's little web</a>.</p>
+  <p>Add one new arrow to the little web, from one page to a different page, where the web has no such arrow yet. How many of the possible new arrows make the little web strongly connected?</p>
+  <form class="commit"><label><span>The number of arrows that work</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>D and E already reach every page. Which pages do not?</p></details><details class="hint"><summary>Hint 2</summary><p>A, B and C reach only one another. A new arrow must give them a way out, to D or to E. Does it matter which of the three it starts from?</p></details><details class="hint"><summary>Hint 3</summary><p>Count the arrows from a page in {A, B, C} to a page in {D, E}, and check that the web has none of them yet. Then check that one of them is enough.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>D and E reach every page, so the web is strongly connected as soon as A, B and C reach D and E too. They reach only one another because no arrow leaves {A, B, C}, so the new arrow must leave it: it must run from A, B or C to D or E. There are 3 × 2 = <strong>6</strong> such arrows, and the web has none of them.</p><p>Each one works. A, B and C reach one another, so each reaches the new arrow's tail, crosses it to D or E, and from there reaches every page. Any other new arrow starts at D or E, or stays inside {A, B, C}, and leaves the trap closed.</p><p>The web holds 7 of the 20 arrows that 5 pages can have without loops, so 13 are missing; trying each of the 13 confirms that exactly 6 work. The reframe is to stop thinking about single pages and think about the two groups: only an arrow out of the trap can help.</p></details>
+</article>
+<article class="challenge" id="challenge-3-3" data-level="canopy" data-mode="number" data-answer="2">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Islands on the dial</h3></div>
+  <p class="needs">Needs: this lesson (components), <a href="../../modular-arithmetic/modular-addition/">Modular arithmetic lesson 3, adding on the dial</a>, and <a href="../../modular-arithmetic/euclidean-algorithm/">Modular arithmetic lesson 5, greatest common divisor</a>.</p>
+  <p>Take the 26 marks of the alphabet dial, A = 0 to Z = 25, as the vertices of a graph. Join each mark <span class="m">k</span> by a line to the mark <span class="m">k</span> + 6 and to the mark <span class="m">k</span> + 10, added on the dial. How many islands does the graph fall into?</p>
+  <form class="commit"><label><span>The number of islands</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>From a mark you can step 6 or 10 forward along a line, or 6 or 10 back. Which marks can you reach from mark 0?</p></details><details class="hint"><summary>Hint 2</summary><p>Every step is even, and 26 is even, so a walk that starts on an even mark stays on even marks. Does it reach every even mark?</p></details><details class="hint"><summary>Hint 3</summary><p>Two steps of 6 forward and one of 10 back land on 2. What does that say about the even marks, and what about the odd ones?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Every step adds or takes away 6 or 10, and wrapping round the dial takes away 26. All three numbers are even, so from an even mark you only ever land on even marks, and from an odd mark on odd ones. No line joins an even mark to an odd one.</p><p>Inside each half everything is reached. 6 + 6 − 10 = 2, so three steps move you 2 marks forward, and repeating them visits every even mark from 0, or every odd mark from 1. So the graph falls into <strong>2</strong> islands of 13 marks each. A search of all 26 marks confirms it.</p><p>The number 2 is the greatest common divisor of 6, 10 and 26, found as in <a href="../../modular-arithmetic/euclidean-algorithm/">Modular arithmetic lesson 5</a>. Lesson 3 of that leaf found that steps of <span class="m">k</span> round a dial of <span class="m">n</span> visit <span class="m">n</span> ÷ <span class="m">d</span> marks, where <span class="m">d</span> is the greatest common divisor of <span class="m">k</span> and <span class="m">n</span>; with two step sizes, the greatest common divisor of all three numbers decides. With steps of 6 and 9 instead, the greatest common divisor of 6, 9 and 26 is 1, and the graph is connected. What makes this hard is that the graph is never drawn: the islands come from arithmetic on the dial.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 4, the graph as a table</b></p>
+  <p>This lesson followed paths along lines and along arrows, split a graph into its islands, and found that along arrows reach has a direction, so a web can hold a trap. Lesson 4 of this leaf, the graph as a table: the adjacency matrix, writes every edge of a graph into a table of numbers, and there this leaf meets the matrices of Linear Algebra.</p>
+  <p class="exit">How could a table of 0s and 1s hold every arrow of the little web?</p>
+  <p>Lesson 4, the adjacency matrix, is the next to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page asks which vertices reach which, first along lines and then along arrows. Lesson 2 ended on the little web with the question whether C can get back to D; the answer, no, is the trap that the PageRank fruit must repair. The warm-up draws on lesson 1 (neighbours in the house) and lesson 2 (the arrow out of C). Connected is said in plain words, "for every pair there is a path", with no quantifier symbols, since the Logic and sets leaf is not yet written.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 3.1 lets the learner drag the villages before predicting; the news can be spread only after the prediction is committed. The words walk, path, reach and island come after the learner has watched the news stop.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks whether news from P reaches X. Layer 1 asks how many islands are left when U is joined to X (Plate 3.2); Layer 2 asks which pages of the little web reach every page (Plate 3.3); Layer 3 asks which closed road cuts off the most villages; Layer 4 asks how many edges of the house can go while it stays connected; Layer 5 asks where the news should start to reach its island fastest.</li>
+      <li><strong>Misconception first.</strong> "Lines that cross, or dots that sit close, are joined" is cleared in Layer 1 by a pair: a road map, whose crossings may be junctions or flyovers, against a graph, whose crossings are always flyovers. Lesson 1 cleared that a crossing is not a vertex; here it has a cost, since the news cannot turn there. "Reach is mutual in a directed graph" is cleared in Layer 2, where D reaches C and C does not reach D.</li>
+      <li><strong>Principle.</strong> A walk, a path that repeats no vertex, and how a walk can be shortened into a path; the house words reach and island; reachability named once.</li>
+      <li><strong>Statement.</strong> A connected graph has a path between every pair of vertices; components, each vertex in exactly one; reach along arrows; strongly connected, and the little web's groups {A, B, C} and {D, E}. sam.js gains <code>reachable</code> and <code>components</code>; <code>components</code> is written once for both kinds of graph, as the groups that reach each other both ways.</li>
+      <li><strong>Application.</strong> A bridge as a road whose closing cuts a component in two (ST, TU and XY in the villages); a ring of edges as the protection against bridges; the trap {A, B, C} that a reader who only follows links never leaves; the PageRank fruit named in plain text until it is built.</li>
+      <li><strong>Specifics.</strong> One edge lowers the number of islands by 1 at most, so a connected graph on <span class="m">n</span> vertices has at least <span class="m">n</span> − 1 edges, a seed for lesson 8; the spreading of Plate 3.1 as a method for finding a component, a seed for lesson 9.</li>
+      <li><strong>Exploration.</strong> The most steps the news needs from each village (P 4, Q 3, R 3, S 2, T 3, U 4), and the diameter as the largest of them, 4 for P's island.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: crossing lines are joined. Q2: a path may repeat a vertex. Q3: reach is mutual in a directed graph. Q4: a connected graph needs every pair joined directly. Q5: a trap must have no arrows in. Q6: one new edge can join three islands.</li>
+      <li><strong>Challenges.</strong> Seed 3.1 is hard because Layer 4 states the count only for one island: the step is to read it as islands taken away, which works for any number of islands. Branch 3.2 is hard because the learner must stop thinking about single pages and see the two groups, so that only an arrow out of the trap can help; trying all 13 missing arrows confirmed that exactly 6 work. Canopy 3.3 is hard because the graph is never drawn: the islands come from parity on the alphabet dial and the greatest common divisor of Modular arithmetic lesson 5; a search of all 26 marks confirmed 2 islands of 13.</li>
+      <li><strong>Plate purposes.</strong> Plate 3.1: news spreads only along edges, ring by ring, and stops at the edge of its island, whatever the drawing suggests. Plate 3.2: building and closing roads changes the islands, and one road joins at most two of them. Plate 3.3: along arrows, reach has a direction; the little web's strongly connected groups and its trap.</li>
+      <li><strong>Choices recorded.</strong> The start or the chosen vertex is crimson; what it reaches is grey-blue; a whole island, or a strongly connected group, found is green; the graph itself is slate, as the leaf's roadmap sets. The connections between villages are called roads, so that the word path keeps its meaning in graph theory. Every number on the page was computed by script, and the counts in the challenges confirmed by exhaustive search.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 3.1 to 3.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (neighbours, reachable, components). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function copyPos(p){ var o = {}; for (var k in p) o[k] = [p[k][0], p[k][1]]; return o; }
+/* a list for people: A; A and B; A, B and C */
+function words(xs){ return xs.length ? (xs.length === 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]) : 'none'; }
+function braces(xs){ return '{' + xs.join(', ') + '}'; }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var VILLAGES = ['P', 'Q', 'R', 'S', 'T', 'U', 'X', 'Y'];
+var ROADS = [['P', 'Q'], ['P', 'R'], ['Q', 'S'], ['R', 'S'], ['S', 'T'], ['T', 'U'], ['X', 'Y']];
+var CHAIN = [['P', 'Q'], ['Q', 'R'], ['R', 'S'], ['S', 'T'], ['T', 'U'], ['U', 'X'], ['X', 'Y']];
+var PAGES = ['A', 'B', 'C', 'D', 'E'];
+var WEB = [['A', 'B'], ['A', 'C'], ['B', 'C'], ['C', 'A'], ['D', 'C'], ['D', 'E'], ['E', 'D']];
+var HOME = { P: [30, 125], Q: [88, 52], R: [88, 198], S: [146, 125], T: [262, 125], X: [205, 30], Y: [205, 220], U: [266, 220] };
+
+/* An arrow from a to b, stopping at the rim of a dot of radius r. bend > 0 curves it to its
+   right, so two arrows between the same dots, one each way, are drawn apart. */
+function arrowPath(a, b, r, bend){
+  var dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+  var q = [(a[0] + b[0]) / 2 - uy * bend * 2, (a[1] + b[1]) / 2 + ux * bend * 2];
+  function at(t){ var s = 1 - t; return [s * s * a[0] + 2 * s * t * q[0] + t * t * b[0], s * s * a[1] + 2 * s * t * q[1] + t * t * b[1]]; }
+  var lo = 0.5, hi = 1;
+  for (var i = 0; i < 30; i++){ var mid = (lo + hi) / 2, p = at(mid); if (Math.hypot(p[0] - b[0], p[1] - b[1]) > r) lo = mid; else hi = mid; }
+  var tip = at(lo), t = lo, tx = 2 * (1 - t) * (q[0] - a[0]) + 2 * t * (b[0] - q[0]), ty = 2 * (1 - t) * (q[1] - a[1]) + 2 * t * (b[1] - q[1]);
+  var tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+  var L = 11, Wd = 5.5, base = [tip[0] - tx * L, tip[1] - ty * L];
+  var head = [tip, [base[0] - ty * Wd, base[1] + tx * Wd], [base[0] + ty * Wd, base[1] - tx * Wd]];
+  var stop = [tip[0] - tx * (L - 2), tip[1] - ty * (L - 2)];
+  return { d: 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' ' + stop[0].toFixed(1) + ' ' + stop[1].toFixed(1),
+           head: head.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') };
+}
+
+/* A band round a group of dots: the convex hull of their centres, drawn with a wide round
+   stroke, so one dot gives a disc, two give a capsule and more give a rounded polygon. */
+function band(g, pts, pad){
+  var s = pts.slice().sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
+  function cross(o, a, b){ return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+  var lower = [], upper = [];
+  s.forEach(function(p){ while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop(); lower.push(p); });
+  s.slice().reverse().forEach(function(p){ while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop(); upper.push(p); });
+  var hull = lower.slice(0, -1).concat(upper.slice(0, -1));
+  if (!hull.length) hull = [s[0]];
+  var w = mk('g', { opacity: '0.22' }, g);
+  if (hull.length === 1){ mk('circle', { cx: hull[0][0], cy: hull[0][1], r: pad, style: 'fill:var(--eig)' }, w); return; }
+  var d = 'M' + hull.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'Z';
+  mk('path', { d: d, style: 'fill:var(--eig);stroke:var(--eig);stroke-width:' + 2 * pad + ';stroke-linejoin:round;stroke-linecap:round' }, w);
+}
+
+/* A drawing of a graph in an SVG. Each dot is a handle: dragging it moves it, tapping it calls
+   o.tap(name). A finger that starts anywhere else scrolls the page (lesson.css, .drag).
+   o.edges() gives what to draw: [u, v, colour, width, arrow, bend]. */
+function Drawing(svg, o){
+  var self = this, W = o.w, H = o.h, R = o.r || 15;
+  self.pos = copyPos(o.pos); self.home = copyPos(o.pos);
+  var gU = mk('g', {}, svg), gE = mk('g', {}, svg), gV = mk('g', {}, svg), gX = mk('g', {}, svg), dots = {};
+  self.under = gU; self.extra = gX; self.R = R;
+  o.names.forEach(function(v){
+    var g = mk('g', { 'class': 'gv', tabindex: 0, role: 'button', 'aria-label': (o.noun || 'Dot') + ' ' + v, 'data-v': v }, gV);
+    mk('circle', { 'class': 'ring', r: R + 6, style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3' }, g);
+    mk('circle', { r: R + 9, style: 'fill:transparent' }, g);
+    var c = mk('circle', { r: R }, g);
+    var t = mk('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + (R * 1.15).toFixed(1) + 'px;font-weight:700;pointer-events:none' }, g);
+    t.textContent = v;
+    dots[v] = { g: g, c: c, t: t };
+  });
+  self.draw = function(){
+    while (gE.firstChild) gE.removeChild(gE.firstChild);
+    while (gU.firstChild) gU.removeChild(gU.firstChild);
+    if (o.before) o.before();
+    o.edges().forEach(function(e){
+      var a = self.pos[e[0]], b = self.pos[e[1]];
+      if (e[4]){
+        var A = arrowPath(a, b, R + 2, e[5] || 0);
+        mk('path', { d: A.d, style: 'fill:none;stroke:' + e[2] + ';stroke-width:' + e[3] + ';stroke-linecap:round' }, gE);
+        mk('polygon', { points: A.head, style: 'fill:' + e[2] + ';stroke:' + e[2] + ';stroke-width:1;stroke-linejoin:round' }, gE);
+      } else {
+        mk('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], style: 'stroke:' + e[2] + ';stroke-width:' + e[3] + ';stroke-linecap:round' }, gE);
+      }
+    });
+    for (var v in dots){
+      var p = self.pos[v], s = o.dotStyle(v);
+      dots[v].g.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')');
+      dots[v].c.setAttribute('style', 'fill:' + s.fill + ';stroke:' + s.stroke + ';stroke-width:' + s.sw);
+      dots[v].t.setAttribute('fill', s.text);
+    }
+    if (o.after) o.after();
+  };
+  function toSvg(e){
+    var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
+  }
+  function place(v, x, y){
+    self.pos[v] = [P.clamp(x, R + 2, W - R - 2), P.clamp(y, R + 2, H - R - 2)];
+  }
+  var active = null, start = null, moved = false, queued = false;
+  function later(){ if (queued) return; queued = true; requestAnimationFrame(function(){ queued = false; self.draw(); if (o.moved) o.moved(); }); }
+  svg.addEventListener('pointerdown', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (!g || !svg.contains(g)) return;
+    active = g.getAttribute('data-v'); start = [e.clientX, e.clientY]; moved = false;
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault(); g.focus({ preventScroll: true });
+  });
+  svg.addEventListener('pointermove', function(e){
+    if (active === null) return;
+    if (!moved && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 6) return;
+    moved = true; var q = toSvg(e); place(active, q.x, q.y); later();
+  });
+  function end(){
+    if (active !== null && !moved && o.tap) o.tap(active);
+    active = null;
+  }
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', function(){ active = null; });
+  svg.addEventListener('touchstart', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (g) e.preventDefault();
+  }, { passive: false });
+  svg.addEventListener('keydown', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (!g) return;
+    var v = g.getAttribute('data-v');
+    var d = { ArrowRight: [8, 0], ArrowLeft: [-8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+    if (d){ e.preventDefault(); place(v, self.pos[v][0] + d[0], self.pos[v][1] + d[1]); self.draw(); if (o.moved) o.moved(); return; }
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if (o.tap) o.tap(v); }
+  });
+  self.reset = function(p){ self.pos = copyPos(p || self.home); self.draw(); };
+}
+var PLAIN = { fill: 'var(--paper)', stroke: 'var(--ink)', sw: 2.5, text: 'var(--ink)' };
+var CHOSEN = { fill: 'var(--v)', stroke: 'var(--v)', sw: 2.5, text: 'var(--paper)' };
+var NEAR = { fill: 'var(--paper)', stroke: 'var(--av)', sw: 5, text: 'var(--ink)' };
+var HEARD = { fill: 'var(--av)', stroke: 'var(--av)', sw: 2.5, text: 'var(--paper)' };
+var FOUND = { fill: 'var(--eig)', stroke: 'var(--eig)', sw: 2.5, text: 'var(--paper)' };
+function graphOf(names, edges, directed){ return { vertices: names.slice(), edges: edges.map(function(e){ return [e[0], e[1]]; }), directed: !!directed }; }
+
+/* ========== Plate 3.1: spread the news ========== */
+(function(){
+  var G = graphOf(VILLAGES, ROADS);
+  var first = 'P', heard = {}, stepNo = 0, done = false, predicted = false, timer = null, st = $('newsStatus'), msg = '';
+  function restart(){ if (timer){ clearTimeout(timer); timer = null; } heard = {}; heard[first] = 0; stepNo = 0; done = false; }
+  restart();
+  var view = new Drawing($('newsSvg'), { w: 300, h: 250, r: 15, pos: HOME, names: VILLAGES, noun: 'Village',
+    edges: function(){
+      return G.edges.map(function(e){
+        var a = heard[e[0]], b = heard[e[1]];
+        if (a !== undefined && b !== undefined && Math.abs(a - b) === 1) return [e[0], e[1], done ? 'var(--eig)' : 'var(--av)', 5];
+        if (a !== undefined && b !== undefined) return [e[0], e[1], done ? 'var(--eig)' : 'var(--res)', done ? 4 : 3.5];
+        return [e[0], e[1], 'var(--res)', 3.5];
+      });
+    },
+    dotStyle: function(v){
+      if (v === first) return CHOSEN;
+      if (heard[v] === undefined) return PLAIN;
+      return done ? FOUND : HEARD;
+    },
+    after: function(){
+      var g = view ? view.extra : null; if (!g) return;
+      while (g.firstChild) g.removeChild(g.firstChild);
+      VILLAGES.forEach(function(v){
+        if (heard[v] === undefined || v === first) return;
+        var p = view.pos[v], x = p[0] + 15, y = p[1] - 13;
+        if (x > 292) x = p[0] - 15;
+        if (y < 10) y = p[1] + 24;
+        var t = mk('text', { x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': 'middle', style: 'font-family:var(--f-mono);font-size:12px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px' }, g);
+        t.textContent = String(heard[v]);
+      });
+    },
+    tap: function(v){
+      if (!predicted){ msg = 'Answer the prediction first. Then you can start the news from any village.'; readouts(); return; }
+      first = v; restart(); msg = 'The news now starts at ' + v + '. Press Spread one step.'; paint();
+    },
+    moved: function(){ msg = 'You moved a village. Its roads follow it, and the news still goes only where a road leads.'; readouts(); }
+  });
+  function step(){
+    if (done) return;
+    var ring = VILLAGES.filter(function(v){ return heard[v] === stepNo; }), fresh = [];
+    ring.forEach(function(u){ neighbours(G, u).forEach(function(w){ if (heard[w] === undefined && fresh.indexOf(w) < 0) fresh.push(w); }); });
+    if (!fresh.length){ done = true; return; }
+    stepNo++;
+    fresh.forEach(function(w){ heard[w] = stepNo; });
+  }
+  function heardText(){
+    var out = [];
+    for (var k = 0; k <= stepNo; k++){
+      var at = VILLAGES.filter(function(v){ return heard[v] === k; });
+      if (at.length) out.push(words(at) + ' at step ' + k);
+    }
+    return out.join('; ');
+  }
+  function readouts(){
+    var never = VILLAGES.filter(function(v){ return heard[v] === undefined; });
+    $('newsStart').textContent = first;
+    $('newsHeard').textContent = heardText();
+    $('newsNever').textContent = done ? (never.length ? words(never) : 'nobody: every village heard') : (predicted ? 'not known yet' : '\u2013');
+    st.className = 'status';
+    if (msg){ st.textContent = msg; return; }
+    if (!predicted) st.textContent = 'Drag the villages if you like. Answer the prediction to start the news.';
+    else if (done) st.textContent = 'The news has stopped after ' + stepNo + (stepNo === 1 ? ' step' : ' steps') + '. Its island is ' + braces(reachable(G, first)) + (never.length ? ', and ' + words(never) + ' never hear it.' : ', every village.');
+    else st.textContent = 'Step ' + stepNo + '. Press Spread one step to send the news across every road from a village that has heard it.';
+  }
+  function paint(){ view.draw(); readouts(); }
+  function spreadOnce(){
+    if (!predicted){ msg = 'Answer the prediction first, then spread the news.'; readouts(); return false; }
+    msg = ''; step(); paint(); return !done;
+  }
+  $('newsStep').addEventListener('click', function(){ if (timer){ clearTimeout(timer); timer = null; } spreadOnce(); });
+  $('newsAll').addEventListener('click', function(){
+    if (timer) return;
+    if (P.reduceMotion){ while (spreadOnce()) {} return; }
+    (function go(){ timer = null; if (spreadOnce()) timer = setTimeout(go, 450); })();
+  });
+  $('newsReset').addEventListener('click', function(){ first = 'P'; restart(); msg = ''; view.reset(); paint(); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ if (!predicted){ predicted = true; msg = ''; paint(); } }); });
+  paint();
+})();
+
+/* ========== Plate 3.2: islands ========== */
+(function(){
+  var sets = { hook: ROADS, none: [], chain: CHAIN };
+  var G = graphOf(VILLAGES, ROADS), first = null, st = $('islandStatus'), ib = all('#plate-3-2 [data-i]'), msg = '';
+  function islandOf(v){ return v === null ? [] : reachable(G, v); }
+  var view = new Drawing($('islandSvg'), { w: 300, h: 250, r: 15, pos: HOME, names: VILLAGES, noun: 'Village',
+    edges: function(){
+      var mine = islandOf(first);
+      return G.edges.map(function(e){ return [e[0], e[1], mine.indexOf(e[0]) >= 0 ? 'var(--eig)' : 'var(--res)', mine.indexOf(e[0]) >= 0 ? 5 : 3.5]; });
+    },
+    dotStyle: function(v){
+      if (first === null) return PLAIN;
+      if (v === first) return CHOSEN;
+      return islandOf(first).indexOf(v) >= 0 ? FOUND : PLAIN;
+    },
+    tap: function(v){
+      if (first === null){ first = v; msg = v + ' is chosen, and its island is green. Tap another village to build a road to ' + v + ', or to close the road if there is one. Tap ' + v + ' again to let go.'; }
+      else if (first === v){ first = null; msg = 'Nothing is chosen.'; }
+      else {
+        var before = components(G).length;
+        if (adjacent(G, first, v)){
+          G.edges = G.edges.filter(function(e){ return !((e[0] === first && e[1] === v) || (e[0] === v && e[1] === first)); });
+          msg = 'Closed the road between ' + first + ' and ' + v + '.';
+        } else {
+          G.edges.push([first, v]);
+          msg = 'Built a road between ' + first + ' and ' + v + '.';
+        }
+        var after = components(G).length;
+        msg += after === before ? ' The number of islands is still ' + after + '.' : ' The islands went from ' + before + ' to ' + after + '.';
+        first = null;
+      }
+      paint();
+    },
+    moved: function(){ msg = 'You moved a village. The roads and the islands did not change.'; readouts(); }
+  });
+  function readouts(){
+    var groups = components(G);
+    $('islandRoads').textContent = String(G.edges.length);
+    $('islandCount').textContent = groups.length + (groups.length === 1 ? ': the graph is connected' : '');
+    $('islandList').textContent = groups.map(braces).join(', ');
+    $('islandChosen').textContent = first === null ? 'none: tap a village' : first + ', on the island ' + braces(islandOf(first));
+    press(ib, function(b){
+      var s = sets[b.getAttribute('data-i')];
+      return s.length === G.edges.length && s.every(function(e){ return adjacent(G, e[0], e[1]); });
+    });
+    st.className = 'status'; st.textContent = msg || 'Tap a village, then another, to build a road or to close one.';
+  }
+  function paint(){ view.draw(); readouts(); }
+  ib.forEach(function(b){ b.addEventListener('click', function(){
+    G.edges = sets[b.getAttribute('data-i')].map(function(e){ return [e[0], e[1]]; });
+    first = null; msg = ''; view.reset(HOME); readouts();
+  }); });
+  paint();
+})();
+
+/* ========== Plate 3.3: one-way reach ========== */
+(function(){
+  var G = graphOf(PAGES, WEB, true);
+  var home = { A: [58, 52], B: [58, 192], C: [152, 122], D: [246, 56], E: [246, 192] };
+  var chosen = null, ringed = false, st = $('reachStatus'), msg = '';
+  function twoWay(u, v){ return G.edges.some(function(e){ return e[0] === v && e[1] === u; }); }
+  var view = new Drawing($('reachSvg'), { w: 300, h: 250, r: 16, pos: home, names: PAGES, noun: 'Page',
+    before: function(){
+      if (!ringed || !view) return;
+      components(G).forEach(function(grp){ band(view.under, grp.map(function(v){ return view.pos[v]; }), 27); });
+    },
+    edges: function(){
+      var to = chosen === null ? [] : reachable(G, chosen);
+      return G.edges.map(function(e){
+        var col = 'var(--res)', w = 3;
+        if (e[0] === chosen){ col = 'var(--v)'; w = 4; }
+        else if (to.indexOf(e[0]) >= 0){ col = 'var(--av)'; w = 4; }
+        return [e[0], e[1], col, w, true, twoWay(e[0], e[1]) ? 9 : 0];
+      });
+    },
+    dotStyle: function(v){
+      if (chosen === null) return PLAIN;
+      if (v === chosen) return CHOSEN;
+      return reachable(G, chosen).indexOf(v) >= 0 ? NEAR : PLAIN;
+    },
+    tap: function(v){ chosen = chosen === v ? null : v; msg = ''; paint(); },
+    moved: function(){ msg = 'You moved a page. Its arrows follow it, and what it reaches does not change.'; readouts(); }
+  });
+  function readouts(){
+    if (chosen === null){ $('reachChosen').textContent = 'tap a page'; $('reachTo').textContent = '\u2013'; $('reachFrom').textContent = '\u2013'; }
+    else {
+      var to = reachable(G, chosen), from = PAGES.filter(function(u){ return reachable(G, u).indexOf(chosen) >= 0; });
+      $('reachChosen').textContent = chosen;
+      $('reachTo').textContent = to.length + ': ' + words(to);
+      $('reachFrom').textContent = words(from);
+    }
+    $('reachGroups').textContent = ringed ? components(G).map(braces).join(' and ') : 'press Ring the groups';
+    $('reachRing').setAttribute('aria-pressed', String(ringed));
+    st.className = 'status';
+    if (msg) st.textContent = msg;
+    else if (chosen === null) st.textContent = 'Tap a page to see what it reaches along the arrows.';
+    else {
+      var to2 = reachable(G, chosen);
+      st.textContent = to2.length === PAGES.length ? chosen + ' reaches every page.' : chosen + ' reaches only ' + words(to2) + '. No arrow leaves that group.';
+    }
+  }
+  function paint(){ view.draw(); readouts(); }
+  $('reachRing').addEventListener('click', function(){ ringed = !ringed; msg = ''; paint(); });
+  $('reachReset').addEventListener('click', function(){ view.reset(); msg = ''; readouts(); });
+  paint();
+})();
+});
+</script>
+</body>
+</html>

@@ -2055,7 +2055,7 @@
      "title": "Getting there",
      "standard_term": "connected graph",
      "slug": "connected-graphs",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>connected graph</b> has a path along its edges between every pair of vertices.",
      "demos": [
       {
@@ -2076,7 +2076,22 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "which vertices reach which, and the trap a one-way web can hold"
+     "forward": "which vertices reach which, and the trap a one-way web can hold",
+     "seo_title": "Connected graphs: paths, islands and reach",
+     "description": "A connected graph has a path along its edges between every pair of vertices. Spread the news, predict who hears it, then see why.",
+     "idea": "A connected graph has a path along its edges between every pair of vertices.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "path",
+      "connected graph",
+      "component",
+      "strongly connected"
+     ],
+     "card": "#newsSvg",
+     "published": "2026-12-23"
     },
     {
      "number": 4,
@@ -2487,6 +2502,51 @@
      "term": "weighted graph",
      "page": 2,
      "def": "A graph whose edges or arrows each carry a number, called a weight, such as a share of people or the length of a road."
+    },
+    {
+     "term": "walk",
+     "page": 3,
+     "def": "A list of vertices in which each one is joined by an edge to the next. A walk may visit a vertex more than once."
+    },
+    {
+     "term": "path",
+     "page": 3,
+     "def": "A walk that visits no vertex twice. Along arrows, each step of a path goes from an arrow's tail to its head."
+    },
+    {
+     "term": "reach",
+     "page": 3,
+     "def": "The house word for having a path: one vertex reaches another when a path joins them. Also called reachability."
+    },
+    {
+     "term": "island",
+     "page": 3,
+     "def": "The house word for a component: a group of vertices that all reach one another, with no edge leaving the group."
+    },
+    {
+     "term": "connected graph",
+     "page": 3,
+     "def": "A graph with a path between every pair of vertices: every vertex reaches every other. It has exactly one component."
+    },
+    {
+     "term": "component",
+     "page": 3,
+     "def": "A group of vertices in which every vertex reaches every other, and which reaches nothing outside itself. Every vertex lies in exactly one."
+    },
+    {
+     "term": "strongly connected",
+     "page": 3,
+     "def": "Said of a directed graph in which every vertex reaches every other along the arrows. Pages that reach each other both ways form a strongly connected group."
+    },
+    {
+     "term": "bridge",
+     "page": 3,
+     "def": "An edge whose removal splits a component in two. An edge that lies on a ring of edges is never a bridge."
+    },
+    {
+     "term": "diameter",
+     "page": 3,
+     "def": "The most steps between any two vertices of a connected graph, each counted along a shortest path between them."
     }
    ]
   },

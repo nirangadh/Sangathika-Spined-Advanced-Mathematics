@@ -42,3 +42,37 @@ function outDegree(G, v){
 function inDegree(G, v){
   return G.edges.filter(function(e){ return e[1] === v; }).length;
 }
+
+// page 03: reachable. The vertices that v reaches, v itself included: those at the end of
+// some path from v. Along lines a path may use an edge either way; along arrows it goes
+// only from tail to head. The search starts at v and keeps taking the next vertex it has
+// found, adding every vertex one edge further on that it has not met before.
+// For the little web, reachable(W, "A") is ["A", "B", "C"], and reachable(W, "D") is all five.
+function reachable(G, v){
+  var seen = [v], todo = [v];
+  while (todo.length){
+    var u = todo.shift();
+    G.edges.forEach(function(e){
+      var w = null;
+      if (e[0] === u) w = e[1];
+      else if (!G.directed && e[1] === u) w = e[0];
+      if (w !== null && seen.indexOf(w) < 0){ seen.push(w); todo.push(w); }
+    });
+  }
+  return G.vertices.filter(function(w){ return seen.indexOf(w) >= 0; });
+}
+
+// page 03: components. The groups of vertices that reach each other both ways, in vertex order.
+// Along lines reach always goes both ways, so these are the islands of the graph, and the
+// graph is connected exactly when there is one. Along arrows they are the strongly connected
+// groups. For the little web, components(W) is [["A", "B", "C"], ["D", "E"]].
+function components(G){
+  var groups = [], placed = [];
+  G.vertices.forEach(function(v){
+    if (placed.indexOf(v) >= 0) return;
+    var group = reachable(G, v).filter(function(w){ return reachable(G, w).indexOf(v) >= 0; });
+    group.forEach(function(w){ placed.push(w); });
+    groups.push(group);
+  });
+  return groups;
+}
