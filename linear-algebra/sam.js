@@ -177,6 +177,22 @@ function hill(text, K){
   return toLetters(out);
 }
 
+// page 14: rank. How many dimensions the machine reaches: the dimension of its column space, the span of
+// its columns. 2 when det(A) is not 0, 1 when the columns lie on one line, 0 when both columns are (0, 0).
+function rank(A){
+  if (Math.abs(det(A)) > 1e-9) return 2;
+  return len(column(A, 1)) > 1e-9 || len(column(A, 2)) > 1e-9 ? 1 : 0;
+}
+
+// page 14: nullSpace. Every input the machine sends to (0, 0): the answers of A x = 0, from page 11's solve.
+// It returns the directions that span them: none when only (0, 0) goes there, one for a line, and i and j
+// when every input does. rank(A) + nullSpace(A).length is always 2, the dimension of the inputs.
+function nullSpace(A){
+  var s = solve(A, vec(0, 0));
+  if (s.count === 1) return [];
+  return s.step ? [s.step] : [vec(1, 0), vec(0, 1)];
+}
+
 // page 18: eigen. The directions a matrix only stretches, from det(A - λI) = 0.
 // Returns the trace, determinant, discriminant, a kind ('two', 'one', 'scalar', 'complex')
 // and the eigenvalue and unit direction of each eigenvector it finds.

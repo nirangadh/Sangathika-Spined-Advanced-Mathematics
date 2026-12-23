@@ -585,12 +585,20 @@
      "title": "Column space, null space, rank",
      "standard_term": "column space and null space",
      "slug": "column-space-and-null-space",
-     "status": "planned",
-     "brief": "<b>Rank</b> counts what a matrix can reach; everything else it sends to zero.",
+     "status": "built",
+     "brief": "A matrix's <b>column space and null space</b> are the outputs it reaches and the inputs it sends to 0.",
      "demos": [
       {
        "k": 1,
        "name": "Squash space onto a plane"
+      },
+      {
+       "k": 2,
+       "name": "What it reaches, what it crushes"
+      },
+      {
+       "k": 3,
+       "name": "Shift until it crushes"
       }
      ],
      "levels": [
@@ -598,7 +606,23 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "eigenvectors live in a null space"
+     "forward": "eigenvectors live in a null space",
+     "seo_title": "Rank, column space and null space, visually",
+     "description": "A matrix's column space and null space are the outputs it reaches and the inputs it sends to 0. Flatten space, predict the rank, then see why.",
+     "idea": "A matrix's column space and null space are the outputs it reaches and the inputs it sends to 0.",
+     "prerequisites": [
+      5,
+      7,
+      11
+     ],
+     "teaches": [
+      "column space",
+      "null space",
+      "rank",
+      "nullity"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-23"
     },
     {
      "number": 15,
@@ -1040,9 +1064,24 @@
      "def": "Row moves that change the equations without changing the answer."
     },
     {
+     "term": "column space",
+     "page": 14,
+     "def": "Everything a matrix reaches: every output Ax, which is the span of its columns. Also called the range or the image."
+    },
+    {
+     "term": "null space",
+     "page": 14,
+     "def": "Every input x that a matrix sends to 0: the answers of Ax = 0. It always holds the origin, and is also called the kernel."
+    },
+    {
      "term": "rank",
      "page": 14,
-     "def": "The dimension of what the machine reaches."
+     "def": "The dimension of the column space: how many dimensions a matrix reaches. A 2 × 2 matrix has rank 2 exactly when its determinant is not 0."
+    },
+    {
+     "term": "nullity",
+     "page": 14,
+     "def": "The dimension of the null space. Rank plus nullity is the number of columns, the dimension of the inputs."
     },
     {
      "term": "projection",

@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Rank, column space and null space, visually | Sangathika</title>
+<meta name="description" content="A matrix&#x27;s column space and null space are the outputs it reaches and the inputs it sends to 0. Flatten space, predict the rank, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/column-space-and-null-space/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Rank, column space and null space, visually">
+<meta property="og:description" content="A matrix&#x27;s column space and null space are the outputs it reaches and the inputs it sends to 0. Flatten space, predict the rank, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/column-space-and-null-space/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-column-space-and-null-space.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Column space, null space, rank: column space and null space lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Column space, null space, rank: column space and null space","description":"A matrix's column space and null space are the outputs it reaches and the inputs it sends to 0. Flatten space, predict the rank, then see why.","url":"https://www.sangathika.com/linear-algebra/column-space-and-null-space/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"column space","url":"https://www.sangathika.com/linear-algebra/#term-column-space"},{"@type":"DefinedTerm","name":"null space","url":"https://www.sangathika.com/linear-algebra/#term-null-space"},{"@type":"DefinedTerm","name":"rank","url":"https://www.sangathika.com/linear-algebra/#term-rank"},{"@type":"DefinedTerm","name":"nullity","url":"https://www.sangathika.com/linear-algebra/#term-nullity"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":14,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://www.sangathika.com/assets/cards/linear-algebra-column-space-and-null-space.png","competencyRequired":[{"@type":"DefinedTerm","name":"basis and coordinates"},{"@type":"DefinedTerm","name":"linear transformations"},{"@type":"DefinedTerm","name":"systems of linear equations"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Column space, null space, rank: column space and null space","item":"https://www.sangathika.com/linear-algebra/column-space-and-null-space/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 14</p>
+    <h1>Rank, column space and null space</h1>
+    <p class="idea">A matrix's <strong>column space and null space</strong> are the outputs it reaches and the inputs it sends to 0.</p>
+    <p class="lede">What does a machine reach, and what does it lose on the way? In the plate, a machine flattens all of space the way the sun flattens a scene into shadows on the ground. Press Play, or drag the slider, then turn the view. Look for the points that land on the origin.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The machine sends each point (<span class="m">x</span>, <span class="m">y</span>, <span class="m">z</span>) of space to its shadow (<span class="m">x</span> + <span class="m">z</span>, <span class="m">y</span> + <span class="m">z</span>, 0), with the sunlight travelling along (1, 1, −1). Which points land exactly on the origin?</p><div class="opts"><button class="opt" type="button">Only the origin itself</button><button class="opt" type="button">Every point straight above the origin, such as (0, 0, 2)</button><button class="opt" type="button" data-correct>Every point on the sunbeam through the origin, such as (−1, −1, 1) and (2, 2, −2)</button><button class="opt" type="button">Every point of the ground</button></div><p class="fb" hidden aria-live="polite">The shadow (<span class="m">x</span> + <span class="m">z</span>, <span class="m">y</span> + <span class="m">z</span>, 0) is the origin when <span class="m">x</span> = −<span class="m">z</span> and <span class="m">y</span> = −<span class="m">z</span>. Those points, (−<span class="m">z</span>, −<span class="m">z</span>, <span class="m">z</span>), make one whole line: the sunbeam that passes through the origin. (−1, −1, 1) lands on (−1 + 1, −1 + 1, 0) = (0, 0, 0). A point straight above the origin, (0, 0, 2), casts its shadow at (2, 2, 0) instead. The plate now draws the sunbeam in green.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../basis-and-coordinates/">lesson 5, basis and coordinates</a>: dimension, and two arrows in space spanning a sheet; <a href="../linear-transformations/">lesson 7, matrices as machines</a>: a machine reaches the span of its columns; <a href="../systems-of-linear-equations/">lesson 11, systems Ax = b</a>: one answer, none, or endlessly many.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every arrow. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-14-1">
+    <p class="plate-title"><b>Plate 14.1</b> · Squash space onto a plane</p>
+    <canvas id="heroCv" class="plane" aria-label="A view of space with three axes, east, north and up, above a shaded square of ground. A grey-blue box stands on the ground, and a crimson pole stands at the origin. A slate arrow shows the direction of the sunlight. As the machine runs, every point slides along the sunlight down to the ground: the box becomes its shadow and the pole becomes a line on the ground. After the prediction, green dots on the sunbeam through the origin slide into the origin."></canvas>
+    <div class="ctl">
+      <label for="heroT">How far the machine has run: <output id="heroTOut">0%</output></label>
+      <div class="row" style="flex-wrap:nowrap">
+        <button class="btn" id="heroPlay" type="button">Play</button>
+        <input type="range" id="heroT" min="0" max="1" step="0.01" value="0" aria-label="How far the machine has run">
+      </div>
+      <label for="heroTurn">Turn the view: <output id="heroTurnOut">−35</output>°</label>
+      <input type="range" id="heroTurn" min="-180" max="180" step="1" value="-35">
+      <label for="heroRaise">Raise the view: <output id="heroRaiseOut">25</output>°</label>
+      <input type="range" id="heroRaise" min="0" max="80" step="1" value="25">
+    </div>
+    <dl class="ro">
+      <dt>The machine</dt><dd><span class="mat m3"><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span></span></dd>
+      <dt>It reaches</dt><dd id="heroReach"></dd>
+      <dt>Sent to the origin</dt><dd id="heroNull"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 14.1: press Play or drag the first slider to run the machine, and turn the view with the other two. The box and the pole slide along the sunlight onto the ground; the sunbeam through the origin is drawn in green once you have answered the prediction.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</a></li><li class="built"><a href="../systems-of-linear-equations/" title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</a></li><li class="built"><a href="../inverse-matrix/" title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</a></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li class="built current"><a href="../column-space-and-null-space/" title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank" aria-current="page">14</a></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li><span title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</span></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 11 and 12</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>In the column picture of lesson 11, what does "no solution" look like?</p><div class="opts"><button class="opt" type="button">The two columns point in opposite directions</button><button class="opt" type="button" data-correct>The point <span class="vec">b</span> lies off everything the recipes of the columns can reach</button><button class="opt" type="button">The point <span class="vec">b</span> is too far from the origin</button></div><p class="fb" hidden aria-live="polite">A system <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> asks for a recipe of the columns that lands on <span class="vec">b</span>. When the columns lie on one line, their recipes reach only that line, and a point off it has no recipe, as in <a href="../systems-of-linear-equations/#l1">Layer 1 of lesson 11, systems Ax = b</a>. This lesson names everything the columns reach.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The squash <span class="vec">P</span> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>0</span></span> has no undo. Where does <span class="vec">P</span> send <span class="vec">j</span> = (0, 1)?</p><div class="opts"><button class="opt" type="button">(0, 1): it leaves <span class="vec">j</span> alone</button><button class="opt" type="button">(1, 0)</button><button class="opt" type="button" data-correct>(0, 0), the origin</button></div><p class="fb" hidden aria-live="polite">The second column of <span class="vec">P</span> is where <span class="vec">j</span> lands: (0, 0). <span class="vec">P</span> sends the origin there too, so no machine can tell them apart afterwards, which is why <a href="../inverse-matrix/#l1">Layer 1 of lesson 12, the inverse matrix</a>, found no undo for <span class="vec">P</span>. This lesson names everything a machine sends to the origin.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Reached and lost</a></li>
+    <li><a href="#l2"><span>2</span>Rank plus nullity</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: a bakery's lists</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: finding both by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: shift until it crushes</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">What a machine reaches, and what it loses</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 11 asked which inputs land on one point. Ask about every point at once, and two sets appear. The first is everything the machine reaches, its column space. Books also call it the range or the image. The second is every input the machine sends to the origin, its null space, also called the kernel.</p>
+    <p>The column space is a span. Lesson 7 found that a machine reaches the span of its columns. The shadow machine of the plate has columns (1, 0, 0), (0, 1, 0) and (1, 1, 0). All three lie on the ground, so their recipes fill the ground and nothing more. Space has 3 dimensions; the shadows keep 2 of them.</p>
+    <p>The null space is a span too. It always holds the origin, because every machine sends the origin to the origin. And if the machine sends <span class="vec">x</span> and <span class="vec">y</span> to the origin, lesson 7's two rules send <span class="vec">x</span> + <span class="vec">y</span> to 0 + 0 = 0, and any multiple <span class="m">k</span><span class="vec">x</span> to <span class="m">k</span>0 = 0. So the null space is the origin alone, or a line, a plane or more, always through the origin. For the shadows it is the sunbeam through the origin: 1 dimension, the one that was lost.</p>
+    <p>The plane has the same two sets. Lesson 11's <span class="vec">L</span> = <span class="mat"><span>2</span><span>4</span><span>1</span><span>2</span></span> reaches the line through (2, 1), and it sends every multiple of (2, −1) to the origin: <span class="vec">L</span>(2, −1) = (4 − 4, 2 − 2) = (0, 0).</p>
+  </div>
+  <div class="sub" style="padding-top:0">
+    <h3>Changes that nobody sees</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A shop bill</p>
+        <h3>Rice for dhal</h3>
+        <p>Rice costs 200 rupees a kilogram and dhal 300, as in lesson 6. A basket of 3 kg of rice and 4 kg of dhal costs 1,800 rupees. Take out 3 kg of rice and put in 2 kg of dhal: the bill loses 600 and gains 600, so it does not change. Twice that trade, or half of it, changes nothing either.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A machine</p>
+        <h3>The machine <span class="vec">L</span></h3>
+        <p>Add (2, −1) to an input and the output does not change: <span class="vec">L</span>(3, 0) = (6, 3) and <span class="vec">L</span>(5, −1) = (6, 3). Any multiple of (2, −1) can be added. <span class="vec">L</span> cannot see a change along that line.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>It is tempting to think that a machine sends only the origin to the origin, so that the null space is nothing worth a name. The shop shows otherwise. A bill is one number made from two amounts, so a whole direction of change is lost: every trade of 3 kg of rice for 2 kg of dhal, at any scale. The trades that change nothing form a line, not nothing. In the same way, the null space of <span class="vec">L</span> is the line of changes that <span class="vec">L</span> cannot see.</p>
+      <p>The comparison breaks in one place. A basket cannot hold less than nothing, so from this basket the trade can be made only once before the rice runs out. A machine takes any input, so its null space runs on without end in both directions.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Which inputs does <span class="vec">L</span> = <span class="mat"><span>2</span><span>4</span><span>1</span><span>2</span></span> send to the origin?</p><div class="opts"><button class="opt" type="button">Only (0, 0): the origin is all a machine sends there</button><button class="opt" type="button">Every point on the line through (2, 1), the line that <span class="vec">L</span> reaches</button><button class="opt" type="button" data-correct>Every multiple of (2, −1): a line through the origin</button></div><p class="fb" hidden aria-live="polite"><span class="vec">L</span>(2, −1) = (4 − 4, 2 − 2) = (0, 0), so by the scaling rule every multiple of (2, −1) lands on the origin too. That line is the null space of <span class="vec">L</span>. The line through (2, 1) is the column space: the outputs. <span class="vec">L</span>(2, 1) = (8, 4), not the origin.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p><span class="vec">L</span> sends (3, 0) to (6, 3), and (2, −1) to the origin. Where does it send (5, −1) = (3, 0) + (2, −1)?</p><div class="opts"><button class="opt" type="button">(8, 2): add (2, −1) to the output</button><button class="opt" type="button" data-correct>(6, 3)</button><button class="opt" type="button">(0, 0): it lands where (2, −1) lands</button></div><p class="fb" hidden aria-live="polite">Sums go to sums: <span class="vec">L</span>(5, −1) = <span class="vec">L</span>(3, 0) + <span class="vec">L</span>(2, −1) = (6, 3) + (0, 0) = (6, 3). Check by the rows: 2 × 5 + 4 × (−1) = 6 and 1 × 5 + 2 × (−1) = 3. Adding a member of the null space to an input changes nothing the machine shows.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Column space, null space and rank: what survives and what is lost</h2>
+  </div>
+  <div class="prose">
+    <p>For a matrix <span class="vec">A</span>:</p>
+    <ul>
+      <li>the <strong>column space</strong> is every output <span class="vec">A</span><span class="vec">x</span>: the span of the columns;</li>
+      <li>the <strong>null space</strong> is every input <span class="vec">x</span> with <span class="vec">A</span><span class="vec">x</span> = 0;</li>
+      <li>the <strong>rank</strong> is the dimension of the column space, and the <strong>nullity</strong> is the dimension of the null space.</li>
+    </ul>
+    <p>The two always add up: rank + nullity = the number of columns, which is the dimension of the inputs. Every input dimension either survives into the column space or is lost into the null space. Books call this the rank–nullity theorem. For the shadows, 2 + 1 = 3. For a 2 × 2 matrix there are three cases. When det <span class="vec">A</span> is not 0, the machine reaches the plane and lesson 12's inverse brings every output back, so only the origin is lost: 2 + 0. When the columns lie on one line, the machine reaches that line, and lesson 4's zero recipe of the columns is a lost direction: 1 + 1. When both columns are (0, 0), everything is lost: 0 + 2.</p>
+    <p>That zero recipe is the whole story of the null space. <span class="vec">A</span><span class="vec">x</span> is <span class="m">x</span><sub>1</sub> copies of the first column plus <span class="m">x</span><sub>2</sub> copies of the second, so <span class="vec">A</span><span class="vec">x</span> = 0 says that <span class="vec">x</span> is a zero recipe of the columns. The columns are independent exactly when the null space is only the origin. And lesson 11's answers are one answer plus the null space: <span class="vec">L</span><span class="vec">x</span> = (6, 3) is answered by (3, 0), and by (3, 0) plus any multiple of (2, −1), such as (1, 1) and (5, −1). So <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> has exactly one answer when the null space is only the origin.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Machine</th><th>Column space</th><th>Null space</th><th>Rank + nullity</th></tr></thead>
+      <tbody>
+        <tr><td><span class="vec">S</span>, <span class="vec">H</span></td><td>the plane</td><td>(0, 0) only</td><td>2 + 0</td></tr>
+        <tr><td><span class="vec">L</span></td><td>line through (2, 1)</td><td>line through (2, −1)</td><td>1 + 1</td></tr>
+        <tr><td><span class="vec">P</span></td><td>east axis</td><td>north axis</td><td>1 + 1</td></tr>
+        <tr><td>both columns (0, 0)</td><td>(0, 0) only</td><td>the plane</td><td>0 + 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="predict">
+    <summary>Predict first: <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span>, <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> and <span class="vec">P</span> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>0</span></span>. What is the rank of each?</summary>
+    <p>2, 2 and 1. <span class="vec">H</span> and <span class="vec">S</span> keep the plane (det 1 and det 3). <span class="vec">P</span> crushes it onto the east axis and loses the north axis. The rank does not count the entries that are not 0: <span class="vec">H</span> has three of them, <span class="vec">S</span> four and <span class="vec">P</span> one, yet <span class="vec">H</span> and <span class="vec">S</span> have the same rank. Pick each in Plate 14.2 to see it.</p>
+  </details>
+  <div class="plate" id="plate-14-2">
+    <p class="plate-title"><b>Plate 14.2</b> · What it reaches, what it crushes</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="ncCv" class="plane drag" tabindex="0" aria-label="A square grid. The column space is shaded grey-blue: the whole plane, a line, or only the origin. The null space is drawn in green. A crimson arrow is the input x, which can be dragged; a grey-blue arrow is its output Ax. A dashed crimson line through x holds every input with the same output."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a machine, then drag the crimson input, or move it with the arrow keys. Every input on the dashed line has the same output as <span class="vec">x</span>.</p>
+        <div class="row" role="group" aria-label="Choose a machine">
+          <button class="tog" type="button" data-a="2,1,1,2" aria-pressed="false"><span class="vec">S</span></button>
+          <button class="tog" type="button" data-a="1,1,0,1" aria-pressed="false"><span class="vec">H</span></button>
+          <button class="tog" type="button" data-a="2,4,1,2" aria-pressed="true"><span class="vec">L</span></button>
+          <button class="tog" type="button" data-a="1,0,0,0" aria-pressed="false"><span class="vec">P</span></button>
+          <button class="tog" type="button" data-a="0,0,0,0" aria-pressed="false">Both columns (0, 0)</button>
+        </div>
+        <p style="margin:0"><button class="btn" type="button" id="ncStep">Add a step along the null space</button></p>
+        <dl class="ro">
+          <dt>The machine <span class="vec">A</span></dt><dd><span class="mat" id="ncM"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>Input <span class="vec">x</span></dt><dd id="ncX"></dd>
+          <dt>Output <span class="vec">A</span><span class="vec">x</span></dt><dd id="ncAx"></dd>
+          <dt>Column space</dt><dd id="ncCol"></dd>
+          <dt>Null space</dt><dd id="ncNull"></dd>
+          <dt>Rank + nullity</dt><dd id="ncSum"></dd>
+        </dl>
+        <p class="status" id="ncStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>rank</code>, which reads the columns, and <code>nullSpace</code>, which asks lesson 11's <code>solve</code> for every input the machine sends to (0, 0) and returns the directions of that set. Their sum is 2 for every 2 × 2 machine.</p>
+<pre><code>var L = matrix(vec(2, 1), vec(4, 2)), S = matrix(vec(2, 1), vec(1, 2));
+rank(L)                          // 1: the columns lie on one line
+nullSpace(L)                     // [[-2, 1]]: the line through (-2, 1), which is the line through (2, -1)
+rank(S) + nullSpace(S).length    // 2 + 0 = 2
+nullSpace(matrix(vec(0, 0), vec(0, 0)))   // [[1, 0], [0, 1]]: i and j, so every input</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Which has the larger rank: <span class="mat"><span>2</span><span>0</span><span>0</span><span>0</span></span> or <span class="mat"><span>1</span><span>1</span><span>1</span><span>1</span></span>?</p><div class="opts"><button class="opt" type="button">The second: four entries are not 0, against one</button><button class="opt" type="button">The first: its entry 2 is the largest</button><button class="opt" type="button" data-correct>Neither: both have rank 1</button></div><p class="fb" hidden aria-live="polite">The first reaches the east axis, because its second column is (0, 0). The second has both columns equal to (1, 1), so it reaches only the line through (1, 1). Each reaches a line, so each has rank 1, and each loses a line: the north axis, and the line through (1, −1). The rank counts dimensions reached, not entries.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A 2 × 2 machine sends only (0, 0) to the origin. What is its rank?</p><div class="opts"><button class="opt" type="button">0: it sends nothing but the origin there</button><button class="opt" type="button">1</button><button class="opt" type="button" data-correct>2: it loses no direction, so it reaches the whole plane</button></div><p class="fb" hidden aria-live="polite">Its nullity is 0, and rank + nullity = 2, so its rank is 2. Its columns are independent, its determinant is not 0, and it has an inverse. A null space of only the origin is the best case, not an empty one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: a bakery's shopping list that cannot tell two orders apart, finding both spaces by hand, and the shift that turns a null space into lesson 18's eigenvectors. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Null spaces at work: what a shopping list cannot tell</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A bakery with three products and two ingredients always has orders that need the same shopping.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Lesson 8's bakery turns an order into a shopping list. A tray of buns needs 3 kg of flour and 1 kg of sugar, and a tray of cake 2 kg of each. Now it bakes bread as well: 5 kg of flour and 3 kg of sugar a tray. The table is a machine from orders (buns, cake, bread) to lists (flour, sugar):</p>
+  </div>
+  <div class="eq" aria-label="The table with rows 3, 2, 5 and 1, 2, 3.">
+    <span style="white-space:nowrap"><span class="vec">B</span> = <span class="mat m3"><span>3</span><span>2</span><span>5</span><span>1</span><span>2</span><span>3</span></span></span>
+  </div>
+  <div class="prose">
+    <p>Its column space is the whole plane of lists: the columns for buns and cake, (3, 1) and (2, 2), already point two ways (3 × 2 − 2 × 1 = 4). So its rank is 2. It has three columns, so rank + nullity = 3 leaves a nullity of 1. The lost direction is easy to see: a tray of bread needs exactly what a tray of buns and a tray of cake need together, (3, 1) + (2, 2) = (5, 3). So <span class="vec">B</span>(1, 1, −1) = 0. One more tray of buns, one more of cake and one fewer of bread leaves the shopping list as it was.</p>
+    <p>Lesson 8's order of 4 trays of buns and 5 of cake, (4, 5, 0), needs 22 kg of flour and 14 kg of sugar. So does (0, 1, 4): 1 tray of cake and 4 of bread, 2 + 20 = 22 and 2 + 12 = 14.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: a list of 22 kg of flour and 14 kg of sugar arrives. How many orders of whole trays could it have come from?</summary>
+    <p>Five: (4, 5, 0), (3, 4, 1), (2, 3, 2), (1, 2, 3) and (0, 1, 4). Each is (4, 5, 0) plus a multiple of the lost direction, (−1, −1, 1), and the counting stops when the buns run out. On paper, with any amounts, there are endlessly many.</p>
+  </details>
+  <div class="prose">
+    <p>This is not an accident of these numbers. A table with more columns than rows reaches at most as many dimensions as it has rows, so its rank is at most 2 here, and its nullity is at least 3 − 2 = 1. Any summary that has fewer numbers than it reads loses something: a shopping list, a bill, or a photograph, which keeps 2 dimensions of a 3-dimensional scene and loses the depth along each line of sight.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>The order (4, 5, 0) needs (22, 14). Which of these orders needs the same shopping list?</p><div class="opts"><button class="opt" type="button">(5, 4, 0): the same number of trays, swapped</button><button class="opt" type="button">(4, 5, 1): one more tray of anything</button><button class="opt" type="button" data-correct>(2, 3, 2)</button></div><p class="fb" hidden aria-live="polite">(2, 3, 2) is (4, 5, 0) + 2 × (−1, −1, 1), a step of 2 along the null space, so its list is the same: 6 + 6 + 10 = 22 kg of flour and 2 + 6 + 6 = 14 kg of sugar. Swapping gives (15 + 8, 5 + 8) = (23, 13), and an extra tray of bread gives (27, 17). Only a step along the null space leaves the list alone.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Finding the column space and the null space by hand</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Keep the columns that add something new, and solve Ax = 0 for the rest.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Two jobs, and earlier lessons did both. For the column space, go through the columns in order and keep each one that is not built from those kept before it (lesson 4). The kept columns are a basis of the column space, and their count is the rank. For the null space, solve <span class="vec">A</span><span class="vec">x</span> = 0 with lesson 11's move.</p>
+  </div>
+  <ol class="steps">
+    <li><div>
+      <p><strong>A 2 × 2 machine of rank 1.</strong> <span class="vec">L</span> has columns (2, 1) and (4, 2), and the second is twice the first, so only the first is kept: rank 1. The equations of <span class="vec">L</span><span class="vec">x</span> = 0 are 2<span class="m">x</span> + 4<span class="m">y</span> = 0 and <span class="m">x</span> + 2<span class="m">y</span> = 0, one equation twice. Its answers are the inputs at right angles to the row (1, 2), as lesson 8's row picture said: (2, −1), since 2 − 2 = 0, and its multiples.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The shadows.</strong> The columns are (1, 0, 0), (0, 1, 0) and (1, 1, 0). The first two are kept; the third is their sum, so rank 2. The equations are <span class="m">x</span> + <span class="m">z</span> = 0, <span class="m">y</span> + <span class="m">z</span> = 0 and 0 = 0, so <span class="m">x</span> = <span class="m">y</span> = −<span class="m">z</span>: the line through (−1, −1, 1). The zero recipe of the columns says the same: first + second − third = 0.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Lesson 5's sheet.</strong> Take lesson 4's arrows <span class="vec">a</span> = (1, 2, 0), <span class="vec">b</span> = (0, 1, 3) and <span class="vec">c</span> = (2, 6, 6) as columns.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: the machine with columns <span class="vec">a</span>, <span class="vec">b</span> and <span class="vec">c</span>. What is its rank?</summary>
+    <p>2. <span class="vec">a</span> and <span class="vec">b</span> are kept, but <span class="vec">c</span> = 2<span class="vec">a</span> + 2<span class="vec">b</span>, the answer <span class="m">k</span> = 6 of <a href="../linear-independence/#challenge-4-2">lesson 4's Branch</a>. So the column space is the sheet of <a href="../basis-and-coordinates/#plate-5-3">lesson 5's Plate 5.3</a>, and the zero recipe 2<span class="vec">a</span> + 2<span class="vec">b</span> − <span class="vec">c</span> = 0 puts (2, 2, −1) in the null space: rank 2, nullity 1, and 2 + 1 = 3.</p>
+  </details>
+  <div class="prose">
+    <p>One caution. The null space lives among the inputs and the column space among the outputs, so the two need not have anything to do with each other's direction. For <span class="vec">L</span> the column space is the line through (2, 1) and the null space the line through (2, −1); for <span class="vec">P</span> they are the east axis and the north axis.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>The machine <span class="mat"><span>1</span><span>3</span><span>2</span><span>6</span></span> has rank 1. Which input with first number 3 is in its null space?</p><div class="opts"><button class="opt" type="button">(3, 6): along the line the machine reaches</button><button class="opt" type="button">(3, 9): along the first row, (1, 3)</button><button class="opt" type="button" data-correct>(3, −1)</button></div><p class="fb" hidden aria-live="polite">The equations are <span class="m">x</span> + 3<span class="m">y</span> = 0 and 2<span class="m">x</span> + 6<span class="m">y</span> = 0, one equation twice, so <span class="m">y</span> = −<span class="m">x</span> ÷ 3, and <span class="m">x</span> = 3 gives (3, −1): the first column 3 times, less the second once, (3 − 3, 6 − 6) = (0, 0). (3, 6) is an output, on the column space, and it goes to (21, 42); (3, 9) goes to (30, 60). The null space lies at right angles to the rows.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Shift until it crushes: eigenvectors live in a null space</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Take λ from the diagonal of S; at two values of λ a null space appears, and it holds S's eigenvectors.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><span class="vec">S</span> keeps the plane: det <span class="vec">S</span> = 3, and its null space is only the origin. Take a number λ away from each entry on its main diagonal. The machine <span class="vec">S</span> − λ<span class="vec">I</span> = <span class="mat"><span>2 − λ</span><span>1</span><span>1</span><span>2 − λ</span></span> has determinant (2 − λ)² − 1, which is 3 at λ = 0 and −1 at λ = 2.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: as λ runs from 0 to 4, how many times does <span class="vec">S</span> − λ<span class="vec">I</span> crush the plane?</summary>
+    <p>Twice: at λ = 1 and at λ = 3, where (2 − λ)² = 1. At λ = 3 the machine is <span class="mat"><span>−1</span><span>1</span><span>1</span><span>−1</span></span>, and its null space is the line through (1, 1). At λ = 1 it is <span class="mat"><span>1</span><span>1</span><span>1</span><span>1</span></span>, and its null space is the line through (1, −1).</p>
+  </details>
+  <div class="plate" id="plate-14-3">
+    <p class="plate-title"><b>Plate 14.3</b> · Shift until it crushes</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="shCv" class="plane" aria-label="A square grid. Two slate arrows are the columns of the shifted machine, and the grey-blue parallelogram between them is where the unit square lands. When the machine crushes the plane, the parallelogram is flat, a grey-blue line shows the column space, and a green line shows the null space."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a machine, then move λ. The grey-blue square has area |det|; watch it go flat, and look for the green line.</p>
+        <div class="row" role="group" aria-label="Choose a machine">
+          <button class="tog" type="button" data-m="s" aria-pressed="true"><span class="vec">S</span></button>
+          <button class="tog" type="button" data-m="m" aria-pressed="false">The two towns, <span class="vec">M</span></button>
+        </div>
+        <div class="ctl">
+          <label for="shL">λ: <output id="shLOut">0</output></label>
+          <input type="range" id="shL" min="0" max="4" step="0.1" value="0">
+        </div>
+        <dl class="ro">
+          <dt>The machine</dt><dd><span class="mat" id="shM"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>Determinant</dt><dd id="shDet"></dd>
+          <dt>Rank</dt><dd id="shRank"></dd>
+          <dt>Null space</dt><dd id="shNull"></dd>
+        </dl>
+        <p class="status" id="shStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Read what the null space says. (<span class="vec">S</span> − 3<span class="vec">I</span>)(1, 1) = 0 means <span class="vec">S</span>(1, 1) − 3(1, 1) = 0, so <span class="vec">S</span>(1, 1) = 3(1, 1) = (3, 3): <span class="vec">S</span> only stretches (1, 1), by 3. In the same way <span class="vec">S</span>(1, −1) = (1, −1). These are the eigenvectors of <a href="../eigenvectors/">lesson 18, eigenvectors</a>, with eigenvalues 3 and 1. An eigenvector of <span class="vec">A</span> with eigenvalue λ is an arrow other than 0 in the null space of <span class="vec">A</span> − λ<span class="vec">I</span>. Such an arrow exists exactly when <span class="vec">A</span> − λ<span class="vec">I</span> crushes the plane, which is why lesson 18 solves det(<span class="vec">A</span> − λ<span class="vec">I</span>) = 0. In code, <code>nullSpace(matrix(vec(-1, 1), vec(1, -1)))</code> gives [[1, 1]].</p>
+    <p>The two towns of lesson 18, <span class="vec">M</span> = <span class="mat"><span>0.9</span><span>0.2</span><span>0.1</span><span>0.8</span></span>, crush twice too. <span class="vec">M</span> − <span class="vec">I</span> sends the line through (2, 1) to the origin: lesson 11's steady split, 20,000 people in Town A and 10,000 in Town B. <span class="vec">M</span> − 0.7<span class="vec">I</span> sends the line through (1, −1) there, so <span class="vec">M</span>(1, −1) = (0.7, −0.7): a difference along (1, −1) shrinks to 0.7 of itself each year, lesson 18's 0.700. Lesson 19 puts the two together.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The column space of a matrix is everything it reaches, and the null space is every input it sends to the origin. Rank, the dimension that survives, plus nullity, the dimension that is lost, is the number of columns.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-14-1" data-level="seed" data-mode="ordered" data-answer="8, -12, -4, 6">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Rank 1, and no zeros</h3></div>
+  <p class="needs">Needs: this lesson (rank is the dimension of the column space), and lesson 7 (a machine reaches the span of its columns).</p>
+  <p>Fill in the four missing entries so that this 3 × 3 matrix has rank 1:</p>
+  <div class="eq" aria-label="The matrix with rows 1, 4, minus 2; 2, p, r; minus 3, q, s."><span class="mat m3"><span>1</span><span>4</span><span>−2</span><span>2</span><span class="m">p</span><span class="m">r</span><span>−3</span><span class="m">q</span><span class="m">s</span></span></div>
+  <p>Enter <span class="m">p</span>, <span class="m">q</span>, <span class="m">r</span> and <span class="m">s</span>, in that order.</p>
+  <form class="commit"><label><span>The four entries <span class="m">p</span>, <span class="m">q</span>, <span class="m">r</span>, <span class="m">s</span></span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Rank 1 means the column space is a line. Where must every column lie?</p></details><details class="hint"><summary>Hint 2</summary><p>Every column is a multiple of the first column, (1, 2, −3).</p></details><details class="hint"><summary>Hint 3</summary><p>The second column starts with 4, so it is 4 times the first. The third starts with −2. Which multiple is it?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Rank 1 means the columns reach only a line, so every column is a multiple of the first, (1, 2, −3). The second column is 4 × (1, 2, −3) = (4, 8, −12), so <span class="m">p</span> = 8 and <span class="m">q</span> = −12. The third is −2 × (1, 2, −3) = (−2, −4, 6), so <span class="m">r</span> = −4 and <span class="m">s</span> = 6. The answer is <strong>8, −12, −4, 6</strong>.</p><p>All nine entries are not 0, and still the rank is 1: the rank counts dimensions, not entries. The null space is a plane, since 1 + 2 = 3: (4, −1, 0) and (2, 0, 1) are in it, because 4 copies of the first column less one of the second make 0, and so do 2 copies of the first plus one of the third. Notice too that the rows (2, 8, −4) and (−3, −12, 6) are multiples of the first row, (1, 4, −2).</p></details>
+</article>
+<article class="challenge" id="challenge-14-2" data-level="branch" data-mode="number" data-answer="0">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Two in the null space, and no room left</h3></div>
+  <p class="needs">Needs: this lesson (the null space is a span through the origin; rank + nullity = 2), and lessons 3 and 5 (two arrows that point two ways span the plane).</p>
+  <p>A 2 × 2 machine sends both (1, 3) and (2, 4) to the origin. You are not told the machine. What is its rank?</p>
+  <form class="commit"><label><span>The rank</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The null space is closed: sums and multiples of its members are in it too.</p></details><details class="hint"><summary>Hint 2</summary><p>Do (1, 3) and (2, 4) lie on one line? Work out 1 × 4 − 2 × 3.</p></details><details class="hint"><summary>Hint 3</summary><p>They do not, so their recipes reach every input. If every input goes to the origin, how many dimensions does the machine reach?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>1 × 4 − 2 × 3 = −2, not 0, so (1, 3) and (2, 4) point two ways, and their recipes reach every input of the plane (lessons 3 and 5). The null space holds every recipe of its members, so it is the whole plane: nullity 2. Then rank = 2 − 2 = <strong>0</strong>. The machine is the one with both columns (0, 0).</p><p>The same reasoning shows why a null space is always the origin, a line through it or the whole plane, and never a shifted copy. The line through (1, 3) and (2, 4) misses the origin, so it cannot be a null space: a machine that sent those two points to the origin would also send every recipe of them there, the origin included, and so the whole plane.</p></details>
+</article>
+<article class="challenge" id="challenge-14-3" data-level="canopy" data-mode="ordered" data-answer="4, 3">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Turn, then squash</h3></div>
+  <p class="needs">Needs: this lesson, lesson 9 (one machine after another; its Seed machine <span class="vec">K</span>), and lesson 12 (undoing a turn).</p>
+  <p><span class="vec">K</span> = <span class="mat"><span>3</span><span>−4</span><span>4</span><span>3</span></span> turns the plane by 53.13° and stretches it by 5. The machine <span class="vec">P</span><span class="vec">K</span> runs <span class="vec">K</span> first, then the squash <span class="vec">P</span> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>0</span></span>. Find the input of length 5, with both numbers positive, that <span class="vec">P</span><span class="vec">K</span> sends to the origin. Enter it as two numbers, in order.</p>
+  <form class="commit"><label><span>The input, first number then second</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p><span class="vec">P</span> sends to the origin exactly the north axis. So <span class="vec">P</span><span class="vec">K</span><span class="vec">x</span> = 0 when <span class="vec">K</span><span class="vec">x</span> lands on the north axis.</p></details><details class="hint"><summary>Hint 2</summary><p><span class="vec">K</span> turns anticlockwise by 53.13°. Which arrow does it turn onto the north axis? It must start 53.13° short of north.</p></details><details class="hint"><summary>Hint 3</summary><p>Try the 3-4-5 triangle the other way round: <span class="vec">K</span>(4, 3) = (3 × 4 − 4 × 3, 4 × 4 + 3 × 3).</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="vec">K</span>(4, 3) = (12 − 12, 16 + 9) = (0, 25), on the north axis, and <span class="vec">P</span>(0, 25) = (0, 0). (4, 3) has length 5, so the answer is <strong>(4, 3)</strong>. The null space of <span class="vec">P</span><span class="vec">K</span> is the line through (4, 3): the arrows that <span class="vec">K</span> turns onto <span class="vec">P</span>'s null space. Lesson 12's undo agrees: <span class="vec">K</span>⁻¹ sends (0, 1) to (4, 3) ÷ 25.</p><p>The order matters, as in lesson 9. <span class="vec">K</span><span class="vec">P</span> runs <span class="vec">P</span> first, so it loses the north axis straight away, and no turn can bring it back: its null space is the north axis. Both products have rank 1, but <span class="vec">P</span><span class="vec">K</span> reaches the east axis while <span class="vec">K</span><span class="vec">P</span> reaches the line through <span class="vec">K</span>(1, 0) = (3, 4), the leaf's <span class="vec">v</span>.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 15, projection</b></p>
+  <p>This lesson split every machine into what it reaches and what it loses. Lesson 15, projection, asks what to do with a point that lies off the column space: find the nearest point on it. <a href="../eigenvectors/">Lesson 18, eigenvectors</a>, is already written, and it reads well again now: each eigenvector lies in the null space of <span class="vec">A</span> − λ<span class="vec">I</span>, as Layer 5 found. Lesson 19 then explains the two towns' 0.7.</p>
+  <p class="exit">A machine on 3D inputs has rank 1. What does its null space look like?</p>
+  <p class="small">Lesson 15 is still to be written.</p>
+  <p><a href="../eigenvectors/">Go on to lesson 18, eigenvectors</a>, where every eigenvector lives in a null space.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page asks lesson 11's question about every point at once, and gets two answers: what the machine reaches and what it sends to the origin. It starts in space, because a machine from space to a plane shows both at once, a plane reached and a line lost, and then returns to the plane with lesson 11's <span class="vec">L</span> and the house machines <span class="vec">S</span>, <span class="vec">H</span> and <span class="vec">P</span>. Lesson 4's zero recipe is the null space, lesson 7's span of the columns is the column space, and lesson 11's answers are one answer plus the null space. On the Ranking route this lesson follows lesson 11, which is why its warm-up draws on lessons 11 and 12; it hands lesson 18 its retrofit, an eigenvector as a member of the null space of <span class="vec">A</span> − λ<span class="vec">I</span>.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 14.1 runs the shadow machine (<span class="m">x</span>, <span class="m">y</span>, <span class="m">z</span>) to (<span class="m">x</span> + <span class="m">z</span>, <span class="m">y</span> + <span class="m">z</span>, 0) on a box and a pole before any term is defined. The sunbeam through the origin, the null space, stays hidden until the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which points land on the origin. Layer 2 asks for the ranks of <span class="vec">H</span>, <span class="vec">S</span> and <span class="vec">P</span>, as the roadmap planned; Layer 3 asks how many orders give one shopping list; Layer 4 asks the rank of the machine with lesson 4's columns <span class="vec">a</span>, <span class="vec">b</span> and <span class="vec">c</span>; Layer 5 asks how many times <span class="vec">S</span> − λ<span class="vec">I</span> crushes the plane.</li>
+      <li><strong>Misconception first.</strong> "The null space is nothing" is cleared in Layer 1 by a pair: lesson 6's shop bill, where trading 3 kg of rice for 2 kg of dhal leaves the bill unchanged, against <span class="vec">L</span>, which cannot see a change along (2, −1). The pair breaks because a basket cannot hold less than nothing, while a machine's null space runs on in both directions. "Rank is the number of entries that are not 0" is targeted by the Layer 2 prediction and Check 3.</li>
+      <li><strong>Principle.</strong> The column space (range, image) is the span of the columns; the null space (kernel) always holds the origin and is closed under sums and multiples, so it is a span too.</li>
+      <li><strong>Statement.</strong> Definitions of column space, null space, rank and nullity; rank + nullity = the number of columns (the rank–nullity theorem), argued for 2 × 2 machines from lessons 4 and 12; the null space as the zero recipes of the columns; the answers of a system as one answer plus the null space. sam.js gains <code>rank</code> and <code>nullSpace</code>.</li>
+      <li><strong>Application.</strong> Lesson 8's bakery with a third product, bread, whose tray needs a tray of buns plus a tray of cake: a 2 × 3 table of rank 2 and nullity 1, with null direction (1, 1, −1). Five orders of whole trays need 22 kg of flour and 14 kg of sugar. A table with more columns than rows always has a null space beyond the origin. The bread's quantities are the page's own.</li>
+      <li><strong>Specifics.</strong> Both spaces by hand: keep the columns that add something new (lesson 4), and solve <span class="vec">A</span><span class="vec">x</span> = 0 (lesson 11). Worked on <span class="vec">L</span>, on the shadows, and on lesson 4's <span class="vec">a</span>, <span class="vec">b</span> and <span class="vec">c</span> with <span class="m">k</span> = 6, whose column space is lesson 5's sheet and whose null space is the line through (2, 2, −1).</li>
+      <li><strong>Exploration.</strong> <span class="vec">S</span> − λ<span class="vec">I</span> crushes the plane at λ = 1 and λ = 3, and its null spaces there are lesson 18's eigenvectors of <span class="vec">S</span>. The two towns' <span class="vec">M</span> − <span class="vec">I</span> and <span class="vec">M</span> − 0.7<span class="vec">I</span> crush too, along (2, 1) and (1, −1); lesson 18's values are unchanged. This is the hinge the roadmap names for lesson 18's retrofit.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the null space is only the origin, or it is the line the machine reaches. Q2: adding to an input always moves the output. Q3: the rank counts the entries that are not 0, or the largest entry. Q4: a null space of only the origin means rank 0. Q5: two orders with the same number of trays need the same shopping. Q6: the null space lies along a column or a row.</li>
+      <li><strong>Challenges.</strong> Seed 14.1 is hard because it runs the idea backwards: the learner must build a rank-1 matrix with no zero entry, which forces the reading "every column is a multiple of one column" rather than counting entries. Branch 14.2 is hard because the machine is withheld: the learner must see that the null space holds every recipe of its members, so two members that point two ways leave the machine nothing to reach; the solution carries the roadmap's question of why a null space is never a shifted copy. Canopy 14.3 is hard because it crosses lessons 9 and 12: the null space of <span class="vec">P</span><span class="vec">K</span> is what <span class="vec">K</span> turns onto <span class="vec">P</span>'s null space, and the other order gives a different answer.</li>
+      <li><strong>Plate purposes.</strong> Plate 14.1: a machine from space onto a plane, reaching 2 dimensions and losing 1, the sunbeam through the origin. Plate 14.2: the column space and the null space of five plane machines side by side, with the line of inputs that share one output. Plate 14.3: <span class="vec">S</span> − λ<span class="vec">I</span> and <span class="vec">M</span> − λ<span class="vec">I</span> going flat at their eigenvalues, where a null space appears.</li>
+      <li><strong>Choices recorded.</strong> The null space is drawn green, as a special direction; the column space and outputs grey-blue, as images; inputs crimson; columns slate, as in lessons 10 to 12. The shadow machine is the page's own; its sunlight travels along (1, 1, −1), so a point at height <span class="m">z</span> moves <span class="m">z</span> east and <span class="m">z</span> north. The H1 is the house title's three terms in the order that holds the standard term, as lesson 18's H1 is its standard term.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 14.1 to 14.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, add, scale, len, matrix, apply, column, det, apply3, rank, nullSpace);
+   drawing from PL in assets/plane.js. Plate 14.1 projects space onto the canvas as lesson 5's Plate 5.3 does. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, clamp = P.clamp;
+function pair(x, y){ return P.pair(x, y).replace(', ', ',\u00a0'); }
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-9;
+function nums(s){ return s.split(',').map(Number); }
+function same(A, B){ for (var k = 0; k < A.length; k++) if (Math.abs(A[k] - B[k]) > 1e-6) return false; return true; }
+function setMat(id, A){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k]); }); }
+function press(btns, attr, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b.getAttribute(attr)))); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+/* a line through the origin along d, as a direction written for people */
+function lineName(d){
+  var k = Math.abs(d[0]) > EPS ? d[0] : d[1], u = [d[0] / k, d[1] / k];
+  if (Math.abs(u[1]) < EPS) return 'the east axis';
+  if (Math.abs(u[0]) < EPS) return 'the north axis';
+  if (Math.abs(Math.round(u[1] * 2) - u[1] * 2) < 1e-6 && Math.abs(u[1]) < 1){ u = [2, 2 * u[1]]; }
+  return 'the line through ' + pair(u[0], u[1]);
+}
+
+/* ========== Plate 14.1: squash space onto a plane ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -6, x1: 6, y0: -3.5, y1: 8.5 });
+  var SH = [1, 0, 1, 0, 1, 1, 0, 0, 0];   /* (x, y, z) to (x + z, y + z, 0), row by row */
+  var t = 0, th = -35, ph = 25, predicted = false, raf = 0;
+  var slider = $('heroT'), btn = $('heroPlay'), turn = $('heroTurn'), raise = $('heroRaise'), st = $('heroStatus');
+  /* the box and the pole of the scene */
+  var BOX = [[-3.5, -1.5, 0], [-2, -1.5, 0], [-2, 0, 0], [-3.5, 0, 0], [-3.5, -1.5, 2], [-2, -1.5, 2], [-2, 0, 2], [-3.5, 0, 2]];
+  var EDGES = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+  var BEAM = [-1.5, -1, -0.5, 0.5, 1, 1.5, 2, 2.5];   /* points s(-1, -1, 1) on the sunbeam through the origin */
+  function moved(q){ var a = apply3(SH, q); return [q[0] + t * (a[0] - q[0]), q[1] + t * (a[1] - q[1]), q[2] + t * (a[2] - q[2])]; }
+  function proj(q){
+    var a = th * Math.PI / 180, f = ph * Math.PI / 180;
+    var R = [-Math.sin(a), Math.cos(a), 0], Up = [-Math.sin(f) * Math.cos(a), -Math.sin(f) * Math.sin(a), Math.cos(f)];
+    return [q[0] * R[0] + q[1] * R[1] + q[2] * R[2], q[0] * Up[0] + q[1] * Up[1] + q[2] * Up[2]];
+  }
+  function seg(q0, q1, col, o){ var a = proj(q0), b = proj(q1); p.line(a[0], a[1], b[0], b[1], col, o); }
+  function draw(){
+    p.fit();
+    var c = p.ctx, G = 4, k;
+    /* the ground: z = 0 for x and y from -4 to 4 */
+    var corners = [[-G, -G, 0], [G, -G, 0], [G, G, 0], [-G, G, 0]].map(proj);
+    c.save(); c.fillStyle = C['res-soft']; c.beginPath();
+    corners.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+    c.closePath(); c.fill(); c.restore();
+    for (k = -G; k <= G; k++){ seg([k, -G, 0], [k, G, 0], C.steel, { w: 1, alpha: 0.35 }); seg([-G, k, 0], [G, k, 0], C.steel, { w: 1, alpha: 0.35 }); }
+    /* axes */
+    [[[5.5, 0, 0], 'east'], [[0, 5.5, 0], 'north'], [[0, 0, 5], 'up']].forEach(function(ax){
+      var e = ax[0], m = [-e[0] * 0.75, -e[1] * 0.75, -e[2] * 0.3];
+      seg(m, e, C.muted, { w: 1.25, alpha: 0.6 });
+      var q = proj(e); p.text(ax[1], q[0], q[1], C.muted, { font: '11px ' + P.MONO });
+    });
+    /* the sunlight, as a slate arrow along (1, 1, -1) */
+    var s0 = [-3.5, -3.5, 6], s1 = [-2.2, -2.2, 4.7], a0 = proj(s0), a1 = proj(s1);
+    p.arrow(a0[0], a0[1], a1[0], a1[1], C.res, { w: 2, dash: [5, 4] });
+    p.text('sunlight', a0[0], a0[1] + 0.45, C.res, { font: '11px ' + P.MONO });
+    /* the box: its shadow outline first, then the box as moved so far */
+    EDGES.forEach(function(e){
+      var u = BOX[e[0]], v = BOX[e[1]];
+      seg(apply3(SH, u), apply3(SH, v), C.av, { w: 1, alpha: 0.35, dash: [3, 3] });
+    });
+    EDGES.forEach(function(e){ seg(moved(BOX[e[0]]), moved(BOX[e[1]]), C.av, { w: 2.2 }); });
+    /* the pole at the origin, from (0, 0, 0) to (0, 0, 3) */
+    seg(moved([0, 0, 0]), moved([0, 0, 3]), C.v, { w: 3.2 });
+    var top = proj(moved([0, 0, 3])); p.dot(top[0], top[1], 4.5, C.v);
+    /* the sunbeam through the origin, after the prediction */
+    if (predicted){
+      seg([1.5, 1.5, -1.5], [-2.5, -2.5, 2.5], C.eig, { w: 1.5, dash: [6, 4], alpha: 0.6 });
+      BEAM.forEach(function(s){ var q = proj(moved([-s, -s, s])); p.dot(q[0], q[1], 4.5, C.eig); });
+    }
+    var o = proj([0, 0, 0]); p.dot(o[0], o[1], 3.5, C.ink);
+  }
+  function update(){
+    $('heroTOut').textContent = Math.round(t * 100) + '%';
+    turn.value = Math.round(th); raise.value = Math.round(ph);
+    $('heroTurnOut').textContent = fmt(Math.round(th)); $('heroRaiseOut').textContent = String(Math.round(ph));
+    draw();
+    $('heroReach').textContent = 'the ground, a plane: 2 dimensions';
+    $('heroNull').textContent = predicted ? 'the sunbeam through the origin, along (\u22121,\u00a0\u22121,\u00a01): 1 dimension' : 'answer the prediction first';
+    if (t < 0.005) st.textContent = 'Start: nothing has moved yet. Press Play or drag the first slider.';
+    else if (t < 0.995) st.textContent = 'Every point slides along the sunlight towards the ground, ' + Math.round(t * 100) + '% of the way.';
+    else st.textContent = predicted ? 'Done: the box is its shadow and the pole is a line on the ground. Every green point on the sunbeam has landed on the origin.'
+      : 'Done: everything is on the ground. The pole became a line on the ground. Answer the prediction to see which points landed on the origin.';
+  }
+  function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; btn.textContent = 'Play'; }
+  function play(){
+    if (P.reduceMotion){ t = 1; slider.value = 1; update(); return; }
+    stop(); t = 0; var start = 0; btn.textContent = 'Playing';
+    function step(ts){
+      if (!start) start = ts;
+      var u = Math.min(1, (ts - start) / 3000), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      t = e; slider.value = t; update();
+      if (u < 1) raf = requestAnimationFrame(step); else { raf = 0; btn.textContent = 'Play'; }
+    }
+    raf = requestAnimationFrame(step);
+  }
+  btn.addEventListener('click', play);
+  slider.addEventListener('input', function(){ stop(); t = +slider.value; update(); });
+  turn.addEventListener('input', function(){ th = +turn.value; update(); });
+  raise.addEventListener('input', function(){ ph = +raise.value; update(); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.watch(cv, draw); update();
+  if (P.reduceMotion){ t = 1; slider.value = 1; update(); } else setTimeout(play, 700);
+})();
+
+/* ========== Plate 14.2: what it reaches, what it crushes ========== */
+(function(){
+  var cv = $('ncCv'), p = new P.Plane(cv, { x0: -8, x1: 8, y0: -8, y1: 8 });
+  var A = matrix(vec(2, 1), vec(4, 2)), x = vec(3, 0), st = $('ncStatus'), mb = all('#plate-14-2 [data-a]');
+  var NAMES = [['S', matrix(vec(2, 1), vec(1, 2))], ['H', matrix(vec(1, 0), vec(1, 1))], ['L', matrix(vec(2, 1), vec(4, 2))],
+    ['P', matrix(vec(1, 0), vec(0, 0))], ['the machine with both columns (0, 0)', matrix(vec(0, 0), vec(0, 0))]];
+  function snap(v){ return clamp(Math.round(v * 2) / 2, -4, 4); }
+  function inPlate(q){ return Math.abs(q[0]) <= 8 && Math.abs(q[1]) <= 8; }
+  function draw(){
+    var r = rank(A), ns = nullSpace(A), y = apply(A, x), c = p.ctx;
+    p.fit();
+    if (r === 2){ c.save(); c.fillStyle = C.av; c.globalAlpha = 0.1; c.fillRect(0, 0, p.W, p.H); c.restore(); }
+    p.grid({ every: 2 });
+    if (r === 1){ var u = len(column(A, 1)) > EPS ? column(A, 1) : column(A, 2); p.fullLine(u[0], u[1], C.av, { w: 6, alpha: 0.35 }); }
+    if (ns.length === 1){
+      p.fullLine(ns[0][0], ns[0][1], C.eig, { w: 3.5, alpha: 0.85 });
+      p.fullLine(ns[0][0], ns[0][1], C.v, { w: 1.6, dash: [6, 5], ox: x[0], oy: x[1] });
+    }
+    if (ns.length === 2){ c.save(); c.fillStyle = C.eig; c.globalAlpha = 0.12; c.fillRect(0, 0, p.W, p.H); c.restore(); }
+    p.arrow(0, 0, x[0], x[1], C.v, { w: 3 }); label(p, 'x', x, C.v, 12, -12);
+    if (len(y) > EPS){ p.arrow(0, 0, y[0], y[1], C.av, { w: 3 }); if (inPlate(y)) label(p, 'Ax', y, C.av, 14, 14); }
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var r = rank(A), ns = nullSpace(A), y = apply(A, x), name = NAMES.filter(function(n){ return same(n[1], A); })[0];
+    setMat('ncM', A); $('ncX').textContent = pair(x[0], x[1]); $('ncAx').textContent = pair(y[0], y[1]) + (inPlate(y) ? '' : ', off the plate');
+    var u = len(column(A, 1)) > EPS ? column(A, 1) : column(A, 2);
+    $('ncCol').textContent = r === 2 ? 'the whole plane' : r === 1 ? lineName(u) : '(0,\u00a00) only';
+    $('ncNull').textContent = ns.length === 0 ? '(0,\u00a00) only' : ns.length === 1 ? lineName(ns[0]) : 'the whole plane';
+    $('ncSum').textContent = r + ' + ' + ns.length + ' = 2';
+    press(mb, 'data-a', function(v){ return same(nums(v), A); });
+    $('ncStep').disabled = ns.length === 0;
+    var who = name ? name[0] : 'this machine';
+    st.className = 'status';
+    if (ns.length === 0) st.textContent = who + ' loses nothing: only the origin goes to the origin, and each output comes from exactly one input.';
+    else if (ns.length === 1) st.textContent = who + ' loses the green line. Every input on the dashed line through x, which runs beside it, has the same output, ' + pair(y[0], y[1]) + '.';
+    else st.textContent = 'This machine loses everything: every input goes to the origin, so it reaches nothing else.';
+  }
+  mb.forEach(function(bt){ bt.addEventListener('click', function(){ var q = nums(bt.getAttribute('data-a')); A = [q[0], q[1], q[2], q[3]]; update(); }); });
+  $('ncStep').addEventListener('click', function(){
+    var ns = nullSpace(A); if (!ns.length) return;
+    var d = ns[0], L = len(d), s = scale(1 / L, d);
+    s = [Math.round(s[0] * 2) / 2, Math.round(s[1] * 2) / 2];
+    if (len(s) < EPS || len(apply(A, s)) > 1e-6) s = d;
+    var nx = add(x, s);
+    if (Math.abs(nx[0]) > 4 || Math.abs(nx[1]) > 4) nx = add(x, scale(-4, s));
+    while (Math.abs(nx[0]) > 4 || Math.abs(nx[1]) > 4) nx = add(nx, s);
+    x = nx; update();
+  });
+  P.draggable(p, function(){ return [{ id: 0, x: x[0], y: x[1] }]; }, function(id, a, b){ x = vec(snap(a), snap(b)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var dd = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!dd) return; e.preventDefault(); x = vec(snap(x[0] + dd[0]), snap(x[1] + dd[1])); update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 14.3: shift until it crushes ========== */
+(function(){
+  var cv = $('shCv'), p = new P.Plane(cv, { x0: -4, x1: 4, y0: -4, y1: 4 });
+  var BASE = { s: matrix(vec(2, 1), vec(1, 2)), m: matrix(vec(0.9, 0.1), vec(0.2, 0.8)) };
+  var which = 's', lam = 0, st = $('shStatus'), sl = $('shL'), mb = all('#plate-14-3 [data-m]');
+  function shifted(){ var B = BASE[which]; return [B[0] - lam, B[1], B[2], B[3] - lam]; }
+  function draw(){
+    var A = shifted(), r = rank(A), ns = nullSpace(A), c = p.ctx;
+    p.r = which === 'm' ? { x0: -1.5, x1: 1.5, y0: -1.5, y1: 1.5 } : { x0: -4, x1: 4, y0: -4, y1: 4 };
+    p.fit(); p.grid({ every: which === 'm' ? 1 : 2 });
+    var c1 = column(A, 1), c2 = column(A, 2), s = add(c1, c2);
+    c.save(); c.fillStyle = C.av; c.globalAlpha = 0.22; c.beginPath();
+    c.moveTo(p.X(0), p.Y(0)); c.lineTo(p.X(c1[0]), p.Y(c1[1])); c.lineTo(p.X(s[0]), p.Y(s[1])); c.lineTo(p.X(c2[0]), p.Y(c2[1])); c.closePath(); c.fill(); c.restore();
+    if (r === 1){ var u = len(c1) > EPS ? c1 : c2; p.fullLine(u[0], u[1], C.av, { w: 5, alpha: 0.4 }); }
+    if (ns.length === 1) p.fullLine(ns[0][0], ns[0][1], C.eig, { w: 3.5 });
+    p.arrow(0, 0, c1[0], c1[1], C.res, { w: 2.6 }); p.arrow(0, 0, c2[0], c2[1], C.res, { w: 2.6 });
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    lam = Math.round(lam * 100) / 100;
+    var A = shifted(), d = det(A), r = rank(A), ns = nullSpace(A);
+    draw();
+    sl.value = lam; $('shLOut').textContent = fmt(lam);
+    setMat('shM', A); $('shDet').textContent = fmt(d, 4); $('shRank').textContent = String(r);
+    $('shNull').textContent = ns.length === 0 ? '(0,\u00a00) only' : ns.length === 1 ? lineName(ns[0]) : 'the whole plane';
+    press(mb, 'data-m', function(v){ return v === which; });
+    var nm = which === 's' ? 'S' : 'M', v;
+    st.className = 'status' + (ns.length ? ' on' : '');
+    if (ns.length === 1){
+      v = ns[0];
+      var Av = apply(BASE[which], v);
+      st.textContent = nm + '\u00a0\u2212\u00a0' + fmt(lam) + 'I crushes the plane. ' + nm + ' sends ' + pair(v[0], v[1]) + ' to ' + pair(Av[0], Av[1]) + ', which is ' + fmt(lam) + ' times it: an eigenvector, with eigenvalue ' + fmt(lam) + '.';
+    } else st.textContent = 'det is ' + fmt(d, 4) + ', not 0: the machine keeps the plane, and only the origin goes to the origin.';
+  }
+  mb.forEach(function(bt){ bt.addEventListener('click', function(){
+    which = bt.getAttribute('data-m');
+    sl.max = which === 'm' ? 1.5 : 4; sl.step = which === 'm' ? 0.05 : 0.1; lam = 0; update();
+  }); });
+  sl.addEventListener('input', function(){ lam = +sl.value; update(); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>
