@@ -2658,7 +2658,7 @@
      "title": "Adding up to one",
      "standard_term": "probability distributions",
      "slug": "probability-distributions",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>probability distribution</b> gives every outcome a probability, and the probabilities add up to 1.",
      "demos": [
       {
@@ -2679,7 +2679,19 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "a distribution as chances that add up to 1, and the two towns' split as one person's chances"
+     "forward": "a distribution as chances that add up to 1, and the two towns' split as one person's chances",
+     "seo_title": "Probability distributions: chances adding to 1",
+     "description": "A probability distribution gives every outcome a probability, and the probabilities add up to 1. Spin a weighted spinner and predict the long run.",
+     "idea": "A probability distribution gives every outcome a probability, and the probabilities add up to 1.",
+     "prerequisites": [
+      1
+     ],
+     "teaches": [
+      "probability distribution",
+      "mutually exclusive"
+     ],
+     "card": "#wheelSvg",
+     "published": "2026-12-24"
     },
     {
      "number": 3,
@@ -3182,6 +3194,16 @@
      "term": "slice",
      "page": 1,
      "def": "The house word for a part of a spinner's rim. A slice's chance is its share of the rim: its angle divided by 360°."
+    },
+    {
+     "term": "probability distribution",
+     "page": 2,
+     "def": "A list that gives every outcome of a random try its probability, in a fixed order. Each probability is from 0 to 1, and together they add up to 1. Also called a probability mass function when the outcomes can be listed one by one."
+    },
+    {
+     "term": "mutually exclusive",
+     "page": 2,
+     "def": "Said of outcomes or events that cannot happen in the same try, such as crimson and moss on one spin. The chance that one of them happens is the sum of their chances."
     }
    ]
   },

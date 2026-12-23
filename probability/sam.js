@@ -25,3 +25,34 @@ function prob(space, event){
   if (space.length === 0) return 0;
   return space.filter(event).length / space.length;
 }
+
+// page 02: isDistribution. True when the list p is a probability distribution: every
+// chance is from 0 to 1, and all the chances add up to 1. The sum is allowed to miss 1
+// by 10⁻⁹, because a computer stores 1/3 a little short: 1/2 + 1/3 + 1/6 comes out
+// as 0.9999999999999999.
+// isDistribution([1/2, 1/3, 1/6]) is true; isDistribution([0.5, 0.4, 0.3]) is false (1.2).
+function isDistribution(p){
+  if (!Array.isArray(p) || p.length === 0) return false;
+  var total = 0;
+  for (var i = 0; i < p.length; i++){
+    if (!(p[i] >= 0 && p[i] <= 1)) return false;
+    total += p[i];
+  }
+  return Math.abs(total - 1) <= 1e-9;
+}
+
+// page 02: sampleFrom. One random try of the distribution p: returns the position of the
+// outcome, 0 for the first, chosen with the chances in p. It lays the chances end to end
+// from 0 to 1, like slices round a rim, draws a random number from 0 to 1 and returns the
+// slice it falls in. rand is the source of random numbers; it is Math.random unless a
+// fixed, repeatable source is given.
+// sampleFrom([1/2, 1/3, 1/6]) is 0 about half the time, 1 a third and 2 a sixth.
+function sampleFrom(p, rand){
+  var u = (rand || Math.random)(), run = 0, last = 0;
+  for (var i = 0; i < p.length; i++){
+    if (p[i] > 0) last = i;
+    run += p[i];
+    if (u < run) return i;
+  }
+  return last;
+}
