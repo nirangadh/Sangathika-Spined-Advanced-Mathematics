@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Diagonalisation and change of basis, visually | Sangathika</title>
+<meta name="description" content="Diagonalisation reads a matrix in the basis of its eigenvectors, where it only stretches. Switch grids, predict a power, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/diagonalisation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Diagonalisation and change of basis, visually">
+<meta property="og:description" content="Diagonalisation reads a matrix in the basis of its eigenvectors, where it only stretches. Switch grids, predict a power, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/diagonalisation/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-diagonalisation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Change of basis and diagonalisation lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Change of basis and diagonalisation","description":"Diagonalisation reads a matrix in the basis of its eigenvectors, where it only stretches. Switch grids, predict a power, then see why.","url":"https://www.sangathika.com/linear-algebra/diagonalisation/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"diagonalisation","url":"https://www.sangathika.com/linear-algebra/#term-diagonalisation"},{"@type":"DefinedTerm","name":"change of basis","url":"https://www.sangathika.com/linear-algebra/#term-change-of-basis"},{"@type":"DefinedTerm","name":"diagonal matrix","url":"https://www.sangathika.com/linear-algebra/#term-diagonal-matrix"},{"@type":"DefinedTerm","name":"trace","url":"https://www.sangathika.com/linear-algebra/#term-trace"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":19,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://www.sangathika.com/assets/cards/linear-algebra-diagonalisation.png","competencyRequired":[{"@type":"DefinedTerm","name":"basis and coordinates"},{"@type":"DefinedTerm","name":"matrix multiplication"},{"@type":"DefinedTerm","name":"inverse matrix"},{"@type":"DefinedTerm","name":"eigenvectors and eigenvalues"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Change of basis and diagonalisation","item":"https://www.sangathika.com/linear-algebra/diagonalisation/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 19</p>
+    <h1>Change of basis and diagonalisation</h1>
+    <p class="idea"><strong>Diagonalisation</strong> reads a matrix in the basis of its eigenvectors, where it only stretches: <span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹.</p>
+    <p class="lede">How can running a machine ten times cost no more work than running it once? In the plate, the machine <span class="vec">S</span> moves the crimson arrow <span class="vec">x</span>. Drag <span class="vec">x</span>, then switch from the square grid to the grid of the eigenvectors of <span class="vec">S</span>, and read the numbers again.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p><span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> sends (1, 0) to (2, 1). Run <span class="vec">S</span> ten times on (1, 0). Roughly where does the arrow end?</p><div class="opts"><button class="opt" type="button">About (20, 10): ten times as far as one run</button><button class="opt" type="button">About (1,024, 1): each entry of <span class="vec">S</span> to the power 10</button><button class="opt" type="button" data-correct>About (29,525, 29,524): almost exactly along (1, 1)</button><button class="opt" type="button">About (59,049, 0): 3¹⁰ along the east axis</button></div><p class="fb" hidden aria-live="polite">In the grid of the eigenvectors, (1, 0) = ½(1, 1) + ½(1, −1). Each run multiplies the (1, 1) part by 3 and leaves the (1, −1) part alone, so ten runs give 3¹⁰ × ½(1, 1) + ½(1, −1) = 29,524.5(1, 1) + 0.5(1, −1) = (29,525, 29,524). Raising the entries to the power 10 gives another machine, and ten runs multiply, they do not add. The plate now lets you run <span class="vec">S</span> up to ten times.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../basis-and-coordinates/">lesson 5, basis and coordinates</a>: one arrow has different coordinates in different grids; <a href="../matrix-multiplication/">lesson 9, composition</a>: a product is read right to left; <a href="../inverse-matrix/">lesson 12, inverse</a>: the inverse reads a point's recipe in the grid of the columns; <a href="../eigenvectors/">lesson 18, eigenvectors</a>: the directions a matrix only stretches.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every arrow. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-19-1">
+    <p class="plate-title"><b>Plate 19.1</b> · Switch to the eigen-grid</p>
+    <canvas id="heroCv" class="plane drag" tabindex="0" aria-label="A grid, either the square grid or the eigen-grid of S, whose lines run along (1, 1) and (1, −1). A crimson arrow x can be dragged; a grey-blue arrow is its output. Dashed steps show the recipe of each arrow in the chosen grid. In the eigen-grid only the step along (1, 1) grows."></canvas>
+    <div class="ctl">
+      <div class="row" role="group" aria-label="Choose a grid">
+        <button class="tog" type="button" data-g="sq" aria-pressed="true">Square grid</button>
+        <button class="tog" type="button" data-g="eig" aria-pressed="false">Eigen-grid</button>
+      </div>
+      <label for="heroN">Runs of <span class="vec">S</span>: <output id="heroNOut">1</output></label>
+      <input type="range" id="heroN" min="1" max="10" step="1" value="1" disabled>
+    </div>
+    <dl class="ro">
+      <dt>Grid</dt><dd id="heroGrid"></dd>
+      <dt>Matrix in this grid</dt><dd><span class="mat" id="heroM"><span></span><span></span><span></span><span></span></span></dd>
+      <dt><span class="vec">x</span> in this grid</dt><dd id="heroX"></dd>
+      <dt>Output in this grid</dt><dd id="heroY"></dd>
+      <dt>Output as (east, north)</dt><dd id="heroYsq"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 19.1: drag the crimson arrow, or move it with the arrow keys, and switch between the square grid and the eigen-grid. The machine and the arrows stay the same; only their numbers change. Once you have answered the prediction, the slider runs <span class="vec">S</span> up to ten times.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</a></li><li class="built"><a href="../systems-of-linear-equations/" title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</a></li><li class="built"><a href="../inverse-matrix/" title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</a></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li class="built"><a href="../column-space-and-null-space/" title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</a></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li class="built current"><a href="../diagonalisation/" title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation" aria-current="page">19</a></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 18 and 14</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Which arrow does <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> only stretch, and by how much?</p><div class="opts"><button class="opt" type="button">(1, 0), by 2</button><button class="opt" type="button">(2, 1), its first column, by 1</button><button class="opt" type="button" data-correct>(1, 1), by 3</button></div><p class="fb" hidden aria-live="polite"><span class="vec">S</span>(1, 1) = (2 + 1, 1 + 2) = (3, 3) = 3(1, 1): an eigenvector with eigenvalue 3, as in <a href="../eigenvectors/#l2">Layer 2 of lesson 18, eigenvectors</a>. The other is (1, −1), with eigenvalue 1. <span class="vec">S</span>(1, 0) = (2, 1) does not lie along (1, 0), so (1, 0) is no eigenvector.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>A machine on 3D inputs has rank 1. What does its null space look like?</p><div class="opts"><button class="opt" type="button">A line through the origin</button><button class="opt" type="button">Only the origin</button><button class="opt" type="button" data-correct>A plane through the origin</button></div><p class="fb" hidden aria-live="polite">Rank + nullity = 3, the number of input dimensions, so the nullity is 3 − 1 = 2: a plane through the origin, as in <a href="../column-space-and-null-space/#l2">Layer 2 of lesson 14, column space and null space</a>. This lesson finds each eigenvector in a null space once more.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Same machine, new grid</a></li>
+    <li><a href="#l2"><span>2</span>A = PDP⁻¹, and powers</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: the long run</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: diagonalising by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: what every grid agrees on</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Change of basis: the same machine in a new grid</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 5 read one arrow in two grids. In the square grid of <span class="vec">i</span> and <span class="vec">j</span>, <span class="vec">v</span> = (3, 4). In the grid of <span class="vec">b</span><sub>1</sub> = (1, 1) and <span class="vec">b</span><sub>2</sub> = (1, −1), the same arrow has coordinates (3.5, −0.5), because 3.5(1, 1) − 0.5(1, −1) = (3, 4). The arrow did not move; only its numbers changed. Moving from one grid to another is a <strong>change of basis</strong>.</p>
+    <p>A machine can be read in two grids too. Its matrix lists where the grid's own arrows land, written in that grid. In the square grid, <span class="vec">S</span> sends <span class="vec">i</span> to (2, 1) and <span class="vec">j</span> to (1, 2), so its matrix is <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span>. Now use the grid of <span class="vec">b</span><sub>1</sub> and <span class="vec">b</span><sub>2</sub>, the eigenvectors of <span class="vec">S</span> from lesson 18. <span class="vec">S</span> sends <span class="vec">b</span><sub>1</sub> to (3, 3) = 3<span class="vec">b</span><sub>1</sub>, with coordinates (3, 0), and <span class="vec">b</span><sub>2</sub> to (1, −1) = 1<span class="vec">b</span><sub>2</sub>, with coordinates (0, 1). So in this grid, the eigen-grid, <span class="vec">S</span> has the matrix</p>
+  </div>
+  <div class="eq" aria-label="D equals the matrix with rows 3, 0 and 0, 1."><span style="white-space:nowrap"><span class="vec">D</span> = <span class="mat"><span>3</span><span>0</span><span>0</span><span>1</span></span></span></div>
+  <div class="prose">
+    <p>Every entry off the main diagonal is 0. A matrix like that is a <strong>diagonal matrix</strong>, and it only stretches along its grid lines: here the first coordinate by 3 and the second by 1. In the eigen-grid, <span class="vec">S</span> does nothing but stretch.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: <span class="vec">v</span> has coordinates (3.5, −0.5) in the eigen-grid. What are the coordinates of <span class="vec">S</span><span class="vec">v</span> in that grid, and which arrow is it?</summary>
+    <p>(10.5, −0.5): the first coordinate times 3, the second times 1. As an arrow, 10.5(1, 1) − 0.5(1, −1) = (10, 11), the answer that <a href="../linear-transformations/">lesson 7, matrices as machines</a>, found with the columns of <span class="vec">S</span>. Two grids, one machine, one output. Switch Plate 19.1 to the eigen-grid to see it.</p>
+  </details>
+  <div class="sub" style="padding-top:0">
+    <h3>Two descriptions of one thing</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A journey</p>
+        <h3>Two maps of one road</h3>
+        <p>The road from Colombo to Kandy, on an ordinary map with north at the top, turns and climbs: every stretch of it needs an east number and a north number. On a strip map, drawn along the road itself, the same journey needs one number: how far along the road you are.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A machine</p>
+        <h3>Two grids of one machine</h3>
+        <p>In the square grid, <span class="vec">S</span> mixes: each output number needs both input numbers, (2<span class="m">x</span> + <span class="m">y</span>, <span class="m">x</span> + 2<span class="m">y</span>). In the eigen-grid, the same machine needs no mixing: (<span class="m">c</span><sub>1</sub>, <span class="m">c</span><sub>2</sub>) goes to (3<span class="m">c</span><sub>1</sub>, <span class="m">c</span><sub>2</sub>).</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>It is tempting to think that <span class="vec">D</span> is a new machine, because its numbers are new. It is not. Read in the square grid, the numbers of <span class="vec">D</span> would stretch the east axis by 3, which <span class="vec">S</span> does not do. They are read in the eigen-grid, where they say exactly what <span class="vec">S</span> does. The journey does not change when you change the map, and the machine does not change when you change the grid. What changes is how much work the description takes.</p>
+      <p>The comparison breaks in one place. A strip map straightens one road by bending the land beside it, so other roads come out wrong. A change of basis bends nothing: the new grid is straight and evenly spaced, and it describes every arrow of the plane at once.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>In the eigen-grid of <span class="vec">S</span>, its matrix is <span class="vec">D</span> = <span class="mat"><span>3</span><span>0</span><span>0</span><span>1</span></span>. What does that say?</p><div class="opts"><button class="opt" type="button"><span class="vec">S</span> and <span class="vec">D</span> are different machines: <span class="vec">D</span> stretches the east axis by 3</button><button class="opt" type="button" data-correct><span class="vec">S</span> and <span class="vec">D</span> describe one machine in two grids: it stretches (1, 1) by 3 and leaves (1, −1) alone</button><button class="opt" type="button"><span class="vec">D</span> is <span class="vec">S</span> after a turn by 45°</button></div><p class="fb" hidden aria-live="polite">The numbers of <span class="vec">D</span> are coordinates in the grid of <span class="vec">b</span><sub>1</sub> and <span class="vec">b</span><sub>2</sub>: its first column (3, 0) says that <span class="vec">b</span><sub>1</sub> lands on 3<span class="vec">b</span><sub>1</sub>, and its second, (0, 1), that <span class="vec">b</span><sub>2</sub> lands on itself. Read in the square grid, the same numbers would describe a stretch of the east axis, and <span class="vec">S</span> sends (1, 0) to (2, 1), which is no stretch of (1, 0).</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>An arrow has coordinates (2, 5) in the eigen-grid of <span class="vec">S</span>. What are the coordinates of its output, in the same grid?</p><div class="opts"><button class="opt" type="button">(9, 12): the numbers of <span class="vec">S</span> applied to (2, 5)</button><button class="opt" type="button" data-correct>(6, 5)</button><button class="opt" type="button">(2, 15)</button></div><p class="fb" hidden aria-live="polite">In the eigen-grid <span class="vec">S</span> is <span class="vec">D</span>: the first coordinate is multiplied by 3 and the second by 1, so (2, 5) becomes (6, 5). As arrows, 2(1, 1) + 5(1, −1) = (7, −3), and <span class="vec">S</span>(7, −3) = (11, 1) = 6(1, 1) + 5(1, −1). The matrix <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> belongs to the square grid, so using it on eigen-grid numbers mixes two descriptions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Diagonalisation: A&nbsp;=&nbsp;PDP⁻¹, and why powers become easy</h2>
+  </div>
+  <div class="prose">
+    <p>Put the eigenvectors of a matrix <span class="vec">A</span> side by side as the columns of a matrix <span class="vec">P</span>, and its eigenvalues, in the same order, on the main diagonal of <span class="vec">D</span>. Then</p>
+  </div>
+  <div class="eq" aria-label="A equals P D P inverse."><span style="white-space:nowrap"><span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹</span></div>
+  <div class="prose">
+    <p>Read it right to left, as lesson 9 reads every product. <span class="vec">P</span>⁻¹ reads the input's coordinates in the eigen-grid: lesson 12 found that an inverse reads a point's recipe in the grid of the columns. <span class="vec">D</span> stretches each coordinate by its eigenvalue. <span class="vec">P</span> builds the output arrow from the stretched coordinates. Writing a matrix this way is <strong>diagonalisation</strong>; books also call it eigendecomposition, and the US spelling is diagonalization. For <span class="vec">S</span>:</p>
+  </div>
+  <div class="eq" aria-label="S equals the matrix with rows 1, 1 and 1, minus 1, times the matrix with rows 3, 0 and 0, 1, times the matrix with rows one half, one half and one half, minus one half."><span style="white-space:nowrap"><span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> =</span> <span style="white-space:nowrap"><span class="mat"><span>1</span><span>1</span><span>1</span><span>−1</span></span><span class="mat"><span>3</span><span>0</span><span>0</span><span>1</span></span><span class="mat"><span>½</span><span>½</span><span>½</span><span>−½</span></span></span></div>
+  <div class="prose">
+    <p>Now run <span class="vec">A</span> twice. <span class="vec">A</span><span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹<span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹, and the <span class="vec">P</span>⁻¹<span class="vec">P</span> in the middle is <span class="vec">I</span>, because brackets never matter in a product (lesson 9). So <span class="vec">A</span>² = <span class="vec">P</span><span class="vec">D</span>²<span class="vec">P</span>⁻¹, and every power works the same way: <span class="vec">A</span><sup><span class="m">n</span></sup> = <span class="vec">P</span><span class="vec">D</span><sup><span class="m">n</span></sup><span class="vec">P</span>⁻¹. A power of <span class="vec">D</span> is easy: each eigenvalue to the power <span class="m">n</span>, with the 0s left as 0s. For <span class="vec">S</span>, <span class="vec">D</span>¹⁰ has 3¹⁰ = 59,049 and 1 on its diagonal, so</p>
+  </div>
+  <div class="eq" aria-label="S to the power 10 equals P times the matrix with rows 59,049, 0 and 0, 1, times P inverse, which is the matrix with rows 29,525, 29,524 and 29,524, 29,525."><span style="white-space:nowrap"><span class="vec">S</span>¹⁰ = <span class="vec">P</span><span class="mat"><span>59,049</span><span>0</span><span>0</span><span>1</span></span><span class="vec">P</span>⁻¹</span> <span style="white-space:nowrap">= <span class="mat"><span>29,525</span><span>29,524</span><span>29,524</span><span>29,525</span></span></span></div>
+  <div class="prose">
+    <p>Ten runs cost two products of matrices, not nine, and a thousand runs cost the same two. That is the hero's answer: <span class="vec">S</span>¹⁰(1, 0) = (29,525, 29,524).</p>
+    <p>It needs a basis of eigenvectors: two independent eigenvectors in the plane, so that <span class="vec">P</span> has an inverse (lessons 5 and 12). A matrix with such a basis is called diagonalisable. Not every matrix has one: lesson 18's quarter turn <span class="vec">R</span> has no real eigen-direction, and its shear <span class="vec">H</span> has only one.</p>
+  </div>
+  <div class="sub" style="padding-top:0">
+    <h3>The two towns' 0.700, explained</h3>
+    <div class="prose">
+      <p>Lesson 18 left one number open: in its Plate 18.3 the gap between the towns shrank by exactly 0.7 every year. The two towns' machine <span class="vec">M</span> = <span class="mat"><span>0.9</span><span>0.2</span><span>0.1</span><span>0.8</span></span> has the eigenvectors (2, 1), with eigenvalue 1, and (1, −1), with eigenvalue 0.7.</p>
+    </div>
+    <details class="predict">
+      <summary>Predict first: what is <span class="vec">D</span> for <span class="vec">M</span>, with (2, 1) first?</summary>
+      <p><span class="mat"><span>1</span><span>0</span><span>0</span><span>0.7</span></span>. In its eigen-grid, <span class="vec">M</span> keeps the first coordinate as it is and multiplies the second by 0.7, every year.</p>
+    </details>
+    <div class="prose">
+      <p>Write the 30,000 people as a recipe of the eigenvectors. Lesson 18's start, 3,000 people in Town A and 27,000 in Town B, is 10,000(2, 1) − 17,000(1, −1). The first coordinate, 10,000, stands for the steady split (20,000, 10,000), and it never changes. The second, −17,000, is how far Town A is from 20,000: the gap. Each year <span class="vec">D</span> multiplies it by exactly 0.7, to −11,900, then −8,330. Nothing else in the population changes, so the gap shrinks by 0.7 a year from every start. Plate 19.2 runs the years in the eigen-grid.</p>
+    </div>
+  </div>
+  <div class="plate" id="plate-19-2">
+    <p class="plate-title"><b>Plate 19.2</b> · The towns in their own grid</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="twCv" class="plane" aria-label="A grid with people in Town A along the east axis and in Town B along the north axis, in tens of thousands. A green line runs along (2, 1) through the steady split (2, 1); a dashed slate line through it runs along (1, −1). The split of each year is a dot on the dashed line, and a slate segment, the gap, joins it to the steady split, shrinking each year."></canvas>
+        <ul class="key">
+          <li><span class="sw v"></span>start</li>
+          <li><span class="sw a"></span>each year's split</li>
+          <li><span class="sw e"></span>λ = 1 direction (2, 1)</li>
+          <li><span class="sw r"></span>the gap, along (1, −1)</li>
+        </ul>
+      </div>
+      <div class="side-col">
+        <div class="ctl">
+          <label for="twStart">People in Town A at the start: <output id="twStartOut">3,000</output></label>
+          <input type="range" id="twStart" min="0" max="30" step="1" value="3">
+        </div>
+        <div class="row">
+          <button class="btn primary" id="twStep" type="button">Next year</button>
+          <button class="btn" id="twTen" type="button">Run 10 years</button>
+          <button class="btn" id="twReset" type="button">Reset</button>
+        </div>
+        <dl class="ro">
+          <dt>Year</dt><dd id="twYear"></dd>
+          <dt>Towns A and B</dt><dd id="twPeople"></dd>
+          <dt>In the eigen-grid</dt><dd id="twEig"></dd>
+          <dt>Gap ÷ last year's</dt><dd id="twRatio"></dd>
+          <dt><span class="vec">D</span> to the year</dt><dd><span class="mat" id="twD"><span></span><span></span><span></span><span></span></span></dd>
+          <dt><span class="vec">M</span> to the year</dt><dd><span class="mat" id="twM"><span></span><span></span><span></span><span></span></span></dd>
+        </dl>
+        <p class="status" id="twStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>diagonalise</code>, which builds <span class="vec">P</span> and <span class="vec">D</span> from lesson 18's <code>eigen</code>, and <code>matrixPower</code>, which runs a machine <span class="m">n</span> times as <span class="vec">P</span><span class="vec">D</span><sup><span class="m">n</span></sup><span class="vec">P</span>⁻¹ with lesson 9's <code>compose</code> and lesson 12's <code>inverse</code>. Any multiple of an eigenvector will do as a column of <span class="vec">P</span>; <code>eigen</code> gives arrows of length 1.</p>
+<pre><code>var S = matrix(vec(2, 1), vec(1, 2)), M = matrix(vec(0.9, 0.1), vec(0.2, 0.8));
+diagonalise(S).D                 // [3, 0, 0, 1]: the eigenvalues on the main diagonal
+diagonalise(S).P                 // [0.71, 0.71, 0.71, -0.71]: (1, 1) and (1, -1), each of length 1
+matrixPower(S, 10)               // [29525, 29524, 29524, 29525]
+coords(vec(3, 4), [vec(1, 1), vec(1, -1)])   // [3.5, -0.5], lesson 5's coordinates of v
+matrixPower(M, 2)                // about [0.83, 0.34, 0.17, 0.66]: two years of the towns</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>In <span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹, which matrix acts on the input first?</p><div class="opts"><button class="opt" type="button"><span class="vec">P</span>: a product is read left to right</button><button class="opt" type="button" data-correct><span class="vec">P</span>⁻¹: it reads the input's coordinates in the eigen-grid</button><button class="opt" type="button"><span class="vec">D</span>: the stretch comes first, and <span class="vec">P</span> and <span class="vec">P</span>⁻¹ only tidy up</button></div><p class="fb" hidden aria-live="polite">The input stands on the right, so <span class="vec">P</span>⁻¹ meets it first, as lesson 9 reads <span class="vec">A</span><span class="vec">B</span> as <span class="vec">B</span> first. <span class="vec">P</span>⁻¹ turns the arrow into eigen-grid coordinates, <span class="vec">D</span> stretches them, and <span class="vec">P</span> builds the output arrow. For <span class="vec">S</span> and <span class="vec">v</span> = (3, 4): <span class="vec">P</span>⁻¹ gives (3.5, −0.5), <span class="vec">D</span> gives (10.5, −0.5), and <span class="vec">P</span> gives (10, 11).</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>For <span class="vec">S</span>, what is <span class="vec">D</span>³, the matrix of <span class="vec">S</span>³ in the eigen-grid?</p><div class="opts"><button class="opt" type="button" data-correct><span class="mat"><span>27</span><span>0</span><span>0</span><span>1</span></span></button><button class="opt" type="button"><span class="mat"><span>8</span><span>1</span><span>1</span><span>8</span></span>: each entry of <span class="vec">S</span> cubed</button><button class="opt" type="button"><span class="mat"><span>9</span><span>0</span><span>0</span><span>3</span></span>: three times <span class="vec">D</span></button></div><p class="fb" hidden aria-live="polite"><span class="vec">D</span>³ raises each eigenvalue to the power 3: 3³ = 27 and 1³ = 1. Back in the square grid, <span class="vec">S</span>³ = <span class="vec">P</span><span class="vec">D</span>³<span class="vec">P</span>⁻¹ = <span class="mat"><span>14</span><span>13</span><span>13</span><span>14</span></span>. Cubing the entries of <span class="vec">S</span> gives another machine, and 3<span class="vec">D</span> is one stretch, not three runs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: the two towns after many years in one step, diagonalising a matrix by hand, and the two numbers that every grid agrees on. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">The long run: where the towns are heading</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Run the two towns for any number of years in one step, and find how long the gap takes to fade.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Diagonalisation answers "what happens after many years?" in one step. For the towns, <span class="vec">P</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>−1</span></span> and <span class="vec">P</span>⁻¹ = ⅓<span class="mat"><span>1</span><span>1</span><span>1</span><span>−2</span></span>, so <span class="vec">M</span><sup><span class="m">n</span></sup> = <span class="vec">P</span><span class="mat"><span>1</span><span>0</span><span>0</span><span>0.7<sup><span class="m">n</span></sup></span></span><span class="vec">P</span>⁻¹. Multiplied out:</p>
+  </div>
+  <div class="eq" aria-label="M to the power n equals one third of the matrix with rows 2 plus 0.7 to the n, 2 minus 2 times 0.7 to the n, and 1 minus 0.7 to the n, 1 plus 2 times 0.7 to the n."><span style="white-space:nowrap"><span class="vec">M</span><sup><span class="m">n</span></sup> = ⅓</span><span class="mat"><span>2 + 0.7<sup><span class="m">n</span></sup></span><span>2 − 2 × 0.7<sup><span class="m">n</span></sup></span><span>1 − 0.7<sup><span class="m">n</span></sup></span><span>1 + 2 × 0.7<sup><span class="m">n</span></sup></span></span></div>
+  <div class="prose">
+    <p>At <span class="m">n</span> = 1 this is <span class="vec">M</span> itself: (2 + 0.7) ÷ 3 = 0.9, and so on. As <span class="m">n</span> grows, 0.7<sup><span class="m">n</span></sup> shrinks towards 0, and <span class="vec">M</span><sup><span class="m">n</span></sup> heads for ⅓<span class="mat"><span>2</span><span>2</span><span>1</span><span>1</span></span>. Both columns of that matrix are (⅔, ⅓). The first column says where Town A's people end up, the second where Town B's people end up, and they agree: whichever town a group starts in, after many years two thirds of it lives in Town A.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: after how many years is the gap less than 1% of what it was at the start?</summary>
+    <p>13 years. The gap is multiplied by 0.7<sup><span class="m">n</span></sup>, and 0.7¹² ≈ 0.0138 is still above 0.01, while 0.7¹³ ≈ 0.0097 is below it. Lesson 18's start has a gap of 17,000 people; after 13 years it is about 165.</p>
+  </details>
+  <div class="prose">
+    <p>Ranking pages on the web uses the same idea on a much larger machine: a long-run split, found as a high power of a machine whose columns come to agree. The PageRank fruit, which hangs from this lesson, is still to be written; it needs lessons of the Graphs and Probability leaves first.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>After very many years, which matrix is <span class="vec">M</span><sup><span class="m">n</span></sup> close to?</p><div class="opts"><button class="opt" type="button"><span class="mat"><span>0</span><span>0</span><span>0</span><span>0</span></span>: 0.7<sup><span class="m">n</span></sup> fades, so everything fades</button><button class="opt" type="button" data-correct>⅓<span class="mat"><span>2</span><span>2</span><span>1</span><span>1</span></span>: every column is the steady split (⅔, ⅓)</button><button class="opt" type="button"><span class="mat"><span>1</span><span>0</span><span>0</span><span>0.7</span></span>: <span class="vec">D</span> itself</button></div><p class="fb" hidden aria-live="polite">Only the gap fades. In the eigen-grid <span class="vec">M</span><sup><span class="m">n</span></sup> is <span class="mat"><span>1</span><span>0</span><span>0</span><span>0.7<sup><span class="m">n</span></sup></span></span>, which heads for <span class="mat"><span>1</span><span>0</span><span>0</span><span>0</span></span>: the first coordinate, the steady part, is kept for ever. Built back with <span class="vec">P</span>, that is ⅓<span class="mat"><span>2</span><span>2</span><span>1</span><span>1</span></span>. The total number of people never changes, so nothing can fade to 0. <span class="vec">D</span> is <span class="vec">M</span> itself, one year, in another grid.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">How to diagonalise a matrix, step by step</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find the eigenvalues, then each eigenvector as a null space, then build P and D and check them.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Four steps, each from an earlier lesson. Work them on the machine <span class="vec">L</span> = <span class="mat"><span>2</span><span>4</span><span>1</span><span>2</span></span> of <a href="../systems-of-linear-equations/">lesson 11, systems Ax = b</a>, whose columns lie on one line.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: what are the eigenvalues of <span class="vec">L</span>?</summary>
+    <p>4 and 0. <span class="vec">L</span>(2, 1) = (4 + 4, 2 + 2) = (8, 4) = 4(2, 1), and <span class="vec">L</span> sends (2, −1) to the origin, which is 0 times (2, −1). The steps below find both without guessing.</p>
+  </details>
+  <ol class="steps">
+    <li><div>
+      <p><strong>The eigenvalues.</strong> det(<span class="vec">L</span> − λ<span class="vec">I</span>) = (2 − λ)² − 4 = 0, as in lesson 18, so 2 − λ = 2 or −2: λ = 0 and λ = 4.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Each eigenvector, as a null space.</strong> <span class="vec">L</span> − 4<span class="vec">I</span> = <span class="mat"><span>−2</span><span>4</span><span>1</span><span>−2</span></span> sends (2, 1) to the origin: −4 + 4 = 0 and 2 − 2 = 0. <span class="vec">L</span> − 0<span class="vec">I</span> is <span class="vec">L</span> itself, whose null space <a href="../column-space-and-null-space/#l1">lesson 14, column space and null space</a>, found: the line through (2, −1).</p>
+    </div></li>
+    <li><div>
+      <p><strong><span class="vec">P</span> and <span class="vec">D</span>, in the same order.</strong> <span class="vec">P</span> = <span class="mat"><span>2</span><span>2</span><span>1</span><span>−1</span></span> and <span class="vec">D</span> = <span class="mat"><span>4</span><span>0</span><span>0</span><span>0</span></span>. det <span class="vec">P</span> = −2 − 2 = −4, not 0, so the two eigenvectors are a basis, and lesson 12 gives <span class="vec">P</span>⁻¹ = <span class="mat"><span>¼</span><span>½</span><span>¼</span><span>−½</span></span>.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Check.</strong> <span class="vec">P</span><span class="vec">D</span> = <span class="mat"><span>8</span><span>0</span><span>4</span><span>0</span></span>, and <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹ = <span class="mat"><span>2</span><span>4</span><span>1</span><span>2</span></span> = <span class="vec">L</span>.</p>
+    </div></li>
+  </ol>
+  <div class="prose">
+    <p>So <span class="vec">L</span><sup><span class="m">n</span></sup> = <span class="vec">P</span><span class="mat"><span>4<sup><span class="m">n</span></sup></span><span>0</span><span>0</span><span>0</span></span><span class="vec">P</span>⁻¹ = 4<sup><span class="m">n</span> − 1</sup><span class="vec">L</span>: for example <span class="vec">L</span>² = <span class="mat"><span>8</span><span>16</span><span>4</span><span>8</span></span> = 4<span class="vec">L</span>. The eigenvalue 0 is no obstacle. It says that <span class="vec">L</span> crushes its eigen-direction (2, −1), its null space, and in the eigen-grid that is a stretch by 0. Diagonalising and undoing are different questions: <span class="vec">P</span> needs an inverse, and <span class="vec">A</span> does not.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p><span class="vec">L</span> = <span class="mat"><span>2</span><span>4</span><span>1</span><span>2</span></span> has det 0, so it has no inverse. Can it be diagonalised?</p><div class="opts"><button class="opt" type="button">No: with det 0 there is no <span class="vec">P</span>⁻¹</button><button class="opt" type="button" data-correct>Yes: <span class="vec">L</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹ with <span class="vec">P</span> = <span class="mat"><span>2</span><span>2</span><span>1</span><span>−1</span></span> and <span class="vec">D</span> = <span class="mat"><span>4</span><span>0</span><span>0</span><span>0</span></span></button><button class="opt" type="button">Only if the eigenvalue 0 is left out of <span class="vec">D</span></button></div><p class="fb" hidden aria-live="polite"><span class="vec">P</span>⁻¹ is the inverse of <span class="vec">P</span>, the grid of eigenvectors, and det <span class="vec">P</span> = −4. <span class="vec">L</span> itself needs no inverse. Its eigenvalue 0 sits in <span class="vec">D</span> like any other: in the eigen-grid, <span class="vec">L</span> multiplies the first coordinate by 4 and sends the second to 0. Leaving it out would give a different machine.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">What every grid agrees on: the trace and the determinant</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Read S in any grid you like; two numbers come out the same in every one.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>The eigen-grid is the simplest grid for <span class="vec">S</span>, but every basis gives <span class="vec">S</span> a matrix. If the columns of <span class="vec">Q</span> are the grid's arrows, <span class="vec">S</span> in that grid is <span class="vec">Q</span>⁻¹<span class="vec">S</span><span class="vec">Q</span>: build the arrow from its coordinates, run <span class="vec">S</span>, and read the result back in the grid. For the grid of (1, 0) and (1, 1), <span class="vec">Q</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span> and <span class="vec">Q</span>⁻¹<span class="vec">S</span><span class="vec">Q</span> = <span class="mat"><span>1</span><span>0</span><span>1</span><span>3</span></span>. Check it from the picture: <span class="vec">S</span>(1, 0) = (2, 1) = 1(1, 0) + 1(1, 1), the first column, and <span class="vec">S</span>(1, 1) = (3, 3) = 0(1, 0) + 3(1, 1), the second. Books call matrices that describe one machine in two grids similar.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span>, <span class="mat"><span>3</span><span>0</span><span>0</span><span>1</span></span> and <span class="mat"><span>1</span><span>0</span><span>1</span><span>3</span></span> all describe <span class="vec">S</span>. Which numbers do all three share?</summary>
+    <p>The determinant, 3, and the sum of the main diagonal, 4. The determinant is how much the machine stretches area (lesson 10), and an area does not depend on the grid it is measured in: det(<span class="vec">Q</span>⁻¹<span class="vec">S</span><span class="vec">Q</span>) = det <span class="vec">Q</span>⁻¹ × det <span class="vec">S</span> × det <span class="vec">Q</span> = det <span class="vec">S</span>. The sum of the main diagonal is the <strong>trace</strong>. In the eigen-grid the trace is the sum of the eigenvalues and the determinant is their product: 3 + 1 = 4 and 3 × 1 = 3.</p>
+  </details>
+  <div class="plate" id="plate-19-3">
+    <p class="plate-title"><b>Plate 19.3</b> · Any grid you like</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="agCv" class="plane drag" tabindex="0" aria-label="A grid built from two slate arrows, b1 and b2, which can be dragged. Grey-blue arrows show where S sends them. Faint green lines mark the eigenvectors of S, along (1, 1) and (1, −1)."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Drag the tips of <span class="vec">b</span><sub>1</sub> and <span class="vec">b</span><sub>2</sub>, or pick a grid. The arrow keys move <span class="vec">b</span><sub>1</sub>; with Shift they move <span class="vec">b</span><sub>2</sub>. Look for a grid where the matrix is diagonal.</p>
+        <div class="row" role="group" aria-label="Choose a grid">
+          <button class="tog" type="button" data-q="1,0,0,1" aria-pressed="false">Square grid</button>
+          <button class="tog" type="button" data-q="1,1,1,-1" aria-pressed="false">Eigen-grid</button>
+          <button class="tog" type="button" data-q="1,0,1,1" aria-pressed="true">(1, 0) and (1, 1)</button>
+          <button class="tog" type="button" data-q="1,-1,1,1" aria-pressed="false">Eigen-grid, other order</button>
+        </div>
+        <dl class="ro">
+          <dt>The grid's arrows</dt><dd id="agQ"></dd>
+          <dt><span class="vec">S</span> in this grid</dt><dd><span class="mat" id="agM"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>Trace</dt><dd id="agTr"></dd>
+          <dt>Determinant</dt><dd id="agDet"></dd>
+        </dl>
+        <p class="status" id="agStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>So the eigenvalues belong to the machine, not to a grid: every grid agrees on their sum and their product, and in the eigen-grid they are all you see. Swap the order of the eigen-grid's arrows and the two eigenvalues swap places on the diagonal, which is why <span class="vec">P</span> and <span class="vec">D</span> must keep the same order. For <span class="vec">S</span> the eigen-grid has one more gift: its arrows meet at a right angle, and <span class="vec">S</span> equals its own transpose. Lesson 20 asks whether that is luck.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Diagonalisation reads a matrix in the grid of its eigenvectors, where it only stretches: <span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹, so <span class="vec">A</span><sup><span class="m">n</span></sup> = <span class="vec">P</span><span class="vec">D</span><sup><span class="m">n</span></sup><span class="vec">P</span>⁻¹, and a thousand runs cost no more than one.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-19-1" data-level="seed" data-mode="ordered" data-answer="1, 2, 4, 3">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Build the machine from its grid</h3></div>
+  <p class="needs">Needs: this lesson (<span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹), and lesson 12 (the inverse of a 2 × 2 matrix).</p>
+  <p>A machine sends (1, 2) to 5(1, 2), and (1, −1) to −1 times (1, −1). Find its matrix in the square grid. Enter its four entries row by row.</p>
+  <form class="commit"><label><span>The four entries, row by row</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write <span class="vec">P</span> with the two eigenvectors as its columns, and <span class="vec">D</span> with the eigenvalues in the same order.</p></details><details class="hint"><summary>Hint 2</summary><p><span class="vec">P</span> = <span class="mat"><span>1</span><span>1</span><span>2</span><span>−1</span></span> has det −3, so <span class="vec">P</span>⁻¹ = ⅓<span class="mat"><span>1</span><span>1</span><span>2</span><span>−1</span></span>.</p></details><details class="hint"><summary>Hint 3</summary><p>Or skip <span class="vec">P</span>⁻¹: the first column of the machine is where (1, 0) lands, and (1, 0) = ⅓(1, 2) + ⅔(1, −1).</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>With <span class="vec">P</span> = <span class="mat"><span>1</span><span>1</span><span>2</span><span>−1</span></span> and <span class="vec">D</span> = <span class="mat"><span>5</span><span>0</span><span>0</span><span>−1</span></span>, <span class="vec">P</span><span class="vec">D</span> = <span class="mat"><span>5</span><span>−1</span><span>10</span><span>1</span></span>, and <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹ = ⅓<span class="mat"><span>5 − 2</span><span>5 + 1</span><span>10 + 2</span><span>10 − 1</span></span> = <span class="mat"><span>1</span><span>2</span><span>4</span><span>3</span></span>. The answer is <strong>1, 2, 4, 3</strong>. Check: it sends (1, 2) to (5, 10) and (1, −1) to (−1, 1).</p><p>By columns: (1, 0) = ⅓(1, 2) + ⅔(1, −1) lands on ⅓ × 5(1, 2) − ⅔(1, −1) = (1, 4), and (0, 1) = ⅓(1, 2) − ⅓(1, −1) lands on ⅓ × 5(1, 2) + ⅓(1, −1) = (2, 3). The order matters: the same <span class="vec">P</span> with <span class="vec">D</span> = <span class="mat"><span>−1</span><span>0</span><span>0</span><span>5</span></span> builds <span class="mat"><span>3</span><span>−2</span><span>−4</span><span>1</span></span>, another machine, which sends (1, 2) to −(1, 2). Both have trace 4 and determinant −5, as Layer 5 expects.</p></details>
+</article>
+<article class="challenge" id="challenge-19-2" data-level="branch" data-mode="ordered" data-answer="6, 8">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Only one eigenvalue</h3></div>
+  <p class="needs">Needs: this lesson (<span class="vec">D</span> holds the eigenvalues), lesson 12 (<span class="vec">P</span><span class="vec">P</span>⁻¹ = <span class="vec">I</span>), and lesson 18 (eigenvalues).</p>
+  <p>A 2 × 2 matrix <span class="vec">A</span> has 2 as its only eigenvalue, and <span class="vec">A</span> can be diagonalised. You are not told <span class="vec">A</span>. Where does it send <span class="vec">v</span> = (3, 4)? Enter two numbers, in order.</p>
+  <form class="commit"><label><span>The output, first number then second</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>If <span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹, what must <span class="vec">D</span> be when 2 is the only eigenvalue?</p></details><details class="hint"><summary>Hint 2</summary><p><span class="vec">D</span> = <span class="mat"><span>2</span><span>0</span><span>0</span><span>2</span></span> = 2<span class="vec">I</span>. Put that between <span class="vec">P</span> and <span class="vec">P</span>⁻¹.</p></details><details class="hint"><summary>Hint 3</summary><p><span class="vec">P</span>(2<span class="vec">I</span>)<span class="vec">P</span>⁻¹ = 2<span class="vec">P</span><span class="vec">P</span>⁻¹. What is <span class="vec">P</span><span class="vec">P</span>⁻¹?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="vec">D</span> has the eigenvalues on its diagonal, so <span class="vec">D</span> = 2<span class="vec">I</span>, and <span class="vec">A</span> = <span class="vec">P</span>(2<span class="vec">I</span>)<span class="vec">P</span>⁻¹ = 2<span class="vec">P</span><span class="vec">P</span>⁻¹ = 2<span class="vec">I</span>, whatever <span class="vec">P</span> is. <span class="vec">A</span> doubles every arrow, so <span class="vec">A</span>(3, 4) = <strong>(6, 8)</strong>. Every arrow is an eigenvector of 2<span class="vec">I</span>, so any basis will do for <span class="vec">P</span>.</p><p>This is why lesson 18's shear <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span> cannot be diagonalised. det(<span class="vec">H</span> − λ<span class="vec">I</span>) = (1 − λ)², so its only eigenvalue is 1, and a diagonalised <span class="vec">H</span> would have to be 1<span class="vec">I</span> = <span class="vec">I</span>, the machine that does nothing. But <span class="vec">H</span> slants the plane: <span class="vec">H</span>(0, 1) = (1, 1). So <span class="vec">H</span> has no basis of eigenvectors, and no grid in which it only stretches.</p></details>
+</article>
+<article class="challenge" id="challenge-19-3" data-level="canopy" data-mode="number" data-answer="1.618" data-tolerance="0.001">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Trips that grow by one number</h3></div>
+  <p class="needs">Needs: this lesson, lesson 7 (its Canopy, which counts trips with a machine), and lesson 18 (eigenvalues); it meets the Sequences and limits leaf, where a sequence heads for its limit.</p>
+  <p>The Canopy of lesson 7 counted trips with the machine <span class="vec">F</span> = <span class="mat"><span>0</span><span>1</span><span>1</span><span>1</span></span>: day by day, (0, 1), (1, 1), (1, 2), (2, 3), (3, 5), and so on. As the days go on, the second number divided by the first settles towards one number. Find it to three decimal places, from the eigenvalues of <span class="vec">F</span>.</p>
+  <form class="commit"><label><span>The number it settles towards</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>det(<span class="vec">F</span> − λ<span class="vec">I</span>) = λ² − λ − 1. Solve λ² − λ − 1 = 0.</p></details><details class="hint"><summary>Hint 2</summary><p>The eigenvalues are about 1.618 and −0.618. In the eigen-grid, which coordinate fades as the days go on?</p></details><details class="hint"><summary>Hint 3</summary><p>An eigenvector for λ is (1, λ), because <span class="vec">F</span>(1, λ) = (λ, 1 + λ) and λ² = λ + 1. What is the ratio of its two numbers?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>λ² = λ + 1 gives λ = (1 + √5) ÷ 2 ≈ 1.618 and (1 − √5) ÷ 2 ≈ −0.618. Write the start (0, 1) in the eigen-grid of (1, 1.618) and (1, −0.618). Each day multiplies the first coordinate by 1.618 and the second by −0.618, and since 0.618 is less than 1, the second part fades. So the counts line up with the eigenvector (1, 1.618), and the ratio heads for <strong>1.618</strong>, the golden ratio φ. Day 30 gives (832,040, 1,346,269), whose ratio is 1.6180340.</p><p>The counts are the Fibonacci numbers, and the same diagonalisation gives any day in one step, as lesson 7 promised: the first number on day <span class="m">n</span> is (φ<sup><span class="m">n</span></sup> − (−0.618)<sup><span class="m">n</span></sup>) ÷ √5, which books call Binet's formula. For <span class="m">n</span> = 10: (122.992 − 0.008) ÷ 2.236 ≈ 55. The Sequences and limits leaf, still to be written, asks what it means for a ratio to settle.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 20, symmetric matrices</b></p>
+  <p>This lesson read a machine in the grid of its eigenvectors. For <span class="vec">S</span> that grid is special: (1, 1) and (1, −1) meet at a right angle, and <span class="vec">S</span> equals its own transpose. Lesson 20, symmetric matrices, asks whether that is luck. The PageRank fruit also hangs from this lesson: it ranks web pages by a long-run split, as Layer 3 found for the towns.</p>
+  <p class="exit">Why is A<sup>n</sup> easy once A is diagonalised?</p>
+  <p class="small">Lesson 20 and the PageRank fruit are still to be written.</p>
+  <p><a href="../">Back to the Linear algebra leaf</a>, where every lesson is listed.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page answers the question lesson 18 left open: why the gap between the two towns shrinks by exactly 0.7 a year. It reads a machine in a second grid, as lesson 5 read an arrow, and finds that in the grid of its eigenvectors the machine is diagonal. <span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹ then follows from lesson 12's reading of the inverse as coordinates in the grid of the columns, and powers follow from lesson 9's brackets. On the Ranking route this lesson follows lessons 11 and 14 and the retrofit of lesson 18, which is why its warm-up draws on lessons 18 and 14; it is the lesson the PageRank fruit hangs from.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 19.1 lets the learner switch the grid under <span class="vec">S</span> before any term is defined; the numbers change and the arrows do not. Running <span class="vec">S</span> more than once stays locked until the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks where ten runs of <span class="vec">S</span> send (1, 0), as the roadmap planned. Layer 1 asks for <span class="vec">S</span><span class="vec">v</span> in the eigen-grid; Layer 2 asks for <span class="vec">D</span> of the towns; Layer 3 asks how many years shrink the gap below 1%; Layer 4 asks for the eigenvalues of <span class="vec">L</span>; Layer 5 asks which numbers three descriptions of <span class="vec">S</span> share.</li>
+      <li><strong>Misconception first.</strong> "Changing the basis changes the machine" is cleared in Layer 1 by a pair: the Colombo to Kandy road on an ordinary map and on a strip map, against <span class="vec">S</span> in two grids. The pair breaks because a strip map bends the land beside the road, while a change of basis is a straight, evenly spaced grid that describes every arrow at once.</li>
+      <li><strong>Principle.</strong> A matrix lists where the grid's own arrows land, in that grid; in the eigen-grid of <span class="vec">S</span> its matrix is <span class="vec">D</span> = <span class="mat"><span>3</span><span>0</span><span>0</span><span>1</span></span>. The cast returns: <span class="vec">v</span> = (3, 4) has lesson 5's coordinates (3.5, −0.5), and <span class="vec">S</span><span class="vec">v</span> = (10, 11) is lesson 7's hero answer.</li>
+      <li><strong>Statement.</strong> <span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹ read right to left; <span class="vec">A</span><sup><span class="m">n</span></sup> = <span class="vec">P</span><span class="vec">D</span><sup><span class="m">n</span></sup><span class="vec">P</span>⁻¹; the condition, a basis of eigenvectors; the two towns' 0.700 as the eigenvalue that multiplies the gap coordinate. Lesson 18's values are unchanged. sam.js gains <code>diagonalise</code> and <code>matrixPower</code>.</li>
+      <li><strong>Application.</strong> <span class="vec">M</span><sup><span class="m">n</span></sup> in closed form and its limit ⅓<span class="mat"><span>2</span><span>2</span><span>1</span><span>1</span></span>, whose columns agree; 13 years to shrink the gap below 1%; the PageRank fruit named in plain text.</li>
+      <li><strong>Specifics.</strong> Diagonalising by hand in four steps on lesson 11's <span class="vec">L</span>, whose eigenvalue 0 has lesson 14's null space as its eigen-direction; <span class="vec">L</span><sup><span class="m">n</span></sup> = 4<sup><span class="m">n</span> − 1</sup><span class="vec">L</span>.</li>
+      <li><strong>Exploration.</strong> <span class="vec">S</span> in any grid is <span class="vec">Q</span>⁻¹<span class="vec">S</span><span class="vec">Q</span>; the trace and the determinant are the same in every grid, and in the eigen-grid they are the sum and the product of the eigenvalues. Swapping the eigen-grid's arrows swaps the eigenvalues, which is why <span class="vec">P</span> and <span class="vec">D</span> keep one order.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a new grid makes a new machine. Q2: the square-grid matrix can be used on eigen-grid coordinates. Q3: <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹ runs <span class="vec">P</span> first. Q4: a power is taken entry by entry, or is a multiple. Q5: a fading eigenvalue makes everything fade. Q6: a matrix with det 0 cannot be diagonalised.</li>
+      <li><strong>Challenges.</strong> Seed 19.1 is hard because it runs the lesson backwards: the learner builds a machine from its eigen-grid, which needs <span class="vec">P</span>⁻¹ or the coordinates of (1, 0) and (0, 1); its solution keeps the roadmap's point about the order of the entries of <span class="vec">D</span>. Branch 19.2 is hard because the machine is withheld: the learner must see that a single eigenvalue forces <span class="vec">D</span> = 2<span class="vec">I</span>, and that <span class="vec">P</span> then cancels; the solution carries the roadmap's question of why <span class="vec">H</span> cannot be diagonalised. Canopy 19.3 is hard because it crosses lessons 7 and 18 and the Sequences and limits leaf: the learner must find the eigenvalues of the trip-counting machine and see that the larger one sets the ratio, the golden ratio.</li>
+      <li><strong>Plate purposes.</strong> Plate 19.1: one machine and one arrow in two grids, with the eigen-grid making every run a stretch of one coordinate. Plate 19.2: the two towns in their eigen-grid, where the gap is the second coordinate and shrinks by 0.7 a year. Plate 19.3: any grid gives <span class="vec">S</span> a matrix, only the eigen-grid makes it diagonal, and the trace and determinant never change.</li>
+      <li><strong>Choices recorded.</strong> The eigen-grid and eigenvectors are drawn green, as special directions; the input crimson; outputs grey-blue; grid arrows and recipe steps slate, as in lessons 10 to 14. The towns are counted in tens of thousands in Plate 19.2, as in lesson 11's Layer 5. The road and the strip map are a description, not a claim about any published map.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 19.1 to 19.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, add, scale, len, coords, matrix, apply, column, compose, det,
+   inverse, diagonalise, matrixPower); drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, clamp = P.clamp;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-9, SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+/* numbers for people: true minus sign, commas in thousands */
+function big(n, d){
+  var s = fmt(n, d === undefined ? 2 : d), neg = s.charAt(0) === '\u2212';
+  if (neg) s = s.slice(1);
+  var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (neg ? '\u2212' : '') + parts.join('.');
+}
+function bpair(v, d){ return '(' + big(v[0], d) + ',\u00a0' + big(v[1], d) + ')'; }
+function sup(n){ return String(n).split('').map(function(c){ return SUP[+c]; }).join(''); }
+function nums(s){ return s.split(',').map(Number); }
+function same(A, B){ for (var k = 0; k < A.length; k++) if (Math.abs(A[k] - B[k]) > 1e-6) return false; return true; }
+function setMat(id, A, d){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = big(A[k], d); }); }
+function press(btns, attr, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b.getAttribute(attr)))); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+/* dashed recipe steps: c[0] of a, then c[1] of b */
+function steps(p, c, a, b, col){
+  var m = scale(c[0], a), e = add(m, scale(c[1], b));
+  p.line(0, 0, m[0], m[1], col, { w: 1.6, dash: [5, 4] }); p.line(m[0], m[1], e[0], e[1], col, { w: 1.6, dash: [5, 4] });
+}
+/* the lines of the grid of a and b, through whole steps of each */
+function tilted(p, a, b, K, col){
+  for (var k = -K; k <= K; k++){
+    p.fullLine(b[0], b[1], col, { w: 1, ox: k * a[0], oy: k * a[1] });
+    p.fullLine(a[0], a[1], col, { w: 1, ox: k * b[0], oy: k * b[1] });
+  }
+}
+var S = matrix(vec(2, 1), vec(1, 2)), EG = [vec(1, 1), vec(1, -1)];
+
+/* ========== Plate 19.1: switch to the eigen-grid ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -12, x1: 12, y0: -12, y1: 12 });
+  var Q = matrix(EG[0], EG[1]), x = vec(3, 4), eg = false, n = 1, predicted = false;
+  var sl = $('heroN'), st = $('heroStatus'), gb = all('#plate-19-1 [data-g]');
+  function snap(v){ return clamp(Math.round(v * 2) / 2, -4, 4); }
+  function inPlate(q){ return Math.abs(q[0]) <= 12 && Math.abs(q[1]) <= 12; }
+  function grid(){ return eg ? EG : [vec(1, 0), vec(0, 1)]; }
+  function here(q){ return eg ? coords(q, EG) : q; }
+  function draw(){
+    var y = apply(matrixPower(S, n), x), g = grid();
+    p.fit();
+    if (eg){
+      tilted(p, EG[0], EG[1], 24, C.tgrid);
+      p.line(-12, 0, 12, 0, C.muted, { w: 1, alpha: 0.4 }); p.line(0, -12, 0, 12, C.muted, { w: 1, alpha: 0.4 });
+      p.fullLine(1, 1, C.eig, { w: 2, alpha: 0.45 }); p.fullLine(1, -1, C.eig, { w: 2, alpha: 0.45 });
+    } else p.grid({ every: 4 });
+    steps(p, here(x), g[0], g[1], C.res);
+    if (inPlate(y)) steps(p, here(y), g[0], g[1], C.av);
+    var names = eg ? ['b\u2081', 'b\u2082'] : ['i', 'j'], bc = eg ? C.eig : C.res;
+    p.arrow(0, 0, g[0][0], g[0][1], bc, { w: 2.6 }); p.arrow(0, 0, g[1][0], g[1][1], bc, { w: 2.6 });
+    label(p, names[0], g[0], bc, 12, eg ? -10 : 12); label(p, names[1], g[1], bc, eg ? 12 : -12, eg ? 10 : -8);
+    p.arrow(0, 0, x[0], x[1], C.v, { w: 3 }); label(p, 'x', x, C.v, 12, -12);
+    var m = Math.max(Math.abs(y[0]), Math.abs(y[1])), yy = m > 11.4 ? scale(11.4 / m, y) : y, nm = 'S' + (n > 1 ? sup(n) : '') + 'x';
+    if (len(y) > EPS){ p.arrow(0, 0, yy[0], yy[1], C.av, { w: 3, dash: m > 11.4 ? [7, 5] : null }); label(p, nm, yy, C.av, yy[0] > 9 ? -26 : 16, yy[1] > 9 ? 14 : -14); }
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    sl.disabled = !predicted; if (!predicted) n = 1;
+    sl.value = n; $('heroNOut').textContent = String(n);
+    draw();
+    var A = matrixPower(S, n), y = apply(A, x), Mh = eg ? compose(inverse(Q), compose(A, Q)) : A;
+    setMat('heroM', Mh.map(function(t){ return Math.round(t * 1e6) / 1e6; }));
+    $('heroGrid').textContent = eg ? 'b\u2081 = (1,\u00a01), b\u2082 = (1,\u00a0\u22121)' : 'i and j, the square grid';
+    var cx = here(x), cy = here(y);
+    $('heroX').textContent = bpair(cx); $('heroY').textContent = bpair(cy); $('heroYsq').textContent = bpair(y);
+    press(gb, 'data-g', function(v){ return (v === 'eig') === eg; });
+    var who = 'S' + (n > 1 ? sup(n) : ''), s;
+    if (eg) s = 'In the eigen-grid, ' + who + ' multiplies the first coordinate by ' + big(Math.pow(3, n), 0) + ' and leaves the second alone: ' + bpair(cx) + ' becomes ' + bpair(cy) + '.';
+    else s = 'In the square grid, ' + who + ' mixes: each output number needs both input numbers. Switch to the eigen-grid to see a stretch.';
+    if (!inPlate(y)) s += ' The output is off the plate, so its dashed arrow shows only its direction.';
+    if (!predicted) s += ' Answer the prediction to run S more than once.';
+    st.textContent = s;
+  }
+  gb.forEach(function(b){ b.addEventListener('click', function(){ eg = b.getAttribute('data-g') === 'eig'; update(); }); });
+  sl.addEventListener('input', function(){ n = +sl.value; update(); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: x[0], y: x[1] }]; }, function(id, a, b){ x = vec(snap(a), snap(b)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var dd = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!dd) return; e.preventDefault(); x = vec(snap(x[0] + dd[0]), snap(x[1] + dd[1])); update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 19.2: the towns in their own grid ========== */
+(function(){
+  var cv = $('twCv'), p = new P.Plane(cv, { x0: -0.45, x1: 3.35, y0: -0.45, y1: 3.35 });
+  var M = matrix(vec(0.9, 0.1), vec(0.2, 0.8)), TW = [vec(2, 1), vec(1, -1)], TOT = 3;   /* tens of thousands */
+  var start = 0.3, year = 0, st = $('twStatus'), sl = $('twStart');
+  function at(k){ return apply(matrixPower(M, k), vec(start, TOT - start)); }
+  function draw(){
+    p.fit(); p.grid({ every: 1, names: ['Town A', 'Town B'] });
+    p.line(3, 0, 0, 3, C.muted, { w: 1.2, dash: [3, 4], alpha: 0.8 });
+    p.fullLine(2, 1, C.eig, { w: 2.5, alpha: 0.75 });
+    p.fullLine(1, -1, C.res, { w: 1.4, dash: [6, 5], ox: 2, oy: 1, alpha: 0.7 });
+    p.text('\u03bb = 1', 3.2, 1.6, C.eig, { font: '600 12px ' + P.MONO, align: 'right', dy: -10 });
+    p.text('\u03bb = 0.7', 1.15, 1.62, C.res, { font: '600 12px ' + P.MONO, align: 'right' });
+    var now = at(year);
+    p.line(2, 1, now[0], now[1], C.res, { w: 3.5 });
+    for (var k = 0; k < year; k++){ var q = at(k); p.dot(q[0], q[1], 3, C.av); }
+    var s0 = at(0); p.dot(s0[0], s0[1], 5, C.v);
+    p.dot(now[0], now[1], 6, C.av, { ring: true });
+    p.dot(2, 1, 4.5, C.eig);
+  }
+  function update(){
+    var now = at(year), e = coords(now, TW), A = matrixPower(M, year), g = Math.pow(0.7, year);
+    draw();
+    $('twStartOut').textContent = big(start * 10000, 0);
+    $('twYear').textContent = String(year);
+    $('twPeople').textContent = bpair(scale(10000, now), 0);
+    $('twEig').textContent = bpair(scale(10000, e), 0);
+    var gap0 = start - 2, still = Math.abs(gap0) < EPS;
+    $('twRatio').textContent = still ? 'no gap' : year === 0 ? 'run a year first' : (e[1] / coords(at(year - 1), TW)[1]).toFixed(3);
+    setMat('twD', [1, 0, 0, Math.round(g * 1e4) / 1e4], 4);
+    setMat('twM', A.map(function(t){ return Math.round(t * 1000) / 1000; }), 3);
+    if (still) st.textContent = 'This start is the steady split itself: its gap is 0, and 0.7 \u00d7 0 = 0, so nothing ever changes.';
+    else if (year === 0) st.textContent = 'Year 0: the first eigen-coordinate is ' + big(e[0] * 10000, 0) + ' and the gap is ' + big(e[1] * 10000, 0) + '. Press Next year.';
+    else st.textContent = 'Year ' + year + ': the first eigen-coordinate is still ' + big(e[0] * 10000, 0) + ', and the gap is ' + big(e[1] * 10000, 0) + ', which is 0.7 of last year\u2019s ' + big(coords(at(year - 1), TW)[1] * 10000, 0) + '.';
+    $('twStep').disabled = year >= 25; $('twTen').disabled = year >= 25;
+  }
+  sl.addEventListener('input', function(){ start = +sl.value / 10; year = 0; update(); });
+  $('twStep').addEventListener('click', function(){ year = Math.min(25, year + 1); update(); });
+  $('twTen').addEventListener('click', function(){ year = Math.min(25, year + 10); update(); });
+  $('twReset').addEventListener('click', function(){ year = 0; update(); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 19.3: any grid you like ========== */
+(function(){
+  var cv = $('agCv'), p = new P.Plane(cv, { x0: -4, x1: 4, y0: -4, y1: 4 });
+  var b = [vec(1, 0), vec(1, 1)], st = $('agStatus'), qb = all('#plate-19-3 [data-q]');
+  function snap(v){ return clamp(Math.round(v * 2) / 2, -3, 3); }
+  function draw(){
+    var Q = matrix(b[0], b[1]), ok = Math.abs(det(Q)) > EPS;
+    p.fit();
+    if (ok) tilted(p, b[0], b[1], 30, C.tgrid);
+    p.line(-4, 0, 4, 0, C.muted, { w: 1, alpha: 0.4 }); p.line(0, -4, 0, 4, C.muted, { w: 1, alpha: 0.4 });
+    p.fullLine(1, 1, C.eig, { w: 1.5, alpha: 0.4, dash: [6, 5] }); p.fullLine(1, -1, C.eig, { w: 1.5, alpha: 0.4, dash: [6, 5] });
+    [0, 1].forEach(function(k){
+      var s = apply(S, b[k]), m = Math.max(Math.abs(s[0]), Math.abs(s[1])), ss = m > 3.8 ? scale(3.8 / m, s) : s;
+      if (len(s) > EPS && !same(s, b[k])){ p.arrow(0, 0, ss[0], ss[1], C.av, { w: 2.4, dash: m > 3.8 ? [7, 5] : null }); label(p, 'Sb' + (k ? '\u2082' : '\u2081'), ss, C.av, ss[0] > 2.8 ? -20 : 18, ss[1] > 2.8 ? 14 : -12); }
+    });
+    [0, 1].forEach(function(k){
+      var nm = 'b' + (k ? '\u2082' : '\u2081'), fixed = same(apply(S, b[k]), b[k]);
+      p.arrow(0, 0, b[k][0], b[k][1], C.res, { w: 3 }); label(p, fixed ? nm + ' = S' + nm : nm, b[k], C.res, k ? -14 : 14, k ? 12 : -12);
+    });
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var Q = matrix(b[0], b[1]), ok = Math.abs(det(Q)) > EPS;
+    $('agQ').textContent = 'b\u2081 = ' + bpair(b[0]) + ', b\u2082 = ' + bpair(b[1]);
+    press(qb, 'data-q', function(v){ var q = nums(v); return same([q[0], q[1], q[2], q[3]], [b[0][0], b[0][1], b[1][0], b[1][1]]); });
+    if (!ok){
+      all('#agM > span').forEach(function(e){ e.textContent = '\u00b7'; });
+      $('agTr').textContent = 'none: no grid'; $('agDet').textContent = 'none: no grid';
+      st.className = 'status';
+      st.textContent = 'b\u2081 and b\u2082 lie on one line, so they make no grid, and S has no matrix in it.';
+      return;
+    }
+    var B = compose(inverse(Q), compose(S, Q)).map(function(t){ return Math.round(t * 1e6) / 1e6; });
+    setMat('agM', B, 2);
+    $('agTr').textContent = big(B[0] + B[3]); $('agDet').textContent = big(det(B));
+    var diag = Math.abs(B[1]) < 1e-6 && Math.abs(B[2]) < 1e-6;
+    st.className = 'status' + (diag ? ' on' : '');
+    st.textContent = diag ? 'Diagonal: b\u2081 and b\u2082 are eigenvectors of S, so in this grid S only stretches, by ' + big(B[0]) + ' along b\u2081 and ' + big(B[3]) + ' along b\u2082.'
+      : 'Not diagonal: S moves b\u2081 or b\u2082 off its own line. The trace is still ' + big(B[0] + B[3]) + ' and the determinant ' + big(det(B)) + '.';
+  }
+  qb.forEach(function(bt){ bt.addEventListener('click', function(){ var q = nums(bt.getAttribute('data-q')); b = [vec(q[0], q[1]), vec(q[2], q[3])]; update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: b[0][0], y: b[0][1] }, { id: 1, x: b[1][0], y: b[1][1] }]; }, function(id, x, y){ b[id] = vec(snap(x), snap(y)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var dd = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!dd) return; e.preventDefault(); var k = e.shiftKey ? 1 : 0; b[k] = vec(snap(b[k][0] + dd[0]), snap(b[k][1] + dd[1])); update();
+  });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

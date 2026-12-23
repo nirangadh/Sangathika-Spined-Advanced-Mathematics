@@ -177,6 +177,22 @@ function hill(text, K){
   return toLetters(out);
 }
 
+// page 14: rank. How many dimensions the machine reaches: the dimension of its column space, the span of
+// its columns. 2 when det(A) is not 0, 1 when the columns lie on one line, 0 when both columns are (0, 0).
+function rank(A){
+  if (Math.abs(det(A)) > 1e-9) return 2;
+  return len(column(A, 1)) > 1e-9 || len(column(A, 2)) > 1e-9 ? 1 : 0;
+}
+
+// page 14: nullSpace. Every input the machine sends to (0, 0): the answers of A x = 0, from page 11's solve.
+// It returns the directions that span them: none when only (0, 0) goes there, one for a line, and i and j
+// when every input does. rank(A) + nullSpace(A).length is always 2, the dimension of the inputs.
+function nullSpace(A){
+  var s = solve(A, vec(0, 0));
+  if (s.count === 1) return [];
+  return s.step ? [s.step] : [vec(1, 0), vec(0, 1)];
+}
+
 // page 18: eigen. The directions a matrix only stretches, from det(A - λI) = 0.
 // Returns the trace, determinant, discriminant, a kind ('two', 'one', 'scalar', 'complex')
 // and the eigenvalue and unit direction of each eigenvector it finds.
@@ -195,5 +211,25 @@ function eigen(A){
   if (s <= eps){ out.kind = 'one'; out.pairs = [{ l: tr / 2, v: unit(dir(tr / 2)) }]; return out; }
   var l1 = (tr + s) / 2, l2 = (tr - s) / 2;
   out.kind = 'two'; out.pairs = [{ l: l1, v: unit(dir(l1)) }, { l: l2, v: unit(dir(l2)) }];
+  return out;
+}
+
+// page 19: diagonalise. A matrix read in the grid of its eigenvectors: A = P D P⁻¹, with the eigenvectors as
+// the columns of P and the eigenvalues, in the same order, on the main diagonal of D. Null when A has no basis
+// of eigenvectors (one eigen-direction only, or none that is real), because then P has no inverse.
+function diagonalise(A){
+  var e = eigen(A);
+  if (e.kind === 'scalar') return { P: matrix(vec(1, 0), vec(0, 1)), D: A.slice() };
+  if (e.kind !== 'two') return null;
+  var a = e.pairs[0], b = e.pairs[1];
+  return { P: matrix(a.v, b.v), D: [a.l, 0, 0, b.l] };
+}
+
+// page 19: matrixPower. A run n times. When A can be diagonalised, A to the power n is P Dⁿ P⁻¹: in A A the
+// P⁻¹ P in the middle is I, so only the eigenvalues are raised to the power n. Otherwise compose A n times.
+function matrixPower(A, n){
+  var d = diagonalise(A), out = matrix(vec(1, 0), vec(0, 1));
+  if (d) return compose(d.P, compose([Math.pow(d.D[0], n), 0, 0, Math.pow(d.D[3], n)], inverse(d.P)));
+  for (var k = 0; k < n; k++) out = compose(A, out);
   return out;
 }

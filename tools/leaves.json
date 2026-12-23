@@ -585,12 +585,20 @@
      "title": "Column space, null space, rank",
      "standard_term": "column space and null space",
      "slug": "column-space-and-null-space",
-     "status": "planned",
-     "brief": "<b>Rank</b> counts what a matrix can reach; everything else it sends to zero.",
+     "status": "built",
+     "brief": "A matrix's <b>column space and null space</b> are the outputs it reaches and the inputs it sends to 0.",
      "demos": [
       {
        "k": 1,
        "name": "Squash space onto a plane"
+      },
+      {
+       "k": 2,
+       "name": "What it reaches, what it crushes"
+      },
+      {
+       "k": 3,
+       "name": "Shift until it crushes"
       }
      ],
      "levels": [
@@ -598,7 +606,23 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "eigenvectors live in a null space"
+     "forward": "eigenvectors live in a null space",
+     "seo_title": "Rank, column space and null space, visually",
+     "description": "A matrix's column space and null space are the outputs it reaches and the inputs it sends to 0. Flatten space, predict the rank, then see why.",
+     "idea": "A matrix's column space and null space are the outputs it reaches and the inputs it sends to 0.",
+     "prerequisites": [
+      5,
+      7,
+      11
+     ],
+     "teaches": [
+      "column space",
+      "null space",
+      "rank",
+      "nullity"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-23"
     },
     {
      "number": 15,
@@ -710,12 +734,20 @@
      "title": "Change of basis and diagonalisation",
      "standard_term": "diagonalisation",
      "slug": "diagonalisation",
-     "status": "planned",
-     "brief": "Read a matrix in the basis of its eigenvectors and it only stretches.",
+     "status": "built",
+     "brief": "<b>Diagonalisation</b> reads a matrix in the basis of its eigenvectors, where it only stretches: A = PDP⁻¹.",
      "demos": [
       {
        "k": 1,
        "name": "Switch to the eigen-grid"
+      },
+      {
+       "k": 2,
+       "name": "The towns in their own grid"
+      },
+      {
+       "k": 3,
+       "name": "Any grid you like"
       }
      ],
      "levels": [
@@ -723,7 +755,24 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "powers of A become easy"
+     "forward": "powers of A become easy",
+     "seo_title": "Diagonalisation and change of basis, visually",
+     "description": "Diagonalisation reads a matrix in the basis of its eigenvectors, where it only stretches. Switch grids, predict a power, then see why.",
+     "idea": "Diagonalisation reads a matrix in the basis of its eigenvectors, where it only stretches: A = PDP⁻¹.",
+     "prerequisites": [
+      5,
+      9,
+      12,
+      18
+     ],
+     "teaches": [
+      "diagonalisation",
+      "change of basis",
+      "diagonal matrix",
+      "trace"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-23"
     },
     {
      "number": 20,
@@ -1040,9 +1089,24 @@
      "def": "Row moves that change the equations without changing the answer."
     },
     {
+     "term": "column space",
+     "page": 14,
+     "def": "Everything a matrix reaches: every output Ax, which is the span of its columns. Also called the range or the image."
+    },
+    {
+     "term": "null space",
+     "page": 14,
+     "def": "Every input x that a matrix sends to 0: the answers of Ax = 0. It always holds the origin, and is also called the kernel."
+    },
+    {
      "term": "rank",
      "page": 14,
-     "def": "The dimension of what the machine reaches."
+     "def": "The dimension of the column space: how many dimensions a matrix reaches. A 2 × 2 matrix has rank 2 exactly when its determinant is not 0."
+    },
+    {
+     "term": "nullity",
+     "page": 14,
+     "def": "The dimension of the null space. Rank plus nullity is the number of columns, the dimension of the inputs."
     },
     {
      "term": "projection",
@@ -1068,6 +1132,26 @@
      "term": "eigenvalue",
      "page": 18,
      "def": "The number λ that says how much a matrix stretches its eigenvector: <span class=\"vec\">Av</span> = λ<span class=\"vec\">v</span>."
+    },
+    {
+     "term": "change of basis",
+     "page": 19,
+     "def": "Moving from one grid to another: the arrows and machines stay the same, and only their numbers change."
+    },
+    {
+     "term": "diagonal matrix",
+     "page": 19,
+     "def": "A matrix whose entries off the main diagonal are all 0; it only stretches along its grid lines."
+    },
+    {
+     "term": "diagonalisation",
+     "page": 19,
+     "def": "Writing a matrix as A = PDP⁻¹, with its eigenvectors as the columns of P and its eigenvalues on the diagonal of D; possible when its eigenvectors make a basis."
+    },
+    {
+     "term": "trace",
+     "page": 19,
+     "def": "The sum of the main diagonal of a matrix; it is the same in every grid, and equals the sum of the eigenvalues."
     },
     {
      "term": "symmetric",
@@ -1864,7 +1948,7 @@
    "slug": "graphs",
    "name": "Graphs",
    "group": "Discrete trunk",
-   "status": "hatched",
+   "status": "building",
    "target": 14,
    "brief": "A graph is dots joined by lines, and most questions ask which dots you can reach.",
    "sentence": "A graph is dots joined by lines, and almost every question about it is a question about which dots you can reach from which.",
@@ -1888,7 +1972,7 @@
      "title": "Dots and lines",
      "standard_term": "vertices and edges",
      "slug": "vertices-and-edges",
-     "status": "planned",
+     "status": "built",
      "brief": "A graph is a set of <b>vertices and edges</b>, where each edge joins two vertices and nothing else matters.",
      "demos": [
       {
@@ -1909,7 +1993,20 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "vertices, edges and neighbours, and an edge as a pair with no direction"
+     "forward": "vertices, edges and neighbours, and an edge as a pair with no direction",
+     "seo_title": "Vertices and edges: what a graph is, visually",
+     "description": "A graph is a set of vertices and edges, where each edge joins two vertices. Drag the dots, predict which drawings match, then see why.",
+     "idea": "A graph is a set of vertices and edges, where each edge joins two vertices and nothing else matters.",
+     "prerequisites": [],
+     "teaches": [
+      "graph",
+      "vertex",
+      "edge",
+      "neighbour",
+      "degree"
+     ],
+     "card": "#hookTrio",
+     "published": "2026-12-23"
     },
     {
      "number": 2,
@@ -2274,6 +2371,73 @@
       "Canopy"
      ],
      "forward": "the long-run share of a walker, which a search ranking adjusts"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "graph",
+     "page": 1,
+     "def": "A set of vertices and a set of edges, where each edge joins two of the vertices. Only which pairs are joined matters, not how the graph is drawn."
+    },
+    {
+     "term": "vertex",
+     "page": 1,
+     "def": "One of the things a graph joins, drawn as a dot. The plural is vertices. Also called a node."
+    },
+    {
+     "term": "edge",
+     "page": 1,
+     "def": "A pair of vertices that a graph joins, written {A, B} and drawn as a line. Also called a link."
+    },
+    {
+     "term": "dot",
+     "page": 1,
+     "def": "The house word for a vertex as it is drawn on the page. Where a dot sits means nothing."
+    },
+    {
+     "term": "line",
+     "page": 1,
+     "def": "The house word for an edge as it is drawn on the page. Its length, its bends and its crossings mean nothing."
+    },
+    {
+     "term": "neighbour",
+     "page": 1,
+     "def": "A vertex joined to a given vertex by an edge."
+    },
+    {
+     "term": "set",
+     "page": 1,
+     "def": "A collection with a test for membership, written in braces, such as {A, B, C}. The order inside does not matter, and nothing is in it twice."
+    },
+    {
+     "term": "unordered pair",
+     "page": 1,
+     "def": "A set of two things, such as {A, B}. It has no order, so {A, B} = {B, A}."
+    },
+    {
+     "term": "edge list",
+     "page": 1,
+     "def": "The set of all the edges of a graph, each written as an unordered pair."
+    },
+    {
+     "term": "degree",
+     "page": 1,
+     "def": "The number of edges at a vertex, which is also the number of its neighbours. A vertex with no edges has degree 0."
+    },
+    {
+     "term": "simple graph",
+     "page": 1,
+     "def": "A graph in which no edge joins a vertex to itself and no pair of vertices is joined twice."
+    },
+    {
+     "term": "complete graph",
+     "page": 1,
+     "def": "A graph in which every pair of vertices is joined. On <i>n</i> vertices it has <i>n</i>(<i>n</i> − 1)/2 edges."
+    },
+    {
+     "term": "isomorphism",
+     "page": 1,
+     "def": "A renaming of the vertices of one graph that turns it into another, edge for edge. Two graphs with an isomorphism between them are isomorphic: they have the same shape."
     }
    ]
   },
