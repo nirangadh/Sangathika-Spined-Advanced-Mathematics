@@ -236,6 +236,11 @@ def check_contract(L, pgd, path, strip=None):
     name = f"fruit {pgd['slug']}" if fruit else f"page {pgd['number']}"
     for f in ("seo_title", "description", "idea", "teaches", "demos", "levels", "card", "published") + (("prerequisites",) if fruit else ()):
         if f not in pgd: fails.append(f"leaves.json {name} lacks {f}")
+    if fruit:  # every lesson a fruit names, in its own leaf or in another, must exist
+        for slug, nums in [(L["slug"], pgd.get("prerequisites", []))] + list(pgd.get("cross_prerequisites", {}).items()):
+            have = {q["number"] for q in build.LEAVES.get(slug, {}).get("pages", [])}
+            for n in nums:
+                if n not in have: fails.append(f"leaves.json {name} names lesson {n} of {slug}, which does not exist")
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", t, flags=re.S)
     if not h1 or pgd["standard_term"].lower() not in re.sub(r"<[^>]+>", "", h1.group(1)).lower():
         fails.append(f"h1 does not contain the standard term '{pgd['standard_term']}': {where}")

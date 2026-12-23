@@ -12,7 +12,7 @@ and, when Playwright is installed, the social cards, the touch icon and favicon.
 Build-time tools only (never loaded by a page): segno for the QR code, Playwright
 with Chromium for rasterising cards. See NOTICES.md.
 """
-import datetime, hashlib, html, json, pathlib, re, subprocess, sys
+import datetime, hashlib, html, json, pathlib, re, subprocess, sys, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -70,7 +70,21 @@ def is_indexed(leaf):
     return leaf["status"] in HATCHED
 
 def term_slug(term):
-    return re.sub(r"[^a-z0-9]+", "-", term.lower()).strip("-")
+    """The glossary anchor of a term: accented letters folded to plain ones first (Bézout to bezout)."""
+    plain = "".join(c for c in unicodedata.normalize("NFKD", term) if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
+
+def fruit_needs(L, f):
+    """Every lesson a fruit names: its own leaf's (prerequisites), then other leaves' (cross_prerequisites,
+    a map from leaf slug to lesson numbers), as (leaf, lesson) pairs. Stops the build on a lesson that does not exist."""
+    out = []
+    for slug, nums in [(L["slug"], f.get("prerequisites", []))] + list(f.get("cross_prerequisites", {}).items()):
+        by_num = {q["number"]: q for q in LEAVES.get(slug, {}).get("pages", [])}
+        for n in nums:
+            if n not in by_num:
+                sys.exit(f"fruit {f.get('slug', f['title'])} names lesson {n} of {slug}, which does not exist")
+            out.append((LEAVES[slug], by_num[n]))
+    return out
 
 # ----------------------------------------------------------------- page records
 
@@ -171,14 +185,13 @@ def lesson_record(L, p):
 
 def fruit_record(L, f):
     """A built fruit: an application at /<leaf>/applications/<slug>/, with the head of a lesson but no
-    position in the leaf, naming every lesson it needs (prerequisites) in competencyRequired."""
+    position in the leaf, naming every lesson it needs, in its own leaf and in others, in competencyRequired."""
     leaf_url = f"{ORIGIN}/{L['slug']}/"
     url = f"{leaf_url}applications/{f['slug']}/"
     path = ROOT / L["slug"] / "applications" / f["slug"] / "index.html"
     card = f"{L['slug']}-{f['slug']}"
-    by_num = {q["number"]: q for q in L.get("pages", [])}
     teaches = [{"@type": "DefinedTerm", "name": t, "url": f"{leaf_url}#term-{term_slug(t)}"} for t in f.get("teaches", [])]
-    needs = [{"@type": "DefinedTerm", "name": by_num[n]["standard_term"]} for n in f.get("prerequisites", []) if n in by_num]
+    needs = [{"@type": "DefinedTerm", "name": q["standard_term"]} for _, q in fruit_needs(L, f)]
     lr = {"@type": "LearningResource", "name": lesson_name(f), "description": f["description"], "url": url,
           "inLanguage": SITE["language"], "learningResourceType": "interactive lesson",
           "educationalLevel": "first-year undergraduate", "teaches": teaches,
@@ -432,8 +445,11 @@ def glossary(leaf):
     def where(t):
         """The lesson that introduces a term, or "fruit" for a term that a fruit teaches (its "fruit" field)."""
         return "fruit" if t.get("fruit") else f'lesson {t["page"]:02d}'
+    def kept(t):
+        """Anchors a term had before, kept working on the same entry (its "old_anchors" field)."""
+        return "".join(f'<span id="term-{a}"></span>' for a in t.get("old_anchors", []))
     return '<dl class="glossary">' + "".join(
-        f'<dt id="term-{term_slug(t["term"])}">{esc(t["term"])} <span class="small mono">{where(t)}</span></dt><dd>{t["def"]}</dd>'
+        f'<dt id="term-{term_slug(t["term"])}">{kept(t)}{esc(t["term"])} <span class="small mono">{where(t)}</span></dt><dd>{t["def"]}</dd>'
         for t in terms) + "</dl>"
 
 def use_in_course(leaf):
@@ -683,6 +699,9 @@ def cards(recs):
 # ----------------------------------------------------------------- main
 
 def main():
+    for L in LEAVES.values():  # stop on a fruit that names a missing lesson, before any file is written
+        for f in L.get("fruit", []):
+            fruit_needs(L, f)
     inline_tree_and_qr()
     for slug in DATA["order"]:
         d = ROOT / slug
