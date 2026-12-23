@@ -214,7 +214,7 @@ class Layers(html.parser.HTMLParser):
                 if self.stack[i][0] == tag:
                     del self.stack[i:]; break
 
-LIBRARY = ("vec", "add", "sub", "scale", "len", "bearing", "combine", "zeroRecipe", "independent", "isBasis", "coords", "dot", "angle", "matrix", "apply", "row", "column", "transpose", "det", "eigen", "inverse", "compose", "lift", "drop", "affine", "slide", "apply3", "compose3", "mod", "congruent", "toNumbers", "toLetters", "caesar", "timesMap", "gcd", "egcd", "modInverse", "inverseMod", "hill", "solve", "rank", "nullSpace", "diagonalise", "matrixPower")
+LIBRARY = ("vec", "add", "sub", "scale", "len", "bearing", "combine", "zeroRecipe", "independent", "isBasis", "coords", "dot", "angle", "matrix", "apply", "row", "column", "transpose", "det", "eigen", "inverse", "compose", "lift", "drop", "affine", "slide", "apply3", "compose3", "mod", "congruent", "toNumbers", "toLetters", "caesar", "timesMap", "gcd", "egcd", "modInverse", "inverseMod", "hill", "solve", "rank", "nullSpace", "diagonalise", "matrixPower", "adjacent", "neighbours")
 
 def library_defined(path, t):
     """Every function defined by the sam.js files a page loads (a fruit may load two leaves' libraries)."""

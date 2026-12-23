@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="graphs">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Vertices and edges: what a graph is, visually | Sangathika</title>
+<meta name="description" content="A graph is a set of vertices and edges, where each edge joins two vertices. Drag the dots, predict which drawings match, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/graphs/vertices-and-edges/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Vertices and edges: what a graph is, visually">
+<meta property="og:description" content="A graph is a set of vertices and edges, where each edge joins two vertices. Drag the dots, predict which drawings match, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/graphs/vertices-and-edges/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/graphs-vertices-and-edges.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Dots and lines: vertices and edges lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Dots and lines: vertices and edges","description":"A graph is a set of vertices and edges, where each edge joins two vertices. Drag the dots, predict which drawings match, then see why.","url":"https://www.sangathika.com/graphs/vertices-and-edges/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"graph","url":"https://www.sangathika.com/graphs/#term-graph"},{"@type":"DefinedTerm","name":"vertex","url":"https://www.sangathika.com/graphs/#term-vertex"},{"@type":"DefinedTerm","name":"edge","url":"https://www.sangathika.com/graphs/#term-edge"},{"@type":"DefinedTerm","name":"neighbour","url":"https://www.sangathika.com/graphs/#term-neighbour"},{"@type":"DefinedTerm","name":"degree","url":"https://www.sangathika.com/graphs/#term-degree"}],"isPartOf":{"@type":"Course","name":"Graphs","url":"https://www.sangathika.com/graphs/"},"position":1,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://www.sangathika.com/assets/cards/graphs-vertices-and-edges.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Graphs","item":"https://www.sangathika.com/graphs/"},{"@type":"ListItem","position":3,"name":"Dots and lines: vertices and edges","item":"https://www.sangathika.com/graphs/vertices-and-edges/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plate 1.1: the three drawings side by side on a wide screen, two to a row on a phone */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem}
+.trio figure{margin:0;display:flex;flex-direction:column;gap:.3rem;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:.4rem}
+.trio figcaption{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);text-align:center}
+/* the dots of every graph plate: a focus ring for the keyboard */
+.gsvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.gsvg .gv{cursor:grab;outline:none}
+.gsvg .gv .ring{opacity:0}
+.gsvg .gv:focus-visible .ring{opacity:1}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Graphs</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Graphs · lesson 1</p>
+    <h1>Dots and lines: vertices and edges</h1>
+    <p class="idea">A graph is a set of <strong>vertices and edges</strong>, where each edge joins two vertices and nothing else matters.</p>
+    <p class="lede">When are two drawings the same graph? The plate shows three drawings, each with five dots named A to E and some lines between them. Drawing 1 looks like a house. Drag the dots of any drawing, then predict which other drawing shows the same graph as the house.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Drawing 1 is the house. Which other drawing shows the same graph?</p><div class="opts"><button class="opt" type="button" data-correct>Drawing 2</button><button class="opt" type="button">Drawing 3: it looks like the house</button><button class="opt" type="button">Both</button><button class="opt" type="button">Neither: they all look different</button></div><p class="fb" hidden aria-live="polite">Drawing 2. A graph keeps only which dots are joined. Drawing 2 joins the same six pairs as the house: A and B, B and C, C and D, D and A, A and E, B and E. Its dots were dragged into a tangle, so the drawing changed, but the pairs did not. Drawing 3 looks like a house, but its roof joins E to C, not to B. In the plate, the lines that the house also has are now green, and a line the house lacks is dashed crimson.</p></div>
+    </div>
+    <p class="prereq">Before you start: nothing but counting. This is the first lesson of the leaf. The two words it needs from sets, a set and a pair, are taught where they are first used.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1-1">
+    <p class="plate-title"><b>Plate 1.1</b> · Same graph?</p>
+    <div class="trio" id="hookTrio">
+      <figure><figcaption>Drawing 1: the house</figcaption>
+        <svg class="gsvg drag" id="sg1" viewBox="0 0 200 200" role="group" aria-labelledby="sg1Title" style="aspect-ratio:1/1"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="sg1Title">Drawing 1: five dots A to E drawn as a house. A, B, C and D are the corners of a square, and E is the top of a roof joined to A and B.</title></svg>
+      </figure>
+      <figure><figcaption>Drawing 2</figcaption>
+        <svg class="gsvg drag" id="sg2" viewBox="0 0 200 200" role="group" aria-labelledby="sg2Title" style="aspect-ratio:1/1"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="sg2Title">Drawing 2: the same five dots scattered, with six lines that cross each other in three places.</title></svg>
+      </figure>
+      <figure><figcaption>Drawing 3</figcaption>
+        <svg class="gsvg drag" id="sg3" viewBox="0 0 200 200" role="group" aria-labelledby="sg3Title" style="aspect-ratio:1/1"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="sg3Title">Drawing 3: a house shape with a lopsided roof. E is joined to A and to C, the lower right corner.</title></svg>
+      </figure>
+    </div>
+    <div class="row" role="group" aria-label="Plate controls">
+      <button class="tog" type="button" id="trioReset">Put the dots back</button>
+    </div>
+    <dl class="ro">
+      <dt>Neighbours</dt><dd id="trioNb"></dd>
+      <dt>Drawing 2</dt><dd id="trio2"></dd>
+      <dt>Drawing 3</dt><dd id="trio3"></dd>
+    </dl>
+    <p class="status" id="trioStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1.1: drag any dot to move it, or tap a dot to choose it: it turns crimson in all three drawings, and its neighbours in each drawing are ringed in grey-blue. After the prediction, the lines that the house also has turn green. Keyboard: Tab to a dot, the arrow keys move it, and Enter chooses it.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built current"><a href="../vertices-and-edges/" title="Lesson 1: Dots and lines" aria-label="Lesson 1: Dots and lines" aria-current="page">01</a></li><li><span title="Lesson 2: One-way streets" aria-label="Lesson 2: One-way streets">02</span></li><li><span title="Lesson 3: Getting there" aria-label="Lesson 3: Getting there">03</span></li><li><span title="Lesson 4: The graph as a table" aria-label="Lesson 4: The graph as a table">04</span></li><li><span title="Lesson 5: Counting walks" aria-label="Lesson 5: Counting walks">05</span></li><li><span title="Lesson 6: Shaking hands" aria-label="Lesson 6: Shaking hands">06</span></li><li><span title="Lesson 7: Euler&#x27;s bridges" aria-label="Lesson 7: Euler&#x27;s bridges">07</span></li><li><span title="Lesson 8: Trees" aria-label="Lesson 8: Trees">08</span></li><li><span title="Lesson 9: Searching in rings" aria-label="Lesson 9: Searching in rings">09</span></li><li><span title="Lesson 10: Shortest roads" aria-label="Lesson 10: Shortest roads">10</span></li><li><span title="Lesson 11: Colours apart" aria-label="Lesson 11: Colours apart">11</span></li><li><span title="Lesson 12: No crossings" aria-label="Lesson 12: No crossings">12</span></li><li><span title="Lesson 13: Two sides" aria-label="Lesson 13: Two sides">13</span></li><li><span title="Lesson 14: Wandering" aria-label="Lesson 14: Wandering">14</span></li></ol>
+<!-- /sam:midrib -->
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Only the pairs matter</a></li>
+    <li><a href="#l2"><span>2</span>A set of vertices, a set of edges</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: friends, roads, molecules</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: counting edges, same shape</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: untangling</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">What a graph keeps: vertices, edges and nothing else</h2>
+  </div>
+  <div class="prose">
+    <p>Each drawing in Plate 1.1 has five dots, and each line joins two of them. In graph language the dots are <a href="../#term-vertex">vertices</a> (one vertex) and the lines are <a href="../#term-edge">edges</a>. A <a href="../#term-graph">graph</a> is its vertices and edges together, which is why this lesson is called vertices and edges. Some books say nodes and links for the same two things. This leaf also says <a href="../#term-dot">dot</a> and <a href="../#term-line">line</a> for a vertex and an edge as they are drawn on the page.</p>
+    <p><strong>Only the pairs matter.</strong> A graph records which pairs of vertices are joined, and nothing else. Where a dot sits, how long a line is and whether it bends are facts about the drawing, not about the graph. Drag a dot and the drawing changes; the graph does not. That is why drawing 2, a tangle, is still the house: it joins the same six pairs.</p>
+    <p>Two vertices joined by an edge are <a href="../#term-neighbour">neighbours</a>. In the house, E has two neighbours, A and B. Tap E in Plate 1.1. In drawings 1 and 2 its neighbours are A and B, but in drawing 3 they are A and C. One different pair is enough to make a different graph.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: as drawing 2 first appears, its lines cross in three places. Do the crossings add any vertices to the graph?</summary>
+    <p>No. The vertices are the five named dots, A to E, and nothing else. Where two lines cross, nothing joins them: the edge from C to D still joins only C and D. Drag the dots of drawing 2 apart until no lines cross. The crossings go, and the six pairs stay the same.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A metro map, and a graph</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A city</p>
+        <h3>The metro map</h3>
+        <p>A metro map does not show the true distances between stations, or the true bends of the tracks. It keeps which stations are next to each other, and that is enough to plan a trip.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A graph</p>
+        <h3>The house</h3>
+        <p>A graph keeps which vertices are joined, and throws away where they sit. Drawings 1 and 2 of Plate 1.1 look nothing alike, and they are one graph.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both throw away distance. The comparison breaks in one place. A metro map still keeps the order of the stations along each line, and a rough sense of north and south: a station drawn to the east of another is to the east of it. A graph keeps nothing but the pairs. It has no east and no west, and no line to ride along. Turn drawing 1 upside down, or drag it into drawing 2: it is the same graph.</p>
+      <p><strong>A crossing is not a vertex.</strong> Where two lines cross in a drawing, there is no dot. The vertices are named first, and an edge joins exactly the two vertices it names. A crossing is an accident of the drawing, like two roads where one passes over the other on a bridge, with no way from one road to the other.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>You drag dot C of the house far to the left, past D. What has changed?</p><div class="opts"><button class="opt" type="button">The graph: C now sits next to new neighbours</button><button class="opt" type="button" data-correct>Only the drawing: the pairs are the same</button><button class="opt" type="button">Both: a dot that moves is a new vertex</button></div><p class="fb" hidden aria-live="polite">The edges at C are still {B, C} and {C, D}, so C still has the neighbours B and D, however far it moves. A graph keeps only which pairs are joined. Sitting near a dot does not make it a neighbour, and C is still the same vertex wherever it is drawn.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>In a drawing, the line from A to C crosses the line from B to D. How many vertices does the crossing add?</p><div class="opts"><button class="opt" type="button">One, at the point where they cross</button><button class="opt" type="button" data-correct>None</button><button class="opt" type="button">Two, one on each line</button></div><p class="fb" hidden aria-live="polite">The vertices are the dots that are named, here A, B, C and D. The edge from A to C joins only A and C, wherever it runs on the page. A crossing is a fact about the drawing: drag one dot and it may go away, while the graph stays the same.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">A graph as a set of vertices and a set of edges</h2>
+  </div>
+  <div class="prose">
+    <p>A <a href="../#term-set">set</a> is a collection with a test for membership: a thing is in it or it is not, and it is never in it twice. A set is written in braces, and the order inside does not matter. The vertices of the house are the set</p>
+  </div>
+  <div class="eq big" aria-label="V equals the set A, B, C, D, E.">
+    <span style="white-space:nowrap"><span class="m">V</span> = {A, B, C, D, E}.</span>
+  </div>
+  <div class="prose">
+    <p>An edge joins two vertices and has no direction, so it is written as a set of two: {A, B}. This is an <a href="../#term-unordered-pair">unordered pair</a>, and {A, B} = {B, A}: one edge, written either way round. The <a href="../#term-edge-list">edge list</a> of the house is the set of its six edges:</p>
+  </div>
+  <div class="eq" aria-label="The edges of the house: the pairs A B, B C, C D, D A, A E and B E.">
+    <span style="white-space:nowrap">{A, B}, {B, C}, {C, D},</span> <span style="white-space:nowrap">{D, A}, {A, E}, {B, E}.</span>
+  </div>
+  <div class="prose">
+    <p>So a graph is a set of vertices and a set of edges, where each edge is a pair of those vertices. That is the whole definition. A drawing is one way to show a graph, and the two sets are another.</p>
+    <p><strong>Degree.</strong> The <a href="../#term-degree">degree</a> of a vertex is the number of edges at it, which is also the number of its neighbours. In the house, A and B have degree 3, and C, D and E have degree 2. A vertex may have degree 0: it is still in the graph, with no edge at all.</p>
+    <p><strong>Simple graphs.</strong> In this leaf a graph is a <a href="../#term-simple-graph">simple graph</a> unless a lesson says otherwise: no edge joins a vertex to itself, and no pair is joined twice.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 1.2, press The house, then join C and E. Which degrees change, and how many edges are there now?</summary>
+    <p>C and E each go from degree 2 to degree 3, and the graph has 7 edges. A new edge adds 1 to the degree of each of its two ends, and changes no other vertex.</p>
+  </details>
+  <div class="plate" id="plate-1-2">
+    <p class="plate-title"><b>Plate 1.2</b> · Build a graph</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="gsvg drag" id="buildSvg" viewBox="0 0 300 240" role="group" aria-labelledby="buildTitle" style="aspect-ratio:5/4"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="buildTitle">Five dots named A to E, placed like the corners of a house. Lines join the pairs that are in the edge list. The chosen dot is crimson and its neighbours are ringed in grey-blue.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>Tap one dot, then another, to join them with an edge. Tap the same two again to part them. You may also drag a dot: the edge list does not change.</p>
+        <p class="small">Keyboard: Tab to a dot and press Enter to choose it, then Tab to a second dot and press Enter. The arrow keys move a dot.</p>
+        <div class="row" role="group" aria-label="Start from">
+          <button class="tog" type="button" data-g="none" aria-pressed="false">No edges</button>
+          <button class="tog" type="button" data-g="house" aria-pressed="true">The house</button>
+          <button class="tog" type="button" data-g="look" aria-pressed="false">Drawing 3</button>
+          <button class="tog" type="button" data-g="all" aria-pressed="false">Every pair</button>
+        </div>
+        <dl class="ro">
+          <dt>Edge list</dt><dd id="buildList"></dd>
+          <dt>Edges</dt><dd id="buildCount"></dd>
+          <dt>Degrees</dt><dd id="buildDeg"></dd>
+          <dt>Chosen dot</dt><dd id="buildNb"></dd>
+        </dl>
+        <p class="status" id="buildStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, stores a graph as its two sets, written as lists, and begins with two functions. <code>adjacent</code> says whether an edge joins two vertices, in either order. <code>neighbours</code> lists the vertices joined to one vertex, and its length is the degree. Plate 1.2 calls both.</p>
+<pre><code>var G = { vertices: ["A", "B", "C", "D", "E"],
+          edges: [["A", "B"], ["B", "C"], ["C", "D"],
+                  ["D", "A"], ["A", "E"], ["B", "E"]],
+          directed: false };        // the house
+neighbours(G, "A")          // ["B", "D", "E"]
+neighbours(G, "A").length   // 3: the degree of A
+adjacent(G, "A", "C")       // false: no edge {A, C}
+adjacent(G, "E", "B")       // true: {E, B} is the edge {B, E}</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The edge list of a graph holds the edge {P, Q}. Which sentence is right?</p><div class="opts"><button class="opt" type="button">P is joined to Q, but Q is not joined to P</button><button class="opt" type="button" data-correct>{P, Q} and {Q, P} are the same edge, so P and Q are neighbours of each other</button><button class="opt" type="button">The list must also hold {Q, P} before Q is joined to P</button></div><p class="fb" hidden aria-live="polite">An edge is an unordered pair: a set of two vertices, and the order inside a set does not matter. So {P, Q} = {Q, P}, the one edge joins both ways, and listing it twice would add nothing. An edge that goes one way only is an arrow, which lesson 2 introduces.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A graph has the vertices {A, B, C, D} and the edges {A, B} and {B, C}. What is the degree of D?</p><div class="opts"><button class="opt" type="button">This is not a graph, because D has no edge</button><button class="opt" type="button" data-correct>0: D is a vertex with no edges</button><button class="opt" type="button">1: every vertex has at least one edge</button></div><p class="fb" hidden aria-live="polite">A graph is a set of vertices and a set of edges, and nothing says every vertex must have an edge. D is in the set of vertices, no edge contains it, so its degree is 0. Drawn, it is a dot on its own. A has degree 1, B degree 2 and C degree 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: what friendships, roads, molecules and computer networks keep when they become graphs; how many edges can fit, and why the same degrees do not make the same graph; and untangling a drawing until no lines cross. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Graphs in the world: friends, roads, molecules and networks</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See what four real networks keep as a graph, and what each throws away, distance first.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Many things become graphs once you decide what the vertices and the edges are. Each time, the graph keeps who is joined to whom and throws the rest away. Distance goes first.</p>
+    <p><strong>Roads between towns.</strong> The towns are vertices, and a road between two towns is an edge. The graph keeps which towns have a road between them. It throws away the road's length, its bends and its speed limit: a 2 km road and a 200 km road are each just one edge. Lesson 10 of this leaf puts the lengths back, as numbers written on the edges.</p>
+    <p><strong>Friendships.</strong> People are vertices, and each friendship is an edge. The graph keeps who knows whom. It throws away how close two friends are and how long they have known each other. A friendship has no direction: if Asha is Ben's friend, Ben is Asha's. Following someone online is different, and lesson 2 draws it as an arrow.</p>
+    <p><strong>Bonds in a molecule.</strong> Atoms are vertices, and chemical bonds are edges. A water molecule is the graph with an oxygen O and two hydrogens H<sub>1</sub> and H<sub>2</sub>, and the edges {O, H<sub>1</sub>} and {O, H<sub>2</sub>}. Oxygen has degree 2 and each hydrogen degree 1. The graph throws away the angle between the two bonds and the size of each atom.</p>
+    <p><strong>A computer network.</strong> Computers, printers and routers are vertices, and a cable between two of them is an edge. The graph keeps which machines are wired together. It throws away how long each cable is and how fast it carries data.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: on a road map, the road from P to Q is 2 km long and the road from Q to R is 40 km long. In the graph of these roads, which edge is longer?</summary>
+    <p>Neither. An edge has no length: it says only that a road joins two towns. The graph has the vertices P, Q and R and the edges {P, Q} and {Q, R}, and the two edges are alike.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A drawing of a small office network shows the cable from server S to laptop L three times as long as the cable from S to printer P. What does the graph say?</p><div class="opts"><button class="opt" type="button">S is linked more strongly to L than to P</button><button class="opt" type="button" data-correct>S is joined to L and to P, and nothing more</button><button class="opt" type="button">L is three steps away from S</button></div><p class="fb" hidden aria-live="polite">The graph holds the edges {S, L} and {S, P}, and an edge has no length or strength. A longer line in the drawing is a fact about the drawing. L is one step from S, along one edge, however long the line is drawn.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">How many edges fit, and when two graphs have the same shape</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Count the most edges five vertices can hold, and see why the same degrees do not make the same graph.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The most edges.</strong> How many edges can five vertices hold? Each vertex can be joined to each of the other 4, and 5 × 4 = 20 counts the ends of the edges. Each edge has two ends, so it was counted twice: 20 ÷ 2 = 10 edges. A graph in which every pair of vertices is joined is a <a href="../#term-complete-graph">complete graph</a>, and the complete graph on 5 vertices has 10 edges. The same count on <span class="m">n</span> vertices gives <span class="m">n</span>(<span class="m">n</span> − 1)/2. Press Every pair in <a href="#plate-1-2">Plate 1.2</a> to see all 10.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The look-alike.</strong> Drawing 3 of Plate 1.1 joins E to A and C instead of A and B. This leaf calls it the look-alike. Its degrees are A 3, C 3, and B, D and E 2. Sorted, that is 3, 3, 2, 2, 2: the same degree list as the house.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Yet it is not the house.</strong> The house has a triangle: A, B and E, three vertices each joined to the other two. The look-alike has none. Check every set of three of its vertices: in each, at least one pair is not joined. Renaming the vertices keeps every edge, so it keeps every triangle, and a graph with one triangle can never be renamed into a graph with none.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The same shape.</strong> Two graphs that some renaming of the vertices turns into each other have the same shape. They are called isomorphic, and the renaming is an <a href="../#term-isomorphism">isomorphism</a>. Drawings 1 and 2 show the very same graph, with the same names. The house and the look-alike are not even isomorphic.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: is the look-alike the house with its vertices renamed? Look for a renaming before you open this.</summary>
+    <p>No renaming works. The house has a triangle and the look-alike has none, and a renaming would carry the triangle across. Same degree list, different shapes.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Two graphs on five vertices both have the degree list 3, 3, 2, 2, 2. Must they have the same shape?</p><div class="opts"><button class="opt" type="button">Yes: the same degrees give the same graph</button><button class="opt" type="button">Yes, because both have 6 edges</button><button class="opt" type="button" data-correct>No: the house and the look-alike share that list, and only the house has a triangle</button></div><p class="fb" hidden aria-live="polite">Both graphs do have 6 edges, since the degrees add up to 12 and each edge adds 2. But the degree list does not say which vertices are joined to which. The house and the look-alike share the list 3, 3, 2, 2, 2, and no renaming turns one into the other, because a renaming keeps triangles and only the house has one.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Untangling a drawing: can every graph be drawn with no crossings?</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Drag the dots until no lines cross, and meet a graph that never untangles.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>One graph can be drawn in endless ways, and some drawings are easier to read than others. A drawing in which no lines cross is the easiest. In Plate 1.3, start with the tangled house and drag its dots until no lines cross. Drawing 1 of Plate 1.1 shows that it can be done.</p>
+    <p>Four dots with every pair joined, the complete graph on 4 vertices, first appears as a square with both of its diagonals, and the diagonals cross once. Drag one dot into the middle of the triangle made by the other three, and the crossing is gone.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: can the complete graph on 5 vertices, with all 10 of its edges, be drawn with no crossing?</summary>
+    <p>No. Try it in Plate 1.3: you can bring the crossings down from 5 to 1, but never to 0. Every drawing of it on a flat page has at least one crossing. Lesson 12 of this leaf, planar graphs, shows why, with a formula that counts the regions of a drawing.</p>
+  </details>
+  <div class="plate" id="plate-1-3">
+    <p class="plate-title"><b>Plate 1.3</b> · Untangle</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="gsvg drag" id="untSvg" viewBox="0 0 300 260" role="group" aria-labelledby="untTitle" style="aspect-ratio:30/26"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="untTitle">A graph drawn with straight lines. Every point where two lines cross is ringed in crimson. When no lines cross, the lines turn green.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>Choose a graph, then drag its dots until no lines cross. Each crossing is ringed in crimson.</p>
+        <p class="small">Keyboard: Tab to a dot and move it with the arrow keys.</p>
+        <div class="row" role="group" aria-label="Choose a graph">
+          <button class="tog" type="button" data-u="house" aria-pressed="true">The house, tangled</button>
+          <button class="tog" type="button" data-u="k4" aria-pressed="false">Four dots, every pair</button>
+          <button class="tog" type="button" data-u="k5" aria-pressed="false">Five dots, every pair</button>
+        </div>
+        <dl class="ro">
+          <dt>Edges</dt><dd id="untE"></dd>
+          <dt>Crossings</dt><dd id="untX"></dd>
+        </dl>
+        <p class="status" id="untStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A graph is a set of vertices and a set of edges, where each edge is an unordered pair of vertices. Only the pairs matter: a drawing may move its dots, bend its lines or cross them, and the graph stays the same. The degree of a vertex counts its edges, and the same degrees do not make the same graph.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1-1" data-level="seed" data-mode="number" data-answer="28">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The round robin</h3></div>
+  <p class="needs">Needs: this lesson (vertices and edges), and Layer 4 (the most edges).</p>
+  <p>Eight players enter a table tennis round robin: every player plays every other player exactly once. How many games are played?</p>
+  <form class="commit"><label><span>The number of games</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Draw the players as dots. What is a game, in graph language?</p></details><details class="hint"><summary>Hint 2</summary><p>A game joins two players, so it is an edge. Every pair plays once, so the graph is complete.</p></details><details class="hint"><summary>Hint 3</summary><p>Each player plays 7 games. Count 8 × 7 ends of edges, and remember that each game has two players.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Make each player a vertex and each game an edge. Every pair of players meets once, so the graph is the complete graph on 8 vertices. Each player plays 7 games, which counts 8 × 7 = 56 ends of edges, and each game has two ends, so there are 56 ÷ 2 = <strong>28 games</strong>. This is <span class="m">n</span>(<span class="m">n</span> − 1)/2 with <span class="m">n</span> = 8.</p><p>The step that matters is the first one: seeing a tournament as a graph. Once games are edges, the count is the count of Layer 4.</p></details>
+</article>
+<article class="challenge" id="challenge-1-2" data-level="branch" data-mode="number" data-answer="8">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Every graph on three dots</h3></div>
+  <p class="needs">Needs: this lesson (a graph as a set of vertices and a set of edges), and Layer 4 (the most edges).</p>
+  <p>Three vertices are named A, B and C. How many different graphs have exactly these three vertices? Two graphs are different when some pair is joined in one and not in the other. The graph with no edges counts, and so does the one with every edge.</p>
+  <form class="commit"><label><span>The number of graphs</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A graph on A, B and C is fixed once you know its set of edges. Which edges could it have?</p></details><details class="hint"><summary>Hint 2</summary><p>There are three possible edges: {A, B}, {A, C} and {B, C}. Each is either in the graph or not.</p></details><details class="hint"><summary>Hint 3</summary><p>Two choices for {A, B}, and for each of them two choices for {A, C}, and so on.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Three vertices make 3 pairs, and each pair is either an edge or not. That is 2 × 2 × 2 = 2<sup>3</sup> = <strong>8 graphs</strong>: one with no edges, three with one edge, three with two edges, and one with all three.</p><p>The same reasoning on four vertices gives 6 pairs and 2<sup>6</sup> = 64 graphs, and on five vertices 10 pairs and 2<sup>10</sup> = 1,024. The reframe is to stop drawing graphs and start choosing edges: a graph on named vertices is one choice, in or out, for each pair. Many of the 8 have the same shape: the three graphs with one edge differ only in the names. Counting shapes instead of named graphs is the Canopy below.</p></details>
+</article>
+<article class="challenge" id="challenge-1-3" data-level="canopy" data-mode="number" data-answer="11">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Shapes on four dots</h3></div>
+  <p class="needs">Needs: this lesson, Layer 4 (the same shape, isomorphism), the Branch above, and invention: the Counting leaf, still to be written, asks when two arrangements count as different.</p>
+  <p>Four dots, and any set of edges between them. Count the graphs up to renaming: two graphs count as one when some renaming of the dots turns one into the other. How many different shapes are there? The graph with no edges counts.</p>
+  <form class="commit"><label><span>The number of shapes</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Sort the shapes by their number of edges, from 0 up to 6, and count each pile on its own.</p></details><details class="hint"><summary>Hint 2</summary><p>With 2 edges, the two edges either share a dot or they do not: 2 shapes. With 3 edges, look for a triangle, a line of four dots, and one dot joined to the other three.</p></details><details class="hint"><summary>Hint 3</summary><p>A graph with <span class="m">k</span> edges and the graph of the missing edges, with 6 − <span class="m">k</span>, come in pairs, so the piles for 4, 5 and 6 edges match the piles for 2, 1 and 0.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>By number of edges: 0 edges, 1 shape. 1 edge, 1 shape. 2 edges, 2 shapes: the edges share a dot, or they do not. 3 edges, 3 shapes: a triangle and a lone dot, a line through all four dots, and one dot joined to the other three. 4 edges, 2 shapes: a cycle of four dots, and a triangle with one more edge hanging from it. 5 edges, 1 shape: every pair but one. 6 edges, 1 shape: the complete graph on 4 vertices. In all, 1 + 1 + 2 + 3 + 2 + 1 + 1 = <strong>11 shapes</strong>.</p><p>The count was confirmed by checking all 64 graphs on four named dots, which fall into exactly 11 groups of the same shape. Two things make this hard. You must decide what counts as different, which is the Counting leaf's question, and you must be sure that two shapes in the same pile really differ: a triangle and a lone dot is not a line of four dots, because one has a triangle and the other does not, the test of Layer 4.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 2, one-way streets</b></p>
+  <p>This lesson built a graph from vertices and edges, where an edge is a pair with no direction, and counted the edges at each vertex as its degree. Lesson 2 of this leaf, one-way streets: directed graphs, turns every edge into an arrow, with a start and an end. Lessons 3 and 4 then ask which dots can reach which, and write a whole graph as a table of numbers, where this leaf meets Linear Algebra.</p>
+  <p class="exit">On a one-way street, can the edge {A, B} say which way you may drive?</p>
+  <p>Lesson 2, directed graphs, is the next to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page opens the Graphs leaf with its one object, a graph, and its one rule: only the pairs matter. Everything later in the leaf asks which dots reach which, and a learner who still reads the drawing as the graph will misread every later question. The house comes first because it is small enough to hold in the head and has one feature, the triangle of its roof, that its look-alike lacks. As the leaf's first lesson it has no warm-up and no on-ramp. The words it needs from Logic and sets, which is not yet written, are taught where they are used: a set as a collection with a test for membership, and an unordered pair.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1.1 lets the learner drag dots and tap them before the words vertex and edge appear. The matching lines light only after the prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which drawing is the house. Layer 1 asks whether the crossings of drawing 2 add vertices; Layer 2 asks which degrees change when C and E are joined (Plate 1.2); Layer 3 asks which road's edge is longer; Layer 4 asks whether the look-alike is the house renamed; Layer 5 asks whether the complete graph on 5 vertices untangles (Plate 1.3).</li>
+      <li><strong>Misconception first.</strong> "The drawing is the graph" is cleared in Layer 1, before the definition, by a pair: a metro map against the graph. Both throw away distance; the pair breaks because a metro map keeps the order of stations along a line and rough compass directions, while a graph keeps only the pairs. "A crossing is a vertex" is cleared in the same layer.</li>
+      <li><strong>Principle.</strong> Only the pairs matter; vertex, edge and neighbour, with nodes and links as the other names; dot and line as the leaf's house words for a vertex and an edge as drawn.</li>
+      <li><strong>Statement.</strong> A set in braces; an edge as an unordered pair, {A, B} = {B, A}; the edge list; a graph as a set of vertices and a set of edges; degree, named here because lesson 2 splits it into in-degree and out-degree; simple graphs. The edge set is not given a letter, because the house has a vertex E. sam.js begins with <code>adjacent</code> and <code>neighbours</code>.</li>
+      <li><strong>Application.</strong> Roads, friendships, a water molecule and a computer network, each with what it throws away. Lesson 10 restores lengths as weights; lesson 2 makes following someone an arrow.</li>
+      <li><strong>Specifics.</strong> The most edges on 5 vertices, 10, by counting ends; the complete graph; the look-alike, which shares the house's degree list 3, 3, 2, 2, 2 but has no triangle; isomorphism named once. The look-alike is the complete bipartite graph K<sub>2,3</sub>, which lesson 13 names.</li>
+      <li><strong>Exploration.</strong> Untangling: the house and the complete graph on 4 vertices can be drawn with no crossing; the complete graph on 5 vertices cannot. That it cannot is a standard result, one half of Kuratowski's theorem (1930), and it follows from Euler's formula, which lesson 12 proves; its crossing number is 1, which the plate lets the learner reach.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the drawing is the graph. Q2: a crossing is a vertex. Q3: an edge has a direction. Q4: every vertex must have an edge. Q5: a longer line is a stronger link. Q6: the same degree list means the same graph.</li>
+      <li><strong>Challenges.</strong> Seed 1.1 is hard because of the reframe: players as vertices and games as edges; once seen, it is Layer 4's count for 8 instead of 5. Branch 1.2 is hard because it asks for graphs rather than edges: the step is to see a graph on named vertices as one in-or-out choice per pair, which no layer states. Canopy 1.3 is hard because it needs a decision about what counts as the same, and an argument that the shapes in one pile differ; the count of 11 was confirmed by grouping all 64 graphs on four named vertices by isomorphism.</li>
+      <li><strong>Plate purposes.</strong> Plate 1.1: one graph has many drawings, and a drawing that looks right can be a different graph; tapping a dot shows its neighbours in each drawing. Plate 1.2: a graph is its edge list; building and parting edges changes the degrees, dragging does not. Plate 1.3: crossings belong to the drawing; some graphs can lose them all, and the complete graph on 5 vertices cannot.</li>
+      <li><strong>Choices recorded.</strong> The chosen dot is crimson, its neighbours are ringed in grey-blue, the graph itself is slate, and what is found (lines shared with the house, a drawing with no crossings) is green, as the leaf's roadmap sets; a line the house lacks is dashed crimson. The plates are plain SVG, not a coordinate plane, and every dot is dragged by its own handle, so a swipe elsewhere scrolls the page. Every number on the page was computed by script.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1.1 to 1.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (adjacent, neighbours). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function copyPos(p){ var o = {}; for (var k in p) o[k] = [p[k][0], p[k][1]]; return o; }
+/* a list for people: A; A and B; A, B and C */
+function words(xs){ return xs.length ? (xs.length === 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]) : 'none'; }
+/* a pair, kept on one line by a no-break space */
+function pairText(u, v){ return u < v ? '{' + u + ',\u00a0' + v + '}' : '{' + v + ',\u00a0' + u + '}'; }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var NAMES = ['A', 'B', 'C', 'D', 'E'];
+var HOUSE = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['A', 'E'], ['B', 'E']];
+var LOOK = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['A', 'E'], ['C', 'E']];
+function graphOf(names, edges){ return { vertices: names.slice(), edges: edges.map(function(e){ return [e[0], e[1]]; }), directed: false }; }
+
+/* A drawing of a graph in an SVG. Each dot is a handle: dragging it moves it, tapping it calls
+   o.tap(name). A finger that starts anywhere else scrolls the page (lesson.css, .drag). */
+function Drawing(svg, o){
+  var self = this, W = o.w, H = o.h, R = o.r || 14;
+  self.pos = copyPos(o.pos); self.home = copyPos(o.pos); self.G = o.G;
+  var gE = mk('g', {}, svg), gX = mk('g', {}, svg), gV = mk('g', {}, svg), dots = {};
+  self.extra = gX;
+  o.G.vertices.forEach(function(v){
+    var g = mk('g', { 'class': 'gv', tabindex: 0, role: 'button', 'aria-label': 'Dot ' + v, 'data-v': v }, gV);
+    mk('circle', { 'class': 'ring', r: R + 6, style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3' }, g);
+    mk('circle', { r: R + 9, style: 'fill:transparent' }, g);
+    var c = mk('circle', { r: R, 'class': 'body' }, g);
+    var t = mk('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + (R * 1.15).toFixed(1) + 'px;font-weight:700;pointer-events:none' }, g);
+    t.textContent = v;
+    dots[v] = { g: g, c: c, t: t };
+  });
+  self.draw = function(){
+    while (gE.firstChild) gE.removeChild(gE.firstChild);
+    self.G.edges.forEach(function(e){
+      var a = self.pos[e[0]], b = self.pos[e[1]];
+      mk('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], style: o.edgeStyle(e[0], e[1]) + ';stroke-linecap:round' }, gE);
+    });
+    for (var v in dots){
+      var p = self.pos[v], s = o.dotStyle(v);
+      dots[v].g.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')');
+      dots[v].c.setAttribute('style', 'fill:' + s.fill + ';stroke:' + s.stroke + ';stroke-width:' + s.sw);
+      dots[v].t.setAttribute('fill', s.text);
+    }
+    if (o.after) o.after();
+  };
+  function toSvg(e){
+    var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
+  }
+  function place(v, x, y){
+    self.pos[v] = [P.clamp(x, R + 2, W - R - 2), P.clamp(y, R + 2, H - R - 2)];
+  }
+  var active = null, start = null, moved = false, queued = false;
+  function later(){ if (queued) return; queued = true; requestAnimationFrame(function(){ queued = false; self.draw(); if (o.moved) o.moved(); }); }
+  svg.addEventListener('pointerdown', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (!g || !svg.contains(g)) return;
+    active = g.getAttribute('data-v'); start = [e.clientX, e.clientY]; moved = false;
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault(); g.focus({ preventScroll: true });
+  });
+  svg.addEventListener('pointermove', function(e){
+    if (active === null) return;
+    if (!moved && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 6) return;
+    moved = true; var q = toSvg(e); place(active, q.x, q.y); later();
+  });
+  function end(){
+    if (active !== null && !moved && o.tap) o.tap(active);
+    active = null;
+  }
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', function(){ active = null; });
+  svg.addEventListener('touchstart', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (g) e.preventDefault();
+  }, { passive: false });
+  svg.addEventListener('keydown', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (!g) return;
+    var v = g.getAttribute('data-v');
+    var d = { ArrowRight: [8, 0], ArrowLeft: [-8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+    if (d){ e.preventDefault(); place(v, self.pos[v][0] + d[0], self.pos[v][1] + d[1]); self.draw(); if (o.moved) o.moved(); return; }
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if (o.tap) o.tap(v); }
+  });
+  self.reset = function(p){ self.pos = copyPos(p || self.home); self.draw(); };
+}
+var PLAIN = { fill: 'var(--paper)', stroke: 'var(--ink)', sw: 2.5, text: 'var(--ink)' };
+var CHOSEN = { fill: 'var(--v)', stroke: 'var(--v)', sw: 2.5, text: 'var(--paper)' };
+var NEAR = { fill: 'var(--paper)', stroke: 'var(--av)', sw: 5, text: 'var(--ink)' };
+
+/* ========== Plate 1.1: same graph? ========== */
+(function(){
+  var homes = [
+    { A: [50, 100], B: [150, 100], C: [150, 172], D: [50, 172], E: [100, 30] },
+    { A: [165, 165], B: [40, 40], C: [170, 70], D: [30, 145], E: [95, 180] },
+    { A: [50, 100], B: [140, 100], C: [150, 172], D: [50, 172], E: [182, 28] }
+  ];
+  var Gs = [graphOf(NAMES, HOUSE), graphOf(NAMES, HOUSE), graphOf(NAMES, LOOK)];
+  var house = Gs[0], chosen = null, predicted = false, st = $('trioStatus');
+  var views = [1, 2, 3].map(function(k){
+    var G = Gs[k - 1];
+    return new Drawing($('sg' + k), { w: 200, h: 200, r: 16, pos: homes[k - 1], G: G,
+      edgeStyle: function(u, v){
+        if (!predicted || k === 1) return 'stroke:var(--res);stroke-width:4';
+        return adjacent(house, u, v) ? 'stroke:var(--eig);stroke-width:5' : 'stroke:var(--v);stroke-width:4;stroke-dasharray:8 6';
+      },
+      dotStyle: function(v){
+        if (chosen === null) return PLAIN;
+        if (v === chosen) return CHOSEN;
+        return adjacent(G, chosen, v) ? NEAR : PLAIN;
+      },
+      tap: function(v){ chosen = chosen === v ? null : v; paint(); },
+      moved: function(){ say('moved'); }
+    });
+  });
+  function compare(k){
+    var G = Gs[k - 1], same = 0, extra = [], missing = [];
+    G.edges.forEach(function(e){ if (adjacent(house, e[0], e[1])) same++; else extra.push(pairText(e[0], e[1])); });
+    house.edges.forEach(function(e){ if (!adjacent(G, e[0], e[1])) missing.push(pairText(e[0], e[1])); });
+    if (!extra.length && !missing.length) return 'the same ' + same + ' pairs as the house';
+    return same + ' pairs as the house; ' + extra.join(', ') + ' new, ' + missing.join(', ') + ' missing';
+  }
+  function say(why){
+    st.className = 'status';
+    if (why === 'moved') st.textContent = 'You moved a dot. The lines follow it, and the pairs they join stay the same.';
+    else if (chosen !== null){
+      var a = words(neighbours(Gs[0], chosen).sort()), c = words(neighbours(Gs[2], chosen).sort());
+      st.textContent = a === c ? chosen + ' has the same neighbours in all three drawings.' : chosen + ' has the neighbours ' + a + ' in the house, and ' + c + ' in drawing 3.';
+    }
+    else st.textContent = predicted ? 'Lines the house also has are green; a dashed crimson line is one the house lacks. Tap a dot to see its neighbours.' : 'Drag the dots or tap one. Answer the prediction to light the lines each drawing shares with the house.';
+  }
+  function paint(){
+    views.forEach(function(d){ d.draw(); });
+    $('trioNb').textContent = chosen === null ? 'tap a dot' : chosen + ': ' + Gs.map(function(G, i){ return 'drawing ' + (i + 1) + ', ' + words(neighbours(G, chosen).sort()); }).join('; ');
+    $('trio2').textContent = predicted ? compare(2) : 'predict first';
+    $('trio3').textContent = predicted ? compare(3) : 'predict first';
+    say();
+  }
+  $('trioReset').addEventListener('click', function(){ views.forEach(function(d){ d.reset(); }); paint(); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; paint(); }); });
+  paint();
+})();
+
+/* ========== Plate 1.2: build a graph ========== */
+(function(){
+  var pos = { A: [90, 112], B: [210, 112], C: [210, 205], D: [90, 205], E: [150, 34] };
+  var sets = { none: [], house: HOUSE, look: LOOK, all: [] };
+  NAMES.forEach(function(u, i){ NAMES.slice(i + 1).forEach(function(v){ sets.all.push([u, v]); }); });
+  var G = graphOf(NAMES, HOUSE), first = null, st = $('buildStatus'), gb = all('#plate-1-2 [data-g]'), msg = '';
+  var view = new Drawing($('buildSvg'), { w: 300, h: 240, r: 16, pos: pos, G: G,
+    edgeStyle: function(){ return 'stroke:var(--res);stroke-width:4'; },
+    dotStyle: function(v){
+      if (first === null) return PLAIN;
+      if (v === first) return CHOSEN;
+      return adjacent(G, first, v) ? NEAR : PLAIN;
+    },
+    tap: function(v){
+      if (first === null){ first = v; msg = v + ' is chosen. Tap another dot to join it to ' + v + ', or to part them if they are joined. Tap ' + v + ' again to let go.'; }
+      else if (first === v){ first = null; msg = 'Nothing is chosen.'; }
+      else {
+        if (adjacent(G, first, v)){
+          G.edges = G.edges.filter(function(e){ return !((e[0] === first && e[1] === v) || (e[0] === v && e[1] === first)); });
+          msg = 'Parted ' + pairText(first, v) + '. ' + first + ' and ' + v + ' each lose 1 from their degree.';
+        } else {
+          G.edges.push([first, v]);
+          msg = 'Joined ' + pairText(first, v) + '. ' + first + ' and ' + v + ' each gain 1 on their degree.';
+        }
+        first = null;
+      }
+      paint();
+    },
+    moved: function(){ msg = 'You moved a dot. The edge list and the degrees did not change.'; readouts(); }
+  });
+  function readouts(){
+    $('buildList').textContent = G.edges.length ? G.edges.map(function(e){ return pairText(e[0], e[1]); }).join(', ') : 'empty: no edges';
+    $('buildCount').textContent = String(G.edges.length);
+    $('buildDeg').textContent = NAMES.map(function(v){ return v + '\u00a0' + neighbours(G, v).length; }).join(', ');
+    $('buildNb').textContent = first === null ? 'none: tap a dot' : first + ', with neighbours ' + words(neighbours(G, first).sort());
+    press(gb, function(b){
+      var s = sets[b.getAttribute('data-g')];
+      return s.length === G.edges.length && s.every(function(e){ return adjacent(G, e[0], e[1]); });
+    });
+    st.className = 'status'; st.textContent = msg || 'Tap a dot, then another, to join them or to part them.';
+  }
+  function paint(){ view.draw(); readouts(); }
+  gb.forEach(function(b){ b.addEventListener('click', function(){
+    G.edges = sets[b.getAttribute('data-g')].map(function(e){ return [e[0], e[1]]; });
+    first = null; view.reset(pos); msg = ''; readouts();
+  }); });
+  paint();
+})();
+
+/* ========== Plate 1.3: untangle ========== */
+(function(){
+  function every(names){ var out = []; names.forEach(function(u, i){ names.slice(i + 1).forEach(function(v){ out.push([u, v]); }); }); return out; }
+  var shapes = {
+    house: { names: NAMES, edges: HOUSE, pos: { A: [225, 205], B: [70, 50], C: [235, 75], D: [60, 190], E: [150, 225] } },
+    k4: { names: ['A', 'B', 'C', 'D'], edges: every(['A', 'B', 'C', 'D']), pos: { A: [85, 50], B: [215, 50], C: [215, 210], D: [85, 210] } },
+    k5: { names: NAMES, edges: every(NAMES), pos: { A: [150, 30], B: [245, 99], C: [209, 211], D: [91, 211], E: [55, 99] } }
+  };
+  var svg = $('untSvg'), st = $('untStatus'), ub = all('#plate-1-3 [data-u]'), which = 'house', view = null, count = 0;
+  function side(a, b, c){ return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
+  function meet(p, q, r, s){
+    var d1 = side(r, s, p), d2 = side(r, s, q), d3 = side(p, q, r), d4 = side(p, q, s);
+    if (d1 * d2 >= 0 || d3 * d4 >= 0) return null;
+    var t = d1 / (d1 - d2); return [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])];
+  }
+  function gap(p, a, b){
+    var dx = b[0] - a[0], dy = b[1] - a[1], t = P.clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy), 0, 1);
+    return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+  }
+  function crossings(){
+    var out = [], E = view.G.edges, pos = view.pos;
+    for (var i = 0; i < E.length; i++) for (var j = i + 1; j < E.length; j++){
+      var e = E[i], f = E[j];
+      if (e[0] === f[0] || e[0] === f[1] || e[1] === f[0] || e[1] === f[1]) continue;
+      var m = meet(pos[e[0]], pos[e[1]], pos[f[0]], pos[f[1]]);
+      if (m) out.push(m);
+    }
+    return out;
+  }
+  function touching(){
+    var E = view.G.edges, pos = view.pos;
+    return E.some(function(e){ return view.G.vertices.some(function(v){ return v !== e[0] && v !== e[1] && gap(pos[v], pos[e[0]], pos[e[1]]) < 18; }); });
+  }
+  function build(){
+    while (svg.lastChild && svg.lastChild.nodeName !== 'title') svg.removeChild(svg.lastChild);
+    var s = shapes[which];
+    view = new Drawing(svg, { w: 300, h: 260, r: 16, pos: s.pos, G: graphOf(s.names, s.edges),
+      edgeStyle: function(){ return count === 0 ? 'stroke:var(--eig);stroke-width:4' : 'stroke:var(--res);stroke-width:3.5'; },
+      dotStyle: function(){ return PLAIN; },
+      after: marks, moved: readouts
+    });
+    view.draw(); readouts();
+    press(ub, function(b){ return b.getAttribute('data-u') === which; });
+  }
+  function marks(){
+    var g = view.extra, xs = crossings();
+    while (g.firstChild) g.removeChild(g.firstChild);
+    xs.forEach(function(m){ mk('circle', { cx: m[0].toFixed(1), cy: m[1].toFixed(1), r: 7, style: 'fill:none;stroke:var(--v);stroke-width:2.5' }, g); });
+  }
+  function readouts(){
+    var n = crossings().length, was = count; count = n;
+    if ((was === 0) !== (n === 0)) view.draw();
+    $('untE').textContent = String(view.G.edges.length);
+    $('untX').textContent = String(n);
+    st.className = 'status';
+    if (touching()){ st.className = 'status off'; st.textContent = 'A dot sits on a line that is not its own. Move it off, or the drawing is hard to read.'; }
+    else if (n === 0){ st.className = 'status on'; st.textContent = 'No lines cross: this drawing is flat. The edges are the same as before you started.'; }
+    else if (which === 'k5' && n === 1) st.textContent = 'One crossing left. However you drag, the complete graph on 5 vertices keeps at least one. The text above the plate says why.';
+    else st.textContent = n + (n === 1 ? ' crossing.' : ' crossings.') + ' Drag a dot to pull its lines apart.';
+  }
+  ub.forEach(function(b){ b.addEventListener('click', function(){ which = b.getAttribute('data-u'); count = 0; build(); }); });
+  build();
+})();
+});
+</script>
+</body>
+</html>

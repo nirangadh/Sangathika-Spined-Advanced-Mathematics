@@ -1948,7 +1948,7 @@
    "slug": "graphs",
    "name": "Graphs",
    "group": "Discrete trunk",
-   "status": "hatched",
+   "status": "building",
    "target": 14,
    "brief": "A graph is dots joined by lines, and most questions ask which dots you can reach.",
    "sentence": "A graph is dots joined by lines, and almost every question about it is a question about which dots you can reach from which.",
@@ -1972,7 +1972,7 @@
      "title": "Dots and lines",
      "standard_term": "vertices and edges",
      "slug": "vertices-and-edges",
-     "status": "planned",
+     "status": "built",
      "brief": "A graph is a set of <b>vertices and edges</b>, where each edge joins two vertices and nothing else matters.",
      "demos": [
       {
@@ -1993,7 +1993,20 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "vertices, edges and neighbours, and an edge as a pair with no direction"
+     "forward": "vertices, edges and neighbours, and an edge as a pair with no direction",
+     "seo_title": "Vertices and edges: what a graph is, visually",
+     "description": "A graph is a set of vertices and edges, where each edge joins two vertices. Drag the dots, predict which drawings match, then see why.",
+     "idea": "A graph is a set of vertices and edges, where each edge joins two vertices and nothing else matters.",
+     "prerequisites": [],
+     "teaches": [
+      "graph",
+      "vertex",
+      "edge",
+      "neighbour",
+      "degree"
+     ],
+     "card": "#hookTrio",
+     "published": "2026-12-23"
     },
     {
      "number": 2,
@@ -2358,6 +2371,73 @@
       "Canopy"
      ],
      "forward": "the long-run share of a walker, which a search ranking adjusts"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "graph",
+     "page": 1,
+     "def": "A set of vertices and a set of edges, where each edge joins two of the vertices. Only which pairs are joined matters, not how the graph is drawn."
+    },
+    {
+     "term": "vertex",
+     "page": 1,
+     "def": "One of the things a graph joins, drawn as a dot. The plural is vertices. Also called a node."
+    },
+    {
+     "term": "edge",
+     "page": 1,
+     "def": "A pair of vertices that a graph joins, written {A, B} and drawn as a line. Also called a link."
+    },
+    {
+     "term": "dot",
+     "page": 1,
+     "def": "The house word for a vertex as it is drawn on the page. Where a dot sits means nothing."
+    },
+    {
+     "term": "line",
+     "page": 1,
+     "def": "The house word for an edge as it is drawn on the page. Its length, its bends and its crossings mean nothing."
+    },
+    {
+     "term": "neighbour",
+     "page": 1,
+     "def": "A vertex joined to a given vertex by an edge."
+    },
+    {
+     "term": "set",
+     "page": 1,
+     "def": "A collection with a test for membership, written in braces, such as {A, B, C}. The order inside does not matter, and nothing is in it twice."
+    },
+    {
+     "term": "unordered pair",
+     "page": 1,
+     "def": "A set of two things, such as {A, B}. It has no order, so {A, B} = {B, A}."
+    },
+    {
+     "term": "edge list",
+     "page": 1,
+     "def": "The set of all the edges of a graph, each written as an unordered pair."
+    },
+    {
+     "term": "degree",
+     "page": 1,
+     "def": "The number of edges at a vertex, which is also the number of its neighbours. A vertex with no edges has degree 0."
+    },
+    {
+     "term": "simple graph",
+     "page": 1,
+     "def": "A graph in which no edge joins a vertex to itself and no pair of vertices is joined twice."
+    },
+    {
+     "term": "complete graph",
+     "page": 1,
+     "def": "A graph in which every pair of vertices is joined. On <i>n</i> vertices it has <i>n</i>(<i>n</i> − 1)/2 edges."
+    },
+    {
+     "term": "isomorphism",
+     "page": 1,
+     "def": "A renaming of the vertices of one graph that turns it into another, edge for edge. Two graphs with an isomorphism between them are isomorphic: they have the same shape."
     }
    ]
   },
