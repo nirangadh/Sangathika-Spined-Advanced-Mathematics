@@ -2698,7 +2698,7 @@
      "title": "Changing the room",
      "standard_term": "conditional probability",
      "slug": "conditional-probability",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>conditional probability</b> of A given B is the share of B's outcomes in which A also happens.",
      "demos": [
       {
@@ -2719,7 +2719,20 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the chance given a condition, and the two towns' moves as conditional chances"
+     "forward": "the chance given a condition, and the two towns' moves as conditional chances",
+     "seo_title": "Conditional probability: A given B, visually",
+     "description": "The conditional probability of A given B is the share of B's outcomes in which A also happens. Shrink the room of two spins, predict, then see why.",
+     "idea": "The conditional probability of A given B is the share of B's outcomes in which A also happens.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "conditional probability",
+      "multiplication rule"
+     ],
+     "card": "#roomSvg",
+     "published": "2026-12-24"
     },
     {
      "number": 4,
@@ -3204,6 +3217,21 @@
      "term": "mutually exclusive",
      "page": 2,
      "def": "Said of outcomes or events that cannot happen in the same try, such as crimson and moss on one spin. The chance that one of them happens is the sum of their chances."
+    },
+    {
+     "term": "conditional probability",
+     "page": 3,
+     "def": "The chance of an event A once another event B is known to have happened, written P(A | B) and read A given B. It is the share of B's outcomes in which A also happens: P(A and B) divided by P(B)."
+    },
+    {
+     "term": "multiplication rule",
+     "page": 3,
+     "def": "The chance that A and B both happen is the chance of B times the chance of A given B: P(A and B) = P(B) × P(A | B). Along a path of a tree, the chances multiply."
+    },
+    {
+     "term": "room",
+     "page": 3,
+     "def": "The house word for the outcomes still possible once something is known. A condition shrinks the room, and a conditional probability is a share of the room."
     }
    ]
   },

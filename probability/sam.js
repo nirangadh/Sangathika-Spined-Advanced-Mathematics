@@ -56,3 +56,16 @@ function sampleFrom(p, rand){
   }
   return last;
 }
+
+// page 03: condProb. The conditional probability of event a given event b, when every
+// outcome in the space is equally likely: keep only the outcomes in b (the room), and
+// return the share of them in which a also happens. It is the outcomes in both, divided
+// by the outcomes in b. If no outcome is in b, the room is empty and there is no answer,
+// so it returns NaN.
+// With S = outcomes(dial, dial): condProb(S, first spin is 6, total is 8) is 1/5, and
+// condProb(S, total is 8, first spin is 6) is 1/6. The order matters.
+function condProb(space, a, b){
+  var room = space.filter(b);
+  if (room.length === 0) return NaN;
+  return room.filter(a).length / room.length;
+}
