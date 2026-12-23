@@ -481,8 +481,8 @@
      "title": "Systems Ax = b",
      "standard_term": "systems of linear equations",
      "slug": "systems-of-linear-equations",
-     "status": "planned",
-     "brief": "A <b>system</b> asks which input vector a matrix sends to b.",
+     "status": "built",
+     "brief": "A <b>system of linear equations</b> asks which input vectors a matrix sends to a given vector b.",
      "demos": [
       {
        "k": 1,
@@ -491,13 +491,29 @@
       {
        "k": 2,
        "name": "Drag b, row picture"
+      },
+      {
+       "k": 3,
+       "name": "Three equations, two unknowns"
       }
      ],
      "levels": [
       "Seed",
       "Branch"
      ],
-     "forward": "one, none or infinitely many, and why"
+     "forward": "one, none or infinitely many, and why",
+     "seo_title": "Systems of linear equations: Ax = b, visually",
+     "description": "A system of linear equations asks which input vectors a matrix sends to b. Drag b and predict: one answer, none, or endlessly many.",
+     "idea": "A system of linear equations asks which input vectors a matrix sends to a given vector b.",
+     "prerequisites": [
+      8,
+      10
+     ],
+     "teaches": [
+      "system"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-23"
     },
     {
      "number": 12,
@@ -989,7 +1005,7 @@
     {
      "term": "system",
      "page": 11,
-     "def": "The question: which input does the machine send to b?"
+     "def": "A system of linear equations, <span class=\"vec\">Ax</span> = <span class=\"vec\">b</span>: the question of which inputs the matrix sends to <span class=\"vec\">b</span>. It has exactly one answer when the determinant is not 0, and otherwise none or endlessly many."
     },
     {
      "term": "inverse",

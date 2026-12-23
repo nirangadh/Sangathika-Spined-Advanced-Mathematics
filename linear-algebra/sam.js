@@ -129,6 +129,23 @@ function compose3(A, B){
 // Negative when the machine flips the plane, and zero when it crushes the plane onto a line or a point.
 function det(A){ return A[0] * A[3] - A[1] * A[2]; }
 
+// page 11: solve. Which inputs does A send to b? When det(A) is not 0, exactly one: inverse(A) times b
+// (page 12's inverse, just below). When det(A) is 0, the machine reaches only a line, or only the origin, so
+// there is no answer when b is off it; when b is on it, endlessly many: x, and x plus any multiple of step,
+// an input the machine sends to the origin. Step is null when A sends every input to the origin.
+function solve(A, b){
+  var eps = 1e-9, inv = inverse(A);
+  if (inv) return { count: 1, x: apply(inv, b) };
+  var c1 = column(A, 1), c2 = column(A, 2);
+  if (len(c1) < eps && len(c2) < eps) return len(b) < eps ? { count: Infinity, x: [0, 0], step: null } : { count: 0 };
+  var first = len(c1) >= eps, u = first ? c1 : c2;
+  if (Math.abs(u[0] * b[1] - u[1] * b[0]) > eps * Math.max(1, len(u) * len(b))) return { count: 0 };
+  var k = dot(b, u) / dot(u, u) + 0;                                // b is k copies of the column u
+  if (!first) return { count: Infinity, x: [0, k], step: [1, 0] };
+  var m = dot(c2, c1) / dot(c1, c1);                                // the second column is m copies of the first
+  return { count: Infinity, x: [k, 0], step: [0 - m, 1] };
+}
+
 // page 12: inverse. The machine that undoes A: swap the two numbers on the main diagonal, change the
 // signs of the other two, and divide by det(A). Null when det(A) is 0, because a crushed plane cannot be uncrushed.
 function inverse(A){
