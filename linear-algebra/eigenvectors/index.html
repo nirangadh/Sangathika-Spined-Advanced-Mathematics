@@ -33,6 +33,7 @@
 <script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script src="../../assets/site.js" defer></script>
 <script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
 <script src="../sam.js" defer></script>
 </head>
 <body>
@@ -48,7 +49,7 @@
     <h1><span class="it">Eigen</span>vectors and <span class="it">eigen</span>values</h1>
     <p class="idea">An <strong>eigenvector</strong> is a direction that a matrix only stretches.</p>
     <p class="lede">A matrix moves every arrow in the plane. Almost every arrow gets knocked off its own line. A few special directions stay on their line and are only stretched, shrunk or flipped. Those directions are the eigenvectors, and the number each one is stretched by is its eigenvalue.</p>
-    <p class="prereq">Before you start: <a href="../linear-combinations/">lesson 2, linear combinations</a>, especially scaling an arrow. This page also uses three later ideas: a matrix as a machine, from <a href="../linear-transformations/">lesson 7, matrices as machines</a>; the determinant, from <a href="../determinant/">lesson 10, determinant</a>; and the null space, from <a href="../column-space-and-null-space/">lesson 14, column space and null space</a>. The refresher below covers what you need.</p>
+    <p class="prereq">Before you start: a matrix as a machine, from <a href="../linear-transformations/">lesson 7, matrices as machines</a>; why det = 0 means a crushed plane, from <a href="../determinant/">lesson 10, determinant</a>; and the inputs a matrix sends to the origin, from <a href="../column-space-and-null-space/">lesson 14, column space and null space</a>. Scaling an arrow, from <a href="../linear-combinations/">lesson 2, linear combinations</a>, is used throughout. The refresher below recalls how a matrix moves a vector.</p>
     <p class="onramp"><b>New here?</b> This lesson uses two house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every arrow.</p>
   </div>
   <figure class="hero-fig" id="plate-18-1">
@@ -69,11 +70,11 @@
 <!-- /sam:midrib -->
 
 <section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
-  <p class="eyebrow">Warm-up · <b>from lesson 2, linear combinations</b></p>
+  <p class="eyebrow">Warm-up · <b>from lessons 11 and 14</b></p>
   <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
   <div class="quiz">
-<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>The arrow (1, 1) is multiplied by −2. Where does the result point?</p><div class="opts"><button class="opt" type="button" data-correct>Along the same line, the opposite way, twice as long</button><button class="opt" type="button">At right angles to (1, 1)</button><button class="opt" type="button">Along the same line, the same way, half as long</button></div><p class="fb" hidden aria-live="polite">Scaling by a negative number reverses the arrow and stretches it by the size of the number. It never leaves its own line, as in <a href="../linear-combinations/#plate-2-2">Plate 2.2 on lesson 2, linear combinations</a>.</p></div>
-<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Which of these can knock an arrow off its own line?</p><div class="opts"><button class="opt" type="button">Scaling it by 3</button><button class="opt" type="button">Scaling it by −0.5</button><button class="opt" type="button" data-correct>Adding a second arrow that points another way</button></div><p class="fb" hidden aria-live="polite">Scaling keeps an arrow on its line, whatever the number. Adding an arrow in another direction turns the result, as in <a href="../linear-combinations/#plate-2-1">Plate 2.1 on lesson 2, linear combinations</a>. A matrix does both at once. This page asks which arrows it only scales.</p></div>
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p><span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> has det <span class="vec">S</span> = 3. Which inputs does <span class="vec">S</span> send to the origin?</p><div class="opts"><button class="opt" type="button" data-correct>Only the origin itself</button><button class="opt" type="button">Every input on one line through the origin</button><button class="opt" type="button">No input at all</button></div><p class="fb" hidden aria-live="polite">When det <span class="vec">S</span> is not 0, <span class="vec">S</span><span class="vec">x</span> = <span class="vec">b</span> has exactly one answer for every <span class="vec">b</span>, as <a href="../systems-of-linear-equations/#l2">Layer 2 of lesson 11, systems of linear equations</a>, found. For <span class="vec">b</span> = 0 that one answer is the origin, because every matrix sends the origin to the origin.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The machine <span class="mat"><span>1</span><span>1</span><span>1</span><span>1</span></span> has determinant 0. Which inputs does it send to the origin?</p><div class="opts"><button class="opt" type="button">Only the origin itself</button><button class="opt" type="button" data-correct>Every multiple of (1, −1)</button><button class="opt" type="button">Every multiple of (1, 1)</button></div><p class="fb" hidden aria-live="polite">Its two columns are both (1, 1), so it crushes the plane onto the line through (1, 1). That line is what it reaches. What it sends to the origin is its null space, a whole line: (1, −1) goes to (1 − 1, 1 − 1) = (0, 0), and so does every multiple of it. <a href="../column-space-and-null-space/#plate-14-2">Plate 14.2 on lesson 14, column space and null space</a>, draws both lines for machines like this one.</p></div>
   </div>
   <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
 </section>
@@ -102,14 +103,14 @@
     <p class="plate-title"><b>Plate 18.2</b> · Hunt the directions</p>
     <div class="pgrid">
       <div class="side-col">
-        <canvas id="huCv" class="plane" aria-label="Drag on the grid to set the crimson input vector. The grey-blue output vector is A times v. A dashed line runs through v."></canvas>
+        <canvas id="huCv" class="plane drag" aria-label="Drag the round tip of the crimson input vector v to point it in a new direction. The grey-blue output vector is A times v. A dashed line runs through v."></canvas>
         <div class="ctl">
           <label for="huAng">Direction of <span class="vec">v</span>: <output id="huAngOut">20°</output></label>
           <input type="range" id="huAng" min="0" max="359" step="1" value="20">
         </div>
       </div>
       <div class="side-col">
-        <p style="margin:0">Drag on the grid, or use the slider, to point <span class="vec cv">v</span> in a new direction. The grey-blue arrow is <span class="vec ca">Av</span>, with <span class="vec">A</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span>, the matrix this leaf calls <span class="vec">S</span>. On a touch screen, start your drag on the round tip of <span class="vec cv">v</span>; a touch anywhere else scrolls the page. Your job: find every direction where the grey-blue arrow lands on the dashed line through <span class="vec cv">v</span>. There are two.</p>
+        <p style="margin:0">Drag the round tip of <span class="vec cv">v</span>, or use the slider, to point <span class="vec cv">v</span> in a new direction. The grey-blue arrow is <span class="vec ca">Av</span>, with <span class="vec">A</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span>, the matrix this leaf calls <span class="vec">S</span>. On a touch screen, a touch away from the tip scrolls the page. Your job: find every direction where the grey-blue arrow lands on the dashed line through <span class="vec cv">v</span>. There are two.</p>
         <ul class="key">
           <li><span class="sw v"></span>input <span class="vec">v</span></li>
           <li><span class="sw a"></span>output <span class="vec">Av</span></li>
@@ -268,7 +269,7 @@
     <h2 id="l4">Finding them by hand</h2>
   </div>
   <details class="deeper">
-    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">How to find eigenvalues and eigenvectors by hand, with a worked example.</span><span class="mins">about 5 minutes</span></summary>
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">How to find eigenvalues and eigenvectors by hand, through the null space, with a worked example.</span><span class="mins">about 8 minutes</span></summary>
     <div class="deeper-body">
   <div class="prose">
     <p>Hunting with a slider works for one matrix. To find eigenvectors for any 2 × 2 matrix <span class="vec">A</span> = <span class="mat"><span class="m">a</span><span class="m">b</span><span class="m">c</span><span class="m">d</span></span>, turn the equation into something you can solve.</p>
@@ -279,7 +280,8 @@
       <div class="eq">(<span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>)<span class="vec">v</span> = 0</div>
     </div></li>
     <li><div>
-      <p><strong>Ask when a nonzero v can solve it.</strong> <span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span> is just another matrix. If it sends a nonzero <span class="vec">v</span> to 0, it crushes that whole line to a point, which flattens the plane onto a line. A flattened plane has zero area, and the determinant is exactly the factor by which a matrix scales area. So the condition is</p>
+      <p><strong>Ask when a nonzero v can solve it.</strong> <span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span> is just another matrix, and (<span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>)<span class="vec">v</span> = 0 asks which inputs it sends to the origin. That set is its null space, from <a href="../column-space-and-null-space/#l2">lesson 14, column space and null space</a>. So the eigenvectors of <span class="vec">A</span> for <span class="m">λ</span> are the nonzero members of the null space of <span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>.</p>
+      <p>The origin is always in a null space. A nonzero input is there too exactly when the matrix crushes the plane, and <a href="../determinant/#l2">lesson 10, determinant</a>, showed that a crushed plane is exactly det = 0. The two warm-up questions showed both cases: <span class="vec">S</span>, with det 3, sends only the origin there, and a machine with det 0 sends a whole line. So <span class="m">λ</span> is an eigenvalue exactly when</p>
       <div class="eq">det(<span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>) = 0</div>
     </div></li>
     <li><div>
@@ -288,7 +290,7 @@
       <p>This is the <strong>characteristic equation</strong>. Its middle coefficient is the trace <span class="m">a</span> + <span class="m">d</span> and its last term is det <span class="vec">A</span>, so it reads <span class="m">λ</span>² − (trace)<span class="m">λ</span> + det = 0. Solve it like any quadratic. A useful check: the two eigenvalues add up to the trace and multiply to the determinant.</p>
     </div></li>
     <li><div>
-      <p><strong>Go back for each direction.</strong> For each <span class="m">λ</span>, solve (<span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>)<span class="vec">v</span> = 0. The two rows of that system say the same thing, so one row is enough to fix the direction.</p>
+      <p><strong>Go back for each direction.</strong> For each <span class="m">λ</span>, find the null space of <span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>: solve (<span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>)<span class="vec">v</span> = 0. Its determinant is 0, so its two rows lie on one line and say the same thing, and one row is enough to fix the direction.</p>
     </div></li>
   </ol>
   <div class="worked">
@@ -296,21 +298,23 @@
     <p><span class="vec">A</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span>: trace 4, determinant 2·2 − 1·1 = 3.</p>
     <p>Characteristic equation: <span class="m">λ</span>² − 4<span class="m">λ</span> + 3 = 0, which factors as (<span class="m">λ</span> − 3)(<span class="m">λ</span> − 1) = 0. So <span class="m">λ</span> = 3 or <span class="m">λ</span> = 1. Check: 3 + 1 = 4 is the trace and 3 × 1 = 3 is the determinant.</p>
     <p>For <span class="m">λ</span> = 3: <span class="vec">A</span> − 3<span class="vec">I</span> = <span class="mat"><span>−1</span><span>1</span><span>1</span><span>−1</span></span>. The first row says −<span class="m">x</span> + <span class="m">y</span> = 0, so <span class="m">y</span> = <span class="m">x</span> and <span class="vec">v</span> = (1, 1). <span class="check">Check: A(1, 1) = (3, 3) = 3(1, 1).</span></p>
-    <p>For <span class="m">λ</span> = 1: <span class="vec">A</span> − <span class="vec">I</span> = <span class="mat"><span>1</span><span>1</span><span>1</span><span>1</span></span>. The first row says <span class="m">x</span> + <span class="m">y</span> = 0, so <span class="vec">v</span> = (1, −1). <span class="check">Check: A(1, −1) = (1, −1).</span></p>
+    <p>For <span class="m">λ</span> = 1: <span class="vec">A</span> − <span class="vec">I</span> = <span class="mat"><span>1</span><span>1</span><span>1</span><span>1</span></span>, the machine of warm-up question 2. The first row says <span class="m">x</span> + <span class="m">y</span> = 0, so its null space is the line through (1, −1) and <span class="vec">v</span> = (1, −1). <span class="check">Check: A(1, −1) = (1, −1).</span></p>
     <p>The discriminant (trace)² − 4·det decides how many directions to expect. Positive: two real eigenvalues and two directions. Zero: one repeated eigenvalue, which can give one direction or every direction. Negative: no real eigenvalues, so no direction survives. The lab below has an example of each.</p>
   </div>
   <div class="incode">
-    <p>The four steps, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains one function on this page, <code>eigen</code>, built on <code>det</code> and <code>apply</code>:</p>
+    <p>The four steps, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains one function on this page, <code>eigen</code>, built on <code>det</code> and <code>apply</code>. Lesson 14's <code>nullSpace</code> finds each direction again from <span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>:</p>
 <pre><code>const S = [2, 1, 1, 2];        // rows (2, 1) and (1, 2)
 eigen(S).pairs                 // λ = 3 along (0.71, 0.71), λ = 1 along (0.71, −0.71)
 apply(S, vec(1, 1))            // [3, 3]: the same line, three times longer
+nullSpace([-1, 1, 1, -1])      // [[1, 1]]: S − 3I sends the line through (1, 1) to the origin
+nullSpace([2, 1, 1, 2])        // []: S itself sends only the origin there
 eigen([1, 1, 0, 1]).kind       // 'one': the shear H keeps a single direction</code></pre>
   </div>
   <div class="incheck" data-group data-labels="Right.|Not this one." data-show-right>
     <p class="eyebrow">Check · <b>this layer</b></p>
     <div class="quiz">
-<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The shear <span class="vec">H</span>, with rows (1, 1) and (0, 1), slides each point sideways by its height. How many separate eigen-directions does it have?</p><div class="opts"><button class="opt" type="button" data-correct>One, the horizontal axis</button><button class="opt" type="button">Two</button><button class="opt" type="button">None</button></div><p class="fb" hidden aria-live="polite">The characteristic equation is (λ − 1)² = 0, so λ = 1 twice. But (<span class="vec">H</span> − <span class="vec">I</span>)<span class="vec">v</span> = 0 reduces to <span class="m">y</span> = 0, which allows only the horizontal line. A repeated eigenvalue does not promise two directions.</p></div>
-<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>det(<span class="vec">A</span>) = 0. What does that guarantee about the eigenvalues of <span class="vec">A</span>?</p><div class="opts"><button class="opt" type="button" data-correct>λ = 0 is one of them</button><button class="opt" type="button">A has no eigenvalues</button><button class="opt" type="button">Both eigenvalues are 1</button></div><p class="fb" hidden aria-live="polite">Put λ = 0 into the characteristic equation: det(<span class="vec">A</span> − 0·<span class="vec">I</span>) = det(<span class="vec">A</span>) = 0. So λ = 0 is a solution, and some direction is crushed to the origin. The eigenvalues also multiply to det(<span class="vec">A</span>), which must then be 0.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The shear <span class="vec">H</span>, with rows (1, 1) and (0, 1), slides each point sideways by its height. How many separate eigen-directions does it have?</p><div class="opts"><button class="opt" type="button" data-correct>One, the horizontal axis</button><button class="opt" type="button">Two</button><button class="opt" type="button">None</button></div><p class="fb" hidden aria-live="polite">The characteristic equation is (λ − 1)² = 0, so λ = 1 twice. But <span class="vec">H</span> − <span class="vec">I</span> has rows (0, 1) and (0, 0), so (<span class="vec">H</span> − <span class="vec">I</span>)<span class="vec">v</span> = 0 says only <span class="m">y</span> = 0: its null space is the horizontal line alone. A repeated eigenvalue does not promise two directions.</p></div>
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>det(<span class="vec">A</span>) = 0. What does that guarantee about the eigenvalues of <span class="vec">A</span>?</p><div class="opts"><button class="opt" type="button" data-correct>λ = 0 is one of them</button><button class="opt" type="button">A has no eigenvalues</button><button class="opt" type="button">Both eigenvalues are 1</button></div><p class="fb" hidden aria-live="polite">Put λ = 0 into the characteristic equation: det(<span class="vec">A</span> − 0·<span class="vec">I</span>) = det(<span class="vec">A</span>) = 0. So λ = 0 is a solution: the null space of <span class="vec">A</span> itself holds a whole line, crushed to the origin. The eigenvalues also multiply to det(<span class="vec">A</span>), which must then be 0.</p></div>
     </div>
   </div>
     </div>
@@ -416,7 +420,7 @@ eigen([1, 1, 0, 1]).kind       // 'one': the shear H keeps a single direction</c
     <h2 id="l7">The page in four sentences</h2>
   </div>
   <div class="prose">
-    <p>A matrix turns most directions, and the directions it does not turn are its eigenvectors, each with an eigenvalue <span class="m">λ</span> that says how much it is stretched, shrunk or flipped. The equation <span class="vec">Av</span> = <span class="m">λ</span><span class="vec">v</span> says exactly this, for nonzero <span class="vec">v</span>. You find the eigenvalues from det(<span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>) = 0 and then the directions from (<span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>)<span class="vec">v</span> = 0. When a matrix is applied again and again, the direction with the largest |<span class="m">λ</span>| wins.</p>
+    <p>A matrix turns most directions, and the directions it does not turn are its eigenvectors, each with an eigenvalue <span class="m">λ</span> that says how much it is stretched, shrunk or flipped. The equation <span class="vec">Av</span> = <span class="m">λ</span><span class="vec">v</span> says exactly this, for nonzero <span class="vec">v</span>. You find the eigenvalues from det(<span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>) = 0 and then each direction as the null space of <span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>. When a matrix is applied again and again, the direction with the largest |<span class="m">λ</span>| wins.</p>
   </div>
 </section>
 
@@ -437,7 +441,7 @@ eigen([1, 1, 0, 1]).kind       // 'one': the shear H keeps a single direction</c
     <li><strong>Misconceptions cleared.</strong> An eigenvector is a direction, not one arrow; the zero vector does not count; a negative λ flips but stays on the line; a repeated eigenvalue does not promise two directions (the shear <span class="vec">H</span>, quiz question 4).</li>
     <li><strong>Application before procedure.</strong> Plate 18.3 shows an eigenvalue in data, the 0.700 ratio, before Layer 4 shows how to compute one. Lesson 19 explains the ratio.</li>
     <li><strong>Exploration last.</strong> Plate 18.4 covers every case of a 2 × 2 matrix, including the house matrices <span class="vec">S</span>, <span class="vec">H</span> and <span class="vec">P</span>.</li>
-    <li><strong>Interim links.</strong> Until lessons 10, 14 and 17 are written, the warm-up draws on lesson 2 and Layer 4 gives its own short argument for the determinant. When those pages exist, the warm-up moves to lessons 14 and 17, and Layer 4 points back to the determinant and the null space.</li>
+    <li><strong>Links back.</strong> The warm-up draws on lessons 11 and 14, the latest built lessons on the way to the PageRank fruit: <span class="vec">S</span> sends only the origin to the origin, and the machine with rows (1, 1) and (1, 1), which is <span class="vec">S</span> − <span class="vec">I</span>, sends a whole line there. Layer 4 reads (<span class="vec">A</span> − <span class="m">λ</span><span class="vec">I</span>)<span class="vec">v</span> = 0 as a null space, from lesson 14, and points back to lesson 10 for why a crushed plane means det = 0, instead of arguing it again. A warm-up question from lesson 17 waits until that lesson is written.</li>
     <li><strong>Challenges.</strong> Seed 18.1 is hard because it must be done from <span class="vec">Av</span> = λ<span class="vec">v</span> alone, without the characteristic equation the page has just taught. Branch 18.2 is hard because it extends the definition to repeated application: the learner must see that the directions survive and only the numbers change. Canopy 18.3 is a meeting point with the Probability leaf: the learner builds the matrix from words, recognises the steady state as the λ = 1 eigenvector, and uses the trace to find the other eigenvalue without solving.</li>
     <li><strong>Plate 18.1, purpose.</strong> A matrix turns most directions; the green lines are the ones it only stretches. The rest of the page is the study of those lines.</li>
   </ol>
@@ -449,438 +453,357 @@ eigen([1, 1, 0, 1]).kind       // 'one': the shear H keeps a single direction</c
 </footer>
 </div>
 <script>
-/* Plates 18.1 to 18.4. Drawing code for this page only; shared behaviour is in assets/lesson.js. */
-document.addEventListener('DOMContentLoaded', () => {
-const $ = s => document.querySelector(s);
-const root = document.documentElement;
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- shared maths ---------- */
-const ap = (A, x, y) => apply(A, [x, y]);   /* the library rule; lesson 7 introduces it */
-const unit = v => { const L = Math.hypot(v[0], v[1]); return [v[0]/L, v[1]/L]; };
-function fmt(x, dp = 3){ if (!isFinite(x)) return 'n/a'; if (Math.abs(x) < 1e-9) x = 0; return String(+x.toFixed(dp)).replace('-', '−'); }
+/* Plates 18.1 to 18.4. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (apply, eigen); drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, clamp = P.clamp;
+function $(s){ return document.querySelector(s); }
+function fmt(x, d){ return isFinite(x) ? P.fmt(x, d === undefined ? 3 : d) : 'n/a'; }
+function ap(A, x, y){ return apply(A, [x, y]); }   /* the library rule; lesson 7 introduces it */
+function blend(A, t){ return [1 + t * (A[0] - 1), t * A[1], t * A[2], 1 + t * (A[3] - 1)]; }
+var F12 = '500 12px ' + P.MONO, F11 = '11px ' + P.MONO, F11B = '500 11px ' + P.MONO;
 function niceDir(v){
-  let [x, y] = v;
-  const ax = Math.abs(x), ay = Math.abs(y);
-  const mn = Math.min(ax > 1e-9 ? ax : Infinity, ay > 1e-9 ? ay : Infinity);
-  let s = [x/mn, y/mn];
-  const isInt = s.every(t => Math.abs(t - Math.round(t)) < 1e-6) && Math.max(Math.abs(s[0]), Math.abs(s[1])) <= 12;
-  if (!isInt){ const mx = Math.max(ax, ay); s = [x/mx, y/mx]; }
+  var x = v[0], y = v[1], ax = Math.abs(x), ay = Math.abs(y);
+  var mn = Math.min(ax > 1e-9 ? ax : Infinity, ay > 1e-9 ? ay : Infinity);
+  var s = [x / mn, y / mn];
+  var whole = s.every(function(t){ return Math.abs(t - Math.round(t)) < 1e-6; }) && Math.max(Math.abs(s[0]), Math.abs(s[1])) <= 12;
+  if (!whole){ var mx = Math.max(ax, ay); s = [x / mx, y / mx]; }
   if (s[0] < -1e-9 || (Math.abs(s[0]) < 1e-9 && s[1] < 0)) s = [-s[0], -s[1]];
   return '(' + fmt(s[0]) + ', ' + fmt(s[1]) + ')';
 }
-/* eigen() comes from this leaf's library, sam.js (lesson 18) */
-
-/* ---------- canvas helpers ---------- */
-function colors(){
-  const s = getComputedStyle(root), g = n => s.getPropertyValue(n).trim();
-  return {ink:g('--ink'), muted:g('--muted'), rule:g('--rule'), grid:g('--grid'), v:g('--v'), av:g('--av'), eig:g('--eig'),
-    eigSoft:g('--eig-soft'), fill:g('--fill'), tgrid:g('--tgrid'), surface:g('--surface'), paper:g('--paper'),
-    mono:g('--f-mono'), disp:g('--f-display')};
+/* text at a pixel position on plane p */
+function pxText(p, s, X, Y, col, font, align, base){
+  var q = p.inv(X, Y); p.text(s, q.x, q.y, col, { font: font, align: align || 'center', base: base || 'middle' });
 }
-function prep(cv){
-  const r = cv.getBoundingClientRect(); const w = r.width, h = r.height;
-  if (w < 2 || h < 2) return null;
-  const dpr = window.devicePixelRatio || 1;
-  const W = Math.round(w*dpr), H = Math.round(h*dpr);
-  if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
-  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-  return {ctx, w, h};
+/* a label just beyond the point (x, y), pushed away from the origin and kept inside the canvas */
+function labelAt(p, s, x, y, col, font, push){
+  var X = p.X(x), Y = p.Y(y), dx = X - p.X(0), dy = Y - p.Y(0), L = Math.hypot(dx, dy) || 1;
+  X += dx / L * (push || 0); Y += dy / L * (push || 0);
+  p.ctx.save(); p.ctx.font = font; var tw = p.ctx.measureText(s).width; p.ctx.restore();
+  pxText(p, s, clamp(X, 4 + tw / 2, p.W - 4 - tw / 2), clamp(Y, 10, p.H - 10), col, font);
 }
-function view(w, h, xmin, xmax, ymin, ymax, pad = {l:0, r:0, t:0, b:0}){
-  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
-  const sx = iw/(xmax - xmin), sy = ih/(ymax - ymin);
-  return {xmin, xmax, ymin, ymax, w, h, sx, sy,
-    toX: x => pad.l + (x - xmin)*sx, toY: y => pad.t + ih - (y - ymin)*sy,
-    fromX: X => (X - pad.l)/sx + xmin, fromY: Y => (pad.t + ih - Y)/sy + ymin};
+/* a chart: the box x0..x1, y0..y1 drawn inside pixel margins m = {l, r, t, b} */
+function inset(p, x0, x1, y0, y1, m){
+  var sx = (p.W - m.l - m.r) / (x1 - x0), sy = (p.H - m.t - m.b) / (y1 - y0);
+  p.r = { x0: x0 - m.l / sx, x1: x1 + m.r / sx, y0: y0 - m.b / sy, y1: y1 + m.t / sy };
 }
-function drawGrid(ctx, V, c, step = 1){
-  ctx.lineWidth = 1; ctx.strokeStyle = c.grid; ctx.beginPath();
-  for (let x = Math.ceil(V.xmin/step)*step; x <= V.xmax + 1e-9; x += step){ const X = Math.round(V.toX(x)) + .5; ctx.moveTo(X, 0); ctx.lineTo(X, V.h); }
-  for (let y = Math.ceil(V.ymin/step)*step; y <= V.ymax + 1e-9; y += step){ const Y = Math.round(V.toY(y)) + .5; ctx.moveTo(0, Y); ctx.lineTo(V.w, Y); }
-  ctx.stroke();
-  ctx.strokeStyle = c.rule; ctx.lineWidth = 1.4; ctx.beginPath();
-  ctx.moveTo(V.toX(0), 0); ctx.lineTo(V.toX(0), V.h); ctx.moveTo(0, V.toY(0)); ctx.lineTo(V.w, V.toY(0)); ctx.stroke();
-}
-function arrow(ctx, V, x0, y0, x1, y1, color, w = 2.6, head = 11){
-  const X0 = V.toX(x0), Y0 = V.toY(y0), X1 = V.toX(x1), Y1 = V.toY(y1);
-  const dx = X1 - X0, dy = Y1 - Y0, L = Math.hypot(dx, dy); if (L < 1.5) return;
-  const ux = dx/L, uy = dy/L, hd = Math.min(head, L*.45);
-  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(X0, Y0); ctx.lineTo(X1 - ux*hd*.7, Y1 - uy*hd*.7); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(X1, Y1);
-  ctx.lineTo(X1 - ux*hd - uy*hd*.42, Y1 - uy*hd + ux*hd*.42);
-  ctx.lineTo(X1 - ux*hd + uy*hd*.42, Y1 - uy*hd - ux*hd*.42);
-  ctx.closePath(); ctx.fill();
-}
-function fullLine(ctx, V, dx, dy, color, w, dash, ox = 0, oy = 0){
-  const k = 60; ctx.save(); ctx.setLineDash(dash || []); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'butt';
-  ctx.beginPath(); ctx.moveTo(V.toX(ox - k*dx), V.toY(oy - k*dy)); ctx.lineTo(V.toX(ox + k*dx), V.toY(oy + k*dy)); ctx.stroke(); ctx.restore();
-}
-function text(ctx, s, X, Y, color, font, align = 'left', base = 'middle'){
-  ctx.fillStyle = color; ctx.font = font; ctx.textAlign = align; ctx.textBaseline = base; ctx.fillText(s, X, Y);
-}
-/* place a label just beyond a point, pushed away from the origin, kept inside the canvas */
-function labelAt(ctx, V, s, x, y, color, font, push = 14){
-  let X = V.toX(x), Y = V.toY(y);
-  const ox = V.toX(0), oy = V.toY(0); let dx = X - ox, dy = Y - oy; const L = Math.hypot(dx, dy) || 1;
-  X += dx/L*push; Y += dy/L*push;
-  ctx.font = font; const tw = ctx.measureText(s).width;
-  X = Math.max(4 + tw/2, Math.min(V.w - 4 - tw/2, X)); Y = Math.max(10, Math.min(V.h - 10, Y));
-  text(ctx, s, X, Y, color, font, 'center');
+function path(p, pts, col, w){
+  var c = p.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; c.beginPath();
+  pts.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+  c.stroke(); c.restore();
 }
 
-/* ---------- HERO ---------- */
-const HA = [2, 1, 1, 2];
-const hero = {t:1, playing:!reduceMotion, phase:.36, last:0};
-function heroT(p){ // hold at 1, fall, hold at 0, rise
-  p = ((p % 1) + 1) % 1; const e = u => .5 - .5*Math.cos(Math.PI*u);
-  if (p < .35) return e(p/.35);
-  if (p < .5) return 1;
-  if (p < .85) return 1 - e((p - .5)/.35);
-  return 0;
-}
-function drawHero(){
-  const P = prep($('#heroCv')); if (!P) return; const {ctx, w, h} = P; const c = colors();
-  const V = view(w, h, -3.5, 3.5, -3.5, 3.5);
-  drawGrid(ctx, V, c);
-  const t = hero.t, M = [1 + t*(HA[0] - 1), t*HA[1], t*HA[2], 1 + t*(HA[3] - 1)];
-  fullLine(ctx, V, 1, 1, c.eigSoft, 10); fullLine(ctx, V, 1, -1, c.eigSoft, 10);
-  ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = c.muted; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.arc(V.toX(0), V.toY(0), V.sx, 0, 2*Math.PI); ctx.stroke(); ctx.restore();
-  ctx.strokeStyle = c.ink; ctx.lineWidth = 1.2; ctx.beginPath();
-  for (let i = 0; i <= 144; i++){ const a = i/144*2*Math.PI; const [x, y] = ap(M, Math.cos(a), Math.sin(a)); const X = V.toX(x), Y = V.toY(y); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }
-  ctx.stroke();
-  const eigs = [];
-  for (let k = 0; k < 24; k++){
-    const a = k*15*Math.PI/180, [x, y] = ap(M, Math.cos(a), Math.sin(a));
-    if ((k*15) % 90 === 45){ eigs.push([x, y]); continue; }
-    arrow(ctx, V, 0, 0, x, y, c.muted, 1.4, 7);
+/* ========== Plate 18.1: the blend ========== */
+(function(){
+  var cv = $('#heroCv'), p = new P.Plane(cv, { x0: -3.5, x1: 3.5, y0: -3.5, y1: 3.5 });
+  var A = [2, 1, 1, 2], t = 1, playing = !P.reduceMotion, phase = 0.36, last = 0;
+  var slider = $('#heroT'), btn = $('#heroPlay');
+  function ease(u){ return 0.5 - 0.5 * Math.cos(Math.PI * u); }
+  function blendAt(q){   /* hold at 1, fall, hold at 0, rise */
+    q = ((q % 1) + 1) % 1;
+    if (q < 0.35) return ease(q / 0.35);
+    if (q < 0.5) return 1;
+    if (q < 0.85) return 1 - ease((q - 0.5) / 0.35);
+    return 0;
   }
-  eigs.forEach(([x, y]) => arrow(ctx, V, 0, 0, x, y, c.eig, 3.2, 12));
-  const f = `500 12px ${c.mono}`;
-  labelAt(ctx, V, 'λ = ' + fmt(1 + t*2, 2), 1 + t*2 > 1.5 ? (1 + 2*t)*.7071 : .7071, (1 + t*2 > 1.5 ? (1 + 2*t) : 1)*.7071, c.eig, f, 16);
-  labelAt(ctx, V, 'λ = 1', -.7071, .7071, c.eig, f, 16);
-  $('#heroTOut').textContent = Math.round(t*100) + '%';
-}
-function heroTick(ts){
-  if (!hero.playing){ hero.last = 0; return; }
-  if (!hero.last) hero.last = ts;
-  const dt = Math.min(60, ts - hero.last); hero.last = ts;
-  hero.phase += dt/6500; hero.t = heroT(hero.phase); $('#heroT').value = hero.t; drawHero();
-  requestAnimationFrame(heroTick);
-}
-$('#heroPlay').addEventListener('click', () => {
-  hero.playing = !hero.playing; $('#heroPlay').textContent = hero.playing ? 'Pause' : 'Play';
-  if (hero.playing){ hero.phase = hero.t >= .999 ? .36 : (hero.t <= .001 ? .86 : .5 + .35*(1 - hero.t)); requestAnimationFrame(heroTick); }
-});
-$('#heroT').addEventListener('input', e => {
-  hero.playing = false; $('#heroPlay').textContent = 'Play'; hero.t = +e.target.value; drawHero();
-});
-if (reduceMotion){ $('#heroPlay').textContent = 'Play'; }
-
-/* ---------- PLATE A: hunt ---------- */
-const HU = {A:[2, 1, 1, 2], ang:20, len:1.15, reveal:false, found:new Set(), V:null};
-const EH = eigen(HU.A);
-const eTargets = EH.pairs.map(p => ({l:p.l, phi:((Math.atan2(p.v[1], p.v[0])*180/Math.PI) % 180 + 180) % 180, v:p.v}));
-function dev(A, th){
-  const t = th*Math.PI/180, x = Math.cos(t), y = Math.sin(t), [X, Y] = ap(A, x, y);
-  let d = Math.atan2(x*Y - y*X, x*X + y*Y)*180/Math.PI;
-  if (d > 90) d -= 180; if (d <= -90) d += 180; return d;
-}
-const wrapDeg = (a, m) => ((a % m) + m) % m;
-function lineDist(a, phi){ const d = wrapDeg(a - phi, 180); return Math.min(d, 180 - d); }
-function setAngle(a, snap){
-  a = wrapDeg(a, 360);
-  if (snap){
-    for (const T of eTargets){
-      if (lineDist(a, T.phi) < 3){
-        const c1 = T.phi, c2 = T.phi + 180;
-        const d1 = Math.min(wrapDeg(a - c1, 360), 360 - wrapDeg(a - c1, 360)), d2 = Math.min(wrapDeg(a - c2, 360), 360 - wrapDeg(a - c2, 360));
-        a = d1 <= d2 ? c1 : c2; break;
-      }
+  function draw(){
+    p.fit();
+    var c = p.ctx, M = blend(A, t), eigs = [], i, k;
+    p.grid({ every: 100 });   /* grid lines only: the hook needs no numbers */
+    p.fullLine(1, 1, C['eig-soft'], { w: 10 }); p.fullLine(1, -1, C['eig-soft'], { w: 10 });
+    c.save(); c.setLineDash([3, 4]); c.strokeStyle = C.muted; c.lineWidth = 1;
+    c.beginPath(); c.arc(p.X(0), p.Y(0), p.unit(), 0, 2 * Math.PI); c.stroke(); c.restore();
+    var ring = [];
+    for (i = 0; i <= 144; i++){ var a = i / 144 * 2 * Math.PI; ring.push(ap(M, Math.cos(a), Math.sin(a))); }
+    path(p, ring, C.ink, 1.2);
+    for (k = 0; k < 24; k++){
+      var b = k * 15 * Math.PI / 180, q = ap(M, Math.cos(b), Math.sin(b));
+      if ((k * 15) % 90 === 45){ eigs.push(q); continue; }
+      p.arrow(0, 0, q[0], q[1], C.muted, { w: 1.4, head: 7 });
     }
+    eigs.forEach(function(q){ p.arrow(0, 0, q[0], q[1], C.eig, { w: 3.2, head: 12 }); });
+    var big = 1 + 2 * t;
+    labelAt(p, 'λ = ' + fmt(big, 2), big > 1.5 ? big * 0.7071 : 0.7071, (big > 1.5 ? big : 1) * 0.7071, C.eig, F12, 16);
+    labelAt(p, 'λ = 1', -0.7071, 0.7071, C.eig, F12, 16);
+    $('#heroTOut').textContent = Math.round(t * 100) + '%';
   }
-  HU.ang = a; $('#huAng').value = Math.round(a) % 360; updateHunt();
-}
-function updateHunt(){
-  const t = HU.ang*Math.PI/180, v = [HU.len*Math.cos(t), HU.len*Math.sin(t)], Av = ap(HU.A, v[0], v[1]);
-  const d = dev(HU.A, HU.ang), on = Math.abs(d) < .5;
-  $('#huAngOut').textContent = fmt(HU.ang, 1) + '°';
-  $('#huV').textContent = '(' + fmt(v[0], 2) + ', ' + fmt(v[1], 2) + ')';
-  $('#huAv').textContent = '(' + fmt(Av[0], 2) + ', ' + fmt(Av[1], 2) + ')';
-  $('#huDev').textContent = on ? '0°' : fmt(Math.abs(d), 1) + '°';
-  const st = $('#huStatus');
-  if (on){
-    const lam = (Av[0]*v[0] + Av[1]*v[1])/(v[0]*v[0] + v[1]*v[1]);
-    eTargets.forEach((T, i) => { if (lineDist(HU.ang, T.phi) < .6) HU.found.add(i); });
-    st.className = 'status on';
-    st.innerHTML = '<strong>On the line.</strong> Av = ' + fmt(lam, 2) + 'v, so this direction is an eigenvector with λ = ' + fmt(lam, 2) + '.' +
-      (Math.abs(lam - 1) < 1e-6 ? ' Here A leaves the arrow exactly as it was.' : ' Here A stretches the arrow to ' + fmt(lam, 2) + ' times its length.');
-  } else {
-    st.className = 'status';
-    st.innerHTML = 'Av has been turned <strong>' + fmt(Math.abs(d), 1) + '°</strong> ' + (d > 0 ? 'anticlockwise' : 'clockwise') + ' off the line of v. Keep turning v.';
+  function tick(ts){
+    if (!playing){ last = 0; return; }
+    if (!last) last = ts;
+    var dt = Math.min(60, ts - last); last = ts;
+    phase += dt / 6500; t = blendAt(phase); slider.value = t; draw();
+    requestAnimationFrame(tick);
   }
-  $('#huFound').textContent = HU.found.size + ' of ' + eTargets.length + (HU.found.size === eTargets.length ? ', all found' : '');
-  if (HU.found.size === eTargets.length && !HU.reveal){ HU.reveal = true; $('#huReveal').textContent = 'Hide the directions'; }
-  drawHunt(); drawHuntCurve();
-}
-function drawHunt(){
-  const cv = $('#huCv'), P = prep(cv); if (!P) return; const {ctx, w, h} = P; const c = colors();
-  const V = view(w, h, -4, 4, -4, 4); HU.V = V; drawGrid(ctx, V, c);
-  const t = HU.ang*Math.PI/180, dx = Math.cos(t), dy = Math.sin(t);
-  const v = [HU.len*dx, HU.len*dy], Av = ap(HU.A, v[0], v[1]), on = Math.abs(dev(HU.A, HU.ang)) < .5;
-  const f = `500 12px ${c.mono}`;
-  if (HU.reveal){
-    eTargets.forEach(T => { fullLine(ctx, V, T.v[0], T.v[1], c.eigSoft, 12); });
-  }
-  fullLine(ctx, V, dx, dy, on ? c.eig : c.muted, on ? 2 : 1.2, on ? [] : [5, 5]);
-  if (HU.reveal){
-    eTargets.forEach(T => { const s = T.l > 2 ? 3.55 : 3.1; labelAt(ctx, V, 'λ = ' + fmt(T.l), T.v[0]*s, T.v[1]*s, c.eig, f, 0); });
-  }
-  arrow(ctx, V, 0, 0, Av[0], Av[1], on ? c.eig : c.av, 3.2, 13);
-  arrow(ctx, V, 0, 0, v[0], v[1], c.v, 3.2, 13);
-  ctx.beginPath(); ctx.arc(V.toX(v[0]), V.toY(v[1]), 8, 0, 2*Math.PI); ctx.fillStyle = c.surface; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = c.v; ctx.stroke();
-  const fi = `italic 600 17px ${c.disp}`;
-  labelAt(ctx, V, 'Av', Av[0], Av[1], on ? c.eig : c.av, fi, 16);
-  if (Math.hypot(Av[0] - v[0], Av[1] - v[1]) > .5 || !on) labelAt(ctx, V, 'v', v[0]*.55 - dy*.28, v[1]*.55 + dx*.28, c.v, fi, 0);
-}
-function drawHuntCurve(){
-  const cv = $('#huCurve'), P = prep(cv); if (!P) return; const {ctx, w, h} = P; const c = colors();
-  let maxD = 0; for (let a = 0; a < 180; a += 1) maxD = Math.max(maxD, Math.abs(dev(HU.A, a)));
-  const Y = Math.max(15, Math.ceil(maxD/10)*10);
-  const V = view(w, h, 0, 180, -Y, Y, {l:46, r:12, t:12, b:24});
-  const f = `400 11px ${c.mono}`;
-  ctx.strokeStyle = c.grid; ctx.lineWidth = 1; ctx.beginPath();
-  [0, 45, 90, 135, 180].forEach(a => { const X = Math.round(V.toX(a)) + .5; ctx.moveTo(X, V.toY(Y)); ctx.lineTo(X, V.toY(-Y)); });
-  [-Y, Y].forEach(y => { const yy = Math.round(V.toY(y)) + .5; ctx.moveTo(V.toX(0), yy); ctx.lineTo(V.toX(180), yy); });
-  ctx.stroke();
-  ctx.strokeStyle = c.rule; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(V.toX(0), V.toY(0)); ctx.lineTo(V.toX(180), V.toY(0)); ctx.stroke();
-  [0, 45, 90, 135, 180].forEach(a => text(ctx, a + '°', V.toX(a), h - 10, c.muted, f, 'center'));
-  text(ctx, '+' + Y + '°', V.toX(0) - 8, V.toY(Y), c.muted, f, 'right');
-  text(ctx, '0°', V.toX(0) - 8, V.toY(0), c.muted, f, 'right');
-  text(ctx, '−' + Y + '°', V.toX(0) - 8, V.toY(-Y), c.muted, f, 'right');
-  ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath();
-  let prev = null;
-  for (let a = 0; a <= 180.001; a += .5){
-    const d = dev(HU.A, a), X = V.toX(a), Yp = V.toY(d);
-    if (prev === null || Math.abs(d - prev) > 60) ctx.moveTo(X, Yp); else ctx.lineTo(X, Yp);
-    prev = d;
-  }
-  ctx.stroke();
-  eTargets.forEach((T, i) => {
-    if (!(HU.reveal || HU.found.has(i))) return;
-    const X = V.toX(T.phi), Y0 = V.toY(0);
-    ctx.beginPath(); ctx.arc(X, Y0, 6, 0, 2*Math.PI); ctx.fillStyle = c.eig; ctx.fill();
-    text(ctx, 'λ = ' + fmt(T.l), X + 9, Y0 - 12, c.eig, `500 12px ${c.mono}`, 'left');
+  btn.addEventListener('click', function(){
+    playing = !playing; btn.textContent = playing ? 'Pause' : 'Play';
+    if (playing){ phase = t >= 0.999 ? 0.36 : (t <= 0.001 ? 0.86 : 0.5 + 0.35 * (1 - t)); requestAnimationFrame(tick); }
   });
-  const th = wrapDeg(HU.ang, 180), d = dev(HU.A, th);
-  ctx.strokeStyle = c.v; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(V.toX(th), V.toY(Y)); ctx.lineTo(V.toX(th), V.toY(-Y)); ctx.stroke(); ctx.setLineDash([]);
-  ctx.beginPath(); ctx.arc(V.toX(th), V.toY(d), 5.5, 0, 2*Math.PI); ctx.fillStyle = c.v; ctx.fill();
-}
-(() => {
-  const cv = $('#huCv'); let drag = false;
-  const move = e => {
-    const V = HU.V; if (!V) return; const r = cv.getBoundingClientRect();
-    const x = V.fromX(e.clientX - r.left), y = V.fromY(e.clientY - r.top), L = Math.hypot(x, y);
-    if (L < .12) return;
-    HU.len = Math.max(.4, Math.min(1.3, L)); setAngle(Math.atan2(y, x)*180/Math.PI, true);
-  };
-  /* touch: a finger that starts on the round tip of v drags it; a finger anywhere else scrolls the page */
-  const onTip = (cx, cy) => {
-    const V = HU.V; if (!V) return false; const r = cv.getBoundingClientRect(), t = HU.ang*Math.PI/180;
-    return Math.hypot(V.toX(HU.len*Math.cos(t)) - (cx - r.left), V.toY(HU.len*Math.sin(t)) - (cy - r.top)) < 34;
-  };
-  cv.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'touch' && !onTip(e.clientX, e.clientY)) return;
-    drag = true; try { cv.setPointerCapture(e.pointerId); } catch(_){} move(e);
-  });
-  cv.addEventListener('touchstart', e => { const t = e.touches[0]; if (onTip(t.clientX, t.clientY)) e.preventDefault(); }, { passive: false });
-  cv.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, { passive: false });
-  cv.addEventListener('pointermove', e => { if (drag) move(e); });
-  ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { drag = false; }));
-  $('#huAng').addEventListener('input', e => setAngle(+e.target.value, false));
-  $('#huReveal').addEventListener('click', () => {
-    HU.reveal = !HU.reveal; $('#huReveal').textContent = HU.reveal ? 'Hide the directions' : 'Show both directions'; drawHunt(); drawHuntCurve();
-  });
+  slider.addEventListener('input', function(){ playing = false; btn.textContent = 'Play'; t = +slider.value; draw(); });
+  if (P.reduceMotion) btn.textContent = 'Play';
+  P.watch(cv, draw); draw();
+  if (playing) requestAnimationFrame(tick);
 })();
 
-/* ---------- PLATE B: iteration ---------- */
-const IT = {xs:[.10], timer:null};
-const TOTAL = 30000, STEADY = 2/3, MAXY = 40;
-const nextYear = x => .9*x + .2*(1 - x);
-function itStop(){ if (IT.timer){ clearInterval(IT.timer); IT.timer = null; } $('#itRun').disabled = false; }
-function itReset(){ itStop(); IT.xs = [+$('#itStart').value/100]; updateIter(); }
-function itAdd(n){
-  for (let i = 0; i < n && IT.xs.length - 1 < MAXY; i++) IT.xs.push(nextYear(IT.xs[IT.xs.length - 1]));
-}
-function updateIter(){
-  const k = IT.xs.length - 1, x = IT.xs[k];
-  $('#itStartOut').textContent = Math.round(IT.xs[0]*100) + '%';
-  const people = Math.round(x*TOTAL);
-  $('#itNow').innerHTML = '<strong>Year ' + k + ':</strong> ' + people.toLocaleString('en-GB').replace(/,/g, ' ') + ' people in Town A (' + fmt(x*100, 1) + '%), ' +
-    (TOTAL - people).toLocaleString('en-GB').replace(/,/g, ' ') + ' in Town B.';
-  const rows = [], start = Math.max(0, k - 5);
-  for (let i = start; i <= k; i++){
-    const g = (IT.xs[i] - STEADY)*100, gp = i > 0 ? (IT.xs[i - 1] - STEADY)*100 : null;
-    const ratio = (i > 0 && Math.abs(gp) > 1e-9) ? fmt(g/gp, 3) : 'n/a';
-    rows.push('<tr><td>' + i + '</td><td class="num">' + fmt(IT.xs[i]*100, 2) + '%</td><td class="num">' + (g >= 0 ? '+' : '') + fmt(g, 2) + ' pts</td><td class="num">' + ratio + '</td></tr>');
+/* ========== Plate 18.2: hunt the directions ========== */
+(function(){
+  var cv = $('#huCv'), p = new P.Plane(cv, { x0: -4, x1: 4, y0: -4, y1: 4 });
+  var cc = $('#huCurve'), pc = new P.Plane(cc, { x0: 0, x1: 180, y0: -15, y1: 15 });
+  var A = [2, 1, 1, 2], ang = 20, size = 1.15, reveal = false, found = new Set();
+  var targets = eigen(A).pairs.map(function(q){ return { l: q.l, phi: ((Math.atan2(q.v[1], q.v[0]) * 180 / Math.PI) % 180 + 180) % 180, v: q.v }; });
+  /* how many degrees Av sits off the line of v, for v at angle th */
+  function off(th){
+    var r = th * Math.PI / 180, x = Math.cos(r), y = Math.sin(r), o = ap(A, x, y);
+    var d = Math.atan2(x * o[1] - y * o[0], x * o[0] + y * o[1]) * 180 / Math.PI;
+    if (d > 90) d -= 180; if (d <= -90) d += 180; return d;
   }
-  $('#itRows').innerHTML = rows.join('');
-  const cc = IT.xs[0] - STEADY;
-  $('#itMix').textContent = 'c = ' + fmt(IT.xs[0], 2) + ' − 0.667 = ' + fmt(cc, 3) + ', so after ' + k + ' year' + (k === 1 ? '' : 's') + ' the gap part is ' + fmt(cc, 3) + ' × 0.7^' + k + ' = ' + fmt(cc*Math.pow(.7, k), 4);
-  $('#itStep').disabled = k >= MAXY; if (k >= MAXY) itStop();
-  drawIter(); drawIterChart();
-}
-function drawIter(){
-  const P = prep($('#itCv')); if (!P) return; const {ctx, w, h} = P; const c = colors();
-  const V = view(w, h, -.1, 1.12, -.1, 1.12);
-  drawGrid(ctx, V, c, .1);
-  const f = `400 11px ${c.mono}`;
-  [0, .5, 1].forEach(t => { if (t) { text(ctx, Math.round(t*100) + '%', V.toX(t), V.toY(0) + 12, c.muted, f, 'center'); text(ctx, Math.round(t*100) + '%', V.toX(0) - 5, V.toY(t), c.muted, f, 'right'); } });
-  text(ctx, 'Town A share →', V.toX(1.1), V.toY(-.06), c.muted, f, 'right');
-  ctx.save(); ctx.translate(V.toX(-.065), V.toY(1.1)); ctx.rotate(-Math.PI/2); text(ctx, 'Town B share →', 0, 0, c.muted, f, 'right'); ctx.restore();
-  // all possible splits
-  ctx.strokeStyle = c.muted; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(V.toX(0), V.toY(1)); ctx.lineTo(V.toX(1), V.toY(0)); ctx.stroke();
-  text(ctx, 'every possible split', V.toX(.2) + 8, V.toY(.8) - 4, c.muted, f, 'left', 'bottom');
-  // eigen line lambda = 1
-  ctx.strokeStyle = c.eigSoft; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(V.toX(0), V.toY(0)); ctx.lineTo(V.toX(1.12), V.toY(.56)); ctx.stroke();
-  // gap direction arrows along (1,-1) around the steady point
-  ctx.save(); ctx.setLineDash([4, 4]);
-  arrow(ctx, V, STEADY, 1/3, STEADY + .2, 1/3 - .2, c.eig, 1.5, 8); arrow(ctx, V, STEADY, 1/3, STEADY - .2, 1/3 + .2, c.eig, 1.5, 8);
-  ctx.restore();
-  text(ctx, 'λ = 0.7 along (1, −1)', V.toX(STEADY + .2) + 6, V.toY(1/3 - .2) + 4, c.eig, `500 11px ${c.mono}`, 'left', 'top');
-  text(ctx, 'λ = 1 along (2, 1)', V.toX(1.1), V.toY(.55) - 10, c.eig, `500 11px ${c.mono}`, 'right', 'bottom');
-  // vectors
-  const x0 = IT.xs[0], xk = IT.xs[IT.xs.length - 1];
-  arrow(ctx, V, 0, 0, x0, 1 - x0, c.v, 2.4, 11);
-  if (IT.xs.length > 1) arrow(ctx, V, 0, 0, xk, 1 - xk, c.av, 2.6, 11);
-  IT.xs.forEach((x, i) => {
-    if (i === 0) return;
-    ctx.beginPath(); ctx.arc(V.toX(x), V.toY(1 - x), i === IT.xs.length - 1 ? 5.5 : 3.2, 0, 2*Math.PI); ctx.fillStyle = c.av; ctx.fill();
+  function wrapDeg(a, m){ return ((a % m) + m) % m; }
+  function lineDist(a, phi){ var d = wrapDeg(a - phi, 180); return Math.min(d, 180 - d); }
+  function tip(){ var r = ang * Math.PI / 180; return [size * Math.cos(r), size * Math.sin(r)]; }
+  function setAngle(a, snap){
+    a = wrapDeg(a, 360);
+    if (snap){
+      for (var i = 0; i < targets.length; i++){
+        var T = targets[i];
+        if (lineDist(a, T.phi) < 3){
+          var d1 = Math.min(wrapDeg(a - T.phi, 360), 360 - wrapDeg(a - T.phi, 360)), d2 = Math.min(wrapDeg(a - T.phi - 180, 360), 360 - wrapDeg(a - T.phi - 180, 360));
+          a = d1 <= d2 ? T.phi : T.phi + 180; break;
+        }
+      }
+    }
+    ang = a; $('#huAng').value = Math.round(a) % 360; update();
+  }
+  function drawPlane(){
+    p.fit(); p.grid({ every: 2 });
+    var r = ang * Math.PI / 180, dx = Math.cos(r), dy = Math.sin(r), v = tip(), Av = ap(A, v[0], v[1]), on = Math.abs(off(ang)) < 0.5;
+    if (reveal) targets.forEach(function(T){ p.fullLine(T.v[0], T.v[1], C['eig-soft'], { w: 12 }); });
+    p.fullLine(dx, dy, on ? C.eig : C.muted, on ? { w: 2 } : { w: 1.2, dash: [5, 5] });
+    if (reveal) targets.forEach(function(T){ var s = T.l > 2 ? 3.55 : 3.1; labelAt(p, 'λ = ' + fmt(T.l), T.v[0] * s, T.v[1] * s, C.eig, F12, 0); });
+    p.arrow(0, 0, Av[0], Av[1], on ? C.eig : C.av, { w: 3.2, head: 13 });
+    p.arrow(0, 0, v[0], v[1], C.v, { w: 3.2, head: 13 });
+    p.dot(v[0], v[1], 8, C.v, { ring: true, lw: 2.4 });
+    labelAt(p, 'Av', Av[0], Av[1], on ? C.eig : C.av, P.VFONT, 16);
+    if (Math.hypot(Av[0] - v[0], Av[1] - v[1]) > 0.5 || !on) labelAt(p, 'v', v[0] * 0.55 - dy * 0.28, v[1] * 0.55 + dx * 0.28, C.v, P.VFONT, 0);
+  }
+  function drawCurve(){
+    pc.fit();
+    var maxD = 0, a, c = pc.ctx;
+    for (a = 0; a < 180; a += 1) maxD = Math.max(maxD, Math.abs(off(a)));
+    var Y = Math.max(15, Math.ceil(maxD / 10) * 10);
+    inset(pc, 0, 180, -Y, Y, { l: 46, r: 12, t: 12, b: 24 });
+    [0, 45, 90, 135, 180].forEach(function(x){ pc.line(x, -Y, x, Y, C.grid, { w: 1 }); });
+    [-Y, Y].forEach(function(y){ pc.line(0, y, 180, y, C.grid, { w: 1 }); });
+    pc.line(0, 0, 180, 0, C.rule, { w: 1.4 });
+    [0, 45, 90, 135, 180].forEach(function(x){ pxText(pc, x + '°', pc.X(x), pc.H - 10, C.muted, F11); });
+    pxText(pc, '+' + Y + '°', pc.X(0) - 8, pc.Y(Y), C.muted, F11, 'right');
+    pxText(pc, '0°', pc.X(0) - 8, pc.Y(0), C.muted, F11, 'right');
+    pxText(pc, '−' + Y + '°', pc.X(0) - 8, pc.Y(-Y), C.muted, F11, 'right');
+    c.save(); c.strokeStyle = C.ink; c.lineWidth = 2; c.beginPath();
+    var prev = null;
+    for (a = 0; a <= 180.001; a += 0.5){
+      var d = off(a), X = pc.X(a), Yp = pc.Y(d);
+      if (prev === null || Math.abs(d - prev) > 60) c.moveTo(X, Yp); else c.lineTo(X, Yp);
+      prev = d;
+    }
+    c.stroke(); c.restore();
+    targets.forEach(function(T, i){
+      if (!(reveal || found.has(i))) return;
+      pc.dot(T.phi, 0, 6, C.eig);
+      pxText(pc, 'λ = ' + fmt(T.l), pc.X(T.phi) + 9, pc.Y(0) - 12, C.eig, F12, 'left');
+    });
+    var th = wrapDeg(ang, 180);
+    pc.line(th, -Y, th, Y, C.v, { w: 1.5, dash: [3, 3] });
+    pc.dot(th, off(th), 5.5, C.v);
+  }
+  function update(){
+    var v = tip(), Av = ap(A, v[0], v[1]), d = off(ang), on = Math.abs(d) < 0.5, st = $('#huStatus');
+    $('#huAngOut').textContent = fmt(ang, 1) + '°';
+    $('#huV').textContent = '(' + fmt(v[0], 2) + ', ' + fmt(v[1], 2) + ')';
+    $('#huAv').textContent = '(' + fmt(Av[0], 2) + ', ' + fmt(Av[1], 2) + ')';
+    $('#huDev').textContent = on ? '0°' : fmt(Math.abs(d), 1) + '°';
+    if (on){
+      var lam = (Av[0] * v[0] + Av[1] * v[1]) / (v[0] * v[0] + v[1] * v[1]);
+      targets.forEach(function(T, i){ if (lineDist(ang, T.phi) < 0.6) found.add(i); });
+      st.className = 'status on';
+      st.innerHTML = '<strong>On the line.</strong> Av = ' + fmt(lam, 2) + 'v, so this direction is an eigenvector with λ = ' + fmt(lam, 2) + '.' +
+        (Math.abs(lam - 1) < 1e-6 ? ' Here A leaves the arrow exactly as it was.' : ' Here A stretches the arrow to ' + fmt(lam, 2) + ' times its length.');
+    } else {
+      st.className = 'status';
+      st.innerHTML = 'Av has been turned <strong>' + fmt(Math.abs(d), 1) + '°</strong> ' + (d > 0 ? 'anticlockwise' : 'clockwise') + ' off the line of v. Keep turning v.';
+    }
+    $('#huFound').textContent = found.size + ' of ' + targets.length + (found.size === targets.length ? ', all found' : '');
+    if (found.size === targets.length && !reveal){ reveal = true; $('#huReveal').textContent = 'Hide the directions'; }
+    drawPlane(); drawCurve();
+  }
+  /* a pointer or finger that starts on the round tip of v drags it; a finger anywhere else scrolls the page */
+  P.draggable(p, function(){ var v = tip(); return [{ id: 'v', x: v[0], y: v[1] }]; }, function(id, x, y){
+    var L = Math.hypot(x, y); if (L < 0.12) return;
+    size = clamp(L, 0.4, 1.3); setAngle(Math.atan2(y, x) * 180 / Math.PI, true);
   });
-  ctx.beginPath(); ctx.arc(V.toX(x0), V.toY(1 - x0), 5.5, 0, 2*Math.PI); ctx.fillStyle = c.v; ctx.fill();
-  ctx.beginPath(); ctx.arc(V.toX(STEADY), V.toY(1/3), 8, 0, 2*Math.PI); ctx.strokeStyle = c.eig; ctx.lineWidth = 2.2; ctx.stroke();
-}
-function drawIterChart(){
-  const P = prep($('#itChart')); if (!P) return; const {ctx, w, h} = P; const c = colors();
-  const N = Math.max(25, IT.xs.length - 1);
-  const V = view(w, h, 0, N, 0, 100, {l:44, r:12, t:12, b:24});
-  const f = `400 11px ${c.mono}`;
-  ctx.strokeStyle = c.grid; ctx.lineWidth = 1; ctx.beginPath();
-  [0, 25, 50, 75, 100].forEach(y => { const Y = Math.round(V.toY(y)) + .5; ctx.moveTo(V.toX(0), Y); ctx.lineTo(V.toX(N), Y); });
-  ctx.stroke();
-  [0, 50, 100].forEach(y => text(ctx, y + '%', V.toX(0) - 8, V.toY(y), c.muted, f, 'right'));
-  for (let yr = 0; yr <= N; yr += 5) text(ctx, String(yr), V.toX(yr), h - 10, c.muted, f, 'center');
-  text(ctx, 'year', V.toX(N), h - 10, c.muted, f, 'right');
-  ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = c.eig; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(V.toX(0), V.toY(STEADY*100)); ctx.lineTo(V.toX(N), V.toY(STEADY*100)); ctx.stroke(); ctx.restore();
-  text(ctx, '66.7%', V.toX(N) - 2, V.toY(STEADY*100) - 9, c.eig, `500 11px ${c.mono}`, 'right');
-  ctx.strokeStyle = c.av; ctx.lineWidth = 2.2; ctx.beginPath();
-  IT.xs.forEach((x, i) => { const X = V.toX(i), Y = V.toY(x*100); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.stroke();
-  IT.xs.forEach((x, i) => { ctx.beginPath(); ctx.arc(V.toX(i), V.toY(x*100), i ? 2.8 : 4.5, 0, 2*Math.PI); ctx.fillStyle = i ? c.av : c.v; ctx.fill(); });
-}
-$('#itStart').addEventListener('input', itReset);
-$('#itReset').addEventListener('click', itReset);
-$('#itStep').addEventListener('click', () => { itStop(); itAdd(1); updateIter(); });
-$('#itRun').addEventListener('click', () => {
-  itStop();
-  if (reduceMotion){ itAdd(25); updateIter(); return; }
-  let left = 25; $('#itRun').disabled = true;
-  IT.timer = setInterval(() => { itAdd(1); left--; updateIter(); if (left <= 0 || IT.xs.length - 1 >= MAXY) itStop(); }, 140);
-});
-
-/* ---------- PLATE C: lab ---------- */
-const LB = {A:[2, 1, 1, 2], t:1};
-const ids = ['a11', 'a12', 'a21', 'a22'];
-const pbox = $('#lbPresets');
-const presets = [...pbox.querySelectorAll('button')].map(b => ({name: b.textContent, A: b.dataset.a.split(',').map(Number)}));
-pbox.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { LB.A = presets[i].A.slice(); ids.forEach((id, j) => { $('#' + id).value = presets[i].A[j]; }); updateLab(); }));
-ids.forEach((id, j) => $('#' + id).addEventListener('input', e => { const v = parseFloat(e.target.value); if (isFinite(v)){ LB.A[j] = v; updateLab(); } }));
-$('#lbT').addEventListener('input', e => { LB.t = +e.target.value; $('#lbTOut').textContent = Math.round(LB.t*100) + '%'; drawLab(); });
-
-function charEq(tr, det){
-  let s = 'λ²';
-  if (Math.abs(tr) > 1e-9) s += (tr > 0 ? ' − ' : ' + ') + (Math.abs(Math.abs(tr) - 1) < 1e-9 ? '' : fmt(Math.abs(tr))) + 'λ';
-  if (Math.abs(det) > 1e-9) s += (det > 0 ? ' + ' : ' − ') + fmt(Math.abs(det));
-  return s + ' = 0';
-}
-function updateLab(){
-  const A = LB.A, E = eigen(A);
-  pbox.querySelectorAll('.tog').forEach((b, i) => b.setAttribute('aria-pressed', presets[i].A.every((v, j) => Math.abs(v - A[j]) < 1e-9) ? 'true' : 'false'));
-  $('#lbTr').textContent = fmt(A[0]) + ' + ' + fmt(A[3]).replace(/^−/, '(−') + (A[3] < 0 ? ')' : '') + ' = ' + fmt(E.tr);
-  $('#lbDet').textContent = fmt(A[0]*A[3]) + ' − ' + (A[1]*A[2] < 0 ? '(' + fmt(A[1]*A[2]) + ')' : fmt(A[1]*A[2])) + ' = ' + fmt(E.det);
-  $('#lbChar').textContent = charEq(E.tr, E.det);
-  $('#lbDisc').textContent = fmt(E.disc) + (E.disc > 1e-9 ? ', positive' : E.disc < -1e-9 ? ', negative' : ', zero');
-  let vals = '', vecs = '', verdict = '';
-  if (E.kind === 'complex'){
-    vals = fmt(E.re) + ' ± ' + fmt(E.im) + 'i (complex)'; vecs = 'none in the real plane';
-    verdict = 'The discriminant is negative, so there are no real eigenvalues. Every direction gets turned, and no line stays put. Rotations behave like this.';
-  } else if (E.kind === 'scalar'){
-    vals = fmt(E.pairs[0].l) + ' (repeated)'; vecs = 'every direction';
-    verdict = 'A only scales the whole plane by ' + fmt(E.pairs[0].l) + '. Every nonzero vector is an eigenvector with the same λ.';
-  } else if (E.kind === 'one'){
-    vals = fmt(E.pairs[0].l) + ' (repeated)'; vecs = niceDir(E.pairs[0].v);
-    verdict = 'One repeated eigenvalue, and only one direction survives. A shear behaves like this: it cannot be split into two pure stretches.';
-  } else {
-    vals = E.pairs.map(p => fmt(p.l)).join(' and '); vecs = E.pairs.map(p => niceDir(p.v)).join(' and ');
-    const notes = ['Two real eigenvalues, so two directions stay on their lines.'];
-    if (Math.abs(A[1] - A[2]) < 1e-9) notes.push('The matrix is symmetric, so the two directions are perpendicular.');
-    if (E.pairs.some(p => p.l < -1e-9)) notes.push('A negative λ flips that direction through the origin.');
-    if (E.pairs.some(p => Math.abs(p.l) < 1e-9)) notes.push('λ = 0 crushes that direction to the origin, which is why det = 0.');
-    if (E.pairs.some(p => Math.abs(p.l - 1) < 1e-9)) notes.push('λ = 1 means that direction is left exactly as it was.');
-    verdict = notes.join(' ');
-  }
-  $('#lbVals').textContent = vals; $('#lbVecs').textContent = vecs; $('#lbVerdict').textContent = verdict;
-  drawLab();
-}
-function drawLab(){
-  const P = prep($('#lbCv')); if (!P) return; const {ctx, w, h} = P; const c = colors();
-  const V = view(w, h, -4, 4, -4, 4); drawGrid(ctx, V, c);
-  const t = LB.t, A = LB.A, M = [1 + t*(A[0] - 1), t*A[1], t*A[2], 1 + t*(A[3] - 1)], E = eigen(A);
-  // transformed grid
-  ctx.strokeStyle = c.tgrid; ctx.lineWidth = 1.1; ctx.beginPath();
-  for (let i = -8; i <= 8; i++){
-    let p = ap(M, i, -8), q = ap(M, i, 8); ctx.moveTo(V.toX(p[0]), V.toY(p[1])); ctx.lineTo(V.toX(q[0]), V.toY(q[1]));
-    p = ap(M, -8, i); q = ap(M, 8, i); ctx.moveTo(V.toX(p[0]), V.toY(p[1])); ctx.lineTo(V.toX(q[0]), V.toY(q[1]));
-  }
-  ctx.stroke();
-  // unit square image
-  const sq = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => ap(M, x, y));
-  ctx.beginPath(); sq.forEach(([x, y], i) => i ? ctx.lineTo(V.toX(x), V.toY(y)) : ctx.moveTo(V.toX(x), V.toY(y))); ctx.closePath();
-  ctx.fillStyle = c.fill; ctx.fill(); ctx.strokeStyle = c.v; ctx.lineWidth = 1.6; ctx.stroke();
-  const f = `500 12px ${c.mono}`;
-  if (E.kind === 'complex'){
-    text(ctx, 'no real eigen-directions', 10, 16, c.av, f, 'left');
-    return;
-  }
-  if (E.kind === 'scalar'){
-    const lt = 1 + t*(E.pairs[0].l - 1);
-    for (let k = 0; k < 8; k++){ const a = k*Math.PI/4, ux = Math.cos(a), uy = Math.sin(a); arrow(ctx, V, 0, 0, lt*ux, lt*uy, c.eig, 2.4, 10); }
-    text(ctx, 'every direction: λ = ' + fmt(E.pairs[0].l), 10, 16, c.eig, f, 'left');
-    return;
-  }
-  E.pairs.forEach(p => fullLine(ctx, V, p.v[0], p.v[1], c.eigSoft, 12));
-  E.pairs.forEach(p => {
-    const lt = 1 + t*(p.l - 1), [ux, uy] = p.v;
-    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = c.eig; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(V.toX(0), V.toY(0)); ctx.lineTo(V.toX(ux), V.toY(uy)); ctx.stroke(); ctx.restore();
-    if (Math.abs(lt) > .04) arrow(ctx, V, 0, 0, lt*ux, lt*uy, c.eig, 3.2, 12);
-    else { ctx.beginPath(); ctx.arc(V.toX(0), V.toY(0), 5, 0, 2*Math.PI); ctx.fillStyle = c.eig; ctx.fill(); }
-    const s = Math.max(Math.abs(lt), 1) * Math.sign(lt || 1);
-    const L = Math.min(3.4, Math.abs(s) + .55) * Math.sign(s);
-    labelAt(ctx, V, 'λ = ' + fmt(lt, 2), ux*L, uy*L, c.eig, f, 0);
+  $('#huAng').addEventListener('input', function(e){ setAngle(+e.target.value, false); });
+  $('#huReveal').addEventListener('click', function(){
+    reveal = !reveal; $('#huReveal').textContent = reveal ? 'Hide the directions' : 'Show both directions'; drawPlane(); drawCurve();
   });
-}
+  P.watch(cv, drawPlane); P.watch(cc, drawCurve); update();
+})();
 
-/* ---------- redraw plumbing ---------- */
-function drawAll(){ drawHero(); drawHunt(); drawHuntCurve(); drawIter(); drawIterChart(); drawLab(); }
-const ro = new ResizeObserver(() => drawAll());
-['#heroCv', '#huCv', '#huCurve', '#itCv', '#itChart', '#lbCv'].forEach(s => ro.observe($(s)));
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
-new MutationObserver(drawAll).observe(root, {attributes:true, attributeFilter:['data-theme']});
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+/* ========== Plate 18.3: run the years ========== */
+(function(){
+  var cv = $('#itCv'), p = new P.Plane(cv, { x0: -0.2, x1: 1.12, y0: -0.2, y1: 1.18 });
+  var ch = $('#itChart'), pc = new P.Plane(ch, { x0: 0, x1: 25, y0: 0, y1: 100 });
+  var M = [0.9, 0.2, 0.1, 0.8], TOTAL = 30000, STEADY = 2 / 3, MAXY = 40, xs = [0.1], timer = null;
+  function nextYear(x){ return ap(M, x, 1 - x)[0]; }
+  function people(n){ return n.toLocaleString('en-GB').replace(/,/g, ' '); }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } $('#itRun').disabled = false; }
+  function reset(){ stop(); xs = [+$('#itStart').value / 100]; update(); }
+  function addYears(n){ for (var i = 0; i < n && xs.length - 1 < MAXY; i++) xs.push(nextYear(xs[xs.length - 1])); }
+  function drawPlane(){
+    p.fit();
+    var c = p.ctx, k;
+    for (k = -2; k <= 11; k++){ p.line(k / 10, -0.2, k / 10, 1.18, C.grid, { w: 1 }); p.line(-0.2, k / 10, 1.12, k / 10, C.grid, { w: 1 }); }
+    p.line(0, -0.2, 0, 1.18, C.rule, { w: 1.4 }); p.line(-0.2, 0, 1.12, 0, C.rule, { w: 1.4 });
+    [0.5, 1].forEach(function(s){
+      p.text(Math.round(s * 100) + '%', s, 0, C.muted, { font: F11, dy: 12 });
+      p.text(Math.round(s * 100) + '%', 0, s, C.muted, { font: F11, align: 'right', dx: -5 });
+    });
+    /* the axis names sit beyond the tick labels, so that neither covers the other on a phone */
+    p.text('Town A share →', 1.1, -0.2, C.muted, { font: F11, align: 'right', base: 'bottom', dy: -3 });
+    p.text('↑ Town B share', -0.2, 1.18, C.muted, { font: F11, align: 'left', base: 'top', dx: 4, dy: 3 });
+    /* every possible split */
+    p.line(0, 1, 1, 0, C.muted, { w: 1.4 });
+    p.text('every possible split', 0.2, 0.8, C.muted, { font: F11, align: 'left', base: 'bottom', dx: 8, dy: -4 });
+    /* the eigen-line for λ = 1, and the gap direction (1, −1) about the steady split */
+    p.line(0, 0, 1.12, 0.56, C['eig-soft'], { w: 12 });
+    p.arrow(STEADY, 1 / 3, STEADY + 0.2, 1 / 3 - 0.2, C.eig, { w: 1.5, head: 8, dash: [4, 4] });
+    p.arrow(STEADY, 1 / 3, STEADY - 0.2, 1 / 3 + 0.2, C.eig, { w: 1.5, head: 8, dash: [4, 4] });
+    p.text('λ = 0.7', 0.8, 0.17, C.eig, { font: F11B, align: 'right' });
+    p.text('along (1, −1)', 0.8, 0.17, C.eig, { font: F11B, align: 'right', dy: 15 });
+    p.text('λ = 1 along (2, 1)', 1.1, 0.55, C.eig, { font: F11B, align: 'right', base: 'bottom', dy: -10 });
+    /* the starting split, each year's split and the latest */
+    var x0 = xs[0], xk = xs[xs.length - 1];
+    p.arrow(0, 0, x0, 1 - x0, C.v, { w: 2.4, head: 11 });
+    if (xs.length > 1) p.arrow(0, 0, xk, 1 - xk, C.av, { w: 2.6, head: 11 });
+    xs.forEach(function(x, i){ if (i) p.dot(x, 1 - x, i === xs.length - 1 ? 5.5 : 3.2, C.av); });
+    p.dot(x0, 1 - x0, 5.5, C.v);
+    p.dot(STEADY, 1 / 3, 8, C.eig, { ring: true, fill: 'transparent', lw: 2.2 });
+  }
+  function drawChart(){
+    pc.fit();
+    var N = Math.max(25, xs.length - 1), yr;
+    inset(pc, 0, N, 0, 100, { l: 44, r: 12, t: 12, b: 24 });
+    [0, 25, 50, 75, 100].forEach(function(y){ pc.line(0, y, N, y, C.grid, { w: 1 }); });
+    [0, 50, 100].forEach(function(y){ pxText(pc, y + '%', pc.X(0) - 8, pc.Y(y), C.muted, F11, 'right'); });
+    for (yr = 0; yr <= N; yr += 5) pxText(pc, String(yr), pc.X(yr), pc.H - 10, C.muted, F11);
+    pxText(pc, 'year', pc.X(0) - 8, pc.H - 10, C.muted, F11, 'right');
+    pc.line(0, STEADY * 100, N, STEADY * 100, C.eig, { w: 1.6, dash: [6, 4] });
+    pxText(pc, '66.7%', pc.X(N) - 2, pc.Y(STEADY * 100) - 9, C.eig, F11B, 'right');
+    path(pc, xs.map(function(x, i){ return [i, x * 100]; }), C.av, 2.2);
+    xs.forEach(function(x, i){ pc.dot(i, x * 100, i ? 2.8 : 4.5, i ? C.av : C.v); });
+  }
+  function update(){
+    var k = xs.length - 1, x = xs[k], n = Math.round(x * TOTAL);
+    $('#itStartOut').textContent = Math.round(xs[0] * 100) + '%';
+    $('#itNow').innerHTML = '<strong>Year ' + k + ':</strong> ' + people(n) + ' people in Town A (' + fmt(x * 100, 1) + '%), ' + people(TOTAL - n) + ' in Town B.';
+    var rows = [], i;
+    for (i = Math.max(0, k - 5); i <= k; i++){
+      var g = (xs[i] - STEADY) * 100, gp = i > 0 ? (xs[i - 1] - STEADY) * 100 : null;
+      var ratio = (i > 0 && Math.abs(gp) > 1e-9) ? fmt(g / gp, 3) : 'n/a';
+      rows.push('<tr><td>' + i + '</td><td class="num">' + fmt(xs[i] * 100, 2) + '%</td><td class="num">' + (g >= 0 ? '+' : '') + fmt(g, 2) + ' pts</td><td class="num">' + ratio + '</td></tr>');
+    }
+    $('#itRows').innerHTML = rows.join('');
+    var cc = xs[0] - STEADY;
+    $('#itMix').textContent = 'c = ' + fmt(xs[0], 2) + ' − 0.667 = ' + fmt(cc, 3) + ', so after ' + k + ' year' + (k === 1 ? '' : 's') + ' the gap part is ' + fmt(cc, 3) + ' × 0.7^' + k + ' = ' + fmt(cc * Math.pow(0.7, k), 4);
+    $('#itStep').disabled = k >= MAXY; if (k >= MAXY) stop();
+    drawPlane(); drawChart();
+  }
+  $('#itStart').addEventListener('input', reset);
+  $('#itReset').addEventListener('click', reset);
+  $('#itStep').addEventListener('click', function(){ stop(); addYears(1); update(); });
+  $('#itRun').addEventListener('click', function(){
+    stop();
+    if (P.reduceMotion){ addYears(25); update(); return; }
+    var left = 25; $('#itRun').disabled = true;
+    timer = setInterval(function(){ addYears(1); left--; update(); if (left <= 0 || xs.length - 1 >= MAXY) stop(); }, 140);
+  });
+  P.watch(cv, drawPlane); P.watch(ch, drawChart); reset();
+})();
 
-updateHunt(); itReset(); updateLab(); drawHero();
-if (hero.playing) requestAnimationFrame(heroTick);
+/* ========== Plate 18.4: matrix lab ========== */
+(function(){
+  var cv = $('#lbCv'), p = new P.Plane(cv, { x0: -4, x1: 4, y0: -4, y1: 4 });
+  var A = [2, 1, 1, 2], t = 1, ids = ['a11', 'a12', 'a21', 'a22'], box = $('#lbPresets');
+  var btns = Array.prototype.slice.call(box.querySelectorAll('button'));
+  var presets = btns.map(function(b){ return b.dataset.a.split(',').map(Number); });
+  function charEq(tr, dt){
+    var s = 'λ²';
+    if (Math.abs(tr) > 1e-9) s += (tr > 0 ? ' − ' : ' + ') + (Math.abs(Math.abs(tr) - 1) < 1e-9 ? '' : fmt(Math.abs(tr))) + 'λ';
+    if (Math.abs(dt) > 1e-9) s += (dt > 0 ? ' + ' : ' − ') + fmt(Math.abs(dt));
+    return s + ' = 0';
+  }
+  function draw(){
+    p.fit(); p.grid({ every: 2 });
+    var c = p.ctx, M = blend(A, t), E = eigen(A), i;
+    /* the moved grid */
+    c.save(); c.strokeStyle = C.tgrid; c.lineWidth = 1.1; c.beginPath();
+    for (i = -8; i <= 8; i++){
+      [[ap(M, i, -8), ap(M, i, 8)], [ap(M, -8, i), ap(M, 8, i)]].forEach(function(s){ c.moveTo(p.X(s[0][0]), p.Y(s[0][1])); c.lineTo(p.X(s[1][0]), p.Y(s[1][1])); });
+    }
+    c.stroke(); c.restore();
+    /* where the unit square lands */
+    var sq = [[0, 0], [1, 0], [1, 1], [0, 1]].map(function(q){ return ap(M, q[0], q[1]); });
+    c.save(); c.beginPath();
+    sq.forEach(function(q, k){ if (k) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+    c.closePath(); c.fillStyle = C.fill; c.fill(); c.strokeStyle = C.v; c.lineWidth = 1.6; c.stroke(); c.restore();
+    if (E.kind === 'complex'){ pxText(p, 'no real eigen-directions', 10, 16, C.av, F12, 'left'); return; }
+    if (E.kind === 'scalar'){
+      var ls = 1 + t * (E.pairs[0].l - 1);
+      for (i = 0; i < 8; i++){ var a = i * Math.PI / 4; p.arrow(0, 0, ls * Math.cos(a), ls * Math.sin(a), C.eig, { w: 2.4, head: 10 }); }
+      pxText(p, 'every direction: λ = ' + fmt(E.pairs[0].l), 10, 16, C.eig, F12, 'left');
+      return;
+    }
+    E.pairs.forEach(function(q){ p.fullLine(q.v[0], q.v[1], C['eig-soft'], { w: 12 }); });
+    E.pairs.forEach(function(q){
+      var lt = 1 + t * (q.l - 1), ux = q.v[0], uy = q.v[1];
+      p.line(0, 0, ux, uy, C.eig, { w: 1.3, dash: [4, 4] });
+      if (Math.abs(lt) > 0.04) p.arrow(0, 0, lt * ux, lt * uy, C.eig, { w: 3.2, head: 12 });
+      else p.dot(0, 0, 5, C.eig);
+      var s = Math.max(Math.abs(lt), 1) * Math.sign(lt || 1), L = Math.min(3.4, Math.abs(s) + 0.55) * Math.sign(s);
+      labelAt(p, 'λ = ' + fmt(lt, 2), ux * L, uy * L, C.eig, F12, 0);
+    });
+  }
+  function update(){
+    var E = eigen(A), vals, vecs, verdict;
+    btns.forEach(function(b, i){ b.setAttribute('aria-pressed', presets[i].every(function(v, j){ return Math.abs(v - A[j]) < 1e-9; }) ? 'true' : 'false'); });
+    $('#lbTr').textContent = fmt(A[0]) + ' + ' + fmt(A[3]).replace(/^−/, '(−') + (A[3] < 0 ? ')' : '') + ' = ' + fmt(E.tr);
+    $('#lbDet').textContent = fmt(A[0] * A[3]) + ' − ' + (A[1] * A[2] < 0 ? '(' + fmt(A[1] * A[2]) + ')' : fmt(A[1] * A[2])) + ' = ' + fmt(E.det);
+    $('#lbChar').textContent = charEq(E.tr, E.det);
+    $('#lbDisc').textContent = fmt(E.disc) + (E.disc > 1e-9 ? ', positive' : E.disc < -1e-9 ? ', negative' : ', zero');
+    if (E.kind === 'complex'){
+      vals = fmt(E.re) + ' ± ' + fmt(E.im) + 'i (complex)'; vecs = 'none in the real plane';
+      verdict = 'The discriminant is negative, so there are no real eigenvalues. Every direction gets turned, and no line stays put. Rotations behave like this.';
+    } else if (E.kind === 'scalar'){
+      vals = fmt(E.pairs[0].l) + ' (repeated)'; vecs = 'every direction';
+      verdict = 'A only scales the whole plane by ' + fmt(E.pairs[0].l) + '. Every nonzero vector is an eigenvector with the same λ.';
+    } else if (E.kind === 'one'){
+      vals = fmt(E.pairs[0].l) + ' (repeated)'; vecs = niceDir(E.pairs[0].v);
+      verdict = 'One repeated eigenvalue, and only one direction survives. A shear behaves like this: it cannot be split into two pure stretches.';
+    } else {
+      vals = E.pairs.map(function(q){ return fmt(q.l); }).join(' and '); vecs = E.pairs.map(function(q){ return niceDir(q.v); }).join(' and ');
+      var notes = ['Two real eigenvalues, so two directions stay on their lines.'];
+      if (Math.abs(A[1] - A[2]) < 1e-9) notes.push('The matrix is symmetric, so the two directions are perpendicular.');
+      if (E.pairs.some(function(q){ return q.l < -1e-9; })) notes.push('A negative λ flips that direction through the origin.');
+      if (E.pairs.some(function(q){ return Math.abs(q.l) < 1e-9; })) notes.push('λ = 0 crushes that direction to the origin, which is why det = 0.');
+      if (E.pairs.some(function(q){ return Math.abs(q.l - 1) < 1e-9; })) notes.push('λ = 1 means that direction is left exactly as it was.');
+      verdict = notes.join(' ');
+    }
+    $('#lbVals').textContent = vals; $('#lbVecs').textContent = vecs; $('#lbVerdict').textContent = verdict;
+    draw();
+  }
+  btns.forEach(function(b, i){ b.addEventListener('click', function(){ A = presets[i].slice(); ids.forEach(function(id, j){ $('#' + id).value = presets[i][j]; }); update(); }); });
+  ids.forEach(function(id, j){ $('#' + id).addEventListener('input', function(e){ var v = parseFloat(e.target.value); if (isFinite(v)){ A[j] = v; update(); } }); });
+  $('#lbT').addEventListener('input', function(e){ t = +e.target.value; $('#lbTOut').textContent = Math.round(t * 100) + '%'; draw(); });
+  P.watch(cv, draw); update();
+})();
 });
 </script>
 </body>
