@@ -2589,7 +2589,7 @@
    "slug": "probability",
    "name": "Probability",
    "group": "Chance and data",
-   "status": "hatched",
+   "status": "building",
    "target": 18,
    "brief": "Probability is the share of the outcomes that count.",
    "sentence": "Probability is the share of the outcomes that count, and conditioning means changing which outcomes are in the room.",
@@ -2616,7 +2616,7 @@
      "title": "The share that counts",
      "standard_term": "probability of an event",
      "slug": "probability-of-an-event",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>probability of an event</b> is the share of equally likely outcomes in which the event happens.",
      "demos": [
       {
@@ -2637,7 +2637,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "outcomes, events and probability as a share, with the 36 pairs of two spins"
+     "forward": "outcomes, events and probability as a share, with the 36 pairs of two spins",
+     "seo_title": "Probability of an event: chance as a share",
+     "description": "The probability of an event is the share of equally likely outcomes in which it happens. Spin a dial twice, predict the most common total, then see why.",
+     "idea": "The probability of an event is the share of equally likely outcomes in which the event happens.",
+     "prerequisites": [],
+     "teaches": [
+      "probability of an event",
+      "outcome",
+      "equally likely",
+      "sample space",
+      "event",
+      "complement"
+     ],
+     "card": "#spinSvg",
+     "published": "2026-12-23"
     },
     {
      "number": 2,
@@ -3121,6 +3135,53 @@
      "title": "Spam filtering with Bayes",
      "brief": "A spam filter turns the words of an email into the chance that it is spam.",
      "needs": "lessons 4, 7 and 8"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "probability of an event",
+     "page": 1,
+     "def": "The share of equally likely outcomes in which the event happens: the outcomes in the event divided by all the outcomes. It runs from 0 (impossible) to 1 (certain). Also called the chance of the event."
+    },
+    {
+     "term": "outcome",
+     "page": 1,
+     "def": "One possible result of a random try. For two spins of a dial, an outcome is an ordered pair: the first mark, then the second."
+    },
+    {
+     "term": "equally likely",
+     "page": 1,
+     "def": "Said of outcomes when each is as likely as every other, such as the marks of a dial whose slices are all the same size. A probability can be found by counting only when the outcomes counted are equally likely."
+    },
+    {
+     "term": "sample space",
+     "page": 1,
+     "def": "The set of every possible outcome of a random try, often called S. Two spins of a dial with six marks have a sample space of 36 pairs."
+    },
+    {
+     "term": "event",
+     "page": 1,
+     "def": "A set of outcomes inside the sample space: the outcomes in which something happens, such as the six pairs whose total is 7."
+    },
+    {
+     "term": "complement",
+     "page": 1,
+     "def": "The complement of an event E, written not E, is every outcome that is not in E. P(not E) = 1 − P(E)."
+    },
+    {
+     "term": "spin",
+     "page": 1,
+     "def": "The house word for one random try of a dial: the pointer turns and stops at a point of the rim."
+    },
+    {
+     "term": "share",
+     "page": 1,
+     "def": "The house word for a probability read as a part of a whole: a part of the outcomes, of the rim, of many people or of a long run of time."
+    },
+    {
+     "term": "slice",
+     "page": 1,
+     "def": "The house word for a part of a spinner's rim. A slice's chance is its share of the rim: its angle divided by 360°."
     }
    ]
   },

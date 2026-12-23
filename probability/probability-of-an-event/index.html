@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="probability">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Probability of an event: chance as a share | Sangathika</title>
+<meta name="description" content="The probability of an event is the share of equally likely outcomes in which it happens. Spin a dial twice, predict the most common total, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/probability/probability-of-an-event/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Probability of an event: chance as a share">
+<meta property="og:description" content="The probability of an event is the share of equally likely outcomes in which it happens. Spin a dial twice, predict the most common total, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/probability/probability-of-an-event/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/probability-probability-of-an-event.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the The share that counts: probability of an event lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The share that counts: probability of an event","description":"The probability of an event is the share of equally likely outcomes in which it happens. Spin a dial twice, predict the most common total, then see why.","url":"https://www.sangathika.com/probability/probability-of-an-event/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"probability of an event","url":"https://www.sangathika.com/probability/#term-probability-of-an-event"},{"@type":"DefinedTerm","name":"outcome","url":"https://www.sangathika.com/probability/#term-outcome"},{"@type":"DefinedTerm","name":"equally likely","url":"https://www.sangathika.com/probability/#term-equally-likely"},{"@type":"DefinedTerm","name":"sample space","url":"https://www.sangathika.com/probability/#term-sample-space"},{"@type":"DefinedTerm","name":"event","url":"https://www.sangathika.com/probability/#term-event"},{"@type":"DefinedTerm","name":"complement","url":"https://www.sangathika.com/probability/#term-complement"}],"isPartOf":{"@type":"Course","name":"Probability","url":"https://www.sangathika.com/probability/"},"position":1,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://www.sangathika.com/assets/cards/probability-probability-of-an-event.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Probability","item":"https://www.sangathika.com/probability/"},{"@type":"ListItem","position":3,"name":"The share that counts: probability of an event","item":"https://www.sangathika.com/probability/probability-of-an-event/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plate 1.1: the spinner with its tally, and the grid of pairs; stacked on a phone */
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;justify-items:center}
+.duo svg{background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+.psvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.psvg .cell{cursor:pointer;outline:none}
+.psvg .cell .ring{opacity:0}
+.psvg .cell:focus-visible .ring{opacity:1}
+.psvg .knob{cursor:grab;outline:none}
+.psvg .knob:focus-visible .ring{opacity:1}
+.psvg .knob .ring{opacity:0}
+#spinSvg{max-width:470px}
+#gridSvg{max-width:300px}
+#pickSvg,#sliceSvg{max-width:340px;margin:0 auto}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Probability</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Probability · lesson 1</p>
+    <h1>The share that counts: the probability of an event</h1>
+    <p class="idea">The <strong>probability of an event</strong> is the share of equally likely outcomes in which the event happens.</p>
+    <p class="lede">How likely is something to happen, as a number? The plate has a dial with six marks, 1 to 6, like a die. Spin it twice and add the two marks. Spin once or twice by hand, then predict which total comes up most often in a long run.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Two spins, the marks added. Over many tries, which total comes up most often?</p><div class="opts"><button class="opt" type="button" data-correct>7</button><button class="opt" type="button">Every total equally often</button><button class="opt" type="button">12, the largest</button><button class="opt" type="button">6 and 8, as often as 7</button></div><p class="fb" hidden aria-live="polite">7. Two spins can land in 36 ways, and six of them give 7: 1 and 6, 2 and 5, 3 and 4, 4 and 3, 5 and 2, 6 and 1. Only one way gives 2, and only one gives 12. Totals of 6 and 8 have five ways each. The eleven totals are not equally likely, because each is made by a different number of pairs. The grid in the plate now lights the six pairs that make 7, and the runs of 360 spins are open.</p></div>
+    </div>
+    <p class="prereq">Before you start: counting and fractions. This is the first lesson of the leaf. The dial comes from <a href="../../modular-arithmetic/modulo-operation/">lesson 1 of the Modular arithmetic leaf, the modulo operation</a>, where it first appeared as a clock; here each mark is an outcome. The one word this lesson needs from sets, a set, is taught where it is first used.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1-1">
+    <p class="plate-title"><b>Plate 1.1</b> · Two spins</p>
+    <div class="duo">
+      <svg class="psvg" id="spinSvg" viewBox="0 0 360 210" role="img" aria-labelledby="spinTitle" style="aspect-ratio:360/210"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="spinTitle">A spinner with six equal slices marked 1 to 6 and a crimson pointer, beside a bar chart of how often each total from 2 to 12 has come up.</title></svg>
+      <svg class="psvg" id="gridSvg" viewBox="0 0 230 230" role="img" aria-labelledby="gridTitle" style="aspect-ratio:1/1"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="gridTitle">A 6 by 6 grid of the 36 pairs of two spins. Rows are the first spin, columns the second, and each cell shows the total of its pair.</title></svg>
+    </div>
+    <div class="row" role="group" aria-label="Plate controls">
+      <button class="btn" type="button" id="spin2">Spin twice</button>
+      <button class="tog" type="button" id="runFixed">360 spins: fixed run</button>
+      <button class="tog" type="button" id="runNew">360 spins: new run</button>
+      <button class="tog" type="button" id="spinReset">Start again</button>
+    </div>
+    <dl class="ro">
+      <dt>Last pair</dt><dd id="roLast"></dd>
+      <dt>Pairs spun</dt><dd id="roN"></dd>
+      <dt>Most often</dt><dd id="roTop"></dd>
+      <dt>Share of 7s</dt><dd id="roSeven"></dd>
+    </dl>
+    <p class="status" id="spinStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1.1: press Spin twice to spin the dial two times; the bar of the total grows by one, and the pair is ringed in grey-blue in the grid. After the prediction, the six pairs that make 7 are crimson, the runs of 360 spins open, and a dashed green outline shows the share of the 36 pairs behind each total. Keyboard: every control is a button.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built current"><a href="../probability-of-an-event/" title="Lesson 1: The share that counts" aria-label="Lesson 1: The share that counts" aria-current="page">01</a></li><li><span title="Lesson 2: Adding up to one" aria-label="Lesson 2: Adding up to one">02</span></li><li><span title="Lesson 3: Changing the room" aria-label="Lesson 3: Changing the room">03</span></li><li><span title="Lesson 4: Every road in" aria-label="Lesson 4: Every road in">04</span></li><li><span title="Lesson 5: Chance with no memory" aria-label="Lesson 5: Chance with no memory">05</span></li><li><span title="Lesson 6: Either or both" aria-label="Lesson 6: Either or both">06</span></li><li><span title="Lesson 7: No influence" aria-label="Lesson 7: No influence">07</span></li><li><span title="Lesson 8: Turning it round" aria-label="Lesson 8: Turning it round">08</span></li><li><span title="Lesson 9: Numbers from chance" aria-label="Lesson 9: Numbers from chance">09</span></li><li><span title="Lesson 10: The balance point" aria-label="Lesson 10: The balance point">10</span></li><li><span title="Lesson 11: How far from the middle" aria-label="Lesson 11: How far from the middle">11</span></li><li><span title="Lesson 12: Successes in n tries" aria-label="Lesson 12: Successes in n tries">12</span></li><li><span title="Lesson 13: Waiting for the first" aria-label="Lesson 13: Waiting for the first">13</span></li><li><span title="Lesson 14: The long run" aria-label="Lesson 14: The long run">14</span></li><li><span title="Lesson 15: Chance as area" aria-label="Lesson 15: Chance as area">15</span></li><li><span title="Lesson 16: The bell" aria-label="Lesson 16: The bell">16</span></li><li><span title="Lesson 17: Settling down" aria-label="Lesson 17: Settling down">17</span></li><li><span title="Lesson 18: Surprise in bits" aria-label="Lesson 18: Surprise in bits">18</span></li></ol>
+<!-- /sam:midrib -->
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Count the pairs, not the totals</a></li>
+    <li><a href="#l2"><span>2</span>Sample space, event, P(E)</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: clocks and PINs</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: two coins, a famous slip</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: unequal slices</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Outcomes, equally likely, and the share that counts</h2>
+  </div>
+  <div class="prose">
+    <p>Each spin of the dial is one try whose result you cannot know in advance. This leaf calls such a try a <a href="../#term-spin">spin</a>. What a try can give is an <a href="../#term-outcome">outcome</a>. For two spins, an outcome is a pair: the first mark, then the second. The pair (3, 4) means a 3 first and a 4 second.</p>
+    <p><strong>Count the pairs, not the totals.</strong> The first spin can give 6 marks, and for each of them the second spin can give 6. That is 6 rows of 6, or 6 × 6 = 36 pairs: the 36 cells of the grid in Plate 1.1. The dial is fair: each mark has a slice of the same size, so each pair is as likely as every other. Outcomes like these are <a href="../#term-equally-likely">equally likely</a>.</p>
+    <p>The total 7 is made by 6 of the 36 pairs, the diagonal of the grid. The total 2 is made by one pair, (1, 1). So in a long run, 7 comes up about 6 times as often as 2. The share of the pairs that give 7 is 6/36 = 1/6. That share is the <a href="../#term-probability-of-an-event">probability</a> of a total of 7, which is why this lesson is called the probability of an event. Another word for it is chance: the chance of a 7 is 1 in 6. This leaf also says <a href="../#term-share">share</a> for a probability read as a part of a whole.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the total 5 is made by four pairs. Which other total is made by exactly as many?</summary>
+    <p>9. Total 5 comes from (1, 4), (2, 3), (3, 2) and (4, 1). Total 9 comes from (3, 6), (4, 5), (5, 4) and (6, 3). The grid is the same seen from either corner: a total and 14 minus that total are made by the same number of pairs, so 5 matches 9, 6 matches 8, and 7 stands alone in the middle.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A class vote, and two spins</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A classroom</p>
+        <h3>Hands up</h3>
+        <p>In a class of 30, 12 hands go up for a trip to the museum. The share for the museum is 12/30: the count, over the whole class.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Probability</p>
+        <h3>Two spins</h3>
+        <p>Of the 36 pairs of two spins, 6 give a total of 7. The probability of a 7 is 6/36: the count, over all the outcomes.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both are a count over a whole. The comparison breaks in one place. Each hand in the vote is one person who has already chosen, and every person counts the same. An outcome counts the same as every other only if it is as likely as every other. The 36 pairs are; the 11 totals are not. Treat the 11 totals as the outcomes and you would give a 7 the chance 1/11, as if 2 were as likely as 7. A long run of spins in Plate 1.1 says otherwise.</p>
+      <p><strong>Equally likely first.</strong> Before you divide, check that the outcomes you count are equally likely. Only then is a count over a whole a probability.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Two spins of the six-mark dial. How does the chance of a total of 2 compare with the chance of a total of 7?</p><div class="opts"><button class="opt" type="button">They are the same: each is one of the 11 totals</button><button class="opt" type="button" data-correct>A total of 2 has chance 1/36, and a total of 7 has chance 6/36</button><button class="opt" type="button">A total of 2 has chance 2/36, because it takes two spins</button></div><p class="fb" hidden aria-live="polite">Only the pair (1, 1) makes 2, while six pairs make 7. The 36 pairs are equally likely, so a 7 is six times as likely as a 2. The 11 totals are not equally likely outcomes, so none of them has the chance 1/11.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>An event happens in 9 of 36 equally likely outcomes. What is its probability?</p><div class="opts"><button class="opt" type="button">9</button><button class="opt" type="button" data-correct>9/36, which is 1/4</button><button class="opt" type="button">36/9, which is 4</button></div><p class="fb" hidden aria-live="polite">A probability is a share: the outcomes in which the event happens, over all the outcomes. 9/36 = 1/4 = 0.25. The count 9 says how many outcomes, not how likely, and a share of a whole is never more than 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The sample space, an event, and P(E)</h2>
+  </div>
+  <div class="prose">
+    <p>A set is a collection with a test for membership: a thing is in it or it is not. It is written in braces, as in <a href="../../graphs/vertices-and-edges/">lesson 1 of the Graphs leaf, vertices and edges</a>. The set of every outcome is the <a href="../#term-sample-space">sample space</a>, often called S. For one spin of the six-mark dial it is</p>
+  </div>
+  <div class="eq big" aria-label="S equals the set 1, 2, 3, 4, 5, 6.">
+    <span style="white-space:nowrap"><span class="m">S</span> = {1, 2, 3, 4, 5, 6}.</span>
+  </div>
+  <div class="prose">
+    <p>For two spins, S is the set of the 36 pairs, from (1, 1) to (6, 6). Inside a pair the order matters: (2, 5) is a 2 then a 5, and (5, 2) is a 5 then a 2. They are two outcomes, two cells of the grid, and each has chance 1/36.</p>
+    <p>An <a href="../#term-event">event</a> is a set of outcomes inside the sample space: the outcomes in which it happens. The event "the total is 7" is the set {(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)}. When every outcome is equally likely, the probability of an event <span class="m">E</span> is</p>
+  </div>
+  <div class="eq" aria-label="P of E equals the number of outcomes in E, divided by the number of all outcomes.">
+    <span style="white-space:nowrap">P(<span class="m">E</span>) = (outcomes in <span class="m">E</span>)</span> <span style="white-space:nowrap">÷ (all outcomes).</span>
+  </div>
+  <div class="prose">
+    <p>So P(total 7) = 6/36 = 1/6. A probability runs from 0 to 1. An event with no outcomes, such as a total of 13, has probability 0: it is impossible. An event that holds every outcome, such as a total of at least 2, has probability 1: it is certain.</p>
+    <p><strong>The complement.</strong> The <a href="../#term-complement">complement</a> of <span class="m">E</span>, written "not <span class="m">E</span>", is every outcome that is not in <span class="m">E</span>. Together they hold every outcome once, so their probabilities add up to 1:</p>
+  </div>
+  <div class="eq" aria-label="P of not E equals 1 minus P of E.">
+    <span style="white-space:nowrap">P(not <span class="m">E</span>) = 1 − P(<span class="m">E</span>).</span>
+  </div>
+  <div class="prose">
+    <p>The total is not 7 in 36 − 6 = 30 pairs, and 1 − 1/6 = 5/6 says the same without counting again.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 1.2, press A double. How many cells light, and what is the probability that the two spins differ?</summary>
+    <p>6 cells light, the diagonal from (1, 1) to (6, 6), so P(a double) = 6/36 = 1/6. The two spins differ in every other cell: 1 − 1/6 = 5/6. Press Every outcome and the share is 1; press No outcome and it is 0.</p>
+  </details>
+  <div class="plate" id="plate-1-2">
+    <p class="plate-title"><b>Plate 1.2</b> · Pick an event</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="psvg" id="pickSvg" viewBox="0 0 250 250" role="group" aria-labelledby="pickTitle" style="aspect-ratio:1/1"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="pickTitle">The 36 pairs of two spins as a 6 by 6 grid, rows for the first spin and columns for the second. The cells in the event are crimson; the rest of the sample space is slate.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>Tap cells to put them in the event or take them out, or start from one of the events below. The readouts give the share of the sample space that the event holds.</p>
+        <p class="small">Keyboard: Tab into the grid, move with the arrow keys, and press Enter to put a cell in or take it out.</p>
+        <div class="row" role="group" aria-label="Choose an event">
+          <button class="tog" type="button" data-e="seven" aria-pressed="true">Total 7</button>
+          <button class="tog" type="button" data-e="double" aria-pressed="false">A double</button>
+          <button class="tog" type="button" data-e="even" aria-pressed="false">Both even</button>
+          <button class="tog" type="button" data-e="ten" aria-pressed="false">Total 10 or more</button>
+          <button class="tog" type="button" data-e="all" aria-pressed="false">Every outcome</button>
+          <button class="tog" type="button" data-e="none" aria-pressed="false">No outcome</button>
+        </div>
+        <dl class="ro">
+          <dt>In the event</dt><dd id="pickK"></dd>
+          <dt>P(E)</dt><dd id="pickP"></dd>
+          <dt>P(not E)</dt><dd id="pickQ"></dd>
+          <dt>Event</dt><dd id="pickName"></dd>
+        </dl>
+        <p class="status" id="pickStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, begins with two functions. <code>outcomes</code> lists every pair from two lists, so it builds the sample space of two spins. <code>prob</code> takes a sample space and an event, written as a test that answers true or false for each outcome, and returns the share of outcomes that pass. Plate 1.2 calls both.</p>
+<pre><code>var dial = [1, 2, 3, 4, 5, 6];
+var S = outcomes(dial, dial);   // the 36 pairs, [1, 1] to [6, 6]
+S.length                        // 36
+prob(S, function(o){ return o[0] + o[1] === 7; })      // 6/36 = 0.1666...
+prob(S, function(o){ return o[0] === o[1]; })          // a double: 6/36
+1 - prob(S, function(o){ return o[0] + o[1] === 7; })  // not 7: 30/36 = 0.8333...
+prob(S, function(o){ return o[0] + o[1] === 13; })     // impossible: 0</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>How many of the 36 pairs show a 2 and a 5, in either order?</p><div class="opts"><button class="opt" type="button">One: (2, 5) and (5, 2) are the same outcome</button><button class="opt" type="button" data-correct>Two</button><button class="opt" type="button">Five</button></div><p class="fb" hidden aria-live="polite">(2, 5) is a 2 first and a 5 second, and (5, 2) is the other way round. They are two cells of the grid, so a 2 and a 5 in either order has chance 2/36 = 1/18. A double such as (3, 3) has only one cell, which is why it has chance 1/36.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>Both spins are even in 9 of the 36 pairs. What is the probability that at least one spin is odd?</p><div class="opts"><button class="opt" type="button">9/36: count the odd marks the same way</button><button class="opt" type="button" data-correct>27/36, which is 3/4</button><button class="opt" type="button">18/36, which is 1/2</button></div><p class="fb" hidden aria-live="polite">"At least one odd" is the complement of "both even": every pair is in exactly one of the two. So its probability is 1 − 9/36 = 27/36 = 3/4. Counting the odd marks the same way gives the 9 pairs in which both spins are odd, which is a smaller event.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 4 and the sixth in Layer 5.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: the clock as a spinner and the chance of guessing a PIN; two coins and a slip that a famous mathematician made; and a spinner whose slices are not equal, where counting slices gives the wrong chance. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Using the share: the clock as a spinner, and guessing a PIN</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Spin the clock dial, and see why a larger sample space protects a PIN.</span><span class="mins">about 2 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>The clock as a spinner.</strong> The clock of <a href="../../modular-arithmetic/modulo-operation/">Modular arithmetic lesson 1</a> has 12 marks, 0 at the top round to 11. Spun as a spinner, each mark is an outcome with chance 1/12. The even marks are 0, 2, 4, 6, 8 and 10: six of the twelve, so P(even mark) = 6/12 = 1/2. Notice that 0 counts as even, because it is 2 × 0.</p>
+    <p><strong>Guessing a PIN.</strong> A bank card's PIN has 4 digits, each from 0 to 9. There are 10 × 10 × 10 × 10 = 10,000 PINs. A thief who guesses at random picks one of them, each as likely as the next, so the chance of the right one in one try is 1/10,000 = 0.0001. Three different guesses give 3/10,000, which is why a card locks after three wrong tries.</p>
+    <p>The size of the sample space is the defender's friend. A PIN of 6 digits has 1,000,000 possibilities, so one random guess is 100 times less likely to succeed. The chance is still a share; the defender makes the whole larger. The same thought makes a long password stronger than a short one.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: a bicycle lock has 3 dials, each with the marks 0 to 9. How many settings are there, and what is the chance that one random setting opens it?</summary>
+    <p>10 × 10 × 10 = 1,000 settings, so one random setting opens the lock with chance 1/1,000 = 0.001.</p>
+  </details>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Two coins, and a famous slip in counting outcomes</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">List the outcomes of two coins, and see where d'Alembert went wrong in 1754.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>Four outcomes.</strong> Toss two coins, one after the other. The outcomes are HH, HT, TH and TT: heads then heads, heads then tails, tails then heads, tails then tails. They are equally likely, like the 36 pairs of two spins on a dial with two marks: 2 × 2 = 4.</p>
+    </div></li>
+    <li><div>
+      <p><strong>One of each.</strong> How likely is one head and one tail? It is tempting to say 1/3, from three results: two heads, two tails, or one of each. But one of each is made by two outcomes, HT and TH, so its chance is 2/4 = 1/2. Like the totals of two spins, the three results are not equally likely.</p>
+    </div></li>
+    <li><div>
+      <p><strong>A famous slip.</strong> In 1754 the mathematician Jean le Rond d'Alembert wrote the article "Croix ou pile" (heads or tails) for the French Encyclopédie. He asked for the chance of at least one head in two tosses. Once a head comes up, he argued, the game is won and the second toss is not needed, so there are three cases: a head first, a tail then a head, or two tails. Two of the three win, which gave him 2/3.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The repair.</strong> His three cases are not equally likely: a head first has chance 1/2 on its own. Keep both tosses and the four pairs are equally likely. HH, HT and TH have at least one head, and only TT has none, so the chance is 3/4, or 1 − 1/4 by the complement. List outcomes that are equally likely, often by keeping the order of the tries, and only then count.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: toss three coins. What is the chance of exactly two heads?</summary>
+    <p>3/8. The 2 × 2 × 2 = 8 ordered outcomes are equally likely, and exactly two heads is HHT, HTH or THH.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Two spins of the six-mark dial. What is the chance that at least one spin is a 6?</p><div class="opts"><button class="opt" type="button">2/6, which is 1/3: a chance of 1/6 for each spin</button><button class="opt" type="button" data-correct>11/36</button><button class="opt" type="button">12/36: six pairs start with a 6 and six end with one</button></div><p class="fb" hidden aria-live="polite">Six pairs start with a 6 and six end with a 6, but (6, 6) is in both lists, so there are 6 + 6 − 1 = 11 pairs. Or use the complement: no 6 at all means 5 × 5 = 25 pairs, so 1 − 25/36 = 11/36. Adding 1/6 and 1/6 counts the pair (6, 6) twice.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Unequal slices: when counting slices gives the wrong chance</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Drag a slice wider and see that its chance is its share of the rim.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Every dial so far had slices of one size. Plate 1.3 has a spinner with two slices, crimson and slate, and a handle on the rim where they meet. Drag the handle to make crimson wider or narrower.</p>
+    <p>The spinner always has 2 slices, so counting slices would give crimson the chance 1/2 whatever its size. But the pointer is as likely to stop at one point of the rim as at any other. The equally likely outcomes are the points of the rim, not the slices. So the chance of crimson is its share of the rim, measured by angle: its angle divided by 360°. A slice of 90° has chance 90/360 = 1/4.</p>
+    <p>This is still a share of equally likely outcomes. There are now endlessly many of them, the points of the rim, so the share is measured instead of counted. This leaf calls a part of the rim a <a href="../#term-slice">slice</a>, and lesson 2, adding up to one, builds a whole spinner from slices of different sizes.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 1.3, press A quarter, so crimson covers 90° of the rim. In 600 spins, about how many stop on crimson?</summary>
+    <p>About 150, a quarter of 600, and not 300. Run the fixed 600 spins, then a few new runs: the count lands near 150 each time, and seldom exactly on it.</p>
+  </details>
+  <div class="plate" id="plate-1-3">
+    <p class="plate-title"><b>Plate 1.3</b> · Unequal slices</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="psvg drag" id="sliceSvg" viewBox="0 0 240 240" role="group" aria-labelledby="sliceTitle" style="aspect-ratio:1/1"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="sliceTitle">A spinner with two slices. The crimson slice starts at the top and runs clockwise to a handle on the rim; the rest of the rim is slate. A grey-blue pointer shows where the last spin stopped.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>Drag the round handle on the rim to change the crimson slice, or choose a size below. Then spin 600 times and compare the share of spins on crimson with the count of slices and with the share of the rim.</p>
+        <p class="small">Keyboard: Tab to the handle and use the arrow keys to move it by 5°.</p>
+        <div class="row" role="group" aria-label="Crimson slice">
+          <button class="tog" type="button" data-s="180" aria-pressed="true">A half</button>
+          <button class="tog" type="button" data-s="90" aria-pressed="false">A quarter</button>
+          <button class="tog" type="button" data-s="30" aria-pressed="false">A twelfth</button>
+        </div>
+        <div class="row" role="group" aria-label="Spins">
+          <button class="tog" type="button" id="sliceFixed">600 spins: fixed run</button>
+          <button class="tog" type="button" id="sliceNew">600 spins: new run</button>
+        </div>
+        <dl class="ro">
+          <dt>Slices</dt><dd id="slCount"></dd>
+          <dt>Rim</dt><dd id="slRim"></dd>
+          <dt>Spins</dt><dd id="slSpins"></dd>
+        </dl>
+        <p class="status" id="sliceStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>A spinner has 3 slices: one of 180°, and two of 90° each. What is the chance that it stops on the slice of 180°?</p><div class="opts"><button class="opt" type="button">1/3: it is one slice of three</button><button class="opt" type="button" data-correct>1/2</button><button class="opt" type="button">180</button></div><p class="fb" hidden aria-live="polite">The pointer is equally likely to stop at any point of the rim, so a slice's chance is its share of the rim: 180/360 = 1/2. The number of slices says nothing until you know their sizes; three slices have 1/3 each only when they are equal. And 180 is an angle, not a probability, which is never more than 1.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The probability of an event is the share of equally likely outcomes in which it happens: the outcomes in the event over all the outcomes in the sample space. Count outcomes that are equally likely, keeping the order of the tries, before you divide. A probability runs from 0 to 1, and P(not E) = 1 − P(E).</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1-1" data-level="seed" data-mode="number" data-answer="0.417" data-tolerance="0.01">
+  <div class="chead"><span class="chip seed">Seed</span><h3>A prime on the clock</h3></div>
+  <p class="needs">Needs: this lesson (the probability of an event), Layer 3 (the clock as a spinner), and <a href="../../modular-arithmetic/modulo-operation/">Modular arithmetic lesson 1</a> (the clock dial).</p>
+  <p>The clock dial, with the marks 0 to 11, is spun once as a fair spinner. What is the probability that it stops on a prime number? Give a decimal to three places, such as 0.250.</p>
+  <form class="commit"><label><span>The probability, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>List the twelve outcomes, then decide which of them are prime.</p></details><details class="hint"><summary>Hint 2</summary><p>A prime has exactly two divisors: 1 and itself. Look hard at 0 and 1.</p></details><details class="hint"><summary>Hint 3</summary><p>The primes below 12 are 2, 3, 5, 7 and 11.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The 12 marks are equally likely. The primes among 0 to 11 are 2, 3, 5, 7 and 11: five marks. So P(prime) = 5/12 ≈ <strong>0.417</strong>.</p><p>The traps are at the edges. 1 is not a prime, because it has only one divisor, and 0 is not a prime either, because every number divides it. The clock has no mark 12, since its top mark is 0; but 12 is not prime, so a clock numbered 1 to 12 gives the same answer.</p></details>
+</article>
+<article class="challenge" id="challenge-1-2" data-level="branch" data-mode="number" data-answer="0.194" data-tolerance="0.005">
+  <div class="chead"><span class="chip branch">Branch</span><h3>The larger mark</h3></div>
+  <p class="needs">Needs: this lesson (the 36 pairs, and an event as a set of them), and a reframe the lesson does not state.</p>
+  <p>Spin the six-mark dial twice. What is the probability that the larger of the two marks is 4? When both marks are the same, that mark is the larger. Give a decimal to three places.</p>
+  <form class="commit"><label><span>The probability, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You could list the pairs one by one. Look for a count that needs no list.</p></details><details class="hint"><summary>Hint 2</summary><p>The larger mark is at most 4 exactly when both marks are at most 4. How many pairs is that? In the grid they make a square.</p></details><details class="hint"><summary>Hint 3</summary><p>Larger mark at most 4: 4 × 4 = 16 pairs. At most 3: 3 × 3 = 9 pairs. The larger mark is exactly 4 in the pairs of the first square that are not in the second.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Both marks are at most 4 in 4 × 4 = 16 pairs, and both are at most 3 in 3 × 3 = 9 pairs. The larger mark is exactly 4 in the other 16 − 9 = 7: (4, 1), (4, 2), (4, 3), (4, 4), (1, 4), (2, 4) and (3, 4). So the probability is 7/36 ≈ <strong>0.194</strong>.</p><p>The reframe is to count the events "at most", which are squares in the corner of the grid, and take one from the other, instead of hunting for the event itself. The same steps give (2<span class="m">k</span> − 1)/36 for a larger mark of <span class="m">k</span>, so 6 is the most likely larger mark, with 11/36: the chance of at least one 6.</p></details>
+</article>
+<article class="challenge" id="challenge-1-3" data-level="canopy" data-mode="number" data-answer="0.083" data-tolerance="0.005">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Adding on the clock</h3></div>
+  <p class="needs">Needs: this lesson, and <a href="../../modular-arithmetic/modular-addition/">Modular arithmetic lesson 3, adding on the dial: modular addition</a>.</p>
+  <p>Spin the clock dial, with the marks 0 to 11, twice, and add the two marks on the dial, wrapping round as Modular arithmetic lesson 3 does: 7 and 8 land on 3. What is the probability that the sum lands on 0? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The probability, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>There are 12 × 12 = 144 equally likely pairs. Which of them land on 0?</p></details><details class="hint"><summary>Hint 2</summary><p>Fix the first spin. How many second spins bring the sum round to 0?</p></details><details class="hint"><summary>Hint 3</summary><p>After a first spin of <span class="m">a</span>, only one second spin lands on 0: 12 − <span class="m">a</span>, or 0 when <span class="m">a</span> is 0.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>For each of the 12 first spins, exactly one second spin lands on 0: 0 after 0, and 12 − <span class="m">a</span> after <span class="m">a</span>. So 12 of the 144 pairs land on 0, and the probability is 12/144 = 1/12 ≈ <strong>0.083</strong>.</p><p>The same holds for every mark: each first spin leaves exactly one second spin that lands there, so all twelve marks are equally likely, 1/12 each. That is the surprise. Added as plain numbers, the totals bunch in the middle, as the totals of Plate 1.1 do; wrapped round the dial, the bunching folds away. The deeper reason is in Modular arithmetic lesson 3: each row of the addition table holds every mark once. All 144 pairs were checked by script.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 2, adding up to one</b></p>
+  <p>This lesson counted equally likely outcomes and took the share in which an event happens, with the complement as what is left over. Lesson 2 of this leaf, adding up to one: probability distributions, gives every outcome its own chance, as the unequal slices of Layer 5 began to do, and checks that the chances add up to 1. Lesson 2 is still to be written.</p>
+  <p class="exit">A spinner's crimson slice covers 120° of the rim. What is the chance that it stops there?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page opens the Probability leaf with its one rule: a probability is a share of equally likely outcomes. Every later lesson changes what counts as the outcomes, or which of them are still possible, and a learner who divides before checking that the outcomes are equally likely will misread all of it. Two spins of a six-mark dial come first because the 36 pairs fit on a grid that can be seen whole, and because the eleven totals are the most natural wrong sample space. As the leaf's first lesson it has no warm-up and no on-ramp. The little it needs from Counting, which is not yet written, is taught where it is used: 6 rows of 6 pairs, and 10 × 10 × 10 × 10 PINs. A set in braces is taught in one sentence, with a link to Graphs lesson 1, where it was first taught.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1.1 lets the learner spin before the words outcome and probability appear. The runs of 360 spins, the crimson diagonal and the outline of shares open only after the prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which total is commonest. Layer 1 asks which total matches 5; Layer 2 asks how many cells A double lights (Plate 1.2); Layer 3 asks the chance of opening a three-dial lock; Layer 4 asks the chance of exactly two heads in three tosses; Layer 5 asks how many of 600 spins stop on a quarter slice (Plate 1.3).</li>
+      <li><strong>Misconception first.</strong> "The eleven totals are equally likely" is cleared in Layer 1, before the definition, by a pair: a class vote against the share of outcomes. Both are a count over a whole; the pair breaks because each voter counts the same by being one person, while an outcome counts the same only if it is as likely as every other. "(2, 5) and (5, 2) are one outcome" is cleared in Layer 2.</li>
+      <li><strong>Principle.</strong> A spin, an outcome, equally likely, the share; the alternative word chance; the 36 pairs counted as 6 rows of 6.</li>
+      <li><strong>Statement.</strong> A set in braces; the sample space; an event as a set of outcomes; P(E) as outcomes in E over all outcomes, for equally likely outcomes; 0 for impossible, 1 for certain; the complement, P(not E) = 1 − P(E). sam.js begins with <code>outcomes</code> and <code>prob</code>.</li>
+      <li><strong>Application.</strong> The clock of Modular arithmetic lesson 1 as a spinner, with 0 counted as even; a 4-digit PIN, 1/10,000 for one guess and 3/10,000 for three different guesses; the size of the sample space as the defender's friend.</li>
+      <li><strong>Specifics.</strong> Two coins: one of each has chance 1/2, not 1/3; at least one head has chance 3/4, not d'Alembert's 2/3. Source: d'Alembert, "Croix ou pile", Encyclopédie, volume 4 (1754), checked against the translation and notes of R. J. Pulskamp (Royal Holloway's history of probability sources) and the cut-the-knot page "d'Alembert's Misstep".</li>
+      <li><strong>Exploration.</strong> A spinner with two unequal slices: the chance is the share of the rim, not the count of slices. It plants lesson 2 (a distribution of unequal chances) and, far later, lesson 15 (chance measured, not counted).</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the eleven totals are equally likely. Q2: a probability is a count, or can be more than 1. Q3: (2, 5) and (5, 2) are one outcome. Q4: the chance of "not E" must be counted again, and the wrong count gives a different event. Q5: at least one 6 in two spins is 1/6 + 1/6. Q6: the number of slices decides the chance.</li>
+      <li><strong>Challenges.</strong> Seed 1.1 is hard at its edges: 0 and 1 are not primes, and the clock's top mark is 0, not 12; 5/12 either way. Branch 1.2 is hard because the event "the larger mark is 4" has no obvious shape; the reframe is to count two "at most" squares and subtract, which no layer does. Canopy 1.3 is hard because it crosses into Modular arithmetic and its answer looks wrong: after Plate 1.1, a learner expects totals to bunch, and on the dial they do not. It was confirmed over all 144 pairs. Each answer is a decimal, because the challenge box reads only the first number of a fraction.</li>
+      <li><strong>Plate purposes.</strong> Plate 1.1: the totals are not equally likely, and a long run of spins follows the share of the 36 pairs behind each total. Plate 1.2: an event is a set of cells of the sample space, and its probability is its share of the grid; the complement is the rest. Plate 1.3: when slices differ in size, the chance is the share of the rim, and a long run follows the rim, not the count of slices.</li>
+      <li><strong>Choices recorded.</strong> Crimson marks the event being counted (the pairs that make 7, the cells of an event, the crimson slice); slate is the sample space; grey-blue marks the last spin; green marks what is found, the outlines of the shares. The runs labelled fixed are the same every time (a seeded run), so a caption or a check never depends on luck; the new runs use the browser's random numbers, and no sentence on the page quotes their results. Spinning honours reduced motion. Every number on the page was computed by script.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1.1 to 1.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (outcomes, prob). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function clear(svg){ while (svg.lastChild && svg.lastChild.nodeName !== 'title') svg.removeChild(svg.lastChild); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* a run that is the same every time: a small seeded generator (mulberry32) */
+function seeded(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+/* a fraction in lowest terms, for readouts */
+function lowest(a, b){ var x = a, y = b; while (y){ var r = x % y; x = y; y = r; } return x ? (a / x) + '/' + (b / x) : '0/1'; }
+function frac(k, n){ var s = k + '/' + n, l = lowest(k, n); if (k === 0) return s + ' = 0'; if (k === n) return s + ' = 1'; return (l !== s ? s + ' = ' + l : s) + ' ≈ ' + (k / n).toFixed(3); }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+var DIAL = [1, 2, 3, 4, 5, 6];
+var S = outcomes(DIAL, DIAL);
+function polar(cx, cy, r, deg){ var a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+
+/* ========== Plate 1.1: two spins ========== */
+(function(){
+  var spinSvg = $('spinSvg'), gridSvg = $('gridSvg'), st = $('spinStatus');
+  var CX = 72, CY = 98, R = 64, counts, n, last, predicted = false, busy = false, hand, handDeg = 0;
+  var bars = {}, outs = {}, labels = {}, cells = {};
+  function reset(){ counts = {}; for (var t = 2; t <= 12; t++) counts[t] = 0; n = 0; last = null; }
+  reset();
+  /* the spinner: six equal slices, marks 1 to 6, 1 at the top */
+  mk('circle', { cx: CX, cy: CY, r: R, style: 'fill:var(--surface);stroke:var(--ink);stroke-width:2' }, spinSvg);
+  DIAL.forEach(function(m, i){
+    var p = polar(CX, CY, R, i * 60 + 30); mk('line', { x1: CX, y1: CY, x2: p[0].toFixed(1), y2: p[1].toFixed(1), style: 'stroke:var(--res);stroke-width:1.5' }, spinSvg);
+    var q = polar(CX, CY, R - 16, i * 60);
+    mk('text', { x: q[0].toFixed(1), y: q[1].toFixed(1), 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:19px;font-weight:700;fill:var(--ink)' }, spinSvg, String(m));
+  });
+  hand = mk('g', {}, spinSvg);
+  mk('line', { x1: CX, y1: CY, x2: CX, y2: CY - R + 28, style: 'stroke:var(--v);stroke-width:5;stroke-linecap:round' }, hand);
+  mk('circle', { cx: CX, cy: CY, r: 7, style: 'fill:var(--v)' }, hand);
+  function setHand(d){ handDeg = d; hand.setAttribute('transform', 'rotate(' + d.toFixed(1) + ' ' + CX + ' ' + CY + ')'); }
+  setHand(0);
+  /* the tally: one bar per total */
+  var X0 = 148, BW = 15, STEP = 19, BASE = 176, TOP = 18;
+  mk('line', { x1: X0 - 4, y1: BASE, x2: X0 + 11 * STEP, y2: BASE, style: 'stroke:var(--ink);stroke-width:1.5' }, spinSvg);
+  mk('text', { x: X0 + 5.5 * STEP, y: 205, 'text-anchor': 'middle', style: MONO + ';font-size:12.5px;fill:var(--muted)' }, spinSvg, 'total');
+  for (var t = 2; t <= 12; t++){
+    var x = X0 + (t - 2) * STEP;
+    bars[t] = mk('rect', { x: x, y: BASE, width: BW, height: 0 }, spinSvg);
+    outs[t] = mk('rect', { x: x - 1, y: BASE, width: BW + 2, height: 0, style: 'fill:none;stroke:var(--eig);stroke-width:2;stroke-dasharray:3 2' }, spinSvg);
+    labels[t] = mk('text', { x: x + BW / 2, y: BASE + 16, 'text-anchor': 'middle', style: MONO + ';font-size:12.5px' }, spinSvg, String(t));
+  }
+  /* the grid of 36 pairs */
+  var G0 = 37, C = 31;
+  mk('text', { x: 4, y: 12, style: MONO + ';font-size:10px;fill:var(--muted)' }, gridSvg, 'first ↓  second →');
+  DIAL.forEach(function(m, i){
+    mk('text', { x: G0 + i * C + C / 2, y: G0 - 7, 'text-anchor': 'middle', style: FONT + ';font-size:15px;font-weight:700;fill:var(--muted)' }, gridSvg, String(m));
+    mk('text', { x: G0 - 11, y: G0 + i * C + C / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:15px;font-weight:700;fill:var(--muted)' }, gridSvg, String(m));
+  });
+  S.forEach(function(o){
+    var x = G0 + (o[1] - 1) * C, y = G0 + (o[0] - 1) * C, g = mk('g', {}, gridSvg);
+    var r = mk('rect', { x: x + 1, y: y + 1, width: C - 2, height: C - 2, rx: 3 }, g);
+    var tx = mk('text', { x: x + C / 2, y: y + C / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:14px' }, g, String(o[0] + o[1]));
+    cells[o[0] + ',' + o[1]] = { r: r, t: tx, sum: o[0] + o[1] };
+  });
+  function paint(){
+    var most = 0; for (var t = 2; t <= 12; t++) most = Math.max(most, counts[t], predicted && n ? n * 6 / 36 : 0);
+    var unit = most ? (BASE - TOP) / most : 0;
+    for (t = 2; t <= 12; t++){
+      var h = counts[t] * unit;
+      bars[t].setAttribute('y', (BASE - h).toFixed(1)); bars[t].setAttribute('height', h.toFixed(1));
+      bars[t].setAttribute('style', 'fill:' + (predicted && t === 7 ? 'var(--v)' : 'var(--res)'));
+      var e = predicted && n ? n * (6 - Math.abs(t - 7)) / 36 * unit : 0;
+      outs[t].setAttribute('y', (BASE - e).toFixed(1)); outs[t].setAttribute('height', e.toFixed(1));
+      labels[t].setAttribute('style', MONO + ';font-size:12.5px;' + (last && last[0] + last[1] === t ? 'fill:var(--av);font-weight:700' : 'fill:var(--ink)'));
+    }
+    for (var k in cells){
+      var c = cells[k], seven = predicted && c.sum === 7, mine = last && k === last[0] + ',' + last[1];
+      c.r.setAttribute('style', 'fill:' + (seven ? 'var(--v)' : 'var(--paper)') + ';stroke:' + (mine ? 'var(--av)' : 'var(--res)') + ';stroke-width:' + (mine ? 4 : 1.2));
+      c.t.setAttribute('fill', seven ? 'var(--paper)' : 'var(--ink)');
+    }
+    $('roLast').textContent = last ? last[0] + ' then ' + last[1] + ', total ' + (last[0] + last[1]) : 'none yet';
+    $('roN').textContent = String(n);
+    var top = [], m = 0; for (t = 2; t <= 12; t++){ if (counts[t] > m){ m = counts[t]; top = [t]; } else if (m && counts[t] === m) top.push(t); }
+    $('roTop').textContent = n ? (top.length === 1 ? 'total ' + top[0] : 'totals ' + top.join(', ')) + ', ' + m + ' times' : 'none yet';
+    $('roSeven').textContent = !predicted ? 'predict first' : n ? counts[7] + ' of ' + n + ' ≈ ' + (counts[7] / n).toFixed(3) + '; the pairs give 6/36 ≈ 0.167' : 'the pairs give 6/36 ≈ 0.167';
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  function turnTo(mark, then){
+    var target = (mark - 1) * 60, from = handDeg % 360, to = target + 720;
+    if (still){ setHand(target); then(); return; }
+    var t0 = null;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var u = Math.min(1, (ts - t0) / 500), e = 1 - Math.pow(1 - u, 3);
+      setHand(from + (to - from) * e);
+      if (u < 1) requestAnimationFrame(step); else { setHand(target); then(); }
+    }
+    requestAnimationFrame(step);
+  }
+  function one(){ return 1 + Math.floor(Math.random() * 6); }
+  $('spin2').addEventListener('click', function(){
+    if (busy) return; busy = true;
+    var a = one(), b = one();
+    turnTo(a, function(){ turnTo(b, function(){
+      counts[a + b]++; n++; last = [a, b]; busy = false; paint();
+      say(predicted ? 'A ' + a + ' then a ' + b + ': total ' + (a + b) + '. Its bar grew by one.' : 'A ' + a + ' then a ' + b + ': total ' + (a + b) + '. Spin a few more, then answer the prediction to open the long runs.');
+    }); });
+  });
+  function run(rand, label){
+    if (!predicted){ say('Answer the prediction above the plate first: which total comes up most often?', 'off'); return; }
+    for (var i = 0; i < 360; i++){ var a = 1 + Math.floor(rand() * 6), b = 1 + Math.floor(rand() * 6); counts[a + b]++; n++; last = [a, b]; }
+    setHand((last[1] - 1) * 60); paint();
+    say(label + ' The crimson bar is 7. The dashed green outlines show where each bar would stand if the totals came up in exactly their share of the 36 pairs.', 'on');
+  }
+  $('runFixed').addEventListener('click', function(){ reset(); run(seeded(1), 'The fixed run of 360 spins, the same every time.'); });
+  $('runNew').addEventListener('click', function(){ run(Math.random, '360 more spins with new random numbers, added to the tally.'); });
+  $('spinReset').addEventListener('click', function(){ reset(); paint(); say('The tally is empty. Press Spin twice.'); });
+  all('#plate-1-1 .hero-q .opt, .hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; paint(); say('The six crimson cells are the pairs that make 7. Run 360 spins and watch which bar wins.'); }); });
+  paint(); say('Press Spin twice to spin the dial two times and add the marks.');
+})();
+
+/* ========== Plate 1.2: pick an event ========== */
+(function(){
+  var svg = $('pickSvg'), st = $('pickStatus'), eb = all('#plate-1-2 [data-e]');
+  var tests = {
+    seven: function(o){ return o[0] + o[1] === 7; },
+    double: function(o){ return o[0] === o[1]; },
+    even: function(o){ return o[0] % 2 === 0 && o[1] % 2 === 0; },
+    ten: function(o){ return o[0] + o[1] >= 10; },
+    all: function(){ return true; },
+    none: function(){ return false; }
+  };
+  var names = { seven: 'the total is 7', double: 'a double', even: 'both spins even', ten: 'the total is 10 or more', all: 'every outcome: certain', none: 'no outcome: impossible' };
+  var inE = {}, cells = {}, G0 = 40, C = 34, focus = [0, 0];
+  function key(o){ return o[0] + ',' + o[1]; }
+  mk('text', { x: 4, y: 13, style: MONO + ';font-size:10px;fill:var(--muted)' }, svg, 'first ↓  second →');
+  DIAL.forEach(function(m, i){
+    mk('text', { x: G0 + i * C + C / 2, y: G0 - 8, 'text-anchor': 'middle', style: FONT + ';font-size:15px;font-weight:700;fill:var(--muted)' }, svg, String(m));
+    mk('text', { x: G0 - 13, y: G0 + i * C + C / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:15px;font-weight:700;fill:var(--muted)' }, svg, String(m));
+  });
+  S.forEach(function(o){
+    var x = G0 + (o[1] - 1) * C, y = G0 + (o[0] - 1) * C;
+    var g = mk('g', { 'class': 'cell', tabindex: o[0] === 1 && o[1] === 1 ? 0 : -1, role: 'button', 'aria-label': 'First ' + o[0] + ', second ' + o[1] + ', total ' + (o[0] + o[1]), 'data-k': key(o) }, svg);
+    var r = mk('rect', { x: x + 1.5, y: y + 1.5, width: C - 3, height: C - 3, rx: 3 }, g);
+    var t = mk('text', { x: x + C / 2, y: y + C / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:15px;pointer-events:none' }, g, String(o[0] + o[1]));
+    mk('rect', { 'class': 'ring', x: x - 1, y: y - 1, width: C + 2, height: C + 2, rx: 4, style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3' }, g);
+    cells[key(o)] = { g: g, r: r, t: t, o: o };
+  });
+  function setEvent(name){ S.forEach(function(o){ inE[key(o)] = tests[name](o); }); }
+  function event(o){ return !!inE[key(o)]; }
+  function paint(msg){
+    for (var k in cells){
+      var c = cells[k], on = !!inE[k];
+      c.r.setAttribute('style', 'fill:' + (on ? 'var(--v)' : 'var(--paper)') + ';stroke:' + (on ? 'var(--v)' : 'var(--res)') + ';stroke-width:1.5');
+      c.t.setAttribute('fill', on ? 'var(--paper)' : 'var(--ink)');
+    }
+    var p = prob(S, event), k = Math.round(p * 36);
+    $('pickK').textContent = k + ' of 36 outcomes';
+    $('pickP').textContent = frac(k, 36);
+    $('pickQ').textContent = frac(36 - k, 36);
+    var match = null;
+    for (var nm in tests){ if (S.every(function(o){ return tests[nm](o) === event(o); })){ match = nm; break; } }
+    press(eb, function(b){ return b.getAttribute('data-e') === match; });
+    $('pickName').textContent = match ? names[match] : 'your own set of outcomes';
+    st.className = 'status'; st.textContent = msg || 'P(E) and P(not E) always add up to 1: together they hold all 36 outcomes.';
+  }
+  function toggle(k){
+    inE[k] = !inE[k];
+    var o = cells[k].o;
+    paint((inE[k] ? 'Put (' : 'Took (') + o[0] + ', ' + o[1] + (inE[k] ? ') in the event.' : ') out of the event.') + ' Each cell is 1/36 of the sample space.');
+  }
+  svg.addEventListener('click', function(e){ var g = e.target.closest && e.target.closest('[data-k]'); if (g) toggle(g.getAttribute('data-k')); });
+  svg.addEventListener('keydown', function(e){
+    var g = e.target.closest && e.target.closest('[data-k]'); if (!g) return;
+    var o = cells[g.getAttribute('data-k')].o, d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+    if (d){
+      e.preventDefault();
+      var a = P.clamp(o[0] + d[0], 1, 6), b = P.clamp(o[1] + d[1], 1, 6), nx = cells[a + ',' + b].g;
+      g.setAttribute('tabindex', '-1'); nx.setAttribute('tabindex', '0'); nx.focus();
+    } else if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(g.getAttribute('data-k')); }
+  });
+  eb.forEach(function(b){ b.addEventListener('click', function(){ setEvent(b.getAttribute('data-e')); paint(); }); });
+  setEvent('seven'); paint();
+})();
+
+/* ========== Plate 1.3: unequal slices ========== */
+(function(){
+  var svg = $('sliceSvg'), st = $('sliceStatus'), sb = all('#plate-1-3 [data-s]');
+  var CX = 120, CY = 120, R = 92, deg = 180, hits = 0, spins = 0, stop = null;
+  var slate = mk('circle', { cx: CX, cy: CY, r: R, style: 'fill:var(--res);fill-opacity:.28;stroke:var(--ink);stroke-width:2' }, svg);
+  var crim = mk('path', { style: 'fill:var(--v);fill-opacity:.8;stroke:var(--ink);stroke-width:2;stroke-linejoin:round' }, svg);
+  var pointer = mk('line', { style: 'stroke:var(--av);stroke-width:4;stroke-linecap:round' }, svg);
+  mk('circle', { cx: CX, cy: CY, r: 6, style: 'fill:var(--ink)' }, svg);
+  var knob = mk('g', { 'class': 'knob', tabindex: 0, role: 'slider', 'aria-label': 'Edge of the crimson slice, in degrees', 'aria-valuemin': 5, 'aria-valuemax': 355 }, svg);
+  mk('circle', { 'class': 'ring', r: 18, style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3' }, knob);
+  mk('circle', { r: 20, style: 'fill:transparent' }, knob);
+  mk('circle', { r: 11, style: 'fill:var(--paper);stroke:var(--v);stroke-width:4' }, knob);
+  var lab = mk('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:17px;font-weight:700;fill:var(--paper)' }, svg);
+  function draw(){
+    var e = polar(CX, CY, R, deg), large = deg > 180 ? 1 : 0;
+    crim.setAttribute('d', 'M' + CX + ' ' + CY + ' L' + CX + ' ' + (CY - R) + ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + e[0].toFixed(2) + ' ' + e[1].toFixed(2) + ' Z');
+    knob.setAttribute('transform', 'translate(' + e[0].toFixed(1) + ' ' + e[1].toFixed(1) + ')');
+    knob.setAttribute('aria-valuenow', deg);
+    var m = polar(CX, CY, R * 0.55, deg / 2); lab.setAttribute('x', m[0].toFixed(1)); lab.setAttribute('y', m[1].toFixed(1)); lab.textContent = deg >= 40 ? deg + '°' : '';
+    if (stop === null){ pointer.setAttribute('x1', CX); pointer.setAttribute('y1', CY); pointer.setAttribute('x2', CX); pointer.setAttribute('y2', CY); }
+    else { var q = polar(CX, CY, R - 8, stop); pointer.setAttribute('x1', CX); pointer.setAttribute('y1', CY); pointer.setAttribute('x2', q[0].toFixed(1)); pointer.setAttribute('y2', q[1].toFixed(1)); }
+    press(sb, function(b){ return Number(b.getAttribute('data-s')) === deg; });
+    $('slCount').textContent = '2, one crimson: counting slices says 1/2';
+    $('slRim').textContent = deg + '° of 360°: ' + frac(deg, 360).replace(/^\d+\/360 = /, '');
+    $('slSpins').textContent = spins ? hits + ' of ' + spins + ' on crimson ≈ ' + (hits / spins).toFixed(3) : 'none yet';
+  }
+  function setDeg(d, why){
+    d = P.clamp(Math.round(d / 5) * 5, 5, 355);
+    if (d === deg) return;
+    deg = d; hits = 0; spins = 0; stop = null; draw();
+    st.className = 'status'; st.textContent = why || 'Crimson now covers ' + deg + '° of the rim. The spins start again from 0.';
+  }
+  function run(rand, label){
+    for (var i = 0; i < 600; i++){ var a = rand() * 360; if (a < deg) hits++; spins++; stop = a; }
+    draw();
+    st.className = 'status on'; st.textContent = label + ' Compare the share of spins on crimson with the share of the rim, and with the 1/2 that counting slices gives.';
+  }
+  $('sliceFixed').addEventListener('click', function(){ hits = 0; spins = 0; run(seeded(3), 'The fixed run of 600 spins, the same every time.'); });
+  $('sliceNew').addEventListener('click', function(){ run(Math.random, '600 more spins with new random numbers, added to the count.'); });
+  sb.forEach(function(b){ b.addEventListener('click', function(){ setDeg(Number(b.getAttribute('data-s'))); }); });
+  function toSvg(e){ var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: CX, y: CY }; }
+  var active = false, queued = null;
+  knob.addEventListener('pointerdown', function(e){ active = true; try { svg.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); knob.focus({ preventScroll: true }); });
+  svg.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var q = toSvg(e), d = Math.atan2(q.x - CX, CY - q.y) * 180 / Math.PI; if (d < 0) d += 360;
+    if (queued === null) requestAnimationFrame(function(){ setDeg(queued); queued = null; });
+    queued = d;
+  });
+  svg.addEventListener('pointerup', function(){ active = false; });
+  svg.addEventListener('pointercancel', function(){ active = false; });
+  knob.addEventListener('touchstart', function(e){ e.preventDefault(); }, { passive: false });
+  knob.addEventListener('keydown', function(e){
+    var d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+    if (d){ e.preventDefault(); setDeg(deg + d); }
+  });
+  draw(); st.className = 'status'; st.textContent = 'Drag the handle, or choose a size. Then run 600 spins.';
+})();
+});
+</script>
+</body>
+</html>
