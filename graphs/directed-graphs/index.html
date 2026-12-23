@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="graphs">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Directed graphs: in-degree and out-degree | Sangathika</title>
+<meta name="description" content="In a directed graph every edge is an arrow, with a start vertex and an end vertex. Tap a page, predict which is linked most, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/graphs/directed-graphs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Directed graphs: in-degree and out-degree">
+<meta property="og:description" content="In a directed graph every edge is an arrow, with a start vertex and an end vertex. Tap a page, predict which is linked most, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/graphs/directed-graphs/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/graphs-directed-graphs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the One-way streets: directed graphs lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"One-way streets: directed graphs","description":"In a directed graph every edge is an arrow, with a start vertex and an end vertex. Tap a page, predict which is linked most, then see why.","url":"https://www.sangathika.com/graphs/directed-graphs/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"directed graph","url":"https://www.sangathika.com/graphs/#term-directed-graph"},{"@type":"DefinedTerm","name":"ordered pair","url":"https://www.sangathika.com/graphs/#term-ordered-pair"},{"@type":"DefinedTerm","name":"in-degree","url":"https://www.sangathika.com/graphs/#term-in-degree"},{"@type":"DefinedTerm","name":"out-degree","url":"https://www.sangathika.com/graphs/#term-out-degree"}],"isPartOf":{"@type":"Course","name":"Graphs","url":"https://www.sangathika.com/graphs/"},"position":2,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://www.sangathika.com/assets/cards/graphs-directed-graphs.png","competencyRequired":[{"@type":"DefinedTerm","name":"vertices and edges"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Graphs","item":"https://www.sangathika.com/graphs/"},{"@type":"ListItem","position":3,"name":"One-way streets: directed graphs","item":"https://www.sangathika.com/graphs/directed-graphs/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* the dots and lines of every graph plate: a focus ring for the keyboard */
+.gsvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.gsvg .gv{cursor:grab;outline:none}
+.gsvg .gv .ring{opacity:0}
+.gsvg .gv:focus-visible .ring{opacity:1}
+/* Plate 2.2: a line is tapped through a wide clear stroke */
+.gsvg .gl{cursor:pointer;outline:none}
+.gsvg .gl .hit{stroke:transparent}
+.gsvg .gl:focus-visible .hit{stroke:var(--ink);stroke-opacity:.18}
+.hero-fig .gsvg{max-width:30rem;align-self:center}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Graphs</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Graphs · lesson 2</p>
+    <h1>One-way streets: directed graphs</h1>
+    <p class="idea">In a <strong>directed graph</strong> every edge is an arrow, with a start vertex and an end vertex.</p>
+    <p class="lede">Who links to whom, and which page is linked to most? The plate shows five web pages, A to E, and the seven links between them. A link goes one way: from the page it sits on to the page it opens. Tap a page to light the links that leave it and the links that reach it, then predict which page the most other pages link to.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Which page do the most other pages link to?</p><div class="opts"><button class="opt" type="button">A: it has two links out</button><button class="opt" type="button">D: it has two links out</button><button class="opt" type="button" data-correct>C</button><button class="opt" type="button">All the same: every page is in some link</button></div><p class="fb" hidden aria-live="polite">C. Three pages link to C: A, B and D. Every other page has a link from one page only. A and D have the most links out, two each, but a link out says what a page points to, not how many pages point to it. The plate now shows, under each page, its count of links in and links out.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../vertices-and-edges/">lesson 1, dots and lines: vertices and edges</a>, where an edge is a pair with no order and the degree of a vertex counts its edges. Layer 3 meets the two towns of <a href="../../linear-algebra/eigenvectors/">Linear Algebra lesson 18, eigenvectors</a>, and repeats the numbers it needs from there.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-dot">dot</a> is a vertex as it is drawn, and a <a href="../#term-line">line</a> is an edge as it is drawn. A third house word, arrow, is met in Layer 1, where it is linked.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-2-1">
+    <p class="plate-title"><b>Plate 2.1</b> · Who links to whom</p>
+    <svg class="gsvg drag" id="webSvg" viewBox="0 0 300 250" role="group" aria-labelledby="webTitle" style="aspect-ratio:6/5"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="webTitle">Five web pages, A to E, drawn as dots, with seven arrows for their links: A to B, A to C, B to C, C to A, D to C, D to E and E to D.</title></svg>
+    <div class="row" role="group" aria-label="Plate controls">
+      <button class="tog" type="button" id="webReset">Put the pages back</button>
+    </div>
+    <dl class="ro">
+      <dt>Chosen</dt><dd id="webChosen"></dd>
+      <dt>Links out</dt><dd id="webOut"></dd>
+      <dt>Links in</dt><dd id="webIn"></dd>
+    </dl>
+    <p class="status" id="webStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 2.1: tap a page to choose it. The links that leave it turn crimson, the pages they reach are ringed in grey-blue, and the links that reach it turn grey-blue. Drag a page to move it; the links follow. After the prediction, each page shows its count of links in and out. Keyboard: Tab to a page, the arrow keys move it, and Enter chooses it.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vertices-and-edges/" title="Lesson 1: Dots and lines" aria-label="Lesson 1: Dots and lines">01</a></li><li class="built current"><a href="../directed-graphs/" title="Lesson 2: One-way streets" aria-label="Lesson 2: One-way streets" aria-current="page">02</a></li><li><span title="Lesson 3: Getting there" aria-label="Lesson 3: Getting there">03</span></li><li><span title="Lesson 4: The graph as a table" aria-label="Lesson 4: The graph as a table">04</span></li><li><span title="Lesson 5: Counting walks" aria-label="Lesson 5: Counting walks">05</span></li><li><span title="Lesson 6: Shaking hands" aria-label="Lesson 6: Shaking hands">06</span></li><li><span title="Lesson 7: Euler&#x27;s bridges" aria-label="Lesson 7: Euler&#x27;s bridges">07</span></li><li><span title="Lesson 8: Trees" aria-label="Lesson 8: Trees">08</span></li><li><span title="Lesson 9: Searching in rings" aria-label="Lesson 9: Searching in rings">09</span></li><li><span title="Lesson 10: Shortest roads" aria-label="Lesson 10: Shortest roads">10</span></li><li><span title="Lesson 11: Colours apart" aria-label="Lesson 11: Colours apart">11</span></li><li><span title="Lesson 12: No crossings" aria-label="Lesson 12: No crossings">12</span></li><li><span title="Lesson 13: Two sides" aria-label="Lesson 13: Two sides">13</span></li><li><span title="Lesson 14: Wandering" aria-label="Lesson 14: Wandering">14</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 1 and Linear Algebra lesson 18</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>On a one-way street, traffic may drive from A to B but not from B to A. Can the edge {A, B} say this?</p><div class="opts"><button class="opt" type="button">Yes: A is written first, so it runs from A to B</button><button class="opt" type="button" data-correct>No: {A, B} = {B, A}, so the pair has no order</button><button class="opt" type="button">Yes, if the dot A is drawn on the left</button></div><p class="fb" hidden aria-live="polite">An edge is an unordered pair, and {A, B} = {B, A}, as <a href="../vertices-and-edges/#l2">lesson 1, vertices and edges</a>, set out. The order it is written in and where the dots sit mean nothing. To say which way traffic may go, an edge needs a start and an end, and that is what this lesson adds.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>In the two towns, each year 10% of Town A's people move to Town B. Town A holds 3,000 people. How many of them move this year?</p><div class="opts"><button class="opt" type="button">2,700</button><button class="opt" type="button" data-correct>300</button><button class="opt" type="button">600</button></div><p class="fb" hidden aria-live="polite">10% of 3,000 is 300, and the other 2,700 stay. These are the numbers that <a href="../../linear-algebra/eigenvectors/#plate-18-3">Plate 18.3 of Linear Algebra lesson 18, eigenvectors</a>, starts from, where 30,000 people move between two towns. 600 would be 20%, the share that leaves Town B. Layer 3 of this lesson draws the same moves as arrows.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Arrows: links that go one way</a></li>
+    <li><a href="#l2"><span>2</span>Ordered pairs, in-degree and out-degree</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: links, followers, two towns</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: both ways, and the most arrows</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: ranking by links in</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">What an arrow adds: a direction, and two kinds of degree</h2>
+  </div>
+  <div class="prose">
+    <p>Each link in Plate 2.1 joins two pages, as an edge does, but it also goes one way: from the page it sits on to the page it opens. A links to B, and B has no link back to A. A line cannot show that, so each link is drawn as an <a href="../#term-arrow">arrow</a>, the house word for an edge with a direction. An arrow starts at one vertex, its tail, and ends at another, its head. A graph whose edges are all arrows is a <a href="../#term-directed-graph">directed graph</a>, which is why this lesson is called directed graphs. Some books say digraph for a directed graph, and directed edge for an arrow. This leaf calls the five pages of Plate 2.1 the little web.</p>
+    <p><strong>A link is not mutual.</strong> The arrow from A to B says that you can follow a link from A to B. It says nothing about B to A. In the little web, A and C link to each other, and so do D and E: those are two arrows each, one in each direction. B links to C, and C does not link back.</p>
+    <p><strong>Two kinds of degree.</strong> In lesson 1, the degree of a vertex counted its edges. An arrow meets its two vertices in different ways, so a directed graph counts twice. The <a href="../#term-out-degree">out-degree</a> of a vertex is the number of arrows that start at it, and its <a href="../#term-in-degree">in-degree</a> is the number of arrows that end at it. In the little web, C has in-degree 3 and out-degree 1. Tap C in Plate 2.1 to see those four arrows.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: D links to C and to E. Which has the larger out-degree, D or C? Which has the larger in-degree?</summary>
+    <p>D has out-degree 2 and C has out-degree 1. C has in-degree 3, from A, B and D, and D has in-degree 1, from E alone. One page can lead on one count and trail on the other.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>One-way streets, and a directed graph</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A town</p>
+        <h3>The street map</h3>
+        <p>A street map marks each one-way street with an arrow, and a driver reads which way the traffic may go. A street with no arrow is open both ways.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A directed graph</p>
+        <h3>The little web</h3>
+        <p>A directed graph draws every edge as an arrow from its tail to its head. The link from B to C lets you go from B to C, and gives no way back.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both keep a direction. The comparison breaks at a two-way street. The street map draws it as one line with no arrow. A directed graph has no edge without a direction, so it must draw two arrows, one each way, as the little web does for A and C. Lesson 1's house, read as a directed graph, needs two arrows for each of its lines, which Layer 4 counts.</p>
+      <p><strong>Links out are not importance.</strong> A and D have the most links out, yet the prediction was about links in. A page can link to a thousand others with not one page linking back. Links out say what a page points to; links in say how many pages point to it. When a page is called important because many pages link to it, it is the in-degree that counts.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A directed graph has an arrow from A to B. Which must be true?</p><div class="opts"><button class="opt" type="button">B has an arrow to A as well</button><button class="opt" type="button" data-correct>You can go from A to B along the arrow; nothing is said about going from B to A</button><button class="opt" type="button">A and B are joined both ways, as an edge joins them</button></div><p class="fb" hidden aria-live="polite">An arrow goes one way, from its tail A to its head B. The graph may also have an arrow from B to A, as the little web has for A and C, or it may not, as for B and C. Each arrow is stated on its own.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Page P links to 40 pages, and no page links to P. Page Q links to 1 page, and 12 pages link to Q. Which page do more pages point their readers to?</p><div class="opts"><button class="opt" type="button">P, with 40 links</button><button class="opt" type="button" data-correct>Q, with in-degree 12</button><button class="opt" type="button">Neither: both take part in links</button></div><p class="fb" hidden aria-live="polite">12 arrows end at Q, so its in-degree is 12: twelve pages point their readers to Q. P has out-degree 40 and in-degree 0: it points everywhere, and nothing points to it. Links out say what a page points to, not how many pages point to it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">A directed graph as a set of ordered pairs</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 1 wrote an edge as a set of two, {A, B}, where the order does not matter. An arrow needs an order: which vertex is the tail and which is the head. An <a href="../#term-ordered-pair">ordered pair</a> is two things in a fixed order, written in round brackets. (A, B) has A first and B second, so</p>
+  </div>
+  <div class="eq big" aria-label="The ordered pair A B is not the ordered pair B A, while the set A B equals the set B A.">
+    <span style="white-space:nowrap">(A, B) ≠ (B, A),</span> <span style="white-space:nowrap">while {A, B} = {B, A}.</span>
+  </div>
+  <div class="prose">
+    <p>The arrow from A to B is the ordered pair (A, B): its tail first, its head second. So a directed graph is a set of vertices and a set of ordered pairs of those vertices. The seven arrows of the little web are</p>
+  </div>
+  <div class="eq" aria-label="The arrows of the little web: A B, A C, B C, C A, D C, D E and E D.">
+    <span style="white-space:nowrap">(A, B), (A, C), (B, C), (C, A),</span> <span style="white-space:nowrap">(D, C), (D, E), (E, D).</span>
+  </div>
+  <div class="prose">
+    <p>(A, C) and (C, A) are both in the list: two arrows, one each way. Every graph before this lesson, the house among them, was not directed: its edges were unordered pairs.</p>
+    <p><strong>The totals agree.</strong> Every arrow has exactly one tail and one head. Count the tails and you count each arrow once; count the heads and you count each arrow once again. So the out-degrees add up to the number of arrows, and so do the in-degrees. For the little web:</p>
+  </div>
+  <div class="eq" aria-label="Out-degrees: 2 plus 1 plus 1 plus 2 plus 1 equals 7. In-degrees: 1 plus 1 plus 3 plus 1 plus 1 equals 7.">
+    <span style="white-space:nowrap">out: 2 + 1 + 1 + 2 + 1 = 7,</span> <span style="white-space:nowrap">in: 1 + 1 + 3 + 1 + 1 = 7.</span>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 2.2, press Earlier letter first, so that each line becomes one arrow from the earlier letter to the later one. Then tap the arrow between A and B to turn it round. Which degrees change, and what happens to the totals?</summary>
+    <p>A loses 1 from its out-degree and gains 1 on its in-degree, and B does the opposite. C, D and E do not change, and the totals stay at 6 and 6. Turning an arrow round swaps its tail and its head, and keeps the number of arrows.</p>
+  </details>
+  <div class="plate" id="plate-2-2">
+    <p class="plate-title"><b>Plate 2.2</b> · Lines into arrows</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="gsvg drag" id="houseSvg" viewBox="0 0 300 240" role="group" aria-labelledby="houseTitle" style="aspect-ratio:5/4"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="houseTitle">Lesson 1's house, five dots A to E, with each of its six lines drawn as one arrow or as two arrows, one each way.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>The house starts with every line as two arrows, one each way. Tap a line to make it one arrow, tap it again to turn the arrow round, and a third time to make two arrows again. You may also drag a dot.</p>
+        <p class="small">Keyboard: Tab to a line and press Enter to change it. Tab to a dot and move it with the arrow keys.</p>
+        <div class="row" role="group" aria-label="Start from">
+          <button class="tog" type="button" data-h="both" aria-pressed="true">Both ways</button>
+          <button class="tog" type="button" data-h="abc" aria-pressed="false">Earlier letter first</button>
+        </div>
+        <dl class="ro">
+          <dt>Arrows</dt><dd id="houseN"></dd>
+          <dt>Out-degrees</dt><dd id="houseOut"></dd>
+          <dt>In-degrees</dt><dd id="houseIn"></dd>
+          <dt>Totals</dt><dd id="houseSum"></dd>
+        </dl>
+        <p class="status" id="houseStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. A directed graph is stored as lesson 1's graphs are, with <code>directed: true</code>, and each edge <code>[u, v]</code> is the arrow (u, v), from u to v. This lesson adds two functions to the leaf's library, <a href="../sam.js">sam.js</a>. <code>outDegree</code> counts the arrows whose tail is v, and <code>inDegree</code> counts the arrows whose head is v. Plates 2.1 and 2.2 call both.</p>
+<pre><code>var W = { vertices: ["A", "B", "C", "D", "E"],
+          edges: [["A", "B"], ["A", "C"], ["B", "C"], ["C", "A"],
+                  ["D", "C"], ["D", "E"], ["E", "D"]],
+          directed: true };   // the little web
+outDegree(W, "A")   // 2: the arrows (A, B) and (A, C)
+inDegree(W, "C")    // 3: from A, B and D
+inDegree(W, "A")    // 1: only C links to A
+outDegree(W, "E")   // 1: the arrow (E, D)</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>A directed graph has 9 arrows, so its out-degrees add up to 9. What do its in-degrees add up to?</p><div class="opts"><button class="opt" type="button" data-correct>9</button><button class="opt" type="button">18, because each arrow touches two vertices</button><button class="opt" type="button">It depends on which way the arrows point</button></div><p class="fb" hidden aria-live="polite">Each arrow has exactly one head, so counting heads counts each arrow once: the in-degrees add up to 9, as the out-degrees do, however the arrows point. 18 is lesson 1's count, where an edge adds 1 to the degree of both its ends. Here that 18 is split into 9 tails and 9 heads.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A directed graph holds the arrow (P, Q). Which way does it point?</p><div class="opts"><button class="opt" type="button" data-correct>From P to Q</button><button class="opt" type="button">From Q to P</button><button class="opt" type="button">Both ways, since (P, Q) = (Q, P)</button></div><p class="fb" hidden aria-live="polite">In an ordered pair the first place is the tail and the second is the head, so (P, Q) points from P to Q. (P, Q) ≠ (Q, P): the arrow from Q to P is a different ordered pair, and the graph may or may not hold it. Only braces, {P, Q}, ignore the order.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: links, followers and prerequisites as arrows, with the two towns of Linear Algebra drawn as a directed graph with weights; lines read as arrows both ways, and the most arrows that fit; and ranking pages by their links in, and how to cheat it. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Directed graphs in the world: links, followers and two towns</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Draw links, followers and prerequisites as arrows, then the two towns of Linear Algebra with a weight on each arrow.</span><span class="mins">about 8 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Whenever a relation goes one way, a directed graph fits it.</p>
+    <p><strong>Web links.</strong> Pages are vertices, and a link from one page to another is an arrow. A page cannot stop other pages linking to it, and a link asks nothing of the page it opens. The little web is a graph of this kind.</p>
+    <p><strong>Followers.</strong> On many social networks you can follow someone without their following you back. People are vertices, and an arrow runs from the follower to the person followed. A person's in-degree counts their followers, and their out-degree counts the people they follow. Friendship, in lesson 1, had no direction; following has one.</p>
+    <p><strong>Prerequisites.</strong> The lessons of this leaf are vertices, and an arrow runs from a lesson to a lesson that needs it. Lesson 1 points to lesson 2, because this lesson needs lesson 1. An arrow back, from lesson 2 to lesson 1, would mean that each needs the other first, and no learner could start.</p>
+  </div>
+  <div class="sub" style="padding-top:0">
+    <h3>The two towns, drawn with arrows</h3>
+    <div class="prose">
+      <p><a href="../../linear-algebra/eigenvectors/#plate-18-3">Linear Algebra lesson 18, eigenvectors</a>, moves 30,000 people between two towns. Each year 10% of Town A's people move to Town B and 90% stay; 20% of Town B's people move to Town A and 80% stay. Draw each town as a vertex. A move from one town to the other is an arrow between them, and staying is an arrow from a town back to itself, called a <a href="../#term-loop">loop</a>. Each arrow carries a number: the share of its town's people who take it. A number on an arrow is a weight, and a graph whose arrows carry weights is a <a href="../#term-weighted-graph">weighted graph</a>.</p>
+      <p>Town A's loop carries 0.9 and its arrow to Town B carries 0.1. Town B's arrow to Town A carries 0.2 and its loop carries 0.8. The shares on the arrows that leave a town add up to 1, because everyone either stays or moves: 0.9 + 0.1 = 1 and 0.2 + 0.8 = 1. A loop is an arrow like any other: its tail and its head are the same town, so it adds 1 to that town's out-degree and 1 to its in-degree. This is the new reading of the two towns: the shares of lesson 18 are weights on arrows.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: Town A starts with 3,000 people and Town B with 27,000, as Plate 18.3 starts. How many people are in Town A after one year?</summary>
+    <p>8,100. Along Town A's loop 0.9 × 3,000 = 2,700 stay, and along the arrow from Town B 0.2 × 27,000 = 5,400 arrive. Town B keeps 0.8 × 27,000 = 21,600 and gains 300, so it holds 21,900. The total is still 30,000. Plate 2.3 runs the years.</p>
+  </details>
+  <div class="plate" id="plate-2-3">
+    <p class="plate-title"><b>Plate 2.3</b> · The two towns as arrows</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="gsvg" id="townSvg" viewBox="0 0 300 215" role="img" aria-labelledby="townTitle" style="aspect-ratio:300/215"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="townTitle">Town A and Town B as two vertices. Each has a loop for the people who stay, Town A's marked 0.9 and Town B's marked 0.8, and an arrow runs each way between them, 0.1 from Town A to Town B and 0.2 from Town B to Town A.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>Each year the people of each town move along the arrows that leave it, each arrow taking its share. Press Next year to move them. The slider sets how many people start in Town A; the rest of the 30,000 start in Town B.</p>
+        <div class="ctl">
+          <label for="townStart">People in Town A at the start: <output id="townStartOut">3,000</output></label>
+          <input type="range" id="townStart" min="0" max="30000" step="1000" value="3000">
+        </div>
+        <div class="row" role="group" aria-label="Run the years">
+          <button class="btn" type="button" id="townNext">Next year</button>
+          <button class="tog" type="button" id="townReset">Start again</button>
+        </div>
+        <dl class="ro">
+          <dt>Year</dt><dd id="townYear"></dd>
+          <dt>Town A</dt><dd id="townA"></dd>
+          <dt>Town B</dt><dd id="townB"></dd>
+          <dt>From A</dt><dd id="townFromA"></dd>
+          <dt>From B</dt><dd id="townFromB"></dd>
+        </dl>
+        <p class="status" id="townStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>In the two towns, which arrows leave Town A, and what do they carry?</p><div class="opts"><button class="opt" type="button">One arrow, 0.1 to Town B: staying is not a move</button><button class="opt" type="button" data-correct>Two arrows: 0.9 on its loop and 0.1 to Town B</button><button class="opt" type="button">Two arrows: 0.9 on its loop and 0.2 to Town B</button></div><p class="fb" hidden aria-live="polite">Staying is drawn as a loop, an arrow from Town A back to Town A, so two arrows leave Town A. Their weights are the shares of Town A's people who take them, and everyone either stays or moves, so they add up to 1: 0.9 + 0.1. The 0.2 belongs to the arrow from Town B to Town A; with 0.9 it would make 1.1, more than all of Town A's people.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Lines as arrows both ways, and the most arrows that fit</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Read the house as 12 arrows, and count the most arrows five vertices can hold.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>A line is two arrows.</strong> A graph that is not directed can be read as a directed graph: replace each line {A, B} by the two arrows (A, B) and (B, A). Press Both ways in <a href="#plate-2-2">Plate 2.2</a>: the house's 6 lines become 12 arrows. Each vertex then has in-degree and out-degree both equal to its degree in lesson 1. A has 3 arrows in and 3 out.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The most arrows.</strong> How many arrows fit among 5 vertices, with no loops? An arrow is an ordered pair of two different vertices. Its tail can be any of the 5, and its head any of the other 4, so there are 5 × 4 = 20. Lesson 1 found 10 edges on 5 vertices by dividing by 2, because {A, B} and {B, A} are one edge. Here (A, B) and (B, A) are two arrows, and nothing is divided. On <span class="m">n</span> vertices the most is <span class="m">n</span>(<span class="m">n</span> − 1).</p>
+    </div></li>
+    <li><div>
+      <p><strong>Loops.</strong> A loop (A, A) has A as its tail and as its head. If loops are allowed, each of the 5 vertices can carry one more arrow, so 5 vertices hold at most 20 + 5 = 25 arrows. This leaf draws loops only where they mean something, as staying put does for the two towns.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: the complete graph on 4 vertices has 6 lines. Read as arrows both ways, how many arrows does it have, and what is the in-degree of each vertex?</summary>
+    <p>12 arrows, and each vertex has in-degree 3 and out-degree 3. Each of the 6 lines becomes 2 arrows. Each vertex has 3 neighbours, and each neighbour sends it one arrow. 12 is also 4 × 3, the most arrows 4 vertices can hold without loops.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>The house has 6 lines. Read as a directed graph with arrows both ways, how many arrows does it have?</p><div class="opts"><button class="opt" type="button">6: one arrow for each line</button><button class="opt" type="button" data-correct>12</button><button class="opt" type="button">20: every ordered pair of its vertices</button></div><p class="fb" hidden aria-live="polite">Each line {u, v} becomes the two arrows (u, v) and (v, u), so the 6 lines become 12 arrows. One arrow per line would let traffic go one way only. 20 is the most arrows that 5 vertices can hold, and the house joins only 6 of its 10 pairs.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Ranking pages by their links in, and how to cheat it</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Rank the little web by in-degree, then see how one page can make its way to the top.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A search engine has to put pages in order. One simple rule is to rank pages by their in-degree, since a link is a kind of vote. In the little web, C comes first with 3 links in, and the other four pages tie with 1 each.</p>
+    <p>The rule is easy to cheat. Anyone can make new pages, and a new page can link to anything. Suppose the owner of E makes new pages whose only job is to link to E.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: how many new pages, each with one link to E, does E need to rank above C?</summary>
+    <p>3. E has in-degree 1 and C has 3. Three new links bring E to 4, above C. Nobody reads the new pages: they exist only to vote.</p>
+  </details>
+  <div class="prose">
+    <p>Counting links in treats every vote alike, whoever casts it. A better rule asks who votes: a link from a page that many pages link to should count for more than a link from a page that nobody links to. It also asks how many votes a page casts. D links to 2 pages, so it could give each of them half a vote, while E, with out-degree 1, gives its whole vote to D. The PageRank fruit of the Linear Algebra leaf, still to be written, builds this rule. It needs both counts of this lesson: the links in, and the out-degree that splits a vote.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A directed graph is a set of vertices and a set of ordered pairs, each an arrow from its tail to its head, and (A, B) is not (B, A). Each vertex has an in-degree and an out-degree, and each kind adds up to the number of arrows. A line of lesson 1 is two arrows, one each way.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-2-1" data-level="seed" data-mode="number" data-answer="4">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Count the heads</h3></div>
+  <p class="needs">Needs: this lesson, Layer 2 (the totals agree).</p>
+  <p>A directed graph has 5 vertices and 12 arrows, and no loops. Four of its vertices have in-degree 2. What is the in-degree of the fifth vertex?</p>
+  <form class="commit"><label><span>The in-degree of the fifth vertex</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You are not told where the arrows go, and you do not need to be. What do the five in-degrees add up to?</p></details><details class="hint"><summary>Hint 2</summary><p>Every arrow has exactly one head, so the in-degrees add up to the number of arrows, 12.</p></details><details class="hint"><summary>Hint 3</summary><p>The four vertices you know about take 4 × 2 = 8 of the 12 heads.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Every arrow ends at exactly one vertex, so the five in-degrees add up to the number of arrows: 12. Four of them make 4 × 2 = 8, so the fifth is 12 − 8 = <strong>4</strong>.</p><p>Such a graph exists. Name the vertices P, Q, R, S and T. Let P send arrows to Q, R, S and T; let Q send arrows to P, R, S and T; let R send arrows to P, Q and S; and let T send one arrow to S. That is 4 + 4 + 3 + 1 = 12 arrows. P, Q, R and T each have in-degree 2, and S has an arrow from each of the other four, which is 4, the most it can have without loops.</p><p>The step that matters is the reframe: stop looking for the graph and count heads. The total is fixed by the number of arrows, whatever the graph looks like.</p></details>
+</article>
+<article class="challenge" id="challenge-2-2" data-level="branch" data-mode="number" data-answer="3">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Balance the house</h3></div>
+  <p class="needs">Needs: this lesson (in-degree and out-degree), and <a href="../vertices-and-edges/#l2">lesson 1</a> (the degrees of the house: A and B 3, and C, D and E 2).</p>
+  <p>Turn each of the 6 lines of lesson 1's house into one arrow, pointing whichever way you choose. No line may become two arrows. Call a vertex balanced when its in-degree equals its out-degree. What is the largest number of balanced vertices you can make?</p>
+  <form class="commit"><label><span>The most balanced vertices</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>At each vertex, every line becomes one arrow in or one arrow out. What do the in-degree and the out-degree of a vertex add up to?</p></details><details class="hint"><summary>Hint 2</summary><p>They add up to its degree in lesson 1. A balanced vertex has in-degree equal to out-degree, so its degree is twice a whole number. What does that say about A and B?</p></details><details class="hint"><summary>Hint 3</summary><p>A and B have degree 3, so they can never balance. Can C, D and E all balance at once? Try running round the square.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>At each vertex every line becomes one arrow, in or out, so in-degree + out-degree is the vertex's degree from lesson 1. A balanced vertex has in-degree = out-degree, so its degree is twice a whole number: it is even. A and B have degree 3, which is odd, so they can never balance, and at most the other three can.</p><p>Three can. Run the square round, A to B to C to D and back to A, and send the roof from A to E and from E to B. Then C, D and E each have one arrow in and one arrow out. So the most is <strong>3</strong>.</p><p>Trying all 2<sup>6</sup> = 64 ways to point the six arrows confirms it: 8 of them balance three vertices, and none balances more. The reframe is to see that balance is decided by the parity of the degree before a single arrow is drawn. Lesson 7 of this leaf, Euler's bridges, rests on the same fact: a walk that uses every line once enters and leaves each vertex it passes through.</p></details>
+</article>
+<article class="challenge" id="challenge-2-3" data-level="canopy" data-mode="number" data-answer="2">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>A fair league</h3></div>
+  <p class="needs">Needs: this lesson (out-degree as a count of wins), lesson 1's Seed (every pair meets once), and, for one way to build it, the dial of <a href="../../modular-arithmetic/modular-addition/">Modular arithmetic lesson 3, adding on the dial</a>.</p>
+  <p>Five teams play a league in which every pair of teams meets once, and every game has a winner. Draw the results as a directed graph, with an arrow from the winner to the loser. Find a set of results in which every team wins the same number of games, and commit that number.</p>
+  <form class="commit"><label><span>The wins of each team</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A team's wins are its out-degree. How many games are played in all, and so how many wins are there to share?</p></details><details class="hint"><summary>Hint 2</summary><p>There are 10 games, so 10 wins, shared equally by 5 teams. Now the number is known, but a league with it still has to be built: which teams should team 0 beat?</p></details><details class="hint"><summary>Hint 3</summary><p>Put the teams on a dial of 5 marks, numbered 0 to 4. Let every team beat the next two teams round the dial.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Every pair of the five teams meets once, so 5 × 4 ÷ 2 = 10 games are played, the count of lesson 1. Each game gives one win, so there are 10 wins, and five teams with equal wins have <strong>2</strong> each. Every out-degree is 2, and so is every in-degree: each team also loses 2 games.</p><p>The count alone does not show that such a league exists; it has to be built. Set the teams on a dial of 5 marks, 0 to 4, and let team <span class="m">k</span> beat teams <span class="m">k</span> + 1 and <span class="m">k</span> + 2, added on the dial: 0 beats 1 and 2, 1 beats 2 and 3, 2 beats 3 and 4, 3 beats 4 and 0, and 4 beats 0 and 1. Two different teams are 1 or 2 marks apart going one way round the dial, and then 4 or 3 marks apart going the other way, so exactly one of them beats the other: every pair meets exactly once, and every team wins 2.</p><p>Trying all 2<sup>10</sup> = 1,024 ways that the ten games can end shows that 24 of them are fair leagues, for five named teams. With four teams no fair league exists: 6 wins cannot be shared equally by 4 teams. What makes this hard is that the number comes easily from counting, while the league itself needs an invention, and the dial supplies one.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 3, getting there</b></p>
+  <p>This lesson turned edges into arrows, wrote each arrow as an ordered pair, and counted the arrows at each vertex as its in-degree and its out-degree. Lesson 3 of this leaf, getting there: connected graphs, follows paths along lines and along arrows, and asks which vertices can reach which. Along arrows the answer can surprise: an arrow can take you somewhere with no way back.</p>
+  <p class="exit">In the little web, page D links to C. Can you get from C back to D?</p>
+  <p>Lesson 3, connected graphs, is the next to be written.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page gives edges a direction. Everything the Graphs leaf does on the way to the PageRank fruit happens on directed graphs: which pages reach which (lesson 3), the matrix that passes scores along the arrows (lesson 4), and the out-degree that splits a page's vote. The little web, five pages with seven links, is met here and returns in lessons 3, 4 and 14 and in the fruit. The warm-up draws on lesson 1's exit question and on the two towns of Linear Algebra lesson 18, which Layer 3 reads again as a weighted directed graph. The ordered pair, which Logic and sets would teach, is taught where it is first used.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 2.1 lets the learner tap pages and see the arrows that leave and reach each one before the words arrow, in-degree and out-degree appear. The counts appear only after the prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which page the most pages link to. Layer 1 asks which of D and C leads on each count; Layer 2 asks what turning one arrow round does to the degrees and the totals (Plate 2.2); Layer 3 asks how many people Town A holds after a year; Layer 4 asks how many arrows the complete graph on 4 vertices has as arrows both ways; Layer 5 asks how many fake pages put E above C.</li>
+      <li><strong>Misconception first.</strong> "A link is mutual" is cleared in Layer 1, before the definition, by a pair: one-way streets on a street map against the directed graph. Both keep a direction; the pair breaks at a two-way street, one line on the map and two arrows in a directed graph. "Many links out make a page important" is cleared in the same layer, straight after the hook that raises it.</li>
+      <li><strong>Principle.</strong> An arrow, with its tail and head; digraph and directed edge as the other names; out-degree and in-degree; the little web named.</li>
+      <li><strong>Statement.</strong> The ordered pair, (A, B) ≠ (B, A) while {A, B} = {B, A}; a directed graph as a set of vertices and a set of ordered pairs; the arrow list of the little web; the out-degrees and the in-degrees each add up to the number of arrows, 7 for the little web. sam.js gains <code>outDegree</code> and <code>inDegree</code>.</li>
+      <li><strong>Application.</strong> Web links, followers and prerequisites between lessons; the two towns of Linear Algebra lesson 18 as two vertices with loops and weights 0.9, 0.1, 0.2 and 0.8, the weights leaving a town adding up to 1. Loop, weight and weighted graph are named. Lesson 18's values are not changed; the new reading is that its shares are weights on arrows. Lesson 4 reads the same numbers as a weighted adjacency matrix.</li>
+      <li><strong>Specifics.</strong> A line is two arrows, so the house is 12 arrows with in-degree and out-degree equal to lesson 1's degree; the most arrows among <span class="m">n</span> vertices without loops is <span class="m">n</span>(<span class="m">n</span> − 1), 20 for 5, and 25 with loops.</li>
+      <li><strong>Exploration.</strong> Ranking by in-degree, and cheating it with pages made only to link; the better rule weighs who votes and splits a page's vote by its out-degree, which the PageRank fruit builds. It is named in plain text until it is built.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a link is mutual. Q2: out-degree is importance. Q3: the in-degrees and the out-degrees add up to different totals, or to twice the arrows. Q4: the order of an ordered pair can be read either way. Q5: a loop is not an arrow, and the shares on a town's arrows can add up to more than 1. Q6: a line is one arrow.</li>
+      <li><strong>Challenges.</strong> Seed 2.1 is hard because no graph is given: the step is to count heads, which fixes the total whatever the graph is. Branch 2.2 is hard because the answer is decided by the parity of the degrees before any arrow is drawn, a reframe no layer states; the count of 8 orientations that balance three vertices, and none that balances more, was confirmed by trying all 64. Canopy 2.3 is hard because the number, 2, comes easily from counting while the league itself needs an invention; the dial of Modular arithmetic lesson 3 supplies one, and the count of 24 fair leagues on five named teams was confirmed by trying all 1,024 results.</li>
+      <li><strong>Plate purposes.</strong> Plate 2.1: a link has a direction, and links in and links out are different counts; C, with one link out, is linked to most. Plate 2.2: a line is two arrows, and however the arrows point, the out-degrees and the in-degrees add up to the same total. Plate 2.3: the two towns as a weighted directed graph, with each year's people moving along the arrows.</li>
+      <li><strong>Choices recorded.</strong> The chosen page is crimson, and so are the arrows that leave it; the pages it links to are ringed in grey-blue, and so are the arrows that reach it; the graph itself is slate, as the leaf's roadmap sets. When two arrows join the same pair, one each way, they are drawn as two curves. In Plate 2.3 the towns are slate, the weights slate and each year's flows grey-blue. Every number on the page was computed by script.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 2.1 to 2.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (outDegree, inDegree). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function copyPos(p){ var o = {}; for (var k in p) o[k] = [p[k][0], p[k][1]]; return o; }
+/* a list for people: A; A and B; A, B and C */
+function words(xs){ return xs.length ? (xs.length === 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]) : 'none'; }
+function people(n){ return Math.round(n).toLocaleString('en-GB'); }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var NAMES = ['A', 'B', 'C', 'D', 'E'];
+var WEB = [['A', 'B'], ['A', 'C'], ['B', 'C'], ['C', 'A'], ['D', 'C'], ['D', 'E'], ['E', 'D']];
+var HOUSE = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['A', 'E'], ['B', 'E']];
+
+/* An arrow from a to b, stopping at the rim of a dot of radius r. bend > 0 curves it to its
+   right, so two arrows between the same dots, one each way, are drawn apart. */
+function arrowPath(a, b, r, bend){
+  var dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+  var q = [(a[0] + b[0]) / 2 - uy * bend * 2, (a[1] + b[1]) / 2 + ux * bend * 2];
+  function at(t){ var s = 1 - t; return [s * s * a[0] + 2 * s * t * q[0] + t * t * b[0], s * s * a[1] + 2 * s * t * q[1] + t * t * b[1]]; }
+  var lo = 0.5, hi = 1;
+  for (var i = 0; i < 30; i++){ var mid = (lo + hi) / 2, p = at(mid); if (Math.hypot(p[0] - b[0], p[1] - b[1]) > r) lo = mid; else hi = mid; }
+  var tip = at(lo), t = lo, tx = 2 * (1 - t) * (q[0] - a[0]) + 2 * t * (b[0] - q[0]), ty = 2 * (1 - t) * (q[1] - a[1]) + 2 * t * (b[1] - q[1]);
+  var tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+  var L = 11, Wd = 5.5, base = [tip[0] - tx * L, tip[1] - ty * L];
+  var head = [tip, [base[0] - ty * Wd, base[1] + tx * Wd], [base[0] + ty * Wd, base[1] - tx * Wd]];
+  var stop = [tip[0] - tx * (L - 2), tip[1] - ty * (L - 2)];
+  return { d: 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' ' + stop[0].toFixed(1) + ' ' + stop[1].toFixed(1),
+           head: head.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '), at: at };
+}
+function drawArrow(g, a, b, r, bend, colour, width, dash){
+  var A = arrowPath(a, b, r, bend);
+  mk('path', { d: A.d, style: 'fill:none;stroke:' + colour + ';stroke-width:' + width + ';stroke-linecap:round' + (dash ? ';stroke-dasharray:' + dash : '') }, g);
+  mk('polygon', { points: A.head, style: 'fill:' + colour + ';stroke:' + colour + ';stroke-width:1;stroke-linejoin:round' }, g);
+  return A;
+}
+
+/* A drawing of a directed graph in an SVG. Each dot is a handle: dragging it moves it, tapping
+   it calls o.tap(name). A finger that starts anywhere else scrolls the page (lesson.css, .drag).
+   o.arrows() gives the arrows to draw: [tail, head, colour, width, bend]. */
+function Drawing(svg, o){
+  var self = this, W = o.w, H = o.h, R = o.r || 15;
+  self.pos = copyPos(o.pos); self.home = copyPos(o.pos);
+  var gE = mk('g', {}, svg), gL = mk('g', {}, svg), gV = mk('g', {}, svg), gX = mk('g', {}, svg), dots = {};
+  self.lines = gL; self.extra = gX; self.R = R;
+  o.names.forEach(function(v){
+    var g = mk('g', { 'class': 'gv', tabindex: 0, role: 'button', 'aria-label': (o.noun || 'Dot') + ' ' + v, 'data-v': v }, gV);
+    mk('circle', { 'class': 'ring', r: R + 6, style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3' }, g);
+    mk('circle', { r: R + 9, style: 'fill:transparent' }, g);
+    var c = mk('circle', { r: R }, g);
+    var t = mk('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + (R * 1.15).toFixed(1) + 'px;font-weight:700;pointer-events:none' }, g);
+    t.textContent = v;
+    dots[v] = { g: g, c: c, t: t };
+  });
+  self.draw = function(){
+    while (gE.firstChild) gE.removeChild(gE.firstChild);
+    o.arrows().forEach(function(a){ drawArrow(gE, self.pos[a[0]], self.pos[a[1]], R + 2, a[4] || 0, a[2], a[3]); });
+    for (var v in dots){
+      var p = self.pos[v], s = o.dotStyle(v);
+      dots[v].g.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')');
+      dots[v].c.setAttribute('style', 'fill:' + s.fill + ';stroke:' + s.stroke + ';stroke-width:' + s.sw);
+      dots[v].t.setAttribute('fill', s.text);
+    }
+    if (o.after) o.after();
+  };
+  function toSvg(e){
+    var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
+  }
+  function place(v, x, y){
+    self.pos[v] = [P.clamp(x, R + 2, W - R - 2), P.clamp(y, R + 2, H - R - 2)];
+  }
+  var active = null, start = null, moved = false, queued = false;
+  function later(){ if (queued) return; queued = true; requestAnimationFrame(function(){ queued = false; self.draw(); if (o.moved) o.moved(); }); }
+  svg.addEventListener('pointerdown', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (!g || !svg.contains(g)) return;
+    active = g.getAttribute('data-v'); start = [e.clientX, e.clientY]; moved = false;
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault(); g.focus({ preventScroll: true });
+  });
+  svg.addEventListener('pointermove', function(e){
+    if (active === null) return;
+    if (!moved && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 6) return;
+    moved = true; var q = toSvg(e); place(active, q.x, q.y); later();
+  });
+  function end(){
+    if (active !== null && !moved && o.tap) o.tap(active);
+    active = null;
+  }
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', function(){ active = null; });
+  svg.addEventListener('touchstart', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (g) e.preventDefault();
+  }, { passive: false });
+  svg.addEventListener('keydown', function(e){
+    var g = e.target.closest && e.target.closest('[data-v]');
+    if (!g) return;
+    var v = g.getAttribute('data-v');
+    var d = { ArrowRight: [8, 0], ArrowLeft: [-8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+    if (d){ e.preventDefault(); place(v, self.pos[v][0] + d[0], self.pos[v][1] + d[1]); self.draw(); if (o.moved) o.moved(); return; }
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if (o.tap) o.tap(v); }
+  });
+  self.reset = function(p){ self.pos = copyPos(p || self.home); self.draw(); };
+}
+var PLAIN = { fill: 'var(--paper)', stroke: 'var(--ink)', sw: 2.5, text: 'var(--ink)' };
+var CHOSEN = { fill: 'var(--v)', stroke: 'var(--v)', sw: 2.5, text: 'var(--paper)' };
+var NEAR = { fill: 'var(--paper)', stroke: 'var(--av)', sw: 5, text: 'var(--ink)' };
+
+/* ========== Plate 2.1: who links to whom ========== */
+(function(){
+  var G = { vertices: NAMES.slice(), edges: WEB.map(function(e){ return e.slice(); }), directed: true };
+  var home = { A: [58, 52], B: [58, 192], C: [152, 122], D: [246, 56], E: [246, 192] };
+  var chosen = null, predicted = false, st = $('webStatus');
+  function twoWay(u, v){ return G.edges.some(function(e){ return e[0] === v && e[1] === u; }); }
+  var view = new Drawing($('webSvg'), { w: 300, h: 250, r: 16, pos: home, names: NAMES, noun: 'Page',
+    arrows: function(){
+      return G.edges.map(function(e){
+        var col = 'var(--res)', w = 3;
+        if (chosen === e[0]){ col = 'var(--v)'; w = 4; }
+        else if (chosen === e[1]){ col = 'var(--av)'; w = 4; }
+        return [e[0], e[1], col, w, twoWay(e[0], e[1]) ? 9 : 0];
+      });
+    },
+    dotStyle: function(v){
+      if (chosen === null) return PLAIN;
+      if (v === chosen) return CHOSEN;
+      return G.edges.some(function(e){ return e[0] === chosen && e[1] === v; }) ? NEAR : PLAIN;
+    },
+    after: function(){
+      var g = view ? view.extra : null; if (!g) return;
+      while (g.firstChild) g.removeChild(g.firstChild);
+      if (!predicted) return;
+      /* each count goes where it covers the fewest arrows and dots: above, below, right or left */
+      var pts = [];
+      G.edges.forEach(function(e){
+        var A = arrowPath(view.pos[e[0]], view.pos[e[1]], 18, twoWay(e[0], e[1]) ? 9 : 0);
+        for (var k = 0; k <= 40; k++) pts.push(A.at(k / 40));
+      });
+      NAMES.forEach(function(v){
+        var p = view.pos[v], s1 = 'in ' + inDegree(G, v), s2 = 'out ' + outDegree(G, v), wd = 5 * 6.7;
+        var best = null;
+        [[22, -2, 'start'], [-22, -2, 'end'], [0, -37, 'middle'], [0, 31, 'middle']].forEach(function(c){
+          var x0 = c[2] === 'middle' ? p[0] + c[0] - wd / 2 : c[2] === 'start' ? p[0] + c[0] : p[0] + c[0] - wd;
+          var box = [x0 - 2, p[1] + c[1] - 11, x0 + wd + 2, p[1] + c[1] + 16], cost = 0;
+          if (box[0] < 0 || box[2] > 300 || box[1] < 0 || box[3] > 250) cost += 1000;
+          pts.forEach(function(q){ if (q[0] > box[0] && q[0] < box[2] && q[1] > box[1] && q[1] < box[3]) cost += 1; });
+          NAMES.forEach(function(u){ var r = view.pos[u]; if (r[0] > box[0] - 17 && r[0] < box[2] + 17 && r[1] > box[1] - 17 && r[1] < box[3] + 17) cost += 50; });
+          if (!best || cost < best.cost) best = { cost: cost, x: p[0] + c[0], y: p[1] + c[1], anchor: c[2] };
+        });
+        var tx = mk('text', { x: best.x.toFixed(1), y: best.y.toFixed(1), 'text-anchor': best.anchor, style: 'font-family:var(--f-mono);font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px' }, g);
+        mk('tspan', { x: best.x.toFixed(1) }, tx).textContent = s1;
+        mk('tspan', { x: best.x.toFixed(1), dy: 13 }, tx).textContent = s2;
+      });
+    },
+    tap: function(v){ chosen = chosen === v ? null : v; paint(); },
+    moved: function(){ say('moved'); }
+  });
+  function heads(v){ return G.edges.filter(function(e){ return e[0] === v; }).map(function(e){ return e[1]; }).sort(); }
+  function tails(v){ return G.edges.filter(function(e){ return e[1] === v; }).map(function(e){ return e[0]; }).sort(); }
+  function say(why){
+    st.className = 'status';
+    if (why === 'moved') st.textContent = 'You moved a page. Its arrows follow it, and each still runs from the same tail to the same head.';
+    else if (chosen !== null) st.textContent = chosen + ' links to ' + words(heads(chosen)) + ', and is linked to by ' + words(tails(chosen)) + '.';
+    else st.textContent = predicted ? 'Each page shows its links in and out. Tap a page to light its arrows.' : 'Tap a page to light its arrows, or drag it. Answer the prediction to see every page\u2019s counts.';
+  }
+  function paint(){
+    view.draw();
+    if (chosen === null){ $('webChosen').textContent = 'tap a page'; $('webOut').textContent = '\u2013'; $('webIn').textContent = '\u2013'; }
+    else {
+      $('webChosen').textContent = chosen;
+      $('webOut').textContent = predicted ? outDegree(G, chosen) + ': to ' + words(heads(chosen)) : 'to ' + words(heads(chosen));
+      $('webIn').textContent = predicted ? inDegree(G, chosen) + ': from ' + words(tails(chosen)) : 'from ' + words(tails(chosen));
+    }
+    say();
+  }
+  $('webReset').addEventListener('click', function(){ view.reset(); paint(); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; paint(); }); });
+  paint();
+})();
+
+/* ========== Plate 2.2: lines into arrows ========== */
+(function(){
+  var pos = { A: [90, 112], B: [210, 112], C: [210, 205], D: [90, 205], E: [150, 34] };
+  var state = HOUSE.map(function(){ return 'both'; });   /* both, fwd (first to second), back */
+  var G = { vertices: NAMES.slice(), edges: [], directed: true };
+  var st = $('houseStatus'), hb = all('#plate-2-2 [data-h]'), msg = '', hits = [];
+  function rebuild(){
+    G.edges = [];
+    HOUSE.forEach(function(e, i){
+      if (state[i] !== 'back') G.edges.push([e[0], e[1]]);
+      if (state[i] !== 'fwd') G.edges.push([e[1], e[0]]);
+    });
+  }
+  function label(i){
+    var e = HOUSE[i];
+    return state[i] === 'both' ? e[0] + ' and ' + e[1] + ', both ways' : state[i] === 'fwd' ? e[0] + ' to ' + e[1] : e[1] + ' to ' + e[0];
+  }
+  var view = new Drawing($('houseSvg'), { w: 300, h: 240, r: 16, pos: pos, names: NAMES,
+    arrows: function(){
+      return G.edges.map(function(e){
+        var i = HOUSE.findIndex(function(h){ return (h[0] === e[0] && h[1] === e[1]) || (h[0] === e[1] && h[1] === e[0]); });
+        return [e[0], e[1], 'var(--res)', 3, state[i] === 'both' ? 8 : 0];
+      });
+    },
+    dotStyle: function(){ return PLAIN; },
+    after: function(){
+      if (!view) return;
+      hits.forEach(function(h, i){
+        var a = view.pos[HOUSE[i][0]], b = view.pos[HOUSE[i][1]];
+        h.line.setAttribute('x1', a[0]); h.line.setAttribute('y1', a[1]); h.line.setAttribute('x2', b[0]); h.line.setAttribute('y2', b[1]);
+        h.g.setAttribute('aria-label', 'Line ' + label(i) + '. Press Enter to change it.');
+      });
+    },
+    moved: function(){ msg = 'You moved a dot. The arrows follow it, and no degree changes.'; readouts(); }
+  });
+  HOUSE.forEach(function(e, i){
+    var g = mk('g', { 'class': 'gl', tabindex: 0, role: 'button' }, view.lines);
+    var line = mk('line', { 'class': 'hit', 'stroke-width': 22, 'stroke-linecap': 'round' }, g);
+    function turn(){
+      state[i] = state[i] === 'both' ? 'fwd' : state[i] === 'fwd' ? 'back' : 'both';
+      msg = 'The line between ' + e[0] + ' and ' + e[1] + ' is now ' + (state[i] === 'both' ? 'two arrows, one each way.' : 'one arrow, from ' + label(i) + '.');
+      paint();
+    }
+    g.addEventListener('click', turn);
+    g.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); turn(); } });
+    hits.push({ g: g, line: line });
+  });
+  function readouts(){
+    var outs = NAMES.map(function(v){ return outDegree(G, v); }), ins = NAMES.map(function(v){ return inDegree(G, v); });
+    var so = outs.reduce(function(s, x){ return s + x; }, 0), si = ins.reduce(function(s, x){ return s + x; }, 0);
+    $('houseN').textContent = String(G.edges.length);
+    $('houseOut').textContent = NAMES.map(function(v, i){ return v + '\u00a0' + outs[i]; }).join(', ');
+    $('houseIn').textContent = NAMES.map(function(v, i){ return v + '\u00a0' + ins[i]; }).join(', ');
+    $('houseSum').textContent = 'out ' + so + ', in ' + si;
+    press(hb, function(b){ var k = b.getAttribute('data-h'); return state.every(function(s){ return s === (k === 'both' ? 'both' : 'fwd'); }); });
+    st.className = 'status'; st.textContent = msg || 'Tap a line to make it one arrow, to turn the arrow round, or to make two arrows again.';
+  }
+  function paint(){ rebuild(); view.draw(); readouts(); }
+  hb.forEach(function(b){ b.addEventListener('click', function(){
+    var k = b.getAttribute('data-h');
+    state = HOUSE.map(function(){ return k === 'both' ? 'both' : 'fwd'; });
+    msg = k === 'both' ? 'Every line is two arrows, one each way: 12 arrows.' : 'Every line is one arrow, from the earlier letter to the later one: 6 arrows.';
+    view.reset(pos); paint();
+  }); });
+  paint();
+})();
+
+/* ========== Plate 2.3: the two towns as arrows ========== */
+(function(){
+  var svg = $('townSvg'), TOTAL = 30000, R = 34;
+  var cA = [78, 138], cB = [222, 138];
+  var a = 3000, year = 0, flows = null, busy = false, st = $('townStatus');
+  var gA = mk('g', {}, svg), gD = mk('g', {}, svg), gV = mk('g', {}, svg);
+  function loopPath(c, side){
+    /* a loop above the town: from the rim, up and over, back into the rim */
+    var s = [c[0] - 16 * side, c[1] - R + 4], e = [c[0] + 16 * side, c[1] - R + 4];
+    var c1 = [s[0] - 28 * side, s[1] - 58], c2 = [e[0] + 28 * side, e[1] - 58];
+    function at(t){ var u = 1 - t; return [u*u*u*s[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*e[0], u*u*u*s[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*e[1]]; }
+    var tx = e[0] - c2[0], ty = e[1] - c2[1], tl = Math.hypot(tx, ty); tx /= tl; ty /= tl;
+    var L = 11, Wd = 5.5, base = [e[0] - tx * L, e[1] - ty * L], stop = [e[0] - tx * (L - 2), e[1] - ty * (L - 2)];
+    return { d: 'M' + s[0] + ' ' + s[1] + 'C' + c1[0] + ' ' + c1[1] + ' ' + c2[0] + ' ' + c2[1] + ' ' + stop[0].toFixed(1) + ' ' + stop[1].toFixed(1),
+             head: [e, [base[0] - ty * Wd, base[1] + tx * Wd], [base[0] + ty * Wd, base[1] - tx * Wd]].map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '),
+             at: at, top: at(0.5) };
+  }
+  function txt(g, x, y, s, style){ var t = mk('text', { x: x, y: y, 'text-anchor': 'middle', style: style }, g); t.textContent = s; return t; }
+  var W8 = FONT + ';font-size:16px;font-weight:700;fill:var(--res)';
+  var FL = 'font-family:var(--f-mono);font-size:12.5px;fill:var(--av);font-weight:600';
+  var arrows = [];
+  function drawStatic(){
+    while (gA.firstChild) gA.removeChild(gA.firstChild);
+    var lA = loopPath(cA, 1), lB = loopPath(cB, 1);
+    [lA, lB].forEach(function(L){
+      mk('path', { d: L.d, style: 'fill:none;stroke:var(--res);stroke-width:3;stroke-linecap:round' }, gA);
+      mk('polygon', { points: L.head, style: 'fill:var(--res);stroke:var(--res);stroke-width:1;stroke-linejoin:round' }, gA);
+    });
+    var ab = drawArrow(gA, cA, cB, R + 2, 12, 'var(--res)', 3), ba = drawArrow(gA, cB, cA, R + 2, 12, 'var(--res)', 3);
+    var mAB = ab.at(0.5), mBA = ba.at(0.5);
+    txt(gA, lA.top[0], lA.top[1] - 8, '0.9', W8); txt(gA, lB.top[0], lB.top[1] - 8, '0.8', W8);
+    txt(gA, mAB[0], mAB[1] + 22, '0.1', W8); txt(gA, mBA[0], mBA[1] - 12, '0.2', W8);
+    arrows = [
+      { at: lA.at, lab: [lA.top[0], lA.top[1] - 26] },
+      { at: ab.at, lab: [mAB[0], mAB[1] + 39] },
+      { at: ba.at, lab: [mBA[0], mBA[1] - 29] },
+      { at: lB.at, lab: [lB.top[0], lB.top[1] - 26] }
+    ];
+  }
+  var bodies = {};
+  [['A', cA], ['B', cB]].forEach(function(t){
+    var g = mk('g', {}, gV);
+    mk('circle', { cx: t[1][0], cy: t[1][1], r: R, style: 'fill:var(--paper);stroke:var(--ink);stroke-width:2.5' }, g);
+    txt(g, t[1][0], t[1][1] - 3, 'Town ' + t[0], 'font-family:var(--f-body);font-size:13px;font-weight:700;fill:var(--ink)');
+    bodies[t[0]] = txt(g, t[1][0], t[1][1] + 14, '', 'font-family:var(--f-mono);font-size:12px;fill:var(--ink)');
+  });
+  function labels(){
+    while (gD.firstChild) gD.removeChild(gD.firstChild);
+    bodies.A.textContent = people(a); bodies.B.textContent = people(TOTAL - a);
+    if (!flows) return;
+    flows.forEach(function(f, i){ txt(gD, arrows[i].lab[0], arrows[i].lab[1], people(f), FL); });
+  }
+  function readouts(){
+    $('townYear').textContent = String(year);
+    $('townA').textContent = people(a);
+    $('townB').textContent = people(TOTAL - a);
+    $('townFromA').textContent = flows ? people(flows[0]) + ' stay, ' + people(flows[1]) + ' to B' : 'press Next year';
+    $('townFromB').textContent = flows ? people(flows[2]) + ' to A, ' + people(flows[3]) + ' stay' : 'press Next year';
+    st.className = 'status';
+    st.textContent = year === 0 ? 'Year 0: the people are where the slider put them. The total is ' + people(TOTAL) + '.'
+      : 'Year ' + year + ': ' + people(flows[0] + flows[2]) + ' in Town A, ' + people(flows[1] + flows[3]) + ' in Town B, and still ' + people(TOTAL) + ' in all.';
+  }
+  function step(){
+    if (busy || year >= 50) return;
+    var b = TOTAL - a;
+    flows = [0.9 * a, 0.1 * a, 0.2 * b, 0.8 * b];
+    var na = flows[0] + flows[2];
+    function finish(){ busy = false; a = na; year++; labels(); readouts(); }
+    if (P.reduceMotion){ finish(); return; }
+    busy = true;
+    var dots = [];
+    flows.forEach(function(f, i){
+      var r = 2 + 5 * Math.sqrt(f / TOTAL);
+      for (var k = 0; k < 3; k++) dots.push({ i: i, k: k, c: mk('circle', { r: r.toFixed(1), style: 'fill:var(--av)' }, gD) });
+    });
+    var t0 = null;
+    function frame(ts){
+      if (t0 === null) t0 = ts;
+      var u = Math.min(1, (ts - t0) / 900);
+      dots.forEach(function(d){
+        var t = P.clamp(u * 1.4 - d.k * 0.2, 0, 1), p = arrows[d.i].at(0.05 + 0.9 * t);
+        d.c.setAttribute('cx', p[0].toFixed(1)); d.c.setAttribute('cy', p[1].toFixed(1));
+      });
+      if (u < 1) requestAnimationFrame(frame); else finish();
+    }
+    requestAnimationFrame(frame);
+  }
+  function restart(){ a = +$('townStart').value; year = 0; flows = null; labels(); readouts(); }
+  $('townStart').addEventListener('input', function(){ $('townStartOut').textContent = people(+this.value); if (!busy) restart(); });
+  $('townNext').addEventListener('click', step);
+  $('townReset').addEventListener('click', function(){ if (!busy) restart(); });
+  drawStatic(); restart();
+})();
+});
+</script>
+</body>
+</html>
