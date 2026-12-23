@@ -69,3 +69,16 @@ function condProb(space, a, b){
   if (room.length === 0) return NaN;
   return room.filter(a).length / room.length;
 }
+
+// page 04: totalProb. The law of total probability. cases lists the chances of the cases,
+// which must not overlap and must cover every outcome; chances lists the event's chance
+// in each case, in the same order. The answer adds each case's chance times the event's
+// chance in that case: one road into the event for each case.
+// One person from 3,000 in Town A and 27,000 in Town B: totalProb([0.1, 0.9], [0.9, 0.2])
+// is 0.1 × 0.9 + 0.9 × 0.2 = 0.27, the chance of living in Town A next year. It is the
+// first row of the two towns' matrix, (0.9, 0.2), dotted with this year's split.
+function totalProb(cases, chances){
+  var total = 0;
+  for (var i = 0; i < cases.length; i++) total += cases[i] * chances[i];
+  return total;
+}

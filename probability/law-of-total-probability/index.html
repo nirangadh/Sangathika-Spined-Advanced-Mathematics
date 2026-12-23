@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="probability">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Law of total probability, explained visually | Sangathika</title>
+<meta name="description" content="The law of total probability adds each case&#x27;s chance times the event&#x27;s chance in that case. Move two towns one year, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/probability/law-of-total-probability/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Law of total probability, explained visually">
+<meta property="og:description" content="The law of total probability adds each case&#x27;s chance times the event&#x27;s chance in that case. Move two towns one year, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/probability/law-of-total-probability/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/probability-law-of-total-probability.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Every road in: law of total probability lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Every road in: law of total probability","description":"The law of total probability adds each case's chance times the event's chance in that case. Move two towns one year, predict, then see why.","url":"https://www.sangathika.com/probability/law-of-total-probability/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"law of total probability","url":"https://www.sangathika.com/probability/#term-law-of-total-probability"},{"@type":"DefinedTerm","name":"partition","url":"https://www.sangathika.com/probability/#term-partition"}],"isPartOf":{"@type":"Course","name":"Probability","url":"https://www.sangathika.com/probability/"},"position":4,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-24","dateModified":"2026-12-23","image":"https://www.sangathika.com/assets/cards/probability-law-of-total-probability.png","competencyRequired":[{"@type":"DefinedTerm","name":"probability of an event"},{"@type":"DefinedTerm","name":"probability distributions"},{"@type":"DefinedTerm","name":"conditional probability"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Probability","item":"https://www.sangathika.com/probability/"},{"@type":"ListItem","position":3,"name":"Every road in: law of total probability","item":"https://www.sangathika.com/probability/law-of-total-probability/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 4.1 to 4.3 in SVG */
+.psvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+#nextSvg{max-width:440px;margin:0 auto}
+#mixSvg{max-width:520px;margin:0 auto}
+#rowsSvg{max-width:440px;margin:0 auto}
+.lesson .slide-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.lesson .slide-row label{font-size:.9rem;color:var(--muted)}
+.lesson .slide-row input[type=range]{flex:1 1 12rem;width:auto}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Probability</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Probability · lesson 4</p>
+    <h1>Every road in: the law of total probability</h1>
+    <p class="idea">The <strong>law of total probability</strong> adds each case's chance times the event's chance in that case.</p>
+    <p class="lede">How do you find a chance when it depends on something you do not know? Pick one person at random from the two towns, where 3,000 of 30,000 people live in Town A. Press Follow one person a few times to see where people go in a year, then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The person lives in Town A with chance 0.1 and in Town B with chance 0.9. Each year 10% of Town A's people move to Town B, and 20% of Town B's people move to Town A. What is the chance that this person lives in Town A next year?</p><div class="opts"><button class="opt" type="button" data-correct>0.27</button><button class="opt" type="button">0.55: halfway between 0.9 and 0.2</button><button class="opt" type="button">0.9: most people stay where they are</button><button class="opt" type="button">0.1: the share in Town A now</button></div><p class="fb" hidden aria-live="polite">0.27. There are two roads into Town A next year. The person may live in Town A now and stay: 0.1 × 0.9 = 0.09. Or the person may live in Town B now and move: 0.9 × 0.2 = 0.18. The roads cannot both happen, so their chances add: 0.09 + 0.18 = 0.27. The 0.55 treats the two towns as equally likely, but nine people in ten live in Town B. The plate now fills the tree, and the 30,000 people move: 2,700 stay in Town A and 5,400 move into it, 8,100 in all.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../conditional-probability/">lesson 3, changing the room: conditional probability</a>, with its two towns' table (<a href="../conditional-probability/#plate-3-2">Plate 3.2</a>), and <a href="../probability-distributions/">lesson 2, probability distributions</a>. Layer 2 uses <a href="../../linear-algebra/dot-product/">Linear Algebra lesson 6, the dot product</a>, and <a href="../../linear-algebra/matrix-vector-multiplication/">lesson 8, matrix times vector</a>. The two towns come from <a href="../../linear-algebra/eigenvectors/">Linear Algebra lesson 18, eigenvectors</a>, and this lesson repeats the numbers it needs from there.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-spin">spin</a> is one random try of a dial, a <a href="../#term-share">share</a> is a probability read as a part of a whole, and <a href="../#term-room">the room</a> is the set of outcomes still possible once something is known.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-4-1">
+    <p class="plate-title"><b>Plate 4.1</b> · Next year</p>
+    <svg class="psvg" id="nextSvg" viewBox="0 0 360 392" role="img" aria-labelledby="nextTitle" style="aspect-ratio:360/392"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="nextTitle">Above, a tree for one person: two branches to the town they live in this year, then two branches to the town they live in next year, each labelled with its chance. Below, two boxes for Town A and Town B, each dot 100 people, 300 dots in all.</title></svg>
+    <div class="row" role="group" aria-label="Move the people">
+      <button class="btn" type="button" id="follow1">Follow one person</button>
+      <button class="tog" type="button" id="moveAll">Move everyone one year</button>
+      <button class="tog" type="button" id="backNow">Back to this year</button>
+    </div>
+    <dl class="ro">
+      <dt>This year</dt><dd id="roNow"></dd>
+      <dt>Next year</dt><dd id="roNext"></dd>
+      <dt>Followed</dt><dd id="roFollow"></dd>
+    </dl>
+    <p class="status" id="nextStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 4.1: press Follow one person to pick one person at random and move them one year; their road is lit in grey-blue on the tree. After the prediction, each road's chance shows at its end, and Move everyone one year moves all 30,000 people, each dot 100 of them. In Town A next year, filled crimson dots stayed and hollow crimson dots moved in from Town B. Keyboard: every control is a button.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../probability-of-an-event/" title="Lesson 1: The share that counts" aria-label="Lesson 1: The share that counts">01</a></li><li class="built"><a href="../probability-distributions/" title="Lesson 2: Adding up to one" aria-label="Lesson 2: Adding up to one">02</a></li><li class="built"><a href="../conditional-probability/" title="Lesson 3: Changing the room" aria-label="Lesson 3: Changing the room">03</a></li><li class="built current"><a href="../law-of-total-probability/" title="Lesson 4: Every road in" aria-label="Lesson 4: Every road in" aria-current="page">04</a></li><li><span title="Lesson 5: Chance with no memory" aria-label="Lesson 5: Chance with no memory">05</span></li><li><span title="Lesson 6: Either or both" aria-label="Lesson 6: Either or both">06</span></li><li><span title="Lesson 7: No influence" aria-label="Lesson 7: No influence">07</span></li><li><span title="Lesson 8: Turning it round" aria-label="Lesson 8: Turning it round">08</span></li><li><span title="Lesson 9: Numbers from chance" aria-label="Lesson 9: Numbers from chance">09</span></li><li><span title="Lesson 10: The balance point" aria-label="Lesson 10: The balance point">10</span></li><li><span title="Lesson 11: How far from the middle" aria-label="Lesson 11: How far from the middle">11</span></li><li><span title="Lesson 12: Successes in n tries" aria-label="Lesson 12: Successes in n tries">12</span></li><li><span title="Lesson 13: Waiting for the first" aria-label="Lesson 13: Waiting for the first">13</span></li><li><span title="Lesson 14: The long run" aria-label="Lesson 14: The long run">14</span></li><li><span title="Lesson 15: Chance as area" aria-label="Lesson 15: Chance as area">15</span></li><li><span title="Lesson 16: The bell" aria-label="Lesson 16: The bell">16</span></li><li><span title="Lesson 17: Settling down" aria-label="Lesson 17: Settling down">17</span></li><li><span title="Lesson 18: Surprise in bits" aria-label="Lesson 18: Surprise in bits">18</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 3 and Linear Algebra lesson 8</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Lesson 3's table starts from 3,000 people in Town A and 27,000 in Town B. Each year 20% of Town B's people move to Town A. How many people move from Town B to Town A this year?</p><div class="opts"><button class="opt" type="button">2,700: the people who stay in Town A</button><button class="opt" type="button" data-correct>5,400</button><button class="opt" type="button">600: 20% of 3,000</button></div><p class="fb" hidden aria-live="polite">20% of Town B's 27,000 people is 5,400. The 20% is a share of Town B, the room of the condition, so it multiplies Town B's count, not Town A's. <a href="../conditional-probability/#plate-3-2">Plate 3.2 of lesson 3, conditional probability</a>, holds the same 5,400 in its table, beside the 2,700 who stay in Town A. Those two cells are the two roads into Town A that this lesson adds up.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The matrix <span class="mat"><span>3</span><span>1</span><span>2</span><span>4</span></span> times the input (2, 5). Read across the first row: what is the first number of the output?</p><div class="opts"><button class="opt" type="button" data-correct>11</button><button class="opt" type="button">16: the first column, (3, 2), dotted with the input</button><button class="opt" type="button">6: 3 × 2</button></div><p class="fb" hidden aria-live="polite">The first row is (3, 1), and its dot product with (2, 5) is 3 × 2 + 1 × 5 = 6 + 5 = 11. The second row gives 2 × 2 + 4 × 5 = 24, so the output is (11, 24), the same as 2 times the first column plus 5 times the second. Each row makes one number of the output, as <a href="../../linear-algebra/matrix-vector-multiplication/#plate-8-1">Plate 8.1 of Linear Algebra lesson 8, matrix times vector</a>, shows. Layer 2 reads the two towns' matrix the same way.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Add up the roads</a></li>
+    <li><a href="#l2"><span>2</span>The law, and a row of M</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: faulty parts and mixed spinners</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: cases that overlap or go missing</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: run it twice</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Add up the roads into the event</h2>
+  </div>
+  <div class="prose">
+    <p>You do not know which town the person lives in now. You do know the chance of each: 0.1 for Town A and 0.9 for Town B. Each town is a case. Inside each case, the chance of living in Town A next year is known from <a href="../conditional-probability/">lesson 3</a>: P(Town A next year | Town A now) = 0.9, and P(Town A next year | Town B now) = 0.2.</p>
+    <p>Each case gives one road into the event. The road through Town A has chance 0.1 × 0.9 = 0.09: the person lives there and stays. The road through Town B has chance 0.9 × 0.2 = 0.18: the person lives there and moves. Each is a path of lesson 3's tree, a chance times a chance given it. The person lives in one town only, so the two roads cannot both happen, and their chances add: 0.09 + 0.18 = 0.27.</p>
+    <p>This is the <a href="../#term-law-of-total-probability">law of total probability</a>, also called the total probability theorem: add each case's chance times the event's chance in that case. It needs cases that do not overlap and that together cover every outcome. Such a set of cases is called a <a href="../#term-partition">partition</a>. Town A and Town B are a partition: every person lives in exactly one of them.</p>
+  </div>
+  <div class="eq" aria-label="The chance of Town A next year equals 0.1 times 0.9, plus 0.9 times 0.2, which is 0.09 plus 0.18, which is 0.27.">
+    <span style="white-space:nowrap">P(Town A next year)</span> <span style="white-space:nowrap">= 0.1 × 0.9 + 0.9 × 0.2</span> <span style="white-space:nowrap">= 0.09 + 0.18 = 0.27</span>
+  </div>
+  <div class="prose">
+    <p>The 30,000 people of Plate 4.1 show the same sum in counts: 2,700 stay in Town A and 5,400 move into it, so 8,100 live there next year, and 8,100/30,000 = 0.27.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: suppose half the people live in each town this year. Then is the plain average, (0.9 + 0.2) ÷ 2 = 0.55, the chance of Town A next year?</summary>
+    <p>Yes: 0.5 × 0.9 + 0.5 × 0.2 = 0.45 + 0.1 = 0.55. When the cases are equally likely, the law gives the plain average. With 0.1 and 0.9 it does not, because each case counts by its own chance.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A class, and one person</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A class</p>
+        <h3>Two sections, one pass rate</h3>
+        <p>A class of 100 sits in two sections. In the section of 10 students, 90% pass: 9 students. In the section of 90 students, 20% pass: 18 students. So 27 of the 100 pass: 27%, not the 55% halfway between 90% and 20%.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Probability</p>
+        <h3>Two towns, one chance</h3>
+        <p>One person is in Town A with chance 0.1 and in Town B with chance 0.9. Next year they are in Town A with chance 0.1 × 0.9 + 0.9 × 0.2 = 0.27, not 0.55.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>In both, each case counts by its size, and the small section or the small town barely moves the answer. The comparison breaks in one place. The class is a fixed group, already sorted into its sections, and 27% is a count of students. The law is about one person whose case is not known, and 0.27 is a chance for that person, which the 30,000 people only show as a share.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A bag is chosen at random: bag 1 with chance 0.2, bag 2 with chance 0.8. A bead drawn from bag 1 is crimson with chance 0.5, and from bag 2 with chance 0.1. What is the chance that the bead is crimson?</p><div class="opts"><button class="opt" type="button">0.3: halfway between 0.5 and 0.1</button><button class="opt" type="button" data-correct>0.18</button><button class="opt" type="button">0.5: the larger of the two</button></div><p class="fb" hidden aria-live="polite">Two roads lead to crimson: bag 1 and crimson, 0.2 × 0.5 = 0.1, and bag 2 and crimson, 0.8 × 0.1 = 0.08. Together 0.18. The 0.3 weights the bags equally, but bag 2 is chosen four times as often. The 0.5 is the chance in one case only.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Two spins of the six-mark dial. Which events can serve as the cases of the law?</p><div class="opts"><button class="opt" type="button" data-correct>First spin 1 or 2; first spin 3 or 4; first spin 5 or 6</button><button class="opt" type="button">Total under 7; total over 7</button><button class="opt" type="button">First spin 6; second spin 6; no 6 at all</button></div><p class="fb" hidden aria-live="polite">Every pair has a first spin, and it falls in exactly one of the three groups, so those cases cover all 36 pairs without overlap: a partition. Total under 7 and total over 7 leave out the six pairs that total 7, so their roads would be lost. First spin 6 and second spin 6 overlap at (6, 6), so that pair's road would be counted twice.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The law of total probability, and a row of the two towns' matrix</h2>
+  </div>
+  <div class="prose">
+    <p>Let the cases be B<sub>1</sub>, B<sub>2</sub>, …, B<sub>n</sub>: a partition, so that exactly one of them happens. For any event E:</p>
+  </div>
+  <div class="eq" aria-label="P of E equals P of B 1 times P of E given B 1, plus and so on, plus P of B n times P of E given B n.">
+    <span style="white-space:nowrap">P(E) = P(B<sub>1</sub>) P(E | B<sub>1</sub>)</span> <span style="white-space:nowrap">+ … + P(B<sub>n</sub>) P(E | B<sub>n</sub>).</span>
+  </div>
+  <div class="prose">
+    <p>Each term is P(B<sub>i</sub> and E), by the multiplication rule of lesson 3: one road into E. The roads come from cases that cannot happen together, so they are <a href="../#term-mutually-exclusive">mutually exclusive</a>, and lesson 2 adds the chances of such events.</p>
+    <p><strong>The sum is a dot product.</strong> For the two towns, write this year's split as the list (0.1, 0.9) and the chances of Town A next year, case by case, as (0.9, 0.2). Then 0.1 × 0.9 + 0.9 × 0.2 is the <a href="../../linear-algebra/dot-product/">dot product</a> of the two lists, from Linear Algebra lesson 6. The list (0.9, 0.2) is the first row of the two towns' matrix:</p>
+    <p class="eq"><span class="m">M</span> = <span class="mat"><span>0.9</span><span>0.2</span><span>0.1</span><span>0.8</span></span></p>
+    <p>Lesson 3 read M down its columns: each column is where a person in one town goes, a distribution that adds up to 1. The law reads M across its rows. The first row gathers every road into Town A; the second row, (0.1, 0.8), gathers every road into Town B. A row need not add up to 1.</p>
+    <p><strong>Both rows at once are a matrix times a vector.</strong> One dot product per row is <a href="../../linear-algebra/matrix-vector-multiplication/">Linear Algebra lesson 8's row reading</a> of a matrix times a vector. So next year's split is M times this year's split:</p>
+  </div>
+  <div class="eq" aria-label="M times the split 0.1, 0.9 equals 0.9 times 0.1 plus 0.2 times 0.9, and 0.1 times 0.1 plus 0.8 times 0.9, which is the split 0.27, 0.73.">
+    <span style="white-space:nowrap"><span class="m">M</span> <span class="mat col"><span>0.1</span><span>0.9</span></span></span> <span style="white-space:nowrap">= <span class="mat col"><span>0.9 × 0.1 + 0.2 × 0.9</span><span>0.1 × 0.1 + 0.8 × 0.9</span></span></span> <span style="white-space:nowrap">= <span class="mat col"><span>0.27</span><span>0.73</span></span></span>
+  </div>
+  <details class="predict">
+    <summary>Predict first: from the split (0.1, 0.9), find the chance of Town B next year in two ways: by its row of M, and from the chance of Town A.</summary>
+    <p>0.73 both ways. By the second row: 0.1 × 0.1 + 0.8 × 0.9 = 0.01 + 0.72 = 0.73. From Town A: the person is in one town or the other, so 1 − 0.27 = 0.73. The two agree because each column of M adds up to 1.</p>
+  </details>
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds one function to the leaf's library, <a href="../sam.js">sam.js</a>. <code>totalProb</code> takes the chances of the cases and the event's chance in each case, in the same order, and adds the products. Plates 4.1 to 4.3 call it for every road.</p>
+<pre><code>var split = [0.1, 0.9];                 // this year: Town A, Town B
+var rowA = [0.9, 0.2];                  // first row of M: Town A next year, case by case
+var rowB = [0.1, 0.8];                  // second row of M: Town B next year
+totalProb(split, rowA)                  // 0.1 × 0.9 + 0.9 × 0.2 = 0.27
+totalProb(split, rowB)                  // 0.73 (shown as 0.7300000000000001)
+isDistribution([totalProb(split, rowA),
+                totalProb(split, rowB)]) // true: next year's split adds up to 1</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>To find the chance of Town A next year from this year's split, which two numbers of <span class="m">M</span> = <span class="mat"><span>0.9</span><span>0.2</span><span>0.1</span><span>0.8</span></span> do you dot with the split?</p><div class="opts"><button class="opt" type="button" data-correct>0.9 and 0.2: the first row</button><button class="opt" type="button">0.9 and 0.1: the first column, because it adds up to 1</button><button class="opt" type="button">0.9 and 0.8: the chances of staying</button></div><p class="fb" hidden aria-live="polite">Town A next year is reached from Town A (chance 0.9 of staying) and from Town B (chance 0.2 of moving in): the first row, which gathers the roads into Town A. The first column, (0.9, 0.1), is where a person now in Town A goes; it adds up to 1, but it holds one case only. The 0.9 and 0.8 are the two chances of staying, and 0.8 is a road into Town B, not Town A.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>This year's split is (0.4, 0.6). Next year's share of Town A is 0.9 × 0.4 + 0.2 × 0.6 = 0.48. What is next year's share of Town B?</p><div class="opts"><button class="opt" type="button">0.6: Town B keeps its share</button><button class="opt" type="button" data-correct>0.52</button><button class="opt" type="button">0.84: 0.9 × 0.4 + 0.8 × 0.6, the chances of staying</button></div><p class="fb" hidden aria-live="polite">By the second row, 0.1 × 0.4 + 0.8 × 0.6 = 0.04 + 0.48 = 0.52, and 0.48 + 0.52 = 1. Next year's split is a distribution too: every person is in one town or the other. The 0.6 forgets the moves. The 0.84 mixes the two rows: it adds the people who stay in Town A to the people who stay in Town B, which is no single town.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: faulty parts from two machines, and a coin that chooses between two spinners; three cases, and what goes wrong when cases overlap or one is missing; and the two towns run for two years. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Faulty parts from two machines, and a coin that chooses a spinner</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find the share of faulty parts from two machines, then mix two spinners and watch the chance slide between them.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A factory has two machines. Machine 1 makes 60% of the parts, and 2% of its parts are faulty. Machine 2 makes 40%, and 5% of its parts are faulty. Pick one part at random. The machines are the cases, and the chance that the part is faulty is</p>
+  </div>
+  <div class="eq" aria-label="P of faulty equals 0.6 times 0.02 plus 0.4 times 0.05, which is 0.012 plus 0.02, which is 0.032.">
+    <span style="white-space:nowrap">P(faulty) = 0.6 × 0.02 + 0.4 × 0.05</span> <span style="white-space:nowrap">= 0.012 + 0.020 = 0.032.</span>
+  </div>
+  <div class="prose">
+    <p>In 10,000 parts, 6,000 come from machine 1 and 120 of them are faulty; 4,000 come from machine 2 and 200 of them are faulty. That is 320 faulty parts, a share of 0.032. The answer lies between 0.02 and 0.05, nearer to 0.02, because machine 1 makes more of the parts.</p>
+    <p>Plate 4.2 does the same with chance alone. A coin, which need not be fair, chooses spinner 1 with chance p and spinner 2 otherwise; then the chosen spinner is spun once. Spinner 1 is crimson on half its rim, and spinner 2 on a sixth. The chance of crimson is p × 1/2 + (1 − p) × 1/6.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: set p to 0.8 in Plate 4.2. Is the chance of crimson 1/3, the middle of 1/2 and 1/6, or nearer to one of them?</summary>
+    <p>Nearer to 1/2: 0.8 × 1/2 + 0.2 × 1/6 = 0.4 + 0.033 ≈ 0.433. Spinner 1 is chosen four times in five, so its chance counts four times as much. The middle, 1/3, comes only with a fair coin, p = 1/2.</p>
+  </details>
+  <div class="plate" id="plate-4-2">
+    <p class="plate-title"><b>Plate 4.2</b> · Mix two spinners</p>
+    <svg class="psvg" id="mixSvg" viewBox="0 0 360 236" role="img" aria-labelledby="mixTitle" style="aspect-ratio:360/236"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="mixTitle">A coin in the middle chooses between two spinners: spinner 1 on the left, crimson on half its rim, and spinner 2 on the right, crimson on a sixth. Below, a scale from 0 to 1 marks the two spinners' chances of crimson and, between them, the chance of crimson for the mix.</title></svg>
+    <div class="slide-row"><label for="mixP">Chance of spinner 1, p</label><input type="range" id="mixP" min="0" max="1" step="0.05" value="0.5"></div>
+    <div class="row" role="group" aria-label="Coins">
+      <button class="tog" type="button" data-mix="0.5" aria-pressed="true">Fair coin</button>
+      <button class="tog" type="button" data-mix="1" aria-pressed="false">Always spinner 1</button>
+      <button class="tog" type="button" data-mix="0" aria-pressed="false">Always spinner 2</button>
+    </div>
+    <div class="row" role="group" aria-label="Play">
+      <button class="tog" type="button" id="mixFixed">600 plays: fixed run</button>
+      <button class="tog" type="button" id="mixNew">600 plays: new run</button>
+    </div>
+    <dl class="ro">
+      <dt>Crimson</dt><dd id="mixRo"></dd>
+      <dt>Plays</dt><dd id="mixRuns"></dd>
+    </dl>
+    <p class="status" id="mixStatus" aria-live="polite"></p>
+  </div>
+  <div class="prose">
+    <p>As p slides from 0 to 1, the chance of crimson slides along a straight line from 1/6 to 1/2. It is a weighted average of the two case chances, so it can never leave the range between them. Each play of 600 tosses the coin, then spins: the share of crimson comes close to the line, never exactly onto it.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Another factory has two machines: 2% of machine 1's parts are faulty, and 5% of machine 2's. You do not know how many parts each machine makes. What can you say about the chance that a part picked at random is faulty?</p><div class="opts"><button class="opt" type="button" data-correct>It lies from 0.02 to 0.05</button><button class="opt" type="button">It is 0.035, halfway</button><button class="opt" type="button">It is 0.07: 2% + 5%</button></div><p class="fb" hidden aria-live="polite">The answer is the two case chances weighted by the machines' shares, which add up to 1. A weighted average lies between its smallest and largest values: from 0.02, if machine 1 makes every part, to 0.05, if machine 2 does. It is 0.035 only if the two machines make equal shares. Adding 2% and 5% leaves out the weights, and gives a chance larger than either case allows.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Three cases, and cases that overlap or go missing</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Use three cases, see what breaks when cases overlap or one is left out, and see why next year's split adds up to 1.</span><span class="mins">about 7 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>The law takes any number of cases. Spin the weighted spinner of lesson 2, crimson on half the rim, grey-blue on a third and moss on a sixth. Its colour sets a rule for one spin of the six-mark dial. Crimson: you win on a 6. Grey-blue: you win on a 5 or 6. Moss: you win on a 4, 5 or 6.</p>
+  </div>
+  <ol class="steps">
+    <li><div><p><strong>List the cases and their chances.</strong> Crimson 1/2, grey-blue 1/3, moss 1/6. Every spin lands on exactly one colour, so the three are a partition, and 1/2 + 1/3 + 1/6 = 1.</p></div></li>
+    <li><div><p><strong>Find the event's chance in each case.</strong> P(win | crimson) = 1/6, P(win | grey-blue) = 2/6 = 1/3, P(win | moss) = 3/6 = 1/2.</p></div></li>
+    <li><div><p><strong>Multiply and add.</strong> P(win) = 1/2 × 1/6 + 1/3 × 1/3 + 1/6 × 1/2 = 1/12 + 1/9 + 1/12 = 10/36 = 5/18 ≈ 0.278. The plain average of 1/6, 1/3 and 1/2 is 1/3, too large, because the most likely case gives the smallest chance of a win.</p></div></li>
+  </ol>
+  <div class="prose">
+    <p><strong>Cases that overlap.</strong> If one outcome sits in two cases, its road is added twice. A school that says 60% of students come by bus and 50% walk part of the way has cases that add up to 110%: at least a tenth of the students are in both, and a sum over those cases counts their roads twice. <strong>A case left out.</strong> If the cases miss some outcomes, the roads through them are lost, and the sum comes out too small. The test is the sum of the case chances: it must be exactly 1, and each outcome must sit in one case only.</p>
+    <p><strong>Why next year's split adds up to 1.</strong> Add the two rows' results for any split (a, b): (0.9a + 0.2b) + (0.1a + 0.8b) = (0.9 + 0.1)a + (0.2 + 0.8)b = a + b = 1. Each column of M adds up to 1, so the people of each town are all sent somewhere, and none are made or lost. Plate 4.3 shows the two rows at work.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 4.3, choose Half and half. M's rows add up to 1.1 and 0.9. What do next year's two shares add up to?</summary>
+    <p>1. Town A gets 0.9 × 0.5 + 0.2 × 0.5 = 0.55, and Town B gets 0.1 × 0.5 + 0.8 × 0.5 = 0.45. The rows do not need to add up to 1; the columns do, and they keep the split adding up to 1 from any start.</p>
+  </details>
+  <div class="plate" id="plate-4-3">
+    <p class="plate-title"><b>Plate 4.3</b> · Rows that gather the roads</p>
+    <svg class="psvg" id="rowsSvg" viewBox="0 0 360 230" role="img" aria-labelledby="rowsTitle" style="aspect-ratio:360/230"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="rowsTitle">Bars of the two towns' shares, this year on the left and next year on the right, Town A in crimson and Town B in slate, with a dashed green line at two thirds.</title></svg>
+    <div class="slide-row"><label for="rowA">Town A this year</label><input type="range" id="rowA" min="0" max="1" step="0.05" value="0.1"></div>
+    <div class="row" role="group" aria-label="Splits">
+      <button class="tog" type="button" data-split="0.1" aria-pressed="true">Lesson 18's start</button>
+      <button class="tog" type="button" data-split="0.5" aria-pressed="false">Half and half</button>
+      <button class="tog" type="button" data-split="long" aria-pressed="false">Long run</button>
+    </div>
+    <div class="row" role="group" aria-label="Years">
+      <button class="btn" type="button" id="yearOn">Next year</button>
+      <button class="tog" type="button" id="yearBack">Back to the start</button>
+    </div>
+    <dl class="ro">
+      <dt>Year</dt><dd id="rwYear"></dd>
+      <dt>Town A</dt><dd id="rwPath"></dd>
+      <dt>Row A</dt><dd id="rwA"></dd>
+      <dt>Row B</dt><dd id="rwB"></dd>
+      <dt>Sum</dt><dd id="rwSum"></dd>
+    </dl>
+    <p class="status" id="rowsStatus" aria-live="polite"></p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>A bus company runs 50% of its trips in the morning and 30% in the evening. 20% of morning trips and 10% of evening trips are late. Someone writes P(late) = 0.5 × 0.2 + 0.3 × 0.1 = 0.13. What is wrong?</p><div class="opts"><button class="opt" type="button">Nothing: each case's chance times the chance in it</button><button class="opt" type="button" data-correct>The cases cover only 80% of trips, so the other 20% are left out</button><button class="opt" type="button">The late chances, 0.2 and 0.1, should add up to 1</button></div><p class="fb" hidden aria-live="polite">0.5 + 0.3 = 0.8, so a fifth of the trips, perhaps in the afternoon, belong to no case, and their road to late is lost. The true chance is 0.13 plus 0.2 times the chance that an afternoon trip is late, so 0.13 may be too small. The late chances are chances in different cases, like a row of M, and need not add up to 1.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Run it twice: the two towns after two years</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Apply the law again to next year's split, and watch the two towns head towards two thirds.</span><span class="mins">about 2 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Next year's split, (0.27, 0.73), is a split like any other, so the law applies to it again. The year after, Town A's share is 0.9 × 0.27 + 0.2 × 0.73 = 0.243 + 0.146 = 0.389, and Town B's is 0.611. Two years is M applied twice, which <a href="../../linear-algebra/matrix-multiplication/">Linear Algebra lesson 9, matrix multiplication</a>, writes as one matrix, M².</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: Town A's share goes 0.1, then 0.27, then 0.389. Will it pass 0.7 if the years go on?</summary>
+    <p>No. It climbs towards 2/3 ≈ 0.667 and never reaches it. Its gap below 2/3 is about 0.567, then 0.397, then 0.278: each year 0.7 times the year before. In Plate 4.3, choose Lesson 18's start and press Next year again and again.</p>
+  </details>
+  <div class="prose">
+    <p>The split (2/3, 1/3) is lesson 18's steady split, 20,000 and 10,000 people, and the 0.7 is lesson 18's second eigenvalue. In Plate 4.3, choose Long run: the law gives back 2/3 and 1/3 exactly, because 0.9 × 2/3 + 0.2 × 1/3 = 0.6 + 0.0667 ≈ 0.667. The law moves the split one year; lesson 5 of this leaf, Markov chains, runs it year after year, with one person as well as 30,000.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The law of total probability adds the roads into an event: each case's chance times the event's chance in that case, over cases that do not overlap and cover everything. For the two towns, a row of M dotted with this year's split gives one town's share next year, and the whole split moves as M times the split.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-4-1" data-level="seed" data-mode="number" data-answer="0.107" data-tolerance="0.005">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Spam from two kinds of sender</h3></div>
+  <p class="needs">Needs: this lesson (the law of total probability).</p>
+  <p>Two thirds of the emails that reach an inbox come from known senders, and 1% of those are spam. One third come from unknown senders, and 30% of those are spam. What is the chance that an email picked at random is spam? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>What are the cases? Check that they do not overlap and cover every email.</p></details><details class="hint"><summary>Hint 2</summary><p>The cases are known and unknown senders, with chances 2/3 and 1/3. The chance of spam in each is 0.01 and 0.3.</p></details><details class="hint"><summary>Hint 3</summary><p>Add the two roads: 2/3 × 0.01 + 1/3 × 0.3.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>P(spam) = 2/3 × 0.01 + 1/3 × 0.3 ≈ 0.0067 + 0.1 = 0.1067, which is 8/75 ≈ <strong>0.107</strong>.</p><p>The reframe is that most emails come from the case where spam is rare, yet most spam comes from the other case: 0.1 of the 0.107. Turning the question round, to ask how likely an email is to come from an unknown sender once it is known to be spam, is lesson 8 of this leaf, Bayes' theorem, and a spam filter is built on it.</p></details>
+</article>
+<article class="challenge" id="challenge-4-2" data-level="branch" data-mode="number" data-answer="0.143" data-tolerance="0.005">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Last year from next year</h3></div>
+  <p class="needs">Needs: this lesson (the law for the two towns), and a reframe this lesson does not state.</p>
+  <p>The two towns keep their yearly moves: 10% of Town A's people move to Town B, and 20% of Town B's people move to Town A. Next year, 0.3 of the people will live in Town A. What share of the people lives in Town A this year? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The share, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Call this year's share of Town A x. What is this year's share of Town B?</p></details><details class="hint"><summary>Hint 2</summary><p>Run the law forward with x unknown: next year's share of Town A is 0.9x + 0.2(1 − x), and it must equal 0.3.</p></details><details class="hint"><summary>Hint 3</summary><p>0.9x + 0.2 − 0.2x = 0.2 + 0.7x. Solve 0.2 + 0.7x = 0.3.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>With x in Town A and 1 − x in Town B this year, next year's share of Town A is 0.9x + 0.2(1 − x) = 0.2 + 0.7x. Setting 0.2 + 0.7x = 0.3 gives x = 0.1/0.7 = 1/7 ≈ <strong>0.143</strong>. Check: 0.9 × 1/7 + 0.2 × 6/7 = 0.9/7 + 1.2/7 = 2.1/7 = 0.3.</p><p>The reframe is to run the law backwards: the layers always went from this year to next. Going back a year undoes M, which is <a href="../../linear-algebra/inverse-matrix/">Linear Algebra lesson 12, the inverse matrix</a>; M has determinant 0.9 × 0.8 − 0.2 × 0.1 = 0.7, not 0, so a year can be undone.</p></details>
+</article>
+<article class="challenge" id="challenge-4-3" data-level="canopy" data-mode="number" data-answer="0.3" data-tolerance="0.005">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>One click on the little web</h3></div>
+  <p class="needs">Needs: this lesson, <a href="../../graphs/directed-graphs/">Graphs lesson 2, directed graphs</a>, <a href="../../graphs/adjacency-matrix/">Graphs lesson 4, the adjacency matrix</a>, and <a href="../../linear-algebra/matrix-vector-multiplication/">Linear Algebra lesson 8, matrix times vector</a>.</p>
+  <p>The little web of the Graphs leaf has five pages, A to E, and seven one-way links: A → B, A → C, B → C, C → A, D → C, D → E and E → D. A surfer starts on one of the five pages, each with chance 1/5, and clicks one of that page's links out, each link equally likely. After one click, what is the chance that the surfer is on D or E? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The cases are the five starting pages, each with chance 1/5. Which of them have a link into D or E?</p></details><details class="hint"><summary>Hint 2</summary><p>Only E links to D, and only D links to E. E has one link out; D has two, to C and to E.</p></details><details class="hint"><summary>Hint 3</summary><p>P(on D) = 1/5 × 1, from E. P(on E) = 1/5 × 1/2, from D.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>By the law, page by page: P(on D) = 1/5 × 1 = 0.2 and P(on E) = 1/5 × 1/2 = 0.1, so P(on D or E) = <strong>0.3</strong>. The whole split after one click is A 0.2, B 0.1, C 0.4, D 0.2 and E 0.1, which adds up to 1. As a matrix: divide each column of the little web's adjacency matrix L by its page's number of links out, and the result has columns that add up to 1, like M, and multiplied by (0.2, 0.2, 0.2, 0.2, 0.2) it gives the new split.</p><p>Before the click, D and E held 0.4. Half of D's links lead into {A, B, C}, which no link leaves: the trap of Graphs lesson 3. So the share on D or E leaks away, 0.3, then 0.2, 0.15 and 0.1 after four clicks, and on towards 0, as the next clicks show. A search engine's ranking cannot let a trap swallow its surfer; the PageRank fruit of the Linear Algebra leaf repairs the leak.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 5, chance with no memory</b></p>
+  <p>This lesson added the roads into an event, each case's chance times the event's chance in that case, and found that for the two towns the sum is a row of M dotted with this year's split, so that next year's split is M times this year's. Lesson 5 of this leaf, chance with no memory: Markov chains, follows one person from year to year with those chances, and asks what the long run looks like. Lesson 5 is still to be written.</p>
+  <p class="exit">Where a person lives next year depends on where they live now. Does it also depend on where they lived last year?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page takes lesson 3's conditional chances and the multiplication rule, and adds the paths of a tree that end in the same event. The answer is the law of total probability. Its hook is one person from Linear Algebra lesson 18's start, 3,000 of 30,000 in Town A, so that the numbers of lesson 3's table return: 2,700 stay in Town A and 5,400 move into it. Layer 2 meets Linear Algebra lessons 6 and 8: the law for one town is a row of M dotted with the split, and the whole split moves as M times the split. That is the reading lesson 5, Markov chains, and the PageRank fruit build on.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 4.1 lets the learner follow one person at a time before any rule is stated. The roads' chances and the move of all 30,000 people open only after the prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks the chance of Town A next year (0.27). Layer 1 asks whether the plain average is ever right (with a half-and-half split, 0.55); Layer 2 asks the chance of Town B next year two ways (0.73); Layer 3 asks the chance of crimson with p = 0.8 (about 0.433, Plate 4.2); Layer 4 asks what next year's shares add up to from Half and half (1, Plate 4.3); Layer 5 asks whether Town A's share passes 0.7 (no, it heads for 2/3, Plate 4.3).</li>
+      <li><strong>Misconception first.</strong> "Average the chances in each case" (0.55) is cleared in Layer 1, straight after the hook, with a pair: a class of two sections, 10 and 90 students passing at 90% and 20%, so 27% pass, not 55% (invented numbers). Each case counts by its size; the pair breaks because the class is a fixed group already sorted, while the law is about one person whose case is not known.</li>
+      <li><strong>Principle.</strong> Each case gives one road into the event, its chance times the event's chance in it; the roads cannot happen together, so they add. The cases must be a partition. The alternative name, total probability theorem, is in the third paragraph after the hook.</li>
+      <li><strong>Statement.</strong> P(E) = sum of P(B<sub>i</sub>) P(E | B<sub>i</sub>) over a partition; each term is P(B<sub>i</sub> and E); for the two towns, a row of M dotted with the split, and the whole split as M times the split (0.27, 0.73). sam.js gains <code>totalProb</code>.</li>
+      <li><strong>Application.</strong> Two machines making 60% and 40% of the parts, faulty 2% and 5% of the time: 0.032, or 320 of 10,000. Plate 4.2 mixes two spinners, crimson on 1/2 and 1/6 of the rim, chosen by a coin with chance p: the chance of crimson, p/2 + (1 − p)/6, slides along a line between the two.</li>
+      <li><strong>Specifics.</strong> Three cases from the weighted spinner, each setting a rule for one spin of the dial: P(win) = 1/12 + 1/9 + 1/12 = 5/18, against the plain average 1/3. Cases that overlap count a road twice; a missing case loses one; the case chances must add up to exactly 1. The columns of M adding up to 1 keep the split adding up to 1.</li>
+      <li><strong>Exploration.</strong> Two years: (0.389, 0.611). The gap to 2/3 shrinks by 0.7 a year: about 0.567, 0.397, 0.278. The long-run split (2/3, 1/3) comes back unchanged. Linear Algebra lessons 9 and 18 are linked; the entries of M² are left to lesson 5.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: average the case chances without weights, or take the larger (0.18 against 0.3 and 0.5). Q2: cases may overlap or leave outcomes out (the grid split by the first spin against totals under and over 7, and against first 6 and second 6). Q3: the column of M, which adds up to 1, gives next year's chance of a town (it is the row). Q4: next year's split need not add up to 1 (0.52 against 0.6 and 0.84). Q5: the answer can lie outside the case chances, or is their plain sum or middle (from 0.02 to 0.05). Q6: a case may be left out (trips that cover 80%).</li>
+      <li><strong>Challenges.</strong> Seed 4.1 is hard because the case with the most emails is not where most spam comes from; it plants the leaf's spam filtering fruit, which lesson 8 turns round. Branch 4.2 is hard because every layer runs the law forward; the unknown is this year's share, and the law gives one equation, 0.2 + 0.7x = 0.3, with x = 1/7. Canopy 4.3 is hard because it crosses into the Graphs leaf: the cases are five pages, the chances in each case come from the links out, and only D and E feed each other; the answer, 0.3, is less than the 0.4 they held, the first step of the leak into the trap. Every answer is a decimal, because the challenge box reads only the first number of a fraction; each was confirmed with exact fractions.</li>
+      <li><strong>Plate purposes.</strong> Plate 4.1: one person's chance next year is the sum of the roads through each town, and 30,000 people show the same sum as counts (2,700 + 5,400 = 8,100). Plate 4.2: a chance found by mixing two cases is a weighted average, sliding between the two case chances as the weight changes. Plate 4.3: each row of M gathers the roads into one town, the columns keep the split adding up to 1, and running it again moves the split towards 2/3.</li>
+      <li><strong>Choices recorded.</strong> In the plates, grey-blue marks the road being followed (the case), crimson the event (Town A next year, or crimson on a spinner), slate the furniture and Town B, and green something found (the long-run 2/3). The runs labelled fixed are the same every time (a seeded run), so a caption or a check never depends on luck; the new runs use the browser's random numbers through <code>sampleFrom</code>, and no sentence on the page quotes the result of any run. The factory, the class, the bags and the bus company use invented numbers. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 4.1 to 4.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (sampleFrom, totalProb). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+/* a run that is the same every time: a small seeded generator (mulberry32) */
+function seeded(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function thousands(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function d2(x){ return (Math.round(x * 100) / 100).toFixed(2); }
+function d3(x){ return (Math.round(x * 1000) / 1000).toFixed(3); }
+/* up to three decimals, without trailing zeros; = when that is exact, ≈ when it is rounded */
+function nm(x){ return String(Math.round(x * 1000) / 1000); }
+function eqs(x){ return (Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6 ? ' = ' : ' ≈ ') + nm(x); }
+var still = false;
+try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+var SANS = 'font-family:"Open Sans",sans-serif';
+
+/* ========== Plate 4.1: next year ========== */
+(function(){
+  var svg = $('nextSvg'), st = $('nextStatus');
+  var SPLIT = [0.1, 0.9];                 /* this year: Town A, Town B */
+  var COLS = [[0.9, 0.1], [0.2, 0.8]];    /* where a person in each town goes: Town A, Town B */
+  var predicted = false, moved = false, followed = 0, followedA = 0, lit = null, anim = null;
+  /* the tree */
+  var ROOT = [34, 112], NOW = { A: [140, 64], B: [140, 160] };
+  var END = { AA: [244, 42], AB: [244, 86], BA: [244, 138], BB: [244, 182] };
+  mk('text', { x: 140, y: 16, 'text-anchor': 'middle', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'this year');
+  mk('text', { x: 244, y: 16, 'text-anchor': 'middle', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'next year');
+  mk('text', { x: 318, y: 16, 'text-anchor': 'middle', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'road');
+  var edges = {}, prods = {}, endLabs = {};
+  function edge(a, b, key, lab, lx, ly){
+    edges[key] = mk('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], style: 'stroke:var(--ink);stroke-width:2' }, svg);
+    mk('text', { x: lx, y: ly, 'text-anchor': 'middle', style: FONT + ';font-size:16px;fill:var(--ink)' }, svg, lab);
+  }
+  edge(ROOT, NOW.A, 'A', '0.1', 78, 76);
+  edge(ROOT, NOW.B, 'B', '0.9', 78, 156);
+  edge(NOW.A, END.AA, 'AA', '0.9', 192, 44);
+  edge(NOW.A, END.AB, 'AB', '0.1', 192, 94);
+  edge(NOW.B, END.BA, 'BA', '0.2', 192, 140);
+  edge(NOW.B, END.BB, 'BB', '0.8', 192, 190);
+  mk('circle', { cx: ROOT[0], cy: ROOT[1], r: 13, style: 'fill:var(--surface);stroke:var(--ink);stroke-width:2' }, svg);
+  mk('circle', { cx: ROOT[0] - 4, cy: ROOT[1] - 3, r: 1.8, style: 'fill:var(--ink)' }, svg);
+  mk('circle', { cx: ROOT[0] + 4, cy: ROOT[1] - 3, r: 1.8, style: 'fill:var(--ink)' }, svg);
+  mk('path', { d: 'M' + (ROOT[0] - 5) + ' ' + (ROOT[1] + 3) + 'q5 5 10 0', style: 'fill:none;stroke:var(--ink);stroke-width:2' }, svg);
+  mk('text', { x: ROOT[0], y: ROOT[1] + 30, 'text-anchor': 'middle', style: MONO + ';font-size:11px;fill:var(--muted)' }, svg, 'one person');
+  ['A', 'B'].forEach(function(k){
+    var p = NOW[k];
+    mk('rect', { x: p[0] - 26, y: p[1] - 13, width: 52, height: 26, rx: 5, style: 'fill:var(--surface);stroke:var(--ink);stroke-width:2' }, svg);
+    mk('text', { x: p[0], y: p[1] + 5, 'text-anchor': 'middle', style: SANS + ';font-size:13px;fill:var(--ink)' }, svg, 'Town ' + k);
+  });
+  ['AA', 'AB', 'BA', 'BB'].forEach(function(k){
+    var p = END[k];
+    mk('rect', { x: p[0] - 28, y: p[1] - 12, width: 56, height: 24, rx: 5, style: 'fill:var(--paper);stroke:var(--ink);stroke-width:1.5' }, svg);
+    endLabs[k] = mk('text', { x: p[0], y: p[1] + 5, 'text-anchor': 'middle', style: SANS + ';font-size:13px;fill:var(--ink)' }, svg, 'Town ' + k[1]);
+    prods[k] = mk('text', { x: 318, y: p[1] + 6, 'text-anchor': 'middle', style: FONT + ';font-size:16px;fill:var(--ink)' }, svg, '?');
+  });
+  var sumLab = mk('text', { x: 180, y: 216, 'text-anchor': 'middle', style: FONT + ';font-size:15px;fill:var(--v)' }, svg, '');
+  /* the people: two boxes, each dot 100 people */
+  var BOX = { A: 8, B: 184 }, BY = 238, BW = 168, BH = 134;
+  ['A', 'B'].forEach(function(k){
+    mk('rect', { x: BOX[k], y: BY, width: BW, height: BH, rx: 6, style: 'fill:var(--surface);stroke:var(--res);stroke-width:1.5' }, svg);
+  });
+  var boxLab = { A: mk('text', { x: BOX.A + 4, y: BY - 6, style: SANS + ';font-size:13px;font-weight:700;fill:var(--ink)' }, svg, ''),
+                 B: mk('text', { x: BOX.B + 4, y: BY - 6, style: SANS + ';font-size:13px;font-weight:700;fill:var(--ink)' }, svg, '') };
+  var roadLab = { A: mk('text', { x: BOX.A + 4, y: BY + BH + 18, style: SANS + ';font-size:12px;fill:var(--muted)' }, svg, ''),
+                  B: mk('text', { x: BOX.B + 4, y: BY + BH + 18, style: SANS + ';font-size:12px;fill:var(--muted)' }, svg, '') };
+  function slot(town, i){ return [BOX[town] + 8 + (i % 18) * 8.9, BY + 8 + Math.floor(i / 18) * 8.6]; }
+  /* 300 dots: 0 to 29 live in Town A, 30 to 299 in Town B.
+     Next year: A's dots 0 to 26 stay, 27 to 29 move; B's first 54 move, the other 216 stay. */
+  var dots = [];
+  for (var i = 0; i < 300; i++){
+    var town = i < 30 ? 'A' : 'B', k = i < 30 ? i : i - 30;
+    var nextTown, nextK, kind;
+    if (town === 'A'){ if (k < 27){ nextTown = 'A'; nextK = k; kind = 'stayA'; } else { nextTown = 'B'; nextK = k - 27; kind = 'moveB'; } }
+    else { if (k < 54){ nextTown = 'A'; nextK = 27 + k; kind = 'moveA'; } else { nextTown = 'B'; nextK = 3 + (k - 54); kind = 'stayB'; } }
+    var a = slot(town, k), b = slot(nextTown, nextK);
+    dots.push({ c: mk('circle', { cx: a[0], cy: a[1], r: 3.2 }, svg), from: a, to: b, kind: kind });
+  }
+  function colour(d, t){
+    var s;
+    if (t < 1) s = 'fill:var(--res);stroke:var(--res);stroke-width:1';
+    else if (d.kind === 'stayA') s = 'fill:var(--v);stroke:var(--v);stroke-width:1';
+    else if (d.kind === 'moveA') s = 'fill:var(--paper);stroke:var(--v);stroke-width:1.6';
+    else if (d.kind === 'moveB') s = 'fill:var(--paper);stroke:var(--res);stroke-width:1.6';
+    else s = 'fill:var(--res);stroke:var(--res);stroke-width:1';
+    d.c.setAttribute('style', s);
+  }
+  function place(t){
+    dots.forEach(function(d){
+      d.c.setAttribute('cx', d.from[0] + (d.to[0] - d.from[0]) * t);
+      d.c.setAttribute('cy', d.from[1] + (d.to[1] - d.from[1]) * t);
+      colour(d, t);
+    });
+  }
+  function paint(){
+    ['A', 'B', 'AA', 'AB', 'BA', 'BB'].forEach(function(k){
+      var on = lit && (k === lit[0] || k === lit);
+      edges[k].setAttribute('style', 'stroke:' + (on ? 'var(--av)' : 'var(--ink)') + ';stroke-width:' + (on ? 4 : 2));
+    });
+    ['AA', 'AB', 'BA', 'BB'].forEach(function(k){
+      var chance = SPLIT[k[0] === 'A' ? 0 : 1] * COLS[k[0] === 'A' ? 0 : 1][k[1] === 'A' ? 0 : 1];
+      prods[k].textContent = predicted ? d2(chance) : '?';
+      var toA = k[1] === 'A';
+      prods[k].setAttribute('style', FONT + ';font-size:16px;fill:' + (predicted && toA ? 'var(--v)' : 'var(--ink)') + (predicted && toA ? ';font-weight:700' : ''));
+      endLabs[k].setAttribute('style', SANS + ';font-size:13px;fill:' + (predicted && toA ? 'var(--v)' : 'var(--ink)') + (predicted && toA ? ';font-weight:700' : ''));
+    });
+    var pA = totalProb(SPLIT, [COLS[0][0], COLS[1][0]]);
+    sumLab.textContent = predicted ? 'Town A next year: 0.09 + 0.18 = ' + d2(pA) : '';
+    boxLab.A.textContent = moved ? 'Town A next year: 8,100' : 'Town A now: 3,000';
+    boxLab.B.textContent = moved ? 'Town B next year: 21,900' : 'Town B now: 27,000';
+    roadLab.A.textContent = moved ? '2,700 stayed, 5,400 in' : '';
+    roadLab.B.textContent = moved ? '21,600 stayed, 300 in' : '';
+    $('roNow').textContent = 'A 3,000; B 27,000';
+    $('roNext').textContent = predicted ? 'A 8,100 (0.27); B 21,900' : 'predict first';
+    $('roFollow').textContent = followed ? thousands(followed) + ', ' + followedA + ' to Town A' : 'nobody yet';
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  function go(to){
+    if (anim) cancelAnimationFrame(anim);
+    if (still){ place(to); moved = to === 1; paint(); return; }
+    var t0 = null, from = moved ? 1 : 0;
+    moved = to === 1; paint();
+    function frame(ts){
+      if (t0 === null) t0 = ts;
+      var u = Math.min(1, (ts - t0) / 1100), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      place(from + (to - from) * e);
+      if (u < 1) anim = requestAnimationFrame(frame); else anim = null;
+    }
+    anim = requestAnimationFrame(frame);
+  }
+  $('follow1').addEventListener('click', function(){
+    var now = sampleFrom(SPLIT, Math.random), next = sampleFrom(COLS[now], Math.random);
+    var a = now === 0 ? 'A' : 'B', b = next === 0 ? 'A' : 'B';
+    lit = a + b; followed++; if (b === 'A') followedA++;
+    paint();
+    say('This person lives in Town ' + a + ' and ' + (a === b ? 'stays there' : 'moves to Town ' + b) + '. Their road is lit grey-blue.' + (predicted ? '' : ' Follow a few more, then answer the prediction.'));
+  });
+  $('moveAll').addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above the plate first: what is the chance of Town A next year?', 'off'); return; }
+    go(1); say('Everyone has moved one year. Town A holds the 2,700 who stayed and the 5,400 who moved in from Town B.', 'on');
+  });
+  $('backNow').addEventListener('click', function(){ go(0); say('Back to this year: 3,000 in Town A and 27,000 in Town B.'); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){
+    if (predicted) return;
+    predicted = true; paint(); go(1);
+    say('Each road\'s chance is now at its end; the two crimson roads lead into Town A. The 30,000 people have moved one year.', 'on');
+  }); });
+  place(0); paint(); say('Press Follow one person to move one person, picked at random, by one year.');
+})();
+
+/* ========== Plate 4.2: mix two spinners ========== */
+(function(){
+  var svg = $('mixSvg'), st = $('mixStatus'), slider = $('mixP'), pb = all('#plate-4-2 [data-mix]');
+  var CR = [1/2, 1/6];                  /* the chance of crimson on spinner 1 and spinner 2 */
+  var p = 0.5, plays = 0, hits = 0;
+  function arcPath(cx, cy, r, a0, a1){
+    var x0 = cx + r * Math.sin(a0), y0 = cy - r * Math.cos(a0), x1 = cx + r * Math.sin(a1), y1 = cy - r * Math.cos(a1);
+    return 'M' + cx + ' ' + cy + 'L' + x0 + ' ' + y0 + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + x1 + ' ' + y1 + 'Z';
+  }
+  function spinner(cx, cy, share, name){
+    var a = share * 2 * Math.PI;
+    mk('path', { d: arcPath(cx, cy, 46, 0, a), style: 'fill:var(--v);stroke:var(--ink);stroke-width:2' }, svg);
+    mk('path', { d: arcPath(cx, cy, 46, a, 2 * Math.PI - 1e-6), style: 'fill:var(--res);stroke:var(--ink);stroke-width:2' }, svg);
+    mk('circle', { cx: cx, cy: cy, r: 4, style: 'fill:var(--ink)' }, svg);
+    mk('text', { x: cx, y: cy + 66, 'text-anchor': 'middle', style: SANS + ';font-size:15px;font-weight:700;fill:var(--ink)' }, svg, name);
+    mk('text', { x: cx, y: cy + 84, 'text-anchor': 'middle', style: FONT + ';font-size:16px;fill:var(--v)' }, svg, 'crimson ' + (share === 0.5 ? '1/2' : '1/6'));
+  }
+  spinner(62, 62, 1/2, 'Spinner 1');
+  spinner(298, 62, 1/6, 'Spinner 2');
+  var COIN = [180, 62];
+  var l1 = mk('line', { x1: COIN[0] - 18, y1: COIN[1], x2: 110, y2: 62, style: 'stroke:var(--av)' }, svg);
+  var l2 = mk('line', { x1: COIN[0] + 18, y1: COIN[1], x2: 250, y2: 62, style: 'stroke:var(--av)' }, svg);
+  mk('circle', { cx: COIN[0], cy: COIN[1], r: 17, style: 'fill:var(--surface);stroke:var(--ink);stroke-width:2' }, svg);
+  mk('text', { x: COIN[0], y: COIN[1] + 5, 'text-anchor': 'middle', style: SANS + ';font-size:12px;fill:var(--ink)' }, svg, 'coin');
+  var w1 = mk('text', { x: 138, y: 50, 'text-anchor': 'middle', style: FONT + ';font-size:15px;fill:var(--av)' }, svg, '');
+  var w2 = mk('text', { x: 222, y: 50, 'text-anchor': 'middle', style: FONT + ';font-size:15px;fill:var(--av)' }, svg, '');
+  /* the scale of chances, 0 to 1 */
+  var X0 = 24, X1 = 336, SY = 198;
+  function sx(v){ return X0 + (X1 - X0) * v; }
+  mk('line', { x1: X0, y1: SY, x2: X1, y2: SY, style: 'stroke:var(--res);stroke-width:2' }, svg);
+  [[0, '0'], [1/6, '1/6'], [1/3, '1/3'], [1/2, '1/2'], [1, '1']].forEach(function(t){
+    mk('line', { x1: sx(t[0]), y1: SY - 5, x2: sx(t[0]), y2: SY + 5, style: 'stroke:var(--res);stroke-width:2' }, svg);
+    mk('text', { x: sx(t[0]), y: SY + 22, 'text-anchor': 'middle', style: FONT + ';font-size:16px;fill:var(--muted)' }, svg, t[1]);
+  });
+  mk('line', { x1: sx(1/6), y1: SY - 16, x2: sx(1/2), y2: SY - 16, style: 'stroke:var(--av);stroke-width:2;stroke-dasharray:4 3' }, svg);
+  var mark = mk('path', { d: '', style: 'fill:var(--v);stroke:var(--ink);stroke-width:1.5' }, svg);
+  var markLab = mk('text', { x: 0, y: SY - 34, 'text-anchor': 'middle', style: FONT + ';font-size:17px;font-weight:700;fill:var(--v)' }, svg, '');
+  var runMark = mk('line', { x1: 0, y1: SY - 8, x2: 0, y2: SY + 8, style: 'stroke:var(--ink);stroke-width:3;display:none' }, svg);
+  function chance(){ return totalProb([p, 1 - p], CR); }
+  function paint(){
+    var c = chance(), x = sx(c);
+    l1.setAttribute('style', 'stroke:var(--av);stroke-width:' + (1 + 7 * p));
+    l2.setAttribute('style', 'stroke:var(--av);stroke-width:' + (1 + 7 * (1 - p)));
+    w1.textContent = d2(p); w2.textContent = d2(1 - p);
+    mark.setAttribute('d', 'M' + x + ' ' + (SY - 3) + 'l-7 -12h14z');
+    markLab.setAttribute('x', Math.min(Math.max(x, 40), 320)); markLab.textContent = d3(c);
+    $('mixRo').textContent = d2(p) + ' × 1/2 + ' + d2(1 - p) + ' × 1/6 ≈ ' + d3(c);
+    if (plays){
+      $('mixRuns').textContent = thousands(plays) + ' plays; crimson ' + thousands(hits) + ' ≈ ' + d3(hits / plays);
+      runMark.setAttribute('x1', sx(hits / plays)); runMark.setAttribute('x2', sx(hits / plays)); runMark.style.display = '';
+    } else { $('mixRuns').textContent = 'none yet'; runMark.style.display = 'none'; }
+    press(pb, function(b){ return Math.abs(Number(b.getAttribute('data-mix')) - p) < 1e-9; });
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  function setP(v, msg){ p = Math.round(v * 100) / 100; slider.value = p; plays = 0; hits = 0; paint(); if (msg) say(msg); }
+  slider.addEventListener('input', function(){ setP(Number(slider.value), 'Spinner 1 is chosen with chance ' + d2(p) + ', spinner 2 with chance ' + d2(1 - p) + '.'); });
+  pb.forEach(function(b){ b.addEventListener('click', function(){ setP(Number(b.getAttribute('data-mix')), 'Spinner 1 is chosen with chance ' + d2(p) + ', spinner 2 with chance ' + d2(1 - p) + '.'); }); });
+  function run(rand, label){
+    plays = 0; hits = 0;
+    for (var i = 0; i < 600; i++){
+      var which = sampleFrom([p, 1 - p], rand);
+      if (sampleFrom([CR[which], 1 - CR[which]], rand) === 0) hits++;
+      plays++;
+    }
+    paint(); say(label + ' The black tick on the scale is the share of crimson in the plays; the crimson marker is the chance.', 'on');
+  }
+  $('mixFixed').addEventListener('click', function(){ run(seeded(6), 'The fixed run of 600 plays, the same every time for this p.'); });
+  $('mixNew').addEventListener('click', function(){ run(Math.random, '600 plays with new random numbers.'); });
+  paint(); say('Move the slider or choose a coin. Each play tosses the coin, then spins the spinner it chose.');
+})();
+
+/* ========== Plate 4.3: rows that gather the roads ========== */
+(function(){
+  var svg = $('rowsSvg'), st = $('rowsStatus'), slider = $('rowA'), sb = all('#plate-4-3 [data-split]');
+  var ROWA = [0.9, 0.2], ROWB = [0.1, 0.8];
+  var start = 0.1, preset = '0.1', year = 0, now = [0.1, 0.9], path = [0.1];
+  var BASE = 186, H = 150;
+  function y(v){ return BASE - H * v; }
+  mk('line', { x1: 16, y1: BASE, x2: 344, y2: BASE, style: 'stroke:var(--res);stroke-width:2' }, svg);
+  mk('line', { x1: 16, y1: y(2/3), x2: 344, y2: y(2/3), style: 'stroke:var(--eig);stroke-width:2;stroke-dasharray:6 4' }, svg);
+  mk('text', { x: 344, y: y(2/3) - 6, 'text-anchor': 'end', style: FONT + ';font-size:14px;fill:var(--eig)' }, svg, '2/3');
+  mk('text', { x: 90, y: BASE + 36, 'text-anchor': 'middle', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'this year');
+  mk('text', { x: 258, y: BASE + 36, 'text-anchor': 'middle', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'next year');
+  mk('path', { d: 'M156 108h34l-8 -6m8 6l-8 6', style: 'fill:none;stroke:var(--ink);stroke-width:2' }, svg);
+  mk('text', { x: 173, y: 98, 'text-anchor': 'middle', style: FONT + ';font-size:16px;font-style:italic;fill:var(--ink)' }, svg, 'M');
+  var bars = {}, labs = {};
+  [['nA', 40, 'var(--v)', 'A'], ['nB', 94, 'var(--res)', 'B'], ['xA', 208, 'var(--v)', 'A'], ['xB', 262, 'var(--res)', 'B']].forEach(function(b){
+    bars[b[0]] = mk('rect', { x: b[1], y: BASE, width: 46, height: 0, style: 'fill:' + b[2] }, svg);
+    labs[b[0]] = mk('text', { x: b[1] + 23, y: BASE, 'text-anchor': 'middle', style: FONT + ';font-size:16px;fill:var(--ink)' }, svg, '');
+    mk('text', { x: b[1] + 23, y: BASE + 18, 'text-anchor': 'middle', style: SANS + ';font-size:14px;fill:var(--ink)' }, svg, 'Town ' + b[3]);
+  });
+  function bar(key, v){
+    bars[key].setAttribute('y', y(v)); bars[key].setAttribute('height', BASE - y(v));
+    labs[key].setAttribute('y', y(v) - 5); labs[key].textContent = nm(v);
+  }
+  function paint(){
+    var a = totalProb(now, ROWA), b = totalProb(now, ROWB);
+    bar('nA', now[0]); bar('nB', now[1]); bar('xA', a); bar('xB', b);
+    $('rwYear').textContent = year + ' → ' + (year + 1);
+    $('rwPath').textContent = path.map(nm).join(', ');
+    $('rwA').textContent = '0.9 × ' + nm(now[0]) + ' + 0.2 × ' + nm(now[1]) + eqs(a);
+    $('rwB').textContent = '0.1 × ' + nm(now[0]) + ' + 0.8 × ' + nm(now[1]) + eqs(b);
+    $('rwSum').textContent = nm(a) + ' + ' + nm(b) + ' = ' + nm(a + b);
+    press(sb, function(x){ return year === 0 && x.getAttribute('data-split') === preset; });
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  function begin(v, key){ start = v; preset = key; year = 0; now = [v, 1 - v]; path = [v]; slider.value = Math.round(v * 20) / 20; paint(); }
+  slider.addEventListener('input', function(){ begin(Math.round(Number(slider.value) * 100) / 100, null); say('This year Town A holds ' + d2(now[0]) + ' of the people and Town B ' + d2(now[1]) + '.'); });
+  sb.forEach(function(x){ x.addEventListener('click', function(){
+    var k = x.getAttribute('data-split');
+    begin(k === 'long' ? 2/3 : Number(k), k);
+    say(k === 'long' ? 'The long-run split: two thirds in Town A and one third in Town B.' : 'This year Town A holds ' + d2(now[0]) + ' of the people.');
+  }); });
+  $('yearOn').addEventListener('click', function(){
+    now = [totalProb(now, ROWA), totalProb(now, ROWB)]; year++; path.push(now[0]);
+    if (path.length > 8) path = path.slice(path.length - 8);
+    paint(); say('Next year\'s split is now this year\'s, and the two rows gather the roads again.', 'on');
+  });
+  $('yearBack').addEventListener('click', function(){ begin(start, preset); say('Back to the starting split.'); });
+  paint(); say('Choose this year\'s split; the two rows of M give next year\'s.');
+})();
+});
+</script>
+</body>
+</html>

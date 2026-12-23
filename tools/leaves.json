@@ -2739,7 +2739,7 @@
      "title": "Every road in",
      "standard_term": "law of total probability",
      "slug": "law-of-total-probability",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>law of total probability</b> adds each case's chance times the event's chance in that case.",
      "demos": [
       {
@@ -2760,7 +2760,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "next year's split as the chances in each case weighted by this year's, a matrix times a vector"
+     "forward": "next year's split as the chances in each case weighted by this year's, a matrix times a vector",
+     "seo_title": "Law of total probability, explained visually",
+     "description": "The law of total probability adds each case's chance times the event's chance in that case. Move two towns one year, predict, then see why.",
+     "idea": "The law of total probability adds each case's chance times the event's chance in that case.",
+     "prerequisites": [
+      1,
+      2,
+      3
+     ],
+     "teaches": [
+      "law of total probability",
+      "partition"
+     ],
+     "card": "#nextSvg",
+     "published": "2026-12-24"
     },
     {
      "number": 5,
@@ -3232,6 +3246,16 @@
      "term": "room",
      "page": 3,
      "def": "The house word for the outcomes still possible once something is known. A condition shrinks the room, and a conditional probability is a share of the room."
+    },
+    {
+     "term": "law of total probability",
+     "page": 4,
+     "def": "For cases that do not overlap and cover every outcome, the chance of an event is the sum of each case's chance times the event's chance in that case: P(E) = P(B₁) P(E | B₁) + … + P(Bₙ) P(E | Bₙ). Also called the total probability theorem."
+    },
+    {
+     "term": "partition",
+     "page": 4,
+     "def": "A set of cases, or events, that do not overlap and together cover every outcome, so that exactly one of them happens in each try. Town A and Town B are a partition of the two towns' people."
     }
    ]
   },
