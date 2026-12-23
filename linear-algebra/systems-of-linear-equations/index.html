@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Systems of linear equations: Ax = b, visually | Sangathika</title>
+<meta name="description" content="A system of linear equations asks which input vectors a matrix sends to b. Drag b and predict: one answer, none, or endlessly many.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/systems-of-linear-equations/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Systems of linear equations: Ax = b, visually">
+<meta property="og:description" content="A system of linear equations asks which input vectors a matrix sends to b. Drag b and predict: one answer, none, or endlessly many.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/systems-of-linear-equations/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-systems-of-linear-equations.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Systems Ax = b: systems of linear equations lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Systems Ax = b: systems of linear equations","description":"A system of linear equations asks which input vectors a matrix sends to b. Drag b and predict: one answer, none, or endlessly many.","url":"https://www.sangathika.com/linear-algebra/systems-of-linear-equations/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"system","url":"https://www.sangathika.com/linear-algebra/#term-system"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":11,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://www.sangathika.com/assets/cards/linear-algebra-systems-of-linear-equations.png","competencyRequired":[{"@type":"DefinedTerm","name":"matrix-vector multiplication"},{"@type":"DefinedTerm","name":"determinant"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Systems Ax = b: systems of linear equations","item":"https://www.sangathika.com/linear-algebra/systems-of-linear-equations/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 11</p>
+    <h1>Systems Ax = b: systems of linear equations</h1>
+    <p class="idea">A <strong>system of linear equations</strong> asks which input vectors a matrix sends to a given vector <span class="vec">b</span>.</p>
+    <p class="lede">Which input does a machine send to a given point? In the plate, the two slate arrows are a machine's columns and the crimson ring is the point <span class="vec">b</span>. Drag <span class="vec">b</span> and watch for a recipe of the columns that lands on it. Some machines answer with exactly one recipe; others answer with none, or with endlessly many.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The machine <span class="vec">L</span> = <span class="mat"><span>2</span><span>4</span><span>1</span><span>2</span></span> has columns (2, 1) and (4, 2), on one line. As you drag <span class="vec">b</span> around the plane, how many inputs does <span class="vec">L</span> send to <span class="vec">b</span>?</p><div class="opts"><button class="opt" type="button">Exactly one, wherever <span class="vec">b</span> is</button><button class="opt" type="button">Sometimes one and sometimes two</button><button class="opt" type="button" data-correct>None for most <span class="vec">b</span>, and endlessly many when <span class="vec">b</span> is on the line through (2, 1)</button><button class="opt" type="button">None, wherever <span class="vec">b</span> is: a crushed plane has no answers</button></div><p class="fb" hidden aria-live="polite">Every recipe of (2, 1) and (4, 2) lands on the line through (2, 1), so a point off that line has no input at all. A point on it has endlessly many, because one copy of (4, 2) does the work of two copies of (2, 1): (6, 3) is 3 copies of the first column, or 1 of each, and so on without end. Pick <span class="vec">L</span> in the plate and drag <span class="vec">b</span> onto the line and off it.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../matrix-vector-multiplication/">lesson 8, matrix times vector</a>: <span class="vec">A</span><span class="vec">x</span> as a recipe of the columns, or as dot products with the rows; <a href="../determinant/">lesson 10, the determinant</a>: det <span class="vec">A</span> = 0 when the machine crushes the plane; <a href="../inverse-matrix/">lesson 12, the inverse matrix</a> helps but is not needed.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every arrow. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-11-1">
+    <p class="plate-title"><b>Plate 11.1</b> · Drag b, column picture</p>
+    <canvas id="heroCv" class="plane drag" tabindex="0" aria-label="A square grid. Two slate arrows from the origin are the machine's columns. A crimson ring marks the point b, which can be dragged. When a recipe of the columns reaches b, it is drawn as dashed steps along the columns. A faint grey-blue grid, or a grey-blue line, shows what the machine reaches."></canvas>
+    <div class="row" role="group" aria-label="Choose a machine">
+      <button class="tog" type="button" data-a="2,1,1,2" aria-pressed="true"><span class="vec">S</span></button>
+      <button class="tog" type="button" data-a="3,-1,4,1" aria-pressed="false">Columns <span class="vec">v</span> and <span class="vec">w</span></button>
+      <button class="tog" type="button" data-a="2,4,1,2" aria-pressed="false"><span class="vec">L</span>, columns on one line</button>
+      <button class="tog" type="button" data-a="1,0,0,0" aria-pressed="false"><span class="vec">P</span>, the squash</button>
+    </div>
+    <dl class="ro">
+      <dt>The machine <span class="vec">A</span></dt><dd><span class="mat" id="heroM"><span></span><span></span><span></span><span></span></span></dd>
+      <dt>det <span class="vec">A</span></dt><dd id="heroDet"></dd>
+      <dt>The point <span class="vec">b</span></dt><dd id="heroB"></dd>
+      <dt>Inputs sent to <span class="vec">b</span></dt><dd id="heroX"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 11.1: drag the crimson ring, or move it with the arrow keys, and pick a machine. The dashed steps are a recipe of the columns that lands on <span class="vec">b</span>; a second recipe, when there is one, is dashed green.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</a></li><li class="built current"><a href="../systems-of-linear-equations/" title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b" aria-current="page">11</a></li><li class="built"><a href="../inverse-matrix/" title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</a></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li><span title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</span></li><li><span title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</span></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li><span title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</span></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 10 and 12</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>What is the determinant of <span class="vec">L</span> = <span class="mat"><span>2</span><span>4</span><span>1</span><span>2</span></span>, and what does that say about the plane?</p><div class="opts"><button class="opt" type="button">8: <span class="vec">L</span> stretches every area 8 times</button><button class="opt" type="button" data-correct>0: <span class="vec">L</span> crushes the plane onto a line</button><button class="opt" type="button">4: the largest entry</button></div><p class="fb" hidden aria-live="polite">det <span class="vec">L</span> = 2 × 2 − 4 × 1 = 0. The columns (2, 1) and (4, 2) lie on one line, so every grid square lands on a flat parallelogram and the whole plane lands on the line through (2, 1), as in <a href="../determinant/#l2">Layer 2 of lesson 10, the determinant</a>.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Lesson 12 found the undo of the shear, <span class="vec">H</span>⁻¹ = <span class="mat"><span>1</span><span>−1</span><span>0</span><span>1</span></span>. Which input does <span class="vec">H</span> send to (5, 2)?</p><div class="opts"><button class="opt" type="button">(7, 2): run <span class="vec">H</span> on (5, 2)</button><button class="opt" type="button" data-correct>(3, 2)</button><button class="opt" type="button">(5, 2): the shear leaves it alone</button></div><p class="fb" hidden aria-live="polite"><span class="vec">H</span>⁻¹(5, 2) = (5 − 2, 2) = (3, 2), and forwards, <span class="vec">H</span>(3, 2) = (3 + 2, 2) = (5, 2), as in <a href="../inverse-matrix/#l4">Layer 4 of lesson 12, the inverse matrix</a>. This lesson asks the same question of every machine, including the ones with no undo.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>The question backwards</a></li>
+    <li><a href="#l2"><span>2</span>One, none or endlessly many</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: a concert's takings</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: solving by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: three equations</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">The question backwards: which input lands on b?</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 8 ran a machine forwards: an input <span class="vec">x</span> goes in, and <span class="vec">A</span><span class="vec">x</span> comes out. Now ask it backwards. The output <span class="vec">b</span> is given; which inputs does <span class="vec">A</span> send there? This question, written <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span>, is a system of linear equations. In school it is often called simultaneous equations.</p>
+    <p>Read by rows, as in lesson 8, it is two equations. For <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> and <span class="vec">b</span> = (4, 5), the input (<span class="m">x</span>, <span class="m">y</span>) must satisfy 2<span class="m">x</span> + <span class="m">y</span> = 4 and <span class="m">x</span> + 2<span class="m">y</span> = 5, both at once. They are linear because each unknown is only multiplied by a number and added. Read by columns, it is one question about arrows: how many copies of the first column, plus how many of the second, land on <span class="vec">b</span>? One copy of (2, 1) and two of (1, 2) make (4, 5). So the answer is (1, 2), and it is a recipe.</p>
+    <p>The column picture also says when trouble comes. The columns of <span class="vec">S</span> point two different ways, so by lessons 3 and 5 their recipes reach the whole plane, each point by exactly one recipe. The columns of <span class="vec">L</span>, (2, 1) and (4, 2), lie on one line, like lesson 3's <span class="vec">v</span> and its partner <span class="vec">p</span>. Every recipe stays on that line. A point off the line has no recipe. A point on it has endlessly many: (6, 3) is 3 copies of (2, 1), or 1 of each column, or −1 of the first and 2 of the second.</p>
+  </div>
+  <div class="sub" style="padding-top:0">
+    <h3>Too many answers, or none: one cause</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A juice bar</p>
+        <h3>Two syrups, one twice the other</h3>
+        <p>A spoon of light syrup adds 2 g of sugar and 1 g of lime. A spoon of strong syrup is the same syrup twice as strong: 4 g and 2 g. Ask for 6 g of sugar and 3 g of lime, and there are many mixes: 3 spoons of light, or 1 of each. Ask for 6 g of sugar and 4 g of lime, and there is none.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A machine</p>
+        <h3>The machine <span class="vec">L</span></h3>
+        <p>Its columns are (2, 1) and (4, 2), the two syrups. (6, 3) is reached by many recipes; (6, 4) by none. Every output of <span class="vec">L</span> lies on the line through (2, 1), and (6, 4) is not on it.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>It is tempting to think of "no answer" and "endlessly many answers" as two different accidents. The juice bar shows that they have one cause: the strong syrup adds nothing that the light syrup cannot. When the second column is a multiple of the first, the machine reaches only a line. Points on the line are reached in many ways, and points off it in none. Lesson 10's number sees the cause: det <span class="vec">L</span> = 2 × 2 − 4 × 1 = 0.</p>
+      <p>The comparison breaks in one place. The juice bar can only add syrup, so its many mixes are a short list: 3 spoons of light, 1 of each, or 1.5 of strong. A machine takes any amounts, negative ones too, so its answers run on without end: (5, −1) is another.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>The system 3<span class="m">a</span> − <span class="m">b</span> = 2 and 4<span class="m">a</span> + <span class="m">b</span> = 5 asks for a recipe. A recipe of which two arrows, landing where?</p><div class="opts"><button class="opt" type="button">(3, −1) and (4, 1), landing on (2, 5): one arrow per equation</button><button class="opt" type="button" data-correct>(3, 4) and (−1, 1), landing on (2, 5)</button><button class="opt" type="button">No arrows: it is about the letters <span class="m">a</span> and <span class="m">b</span></button></div><p class="fb" hidden aria-live="polite">The numbers that multiply <span class="m">a</span> make the first column, (3, 4), and the numbers that multiply <span class="m">b</span> make the second, (−1, 1): the leaf's <span class="vec">v</span> and <span class="vec">w</span>. The system asks for the recipe <span class="m">a</span><span class="vec">v</span> + <span class="m">b</span><span class="vec">w</span> = (2, 5), and lesson 4 found it: <span class="m">a</span> = 1, <span class="m">b</span> = 1. Check: 3 − 1 = 2 and 4 + 1 = 5. The letters are only names; the rows, (3, −1) and (4, 1), are what each equation reads.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p><span class="vec">L</span> sends endlessly many inputs to (6, 3). Move <span class="vec">b</span> to (6, 4). How many inputs does <span class="vec">L</span> send there?</p><div class="opts"><button class="opt" type="button">Endlessly many again: it is the same machine</button><button class="opt" type="button">Exactly one: moving <span class="vec">b</span> settles it</button><button class="opt" type="button" data-correct>None</button></div><p class="fb" hidden aria-live="polite">Every output of <span class="vec">L</span> lies on the line through (2, 1), where the second number is half the first. Half of 6 is 3, not 4, so (6, 4) is off the line and no input reaches it. The same machine gives endlessly many answers on its line and none off it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">One answer, none, or endlessly many: the column and row pictures</h2>
+  </div>
+  <div class="prose">
+    <p>A system of linear equations <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span>, with <span class="vec">A</span> a 2 × 2 matrix, has</p>
+    <ul>
+      <li><strong>exactly one answer</strong> when det <span class="vec">A</span> is not 0. The columns reach the whole plane, each point by one recipe, and lesson 12 gives it: <span class="vec">x</span> = <span class="vec">A</span>⁻¹<span class="vec">b</span>;</li>
+      <li><strong>endlessly many answers</strong> when det <span class="vec">A</span> = 0 and <span class="vec">b</span> lies on what the machine reaches, a line or only the origin;</li>
+      <li><strong>no answer</strong> when det <span class="vec">A</span> = 0 and <span class="vec">b</span> lies off it. Books call such a system inconsistent.</li>
+    </ul>
+    <p>That is the column picture: is <span class="vec">b</span> a recipe of the columns? The row picture asks the same question another way. Lesson 8 found that the inputs with equal score for one row lie on a line at right angles to that row. So the first equation is a line of inputs, the second is another, and an answer must lie on both: it is where the two lines cross. Two lines in a plane cross at one point, run side by side and never meet, or are the same line. Those are the three outcomes again.</p>
+    <p>The two pictures always agree. The number <span class="m">ad</span> − <span class="m">bc</span> reads the rows (<span class="m">a</span>, <span class="m">b</span>) and (<span class="m">c</span>, <span class="m">d</span>) just as it reads the columns, so the rows lie on one line exactly when the columns do. Rows on one line give parallel lines of inputs, and then <span class="vec">b</span> decides: the lines are the same line, or they never meet.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 11.2, pick <span class="vec">L</span> with <span class="vec">b</span> = (6, 4). What do the two lines of inputs do?</summary>
+    <p>They run side by side and never meet. The first says 2<span class="m">x</span> + 4<span class="m">y</span> = 6, which is <span class="m">x</span> + 2<span class="m">y</span> = 3; the second says <span class="m">x</span> + 2<span class="m">y</span> = 4. One input cannot score 3 and 4 at once, so there is no answer. With <span class="vec">b</span> = (6, 3) the two lines are one line, and every input on it is an answer.</p>
+  </details>
+  <div class="plate" id="plate-11-2">
+    <p class="plate-title"><b>Plate 11.2</b> · Drag b, row picture</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="rowCv" class="plane" aria-label="A square grid of inputs. A green line holds the inputs that score b1 with the first row, and a grey-blue line holds the inputs that score b2 with the second row. Short arrows from the origin show the two rows. Where the lines cross, a crimson ring marks the answer."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a system, then move the two numbers of <span class="vec">b</span>. The green line is the first equation and the grey-blue line the second; an answer lies on both.</p>
+        <div class="row" role="group" aria-label="Choose a system">
+          <button class="tog" type="button" data-s="2,1,1,2,4,5" aria-pressed="true"><span class="vec">S</span>, <span class="vec">b</span> = (4, 5)</button>
+          <button class="tog" type="button" data-s="1,1,0,1,5,2" aria-pressed="false"><span class="vec">H</span>, <span class="vec">b</span> = (5, 2)</button>
+          <button class="tog" type="button" data-s="2,4,1,2,6,3" aria-pressed="false"><span class="vec">L</span>, <span class="vec">b</span> = (6, 3)</button>
+          <button class="tog" type="button" data-s="2,4,1,2,6,4" aria-pressed="false"><span class="vec">L</span>, <span class="vec">b</span> = (6, 4)</button>
+        </div>
+        <div class="ctl">
+          <label for="rowB1">First number of <span class="vec">b</span>: <output id="rowB1Out">4</output></label>
+          <input type="range" id="rowB1" min="-10" max="20" step="0.5" value="4">
+          <label for="rowB2">Second number of <span class="vec">b</span>: <output id="rowB2Out">5</output></label>
+          <input type="range" id="rowB2" min="-10" max="20" step="0.5" value="5">
+        </div>
+        <dl class="ro">
+          <dt>Green line</dt><dd id="rowE1"></dd>
+          <dt>Grey-blue line</dt><dd id="rowE2"></dd>
+          <dt>The answer</dt><dd id="rowX"></dd>
+        </dl>
+        <p class="status" id="rowStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>solve</code>: it says how many inputs the machine sends to <span class="vec">b</span>, and gives one when there is one. When there are endlessly many, it also gives a step: adding any multiple of it to the answer gives another answer.</p>
+<pre><code>var S = matrix(vec(2, 1), vec(1, 2)), L = matrix(vec(2, 1), vec(4, 2));
+solve(S, vec(4, 5))   // { count: 1, x: [1, 2] }, to rounding: inverse(S) times b
+solve(L, vec(6, 4))   // { count: 0 }: (6, 4) is off the line that L reaches
+solve(L, vec(6, 3))   // { count: Infinity, x: [3, 0], step: [-2, 1] }: (3, 0), (1, 1), (-1, 2), ...</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>det <span class="vec">S</span> = 3. Is there a point <span class="vec">b</span> that <span class="vec">S</span> sends no input to?</p><div class="opts"><button class="opt" type="button">Yes: points far away, behind both columns</button><button class="opt" type="button">Yes: points that are not on a grid line</button><button class="opt" type="button" data-correct>No: every <span class="vec">b</span> has exactly one input, <span class="vec">S</span>⁻¹<span class="vec">b</span></button></div><p class="fb" hidden aria-live="polite">The columns of <span class="vec">S</span> do not lie on one line, so their recipes reach every point of the plane, with any amounts, negative or fractional. Even (−3, 6), behind both columns, is <span class="vec">S</span>(−4, 5) = (−8 + 5, −4 + 10). When det <span class="vec">A</span> is not 0 there is always exactly one answer, <span class="vec">A</span>⁻¹<span class="vec">b</span>.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The system <span class="m">x</span> + 2<span class="m">y</span> = 3 and 2<span class="m">x</span> + 4<span class="m">y</span> = 7 has two different equations. What do its two lines of inputs do?</p><div class="opts"><button class="opt" type="button">They cross at one point, because the equations differ</button><button class="opt" type="button" data-correct>They never meet: they are parallel</button><button class="opt" type="button">They are the same line</button></div><p class="fb" hidden aria-live="polite">The rows (1, 2) and (2, 4) lie on one line, so the two lines of inputs are parallel. Doubling the first equation gives 2<span class="m">x</span> + 4<span class="m">y</span> = 6, and the second asks for 7: no input does both. Different equations need not cross; with 6 in place of 7 they would be the same line.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: a concert's takings as a system, solving by hand when the equations contradict or repeat each other, and what happens with three equations, including lesson 18's two towns. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Two challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Systems at work: counting a concert's tickets</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find two ticket counts from two facts, and see when two facts are really one.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Two facts, two unknowns.</strong> A school concert sells adult tickets at 500 rupees and children's tickets at 200 rupees. At the end of the night the door has counted 300 tickets, and the till holds 108,000 rupees. With <span class="m">a</span> adult and <span class="m">c</span> children's tickets, the two facts are a system:</p>
+  </div>
+  <div class="eq" aria-label="a plus c equals 300, and 500 a plus 200 c equals 108,000.">
+    <span style="white-space:nowrap"><span class="m">a</span> + <span class="m">c</span> = 300,</span> &nbsp; <span style="white-space:nowrap">500<span class="m">a</span> + 200<span class="m">c</span> = 108,000</span>
+  </div>
+  <div class="prose">
+    <p>The matrix has rows (1, 1) and (500, 200), and its determinant is 1 × 200 − 1 × 500 = −300, not 0, so there is exactly one answer. Take 200 times the first fact from the second: 300<span class="m">a</span> = 108,000 − 60,000 = 48,000, so <span class="m">a</span> = 160 and <span class="m">c</span> = 140. In the column picture: 160 copies of (1, 500) plus 140 copies of (1, 200) make (300, 108,000).</p>
+    <p><strong>Two facts that are one.</strong> Another year, both tickets cost 300 rupees. The rows are now (1, 1) and (300, 300), on one line, and the determinant is 0. The takings say nothing the count did not: whatever the split, 300 tickets bring 300 × 300 = 90,000 rupees.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: with both tickets at 300 rupees, the door counts 300 tickets and the till holds 90,000 rupees. How many adult tickets were sold?</summary>
+    <p>It cannot be told. Every split, from 0 adults to 300, fits both facts, because the second fact is the first one multiplied by 300. On the plane there are endlessly many answers; in whole tickets there are 301. A third fact is needed, one that is not built from the first two, such as a count of the adult tickets at the door.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Both tickets still cost 300 rupees. This time the door counts 300 tickets, but the till holds 108,000 rupees. Which number of adult tickets fits both facts?</p><div class="opts"><button class="opt" type="button">160, as on the night with two prices</button><button class="opt" type="button" data-correct>None: 300 tickets at 300 rupees make 90,000, so one of the facts is wrong</button><button class="opt" type="button">Every number from 0 to 300: the determinant is 0, so there are endlessly many</button></div><p class="fb" hidden aria-live="polite">A determinant of 0 allows two outcomes, not one. Here <span class="vec">b</span> = (300, 108,000) is off the line the machine reaches, because 300 tickets can only bring 90,000 rupees. No split fits, and the system has no answer: the door or the till has made a mistake. The 160 of the first night came from a different machine, with two prices.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Solving by hand: one answer, a contradiction, or one equation twice</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Take a multiple of one equation from the other, and read the verdict from what is left.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Lesson 3 solved for a recipe by taking a multiple of one equation from the other. The same move answers every 2 × 2 system, and what is left after it gives the verdict.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: lesson 3's ring at (−2, −5) and the arrows <span class="vec">v</span> = (3, 4) and <span class="vec">p</span> = (−1.5, −2). How many recipes of <span class="vec">v</span> and <span class="vec">p</span> land on the ring?</summary>
+    <p>None. <span class="vec">p</span> = −0.5<span class="vec">v</span>, so every recipe stays on the line through <span class="vec">v</span>, and lesson 3's Plate 3.3 showed the ring 1.4 away from that line. Step 2 below shows the same verdict in the equations.</p>
+  </details>
+  <ol class="steps">
+    <li><div>
+      <p><strong>One answer.</strong> Columns <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1), and <span class="vec">b</span> = (0, 7): 3<span class="m">a</span> − <span class="m">b</span> = 0 and 4<span class="m">a</span> + <span class="m">b</span> = 7. Add the two equations: 7<span class="m">a</span> = 7, so <span class="m">a</span> = 1, and then <span class="m">b</span> = 3. The 7 is lesson 3's 7, the determinant. So (0, 7) = <span class="vec">v</span> + 3<span class="vec">w</span>, lesson 2's Seed, and lesson 12's inverse agrees: (1 ÷ 7)(0 + 7, 0 + 21) = (1, 3).</p>
+    </div></li>
+    <li><div>
+      <p><strong>A contradiction.</strong> Columns <span class="vec">v</span> and <span class="vec">p</span>, and <span class="vec">b</span> = (−2, −5): 3<span class="m">a</span> − 1.5<span class="m">b</span> = −2 and 4<span class="m">a</span> − 2<span class="m">b</span> = −5. The second row, (4, −2), is 4/3 of the first, (3, −1.5). So 4/3 of the first equation says 4<span class="m">a</span> − 2<span class="m">b</span> = −8/3, while the second says the same left side is −5. Taking one from the other leaves 0 = −5 + 8/3, which is false. No recipe exists.</p>
+    </div></li>
+    <li><div>
+      <p><strong>One equation twice.</strong> The same columns, and <span class="vec">b</span> = (6, 8). Now 4/3 of 6 is 8, so the second equation is the first one again, and taking one from the other leaves 0 = 0. Only one equation is left, 3<span class="m">a</span> − 1.5<span class="m">b</span> = 6, which is 2<span class="m">a</span> − <span class="m">b</span> = 4. Its answers fill a line: (2, 0), (0, −4) and (3, 2) among them. The first two are the recipes of lesson 3's Seed; check the third: 3<span class="vec">v</span> + 2<span class="vec">p</span> = (9 − 3, 12 − 4) = (6, 8).</p>
+    </div></li>
+  </ol>
+  <div class="prose">
+    <p>So the move that solves the system also gives its verdict. If the left sides do not cancel, one unknown is found, then the other: one answer. If they cancel, the rows lie on one line, and the right sides decide: a false sentence such as 0 = −7/3 means none, and 0 = 0 means a line of answers. Lesson 13, elimination, makes this move into a method for any number of equations.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p><span class="vec">L</span> sends (2, 1) to (8, 4). Which other input does <span class="vec">L</span> also send to (8, 4)?</p><div class="opts"><button class="opt" type="button">(4, 2): twice the answer is another answer</button><button class="opt" type="button" data-correct>(0, 2)</button><button class="opt" type="button">None: (2, 1) is the only one</button></div><p class="fb" hidden aria-live="polite"><span class="vec">L</span>(0, 2) = 2 × (4, 2) = (8, 4). The two equations of <span class="vec">L</span><span class="vec">x</span> = (8, 4) are one equation twice, <span class="m">x</span> + 2<span class="m">y</span> = 4, and its answers fill a line, (2, 1) and (0, 2) among them. Doubling an answer doubles the output: <span class="vec">L</span>(4, 2) = (16, 8), by lesson 7's scaling rule.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Three equations in two unknowns, and the two towns</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A third line rarely passes where two others cross, unless two of the equations are one.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A third equation adds a third line to the row picture. Two lines usually cross at one point, and a third line chosen freely almost never passes through it. So three equations in two unknowns usually have no answer. In the column picture the matrix now has three rows, so its two columns are arrows in space, and their recipes fill only a sheet, as in lesson 5's Plate 5.3. A point <span class="vec">b</span> off the sheet has no recipe. Lesson 16, least squares, finds the nearest point on the sheet instead.</p>
+    <p>Lesson 18's two towns give a system of three equations that does have an answer. Each year 10% of Town A's people move to Town B and 20% of Town B's move to Town A, so <span class="vec">M</span> = <span class="mat"><span>0.9</span><span>0.2</span><span>0.1</span><span>0.8</span></span>. A split (<span class="m">x</span>, <span class="m">y</span>) that a year leaves unchanged has <span class="vec">M</span><span class="vec">x</span> = <span class="vec">x</span>, which is two equations: 0.9<span class="m">x</span> + 0.2<span class="m">y</span> = <span class="m">x</span> and 0.1<span class="m">x</span> + 0.8<span class="m">y</span> = <span class="m">y</span>, or −0.1<span class="m">x</span> + 0.2<span class="m">y</span> = 0 and 0.1<span class="m">x</span> − 0.2<span class="m">y</span> = 0.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: those two equations about the towns, how many answers do they have together?</summary>
+    <p>Endlessly many. The second equation is the first one with its signs changed, so they are one equation twice, and the matrix of the system has determinant (−0.1)(−0.2) − (0.2)(0.1) = 0. Every split with <span class="m">y</span> = <span class="m">x</span> ÷ 2 stays unchanged: twice as many people in Town A as in Town B, at any size.</p>
+  </details>
+  <div class="prose">
+    <p>The third fact is the total: 30,000 people, or 3 in tens of thousands, so <span class="m">x</span> + <span class="m">y</span> = 3. That line crosses the line <span class="m">y</span> = <span class="m">x</span> ÷ 2 once, at (2, 1): 20,000 people in Town A and 10,000 in Town B, the 66.7% that Plate 18.3 reached by running the years. Three equations, one answer, because two of them were one. It is lesson 18's eigenvector (2, 1) again, found this time by solving rather than by waiting.</p>
+  </div>
+  <div class="plate" id="plate-11-3">
+    <p class="plate-title"><b>Plate 11.3</b> · Three equations, two unknowns</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="triCv" class="plane" aria-label="A square grid of inputs with three lines: the first equation in green, the second in grey-blue and the third in slate. A dot marks where the first two meet. When the third line passes through it too, a crimson ring marks the answer."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a system, then move the right side of the third equation. An answer must lie on all three lines.</p>
+        <div class="row" role="group" aria-label="Choose a system">
+          <button class="tog" type="button" data-t="1,1,4,1,-1,0,1,2,4" aria-pressed="true">Three equations</button>
+          <button class="tog" type="button" data-t="-0.1,0.2,0,0.1,-0.2,0,1,1,3" aria-pressed="false">The two towns</button>
+        </div>
+        <div class="ctl">
+          <label for="triT"><span id="triTName">Right side of equation 3</span>: <output id="triTOut">4</output></label>
+          <input type="range" id="triT" min="0" max="8" step="0.5" value="4">
+        </div>
+        <dl class="ro">
+          <dt>Green line</dt><dd id="triE1"></dd>
+          <dt>Grey-blue line</dt><dd id="triE2"></dd>
+          <dt>Slate line</dt><dd id="triE3"></dd>
+          <dt>Answers</dt><dd id="triX"></dd>
+        </dl>
+        <p class="status" id="triStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Lesson 19 explains why the towns settle at (2, 1), and why the gap shrinks by 0.7 each year on the way there.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A system of linear equations <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> asks which inputs the machine sends to <span class="vec">b</span>. When det <span class="vec">A</span> is not 0 there is exactly one, <span class="vec">A</span>⁻¹<span class="vec">b</span>; when det <span class="vec">A</span> = 0 there are none if <span class="vec">b</span> is off the line the machine reaches, and endlessly many if it is on it.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed and Branch</b></p>
+    <h2 id="ch-h">Two challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-11-1" data-level="seed" data-mode="number" data-answer="12">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Only one right side works</h3></div>
+  <p class="needs">Needs: this lesson (a crushing machine reaches only a line), and lesson 10 (the determinant).</p>
+  <p>The machine <span class="vec">A</span> = <span class="mat"><span>1</span><span>−2</span><span>3</span><span>−6</span></span> has det <span class="vec">A</span> = 0. The system <span class="vec">A</span><span class="vec">x</span> = (4, <span class="m">k</span>) has answers for exactly one number <span class="m">k</span>. Find <span class="m">k</span>.</p>
+  <form class="commit"><label><span>The number <span class="m">k</span></span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Read the columns of <span class="vec">A</span>. Where do all its outputs lie?</p></details><details class="hint"><summary>Hint 2</summary><p>The second column, (−2, −6), is −2 times the first, (1, 3). So every output is a multiple of (1, 3).</p></details><details class="hint"><summary>Hint 3</summary><p>Which multiple of (1, 3) has first number 4?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Every output of <span class="vec">A</span> is a multiple of (1, 3), because the second column is −2 times the first. The multiple with first number 4 is 4 × (1, 3) = (4, 12), so <strong><span class="m">k</span> = 12</strong>.</p><p>The row picture agrees: the second row, (3, −6), is 3 times the first, (1, −2), so the second equation must say 3 times what the first says, and 3 × 4 = 12. For <span class="m">k</span> = 12 the answers fill the line <span class="m">x</span> − 2<span class="m">y</span> = 4: (4, 0), (2, −1) and (0, −2) among them. For any other <span class="m">k</span> the two lines are parallel and there is no answer.</p></details>
+</article>
+<article class="challenge" id="challenge-11-2" data-level="branch" data-mode="ordered" data-answer="10, -4">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Never only two</h3></div>
+  <p class="needs">Needs: this lesson (endlessly many answers), lesson 7 (sums go to sums, and scaling to scaling), and lesson 12's Layer 1 (two inputs that share an output).</p>
+  <p>A machine sends both (1, 2) and (4, 0) to (16, 8). You are not told the machine. Find the input whose first number is 10 that it also sends to (16, 8). Enter it as two numbers, in order.</p>
+  <form class="commit"><label><span>The input, first number then second</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Where does the machine send the difference (4, 0) − (1, 2) = (3, −2)?</p></details><details class="hint"><summary>Hint 2</summary><p>It sends (3, −2) to (16, 8) − (16, 8) = (0, 0). So adding any multiple of (3, −2) to an answer gives another answer.</p></details><details class="hint"><summary>Hint 3</summary><p>(1, 2) + <span class="m">t</span>(3, −2) has first number 1 + 3<span class="m">t</span>. Which <span class="m">t</span> makes it 10?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Sums go to sums, so the machine sends (4, 0) − (1, 2) = (3, −2) to (16, 8) − (16, 8) = (0, 0). Then it sends (1, 2) + <span class="m">t</span>(3, −2) to (16, 8) + <span class="m">t</span>(0, 0) = (16, 8) for every <span class="m">t</span>. The first number is 10 when <span class="m">t</span> = 3, which gives <strong>(10, −4)</strong>.</p><p>So two answers never come alone: they bring the whole line through them. That is why a 2 × 2 system has one answer, none, or endlessly many, and never exactly two. Because (16, 8) is not the origin, the machine is not the one that sends everything to the origin, so its answers are this line and no more; lesson 14 shows why. One machine that fits is <span class="mat"><span>4</span><span>6</span><span>2</span><span>3</span></span>: it sends (10, −4) to (40 − 24, 20 − 12) = (16, 8).</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 12, inverse</b></p>
+  <p>This lesson asked which inputs a machine sends to a given point, and found one answer, none, or endlessly many. <a href="../inverse-matrix/">Lesson 12, the inverse matrix</a>, builds the machine that answers the question for every point at once, whenever the determinant is not 0. Lesson 13 turns this lesson's move into a method, elimination, and lesson 14 names the two things this lesson kept meeting: everything a machine reaches, and every input it sends to the origin.</p>
+  <p class="exit">In the column picture, what does "no solution" look like?</p>
+  <p class="small">Lessons 13 and 14 are still to be written.</p>
+  <p><a href="../inverse-matrix/">Go on to lesson 12, inverse</a>, which finds the machines that can be undone.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page asks lesson 8's question backwards: given the output, which inputs? It answers with the column picture first, because the reach of the columns (lessons 3 to 5) already explains all three outcomes, then with the row picture of lesson 8's Layer 5. Lesson 10's determinant sorts the cases, and lesson 12's inverse gives the one answer. It keeps the leaf's <span class="vec">v</span>, <span class="vec">w</span> and <span class="vec">p</span>, the house machines <span class="vec">S</span>, <span class="vec">H</span> and <span class="vec">P</span>, lesson 3's ring and Seed, lesson 2's Seed, and lesson 18's two towns. It introduces <span class="vec">L</span> = <span class="mat"><span>2</span><span>4</span><span>1</span><span>2</span></span>, a machine whose columns lie on one line without a zero column, so that the trade between the columns is visible. On the Ranking route this lesson follows lessons 10 and 12, which is why its warm-up draws on them.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 11.1 asks for a recipe that lands on a dragged point before the term appears. Before the hero prediction is committed, the plate answers for <span class="vec">S</span> and for <span class="vec">v</span> and <span class="vec">w</span>, but keeps its verdict and the line of reach closed for <span class="vec">L</span> and <span class="vec">P</span>.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks how many inputs <span class="vec">L</span> sends to a moving <span class="vec">b</span>. Layer 2 asks what the lines of inputs do for <span class="vec">L</span> and (6, 4); Layer 3 asks how many adult tickets were sold when both prices are equal; Layer 4 asks how many recipes reach lesson 3's ring; Layer 5 asks how many splits of the towns stay unchanged.</li>
+      <li><strong>Misconception first.</strong> "No answer and endlessly many are unrelated accidents" is cleared in Layer 1 by a pair: a juice bar with a light syrup and the same syrup twice as strong, against <span class="vec">L</span>. Both troubles have one cause, a second column that adds nothing new. The pair breaks because syrup can only be added, so the bar's many mixes are a short list, while the machine's run on without end. "A system is about the letters" is targeted by Check 1.</li>
+      <li><strong>Principle.</strong> A system is the question <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span>, two equations by rows and one recipe by columns. The alternative name simultaneous equations is given once.</li>
+      <li><strong>Statement.</strong> One answer when det <span class="vec">A</span> is not 0 (<span class="vec">x</span> = <span class="vec">A</span>⁻¹<span class="vec">b</span>); endlessly many or none when det <span class="vec">A</span> = 0, split by whether <span class="vec">b</span> is reached. The row picture gives the same three outcomes as lines that cross, are parallel, or coincide; the determinant reads rows as it reads columns. The term inconsistent is named once. sam.js gains <code>solve</code>.</li>
+      <li><strong>Application.</strong> A concert's tickets at 500 and 200 rupees: 300 tickets and 108,000 rupees give 160 adults and 140 children. With equal prices the two facts are one, and the takings either repeat the count (endlessly many) or contradict it (none). The prices and counts are the page's own.</li>
+      <li><strong>Specifics.</strong> Lesson 3's move, taking a multiple of one equation from the other, on three cases: <span class="vec">v</span> and <span class="vec">w</span> with (0, 7), one answer (lesson 2's Seed); <span class="vec">v</span> and <span class="vec">p</span> with lesson 3's ring (−2, −5), a contradiction; <span class="vec">v</span> and <span class="vec">p</span> with (6, 8), one equation twice (lesson 3's Seed). It seeds lesson 13.</li>
+      <li><strong>Exploration.</strong> Three equations in two unknowns usually have no answer: three lines rarely share a point, and in the column picture two columns in space fill only a sheet (lesson 5's Plate 5.3; a seed for lesson 16). The two towns' steady split is a system of three equations with one answer, because <span class="vec">M</span><span class="vec">x</span> = <span class="vec">x</span> is one equation twice: (2, 1) in tens of thousands, the 66.7% of lesson 18 and its eigenvector (2, 1). Lesson 18's values are unchanged.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a system is about the letters, or the rows are the arrows of the recipe. Q2: a crushing machine gives the same count for every <span class="vec">b</span>. Q3: some <span class="vec">b</span> is unreachable even when det is not 0. Q4: different equations always cross. Q5: det 0 always means endlessly many. Q6: doubling an answer gives another answer.</li>
+      <li><strong>Challenges.</strong> Seed 11.1 is hard because it reverses the plate: the learner must find the one right side that a crushing machine reaches, from its columns or its rows, rather than test a given one. Branch 11.2 is hard because the machine is withheld: the learner must see that the difference of two answers goes to the origin, so that the line through them is all answers, which is also why a system never has exactly two.</li>
+      <li><strong>Plate purposes.</strong> Plate 11.1: the column picture, with the reach of the columns and the recipes that land on <span class="vec">b</span>, one, none or two of endlessly many. Plate 11.2: the row picture, two lines of inputs that cross, run parallel or coincide. Plate 11.3: a third equation, whose line rarely passes where the first two cross, and the two towns, where it always does.</li>
+      <li><strong>Choices recorded.</strong> Columns are slate, as in lessons 10 and 12; <span class="vec">b</span> and the answer are crimson; the reach of the machine is grey-blue; a second recipe is dashed green. In the row picture the first equation is green and the second grey-blue, as row 1 and row 2 were in lesson 8's Plate 8.4. The towns are counted in tens of thousands of people, so that their split is (2, 1).</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 11.1 to 11.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, add, scale, len, matrix, apply, column, row, dot, det, solve);
+   drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, clamp = P.clamp;
+/* pairs and equations never break across lines in a readout */
+function pair(x, y){ return P.pair(x, y).replace(', ', ',\u00a0'); }
+function many(xs){ return 'endlessly many: ' + xs.slice(0, 2).map(function(x){ return pair(x[0], x[1]); }).join(', ') + ', ...'; }
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-9, MINUS = '−';
+function nums(s){ return s.split(',').map(Number); }
+function same(A, B){ for (var k = 0; k < A.length; k++) if (Math.abs(A[k] - B[k]) > 1e-6) return false; return true; }
+function setMat(id, A){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k]); }); }
+function press(btns, attr, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b.getAttribute(attr)))); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+function tipLabel(p, s, q, col){
+  var L = len(q); if (L < 0.2){ label(p, s, q, col, 12, -12); return; }
+  var r = 0.55 / L; label(p, s, [q[0] * (1 + r), q[1] * (1 + r)], col);
+}
+/* the moved grid: every grid line carried by the matrix A */
+function moved(p, A, n, alpha){
+  var c = p.ctx, k;
+  c.save(); c.strokeStyle = C.av; c.globalAlpha = alpha; c.lineWidth = 1.1;
+  for (k = -n; k <= n; k++){
+    var a = apply(A, [k, -n]), b = apply(A, [k, n]), d = apply(A, [-n, k]), e = apply(A, [n, k]);
+    c.beginPath(); c.moveTo(p.X(a[0]), p.Y(a[1])); c.lineTo(p.X(b[0]), p.Y(b[1]));
+    c.moveTo(p.X(d[0]), p.Y(d[1])); c.lineTo(p.X(e[0]), p.Y(e[1])); c.stroke();
+  }
+  c.restore();
+}
+/* a recipe: x[0] copies of the first column, then x[1] copies of the second, as dashed steps */
+function recipe(p, A, x, col){
+  var a = scale(x[0], column(A, 1)), e = add(a, scale(x[1], column(A, 2)));
+  p.line(0, 0, a[0], a[1], col, { dash: [6, 4], w: 2.2 });
+  p.line(a[0], a[1], e[0], e[1], col, { dash: [6, 4], w: 2.2 });
+  p.dot(a[0], a[1], 3.5, col);
+}
+/* a row r and right side s, written as an equation in x and y */
+function term(k, name, first){
+  if (Math.abs(k) < EPS) return '';
+  var sgn = k < 0 ? MINUS : '+', m = Math.abs(k), num = Math.abs(m - 1) < EPS ? '' : fmt(m);
+  return first ? (k < 0 ? MINUS : '') + num + name : ' ' + sgn + ' ' + num + name;
+}
+function eqText(r, s){
+  var t = term(r[0], 'x', true); t += term(r[1], 'y', t === '');
+  return ((t || '0') + ' = ' + fmt(s)).replace(/ /g, '\u00a0');
+}
+/* the line of inputs x with r . x = s, drawn across the plane */
+function rowLine(p, r, s, col, w){
+  var L2 = dot(r, r); if (L2 < EPS) return;
+  var o = scale(s / L2, r);
+  p.fullLine(-r[1], r[0], col, { ox: o[0], oy: o[1], w: w || 2.5 });
+}
+function answers(sol){
+  if (sol.count === 1) return [sol.x];
+  if (sol.count === 0) return [];
+  var st = sol.step || [1, 0];
+  return [sol.x, add(sol.x, st), add(sol.x, scale(2, st))];
+}
+
+/* ========== Plate 11.1: drag b, column picture ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -4, x1: 8, y0: -3, y1: 9 });
+  var A = matrix(vec(2, 1), vec(1, 2)), b = vec(4, 5), predicted = false;
+  var st = $('heroStatus'), mb = all('#plate-11-1 [data-a]');
+  var NAMES = [['S', matrix(vec(2, 1), vec(1, 2))], ['the machine with columns v and w', matrix(vec(3, 4), vec(-1, 1))],
+    ['L', matrix(vec(2, 1), vec(4, 2))], ['P', matrix(vec(1, 0), vec(0, 0))]];
+  function open(){ return predicted || Math.abs(det(A)) > EPS; }
+  function snap(x){ return clamp(Math.round(x * 2) / 2, -3.5, 7.5); }
+  function draw(){
+    var sol = solve(A, b), flat = Math.abs(det(A)) < EPS;
+    p.fit(); p.grid({ every: 2 });
+    if (!flat) moved(p, A, 16, 0.22);
+    else if (open()){ var u = len(column(A, 1)) > EPS ? column(A, 1) : column(A, 2); p.fullLine(u[0], u[1], C.av, { w: 4, alpha: 0.45 }); }
+    var c1 = column(A, 1), c2 = column(A, 2);
+    p.arrow(0, 0, c1[0], c1[1], C.res, { w: 3 }); p.arrow(0, 0, c2[0], c2[1], C.res, { w: 3 });
+    tipLabel(p, 'i', c1, C.res); if (len(c2) > EPS) tipLabel(p, 'j', c2, C.res);
+    if (open()){
+      var xs = answers(sol);
+      if (xs.length) recipe(p, A, xs[0], C.res);
+      if (xs.length > 1) recipe(p, A, xs[1], C.eig);
+    }
+    p.dot(b[0], b[1], 7, C.v, { ring: true });
+    label(p, 'b', b, C.v, 14, -12);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var sol = solve(A, b), d = det(A), name = NAMES.filter(function(n){ return same(n[1], A); })[0];
+    setMat('heroM', A); $('heroDet').textContent = fmt(d); $('heroB').textContent = pair(b[0], b[1]);
+    press(mb, 'data-a', function(v){ return same(nums(v), A); });
+    var who = name ? name[0] : 'this machine';
+    st.className = 'status';
+    if (!open()){
+      $('heroX').textContent = 'answer the prediction first';
+      st.textContent = 'The columns of ' + who + ' lie on one line. Answer the prediction above, then drag b.';
+      return;
+    }
+    var xs = answers(sol);
+    if (sol.count === 1){
+      $('heroX').textContent = 'exactly one: ' + pair(xs[0][0], xs[0][1]);
+      st.textContent = 'The columns reach the whole plane: ' + fmt(xs[0][0]) + ' of the first column and ' + fmt(xs[0][1]) + ' of the second land on b.';
+    } else if (sol.count === 0){
+      $('heroX').textContent = 'none';
+      st.className = 'status off';
+      st.textContent = 'b is off the grey-blue line that ' + who + ' reaches, so no recipe of the columns lands on it.';
+    } else {
+      $('heroX').textContent = many(xs);
+      st.textContent = len(column(A, 2)) < EPS ? 'b is on the line that ' + who + ' reaches. The second column is (0, 0), so any amount of it can be added: endlessly many recipes.'
+        : 'b is on the line that ' + who + ' reaches. Two of the recipes are drawn; trading between the columns gives endlessly many more.';
+    }
+  }
+  mb.forEach(function(bt){ bt.addEventListener('click', function(){ var q = nums(bt.getAttribute('data-a')); A = [q[0], q[1], q[2], q[3]]; update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: b[0], y: b[1] }]; }, function(id, x, y){ b = vec(snap(x), snap(y)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var dd = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!dd) return; e.preventDefault(); b = vec(snap(b[0] + dd[0]), snap(b[1] + dd[1])); update();
+  });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 11.2: drag b, row picture ========== */
+(function(){
+  var cv = $('rowCv'), p = new P.Plane(cv, { x0: -4, x1: 8, y0: -4, y1: 8 });
+  var A = matrix(vec(2, 1), vec(1, 2)), b = vec(4, 5), st = $('rowStatus'), sb = all('#plate-11-2 [data-s]');
+  var s1 = $('rowB1'), s2 = $('rowB2');
+  function draw(){
+    var r1 = row(A, 1), r2 = row(A, 2), sol = solve(A, b);
+    p.fit(); p.grid({ every: 2 });
+    p.arrow(0, 0, r1[0], r1[1], C.eig, { w: 2, alpha: 0.55 }); p.arrow(0, 0, r2[0], r2[1], C.av, { w: 2, alpha: 0.55 });
+    rowLine(p, r1, b[0], C.eig, sol.count === Infinity ? 6 : 2.5);
+    rowLine(p, r2, b[1], C.av, 2.5);
+    if (sol.count === 1){ p.dot(sol.x[0], sol.x[1], 7, C.v, { ring: true }); label(p, 'x', sol.x, C.v, 14, -12); }
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var sol = solve(A, b);
+    $('rowE1').textContent = eqText(row(A, 1), b[0]); $('rowE2').textContent = eqText(row(A, 2), b[1]);
+    s1.value = b[0]; s2.value = b[1]; $('rowB1Out').textContent = fmt(b[0]); $('rowB2Out').textContent = fmt(b[1]);
+    press(sb, 'data-s', function(v){ var q = nums(v); return same(q.slice(0, 4), A) && same(q.slice(4), b); });
+    st.className = 'status' + (sol.count === 0 ? ' off' : '');
+    if (sol.count === 1){
+      $('rowX').textContent = 'exactly one: ' + pair(sol.x[0], sol.x[1]);
+      st.textContent = 'The two lines cross at one point, the one input that scores on both rows.';
+    } else if (sol.count === 0){
+      $('rowX').textContent = 'none';
+      st.textContent = 'The rows lie on one line, so the lines of inputs are parallel, and these two never meet.';
+    } else {
+      var xs = answers(sol);
+      $('rowX').textContent = many(xs);
+      st.textContent = 'The two equations are one equation twice: the lines are the same line, and every input on it is an answer.';
+    }
+  }
+  sb.forEach(function(bt){ bt.addEventListener('click', function(){ var q = nums(bt.getAttribute('data-s')); A = q.slice(0, 4); b = q.slice(4); update(); }); });
+  s1.addEventListener('input', function(){ b = vec(+s1.value, b[1]); update(); });
+  s2.addEventListener('input', function(){ b = vec(b[0], +s2.value); update(); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 11.3: three equations, two unknowns ========== */
+(function(){
+  var cv = $('triCv'), p = new P.Plane(cv, { x0: -3, x1: 9, y0: -3, y1: 9 });
+  var R = [vec(1, 1), vec(1, -1), vec(1, 2)], s = [4, 0, 4], towns = false;
+  var st = $('triStatus'), tb = all('#plate-11-3 [data-t]'), sl = $('triT');
+  /* the answers of all three equations: from the first two, or from the first and third when the first two are one line */
+  function common(){
+    var sol = solve(matrix(vec(R[0][0], R[1][0]), vec(R[0][1], R[1][1])), [s[0], s[1]]);
+    if (sol.count === 0) return { pts: [], why: 'two' };
+    if (sol.count === 1) return Math.abs(dot(R[2], sol.x) - s[2]) < 1e-6 ? { pts: [sol.x], meet: sol.x } : { pts: [], meet: sol.x, why: 'three' };
+    var s13 = solve(matrix(vec(R[0][0], R[2][0]), vec(R[0][1], R[2][1])), [s[0], s[2]]);
+    return s13.count === 1 ? { pts: [s13.x], one: true } : { pts: [], why: 'three' };
+  }
+  function draw(){
+    var c = common();
+    p.fit(); p.grid({ every: 2 });
+    rowLine(p, R[0], s[0], C.eig, towns ? 6 : 2.5);
+    rowLine(p, R[1], s[1], C.av, 2.5);
+    rowLine(p, R[2], s[2], C.res, 2.5);
+    if (c.meet && !c.pts.length) p.dot(c.meet[0], c.meet[1], 5, C.ink);
+    if (c.pts.length){ p.dot(c.pts[0][0], c.pts[0][1], 7, C.v, { ring: true }); label(p, 'x', c.pts[0], C.v, 14, -12); }
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var c = common();
+    $('triE1').textContent = eqText(R[0], s[0]); $('triE2').textContent = eqText(R[1], s[1]); $('triE3').textContent = eqText(R[2], s[2]);
+    $('triTOut').textContent = fmt(s[2]); sl.value = s[2];
+    $('triTName').textContent = towns ? 'Total people, in tens of thousands' : 'Right side of equation 3';
+    press(tb, 'data-t', function(v){ return (+nums(v)[0] < 0) === towns; });
+    st.className = 'status' + (c.pts.length ? '' : ' off');
+    if (c.pts.length){
+      var x = c.pts[0];
+      $('triX').textContent = 'exactly one: ' + pair(x[0], x[1]);
+      st.textContent = towns ? 'Equations 1 and 2 are one line, y\u00a0=\u00a0x\u00a0÷\u00a02, and the total crosses it once: ' + fmt(x[0] * 10, 1) + ' thousand people in Town A and ' + fmt(x[1] * 10, 1) + ' thousand in Town B.'
+        : 'All three lines pass through ' + pair(x[0], x[1]) + ': the third equation agrees with the first two.';
+    } else {
+      $('triX').textContent = 'none';
+      st.textContent = c.meet ? 'Equations 1 and 2 meet at ' + pair(c.meet[0], c.meet[1]) + ', and the slate line misses it: equation 3 there gives ' + fmt(dot(R[2], c.meet)) + ', not ' + fmt(s[2]) + '.'
+        : 'The lines do not share a point.';
+    }
+  }
+  tb.forEach(function(bt){ bt.addEventListener('click', function(){
+    var q = nums(bt.getAttribute('data-t'));
+    R = [vec(q[0], q[1]), vec(q[3], q[4]), vec(q[6], q[7])]; s = [q[2], q[5], q[8]]; towns = q[0] < 0; update();
+  }); });
+  sl.addEventListener('input', function(){ s[2] = +sl.value; update(); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>
