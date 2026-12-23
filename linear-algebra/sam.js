@@ -233,3 +233,30 @@ function matrixPower(A, n){
   for (var k = 0; k < n; k++) out = compose(A, out);
   return out;
 }
+
+// fruit, PageRank: googleMatrix. The Google matrix of a directed graph G with damping factor d, as an
+// array of rows in the order of G.vertices, column = from, so that each column adds up to 1. Column j:
+// with chance d the surfer follows one of vertex j's arrows, each as likely as the others, and with
+// chance 1 - d it jumps to any of the n vertices, so every entry gets (1 - d) / n. A vertex with no
+// arrows out, a dead end, jumps to any vertex: its column is 1 / n everywhere. It calls adjacency and
+// outDegree from the Graphs library, which the fruit loads too.
+// For the little web W, googleMatrix(W, 0.85)[2] is [0.455, 0.88, 0.03, 0.455, 0.03]: C's row.
+function googleMatrix(G, d){
+  var n = G.vertices.length, L = adjacency(G), out = [];
+  var k = G.vertices.map(function(v){ return outDegree(G, v); });
+  for (var i = 0; i < n; i++){
+    out.push([]);
+    for (var j = 0; j < n; j++) out[i].push(k[j] ? d * L[i][j] / k[j] + (1 - d) / n : 1 / n);
+  }
+  return out;
+}
+
+// fruit, PageRank: pageRank. The PageRank of every vertex of G: start from equal shares and take
+// steps steps of the chain whose transition matrix is googleMatrix(G, d), with chainRun from the
+// Probability library. This is power iteration: the split heads for the eigenvector of the Google
+// matrix with eigenvalue 1, scaled so that its entries add up to 1.
+// For the little web, pageRank(W, 0.85, 100) is about [0.327, 0.169, 0.350, 0.087, 0.067].
+function pageRank(G, d, steps){
+  var n = G.vertices.length, start = G.vertices.map(function(){ return 1 / n; });
+  return chainRun(googleMatrix(G, d), start, steps);
+}

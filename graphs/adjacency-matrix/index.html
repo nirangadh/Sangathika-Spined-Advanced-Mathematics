@@ -237,7 +237,7 @@
     <h3>The matrix as a machine: the spread</h3>
     <div class="prose">
       <p>A matrix is a machine, so feed it a list: one number for each page. By <a href="../../linear-algebra/matrix-vector-multiplication/">Linear Algebra lesson 8</a>, entry i of the output is row i of the matrix times the list. Row C of <span class="m">L</span> has its 1s under A, B and D, so entry C adds up the numbers of A, B and D: the pages that link to C. Read down the columns instead, and each page sends its number along every arrow out of it. Both readings say the same thing: every page passes its number along its arrows, and every page collects what arrives. The house word for this step is a <a href="../#term-spread">spread</a>.</p>
-      <p>Spread a list of 1s, and each page collects one 1 for every arrow in: <span class="m">L</span> times (1, 1, 1, 1, 1) is (1, 1, 3, 1, 1), the in-degrees. Give the pages scores instead, and a spread hands each page the scores of the pages that link to it. The PageRank fruit of the Linear Algebra leaf, still to be written, ranks pages by spreading scores like this.</p>
+      <p>Spread a list of 1s, and each page collects one 1 for every arrow in: <span class="m">L</span> times (1, 1, 1, 1, 1) is (1, 1, 3, 1, 1), the in-degrees. Give the pages scores instead, and a spread hands each page the scores of the pages that link to it. <a href="../../linear-algebra/applications/pagerank/">The PageRank fruit of the Linear Algebra leaf</a> ranks pages by spreading scores like this.</p>
     </div>
   </div>
   <details class="predict">
@@ -332,7 +332,7 @@ adjacency(H)[2]              // [0, 1, 0, 1, 0]: C's neighbours, B and D</code><
     <p>The loops. Row A, column A records an arrow from Town A to Town A: the people who stay. A simple graph has no loops and a diagonal of 0s; the two towns have a loop at each town, so their diagonal is full.</p>
   </details>
   <div class="prose">
-    <p>Each column of <span class="m">M</span> adds up to 1, because every person goes somewhere. So a spread with <span class="m">M</span> moves people and never makes or loses any: <span class="m">M</span> times (3,000, 27,000) is (8,100, 21,900), still 30,000, as in Plate 2.3 of <a href="../directed-graphs/#plate-2-3">lesson 2, directed graphs</a>. The little web's columns add up to its out-degrees instead, so a page with two arrows out passes its score along both, whole. A fair ranking would split each page's score among its arrows, so that each column adds up to 1, as <span class="m">M</span>'s do. The PageRank fruit of the Linear Algebra leaf, still to be written, makes that split.</p>
+    <p>Each column of <span class="m">M</span> adds up to 1, because every person goes somewhere. So a spread with <span class="m">M</span> moves people and never makes or loses any: <span class="m">M</span> times (3,000, 27,000) is (8,100, 21,900), still 30,000, as in Plate 2.3 of <a href="../directed-graphs/#plate-2-3">lesson 2, directed graphs</a>. The little web's columns add up to its out-degrees instead, so a page with two arrows out passes its score along both, whole. A fair ranking would split each page's score among its arrows, so that each column adds up to 1, as <span class="m">M</span>'s do. <a href="../../linear-algebra/applications/pagerank/#l1">The PageRank fruit of the Linear Algebra leaf</a> makes that split.</p>
     <p>The Canopy challenge of <a href="../../linear-algebra/linear-transformations/#challenge-7-3">Linear Algebra lesson 7</a> already met an adjacency matrix: <span class="mat"><span>0</span><span>1</span><span>1</span><span>1</span></span> counted the trips of a traveller on the road between the towns and on Town B's ring road. The ring road leaves Town B and comes back to it: a loop, and the 1 in row B, column B.</p>
   </div>
   <div class="incheck" data-group data-labels="Correct.|Not this one.">
@@ -446,7 +446,7 @@ adjacency(H)[2]              // [0, 1, 0, 1, 0]: C's neighbours, B and D</code><
 
 <section class="next" id="next" aria-label="Next lesson">
   <p class="eyebrow">Next · <b>lesson 5, counting walks</b></p>
-  <p>This lesson wrote a graph as a table of 1s and 0s, read arrows into columns, and used the table as a machine that spreads scores along the arrows. Lesson 5 of this leaf, counting walks: powers of the adjacency matrix, asks what the table times itself counts. The PageRank fruit of the Linear Algebra leaf, still to be written, takes the spread further: it splits each page's score among its arrows and finds a way out of the trap.</p>
+  <p>This lesson wrote a graph as a table of 1s and 0s, read arrows into columns, and used the table as a machine that spreads scores along the arrows. Lesson 5 of this leaf, counting walks: powers of the adjacency matrix, asks what the table times itself counts. <a href="../../linear-algebra/applications/pagerank/">The PageRank fruit of the Linear Algebra leaf</a> takes the spread further: it splits each page's score among its arrows and finds a way out of the trap.</p>
   <p class="exit">The entry in row A, column D of <span class="m">L</span>² is 1. Which walk does it count?</p>
   <p>Lesson 5, powers of the adjacency matrix, is the next to be written.</p>
 </section>

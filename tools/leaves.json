@@ -924,8 +924,63 @@
     },
     {
      "title": "PageRank",
-     "brief": "A search ranking is the eigenvector of a web graph.",
-     "needs": "lesson 19; Graphs lessons 1 to 4; Probability lessons 1 to 5"
+     "standard_term": "PageRank",
+     "slug": "pagerank",
+     "status": "built",
+     "brief": "<b>PageRank</b> ranks web pages by the share of time a random surfer, who sometimes jumps, spends on each.",
+     "needs": "lesson 19; Graphs lessons 1 to 4; Probability lessons 1 to 5",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Surf the little web"
+      },
+      {
+       "k": 2,
+       "name": "Pass the votes until they settle"
+      },
+      {
+       "k": 3,
+       "name": "A link farm"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "PageRank: the eigenvector behind search ranking",
+     "description": "PageRank ranks web pages by the share of time a random surfer, who sometimes jumps, spends on each. Surf a little web and predict the top page.",
+     "idea": "PageRank ranks web pages by the share of time a random surfer, who sometimes jumps, spends on each.",
+     "prerequisites": [
+      8,
+      9,
+      18,
+      19
+     ],
+     "cross_prerequisites": {
+      "graphs": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "probability": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "teaches": [
+      "PageRank",
+      "random surfer",
+      "damping factor",
+      "Google matrix",
+      "power iteration"
+     ],
+     "card": "#surfSvg",
+     "published": "2026-12-24"
     },
     {
      "title": "PCA",
@@ -1082,6 +1137,36 @@
      "page": 12,
      "fruit": "hill-cipher",
      "def": "Finding a cipher's key from message letters whose secret letters are known. A matrix key keeps sums, so a few known pairs give the whole key away. Taught in the Hill cipher fruit, which hangs from lesson 12."
+    },
+    {
+     "term": "PageRank",
+     "page": 19,
+     "fruit": "pagerank",
+     "def": "A ranking of web pages: the share of time a random surfer, who follows a link with chance d and otherwise jumps to any page, spends on each page in the long run. It is the eigenvector with eigenvalue 1 of the Google matrix, with entries adding up to 1. Taught in the PageRank fruit, which hangs from lesson 19."
+    },
+    {
+     "term": "random surfer",
+     "page": 19,
+     "fruit": "pagerank",
+     "def": "A reader who clicks one of the links of the page they are on, chosen at random, again and again: a Markov chain on the pages of a web. Taught in the PageRank fruit, which hangs from lesson 19."
+    },
+    {
+     "term": "damping factor",
+     "page": 19,
+     "fruit": "pagerank",
+     "def": "The chance d that the random surfer follows a link; with chance 1 − d it jumps to a page chosen at random. Brin and Page usually set it to 0.85. Taught in the PageRank fruit, which hangs from lesson 19."
+    },
+    {
+     "term": "Google matrix",
+     "page": 19,
+     "fruit": "pagerank",
+     "def": "The transition matrix of the damped random surfer, G = dS + ((1 − d) ÷ n)J, where S splits each page's vote among its links and J is the matrix of 1s. Each column adds up to 1. Taught in the PageRank fruit, which hangs from lesson 19."
+    },
+    {
+     "term": "power iteration",
+     "page": 19,
+     "fruit": "pagerank",
+     "def": "Finding the eigenvector of the largest eigenvalue by multiplying a starting vector by the matrix again and again. Taught in the PageRank fruit, which hangs from lesson 19."
     },
     {
      "term": "elimination",

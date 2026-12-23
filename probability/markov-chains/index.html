@@ -245,7 +245,7 @@ isDistribution(chainRun(M, [1, 0], 50)) // true: every split adds up to 1</code>
     <div class="deeper-body">
   <div class="prose">
     <p><strong>Weather.</strong> The simplest weather model has two states, a dry day and a wet day, and a table of chances for tomorrow given today. It ignores last week, and it is still a fair first guess: a wet day is more often followed by a wet day than a dry one is. A better model adds states, such as a wet day after a dry one, so that the chain remembers a little by carrying it in its state.</p>
-    <p><strong>A web surfer.</strong> Take the web pages as states. A surfer on a page clicks one of its links at random, so the chance of each next page depends only on the page the surfer is on. That is a Markov chain on the web's graph, the little web of <a href="../../graphs/directed-graphs/">Graphs lesson 2, directed graphs</a>, on a vast scale. The share of time the surfer spends on each page in the long run is a way to rank the pages. The PageRank fruit of the Linear Algebra leaf, still to be written, builds the ranking this way.</p>
+    <p><strong>A web surfer.</strong> Take the web pages as states. A surfer on a page clicks one of its links at random, so the chance of each next page depends only on the page the surfer is on. That is a Markov chain on the web's graph, the little web of <a href="../../graphs/directed-graphs/">Graphs lesson 2, directed graphs</a>, on a vast scale. The share of time the surfer spends on each page in the long run is a way to rank the pages. <a href="../../linear-algebra/applications/pagerank/">The PageRank fruit of the Linear Algebra leaf</a> builds the ranking this way.</p>
     <p><strong>The letters of a poem.</strong> Markov first tested his chains on text. In a talk to the Imperial Academy of Sciences in St Petersburg on 23 January 1913, he reported a count, made by hand, of the first 20,000 letters of Pushkin's verse novel Eugene Onegin, with spaces and punctuation removed. Each letter is a state: a vowel or a consonant. He found 8,638 vowels, so a letter is a vowel with chance about 0.43. But only 1,104 of the pairs of neighbouring letters were two vowels.</p>
   </div>
   <details class="predict">
@@ -332,7 +332,7 @@ isDistribution(chainRun(M, [1, 0], 50)) // true: every split adds up to 1</code>
   </div>
   <div class="prose">
     <p>Now let the chain stay put with chance 1/2 and move forward with chance 1/2. From mark 0 the split goes (1, 0, 0), (0.5, 0.5, 0), (0.25, 0.5, 0.25), (0.25, 0.375, 0.375), and onwards to a third at each mark. A little chance of staying breaks the rhythm, and the start is forgotten. Each column of the new matrix still adds up to 1, and (1/3, 1/3, 1/3) is still the split it leaves unchanged; what changed is that the chain no longer goes round in step.</p>
-    <p>Chains can fail to settle in a second way. In <a href="../../graphs/connected-graphs/">Graphs lesson 3, connected graphs</a>, the little web has a trap: the pages A, B and C link to one another and never out. A surfer who falls in stays there, so where the surfer ends depends on where it started. Lesson 17 of this leaf, settling down, says which chains settle and to what; the PageRank fruit needs a chain with no trap and no rhythm, and it makes one.</p>
+    <p>Chains can fail to settle in a second way. In <a href="../../graphs/connected-graphs/">Graphs lesson 3, connected graphs</a>, the little web has a trap: the pages A, B and C link to one another and never out. A surfer who falls in stays there, so D and E, outside the trap, end with nothing, whatever the start. Lesson 17 of this leaf, settling down, says which chains settle and to what; <a href="../../linear-algebra/applications/pagerank/">the PageRank fruit</a> needs a chain with no trap and no rhythm, and it makes one.</p>
   </div>
   <div class="incheck" data-group data-labels="Correct.|Not this one.">
     <p class="eyebrow">Check · <b>this layer</b></p>
@@ -386,9 +386,10 @@ isDistribution(chainRun(M, [1, 0], 50)) // true: every split adds up to 1</code>
 
 <section class="next" id="next" aria-label="What comes next">
   <p class="eyebrow">Next · <b>the PageRank fruit, and lesson 6</b></p>
-  <p>This lesson followed one person from year to year and found a Markov chain: chances that depend only on the present state, a transition matrix whose columns add up to 1, the split after n steps as M<sup>n</sup> times the split now, and a long run that forgets the start, though not for every chain. The PageRank fruit of the Linear Algebra leaf runs the same kind of chain on the pages of the web, with a surfer in place of a person, and ranks each page by its long-run share. The next lesson of this leaf, lesson 6, either or both: the addition rule, turns back to single events.</p>
+  <p>This lesson followed one person from year to year and found a Markov chain: chances that depend only on the present state, a transition matrix whose columns add up to 1, the split after n steps as M<sup>n</sup> times the split now, and a long run that forgets the start, though not for every chain. <a href="../../linear-algebra/applications/pagerank/">The PageRank fruit of the Linear Algebra leaf</a> runs the same kind of chain on the pages of the web, with a surfer in place of a person, and ranks each page by its long-run share. The next lesson of this leaf, lesson 6, either or both: the addition rule, turns back to single events.</p>
   <p class="exit">A surfer follows a random link on every page. Which page does it visit most in the long run?</p>
-  <p class="small">The PageRank fruit and lesson 6 are still to be written.</p>
+  <p class="small">Lesson 6 is still to be written.</p>
+  <p>Go on to <a href="../../linear-algebra/applications/pagerank/">the PageRank fruit</a>, where the surfer learns to jump.</p>
 </section>
 
 <section aria-label="For the teacher">
