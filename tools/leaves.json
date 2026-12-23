@@ -860,7 +860,7 @@
     {
      "title": "PageRank",
      "brief": "A search ranking is the eigenvector of a web graph.",
-     "needs": "lesson 19; Graphs and Probability leaves"
+     "needs": "lesson 19; Graphs lessons 1 to 4; Probability leaf"
     },
     {
      "title": "PCA",
@@ -1848,7 +1848,7 @@
    "slug": "graphs",
    "name": "Graphs",
    "group": "Discrete trunk",
-   "status": "planned",
+   "status": "hatched",
    "target": 14,
    "brief": "A graph is dots joined by lines, and most questions ask which dots you can reach.",
    "sentence": "A graph is dots joined by lines, and almost every question about it is a question about which dots you can reach from which.",
@@ -1864,7 +1864,402 @@
    ],
    "why": "The adjacency matrix meets Linear Algebra lesson 7, and PageRank needs a graph before it needs an eigenvector.",
    "seo_name": "Graphs",
-   "card": "leaf"
+   "card": "leaf",
+   "teacher": "Four parts. Part I, who is joined to whom (lessons 1 to 4), builds a graph from vertices and edges, turns the edges into arrows, asks which vertices can reach which, and writes the graph as its adjacency matrix, where the leaf meets Linear algebra lessons 7 and 8. Part II, counting (lessons 5 to 7), counts walks with matrix powers, proves the handshake lemma and settles Euler's bridges by the odd degrees. Part III, getting around (lessons 8 to 10), finds spanning trees, breadth-first search and shortest routes with Dijkstra's algorithm. Part IV, shape (lessons 11 to 14), runs colouring, planar graphs, bipartite graphs and random walks, which lead on to Probability. The words of sets that the leaf needs, a set, a pair and an ordered pair, are taught where they are first used, so Logic and sets helps but is not required. Two objects recur: a house of five vertices and six edges, and a small web of five pages joined by one-way links.",
+   "pages": [
+    {
+     "number": 1,
+     "title": "Dots and lines",
+     "standard_term": "vertices and edges",
+     "slug": "vertices-and-edges",
+     "status": "planned",
+     "brief": "A graph is a set of <b>vertices and edges</b>, where each edge joins two vertices and nothing else matters.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Same graph?"
+      },
+      {
+       "k": 2,
+       "name": "Build a graph"
+      },
+      {
+       "k": 3,
+       "name": "Untangle"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "vertices, edges and neighbours, and an edge as a pair with no direction"
+    },
+    {
+     "number": 2,
+     "title": "One-way streets",
+     "standard_term": "directed graphs",
+     "slug": "directed-graphs",
+     "status": "planned",
+     "brief": "In a <b>directed graph</b> every edge is an arrow, with a start vertex and an end vertex.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Who links to whom"
+      },
+      {
+       "k": 2,
+       "name": "Lines into arrows"
+      },
+      {
+       "k": 3,
+       "name": "The two towns as arrows"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "in-degree and out-degree, and a small web of five pages"
+    },
+    {
+     "number": 3,
+     "title": "Getting there",
+     "standard_term": "connected graph",
+     "slug": "connected-graphs",
+     "status": "planned",
+     "brief": "A <b>connected graph</b> has a path along its edges between every pair of vertices.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Spread the news"
+      },
+      {
+       "k": 2,
+       "name": "Islands"
+      },
+      {
+       "k": 3,
+       "name": "One-way reach"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "which vertices reach which, and the trap a one-way web can hold"
+    },
+    {
+     "number": 4,
+     "title": "The graph as a table",
+     "standard_term": "adjacency matrix",
+     "slug": "adjacency-matrix",
+     "status": "planned",
+     "brief": "The <b>adjacency matrix</b> of a graph has a 1 where an edge joins two vertices, and 0 elsewhere.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Fill the table"
+      },
+      {
+       "k": 2,
+       "name": "Arrows into columns"
+      },
+      {
+       "k": 3,
+       "name": "Pass the scores"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the graph as a matrix that passes scores along its arrows"
+    },
+    {
+     "number": 5,
+     "title": "Counting walks",
+     "standard_term": "powers of the adjacency matrix",
+     "slug": "adjacency-matrix-powers",
+     "status": "planned",
+     "brief": "The <b>powers of the adjacency matrix</b> count the walks of each length between every pair of vertices.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Walks of two steps"
+      },
+      {
+       "k": 2,
+       "name": "Square the table"
+      },
+      {
+       "k": 3,
+       "name": "Walks round the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "walks of any length, counted by matrix powers"
+    },
+    {
+     "number": 6,
+     "title": "Shaking hands",
+     "standard_term": "handshake lemma",
+     "slug": "handshake-lemma",
+     "status": "planned",
+     "brief": "The <b>handshake lemma</b> says the degrees of a graph add up to twice the number of edges.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "The party"
+      },
+      {
+       "k": 2,
+       "name": "Degrees and edges"
+      },
+      {
+       "k": 3,
+       "name": "Which lists are graphs?"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "an even number of vertices with odd degree"
+    },
+    {
+     "number": 7,
+     "title": "Euler's bridges",
+     "standard_term": "Eulerian paths",
+     "slug": "eulerian-paths",
+     "status": "planned",
+     "brief": "An <b>Eulerian path</b> uses every edge exactly once, and the odd degrees decide whether one exists.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Seven bridges"
+      },
+      {
+       "k": 2,
+       "name": "Draw without lifting the pen"
+      },
+      {
+       "k": 3,
+       "name": "Add a bridge"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the odd-degree test for tracing every edge once"
+    },
+    {
+     "number": 8,
+     "title": "Trees",
+     "standard_term": "spanning trees",
+     "slug": "spanning-trees",
+     "status": "planned",
+     "brief": "A <b>spanning tree</b> reaches every vertex of a connected graph with no cycle, using n − 1 edges.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Fewest roads"
+      },
+      {
+       "k": 2,
+       "name": "Cut a cycle"
+      },
+      {
+       "k": 3,
+       "name": "Count the trees"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "n − 1 edges and no cycle"
+    },
+    {
+     "number": 9,
+     "title": "Searching in rings",
+     "standard_term": "breadth-first search",
+     "slug": "breadth-first-search",
+     "status": "planned",
+     "brief": "<b>Breadth-first search</b> visits vertices ring by ring, finding the fewest steps from one vertex to each other vertex.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Rings of distance"
+      },
+      {
+       "k": 2,
+       "name": "The queue"
+      },
+      {
+       "k": 3,
+       "name": "Knight's moves"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "distance in steps, found ring by ring"
+    },
+    {
+     "number": 10,
+     "title": "Shortest roads",
+     "standard_term": "Dijkstra's algorithm",
+     "slug": "dijkstras-algorithm",
+     "status": "planned",
+     "brief": "<b>Dijkstra's algorithm</b> finds shortest routes on roads with lengths by settling the nearest vertex first.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Fewest roads or shortest?"
+      },
+      {
+       "k": 2,
+       "name": "Settle the nearest"
+      },
+      {
+       "k": 3,
+       "name": "Add one to every road"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "shortest routes when edges have lengths"
+    },
+    {
+     "number": 11,
+     "title": "Colours apart",
+     "standard_term": "graph colouring",
+     "slug": "graph-colouring",
+     "status": "planned",
+     "brief": "<b>Graph colouring</b> gives joined vertices different colours, using as few colours as possible.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Exam timetable"
+      },
+      {
+       "k": 2,
+       "name": "Greedy colouring"
+      },
+      {
+       "k": 3,
+       "name": "Colour the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the fewest colours, and why an odd cycle needs three"
+    },
+    {
+     "number": 12,
+     "title": "No crossings",
+     "standard_term": "planar graphs",
+     "slug": "planar-graphs",
+     "status": "planned",
+     "brief": "A <b>planar graph</b> can be drawn with no crossing edges, and then V − E + F = 2.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Three houses, three utilities"
+      },
+      {
+       "k": 2,
+       "name": "Count the faces"
+      },
+      {
+       "k": 3,
+       "name": "Too many edges"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "Euler's formula, and how many edges a flat drawing allows"
+    },
+    {
+     "number": 13,
+     "title": "Two sides",
+     "standard_term": "bipartite graphs",
+     "slug": "bipartite-graphs",
+     "status": "planned",
+     "brief": "A <b>bipartite graph</b> splits its vertices into two sides, and every edge joins the two sides.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Two colours?"
+      },
+      {
+       "k": 2,
+       "name": "Odd cycles"
+      },
+      {
+       "k": 3,
+       "name": "Workers and jobs"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "two sides, with an odd cycle as the only obstacle"
+    },
+    {
+     "number": 14,
+     "title": "Wandering",
+     "standard_term": "random walks on graphs",
+     "slug": "random-walks-on-graphs",
+     "status": "planned",
+     "brief": "A <b>random walk</b> moves to a random neighbour each step; in the long run it favours high-degree vertices.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Wander the house"
+      },
+      {
+       "k": 2,
+       "name": "Long-run shares"
+      },
+      {
+       "k": 3,
+       "name": "The surfer's trap"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the long-run share of a walker, which a search ranking adjusts"
+    }
+   ]
   },
   {
    "slug": "probability",
