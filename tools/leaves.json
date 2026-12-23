@@ -860,7 +860,7 @@
     {
      "title": "PageRank",
      "brief": "A search ranking is the eigenvector of a web graph.",
-     "needs": "lesson 19; Graphs lessons 1 to 4; Probability leaf"
+     "needs": "lesson 19; Graphs lessons 1 to 4; Probability lessons 1 to 5"
     },
     {
      "title": "PCA",
@@ -2265,7 +2265,7 @@
    "slug": "probability",
    "name": "Probability",
    "group": "Chance and data",
-   "status": "planned",
+   "status": "hatched",
    "target": 18,
    "brief": "Probability is the share of the outcomes that count.",
    "sentence": "Probability is the share of the outcomes that count, and conditioning means changing which outcomes are in the room.",
@@ -2284,7 +2284,521 @@
    ],
    "why": "The two towns are a Markov chain, so this leaf and Linear Algebra lesson 19 describe one object from two sides.",
    "seo_name": "Probability",
-   "card": "leaf"
+   "card": "leaf",
+   "teacher": "Five parts. Part I, shares of outcomes (lessons 1 and 2), defines the probability of an event as a share of equally likely outcomes, and a distribution as chances that add up to 1, with spinners drawn on the dial. Part II, changing the room (lessons 3 to 5), conditions on what is known, adds the chance through every case, and runs the two towns of Linear algebra lesson 18 as a Markov chain, where the leaf meets Linear algebra. Part III, combining events (lessons 6 to 8), gives the addition rule, independent events and Bayes' theorem. Part IV, numbers from chance (lessons 9 to 13), brings random variables, expected value, variance and the binomial and geometric distributions. Part V, the long run (lessons 14 to 18), covers the law of large numbers, densities, the normal distribution, the split a Markov chain settles to, and entropy in bits. What the leaf needs from Counting and from Exponentials and logarithms is taught where it is first used, so those leaves help but are not required. Two objects recur: two spins of a dial with six marks, and a spinner whose three slices take a half, a third and a sixth of the rim.",
+   "pages": [
+    {
+     "number": 1,
+     "title": "The share that counts",
+     "standard_term": "probability of an event",
+     "slug": "probability-of-an-event",
+     "status": "planned",
+     "brief": "The <b>probability of an event</b> is the share of equally likely outcomes in which the event happens.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Two spins"
+      },
+      {
+       "k": 2,
+       "name": "Pick an event"
+      },
+      {
+       "k": 3,
+       "name": "Unequal slices"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "outcomes, events and probability as a share, with the 36 pairs of two spins"
+    },
+    {
+     "number": 2,
+     "title": "Adding up to one",
+     "standard_term": "probability distributions",
+     "slug": "probability-distributions",
+     "status": "planned",
+     "brief": "A <b>probability distribution</b> gives every outcome a probability, and the probabilities add up to 1.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Spin 600 times"
+      },
+      {
+       "k": 2,
+       "name": "Paint the spinner"
+      },
+      {
+       "k": 3,
+       "name": "One person or 30 000"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "a distribution as chances that add up to 1, and the two towns' split as one person's chances"
+    },
+    {
+     "number": 3,
+     "title": "Changing the room",
+     "standard_term": "conditional probability",
+     "slug": "conditional-probability",
+     "status": "planned",
+     "brief": "The <b>conditional probability</b> of A given B is the share of B's outcomes in which A also happens.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Who is left in the room"
+      },
+      {
+       "k": 2,
+       "name": "The two towns' table"
+      },
+      {
+       "k": 3,
+       "name": "A tree of two steps"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the chance given a condition, and the two towns' moves as conditional chances"
+    },
+    {
+     "number": 4,
+     "title": "Every road in",
+     "standard_term": "law of total probability",
+     "slug": "law-of-total-probability",
+     "status": "planned",
+     "brief": "The <b>law of total probability</b> adds each case's chance times the event's chance in that case.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Next year"
+      },
+      {
+       "k": 2,
+       "name": "Mix two spinners"
+      },
+      {
+       "k": 3,
+       "name": "Rows that gather the roads"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "next year's split as the chances in each case weighted by this year's, a matrix times a vector"
+    },
+    {
+     "number": 5,
+     "title": "Chance with no memory",
+     "standard_term": "Markov chains",
+     "slug": "markov-chains",
+     "status": "planned",
+     "brief": "A <b>Markov chain</b> moves between states at random, with chances that depend only on the present state.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Follow one person"
+      },
+      {
+       "k": 2,
+       "name": "Step the split"
+      },
+      {
+       "k": 3,
+       "name": "Round the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the two towns as a Markov chain, its matrix of chances and the split after n steps"
+    },
+    {
+     "number": 6,
+     "title": "Either or both",
+     "standard_term": "addition rule",
+     "slug": "addition-rule",
+     "status": "planned",
+     "brief": "The <b>addition rule</b> says the chance of A or B is P(A) plus P(B), minus the chance of both.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Overlap on the dial"
+      },
+      {
+       "k": 2,
+       "name": "Two rings of outcomes"
+      },
+      {
+       "k": 3,
+       "name": "Three events"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the chance of A or B when the two can happen together"
+    },
+    {
+     "number": 7,
+     "title": "No influence",
+     "standard_term": "independent events",
+     "slug": "independent-events",
+     "status": "planned",
+     "brief": "<b>Independent events</b> leave each other's chances unchanged: knowing that one happened tells you nothing about the other.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Five in a row"
+      },
+      {
+       "k": 2,
+       "name": "Test for independence"
+      },
+      {
+       "k": 3,
+       "name": "Pairs that agree"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "independence as chances that multiply"
+    },
+    {
+     "number": 8,
+     "title": "Turning it round",
+     "standard_term": "Bayes' theorem",
+     "slug": "bayes-theorem",
+     "status": "planned",
+     "brief": "<b>Bayes' theorem</b> finds the chance of a cause given the evidence from the chance of evidence given the cause.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "One in a thousand"
+      },
+      {
+       "k": 2,
+       "name": "Count the people"
+      },
+      {
+       "k": 3,
+       "name": "Test twice"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the chance of a cause turned round from the chance of the evidence"
+    },
+    {
+     "number": 9,
+     "title": "Numbers from chance",
+     "standard_term": "random variables",
+     "slug": "random-variables",
+     "status": "planned",
+     "brief": "A <b>random variable</b> gives a number to every outcome, and its distribution says how likely each number is.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "The gap between two spins"
+      },
+      {
+       "k": 2,
+       "name": "A number for each outcome"
+      },
+      {
+       "k": 3,
+       "name": "Events from numbers"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "a number for each outcome and the distribution of that number"
+    },
+    {
+     "number": 10,
+     "title": "The balance point",
+     "standard_term": "expected value",
+     "slug": "expected-value",
+     "status": "planned",
+     "brief": "The <b>expected value</b> of a random variable is the average of its values, weighted by their probabilities.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "The fair price"
+      },
+      {
+       "k": 2,
+       "name": "The balance beam"
+      },
+      {
+       "k": 3,
+       "name": "Means add"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the expected value, and the rule that the means of a sum add"
+    },
+    {
+     "number": 11,
+     "title": "How far from the middle",
+     "standard_term": "variance and standard deviation",
+     "slug": "variance-and-standard-deviation",
+     "status": "planned",
+     "brief": "The <b>variance and standard deviation</b> measure how far a random variable usually lands from its mean.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Two games, one mean"
+      },
+      {
+       "k": 2,
+       "name": "Squares from the mean"
+      },
+      {
+       "k": 3,
+       "name": "The spread of a sum"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the spread of a random variable, and how it grows for a sum"
+    },
+    {
+     "number": 12,
+     "title": "Successes in n tries",
+     "standard_term": "binomial distribution",
+     "slug": "binomial-distribution",
+     "status": "planned",
+     "brief": "The <b>binomial distribution</b> counts successes in n independent tries that each succeed with the same chance.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Sixes in ten spins"
+      },
+      {
+       "k": 2,
+       "name": "Paths through Pascal's triangle"
+      },
+      {
+       "k": 3,
+       "name": "Mean and spread of the count"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the count of successes in n tries, with its mean and spread"
+    },
+    {
+     "number": 13,
+     "title": "Waiting for the first",
+     "standard_term": "geometric distribution",
+     "slug": "geometric-distribution",
+     "status": "planned",
+     "brief": "The <b>geometric distribution</b> gives the chance that the first success comes on try number k.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Waiting for a six"
+      },
+      {
+       "k": 2,
+       "name": "No memory"
+      },
+      {
+       "k": 3,
+       "name": "Years before moving"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the wait for a first success, with its mean 1 ÷ p"
+    },
+    {
+     "number": 14,
+     "title": "The long run",
+     "standard_term": "law of large numbers",
+     "slug": "law-of-large-numbers",
+     "status": "planned",
+     "brief": "The <b>law of large numbers</b> says the average of many independent tries settles near the expected value.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "The share of sixes"
+      },
+      {
+       "k": 2,
+       "name": "Count against share"
+      },
+      {
+       "k": 3,
+       "name": "The square root rule"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "averages that settle near the mean, with a spread that shrinks like 1 ÷ √n"
+    },
+    {
+     "number": 15,
+     "title": "Chance as area",
+     "standard_term": "probability density function",
+     "slug": "probability-density-functions",
+     "status": "planned",
+     "brief": "A <b>probability density function</b> gives chance as area: the chance of an interval is the area above it.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "A free spin"
+      },
+      {
+       "k": 2,
+       "name": "Area under a density"
+      },
+      {
+       "k": 3,
+       "name": "Two free spins added"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "chance as area, for outcomes that can be any number in a range"
+    },
+    {
+     "number": 16,
+     "title": "The bell",
+     "standard_term": "normal distribution",
+     "slug": "normal-distribution",
+     "status": "planned",
+     "brief": "The <b>normal distribution</b> is the bell-shaped curve that sums of many small independent effects follow.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Sums of spins"
+      },
+      {
+       "k": 2,
+       "name": "Within 1, 2 and 3 standard deviations"
+      },
+      {
+       "k": 3,
+       "name": "A board of pins"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the bell curve, and the share of results within 1, 2 and 3 standard deviations"
+    },
+    {
+     "number": 17,
+     "title": "Settling down",
+     "standard_term": "stationary distribution",
+     "slug": "stationary-distributions",
+     "status": "planned",
+     "brief": "A <b>stationary distribution</b> is a split of chances that one step of a Markov chain leaves unchanged.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Three chains"
+      },
+      {
+       "k": 2,
+       "name": "Settle or cycle"
+      },
+      {
+       "k": 3,
+       "name": "The split as an eigenvector"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the split a Markov chain settles to, and the chains that never settle"
+    },
+    {
+     "number": 18,
+     "title": "Surprise in bits",
+     "standard_term": "information entropy",
+     "slug": "information-entropy",
+     "status": "planned",
+     "brief": "<b>Information entropy</b> is the average surprise of a distribution, counted in yes-or-no questions, or bits.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Questions on the dial"
+      },
+      {
+       "k": 2,
+       "name": "The surprise of each outcome"
+      },
+      {
+       "k": 3,
+       "name": "Most and least entropy"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the average surprise in bits, which Statistics and data compression use"
+    }
+   ],
+   "fruit": [
+    {
+     "title": "Spam filtering with Bayes",
+     "brief": "A spam filter turns the words of an email into the chance that it is spam.",
+     "needs": "lessons 4, 7 and 8"
+    }
+   ]
   },
   {
    "slug": "statistics",
