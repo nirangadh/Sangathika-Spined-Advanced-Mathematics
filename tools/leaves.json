@@ -2013,7 +2013,7 @@
      "title": "One-way streets",
      "standard_term": "directed graphs",
      "slug": "directed-graphs",
-     "status": "planned",
+     "status": "built",
      "brief": "In a <b>directed graph</b> every edge is an arrow, with a start vertex and an end vertex.",
      "demos": [
       {
@@ -2034,7 +2034,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "in-degree and out-degree, and a small web of five pages"
+     "forward": "in-degree and out-degree, and a small web of five pages",
+     "seo_title": "Directed graphs: in-degree and out-degree",
+     "description": "In a directed graph every edge is an arrow, with a start vertex and an end vertex. Tap a page, predict which is linked most, then see why.",
+     "idea": "In a directed graph every edge is an arrow, with a start vertex and an end vertex.",
+     "prerequisites": [
+      1
+     ],
+     "teaches": [
+      "directed graph",
+      "ordered pair",
+      "in-degree",
+      "out-degree"
+     ],
+     "card": "#webSvg",
+     "published": "2026-12-23"
     },
     {
      "number": 3,
@@ -2438,6 +2452,41 @@
      "term": "isomorphism",
      "page": 1,
      "def": "A renaming of the vertices of one graph that turns it into another, edge for edge. Two graphs with an isomorphism between them are isomorphic: they have the same shape."
+    },
+    {
+     "term": "directed graph",
+     "page": 2,
+     "def": "A set of vertices and a set of arrows, where each arrow is an ordered pair of vertices, from its tail to its head. Also called a digraph."
+    },
+    {
+     "term": "arrow",
+     "page": 2,
+     "def": "The house word for an edge with a direction. It starts at one vertex, its tail, and ends at another, its head, and is written as an ordered pair, such as (A, B)."
+    },
+    {
+     "term": "ordered pair",
+     "page": 2,
+     "def": "Two things in a fixed order, written in round brackets, such as (A, B). The order matters, so (A, B) is not (B, A) when A and B differ."
+    },
+    {
+     "term": "out-degree",
+     "page": 2,
+     "def": "The number of arrows that start at a vertex: the arrows whose tail it is."
+    },
+    {
+     "term": "in-degree",
+     "page": 2,
+     "def": "The number of arrows that end at a vertex: the arrows whose head it is."
+    },
+    {
+     "term": "loop",
+     "page": 2,
+     "def": "An arrow or an edge from a vertex back to itself. A loop adds 1 to the in-degree and 1 to the out-degree of its vertex."
+    },
+    {
+     "term": "weighted graph",
+     "page": 2,
+     "def": "A graph whose edges or arrows each carry a number, called a weight, such as a share of people or the length of a road."
     }
    ]
   },
