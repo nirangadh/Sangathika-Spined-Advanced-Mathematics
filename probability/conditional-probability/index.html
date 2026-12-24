@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="probability">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Conditional probability: A given B, visually | Sangathika</title>
+<meta name="description" content="The conditional probability of A given B is the share of B&#x27;s outcomes in which A also happens. Shrink the room of two spins, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/probability/conditional-probability/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Conditional probability: A given B, visually">
+<meta property="og:description" content="The conditional probability of A given B is the share of B&#x27;s outcomes in which A also happens. Shrink the room of two spins, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/probability/conditional-probability/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/probability-conditional-probability.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Changing the room: conditional probability lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Changing the room: conditional probability","description":"The conditional probability of A given B is the share of B's outcomes in which A also happens. Shrink the room of two spins, predict, then see why.","url":"https://www.sangathika.com/probability/conditional-probability/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"conditional probability","url":"https://www.sangathika.com/probability/#term-conditional-probability"},{"@type":"DefinedTerm","name":"multiplication rule","url":"https://www.sangathika.com/probability/#term-multiplication-rule"}],"isPartOf":{"@type":"Course","name":"Probability","url":"https://www.sangathika.com/probability/"},"position":3,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-24","dateModified":"2026-12-24","image":"https://www.sangathika.com/assets/cards/probability-conditional-probability.png","competencyRequired":[{"@type":"DefinedTerm","name":"probability of an event"},{"@type":"DefinedTerm","name":"probability distributions"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Probability","item":"https://www.sangathika.com/probability/"},{"@type":"ListItem","position":3,"name":"Changing the room: conditional probability","item":"https://www.sangathika.com/probability/conditional-probability/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 3.1 and 3.3 in SVG; Plate 3.2 is a table of counts inside the plate */
+.psvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+.psvg .leaf{cursor:pointer;outline:none}
+.psvg .leaf .ring{opacity:0}
+.psvg .leaf:focus-visible .ring{opacity:1}
+#roomSvg{max-width:320px;margin:0 auto}
+#treeSvg{max-width:520px;margin:0 auto}
+.lesson table.tw{border-collapse:collapse;min-width:0;font-variant-numeric:tabular-nums}
+.lesson table.tw th,.lesson table.tw td{padding:.45rem .5rem;text-align:right;border:1px solid var(--rule)}
+.lesson table.tw th[scope="row"]{text-align:left}
+.lesson table.tw td{font-family:var(--f-display);font-size:1.05rem}
+.lesson table.tw td.room{box-shadow:inset 0 0 0 3px var(--av)}
+.lesson table.tw td.both{background:var(--v);color:var(--paper);box-shadow:none}
+.lesson table.tw td.out{color:var(--mist)}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Probability</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Probability · lesson 3</p>
+    <h1>Changing the room: conditional probability</h1>
+    <p class="idea">The <strong>conditional probability</strong> of A given B is the share of B's outcomes in which A also happens.</p>
+    <p class="lede">How does a chance change when you already know something? Two spins of the six-mark dial make 36 equally likely pairs, drawn as the grid in the plate. Press Spin twice a few times, then predict: if you are told only the total, what is the chance of the first spin?</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Two spins of the six-mark dial total 8. What is the chance that the first spin was a 6?</p><div class="opts"><button class="opt" type="button" data-correct>1/5</button><button class="opt" type="button">1/6: a first spin of 6 always has chance 1/6</button><button class="opt" type="button">1/36</button><button class="opt" type="button">5/36</button></div><p class="fb" hidden aria-live="polite">1/5. Knowing that the total is 8 leaves five pairs in the room: (2, 6), (3, 5), (4, 4), (5, 3) and (6, 2). They were equally likely before, and they are still equally likely, so each holds a fifth of the room. One of them starts with 6. The 1/6 is the chance when nothing is known, 5/36 is the chance of a total of 8, and 1/36 is the chance of (6, 2) among all 36 pairs. The grid now dims every pair outside the room, and the room and the event can be changed.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../probability-of-an-event/">lesson 1, the share that counts: the probability of an event</a>, with its grid of 36 pairs (<a href="../probability-of-an-event/#plate-1-2">Plate 1.2</a>), and <a href="../probability-distributions/">lesson 2, adding up to one: probability distributions</a>. Layers 2 and 3 meet the two towns of <a href="../../linear-algebra/eigenvectors/">Linear Algebra lesson 18, eigenvectors</a>, and repeat the numbers they need from there.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-spin">spin</a> is one random try of a dial, a <a href="../#term-share">share</a> is a probability read as a part of a whole, and <a href="../#term-room">the room</a> is the set of outcomes still possible once something is known.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-3-1">
+    <p class="plate-title"><b>Plate 3.1</b> · Who is left in the room</p>
+    <svg class="psvg" id="roomSvg" viewBox="0 0 250 250" role="img" aria-labelledby="roomTitle" style="aspect-ratio:1/1"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="roomTitle">The 36 pairs of two spins as a 6 by 6 grid, rows for the first spin and columns for the second, each cell showing its total. Cells in the room are outlined in grey-blue, cells in the room where the event happens are crimson, and cells outside the room are dimmed.</title></svg>
+    <div class="row" role="group" aria-label="Spin">
+      <button class="btn" type="button" id="spin2">Spin twice</button>
+      <button class="tog" type="button" id="runFixed">360 pairs: fixed run</button>
+      <button class="tog" type="button" id="runNew">360 pairs: new run</button>
+      <button class="tog" type="button" id="runReset">Start again</button>
+    </div>
+    <div class="row" role="group" aria-label="The room: what is known">
+      <span class="small">Room:</span>
+      <button class="tog" type="button" data-room="all" aria-pressed="false">Everyone</button>
+      <button class="tog" type="button" data-room="t8" aria-pressed="false">Total 8</button>
+      <button class="tog" type="button" data-room="f6" aria-pressed="false">First spin 6</button>
+    </div>
+    <div class="row" role="group" aria-label="The event: what is asked">
+      <span class="small">Event:</span>
+      <button class="tog" type="button" data-ev="f6" aria-pressed="false">First spin 6</button>
+      <button class="tog" type="button" data-ev="t8" aria-pressed="false">Total 8</button>
+      <button class="tog" type="button" data-ev="t7" aria-pressed="false">Total 7</button>
+    </div>
+    <dl class="ro">
+      <dt>Room</dt><dd id="roRoom"></dd>
+      <dt>Given room</dt><dd id="roCond"></dd>
+      <dt>No room</dt><dd id="roPlain"></dd>
+      <dt>Spun</dt><dd id="roRuns"></dd>
+    </dl>
+    <p class="status" id="roomStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 3.1: press Spin twice to spin the dial two times; the pair is ringed on the grid. After the prediction, a room and an event can be chosen: the room is what is known, and the event is what is asked. Given room is the share of the room in which the event happens; No room is the event's share of all 36 pairs. The runs of 360 pairs keep only the pairs that land in the room. Keyboard: every control is a button.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../probability-of-an-event/" title="Lesson 1: The share that counts" aria-label="Lesson 1: The share that counts">01</a></li><li class="built"><a href="../probability-distributions/" title="Lesson 2: Adding up to one" aria-label="Lesson 2: Adding up to one">02</a></li><li class="built current"><a href="../conditional-probability/" title="Lesson 3: Changing the room" aria-label="Lesson 3: Changing the room" aria-current="page">03</a></li><li class="built"><a href="../law-of-total-probability/" title="Lesson 4: Every road in" aria-label="Lesson 4: Every road in">04</a></li><li class="built"><a href="../markov-chains/" title="Lesson 5: Chance with no memory" aria-label="Lesson 5: Chance with no memory">05</a></li><li><span title="Lesson 6: Either or both" aria-label="Lesson 6: Either or both">06</span></li><li><span title="Lesson 7: No influence" aria-label="Lesson 7: No influence">07</span></li><li><span title="Lesson 8: Turning it round" aria-label="Lesson 8: Turning it round">08</span></li><li><span title="Lesson 9: Numbers from chance" aria-label="Lesson 9: Numbers from chance">09</span></li><li><span title="Lesson 10: The balance point" aria-label="Lesson 10: The balance point">10</span></li><li><span title="Lesson 11: How far from the middle" aria-label="Lesson 11: How far from the middle">11</span></li><li><span title="Lesson 12: Successes in n tries" aria-label="Lesson 12: Successes in n tries">12</span></li><li><span title="Lesson 13: Waiting for the first" aria-label="Lesson 13: Waiting for the first">13</span></li><li><span title="Lesson 14: The long run" aria-label="Lesson 14: The long run">14</span></li><li><span title="Lesson 15: Chance as area" aria-label="Lesson 15: Chance as area">15</span></li><li><span title="Lesson 16: The bell" aria-label="Lesson 16: The bell">16</span></li><li><span title="Lesson 17: Settling down" aria-label="Lesson 17: Settling down">17</span></li><li><span title="Lesson 18: Surprise in bits" aria-label="Lesson 18: Surprise in bits">18</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 1 and 2</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Two spins of the six-mark dial. What is the chance that they total 8?</p><div class="opts"><button class="opt" type="button">1/11: there are eleven totals</button><button class="opt" type="button" data-correct>5/36</button><button class="opt" type="button">8/36</button></div><p class="fb" hidden aria-live="polite">Five of the 36 equally likely pairs total 8: (2, 6), (3, 5), (4, 4), (5, 3) and (6, 2). So the chance is 5/36. The eleven totals are not equally likely, as <a href="../probability-of-an-event/#plate-1-2">Plate 1.2 of lesson 1, the probability of an event</a>, shows by lighting their cells. This lesson keeps those five pairs and lets the other 31 go.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Of 30,000 people, 3,000 live in Town A and the rest in Town B. One person is picked at random. What is the chance that they live in Town B?</p><div class="opts"><button class="opt" type="button">1/2: there are two towns</button><button class="opt" type="button" data-correct>0.9</button><button class="opt" type="button">27,000</button></div><p class="fb" hidden aria-live="polite">27,000 of the 30,000 people live in Town B, and every person is as likely to be picked as every other, so the chance is 27,000/30,000 = 0.9. One person's chances are the shares of everyone: the distribution (0.1, 0.9), as <a href="../probability-distributions/#plate-2-3">Plate 2.3 of lesson 2, probability distributions</a>, drew it. Two towns do not make two equal chances, and 27,000 is a count of people, not a chance.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>A condition shrinks the room</a></li>
+    <li><a href="#l2"><span>2</span>The rule, and the two towns</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: who moved, and from where</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: a tree of two steps</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: a condition that changes nothing</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">A condition shrinks the room</h2>
+  </div>
+  <div class="prose">
+    <p>Before anything is known, the room holds all 36 pairs of Plate 3.1, each with chance 1/36. Then you learn that the total is 8. Every pair with another total leaves the room, and five pairs stay: (2, 6), (3, 5), (4, 4), (5, 3) and (6, 2). Nothing about them has changed, so they are still equally likely, and each now holds a fifth of the room. One of the five starts with 6, so the chance that the first spin was a 6, given that the total is 8, is 1/5.</p>
+    <p>That is a <a href="../#term-conditional-probability">conditional probability</a>: the chance of an event A once another event B is known to have happened. It is written P(A | B) and read "the probability of A given B"; the bar means given. B is the condition. It decides who is left in <a href="../#term-room">the room</a>, and P(A | B) is the share of the room in which A also happens. The outcomes in which A and B both happen are called "A and B".</p>
+  </div>
+  <div class="eq" aria-label="P of A given B equals the number of outcomes in A and B, divided by the number of outcomes in B, when all outcomes are equally likely.">
+    <span style="white-space:nowrap">P(A | B) =</span> <span style="white-space:nowrap">(outcomes in A and B) ÷ (outcomes in B)</span>
+  </div>
+  <div class="prose">
+    <p><strong>The order matters.</strong> Turn the question round: given that the first spin is a 6, what is the chance that the total is 8? Now the room is the row of six pairs that start with 6, and one of them, (6, 2), totals 8. So P(total 8 | first spin 6) = 1/6, while P(first spin 6 | total 8) = 1/5. Both questions share the same single pair, but the rooms differ, six pairs against five, so the chances differ.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3.1, choose the room Everyone and the event Total 8. Then change the room to Total 8. What happens to the chance of a total of 8?</summary>
+    <p>It rises from 5/36 to 1. Once the total is known to be 8, every pair left in the room totals 8: the room and the event are the same five cells. A condition can raise a chance as well as lower it.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A hospital, and two spins</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A hospital</p>
+        <h3>White coats and doctors</h3>
+        <p>On one day, 40 people in a hospital wear white coats, and 30 of them are doctors. The hospital has 50 doctors. Of the people in white coats, 30/40 = 3/4 are doctors. Of the doctors, only 30/50 = 3/5 wear white coats.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Probability</p>
+        <h3>Total 8 and a first 6</h3>
+        <p>Of the pairs that total 8, 1 in 5 starts with a 6. Of the pairs that start with a 6, 1 in 6 totals 8. The same pair, (6, 2), is divided by two different rooms.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>In both, the overlap is the same, 30 people or 1 pair, and the answer depends on which group is the room. "Most people in white coats are doctors" does not mean "most doctors wear white coats". The comparison breaks in one place. The hospital's shares describe people who are already there, counted once. A conditional probability is about a try that has not been made, or whose result is hidden: it says how likely A is if B turns out to be true.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Two spins of the six-mark dial. The first spin is a 1. What is the chance that the total is 8?</p><div class="opts"><button class="opt" type="button">5/36, the chance of a total of 8</button><button class="opt" type="button">1/6</button><button class="opt" type="button" data-correct>0</button></div><p class="fb" hidden aria-live="polite">The room is the row of pairs that start with 1: (1, 1) to (1, 6), with totals 2 to 7. None of them totals 8, so the chance is 0. The 5/36 ignores the condition: it is the share of all 36 pairs, but the other 30 pairs have left the room.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Two spins of the six-mark dial total 4. What is the chance that they are a double, the same mark twice?</p><div class="opts"><button class="opt" type="button" data-correct>1/3</button><button class="opt" type="button">1/6</button><button class="opt" type="button">3/36</button></div><p class="fb" hidden aria-live="polite">The room is the three pairs that total 4: (1, 3), (2, 2) and (3, 1). One of them is a double, so the chance is 1/3. The 1/6 answers the question turned round: given a double, the room is the six doubles, and one of them, (2, 2), totals 4. The 3/36 is the chance of a total of 4 with no condition.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The rule for conditional probability, and the two towns' moves</h2>
+  </div>
+  <div class="prose">
+    <p>Divide both counts in the rule of Layer 1 by 36, and the counts become probabilities. The rule then works for any chances, not only for equally likely outcomes:</p>
+  </div>
+  <div class="eq" aria-label="P of A given B equals P of A and B, divided by P of B, when P of B is more than 0.">
+    <span style="white-space:nowrap">P(A | B) = P(A and B) ÷ P(B),</span> <span style="white-space:nowrap">when P(B) &gt; 0.</span>
+  </div>
+  <div class="prose">
+    <p>With A "the first spin is 6" and B "the total is 8": P(A and B) = 1/36 and P(B) = 5/36, so P(A | B) = (1/36) ÷ (5/36) = 1/5, as before. If B can never happen, the room is empty and there is no answer, which is why P(B) must be more than 0.</p>
+    <p><strong>The multiplication rule.</strong> Multiply both sides by P(B), and the rule gives the chance that both happen:</p>
+  </div>
+  <div class="eq" aria-label="P of A and B equals P of B times P of A given B.">
+    <span style="white-space:nowrap">P(A and B) = P(B) × P(A | B).</span>
+  </div>
+  <div class="prose">
+    <p>This is the <a href="../#term-multiplication-rule">multiplication rule</a>: first the chance of the condition, then the chance of the event inside it. Here 5/36 × 1/5 = 1/36, the single pair (6, 2).</p>
+    <p><strong>A room has its own distribution.</strong> Given B, the chances of the outcomes in the room add up to 1: each of the five pairs that total 8 has chance 1/5. So a conditional probability is a <a href="../#term-probability-distribution">probability distribution</a>, as in <a href="../probability-distributions/">lesson 2</a>, over a smaller room.</p>
+    <p><strong>The two towns' moves are conditional chances.</strong> In <a href="../../linear-algebra/eigenvectors/#plate-18-3">Linear Algebra lesson 18</a>, each year 10% of Town A's people move to Town B, and 20% of Town B's people move to Town A. Pick one person. If they live in Town A, they move with chance 0.1 and stay with chance 0.9: P(moves | Town A) = 0.1. If they live in Town B, P(moves | Town B) = 0.2 and P(stays | Town B) = 0.8. Lesson 18's machine holds these four chances, column by column, with the column saying where a person is now:</p>
+    <p class="eq"><span class="m">M</span> = <span class="mat"><span>0.9</span><span>0.2</span><span>0.1</span><span>0.8</span></span></p>
+    <p>The first column, (0.9, 0.1), is the distribution of where a person in Town A will be next year: Town A or Town B. The second column, (0.2, 0.8), is the same for a person in Town B. Each column adds up to 1, because a person in a town goes somewhere: they stay or they move. The rows need not add up to 1: 0.9 + 0.2 = 1.1.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: two spins. Use the multiplication rule to find the chance that the first spin is 6 and the total is 7.</summary>
+    <p>1/36. P(first spin 6) = 1/6, and given a first 6, one pair of the six in the room, (6, 1), totals 7, so P(total 7 | first spin 6) = 1/6. Then 1/6 × 1/6 = 1/36: the single pair (6, 1).</p>
+  </details>
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds one function to the leaf's library, <a href="../sam.js">sam.js</a>. <code>condProb</code> takes a sample space and two events, keeps the outcomes in the second event, which is the room, and returns the share of them in which the first event also happens. Plate 3.1 calls it for every room and event.</p>
+<pre><code>var dial = [1, 2, 3, 4, 5, 6];
+var S = outcomes(dial, dial);                          // the 36 pairs
+function first6(o){ return o[0] === 6; }
+function total8(o){ return o[0] + o[1] === 8; }
+condProb(S, first6, total8)                            // 1/5 = 0.2: the room is total 8
+condProb(S, total8, first6)                            // 1/6: the room is first 6
+prob(S, function(o){ return first6(o) &amp;&amp; total8(o); })
+  / prob(S, total8)                                    // 1/5 again: P(A and B) ÷ P(B)
+isDistribution([0.9, 0.1])                             // true: a column of M
+isDistribution([0.9, 0.2])                             // false: a row of M adds up to 1.1</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Two spins total 10 or more: (4, 6), (5, 5), (5, 6), (6, 4), (6, 5) or (6, 6). What is the chance that they are a double?</p><div class="opts"><button class="opt" type="button" data-correct>1/3</button><button class="opt" type="button">1/18: the chance of a double that totals 10 or more</button><button class="opt" type="button">1/6: the chance of a double</button></div><p class="fb" hidden aria-live="polite">Two of the six pairs in the room are doubles, (5, 5) and (6, 6), so the chance is 2/6 = 1/3. By the rule, P(A and B) = 2/36 = 1/18 and P(B) = 6/36, and (1/18) ÷ (6/36) = 1/3. The 1/18 is P(A and B), without the division by P(B): it measures the overlap against all 36 pairs, not against the room. The 1/6 ignores the condition.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>In <span class="m">M</span> = <span class="mat"><span>0.9</span><span>0.2</span><span>0.1</span><span>0.8</span></span>, each column is where a person is now. Which two chances must add up to 1?</p><div class="opts"><button class="opt" type="button">0.9 and 0.2: the chances of being in Town A next year</button><button class="opt" type="button" data-correct>0.9 and 0.1: a person in Town A stays or moves</button><button class="opt" type="button">All four: they are all the chances of the two towns</button></div><p class="fb" hidden aria-live="polite">The first column is the distribution of where a person now in Town A will be: they stay with chance 0.9 or move with chance 0.1, so 0.9 + 0.1 = 1. The 0.9 and the 0.2 are chances given two different rooms, Town A and Town B, so nothing makes them add up to 1, and they add up to 1.1. All four add up to 2: two distributions, one per column.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: the two towns as a table of 30,000 people, and why the share of movers from Town A is not 0.1; a tree of two draws from a bag, where the second draw depends on the first; and a condition that changes nothing. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">A two-way table: who moved, and where the movers came from</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Count one year of moves for 30,000 people, and turn a conditional probability round.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Start the two towns where Linear Algebra lesson 18 started its run: 3,000 people in Town A and 27,000 in Town B, the distribution (0.1, 0.9) of <a href="../probability-distributions/#plate-2-3">lesson 2's Plate 2.3</a>. In one year, a tenth of Town A's people move, 300 of 3,000, and 2,700 stay. A fifth of Town B's people move, 5,400 of 27,000, and 21,600 stay. Written as a table with one row for each town and one column for each choice, the 30,000 people fall into four cells. Such a table is called a two-way table.</p>
+    <p>Every conditional probability is a share of one row or one column. Take the row of Town A as the room: P(moves | Town A) = 300/3,000 = 0.1. Now turn it round and take the column of movers as the room: 5,700 people move, and 300 of them came from Town A, so P(from Town A | moved) = 300/5,700 = 1/19 ≈ 0.053. The two chances share the same 300 people but have different rooms, as in Layer 1.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: of the 5,700 people who move this year, what share came from Town A? Is it 0.1, the share of Town A's people who move?</summary>
+    <p>No: 300/5,700 ≈ 0.053. A tenth of Town A moves, but Town A is small, so its 300 movers are a small part of the room of 5,700. In Plate 3.2, choose the room Moved and the event From Town A.</p>
+  </details>
+  <div class="plate" id="plate-3-2">
+    <p class="plate-title"><b>Plate 3.2</b> · The two towns' table</p>
+    <div class="tbl-wrap">
+      <table class="tw" id="twTable">
+        <caption class="small">One year of moves for the 30,000 people of the two towns, from 3,000 in Town A and 27,000 in Town B.</caption>
+        <thead><tr><th scope="col">Now in</th><th scope="col">Moves</th><th scope="col">Stays</th><th scope="col">All</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Town A</th><td data-cell="Am">300</td><td data-cell="As">2,700</td><td>3,000</td></tr>
+          <tr><th scope="row">Town B</th><td data-cell="Bm">5,400</td><td data-cell="Bs">21,600</td><td>27,000</td></tr>
+          <tr><th scope="row">All</th><td>5,700</td><td>24,300</td><td>30,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Choose a room, then an event. The cells in the room are outlined in grey-blue, and the cells in both the room and the event are crimson.</p>
+    <div class="row" role="group" aria-label="The room">
+      <span class="small">Room:</span>
+      <button class="tog" type="button" data-twr="all" aria-pressed="true">Everyone</button>
+      <button class="tog" type="button" data-twr="A" aria-pressed="false">Town A</button>
+      <button class="tog" type="button" data-twr="B" aria-pressed="false">Town B</button>
+      <button class="tog" type="button" data-twr="m" aria-pressed="false">Moved</button>
+      <button class="tog" type="button" data-twr="s" aria-pressed="false">Stayed</button>
+    </div>
+    <div class="row" role="group" aria-label="The event">
+      <span class="small">Event:</span>
+      <button class="tog" type="button" data-twe="m" aria-pressed="true">Moves</button>
+      <button class="tog" type="button" data-twe="A" aria-pressed="false">From Town A</button>
+    </div>
+    <dl class="ro">
+      <dt>Room</dt><dd id="twRoom"></dd>
+      <dt>Chance</dt><dd id="twP"></dd>
+    </dl>
+    <p class="status" id="twStatus" aria-live="polite"></p>
+  </div>
+  <div class="prose">
+    <p>The table is the arithmetic of the multiplication rule. The 300 in its corner is 30,000 × P(Town A) × P(moves | Town A) = 30,000 × 0.1 × 0.1. A rate inside a town and a share of the movers answer different questions, and a report that mixes them up can make a small town look restless or a large one look calm.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Of all 30,000 people, 5,700 move this year: a chance of 0.19 for one person picked at random. You learn that the person lives in Town B. What is the chance that they move now?</p><div class="opts"><button class="opt" type="button" data-correct>0.2: higher than 0.19</button><button class="opt" type="button">Lower than 0.19: a condition shrinks the room, so it shrinks the chance</button><button class="opt" type="button">0.18: 5,400 of the 30,000</button></div><p class="fb" hidden aria-live="polite">The room is Town B's 27,000 people, and 5,400 of them move: 5,400/27,000 = 0.2, more than 0.19. A smaller room does not mean a smaller chance; it depends on how much of the room the event fills. The 0.18 divides by all 30,000, not by the room: it is P(moves and Town B).</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">A tree of two steps: multiply along a path</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Draw two beads from a bag, where the second draw depends on the first, and read the chances from a tree.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A bag holds 5 beads: 3 crimson and 2 slate. Draw one without looking, keep it out, and draw a second. The first draw has the distribution (3/5, 2/5). The second draw's chances depend on the first. Given a crimson bead first, the bag holds 2 crimson and 2 slate, so the second draw has (2/4, 2/4). Given a slate bead first, it holds 3 crimson and 1 slate: (3/4, 1/4).</p>
+    <p>A tree draws the two steps. From the start, two branches carry the first draw's chances. From the end of each, two more branches carry the second draw's chances given the first. Plate 3.3 draws the tree; tap the end of a path to see its chance.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: draw two beads and keep the first out. What is the chance that both are crimson: 9/25, 3/10 or 6/25?</summary>
+    <p>3/10, which is 3/5 × 2/4. Once a crimson bead is out, only 2 of the 4 beads left are crimson. The 9/25 would be right only if the first bead went back into the bag. In Plate 3.3, tap the end of the top path.</p>
+  </details>
+  <div class="plate" id="plate-3-3">
+    <p class="plate-title"><b>Plate 3.3</b> · A tree of two steps</p>
+    <svg class="psvg" id="treeSvg" viewBox="0 0 360 240" role="group" aria-labelledby="treeTitle" style="aspect-ratio:360/240"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="treeTitle">A tree of two draws from a bag of 3 crimson and 2 slate beads: two branches for the first bead, then two for the second from the end of each, every branch labelled with its chance, and four path ends that can be tapped.</title></svg>
+    <p>Tap the end of a path, or Tab to it and press Enter, to see its chance. Choose whether the first bead stays out of the bag or goes back.</p>
+    <div class="row" role="group" aria-label="The first bead">
+      <button class="tog" type="button" data-back="0" aria-pressed="true">Keep the first bead out</button>
+      <button class="tog" type="button" data-back="1" aria-pressed="false">Put the first bead back</button>
+    </div>
+    <dl class="ro">
+      <dt>Path</dt><dd id="trPath"></dd>
+      <dt>Its chance</dt><dd id="trP"></dd>
+      <dt>All four</dt><dd id="trSum"></dd>
+    </dl>
+    <p class="status" id="treeStatus" aria-live="polite"></p>
+  </div>
+  <div class="prose">
+    <p>Two rules read the tree:</p>
+  </div>
+  <ol class="steps">
+    <li><div><p><strong>Multiply along a path.</strong> A path is one way the two draws can go, and its chance is the product of its branches. This is the multiplication rule of Layer 2: P(first crimson and second crimson) = P(first crimson) × P(second crimson | first crimson) = 3/5 × 2/4 = 3/10.</p></div></li>
+    <li><div><p><strong>The branches out of one point add up to 1.</strong> Each set of branches is a distribution given the point it leaves: 3/5 + 2/5 = 1, 2/4 + 2/4 = 1 and 3/4 + 1/4 = 1. So the four paths add up to 1 as well: 3/10 + 3/10 + 3/10 + 1/10 = 1.</p></div></li>
+    <li><div><p><strong>Put the bead back, and the second draw forgets the first.</strong> Each draw then has (3/5, 2/5), and two crimson beads have chance 3/5 × 3/5 = 9/25. Only then is the chance of both the product of the two plain chances.</p></div></li>
+  </ol>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>A box holds 10 light bulbs, and 2 of them are broken. You test two bulbs, one after the other, without putting the first back. What is the chance that both are broken?</p><div class="opts"><button class="opt" type="button">1/25: 2/10 × 2/10</button><button class="opt" type="button" data-correct>1/45: 2/10 × 1/9</button><button class="opt" type="button">1/5</button></div><p class="fb" hidden aria-live="polite">The first bulb is broken with chance 2/10. Given that, 1 broken bulb is left among 9, so the second is broken with chance 1/9. The multiplication rule gives 2/10 × 1/9 = 2/90 = 1/45. The 1/25 multiplies the two plain chances as if the first bulb went back into the box, and that is right only when the first draw does not change the second. The 1/5 is the chance for one bulb.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">A condition that changes nothing</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find which totals a first spin of 6 makes more likely, less likely, or leaves alone.</span><span class="mins">about 2 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Knowing the first spin changes the chances of the total. Take the room "the first spin is 6": the six pairs (6, 1) to (6, 6), with totals 7 to 12, one each. Each of those totals now has chance 1/6, and the totals 2 to 6 have chance 0.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: given that the first spin is 6, which total keeps exactly the chance it had before anything was known?</summary>
+    <p>7. Before, a total of 7 had chance 6/36 = 1/6; given a first 6, it still has 1/6. The total 8 rises from 5/36 to 1/6, and 12 from 1/36 to 1/6; the totals 2 to 6 fall to 0. In Plate 3.1, choose the room First spin 6 and the event Total 7, then Total 8, and compare Given room with No room.</p>
+  </details>
+  <div class="prose">
+    <p>For a total of 7, the condition changes nothing: P(total 7 | first spin 6) = P(total 7) = 1/6. Whatever the first spin, exactly one second spin makes 7, so learning the first spin tells you nothing about whether the total is 7. Two events like these are called independent, and lesson 7 of this leaf, independent events, is about them. Only for independent events does the multiplication rule shrink to P(A and B) = P(A) × P(B), as for the beads put back in Layer 4.</p>
+    <p>For a total of 8, the condition matters: a first 6 raises the chance from 5/36 to 1/6, and a first 1 lowers it to 0, as Check 1 found. A condition can raise a chance, lower it, or leave it alone, and only the counting says which.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A conditional probability is a share of a smaller room: P(A | B) = P(A and B) ÷ P(B). Turning it round changes the room, and so the answer. The multiplication rule, P(A and B) = P(B) × P(A | B), multiplies along a path of a tree. The two towns' moves are conditional chances, and each column of M is a distribution.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-3-1" data-level="seed" data-mode="number" data-answer="0.333" data-tolerance="0.01">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Even on the clock</h3></div>
+  <p class="needs">Needs: this lesson (a condition shrinks the room), and the clock dial of <a href="../../modular-arithmetic/modulo-operation/">Modular arithmetic lesson 1, the modulo operation</a>.</p>
+  <p>The clock dial has 12 marks, 0 to 11. It is spun once and stops on an even mark. What is the chance that the mark is a multiple of 3? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The condition is "even". Which marks are left in the room?</p></details><details class="hint"><summary>Hint 2</summary><p>The room is 0, 2, 4, 6, 8 and 10: six marks, still equally likely.</p></details><details class="hint"><summary>Hint 3</summary><p>Is 0 a multiple of 3? It is 3 × 0.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The room is the six even marks: 0, 2, 4, 6, 8 and 10. Two of them are multiples of 3: 0 and 6. So the chance is 2/6 = 1/3 ≈ <strong>0.333</strong>.</p><p>The reframe is that 0 is a mark like any other, and it is both even and a multiple of 3. Without the condition, the multiples of 3 on the clock are 0, 3, 6 and 9, a chance of 4/12 = 1/3 as well: here the condition changes nothing, like the total of 7 in Layer 5.</p></details>
+</article>
+<article class="challenge" id="challenge-3-2" data-level="branch" data-mode="number" data-answer="0.091" data-tolerance="0.005">
+  <div class="chead"><span class="chip branch">Branch</span><h3>At least one six</h3></div>
+  <p class="needs">Needs: this lesson (the room of a condition), lesson 1 (the grid of pairs), and a reframe this lesson does not state.</p>
+  <p>Two spins of the six-mark dial. You are told that at least one of the two spins is a 6, but not which one. What is the chance that both are 6? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The condition is not "the first spin is 6". Which cells of the grid are in the room?</p></details><details class="hint"><summary>Hint 2</summary><p>The room is the row of a first 6 together with the column of a second 6. Each holds 6 cells, but one cell is in both.</p></details><details class="hint"><summary>Hint 3</summary><p>The room holds 6 + 6 − 1 = 11 pairs. How many of them are (6, 6)?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The room is every pair with a 6 in it: the six pairs that start with 6 and the six that end with 6, with (6, 6) counted once, so 11 pairs. One of them is (6, 6). The chance is 1/11 ≈ <strong>0.091</strong>. By the rule: P(both 6) = 1/36 and P(at least one 6) = 11/36, as lesson 1 counted, and (1/36) ÷ (11/36) = 1/11.</p><p>The reframe is the shape of the room: an L of 11 cells, not a row of 6. Told "the first spin is 6", the chance of a double 6 would be 1/6. "At least one" keeps more pairs in the room, so the chance is smaller.</p></details>
+</article>
+<article class="challenge" id="challenge-3-3" data-level="canopy" data-mode="number" data-answer="0.478" data-tolerance="0.005">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Pairs with no common factor</h3></div>
+  <p class="needs">Needs: this lesson, lesson 1, and <a href="../../modular-arithmetic/euclidean-algorithm/">Modular arithmetic lesson 5, greatest common divisor: the Euclidean algorithm</a>.</p>
+  <p>Two spins of the six-mark dial. You are told that the two marks have greatest common divisor 1: no whole number larger than 1 divides both. Given that, what is the chance that one of the marks is 1? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Build the room first. It is easier to count the pairs that are not in it: pairs that share a divisor larger than 1.</p></details><details class="hint"><summary>Hint 2</summary><p>Two marks share a divisor larger than 1 when both are even, both are multiples of 3, or both are 5. Count each group, and do not count (6, 6) twice.</p></details><details class="hint"><summary>Hint 3</summary><p>9 pairs are both even, 4 are both multiples of 3, and 1 pair is (5, 5); (6, 6) is in the first two groups. So 9 + 4 − 1 + 1 = 13 pairs leave the room.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The pairs that share a divisor larger than 1 are the 9 pairs of two even marks, the 4 pairs of two multiples of 3, which share (6, 6) with the first group, and (5, 5): 9 + 4 − 1 + 1 = 13. So 36 − 13 = 23 pairs have greatest common divisor 1, and they make the room. Every pair with a 1 in it is in the room, because 1 shares no divisor larger than 1 with anything, and there are 6 + 6 − 1 = 11 such pairs, (1, 1) included. The chance is 11/23 ≈ <strong>0.478</strong>.</p><p>Without the condition, a pair holds a 1 with chance 11/36 ≈ 0.306: knowing that the marks share no factor raises the chance, because it removes 13 pairs and none of them holds a 1. The Euclidean algorithm of Modular arithmetic lesson 5 finds the greatest common divisor of any pair; here the dial is small enough to sort all 36 pairs by hand. The count of 23 was confirmed by checking every pair.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 4, every road in</b></p>
+  <p>This lesson shrank the room to what is known, wrote the chance given a condition as P(A | B) = P(A and B) ÷ P(B), multiplied along the paths of a tree, and read the two towns' yearly moves as conditional chances, one column of M for each town. <a href="../law-of-total-probability/">Lesson 4 of this leaf, every road in: the law of total probability</a>, adds up the roads into an event from every case, and so finds next year's split of the two towns.</p>
+  <p class="exit">Each year 10% of Town A and 20% of Town B move. One person in three lives in Town B. What share of everyone moves this year?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page takes lesson 1's share of equally likely outcomes and lesson 2's distributions, and asks what happens to them when something is known. The answer, a conditional probability, is a share of a smaller room. The hook is lesson 2's exit question on lesson 1's grid of 36 pairs. Layer 2 reads the two towns' yearly moves, first met in Linear Algebra lesson 18, as conditional chances, so that each column of M is a distribution: the reading lessons 4 and 5 build on. Layer 3 counts the two towns from lesson 18's start of 3,000 in Town A, the numbers lesson 4 takes further.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 3.1 lets the learner spin pairs before the word conditional appears. The room, the event and the runs of 360 pairs open only after the prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks the chance of a first 6 given a total of 8. Layer 1 asks what happens to the chance of a total of 8 when the room becomes Total 8 (Plate 3.1); Layer 2 asks the chance of a first 6 and a total of 7 by the multiplication rule; Layer 3 asks the share of movers from Town A (Plate 3.2); Layer 4 asks the chance of two crimson beads drawn without putting back (Plate 3.3); Layer 5 asks which total a first 6 leaves alone (Plate 3.1 again).</li>
+      <li><strong>Misconception first.</strong> "P(A | B) is the same as P(B | A)" is cleared in Layer 1, straight after the hook, with the hook's own reversal, 1/5 against 1/6, and a pair: white coats and doctors in a hospital (invented numbers: 40 in white coats, 30 of them doctors, 50 doctors in all). In both, the overlap is fixed and the room decides the answer; the pair breaks because the hospital counts people who are already there, while a conditional probability is about a try not yet made or not yet seen.</li>
+      <li><strong>Principle.</strong> A condition removes outcomes from the room; the outcomes left keep their equal chances; P(A | B) is the share of the room in which A happens. The notation P(A | B), read "A given B", is named in the first paragraph after the hook.</li>
+      <li><strong>Statement.</strong> P(A | B) = P(A and B) ÷ P(B) for P(B) &gt; 0; the multiplication rule; a conditional probability is a distribution over the room; the two towns' moves as P(moves | Town A) = 0.1 and P(moves | Town B) = 0.2, with each column of M a conditional distribution adding up to 1, and the rows not. sam.js gains <code>condProb</code>, which returns NaN for an empty room.</li>
+      <li><strong>Application.</strong> A two-way table of the 30,000 people from lesson 18's start: 300 and 2,700 from Town A, 5,400 and 21,600 from Town B; P(moves | Town A) = 0.1 against P(from Town A | moved) = 300/5,700 = 1/19 ≈ 0.053.</li>
+      <li><strong>Specifics.</strong> A tree of two draws without putting back, from 3 crimson and 2 slate beads: paths 3/10, 3/10, 3/10 and 1/10; with the bead put back, 9/25, 6/25, 6/25 and 4/25.</li>
+      <li><strong>Exploration.</strong> Given a first 6, the totals 7 to 12 each have chance 1/6: the total 7 keeps its chance, the others rise, and the totals 2 to 6 fall to 0. Independence is named and left to lesson 7.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the condition can be ignored (a first 1 makes a total of 8 impossible). Q2: P(A | B) = P(B | A) (a double given a total of 4 is 1/3, a total of 4 given a double is 1/6). Q3: P(A | B) = P(A and B), without the division (1/18 against 1/3). Q4: the chances into a town add up to 1, where it is the chances out of a town, a column of M. Q5: a condition always lowers a chance (moving given Town B is 0.2, more than 0.19). Q6: P(A and B) = P(A) × P(B) always (two broken bulbs are 1/45, not 1/25).</li>
+      <li><strong>Challenges.</strong> Seed 3.1 is hard because the room is on another dial and its marks start at 0, which is even and a multiple of 3; the condition there changes nothing. Branch 3.2 is hard because "at least one is a 6" is read as "the first is a 6": the room is an L of 11 cells, not a row of 6, and the answer is 1/11, not 1/6. Canopy 3.3 is hard because it crosses into Modular arithmetic and the room must be built by counting the pairs that share a divisor, with (6, 6) counted once and (1, 1) kept; 23 of the 36 pairs have greatest common divisor 1, and all 11 pairs with a 1 are among them. Every answer is a decimal, because the challenge box reads only the first number of a fraction; each was confirmed over every outcome with exact fractions.</li>
+      <li><strong>Plate purposes.</strong> Plate 3.1: a condition removes outcomes from the room and the chance is the share of what is left; turning a question round changes the room. Plate 3.2: every conditional probability in a two-way table is a share of one row or one column, and turning it round changes which. Plate 3.3: along a path of a tree the chances multiply, the branches out of a point add up to 1, and drawing without putting back makes the second step depend on the first.</li>
+      <li><strong>Choices recorded.</strong> In the plates, grey-blue marks the room (the condition) and crimson the outcomes in both the room and the event, as the leaf's colour roles say. The beads are crimson and slate, as Plate 2.3 painted its two towns; the chosen path in Plate 3.3 is drawn in green, as something found. The runs labelled fixed are the same every time (a seeded run), so a caption or a check never depends on luck; the new runs use the browser's random numbers through <code>sampleFrom</code>, and no sentence on the page quotes the result of any run. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 3.1 to 3.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (outcomes, prob, sampleFrom, condProb). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+/* a run that is the same every time: a small seeded generator (mulberry32) */
+function seeded(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+/* a fraction in lowest terms, for readouts */
+function lowest(a, b){ var x = a, y = b; while (y){ var r = x % y; x = y; y = r; } return x ? (a / x) + '/' + (b / x) : '0/1'; }
+function frac(k, n){ var s = k + '/' + n, l = lowest(k, n); if (k === 0) return s + ' = 0'; if (k === n) return s + ' = 1'; return (l !== s ? s + ' = ' + l : s) + ' ≈ ' + (k / n).toFixed(3); }
+function thousands(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+
+/* ========== Plate 3.1: who is left in the room ========== */
+(function(){
+  var svg = $('roomSvg'), st = $('roomStatus'), rb = all('#plate-3-1 [data-room]'), eb = all('#plate-3-1 [data-ev]');
+  var DIAL = [1, 2, 3, 4, 5, 6], ONE = [1/6, 1/6, 1/6, 1/6, 1/6, 1/6];
+  var S = outcomes(DIAL, DIAL);
+  var tests = {
+    all: function(){ return true; },
+    t8: function(o){ return o[0] + o[1] === 8; },
+    f6: function(o){ return o[0] === 6; },
+    t7: function(o){ return o[0] + o[1] === 7; }
+  };
+  var names = { all: 'everyone', t8: 'total 8', f6: 'first spin 6', t7: 'total 7' };
+  var room = 'all', ev = 'f6', predicted = false, spun = [], last = null;
+  var G0 = 40, C = 34, cells = {};
+  mk('text', { x: 4, y: 13, style: MONO + ';font-size:10px;fill:var(--muted)' }, svg, 'first ↓  second →');
+  DIAL.forEach(function(m, i){
+    mk('text', { x: G0 + i * C + C / 2, y: G0 - 8, 'text-anchor': 'middle', style: FONT + ';font-size:15px;font-weight:700;fill:var(--muted)' }, svg, String(m));
+    mk('text', { x: G0 - 13, y: G0 + i * C + C / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:15px;font-weight:700;fill:var(--muted)' }, svg, String(m));
+  });
+  S.forEach(function(o){
+    var x = G0 + (o[1] - 1) * C, y = G0 + (o[0] - 1) * C;
+    var g = mk('g', {}, svg);
+    var r = mk('rect', { x: x + 2, y: y + 2, width: C - 4, height: C - 4, rx: 3 }, g);
+    var t = mk('text', { x: x + C / 2, y: y + C / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:15px' }, g, String(o[0] + o[1]));
+    cells[o[0] + ',' + o[1]] = { g: g, r: r, t: t, o: o };
+  });
+  var ring = mk('rect', { x: 0, y: 0, width: C + 4, height: C + 4, rx: 5, style: 'fill:none;stroke:var(--ink);stroke-width:3;display:none' }, svg);
+  function inRoom(o){ return !predicted || tests[room](o); }
+  function inEvent(o){ return predicted && tests[ev](o); }
+  function paint(){
+    for (var k in cells){
+      var c = cells[k], o = c.o, r = inRoom(o), e = inEvent(o);
+      var fill = 'var(--paper)', stroke = 'var(--res)', sw = 1.5, op = 1, tc = 'var(--ink)';
+      if (predicted){
+        if (r && e){ fill = 'var(--v)'; stroke = 'var(--v)'; tc = 'var(--paper)'; }
+        else if (r){ stroke = 'var(--av)'; sw = 3; }
+        else { stroke = e ? 'var(--v)' : 'var(--mist)'; op = 0.32; tc = 'var(--muted)'; }
+      }
+      c.r.setAttribute('style', 'fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + sw);
+      c.t.setAttribute('fill', tc);
+      c.g.setAttribute('opacity', op);
+    }
+    if (last){
+      ring.setAttribute('x', G0 + (last[1] - 1) * C - 2); ring.setAttribute('y', G0 + (last[0] - 1) * C - 2);
+      ring.style.display = '';
+    } else ring.style.display = 'none';
+    var nRoom = S.filter(tests[room]).length;
+    if (!predicted){
+      $('roRoom').textContent = 'all 36 pairs';
+      $('roCond').textContent = 'predict first';
+      $('roPlain').textContent = 'predict first';
+    } else {
+      $('roRoom').textContent = names[room] + ': ' + nRoom + ' of 36 pairs';
+      var share = condProb(S, tests[ev], tests[room]);
+      $('roCond').textContent = 'P(' + names[ev] + ' | ' + names[room] + ') = ' + frac(Math.round(share * nRoom), nRoom);
+      var k = Math.round(prob(S, tests[ev]) * 36);
+      $('roPlain').textContent = 'P(' + names[ev] + ') = ' + frac(k, 36);
+    }
+    if (!spun.length){ $('roRuns').textContent = 'none yet'; }
+    else if (!predicted){ $('roRuns').textContent = spun.length + (spun.length === 1 ? ' pair' : ' pairs'); }
+    else {
+      var kept = spun.filter(tests[room]), hit = kept.filter(tests[ev]);
+      $('roRuns').textContent = thousands(spun.length) + ' pairs; ' + thousands(kept.length) + ' in the room' + (kept.length ? ', ' + names[ev] + ' in ' + thousands(hit.length) + ' ≈ ' + (hit.length / kept.length).toFixed(3) : '');
+    }
+    press(rb, function(b){ return predicted && b.getAttribute('data-room') === room; });
+    press(eb, function(b){ return predicted && b.getAttribute('data-ev') === ev; });
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  function pair(rand){ return [DIAL[sampleFrom(ONE, rand)], DIAL[sampleFrom(ONE, rand)]]; }
+  $('spin2').addEventListener('click', function(){
+    last = pair(Math.random); spun.push(last); paint();
+    var txt = 'The spins were ' + last[0] + ' and ' + last[1] + ': total ' + (last[0] + last[1]) + '.';
+    if (predicted) txt += tests[room](last) ? ' The pair is in the room.' : ' The pair is outside the room, so it does not count.';
+    else txt += ' Spin a few more, then answer the prediction.';
+    say(txt);
+  });
+  function run(rand, label){
+    if (!predicted){ say('Answer the prediction above the plate first: given a total of 8, what is the chance of a first 6?', 'off'); return; }
+    for (var i = 0; i < 360; i++){ last = pair(rand); spun.push(last); }
+    paint();
+    say(label + ' Only the pairs in the room count: compare the share of them in the event with Given room.', 'on');
+  }
+  $('runFixed').addEventListener('click', function(){ spun = []; run(seeded(1), 'The fixed run of 360 pairs, the same every time.'); });
+  $('runNew').addEventListener('click', function(){ run(Math.random, '360 more pairs with new random numbers, added to the tally.'); });
+  $('runReset').addEventListener('click', function(){ spun = []; last = null; paint(); say('The tally is empty.'); });
+  rb.forEach(function(b){ b.addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above the plate first.', 'off'); return; }
+    room = b.getAttribute('data-room'); paint();
+    say(room === 'all' ? 'Nothing is known: all 36 pairs are in the room.' : 'Only the pairs with ' + names[room] + ' are left in the room. Each of them is still equally likely.');
+  }); });
+  eb.forEach(function(b){ b.addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above the plate first.', 'off'); return; }
+    ev = b.getAttribute('data-ev'); paint();
+    say('The event is ' + names[ev] + '. Crimson cells are in the room and in the event.');
+  }); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){
+    if (predicted) return;
+    predicted = true; room = 't8'; ev = 'f6'; paint();
+    say('The room is now the five pairs that total 8, and the crimson cell starts with 6. Choose another room or event, or run 360 pairs.', 'on');
+  }); });
+  paint(); say('Press Spin twice to spin the dial two times.');
+})();
+
+/* ========== Plate 3.2: the two towns' table ========== */
+(function(){
+  var st = $('twStatus'), rb = all('#plate-3-2 [data-twr]'), eb = all('#plate-3-2 [data-twe]');
+  var N = { Am: 300, As: 2700, Bm: 5400, Bs: 21600 };
+  var rooms = { all: ['Am', 'As', 'Bm', 'Bs'], A: ['Am', 'As'], B: ['Bm', 'Bs'], m: ['Am', 'Bm'], s: ['As', 'Bs'] };
+  var events = { m: ['Am', 'Bm'], A: ['Am', 'As'] };
+  var rName = { all: 'everyone', A: 'Town A', B: 'Town B', m: 'moved', s: 'stayed' };
+  var eName = { m: 'moves', A: 'from Town A' };
+  var room = 'all', ev = 'm';
+  function sum(keys){ return keys.reduce(function(t, k){ return t + N[k]; }, 0); }
+  function paint(){
+    var inR = rooms[room], inE = events[ev];
+    all('#twTable td[data-cell]').forEach(function(td){
+      var k = td.getAttribute('data-cell'), r = inR.indexOf(k) >= 0, e = inE.indexOf(k) >= 0;
+      td.className = r && e ? 'both' : r ? 'room' : 'out';
+    });
+    var n = sum(inR), b = sum(inR.filter(function(k){ return inE.indexOf(k) >= 0; }));
+    $('twRoom').textContent = rName[room] + ': ' + thousands(n) + ' people';
+    $('twP').textContent = 'P(' + eName[ev] + ' | ' + rName[room] + ') = ' + thousands(b) + '/' + thousands(n) + (b === 0 ? ' = 0' : b === n ? ' = 1' : ' = ' + lowest(b, n) + ' ≈ ' + (b / n).toFixed(3));
+    press(rb, function(x){ return x.getAttribute('data-twr') === room; });
+    press(eb, function(x){ return x.getAttribute('data-twe') === ev; });
+  }
+  function say(msg){ st.className = 'status'; st.textContent = msg; }
+  rb.forEach(function(x){ x.addEventListener('click', function(){ room = x.getAttribute('data-twr'); paint(); say(room === 'all' ? 'The room is all 30,000 people.' : 'The room is one ' + (room === 'A' || room === 'B' ? 'row' : 'column') + ' of the table: the people who ' + (room === 'A' ? 'live in Town A' : room === 'B' ? 'live in Town B' : room === 'm' ? 'moved' : 'stayed') + '.'); }); });
+  eb.forEach(function(x){ x.addEventListener('click', function(){ ev = x.getAttribute('data-twe'); paint(); say('The chance is the crimson count divided by the count of the room.'); }); });
+  paint(); say('Choose a room, then an event.');
+})();
+
+/* ========== Plate 3.3: a tree of two steps ========== */
+(function(){
+  var svg = $('treeSvg'), st = $('treeStatus'), bb = all('#plate-3-3 [data-back]');
+  var back = false, chosen = null, seen = {};
+  var NAME = { C: 'crimson', S: 'slate' }, FILL = { C: 'var(--v)', S: 'var(--res)' };
+  /* chances as [top, bottom] counts: the first draw from 3 crimson and 2 slate */
+  function first(c){ return c === 'C' ? [3, 5] : [2, 5]; }
+  function second(f, c){
+    var cr = 3, sl = 2;
+    if (!back){ if (f === 'C') cr--; else sl--; }
+    return [c === 'C' ? cr : sl, cr + sl];
+  }
+  function chance(path){ var a = first(path[0]), b = second(path[0], path[1]); return [a[0] * b[0], a[1] * b[1]]; }
+  var ROOT = [26, 120], L1 = { C: [132, 64], S: [132, 176] };
+  var L2 = { CC: [238, 30], CS: [238, 98], SC: [238, 142], SS: [238, 210] };
+  var edges = {}, labs = {}, ends = {}, prods = {};
+  function bead(x, y, c, parent){ return mk('circle', { cx: x, cy: y, r: 10, style: 'fill:' + FILL[c] + ';stroke:var(--ink);stroke-width:2' }, parent); }
+  function edge(a, b, key, lx, ly){
+    edges[key] = mk('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], style: 'stroke:var(--ink);stroke-width:2' }, svg);
+    labs[key] = mk('text', { x: lx, y: ly, 'text-anchor': 'middle', style: FONT + ';font-size:16px;fill:var(--ink)' }, svg, '');
+  }
+  edge(ROOT, L1.C, 'C', 72, 80); edge(ROOT, L1.S, 'S', 72, 172);
+  ['CC', 'CS', 'SC', 'SS'].forEach(function(p){
+    var a = L1[p[0]], b = L2[p];
+    edge(a, b, p, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (b[1] < a[1] ? -6 : 16));
+  });
+  /* the bag at the root */
+  mk('rect', { x: ROOT[0] - 18, y: ROOT[1] - 16, width: 36, height: 32, rx: 8, style: 'fill:var(--surface);stroke:var(--ink);stroke-width:2' }, svg);
+  mk('text', { x: ROOT[0], y: ROOT[1] + 34, 'text-anchor': 'middle', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'bag');
+  [[-8, -6, 'C'], [0, -6, 'C'], [8, -6, 'C'], [-4, 5, 'S'], [4, 5, 'S']].forEach(function(d){ mk('circle', { cx: ROOT[0] + d[0], cy: ROOT[1] + d[1], r: 4, style: 'fill:' + FILL[d[2]] + ';stroke:var(--ink);stroke-width:1' }, svg); });
+  bead(L1.C[0], L1.C[1], 'C', svg); bead(L1.S[0], L1.S[1], 'S', svg);
+  mk('text', { x: 132, y: 14, 'text-anchor': 'middle', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'first');
+  mk('text', { x: 238, y: 14, 'text-anchor': 'end', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'second');
+  ['CC', 'CS', 'SC', 'SS'].forEach(function(p){
+    var g = mk('g', { 'class': 'leaf', tabindex: 0, role: 'button', 'aria-label': 'Path: ' + NAME[p[0]] + ', then ' + NAME[p[1]] }, svg);
+    var x = L2[p][0], y = L2[p][1];
+    mk('rect', { 'class': 'ring', x: x - 16, y: y - 15, width: 118, height: 30, rx: 6, style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3' }, g);
+    mk('rect', { x: x - 16, y: y - 15, width: 118, height: 30, rx: 6, style: 'fill:transparent' }, g);
+    bead(x, y, p[1], g);
+    prods[p] = mk('text', { x: x + 18, y: y + 5, style: FONT + ';font-size:16px;fill:var(--ink)' }, g, '?');
+    ends[p] = g;
+    g.addEventListener('click', function(){ choose(p); });
+    g.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); choose(p); } });
+  });
+  function paint(){
+    labs.C.textContent = '3/5'; labs.S.textContent = '2/5';
+    ['CC', 'CS', 'SC', 'SS'].forEach(function(p){
+      var s = second(p[0], p[1]); labs[p].textContent = s[0] + '/' + s[1];
+      var on = chosen === p;
+      edges[p].setAttribute('style', 'stroke:' + (on ? 'var(--eig)' : 'var(--ink)') + ';stroke-width:' + (on ? 4 : 2));
+      var c = chance(p);
+      prods[p].textContent = seen[p] ? lowest(c[0], c[1]) : '?';
+      prods[p].setAttribute('style', FONT + ';font-size:16px;fill:' + (on ? 'var(--eig)' : 'var(--ink)') + (on ? ';font-weight:700' : ''));
+    });
+    var onC = chosen && chosen[0] === 'C', onS = chosen && chosen[0] === 'S';
+    edges.C.setAttribute('style', 'stroke:' + (onC ? 'var(--eig)' : 'var(--ink)') + ';stroke-width:' + (onC ? 4 : 2));
+    edges.S.setAttribute('style', 'stroke:' + (onS ? 'var(--eig)' : 'var(--ink)') + ';stroke-width:' + (onS ? 4 : 2));
+    if (chosen){
+      var a = first(chosen[0]), b = second(chosen[0], chosen[1]), c = chance(chosen);
+      $('trPath').textContent = NAME[chosen[0]] + ', then ' + NAME[chosen[1]];
+      $('trP').textContent = a[0] + '/' + a[1] + ' × ' + b[0] + '/' + b[1] + ' = ' + c[0] + '/' + c[1] + (lowest(c[0], c[1]) !== c[0] + '/' + c[1] ? ' = ' + lowest(c[0], c[1]) : '');
+    } else { $('trPath').textContent = 'none chosen'; $('trP').textContent = 'tap the end of a path'; }
+    var parts = ['CC', 'CS', 'SC', 'SS'].map(function(p){ var c = chance(p); return lowest(c[0], c[1]); });
+    $('trSum').textContent = Object.keys(seen).length === 4 ? parts.join(' + ') + ' = 1' : 'tap all four ends';
+    press(bb, function(x){ return (x.getAttribute('data-back') === '1') === back; });
+  }
+  function choose(p){
+    chosen = p; seen[p] = true; paint();
+    st.className = 'status'; st.textContent = 'Along the path the chances multiply: the first draw, then the second draw given the first.';
+  }
+  bb.forEach(function(x){ x.addEventListener('click', function(){
+    back = x.getAttribute('data-back') === '1'; paint();
+    st.className = 'status'; st.textContent = back ? 'The first bead goes back, so the second draw has 3/5 and 2/5 whatever the first was.' : 'The first bead stays out, so the second draw depends on the first.';
+  }); });
+  paint(); st.className = 'status'; st.textContent = 'Tap the end of a path to see its chance.';
+})();
+});
+</script>
+</body>
+</html>

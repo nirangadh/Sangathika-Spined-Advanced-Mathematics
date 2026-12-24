@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="probability">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Probability distributions: chances adding to 1 | Sangathika</title>
+<meta name="description" content="A probability distribution gives every outcome a probability, and the probabilities add up to 1. Spin a weighted spinner and predict the long run.">
+<link rel="canonical" href="https://www.sangathika.com/probability/probability-distributions/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Probability distributions: chances adding to 1">
+<meta property="og:description" content="A probability distribution gives every outcome a probability, and the probabilities add up to 1. Spin a weighted spinner and predict the long run.">
+<meta property="og:url" content="https://www.sangathika.com/probability/probability-distributions/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/probability-probability-distributions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Adding up to one: probability distributions lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Adding up to one: probability distributions","description":"A probability distribution gives every outcome a probability, and the probabilities add up to 1. Spin a weighted spinner and predict the long run.","url":"https://www.sangathika.com/probability/probability-distributions/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"probability distribution","url":"https://www.sangathika.com/probability/#term-probability-distribution"},{"@type":"DefinedTerm","name":"mutually exclusive","url":"https://www.sangathika.com/probability/#term-mutually-exclusive"}],"isPartOf":{"@type":"Course","name":"Probability","url":"https://www.sangathika.com/probability/"},"position":2,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-24","dateModified":"2026-12-24","image":"https://www.sangathika.com/assets/cards/probability-probability-distributions.png","competencyRequired":[{"@type":"DefinedTerm","name":"probability of an event"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Probability","item":"https://www.sangathika.com/probability/"},{"@type":"ListItem","position":3,"name":"Adding up to one: probability distributions","item":"https://www.sangathika.com/probability/probability-distributions/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 2.1 to 2.3: spinners and bars drawn in SVG */
+.psvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+.psvg .knob{cursor:grab;outline:none}
+.psvg .knob .ring{opacity:0}
+.psvg .knob:focus-visible .ring{opacity:1}
+#wheelSvg{max-width:520px;margin:0 auto}
+#paintSvg{max-width:440px;margin:0 auto}
+#townSvg{max-width:440px;margin:0 auto}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Probability</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Probability · lesson 2</p>
+    <h1>Adding up to one: probability distributions</h1>
+    <p class="idea">A <strong>probability distribution</strong> gives every outcome a probability, and the probabilities add up to 1.</p>
+    <p class="lede">What if the outcomes are not equally likely? The spinner in the plate has three colours: crimson covers half the rim, grey-blue a third and moss a sixth. Spin it once or twice by hand, then predict how a long run of spins will share out among the colours.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>In 600 spins, about how many stop on moss?</p><div class="opts"><button class="opt" type="button" data-correct>About 100</button><button class="opt" type="button">About 200: three colours, a third each</button><button class="opt" type="button">About 60: moss covers 60°</button><button class="opt" type="button">About 300</button></div><p class="fb" hidden aria-live="polite">About 100. The pointer is as likely to stop at one point of the rim as at any other, so moss, with 60° of the 360°, has chance 60/360 = 1/6, and a sixth of 600 is 100. Three colours would give a third each only if the three slices were the same size. The 60 is an angle, not a count of spins. The runs of 600 spins are now open, and dashed green outlines show where each bar would stand at exactly its share.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../probability-of-an-event/">lesson 1, the share that counts: the probability of an event</a>, where a probability is a share of equally likely outcomes and a slice's chance is its share of the rim (<a href="../probability-of-an-event/#plate-1-3">Plate 1.3</a>). The dial comes from <a href="../../modular-arithmetic/modulo-operation/">Modular arithmetic lesson 1, the modulo operation</a>. Layer 5 meets the two towns of <a href="../../linear-algebra/eigenvectors/">Linear Algebra lesson 18, eigenvectors</a>, and repeats the numbers it needs from there.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-spin">spin</a> is one random try of a dial, a <a href="../#term-slice">slice</a> is a part of its rim, and a <a href="../#term-share">share</a> is a probability read as a part of a whole.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-2-1">
+    <p class="plate-title"><b>Plate 2.1</b> · Spin 600 times</p>
+    <svg class="psvg" id="wheelSvg" viewBox="0 0 360 220" role="img" aria-labelledby="wheelTitle" style="aspect-ratio:360/220"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="wheelTitle">A spinner with three slices: crimson over half the rim, grey-blue over a third and moss over a sixth, with a pointer; beside it, a bar for each colour counts the spins that stopped there.</title></svg>
+    <div class="row" role="group" aria-label="Plate controls">
+      <button class="btn" type="button" id="spin1">Spin once</button>
+      <button class="tog" type="button" id="runFixed">600 spins: fixed run</button>
+      <button class="tog" type="button" id="runNew">600 spins: new run</button>
+      <button class="tog" type="button" id="spinReset">Start again</button>
+    </div>
+    <dl class="ro">
+      <dt>Last spin</dt><dd id="roLast"></dd>
+      <dt>Spins</dt><dd id="roN"></dd>
+      <dt>Counts</dt><dd id="roCounts"></dd>
+      <dt>Moss</dt><dd id="roMoss"></dd>
+    </dl>
+    <p class="status" id="spinStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 2.1: press Spin once to spin; the pointer stops and the bar of its colour grows by one. After the prediction, the runs of 600 spins open, and a dashed green outline shows where each bar would stand at exactly its share of the spins: a half, a third and a sixth. Keyboard: every control is a button.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../probability-of-an-event/" title="Lesson 1: The share that counts" aria-label="Lesson 1: The share that counts">01</a></li><li class="built current"><a href="../probability-distributions/" title="Lesson 2: Adding up to one" aria-label="Lesson 2: Adding up to one" aria-current="page">02</a></li><li class="built"><a href="../conditional-probability/" title="Lesson 3: Changing the room" aria-label="Lesson 3: Changing the room">03</a></li><li class="built"><a href="../law-of-total-probability/" title="Lesson 4: Every road in" aria-label="Lesson 4: Every road in">04</a></li><li class="built"><a href="../markov-chains/" title="Lesson 5: Chance with no memory" aria-label="Lesson 5: Chance with no memory">05</a></li><li><span title="Lesson 6: Either or both" aria-label="Lesson 6: Either or both">06</span></li><li><span title="Lesson 7: No influence" aria-label="Lesson 7: No influence">07</span></li><li><span title="Lesson 8: Turning it round" aria-label="Lesson 8: Turning it round">08</span></li><li><span title="Lesson 9: Numbers from chance" aria-label="Lesson 9: Numbers from chance">09</span></li><li><span title="Lesson 10: The balance point" aria-label="Lesson 10: The balance point">10</span></li><li><span title="Lesson 11: How far from the middle" aria-label="Lesson 11: How far from the middle">11</span></li><li><span title="Lesson 12: Successes in n tries" aria-label="Lesson 12: Successes in n tries">12</span></li><li><span title="Lesson 13: Waiting for the first" aria-label="Lesson 13: Waiting for the first">13</span></li><li><span title="Lesson 14: The long run" aria-label="Lesson 14: The long run">14</span></li><li><span title="Lesson 15: Chance as area" aria-label="Lesson 15: Chance as area">15</span></li><li><span title="Lesson 16: The bell" aria-label="Lesson 16: The bell">16</span></li><li><span title="Lesson 17: Settling down" aria-label="Lesson 17: Settling down">17</span></li><li><span title="Lesson 18: Surprise in bits" aria-label="Lesson 18: Surprise in bits">18</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 1 and Modular arithmetic lesson 1</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>A spinner's crimson slice covers 120° of the rim. What is the chance that it stops there?</p><div class="opts"><button class="opt" type="button">1/2: it stops on crimson or it does not</button><button class="opt" type="button" data-correct>1/3</button><button class="opt" type="button">120</button></div><p class="fb" hidden aria-live="polite">Every point of the rim is as likely as every other, so a slice's chance is its share of the rim: 120/360 = 1/3. This was the question that <a href="../probability-of-an-event/#plate-1-3">Layer 5 of lesson 1, the probability of an event</a>, ended on. Two results, crimson or not, are not equally likely, and 120 is an angle, not a chance.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>A dial has 3 marks, 0, 1 and 2. Start at 0 and count 4 steps on. Where does the pointer land?</p><div class="opts"><button class="opt" type="button">On 4</button><button class="opt" type="button" data-correct>On 1</button><button class="opt" type="button">On 0</button></div><p class="fb" hidden aria-live="polite">Three steps make one whole turn, back to 0, and the fourth step lands on 1. That is 4 mod 3 = 1, the remainder when 4 is divided by 3, as in <a href="../../modular-arithmetic/modulo-operation/">Modular arithmetic lesson 1, the modulo operation</a>. The dial has no mark 4. Canopy 2.3 of this lesson spins a dial of 3 and wraps round it.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Chances from slices</a></li>
+    <li><a href="#l2"><span>2</span>The two rules, and events</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: the long run, and rain</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: chances to slices and back</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: one person or 30,000</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Chances from slices, and a list that adds up to 1</h2>
+  </div>
+  <div class="prose">
+    <p>The pointer of a spinner is as likely to stop at one point of the rim as at any other, as <a href="../probability-of-an-event/#plate-1-3">Layer 5 of lesson 1</a> found. So the chance of a colour is its share of the rim: its angle divided by 360°. On the spinner of Plate 2.1, crimson has 180/360 = 1/2, grey-blue has 120/360 = 1/3 and moss has 60/360 = 1/6. In 600 spins, moss should stop the pointer about a sixth of the time: about 100 times.</p>
+    <p>Write the chances in one list, one for each outcome, in a fixed order: (1/2, 1/3, 1/6) for crimson, grey-blue and moss. That list is the spinner's <a href="../#term-probability-distribution">probability distribution</a>, which is why this lesson is called probability distributions. When the outcomes can be listed one by one, as here, a distribution is also called a probability mass function. The three slices cover the rim exactly once, so the three chances add up to 1: 3/6 + 2/6 + 1/6 = 1.</p>
+    <p><strong>Name the outcomes, then weigh them.</strong> Three colours do not make three equal chances. In lesson 1 every outcome was equally likely, so counting them was enough. Here each colour is one outcome, but the colours are not the same size, so each needs its own chance. A distribution is the list that holds those chances.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the eleven totals of two spins of the six-mark dial, 2 to 12, have chances from 1/36 to 6/36. What do the eleven chances add up to?</summary>
+    <p>1. The chances are 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 and 1 out of 36, and those counts add up to 36, because each of the 36 pairs gives exactly one total. The totals of lesson 1 are a distribution too: eleven outcomes, not equally likely, with chances that add up to 1.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A family budget, and a spinner</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A household</p>
+        <h3>The monthly budget</h3>
+        <p>A pie chart shows how a family spends its money each month: half on rent, a third on food and a sixth on travel. The slices are shares of one whole, and they add up to the whole.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Probability</p>
+        <h3>The weighted spinner</h3>
+        <p>The spinner's slices are half, a third and a sixth of the rim. They are the chances of crimson, grey-blue and moss, and they add up to 1.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both are shares of a whole that add up to the whole, and in both, three slices hold a third each only when they are the same size. The comparison breaks in one place. The budget is spent once, and exactly: at the end of the month, rent took exactly half. The spinner's shares are what a long run of spins comes close to. They promise nothing exact about any one run: 600 spins seldom give exactly 300, 200 and 100.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A bag holds 5 red beads, 3 blue and 2 green. One bead is drawn without looking. What is the distribution of its colour, in the order red, blue, green?</p><div class="opts"><button class="opt" type="button">(1/3, 1/3, 1/3): there are three colours</button><button class="opt" type="button" data-correct>(5/10, 3/10, 2/10)</button><button class="opt" type="button">(5, 3, 2)</button></div><p class="fb" hidden aria-live="polite">Each of the 10 beads is equally likely to be drawn, so each colour's chance is its share of the beads: 5/10, 3/10 and 2/10, which add up to 1. The three colours are named outcomes of different sizes, like the slices of the spinner, so they do not have a third each. The counts 5, 3 and 2 say how many beads, not how likely.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The two rules of a distribution, and the chance of an event</h2>
+  </div>
+  <div class="prose">
+    <p>A probability distribution gives each outcome of a random try a chance. Write the chances of <span class="m">n</span> outcomes as <span class="m">p</span><sub>1</sub>, <span class="m">p</span><sub>2</sub> and so on up to <span class="m">p<sub>n</sub></span>. Two rules make a list of numbers a distribution:</p>
+  </div>
+  <div class="eq" aria-label="Every chance p i is at least 0 and at most 1, and p 1 plus p 2 and so on up to p n equals 1.">
+    <span style="white-space:nowrap">0 ≤ <span class="m">p<sub>i</sub></span> ≤ 1 for every outcome,</span> <span style="white-space:nowrap">and <span class="m">p</span><sub>1</sub> + <span class="m">p</span><sub>2</sub> + … + <span class="m">p<sub>n</sub></span> = 1.</span>
+  </div>
+  <div class="prose">
+    <p>The second rule says that every try gives an outcome, and only one. A spin stops on exactly one colour, so the chances share out a whole of 1 between them.</p>
+    <p><strong>An event adds up its outcomes.</strong> Two outcomes are <a href="../#term-mutually-exclusive">mutually exclusive</a> when they cannot happen in the same try: one spin cannot stop on crimson and on moss. For outcomes like these, the chance of an event is the sum of the chances of its outcomes. The event "crimson or grey-blue" has chance 1/2 + 1/3 = 5/6. Counting colours would give 2 of 3, which is wrong. The <a href="../#term-complement">complement</a> of lesson 1 says the same from the other side: crimson or grey-blue is "not moss", and 1 − 1/6 = 5/6.</p>
+    <p>Lesson 1's rule is the special case of equal chances. With <span class="m">n</span> equally likely outcomes, each has chance 1/<span class="m">n</span>, and an event that holds <span class="m">k</span> of them has chance <span class="m">k</span>/<span class="m">n</span>.</p>
+    <p><strong>A distribution is a vector.</strong> Written as one list in a fixed order of outcomes, a distribution is a list of numbers that can be added and scaled, as in <a href="../../linear-algebra/linear-combinations/#l3">Layer 3 of Linear Algebra lesson 2, adding and scaling vectors</a>: <span class="m">p</span> = (1/2, 1/3, 1/6). The sum of two distributions is not a distribution, because its chances add up to 2. Half of one plus half of another is one, and <a href="../law-of-total-probability/#plate-4-2">lesson 4, the law of total probability</a>, mixes spinners in that way.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 2.2, press Equal thirds, then drag the handle between crimson and grey-blue until crimson covers 150°. What happens to the other two chances, and to the sum?</summary>
+    <p>Crimson grows to 150/360 = 5/12. Grey-blue shrinks to 90°, so its chance falls from 1/3 to 1/4, and moss keeps 1/3. The sum stays 1: 5/12 + 3/12 + 4/12. A slice can grow only by taking rim from a neighbour.</p>
+  </details>
+  <div class="plate" id="plate-2-2">
+    <p class="plate-title"><b>Plate 2.2</b> · Paint the spinner</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="psvg drag" id="paintSvg" viewBox="0 0 360 230" role="group" aria-labelledby="paintTitle" style="aspect-ratio:360/230"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="paintTitle">A spinner with crimson, grey-blue and moss slices and a round handle on each border between them, beside three bars whose heights are the three chances.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>Drag a round handle on the rim to move a border between two slices, or start from a spinner below. The bars and the readouts give the distribution. Then choose which colours count for an event.</p>
+        <p class="small">Keyboard: Tab to a handle and use the arrow keys to move it by 5°.</p>
+        <div class="row" role="group" aria-label="Start from a spinner">
+          <button class="tog" type="button" data-p="180,300" aria-pressed="true">1/2, 1/3, 1/6</button>
+          <button class="tog" type="button" data-p="120,240" aria-pressed="false">Equal thirds</button>
+          <button class="tog" type="button" data-p="270,315" aria-pressed="false">3/4, 1/8, 1/8</button>
+        </div>
+        <dl class="ro">
+          <dt>Crimson</dt><dd id="paC"></dd>
+          <dt>Grey-blue</dt><dd id="paG"></dd>
+          <dt>Moss</dt><dd id="paM"></dd>
+          <dt>Sum</dt><dd id="paSum"></dd>
+        </dl>
+        <div class="row" role="group" aria-label="Colours in the event">
+          <button class="tog" type="button" data-c="0" aria-pressed="true">Crimson</button>
+          <button class="tog" type="button" data-c="1" aria-pressed="false">Grey-blue</button>
+          <button class="tog" type="button" data-c="2" aria-pressed="false">Moss</button>
+        </div>
+        <dl class="ro">
+          <dt>P(event)</dt><dd id="paEvent"></dd>
+        </dl>
+        <p class="status" id="paintStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds two functions to the leaf's library, <a href="../sam.js">sam.js</a>. <code>isDistribution</code> applies the two rules to a list of chances. <code>sampleFrom</code> makes one random try of a distribution: it lays the chances end to end from 0 to 1, like slices round a rim, and returns the position of the outcome a random number falls in, 0 for the first. Plates 2.1 and 2.3 spin with it.</p>
+<pre><code>var spinner = [1/2, 1/3, 1/6];     // crimson, grey-blue, moss
+isDistribution(spinner)            // true
+1/2 + 1/3 + 1/6                    // 0.9999999999999999: 1/3 is stored a little short,
+                                   // so isDistribution allows the sum to miss 1 by 10⁻⁹
+isDistribution([0.5, 0.4, 0.3])    // false: the chances add up to 1.2
+sampleFrom(spinner)                // 0, 1 or 2; 0 (crimson) about half the time
+spinner[0] + spinner[1]            // crimson or grey-blue: 5/6
+1 - spinner[2]                     // not moss: 5/6 again</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Which list could be the probability distribution of three outcomes?</p><div class="opts"><button class="opt" type="button">(0.5, 0.4, 0.3)</button><button class="opt" type="button">(0.6, 0.5, −0.1)</button><button class="opt" type="button" data-correct>(0.2, 0.3, 0.5)</button></div><p class="fb" hidden aria-live="polite">(0.2, 0.3, 0.5) keeps both rules: every chance is from 0 to 1, and they add up to 1. The chances (0.5, 0.4, 0.3) add up to 1.2, more than the whole. The list (0.6, 0.5, −0.1) adds up to 1, but no chance can be below 0: a share of a whole is never negative.</p></div>
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>On the spinner of Plate 2.1, what is the chance of grey-blue or moss in one spin?</p><div class="opts"><button class="opt" type="button">2/3: two colours of three</button><button class="opt" type="button" data-correct>1/2</button><button class="opt" type="button">1/18: 1/3 times 1/6</button></div><p class="fb" hidden aria-live="polite">One spin cannot stop on both, so the chances add: 1/3 + 1/6 = 2/6 + 1/6 = 1/2. Grey-blue and moss together cover 180°, the same as crimson. Two colours of three would be right only for equal slices. Multiplying is not the rule for "or": 1/18 is smaller than either chance alone, but an event with more outcomes in it cannot be less likely.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Three of the six check questions sit above, at the end of those two layers. The fourth sits in Layer 3, the fifth in Layer 4 and the sixth in Layer 5.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: what a distribution promises about a long run of spins, and what a forecast's chance of rain means; turning chances into angles and back; and the two towns' split read as one person's chances. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Reading a distribution: the long run, and a chance of rain</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See what a distribution promises about a long run, and what a 70% chance of rain means.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A distribution says what a long run comes close to. In Plate 2.1, press 600 spins: new run a few times; each run adds 600 spins to the tally. The share of spins on moss stays near 1/6 ≈ 0.167, and comes closer as the spins add up. The count on moss is a different matter: its distance from a sixth of the spins does not have to shrink, and it tends to grow.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: spin 6,000 times instead of 600. Is the count on moss more likely or less likely to land within 10 of a sixth of the spins? And the share on moss, within 0.01 of 1/6?</summary>
+    <p>The count is less likely to land within 10, and the share is more likely to land within 0.01. The table below gives the chances.</p>
+  </details>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Spins</th><th>Count on moss within 10 of a sixth</th><th>Share on moss within 0.01 of 1/6</th></tr></thead>
+      <tbody>
+        <tr><td>600</td><td>about 0.75</td><td>about 0.52</td></tr>
+        <tr><td>6,000</td><td>about 0.28</td><td>about 0.96</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>The chances in the table were worked out exactly from the spinner's distribution, by a rule that lesson 12, the binomial distribution, teaches. Exactly a sixth is unlikely either way: 600 spins give exactly 100 on moss with chance about 0.044, less than 1 in 20, and 6,000 spins give exactly 1,000 with chance about 0.014. Lesson 14, the law of large numbers, explains why the share settles while the count wanders.</p>
+    <p><strong>A chance of rain.</strong> A forecast of a 70% chance of rain tomorrow is a distribution with two outcomes: rain, 0.7, and no rain, 0.3. It adds up to 1. Tomorrow will bring one or the other, so one day cannot show whether the forecast was good. Many days can: of all the days with a 70% forecast, rain should come on about 7 in 10. A forecaster whose 70% days are rainy about 7 times in 10 is doing well, even on the days that stay dry.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>You spin the weighted spinner 600 times. Which is true of the count on moss?</p><div class="opts"><button class="opt" type="button">It is exactly 100, because a sixth of 600 is 100</button><button class="opt" type="button" data-correct>It is near 100, and exactly 100 has a chance of less than 1 in 20</button><button class="opt" type="button">It is sure to be between 90 and 110</button></div><p class="fb" hidden aria-live="polite">The distribution says moss has chance 1/6, so the count lands near 100, but a long run only comes close to its shares. Exactly 100 has chance about 0.044. Between 90 and 110 has chance about 0.75: likely, but far from sure.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">From chances to slices, and from slices to chances</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Turn a list of chances into angles and back, and check a spinner by its sum.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>Chances to slices.</strong> A slice's angle is 360° times its chance. The distribution (0.4, 0.35, 0.25) needs slices of 144°, 126° and 90°, which add up to 360°.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Slices to chances.</strong> A chance is the angle divided by 360°. A slice of 72° has chance 72/360 = 0.2, and a slice of 45° has chance 1/8.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Check by the sum.</strong> Slices of 150°, 100° and 100° add up to 350°, so 10° of the rim is left bare. Their chances, 5/12, 5/18 and 5/18, add up to 35/36. A pointer that stops on the bare 10° gives none of the three colours, so the list is not yet a distribution: paint the gap, or widen a slice.</p>
+    </div></li>
+    <li><div>
+      <p><strong>A slice in pieces.</strong> Paint crimson as two slices of 90°, one at the top of the rim and one at the bottom. The pointer stops in one of them with chance 90/360 + 90/360 = 1/2, the same as one slice of 180°. The two pieces are mutually exclusive, so their chances add. Only the total angle counts, not where the pieces sit.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: a spinner must give crimson the chance 0.5 and grey-blue 0.15, and moss the rest. How many degrees of the rim does moss need?</summary>
+    <p>126°. Moss has the chance 1 − 0.5 − 0.15 = 0.35, because the three must add up to 1, and 0.35 × 360° = 126°.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>On one spinner, crimson is a single slice of 120°. On another, crimson is three slices of 40° each, spread round the rim. Which gives crimson the larger chance?</p><div class="opts"><button class="opt" type="button">The spread one: it has more places to stop</button><button class="opt" type="button">The single slice: it is one wide target</button><button class="opt" type="button" data-correct>Neither: both give 1/3</button></div><p class="fb" hidden aria-live="polite">Every point of the rim is equally likely, so only the total angle counts: 40° + 40° + 40° = 120°, and 120/360 = 1/3 on both spinners. Where the slices sit, and how many pieces crimson is cut into, change nothing.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">One person or 30,000: the two towns' split as a distribution</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Read the two towns' split as one person's chances, then pick people at random.</span><span class="mins">about 7 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><a href="../../linear-algebra/eigenvectors/#plate-18-3">Linear Algebra lesson 18, eigenvectors</a>, followed 30,000 people between two towns. Each year 10% of Town A's people move to Town B, and 20% of Town B's people move to Town A. In the long run the split settles at 20,000 people in Town A and 10,000 in Town B: shares of 2/3 and 1/3.</p>
+    <p>Now pick one of the 30,000 people at random, each person as likely as every other. The outcome is the person's town, and its distribution is (2/3, 1/3): the person lives in Town A with chance 20,000/30,000 = 2/3. The same pair of numbers says two things. Read across many people, it gives the shares of everyone. Read for one person picked at random, it gives that person's chances. Plate 2.3 draws both: the people as dots, and one person's chances as a spinner.</p>
+    <p>Lesson 18 started its run from 3,000 people in Town A and 27,000 in Town B, which is the distribution (0.1, 0.9). <a href="../conditional-probability/#l3">Lesson 3, conditional probability</a>, and <a href="../law-of-total-probability/">lesson 4, the law of total probability</a>, start from that split again, and <a href="../markov-chains/">lesson 5, Markov chains</a>, follows one person from year to year with the chances of the yearly moves.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 2.3, press Lesson 18's start. One person is picked at random. What is the chance that they live in Town A?</summary>
+    <p>0.1, which is 3,000/30,000. The crimson slice shrinks to 36° of the rim, and in a run of 300 picks, about a tenth land in Town A.</p>
+  </details>
+  <div class="plate" id="plate-2-3">
+    <p class="plate-title"><b>Plate 2.3</b> · One person or 30,000</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="psvg" id="townSvg" viewBox="0 0 360 210" role="img" aria-labelledby="townTitle" style="aspect-ratio:360/210"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="townTitle">Two towns drawn as boxes of dots, each dot 1,000 people, Town A's dots crimson and Town B's slate; beside them, a spinner for one person picked at random, with a crimson slice for Town A and a slate slice for Town B.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>The slider sets how many of the 30,000 people live in Town A; the rest live in Town B. Pick one person at random, or run 300 picks, each from all 30,000 people.</p>
+        <div class="ctl">
+          <label for="townA">People in Town A: <output id="townAOut">20,000</output></label>
+          <input type="range" id="townA" min="0" max="30000" step="1000" value="20000">
+        </div>
+        <div class="row" role="group" aria-label="Splits">
+          <button class="tog" type="button" data-a="20000" aria-pressed="true">The long run: 20,000</button>
+          <button class="tog" type="button" data-a="3000" aria-pressed="false">Lesson 18's start</button>
+        </div>
+        <div class="row" role="group" aria-label="Pick people">
+          <button class="btn" type="button" id="pickOne">Pick one person</button>
+          <button class="tog" type="button" id="pickFixed">300 picks: fixed run</button>
+          <button class="tog" type="button" id="pickNew">300 picks: new run</button>
+        </div>
+        <dl class="ro">
+          <dt>Shares</dt><dd id="toShares"></dd>
+          <dt>One person</dt><dd id="toChance"></dd>
+          <dt>Picks</dt><dd id="toPicks"></dd>
+        </dl>
+        <p class="status" id="townStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Town B holds 10,000 of the 30,000 people. What share of the people live in Town B, and what is the chance that one person picked at random lives there?</p><div class="opts"><button class="opt" type="button" data-correct>1/3 and 1/3: one number, read two ways</button><button class="opt" type="button">1/3 of the people, but 1/2 for one person: they live in one of two towns</button><button class="opt" type="button">10,000 people, and a chance of 1/3</button></div><p class="fb" hidden aria-live="polite">Every person is equally likely to be picked, so one person's chance of Town B is the share of people in Town B: 10,000/30,000 = 1/3. Two towns do not make two equal chances, any more than three colours make three. And 10,000 is a count of people, while the share is 1/3: the share is the number that is also a chance.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A probability distribution gives every outcome a chance: each from 0 to 1, all adding up to 1. A spinner's distribution is its slices' shares of the rim. For outcomes that cannot happen together, the chance of an event is the sum of its outcomes' chances. A long run comes close to a distribution's shares, but never promises them exactly.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-2-1" data-level="seed" data-mode="number" data-answer="0.6" data-tolerance="0.01">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Slices from ratios</h3></div>
+  <p class="needs">Needs: this lesson (the two rules of a distribution).</p>
+  <p>A spinner has three slices. Crimson is twice as wide as grey-blue, and grey-blue is three times as wide as moss. What is the chance of crimson? Give a decimal, such as 0.25.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You are not told any angle. What do you know about the three chances together?</p></details><details class="hint"><summary>Hint 2</summary><p>Measure every slice in moss-widths. How many moss-widths is grey-blue, and how many is crimson?</p></details><details class="hint"><summary>Hint 3</summary><p>Moss is 1 width, grey-blue 3 and crimson 6: 10 widths cover the rim.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Measure in moss-widths: moss is 1, grey-blue is 3 × 1 = 3 and crimson is 2 × 3 = 6. The three slices cover the rim, so 10 widths make the whole, and the distribution is (6/10, 3/10, 1/10). The chance of crimson is 6/10 = <strong>0.6</strong>.</p><p>The reframe is that the rule "the chances add up to 1" turns ratios into chances: the ratios alone say nothing until the whole is fixed. In angles, the slices are 216°, 108° and 36°.</p></details>
+</article>
+<article class="challenge" id="challenge-2-2" data-level="branch" data-mode="number" data-answer="0.389" data-tolerance="0.005">
+  <div class="chead"><span class="chip branch">Branch</span><h3>The same colour twice</h3></div>
+  <p class="needs">Needs: this lesson (the weighted spinner and its distribution), lesson 1 (the grid of pairs of two spins), and a reframe this lesson does not state.</p>
+  <p>Spin the weighted spinner of Plate 2.1 twice: crimson a half, grey-blue a third and moss a sixth of the rim. What is the chance that both spins stop on the same colour? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The three colours are not equally likely, so the 9 pairs of colours are not equally likely either. Find outcomes that are.</p></details><details class="hint"><summary>Hint 2</summary><p>Cut the rim into 6 equal slices, each a sixth: 3 of them are crimson, 2 grey-blue and 1 moss. Now one spin has 6 equally likely outcomes, as the six-mark dial of lesson 1 had.</p></details><details class="hint"><summary>Hint 3</summary><p>Two spins then give 36 equally likely pairs of small slices. Count the pairs in which both are crimson, both grey-blue and both moss.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Cut the rim into 6 equal slices: 3 crimson, 2 grey-blue and 1 moss. Two spins give 6 × 6 = 36 equally likely pairs of slices, as in lesson 1's grid. Both crimson: 3 × 3 = 9 pairs. Both grey-blue: 2 × 2 = 4. Both moss: 1 × 1 = 1. So 9 + 4 + 1 = 14 of the 36 pairs match, and the chance is 14/36 = 7/18 ≈ <strong>0.389</strong>.</p><p>The reframe is to turn unequal outcomes back into equally likely ones by cutting them into equal pieces, so that lesson 1's counting works again. The same numbers can be read as (1/2)² + (1/3)² + (1/6)² = 9/36 + 4/36 + 1/36, a rule for two separate spins that <a href="../conditional-probability/">lesson 3, conditional probability</a>, and lesson 7, independent events, build. Three equal slices would give 1/3: unequal slices make a match more likely.</p></details>
+</article>
+<article class="challenge" id="challenge-2-3" data-level="canopy" data-mode="number" data-answer="0.361" data-tolerance="0.005">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Unequal marks on a small dial</h3></div>
+  <p class="needs">Needs: this lesson, lesson 1, and <a href="../../modular-arithmetic/modular-addition/">Modular arithmetic lesson 3, adding on the dial: modular addition</a>.</p>
+  <p>Mark the weighted spinner's slices as a dial of 3: crimson is the mark 0, grey-blue the mark 1 and moss the mark 2. Spin it twice and add the two marks on the dial, wrapping round as Modular arithmetic lesson 3 does: 2 and 2 land on 1. What is the chance that the sum lands on 0? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Which pairs of marks add up to 0 on a dial of 3? Remember that 3 wraps round to 0.</p></details><details class="hint"><summary>Hint 2</summary><p>The pairs are (0, 0), (1, 2) and (2, 1). The Branch's reframe gives each pair's chance: cut the rim into 6 equal slices and count among 36 equally likely pairs.</p></details><details class="hint"><summary>Hint 3</summary><p>(0, 0) is 3 × 3 = 9 pairs of small slices, (1, 2) is 2 × 1 = 2, and (2, 1) is 1 × 2 = 2.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>On a dial of 3, the sum is 0 for the pairs (0, 0), (1, 2) and (2, 1). Cut the rim into 6 equal slices, 3 for the mark 0, 2 for the mark 1 and 1 for the mark 2, so that two spins give 36 equally likely pairs of slices. (0, 0) takes 3 × 3 = 9 of them, (1, 2) takes 2 × 1 = 2 and (2, 1) takes 1 × 2 = 2. So the chance is 13/36 ≈ <strong>0.361</strong>.</p><p>The same count gives the whole distribution of the sum: 0 with 13/36, 1 with 13/36 (from (0, 1), (1, 0) and (2, 2): 6 + 6 + 1 pairs) and 2 with 10/36 (from (0, 2), (2, 0) and (1, 1): 3 + 3 + 4). It adds up to 36/36 = 1. One spin gave the mark 0 a half; after two spins added on the dial, no mark has more than 13/36, and the three chances are closer to a third each. Spin a third time and add again, and the sum lands on 0 with chance exactly 1/3. Spinning and adding on a dial mixes the chances towards equal: lesson 17, the stationary distribution, takes up that idea. Every pair and triple was checked by script with exact fractions.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 3, changing the room</b></p>
+  <p>This lesson gave every outcome its own chance, a distribution whose chances add up to 1, and read the two towns' split as one person's chances. Lesson 3 of this leaf, <a href="../conditional-probability/">changing the room: conditional probability</a>, asks what happens to the chances when something is already known, and some outcomes leave the room.</p>
+  <p class="exit">Two spins of the six-mark dial total 8. What is the chance that the first spin was a 6?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page takes lesson 1's share of equally likely outcomes to outcomes that are not equally likely, and names the list of their chances: a probability distribution, whose chances are each from 0 to 1 and add up to 1. Lesson 1 ended on a spinner with unequal slices, so this lesson starts from a spinner of three colours whose chances, a half, a third and a sixth, are its slices' shares of the rim. The same weighted spinner recurs in lessons 8, 10 and 18. Layer 5 plants the reading that the rest of Part II needs: the two towns' split of 30,000 people is also one person's chances, the reading on which lessons 3 to 5 build the Markov chain.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 2.1 lets the learner spin before the word distribution appears. The runs of 600 spins and the outlines of exact shares open only after the prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks how many of 600 spins stop on moss. Layer 1 asks what the eleven chances of lesson 1's totals add up to; Layer 2 asks what happens to the other chances when crimson grows to 150° (Plate 2.2); Layer 3 asks whether the count or the share is more likely to stay close in 6,000 spins; Layer 4 asks how many degrees moss needs; Layer 5 asks one person's chance of Town A from lesson 18's start (Plate 2.3).</li>
+      <li><strong>Misconception first.</strong> "Each named outcome is equally likely" (three colours, a third each) is cleared in Layer 1, by a pair: a family's monthly budget as a pie chart against the spinner. Both are shares of a whole that add up to the whole, and in both, equal slices are needed for equal shares; the pair breaks because the budget is spent once and exactly, while the spinner's shares are what a long run comes close to.</li>
+      <li><strong>Principle.</strong> A chance as a share of the rim, angle ÷ 360°; the distribution (1/2, 1/3, 1/6); the alternative name probability mass function; the chances add up to 1 because the slices cover the rim once.</li>
+      <li><strong>Statement.</strong> The two rules; mutually exclusive outcomes, whose chances add for an event; the complement again; lesson 1's rule as the equal case; a distribution as a vector, with the remark that a mixture, not a sum, of two distributions is a distribution. sam.js gains <code>isDistribution</code> and <code>sampleFrom</code>; the In code block shows why <code>isDistribution</code> allows a sum that misses 1 by 10⁻⁹.</li>
+      <li><strong>Application.</strong> The long-run reading: the share settles while the count's distance from a sixth tends to grow. The table's chances are exact binomial sums for the spinner's moss (the counts 90 to 110 against 990 to 1,010, and 94 to 106 against 940 to 1,060), and the chances of exactly a sixth, 0.0437 for 600 spins and 0.0138 for 6,000, were computed by script; lessons 12 and 14 are named in plain text. A 70% chance of rain is read as a distribution of two outcomes, judged over many days.</li>
+      <li><strong>Specifics.</strong> Chances to angles and back; a check by the sum; a slice cut into pieces keeps its chance.</li>
+      <li><strong>Exploration.</strong> The two towns' long-run split, 20,000 and 10,000, as one person's chances (2/3, 1/3), and lesson 18's start of 3,000 in Town A as (0.1, 0.9). The values are Linear Algebra lesson 18's, unchanged.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: each named outcome is equally likely (three colours of beads). Q2: chances may add up to more than 1, or be negative. Q3: the chance of grey-blue or moss is found by counting colours (2/3), or by multiplying. Q4: 600 spins must give exactly 100 on moss. Q5: where a slice sits on the rim, or how many pieces it is cut into, matters. Q6: one person's chance and the share of many people are different numbers.</li>
+      <li><strong>Challenges.</strong> Seed 2.1 is hard because it gives ratios and no angles: the learner must use the rule that the chances add up to 1 to fix the whole. Branch 2.2 is hard because no layer combines two spins of an unequal spinner, and the 9 pairs of colours are not equally likely; the reframe cuts the rim into 6 equal slices so that lesson 1's grid of 36 pairs applies. Canopy 2.3 is hard because it crosses into Modular arithmetic and needs the whole distribution of a wrapped sum; its solution notes that the chances move towards a third each, and that three spins land on 0 with chance exactly 1/3 (the other two marks then have 25/72 and 23/72), a seed for lesson 17. Every answer is a decimal, because the challenge box reads only the first number of a fraction; each was confirmed with exact fractions over every pair and triple.</li>
+      <li><strong>Plate purposes.</strong> Plate 2.1: three colours of different sizes do not share a long run equally; the run follows the slices' shares of the rim. Plate 2.2: a distribution is a list of chances that always adds up to 1, because a slice grows only by taking rim from a neighbour; an event's chance is the sum of its colours' chances. Plate 2.3: one list of shares describes many people and one person picked at random.</li>
+      <li><strong>Choices recorded.</strong> Crimson, grey-blue and moss are the weighted spinner's three slices, as the leaf's roadmap fixes them; in Plate 2.3, crimson is Town A, the event being counted, and slate is Town B. The runs labelled fixed are the same every time (a seeded run), so a caption or a check never depends on luck; the new runs use the browser's random numbers through <code>sampleFrom</code>, and no sentence on the page quotes the result of any run. Spinning honours reduced motion. Every number on the page was computed by script.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 2.1 to 2.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (isDistribution, sampleFrom). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* a run that is the same every time: a small seeded generator (mulberry32) */
+function seeded(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+/* a fraction in lowest terms, for readouts */
+function lowest(a, b){ var x = a, y = b; while (y){ var r = x % y; x = y; y = r; } return x ? (a / x) + '/' + (b / x) : '0/1'; }
+function shareText(deg){ if (deg === 0) return '0'; if (deg === 360) return '1'; return lowest(deg, 360) + ' ≈ ' + (deg / 360).toFixed(3); }
+function thousands(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+var COL = ['var(--v)', 'var(--av)', 'var(--eig)'];
+var NAMES = ['crimson', 'grey-blue', 'moss'];
+function polar(cx, cy, r, deg){ var a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+function wedge(cx, cy, r, a, b){
+  if (b - a >= 359.999) return 'M' + (cx - r) + ' ' + cy + ' A' + r + ' ' + r + ' 0 1 1 ' + (cx + r) + ' ' + cy + ' A' + r + ' ' + r + ' 0 1 1 ' + (cx - r) + ' ' + cy + ' Z';
+  var s = polar(cx, cy, r, a), e = polar(cx, cy, r, b);
+  return 'M' + cx + ' ' + cy + ' L' + s[0].toFixed(2) + ' ' + s[1].toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + (b - a > 180 ? 1 : 0) + ' 1 ' + e[0].toFixed(2) + ' ' + e[1].toFixed(2) + ' Z';
+}
+function hand(svg, cx, cy, len){
+  var g = mk('g', {}, svg);
+  mk('line', { x1: cx, y1: cy, x2: cx, y2: cy - len, style: 'stroke:var(--ink);stroke-width:5;stroke-linecap:round' }, g);
+  mk('circle', { cx: cx, cy: cy, r: 7, style: 'fill:var(--ink)' }, g);
+  return { g: g, deg: 0, set: function(d){ this.deg = d; g.setAttribute('transform', 'rotate(' + d.toFixed(1) + ' ' + cx + ' ' + cy + ')'); } };
+}
+function turn(h, target, then){
+  var from = h.deg % 360, to = target + 720;
+  if (still){ h.set(target); then(); return; }
+  var t0 = null;
+  function step(ts){
+    if (t0 === null) t0 = ts;
+    var u = Math.min(1, (ts - t0) / 650), e = 1 - Math.pow(1 - u, 3);
+    h.set(from + (to - from) * e);
+    if (u < 1) requestAnimationFrame(step); else { h.set(target); then(); }
+  }
+  requestAnimationFrame(step);
+}
+
+/* ========== Plate 2.1: spin 600 times ========== */
+(function(){
+  var svg = $('wheelSvg'), st = $('spinStatus');
+  var DIST = [1/2, 1/3, 1/6], EDGE = [0, 180, 300, 360];
+  var CX = 80, CY = 110, R = 74, counts, n, last, predicted = false, busy = false;
+  function reset(){ counts = [0, 0, 0]; n = 0; last = null; }
+  reset();
+  for (var i = 0; i < 3; i++){
+    mk('path', { d: wedge(CX, CY, R, EDGE[i], EDGE[i + 1]), style: 'fill:' + COL[i] + ';fill-opacity:.85;stroke:var(--ink);stroke-width:2;stroke-linejoin:round' }, svg);
+    var m = polar(CX, CY, R * 0.62, (EDGE[i] + EDGE[i + 1]) / 2);
+    mk('text', { x: m[0].toFixed(1), y: m[1].toFixed(1), 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:17px;font-weight:700;fill:var(--paper)' }, svg, (EDGE[i + 1] - EDGE[i]) + '°');
+  }
+  var h = hand(svg, CX, CY, R - 14);
+  /* the tally: one bar per colour */
+  var X0 = 184, BW = 36, STEP = 62, BASE = 180, TOP = 26, bars = [], outs = [], nums = [], labs = [];
+  mk('line', { x1: X0 - 8, y1: BASE, x2: X0 + 2 * STEP + BW + 8, y2: BASE, style: 'stroke:var(--ink);stroke-width:1.5' }, svg);
+  for (i = 0; i < 3; i++){
+    var x = X0 + i * STEP;
+    bars.push(mk('rect', { x: x, y: BASE, width: BW, height: 0, style: 'fill:' + COL[i] }, svg));
+    outs.push(mk('rect', { x: x - 2, y: BASE, width: BW + 4, height: 0, style: 'fill:none;stroke:var(--eig);stroke-width:2;stroke-dasharray:4 3' }, svg));
+    nums.push(mk('text', { x: x + BW / 2, y: BASE - 6, 'text-anchor': 'middle', style: MONO + ';font-size:13px;fill:var(--ink)' }, svg, ''));
+    labs.push(mk('text', { x: x + BW / 2, y: BASE + 18, 'text-anchor': 'middle', style: MONO + ';font-size:11.5px;fill:var(--ink)' }, svg, NAMES[i]));
+  }
+  function paint(){
+    var most = Math.max(counts[0], counts[1], counts[2], predicted ? n / 2 : 0);
+    var unit = most ? (BASE - TOP - 18) / most : 0;
+    for (var i = 0; i < 3; i++){
+      var hgt = counts[i] * unit;
+      bars[i].setAttribute('y', (BASE - hgt).toFixed(1)); bars[i].setAttribute('height', hgt.toFixed(1));
+      var e = predicted ? n * DIST[i] * unit : 0;
+      outs[i].setAttribute('y', (BASE - e).toFixed(1)); outs[i].setAttribute('height', e.toFixed(1));
+      nums[i].setAttribute('y', (BASE - Math.max(hgt, e) - 6).toFixed(1));
+      nums[i].textContent = n ? String(counts[i]) : '';
+      labs[i].setAttribute('style', MONO + ';font-size:11.5px;fill:var(--ink)' + (last === i ? ';font-weight:700' : ''));
+    }
+    $('roLast').textContent = last === null ? 'none yet' : NAMES[last];
+    $('roN').textContent = thousands(n);
+    $('roCounts').textContent = n ? 'crimson ' + thousands(counts[0]) + ', grey-blue ' + thousands(counts[1]) + ', moss ' + thousands(counts[2]) : 'none yet';
+    $('roMoss').textContent = !predicted ? 'predict first' : n ? thousands(counts[2]) + ' of ' + thousands(n) + ' ≈ ' + (counts[2] / n).toFixed(3) + '; a sixth of the spins is ' + thousands(Math.round(n / 6 * 10) / 10) : 'a sixth of the spins: 1/6 ≈ 0.167';
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  /* where the pointer rests: a point of the colour's slice */
+  function restIn(c, rand){ return EDGE[c] + 4 + rand() * (EDGE[c + 1] - EDGE[c] - 8); }
+  $('spin1').addEventListener('click', function(){
+    if (busy) return; busy = true;
+    var c = sampleFrom(DIST);
+    turn(h, restIn(c, Math.random), function(){
+      counts[c]++; n++; last = c; busy = false; paint();
+      say(predicted ? 'The pointer stopped on ' + NAMES[c] + '. Its bar grew by one.' : 'The pointer stopped on ' + NAMES[c] + '. Spin a few more, then answer the prediction to open the long runs.');
+    });
+  });
+  function run(rand, label){
+    if (!predicted){ say('Answer the prediction above the plate first: about how many of 600 spins stop on moss?', 'off'); return; }
+    for (var i = 0; i < 600; i++){ var c = sampleFrom(DIST, rand); counts[c]++; n++; last = c; }
+    h.set(restIn(last, rand)); paint();
+    say(label + ' The dashed green outlines show where each bar would stand at exactly a half, a third and a sixth of the spins.', 'on');
+  }
+  $('runFixed').addEventListener('click', function(){ reset(); run(seeded(1), 'The fixed run of 600 spins, the same every time.'); });
+  $('runNew').addEventListener('click', function(){ run(Math.random, '600 more spins with new random numbers, added to the tally.'); });
+  $('spinReset').addEventListener('click', function(){ reset(); h.set(0); paint(); say('The tally is empty. Press Spin once.'); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; paint(); say('The runs are open. Run 600 spins and compare each bar with its outline.'); }); });
+  paint(); say('Press Spin once to spin the pointer.');
+})();
+
+/* ========== Plate 2.2: paint the spinner ========== */
+(function(){
+  var svg = $('paintSvg'), st = $('paintStatus'), pb = all('#plate-2-2 [data-p]'), cb = all('#plate-2-2 [data-c]');
+  var CX = 112, CY = 115, R = 92, b = [180, 300], inE = [true, false, false];
+  var slices = [], labs = [], knobs = [], bars = [], fr = [];
+  for (var i = 0; i < 3; i++){
+    slices.push(mk('path', { style: 'fill:' + COL[i] + ';fill-opacity:.85;stroke:var(--ink);stroke-width:2;stroke-linejoin:round' }, svg));
+  }
+  for (i = 0; i < 3; i++) labs.push(mk('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:16px;font-weight:700;fill:var(--paper)' }, svg));
+  mk('circle', { cx: CX, cy: CY, r: 4, style: 'fill:var(--ink)' }, svg);
+  for (i = 0; i < 2; i++){
+    var k = mk('g', { 'class': 'knob', tabindex: 0, role: 'slider', 'aria-label': i === 0 ? 'Border between crimson and grey-blue, in degrees' : 'Border between grey-blue and moss, in degrees', 'aria-valuemin': 5, 'aria-valuemax': 355, 'data-i': i }, svg);
+    mk('circle', { 'class': 'ring', r: 18, style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3' }, k);
+    mk('circle', { r: 20, style: 'fill:transparent' }, k);
+    mk('circle', { r: 11, style: 'fill:var(--paper);stroke:var(--ink);stroke-width:4' }, k);
+    knobs.push(k);
+  }
+  /* the bars: one per colour, height = chance */
+  var X0 = 236, BW = 28, STEP = 40, BASE = 196, H = 160;
+  mk('line', { x1: X0 - 6, y1: BASE, x2: X0 + 2 * STEP + BW + 6, y2: BASE, style: 'stroke:var(--ink);stroke-width:1.5' }, svg);
+  mk('line', { x1: X0 - 6, y1: BASE - H, x2: X0 + 2 * STEP + BW + 6, y2: BASE - H, style: 'stroke:var(--mist);stroke-width:1;stroke-dasharray:3 3' }, svg);
+  mk('text', { x: X0 - 10, y: BASE - H + 4, 'text-anchor': 'end', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, '1');
+  mk('text', { x: X0 - 10, y: BASE + 4, 'text-anchor': 'end', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, '0');
+  for (i = 0; i < 3; i++){
+    var x = X0 + i * STEP;
+    bars.push(mk('rect', { x: x, y: BASE, width: BW, height: 0, style: 'fill:' + COL[i] }, svg));
+    fr.push(mk('text', { x: x + BW / 2, 'text-anchor': 'middle', style: MONO + ';font-size:13px;fill:var(--ink)' }, svg));
+  }
+  mk('text', { x: X0 + STEP + BW / 2, y: BASE + 22, 'text-anchor': 'middle', style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'the chances');
+  function degs(){ return [b[0], b[1] - b[0], 360 - b[1]]; }
+  function draw(){
+    var d = degs(), edge = [0, b[0], b[1], 360];
+    for (var i = 0; i < 3; i++){
+      slices[i].setAttribute('d', wedge(CX, CY, R, edge[i], edge[i + 1]));
+      var m = polar(CX, CY, R * 0.62, (edge[i] + edge[i + 1]) / 2);
+      labs[i].setAttribute('x', m[0].toFixed(1)); labs[i].setAttribute('y', m[1].toFixed(1));
+      labs[i].textContent = d[i] >= 40 ? d[i] + '°' : '';
+      var hgt = d[i] / 360 * H;
+      bars[i].setAttribute('y', (BASE - hgt).toFixed(1)); bars[i].setAttribute('height', hgt.toFixed(1));
+      fr[i].setAttribute('y', (BASE - hgt - 6).toFixed(1)); fr[i].textContent = lowest(d[i], 360);
+    }
+    for (i = 0; i < 2; i++){
+      var e = polar(CX, CY, R, b[i]);
+      knobs[i].setAttribute('transform', 'translate(' + e[0].toFixed(1) + ' ' + e[1].toFixed(1) + ')');
+      knobs[i].setAttribute('aria-valuenow', b[i]);
+    }
+    $('paC').textContent = d[0] + '° → ' + shareText(d[0]);
+    $('paG').textContent = d[1] + '° → ' + shareText(d[1]);
+    $('paM').textContent = d[2] + '° → ' + shareText(d[2]);
+    var p = d.map(function(x){ return x / 360; });
+    $('paSum').textContent = d[0] + '° + ' + d[1] + '° + ' + d[2] + '° = 360°' + (isDistribution(p) ? ': the chances add up to 1' : '');
+    var ev = 0, parts = [];
+    for (i = 0; i < 3; i++) if (inE[i]){ ev += d[i]; parts.push(lowest(d[i], 360)); }
+    $('paEvent').textContent = parts.length === 0 ? 'no colour: 0' : (parts.length > 1 ? parts.join(' + ') + ' = ' : '') + shareText(ev);
+    press(pb, function(x){ var v = x.getAttribute('data-p').split(',').map(Number); return v[0] === b[0] && v[1] === b[1]; });
+    press(cb, function(x){ return inE[Number(x.getAttribute('data-c'))]; });
+  }
+  function say(msg){ st.className = 'status'; st.textContent = msg; }
+  function setB(i, v){
+    v = Math.round(v / 5) * 5;
+    v = i === 0 ? P.clamp(v, 5, b[1] - 5) : P.clamp(v, b[0] + 5, 355);
+    if (v === b[i]) return;
+    b[i] = v; draw();
+    var d = degs();
+    say(i === 0 ? 'Crimson and grey-blue traded rim: crimson ' + d[0] + '°, grey-blue ' + d[1] + '°. Moss did not change, and the sum is still 1.' : 'Grey-blue and moss traded rim: grey-blue ' + d[1] + '°, moss ' + d[2] + '°. Crimson did not change, and the sum is still 1.');
+  }
+  pb.forEach(function(x){ x.addEventListener('click', function(){ var v = x.getAttribute('data-p').split(',').map(Number); b = [v[0], v[1]]; draw(); say('A new spinner. Its chances still add up to 1.'); }); });
+  cb.forEach(function(x){ x.addEventListener('click', function(){ var c = Number(x.getAttribute('data-c')); inE[c] = !inE[c]; draw(); say('The event holds the colours that are pressed. Its chance is the sum of their chances, because one spin stops on only one colour.'); }); });
+  function toSvg(e){ var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: CX, y: CY }; }
+  var active = -1, queued = null;
+  knobs.forEach(function(k, i){
+    k.addEventListener('pointerdown', function(e){ active = i; try { svg.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); k.focus({ preventScroll: true }); });
+    k.addEventListener('touchstart', function(e){ e.preventDefault(); }, { passive: false });
+    k.addEventListener('keydown', function(e){
+      var d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+      if (d){ e.preventDefault(); setB(i, b[i] + d); }
+    });
+  });
+  svg.addEventListener('pointermove', function(e){
+    if (active < 0) return;
+    var q = toSvg(e), d = Math.atan2(q.x - CX, CY - q.y) * 180 / Math.PI; if (d < 0) d += 360;
+    if (queued === null) requestAnimationFrame(function(){ if (active >= 0 && queued !== null) setB(active, queued); queued = null; });
+    queued = d;
+  });
+  svg.addEventListener('pointerup', function(){ active = -1; });
+  svg.addEventListener('pointercancel', function(){ active = -1; });
+  draw(); say('Drag a handle, or start from a spinner. The three chances always add up to 1.');
+})();
+
+/* ========== Plate 2.3: one person or 30,000 ========== */
+(function(){
+  var svg = $('townSvg'), st = $('townStatus'), ab = all('#plate-2-3 [data-a]'), slider = $('townA');
+  var TOTAL = 30000, a = 20000, picks = 0, inA = 0, ring = null;
+  var CX = 300, CY = 98, R = 48, G = 17, dotsA = [], dotsB = [];
+  function panel(x0, name){
+    mk('text', { x: x0 + 3 * G - G / 2, y: 22, 'text-anchor': 'middle', style: FONT + ';font-size:16px;font-weight:700;fill:var(--ink)' }, svg, name);
+    mk('rect', { x: x0 - 8, y: 32, width: 6 * G + 4, height: 5 * G + 8, rx: 6, style: 'fill:var(--surface);stroke:var(--res);stroke-width:1.5' }, svg);
+    var out = [];
+    for (var r = 0; r < 5; r++) for (var c = 0; c < 6; c++)
+      out.push(mk('circle', { cx: x0 + c * G, cy: 44 + r * G, r: 6 }, svg));
+    return out;
+  }
+  dotsA = panel(14, 'Town A'); dotsB = panel(134, 'Town B');
+  var cntA = mk('text', { x: 14 + 2.5 * G, y: 148, 'text-anchor': 'middle', style: MONO + ';font-size:14px;fill:var(--ink)' }, svg);
+  var cntB = mk('text', { x: 134 + 2.5 * G, y: 148, 'text-anchor': 'middle', style: MONO + ';font-size:14px;fill:var(--ink)' }, svg);
+  mk('text', { x: 125, y: 180, 'text-anchor': 'middle', style: MONO + ';font-size:13px;fill:var(--muted)' }, svg, 'each dot: 1,000 people');
+  var sA = mk('path', { style: 'fill:var(--v);fill-opacity:.85;stroke:var(--ink);stroke-width:2;stroke-linejoin:round' }, svg);
+  var sB = mk('path', { style: 'fill:var(--res);fill-opacity:.35;stroke:var(--ink);stroke-width:2;stroke-linejoin:round' }, svg);
+  var h = hand(svg, CX, CY, R - 8);
+  mk('text', { x: CX, y: CY + R + 22, 'text-anchor': 'middle', style: MONO + ';font-size:13px;fill:var(--muted)' }, svg, 'one person');
+  var spinLab = mk('text', { x: CX, y: CY + R + 40, 'text-anchor': 'middle', style: MONO + ';font-size:13px;fill:var(--ink)' }, svg);
+  function dist(){ return [a / TOTAL, 1 - a / TOTAL]; }
+  function draw(){
+    var k = a / 1000;
+    dotsA.forEach(function(d, i){ d.setAttribute('style', i < k ? 'fill:var(--v)' : 'fill:none;stroke:var(--mist);stroke-width:1;stroke-dasharray:2 2'); });
+    dotsB.forEach(function(d, i){ d.setAttribute('style', i < 30 - k ? 'fill:var(--res)' : 'fill:none;stroke:var(--mist);stroke-width:1;stroke-dasharray:2 2'); });
+    if (ring){ ring.remove(); ring = null; }
+    cntA.textContent = thousands(a); cntB.textContent = thousands(TOTAL - a);
+    var deg = a / TOTAL * 360;
+    sA.setAttribute('d', deg > 0 ? wedge(CX, CY, R, 0, deg) : '');
+    sB.setAttribute('d', deg < 360 ? wedge(CX, CY, R, deg, 360) : '');
+    spinLab.textContent = 'Town A: ' + Math.round(deg) + '°';
+    $('townAOut').textContent = thousands(a);
+    $('toShares').textContent = 'Town A ' + shareText(a / 1000 * 12) + ', Town B ' + shareText((TOTAL - a) / 1000 * 12);
+    $('toChance').textContent = '(' + lowest(a / 1000, 30) + ', ' + lowest(30 - a / 1000, 30) + ')' + (isDistribution(dist()) ? ', adding up to 1' : '');
+    $('toPicks').textContent = picks ? inA + ' of ' + picks + ' in Town A ≈ ' + (inA / picks).toFixed(3) : 'none yet';
+    press(ab, function(x){ return Number(x.getAttribute('data-a')) === a; });
+    slider.value = a;
+  }
+  function setA(v, msg){ a = v; picks = 0; inA = 0; draw(); st.className = 'status'; st.textContent = msg; }
+  function mark(town, rand){
+    var pool = town === 0 ? dotsA.slice(0, a / 1000) : dotsB.slice(0, 30 - a / 1000);
+    if (ring){ ring.remove(); ring = null; }
+    if (!pool.length) return;
+    var d = pool[Math.floor(rand() * pool.length)];
+    ring = mk('circle', { cx: d.getAttribute('cx'), cy: d.getAttribute('cy'), r: 9.5, style: 'fill:none;stroke:var(--av);stroke-width:3' }, svg);
+  }
+  function restIn(town, rand){ var deg = a / TOTAL * 360; return town === 0 ? 2 + rand() * Math.max(0, deg - 4) : deg + 2 + rand() * Math.max(0, 356 - deg); }
+  var busy = false;
+  $('pickOne').addEventListener('click', function(){
+    if (busy) return; busy = true;
+    var town = sampleFrom(dist());
+    turn(h, restIn(town, Math.random), function(){
+      picks++; if (town === 0) inA++; busy = false; draw(); mark(town, Math.random);
+      st.className = 'status'; st.textContent = 'The person ringed in grey-blue lives in Town ' + (town === 0 ? 'A' : 'B') + '. Every one of the 30,000 was as likely to be picked.';
+    });
+  });
+  function run(rand, label){
+    var town = 0;
+    for (var i = 0; i < 300; i++){ town = sampleFrom(dist(), rand); picks++; if (town === 0) inA++; }
+    h.set(restIn(town, rand)); draw(); mark(town, rand);
+    st.className = 'status on'; st.textContent = label + ' Compare the share of picks in Town A with the share of people who live there.';
+  }
+  $('pickFixed').addEventListener('click', function(){ picks = 0; inA = 0; run(seeded(2), 'The fixed run of 300 picks, the same every time.'); });
+  $('pickNew').addEventListener('click', function(){ run(Math.random, '300 more picks with new random numbers, added to the count.'); });
+  ab.forEach(function(x){ x.addEventListener('click', function(){ setA(Number(x.getAttribute('data-a')), x.getAttribute('data-a') === '3000' ? 'Lesson 18\u2019s start: 3,000 people in Town A and 27,000 in Town B.' : 'The long-run split: 20,000 people in Town A and 10,000 in Town B.'); }); });
+  slider.addEventListener('input', function(){ setA(Number(slider.value), 'The picks start again from 0.'); });
+  draw(); st.className = 'status'; st.textContent = 'Pick one person, or run 300 picks.';
+})();
+});
+</script>
+</body>
+</html>

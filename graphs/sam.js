@@ -42,3 +42,64 @@ function outDegree(G, v){
 function inDegree(G, v){
   return G.edges.filter(function(e){ return e[1] === v; }).length;
 }
+
+// page 03: reachable. The vertices that v reaches, v itself included: those at the end of
+// some path from v. Along lines a path may use an edge either way; along arrows it goes
+// only from tail to head. The search starts at v and keeps taking the next vertex it has
+// found, adding every vertex one edge further on that it has not met before.
+// For the little web, reachable(W, "A") is ["A", "B", "C"], and reachable(W, "D") is all five.
+function reachable(G, v){
+  var seen = [v], todo = [v];
+  while (todo.length){
+    var u = todo.shift();
+    G.edges.forEach(function(e){
+      var w = null;
+      if (e[0] === u) w = e[1];
+      else if (!G.directed && e[1] === u) w = e[0];
+      if (w !== null && seen.indexOf(w) < 0){ seen.push(w); todo.push(w); }
+    });
+  }
+  return G.vertices.filter(function(w){ return seen.indexOf(w) >= 0; });
+}
+
+// page 03: components. The groups of vertices that reach each other both ways, in vertex order.
+// Along lines reach always goes both ways, so these are the islands of the graph, and the
+// graph is connected exactly when there is one. Along arrows they are the strongly connected
+// groups. For the little web, components(W) is [["A", "B", "C"], ["D", "E"]].
+function components(G){
+  var groups = [], placed = [];
+  G.vertices.forEach(function(v){
+    if (placed.indexOf(v) >= 0) return;
+    var group = reachable(G, v).filter(function(w){ return reachable(G, w).indexOf(v) >= 0; });
+    group.forEach(function(w){ placed.push(w); });
+    groups.push(group);
+  });
+  return groups;
+}
+
+// page 04: adjacency. The adjacency matrix of G, as an array of rows, in the order of
+// G.vertices. Column j lists where the edges of vertex j go: the entry in row i, column j
+// is 1 when an edge runs from vertex j to vertex i, and 0 otherwise. An edge with no
+// direction runs both ways, so it fills two entries and the matrix is symmetric; an arrow
+// fills one. A loop [v, v] puts a 1 on the diagonal.
+// For the little web, adjacency(W)[2] is [1, 1, 0, 1, 0]: C is reached from A, B and D.
+function adjacency(G){
+  var n = G.vertices.length, out = [];
+  for (var i = 0; i < n; i++){ out.push([]); for (var j = 0; j < n; j++) out[i].push(0); }
+  G.edges.forEach(function(e){
+    var j = G.vertices.indexOf(e[0]), i = G.vertices.indexOf(e[1]);
+    out[i][j] = 1;
+    if (!G.directed) out[j][i] = 1;
+  });
+  return out;
+}
+
+// page 04: spread. The matrix A times the list x, one number per vertex. Read across the
+// rows, entry i adds up x[j] for every j with an edge into i, weighted by the entry A[i][j];
+// read down the columns, each vertex sends its number along every edge out of it.
+// For the little web, spread(adjacency(W), [1, 1, 1, 1, 1]) is [1, 1, 3, 1, 1], the in-degrees.
+function spread(A, x){
+  return A.map(function(row){
+    return row.reduce(function(s, a, j){ return s + a * x[j]; }, 0);
+  });
+}

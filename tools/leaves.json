@@ -924,8 +924,63 @@
     },
     {
      "title": "PageRank",
-     "brief": "A search ranking is the eigenvector of a web graph.",
-     "needs": "lesson 19; Graphs lessons 1 to 4; Probability lessons 1 to 5"
+     "standard_term": "PageRank",
+     "slug": "pagerank",
+     "status": "built",
+     "brief": "<b>PageRank</b> ranks web pages by the share of time a random surfer, who sometimes jumps, spends on each.",
+     "needs": "lesson 19; Graphs lessons 1 to 4; Probability lessons 1 to 5",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Surf the little web"
+      },
+      {
+       "k": 2,
+       "name": "Pass the votes until they settle"
+      },
+      {
+       "k": 3,
+       "name": "A link farm"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "PageRank: the eigenvector behind search ranking",
+     "description": "PageRank ranks web pages by the share of time a random surfer, who sometimes jumps, spends on each. Surf a little web and predict the top page.",
+     "idea": "PageRank ranks web pages by the share of time a random surfer, who sometimes jumps, spends on each.",
+     "prerequisites": [
+      8,
+      9,
+      18,
+      19
+     ],
+     "cross_prerequisites": {
+      "graphs": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "probability": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "teaches": [
+      "PageRank",
+      "random surfer",
+      "damping factor",
+      "Google matrix",
+      "power iteration"
+     ],
+     "card": "#surfSvg",
+     "published": "2026-12-24"
     },
     {
      "title": "PCA",
@@ -1082,6 +1137,36 @@
      "page": 12,
      "fruit": "hill-cipher",
      "def": "Finding a cipher's key from message letters whose secret letters are known. A matrix key keeps sums, so a few known pairs give the whole key away. Taught in the Hill cipher fruit, which hangs from lesson 12."
+    },
+    {
+     "term": "PageRank",
+     "page": 19,
+     "fruit": "pagerank",
+     "def": "A ranking of web pages: the share of time a random surfer, who follows a link with chance d and otherwise jumps to any page, spends on each page in the long run. It is the eigenvector with eigenvalue 1 of the Google matrix, with entries adding up to 1. Taught in the PageRank fruit, which hangs from lesson 19."
+    },
+    {
+     "term": "random surfer",
+     "page": 19,
+     "fruit": "pagerank",
+     "def": "A reader who clicks one of the links of the page they are on, chosen at random, again and again: a Markov chain on the pages of a web. Taught in the PageRank fruit, which hangs from lesson 19."
+    },
+    {
+     "term": "damping factor",
+     "page": 19,
+     "fruit": "pagerank",
+     "def": "The chance d that the random surfer follows a link; with chance 1 − d it jumps to a page chosen at random. Brin and Page usually set it to 0.85. Taught in the PageRank fruit, which hangs from lesson 19."
+    },
+    {
+     "term": "Google matrix",
+     "page": 19,
+     "fruit": "pagerank",
+     "def": "The transition matrix of the damped random surfer, G = dS + ((1 − d) ÷ n)J, where S splits each page's vote among its links and J is the matrix of 1s. Each column adds up to 1. Taught in the PageRank fruit, which hangs from lesson 19."
+    },
+    {
+     "term": "power iteration",
+     "page": 19,
+     "fruit": "pagerank",
+     "def": "Finding the eigenvector of the largest eigenvalue by multiplying a starting vector by the matrix again and again. Taught in the PageRank fruit, which hangs from lesson 19."
     },
     {
      "term": "elimination",
@@ -2055,7 +2140,7 @@
      "title": "Getting there",
      "standard_term": "connected graph",
      "slug": "connected-graphs",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>connected graph</b> has a path along its edges between every pair of vertices.",
      "demos": [
       {
@@ -2076,14 +2161,29 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "which vertices reach which, and the trap a one-way web can hold"
+     "forward": "which vertices reach which, and the trap a one-way web can hold",
+     "seo_title": "Connected graphs: paths, islands and reach",
+     "description": "A connected graph has a path along its edges between every pair of vertices. Spread the news, predict who hears it, then see why.",
+     "idea": "A connected graph has a path along its edges between every pair of vertices.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "path",
+      "connected graph",
+      "component",
+      "strongly connected"
+     ],
+     "card": "#newsSvg",
+     "published": "2026-12-23"
     },
     {
      "number": 4,
      "title": "The graph as a table",
      "standard_term": "adjacency matrix",
      "slug": "adjacency-matrix",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>adjacency matrix</b> of a graph has a 1 where an edge joins two vertices, and 0 elsewhere.",
      "demos": [
       {
@@ -2104,7 +2204,22 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the graph as a matrix that passes scores along its arrows"
+     "forward": "the graph as a matrix that passes scores along its arrows",
+     "seo_title": "Adjacency matrix: a graph as a table of numbers",
+     "description": "The adjacency matrix of a graph has a 1 where an edge joins two vertices, and 0 elsewhere. Fill the table, predict its 1s, then see why.",
+     "idea": "The adjacency matrix of a graph has a 1 where an edge joins two vertices, and 0 elsewhere.",
+     "prerequisites": [
+      1,
+      2,
+      3
+     ],
+     "teaches": [
+      "adjacency matrix",
+      "spread",
+      "adjacency list"
+     ],
+     "card": "#fillBox",
+     "published": "2026-12-23"
     },
     {
      "number": 5,
@@ -2487,6 +2602,71 @@
      "term": "weighted graph",
      "page": 2,
      "def": "A graph whose edges or arrows each carry a number, called a weight, such as a share of people or the length of a road."
+    },
+    {
+     "term": "walk",
+     "page": 3,
+     "def": "A list of vertices in which each one is joined by an edge to the next. A walk may visit a vertex more than once."
+    },
+    {
+     "term": "path",
+     "page": 3,
+     "def": "A walk that visits no vertex twice. Along arrows, each step of a path goes from an arrow's tail to its head."
+    },
+    {
+     "term": "reach",
+     "page": 3,
+     "def": "The house word for having a path: one vertex reaches another when a path joins them. Also called reachability."
+    },
+    {
+     "term": "island",
+     "page": 3,
+     "def": "The house word for a component: a group of vertices that all reach one another, with no edge leaving the group."
+    },
+    {
+     "term": "connected graph",
+     "page": 3,
+     "def": "A graph with a path between every pair of vertices: every vertex reaches every other. It has exactly one component."
+    },
+    {
+     "term": "component",
+     "page": 3,
+     "def": "A group of vertices in which every vertex reaches every other, and which reaches nothing outside itself. Every vertex lies in exactly one."
+    },
+    {
+     "term": "strongly connected",
+     "page": 3,
+     "def": "Said of a directed graph in which every vertex reaches every other along the arrows. Pages that reach each other both ways form a strongly connected group."
+    },
+    {
+     "term": "bridge",
+     "page": 3,
+     "def": "An edge whose removal splits a component in two. An edge that lies on a ring of edges is never a bridge."
+    },
+    {
+     "term": "diameter",
+     "page": 3,
+     "def": "The most steps between any two vertices of a connected graph, each counted along a shortest path between them."
+    },
+    {
+     "term": "adjacency matrix",
+     "page": 4,
+     "def": "A table with a row and a column for each vertex, holding 1 where an edge joins the two and 0 elsewhere. In this leaf, column j lists where the edges of vertex j go."
+    },
+    {
+     "term": "spread",
+     "page": 4,
+     "def": "The house word for multiplying an adjacency matrix by a list of numbers, one per vertex: each vertex passes its number along every edge out of it, and collects what arrives."
+    },
+    {
+     "term": "adjacency list",
+     "page": 4,
+     "def": "Another way to store a graph: for each vertex, the list of vertices its edges go to. It takes less room than the matrix when edges are few."
+    },
+    {
+     "term": "weighted adjacency matrix",
+     "page": 4,
+     "def": "An adjacency matrix whose cells hold the weights on the edges instead of 1s, such as the shares of people that move between the two towns each year."
     }
    ]
   },
@@ -2494,7 +2674,7 @@
    "slug": "probability",
    "name": "Probability",
    "group": "Chance and data",
-   "status": "hatched",
+   "status": "building",
    "target": 18,
    "brief": "Probability is the share of the outcomes that count.",
    "sentence": "Probability is the share of the outcomes that count, and conditioning means changing which outcomes are in the room.",
@@ -2521,7 +2701,7 @@
      "title": "The share that counts",
      "standard_term": "probability of an event",
      "slug": "probability-of-an-event",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>probability of an event</b> is the share of equally likely outcomes in which the event happens.",
      "demos": [
       {
@@ -2542,14 +2722,28 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "outcomes, events and probability as a share, with the 36 pairs of two spins"
+     "forward": "outcomes, events and probability as a share, with the 36 pairs of two spins",
+     "seo_title": "Probability of an event: chance as a share",
+     "description": "The probability of an event is the share of equally likely outcomes in which it happens. Spin a dial twice, predict the most common total, then see why.",
+     "idea": "The probability of an event is the share of equally likely outcomes in which the event happens.",
+     "prerequisites": [],
+     "teaches": [
+      "probability of an event",
+      "outcome",
+      "equally likely",
+      "sample space",
+      "event",
+      "complement"
+     ],
+     "card": "#spinSvg",
+     "published": "2026-12-23"
     },
     {
      "number": 2,
      "title": "Adding up to one",
      "standard_term": "probability distributions",
      "slug": "probability-distributions",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>probability distribution</b> gives every outcome a probability, and the probabilities add up to 1.",
      "demos": [
       {
@@ -2570,14 +2764,26 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "a distribution as chances that add up to 1, and the two towns' split as one person's chances"
+     "forward": "a distribution as chances that add up to 1, and the two towns' split as one person's chances",
+     "seo_title": "Probability distributions: chances adding to 1",
+     "description": "A probability distribution gives every outcome a probability, and the probabilities add up to 1. Spin a weighted spinner and predict the long run.",
+     "idea": "A probability distribution gives every outcome a probability, and the probabilities add up to 1.",
+     "prerequisites": [
+      1
+     ],
+     "teaches": [
+      "probability distribution",
+      "mutually exclusive"
+     ],
+     "card": "#wheelSvg",
+     "published": "2026-12-24"
     },
     {
      "number": 3,
      "title": "Changing the room",
      "standard_term": "conditional probability",
      "slug": "conditional-probability",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>conditional probability</b> of A given B is the share of B's outcomes in which A also happens.",
      "demos": [
       {
@@ -2598,14 +2804,27 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the chance given a condition, and the two towns' moves as conditional chances"
+     "forward": "the chance given a condition, and the two towns' moves as conditional chances",
+     "seo_title": "Conditional probability: A given B, visually",
+     "description": "The conditional probability of A given B is the share of B's outcomes in which A also happens. Shrink the room of two spins, predict, then see why.",
+     "idea": "The conditional probability of A given B is the share of B's outcomes in which A also happens.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "conditional probability",
+      "multiplication rule"
+     ],
+     "card": "#roomSvg",
+     "published": "2026-12-24"
     },
     {
      "number": 4,
      "title": "Every road in",
      "standard_term": "law of total probability",
      "slug": "law-of-total-probability",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>law of total probability</b> adds each case's chance times the event's chance in that case.",
      "demos": [
       {
@@ -2626,14 +2845,28 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "next year's split as the chances in each case weighted by this year's, a matrix times a vector"
+     "forward": "next year's split as the chances in each case weighted by this year's, a matrix times a vector",
+     "seo_title": "Law of total probability, explained visually",
+     "description": "The law of total probability adds each case's chance times the event's chance in that case. Move two towns one year, predict, then see why.",
+     "idea": "The law of total probability adds each case's chance times the event's chance in that case.",
+     "prerequisites": [
+      1,
+      2,
+      3
+     ],
+     "teaches": [
+      "law of total probability",
+      "partition"
+     ],
+     "card": "#nextSvg",
+     "published": "2026-12-24"
     },
     {
      "number": 5,
      "title": "Chance with no memory",
      "standard_term": "Markov chains",
      "slug": "markov-chains",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>Markov chain</b> moves between states at random, with chances that depend only on the present state.",
      "demos": [
       {
@@ -2654,7 +2887,24 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the two towns as a Markov chain, its matrix of chances and the split after n steps"
+     "forward": "the two towns as a Markov chain, its matrix of chances and the split after n steps",
+     "seo_title": "Markov chains: chance with no memory, visually",
+     "description": "A Markov chain moves between states at random, with chances that depend only on the present state. Follow one person for years, predict, then see why.",
+     "idea": "A Markov chain moves between states at random, with chances that depend only on the present state.",
+     "prerequisites": [
+      2,
+      3,
+      4
+     ],
+     "teaches": [
+      "Markov chain",
+      "state",
+      "Markov property",
+      "transition matrix",
+      "stochastic matrix"
+     ],
+     "card": "#followSvg",
+     "published": "2026-12-24"
     },
     {
      "number": 6,
@@ -3026,6 +3276,113 @@
      "title": "Spam filtering with Bayes",
      "brief": "A spam filter turns the words of an email into the chance that it is spam.",
      "needs": "lessons 4, 7 and 8"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "probability of an event",
+     "page": 1,
+     "def": "The share of equally likely outcomes in which the event happens: the outcomes in the event divided by all the outcomes. It runs from 0 (impossible) to 1 (certain). Also called the chance of the event."
+    },
+    {
+     "term": "outcome",
+     "page": 1,
+     "def": "One possible result of a random try. For two spins of a dial, an outcome is an ordered pair: the first mark, then the second."
+    },
+    {
+     "term": "equally likely",
+     "page": 1,
+     "def": "Said of outcomes when each is as likely as every other, such as the marks of a dial whose slices are all the same size. A probability can be found by counting only when the outcomes counted are equally likely."
+    },
+    {
+     "term": "sample space",
+     "page": 1,
+     "def": "The set of every possible outcome of a random try, often called S. Two spins of a dial with six marks have a sample space of 36 pairs."
+    },
+    {
+     "term": "event",
+     "page": 1,
+     "def": "A set of outcomes inside the sample space: the outcomes in which something happens, such as the six pairs whose total is 7."
+    },
+    {
+     "term": "complement",
+     "page": 1,
+     "def": "The complement of an event E, written not E, is every outcome that is not in E. P(not E) = 1 − P(E)."
+    },
+    {
+     "term": "spin",
+     "page": 1,
+     "def": "The house word for one random try of a dial: the pointer turns and stops at a point of the rim."
+    },
+    {
+     "term": "share",
+     "page": 1,
+     "def": "The house word for a probability read as a part of a whole: a part of the outcomes, of the rim, of many people or of a long run of time."
+    },
+    {
+     "term": "slice",
+     "page": 1,
+     "def": "The house word for a part of a spinner's rim. A slice's chance is its share of the rim: its angle divided by 360°."
+    },
+    {
+     "term": "probability distribution",
+     "page": 2,
+     "def": "A list that gives every outcome of a random try its probability, in a fixed order. Each probability is from 0 to 1, and together they add up to 1. Also called a probability mass function when the outcomes can be listed one by one."
+    },
+    {
+     "term": "mutually exclusive",
+     "page": 2,
+     "def": "Said of outcomes or events that cannot happen in the same try, such as crimson and moss on one spin. The chance that one of them happens is the sum of their chances."
+    },
+    {
+     "term": "conditional probability",
+     "page": 3,
+     "def": "The chance of an event A once another event B is known to have happened, written P(A | B) and read A given B. It is the share of B's outcomes in which A also happens: P(A and B) divided by P(B)."
+    },
+    {
+     "term": "multiplication rule",
+     "page": 3,
+     "def": "The chance that A and B both happen is the chance of B times the chance of A given B: P(A and B) = P(B) × P(A | B). Along a path of a tree, the chances multiply."
+    },
+    {
+     "term": "room",
+     "page": 3,
+     "def": "The house word for the outcomes still possible once something is known. A condition shrinks the room, and a conditional probability is a share of the room."
+    },
+    {
+     "term": "law of total probability",
+     "page": 4,
+     "def": "For cases that do not overlap and cover every outcome, the chance of an event is the sum of each case's chance times the event's chance in that case: P(E) = P(B₁) P(E | B₁) + … + P(Bₙ) P(E | Bₙ). Also called the total probability theorem."
+    },
+    {
+     "term": "partition",
+     "page": 4,
+     "def": "A set of cases, or events, that do not overlap and together cover every outcome, so that exactly one of them happens in each try. Town A and Town B are a partition of the two towns' people."
+    },
+    {
+     "term": "Markov chain",
+     "page": 5,
+     "def": "A process that moves between states at random, step by step, where the chances of the next step depend only on the present state, not on the steps before. Also called a Markov process."
+    },
+    {
+     "term": "state",
+     "page": 5,
+     "def": "One of the places a Markov chain can be in at a step, such as Town A or Town B. At each step the chain is in exactly one state."
+    },
+    {
+     "term": "Markov property",
+     "page": 5,
+     "def": "The rule that the chances of a chain's next step depend only on its present state: knowing how it got there changes nothing. A chain has no memory."
+    },
+    {
+     "term": "transition matrix",
+     "page": 5,
+     "def": "The table of a Markov chain's step chances. In this leaf, column j lists where state j goes, so the entry in row i, column j is the chance of moving to state i from state j, and the split after one step is the matrix times the split now."
+    },
+    {
+     "term": "stochastic matrix",
+     "page": 5,
+     "def": "A matrix of chances, each from 0 to 1, whose columns each add up to 1 (in the other common convention, whose rows do). Every transition matrix is one."
     }
    ]
   },

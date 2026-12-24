@@ -1,0 +1,111 @@
+// සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. MIT licence, see LICENSE.
+// The Probability library. Each function is added by the lesson that introduces it,
+// and later lessons call it rather than redefining it. Read top to bottom, it is the
+// leaf's grammar: one rule at a time, in the order you meet them.
+// A sample space is an array of outcomes. An event is a function that takes an outcome
+// and returns true or false: true for the outcomes in the event.
+
+// page 01: outcomes. Every pair (x, y) with x from the list a and y from the list b,
+// first x, then y. Two spins of a dial with the marks 1 to 6 make 6 × 6 = 36 pairs,
+// and (2, 5) and (5, 2) are two different pairs.
+// outcomes([1, 2], [1, 2]) is [[1, 1], [1, 2], [2, 1], [2, 2]].
+function outcomes(a, b){
+  var out = [];
+  a.forEach(function(x){
+    b.forEach(function(y){ out.push([x, y]); });
+  });
+  return out;
+}
+
+// page 01: prob. The probability of an event when every outcome in the space is equally
+// likely: the outcomes in the event, divided by all the outcomes. It is 0 for an event
+// that never happens and 1 for an event that always happens.
+// prob(outcomes(dial, dial), function(o){ return o[0] + o[1] === 7; }) is 6/36 = 1/6.
+function prob(space, event){
+  if (space.length === 0) return 0;
+  return space.filter(event).length / space.length;
+}
+
+// page 02: isDistribution. True when the list p is a probability distribution: every
+// chance is from 0 to 1, and all the chances add up to 1. The sum is allowed to miss 1
+// by 10⁻⁹, because a computer stores 1/3 a little short: 1/2 + 1/3 + 1/6 comes out
+// as 0.9999999999999999.
+// isDistribution([1/2, 1/3, 1/6]) is true; isDistribution([0.5, 0.4, 0.3]) is false (1.2).
+function isDistribution(p){
+  if (!Array.isArray(p) || p.length === 0) return false;
+  var total = 0;
+  for (var i = 0; i < p.length; i++){
+    if (!(p[i] >= 0 && p[i] <= 1)) return false;
+    total += p[i];
+  }
+  return Math.abs(total - 1) <= 1e-9;
+}
+
+// page 02: sampleFrom. One random try of the distribution p: returns the position of the
+// outcome, 0 for the first, chosen with the chances in p. It lays the chances end to end
+// from 0 to 1, like slices round a rim, draws a random number from 0 to 1 and returns the
+// slice it falls in. rand is the source of random numbers; it is Math.random unless a
+// fixed, repeatable source is given.
+// sampleFrom([1/2, 1/3, 1/6]) is 0 about half the time, 1 a third and 2 a sixth.
+function sampleFrom(p, rand){
+  var u = (rand || Math.random)(), run = 0, last = 0;
+  for (var i = 0; i < p.length; i++){
+    if (p[i] > 0) last = i;
+    run += p[i];
+    if (u < run) return i;
+  }
+  return last;
+}
+
+// page 03: condProb. The conditional probability of event a given event b, when every
+// outcome in the space is equally likely: keep only the outcomes in b (the room), and
+// return the share of them in which a also happens. It is the outcomes in both, divided
+// by the outcomes in b. If no outcome is in b, the room is empty and there is no answer,
+// so it returns NaN.
+// With S = outcomes(dial, dial): condProb(S, first spin is 6, total is 8) is 1/5, and
+// condProb(S, total is 8, first spin is 6) is 1/6. The order matters.
+function condProb(space, a, b){
+  var room = space.filter(b);
+  if (room.length === 0) return NaN;
+  return room.filter(a).length / room.length;
+}
+
+// page 04: totalProb. The law of total probability. cases lists the chances of the cases,
+// which must not overlap and must cover every outcome; chances lists the event's chance
+// in each case, in the same order. The answer adds each case's chance times the event's
+// chance in that case: one road into the event for each case.
+// One person from 3,000 in Town A and 27,000 in Town B: totalProb([0.1, 0.9], [0.9, 0.2])
+// is 0.1 × 0.9 + 0.9 × 0.2 = 0.27, the chance of living in Town A next year. It is the
+// first row of the two towns' matrix, (0.9, 0.2), dotted with this year's split.
+function totalProb(cases, chances){
+  var total = 0;
+  for (var i = 0; i < cases.length; i++) total += cases[i] * chances[i];
+  return total;
+}
+
+// page 05: chainStep. One step of a Markov chain. M is the transition matrix, stored as
+// an array of rows, with column j listing where state j goes: the entry in row i,
+// column j is the chance of moving to state i, given that the chain is in state j now.
+// Each column adds up to 1. p is the split now, one chance per state; the answer is the
+// split one step later, M times p: each new chance is a row of M dotted with p, lesson 4's
+// law of total probability.
+// The two towns: chainStep([[0.9, 0.2], [0.1, 0.8]], [0.1, 0.9]) is [0.27, 0.73].
+function chainStep(M, p){
+  var next = [];
+  for (var i = 0; i < M.length; i++){
+    var total = 0;
+    for (var j = 0; j < p.length; j++) total += M[i][j] * p[j];
+    next.push(total);
+  }
+  return next;
+}
+
+// page 05: chainRun. n steps of the chain: chainStep applied n times, which is M to the
+// power n times p. Started from one state for certain, it gives a column of Mⁿ: the
+// chances of each state n steps after that state.
+// chainRun([[0.9, 0.2], [0.1, 0.8]], [1, 0], 2) is [0.83, 0.17] (shown as 0.8300000000000001).
+function chainRun(M, p, n){
+  var now = p.slice();
+  for (var k = 0; k < n; k++) now = chainStep(M, now);
+  return now;
+}

@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>PageRank: the eigenvector behind search ranking | Sangathika</title>
+<meta name="description" content="PageRank ranks web pages by the share of time a random surfer, who sometimes jumps, spends on each. Surf a little web and predict the top page.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/applications/pagerank/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="PageRank: the eigenvector behind search ranking">
+<meta property="og:description" content="PageRank ranks web pages by the share of time a random surfer, who sometimes jumps, spends on each. Surf a little web and predict the top page.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/applications/pagerank/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-pagerank.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the PageRank fruit">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"PageRank","description":"PageRank ranks web pages by the share of time a random surfer, who sometimes jumps, spends on each. Surf a little web and predict the top page.","url":"https://www.sangathika.com/linear-algebra/applications/pagerank/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"PageRank","url":"https://www.sangathika.com/linear-algebra/#term-pagerank"},{"@type":"DefinedTerm","name":"random surfer","url":"https://www.sangathika.com/linear-algebra/#term-random-surfer"},{"@type":"DefinedTerm","name":"damping factor","url":"https://www.sangathika.com/linear-algebra/#term-damping-factor"},{"@type":"DefinedTerm","name":"Google matrix","url":"https://www.sangathika.com/linear-algebra/#term-google-matrix"},{"@type":"DefinedTerm","name":"power iteration","url":"https://www.sangathika.com/linear-algebra/#term-power-iteration"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-24","dateModified":"2026-12-24","image":"https://www.sangathika.com/assets/cards/linear-algebra-pagerank.png","competencyRequired":[{"@type":"DefinedTerm","name":"matrix-vector multiplication"},{"@type":"DefinedTerm","name":"matrix multiplication"},{"@type":"DefinedTerm","name":"eigenvectors and eigenvalues"},{"@type":"DefinedTerm","name":"diagonalisation"},{"@type":"DefinedTerm","name":"vertices and edges"},{"@type":"DefinedTerm","name":"directed graphs"},{"@type":"DefinedTerm","name":"connected graph"},{"@type":"DefinedTerm","name":"adjacency matrix"},{"@type":"DefinedTerm","name":"probability of an event"},{"@type":"DefinedTerm","name":"probability distributions"},{"@type":"DefinedTerm","name":"conditional probability"},{"@type":"DefinedTerm","name":"law of total probability"},{"@type":"DefinedTerm","name":"Markov chains"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"PageRank","item":"https://www.sangathika.com/linear-algebra/applications/pagerank/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../../assets/sam.css">
+<link rel="stylesheet" href="../../../assets/lesson.css">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<style>
+/* the little web, drawn in SVG as in the Graphs leaf */
+.gsvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+/* a 5 by 5 matrix, wider than the shared 2 and 3 columns */
+.mat.m5{grid-template-columns:repeat(5,auto)}
+/* Plate 2: the Google matrix as a table, one row and one column per page */
+.lesson table.gm{width:auto;border-collapse:collapse;font-family:var(--f-mono);margin:0 auto}
+.lesson table.gm th,.lesson table.gm td{padding:.25rem .3rem;text-align:center;border:1px solid var(--rule);font-size:.78rem;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.lesson table.gm th{font-family:var(--f-display);font-weight:700;color:var(--ink);background:var(--surface);font-size:.9rem}
+.lesson table.gm th.corner{background:transparent;border-color:transparent}
+.gm td.big{font-weight:700;color:var(--ink)}
+.gm td.small{color:var(--muted)}
+.routes a{white-space:nowrap}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../../assets/site.js" defer></script>
+<script src="../../../assets/lesson.js" defer></script>
+<script src="../../../assets/plane.js" defer></script>
+<script src="../../../graphs/sam.js" defer></script>
+<script src="../../../probability/sam.js" defer></script>
+<script src="../../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · fruit</p>
+    <h1>PageRank</h1>
+    <p class="idea"><strong>PageRank</strong> ranks web pages by the share of time a random surfer, who sometimes jumps, spends on each.</p>
+    <p class="lede">How does a search engine choose which page to list first? Counting the links into a page is easy to cheat. In 1998 Sergey Brin and Larry Page ranked pages with a surfer who clicks links at random instead. In the plate, a surfer moves round the little web of five pages: click, watch where it goes, and see which pages it visits most.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The surfer follows a random link 85 times in 100, and the other 15 times it jumps to one of the five pages chosen at random. In the long run, which page does it visit most?</p><div class="opts"><button class="opt" type="button" data-correct>C</button><button class="opt" type="button">A and C, equally</button><button class="opt" type="button">D, which links to two pages</button><button class="opt" type="button">Every page equally, because of the jumps</button></div><p class="fb" hidden aria-live="polite">C, which holds about 0.350 of the surfer's time. Then come A with 0.327, B with 0.169, D with 0.087 and E with 0.067. A and C are close, because everything C sends goes to A, but C also gets half of D's clicks. With links only, the surfer is caught in the trap of A, B and C, and D and E get nothing at all; the jumps let it out. D's two links show where D sends the surfer, not how often the surfer comes to D. Press 1,000 clicks: fixed run, and watch the bars settle near the green outlines.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../../eigenvectors/">lesson 18, eigenvectors</a>: the two towns' steady split is the eigenvector with eigenvalue 1; <a href="../../diagonalisation/">lesson 19, diagonalisation</a>: a high power of a machine has columns that agree. From the Graphs leaf: <a href="../../../graphs/directed-graphs/">lesson 2, directed graphs</a>: the little web and its links; <a href="../../../graphs/connected-graphs/">lesson 3, connected graphs</a>: the trap; <a href="../../../graphs/adjacency-matrix/">lesson 4, the adjacency matrix</a>: the web as a table. From the Probability leaf: <a href="../../../probability/law-of-total-probability/">lesson 4, the law of total probability</a> and <a href="../../../probability/markov-chains/">lesson 5, Markov chains</a>: next step's split is a matrix times this step's. This fruit hangs from lesson 19.</p>
+    <p class="onramp"><b>New here?</b> This fruit uses a few house words. A <a href="../../#term-machine">machine</a> is a matrix, read by what it does to every arrow. An <a href="../../../graphs/#term-arrow">arrow</a> is a one-way link, and a page <a href="../../../graphs/#term-reach">reaches</a> another when arrows lead there. A <a href="../../../probability/#term-share">share</a> is a probability read as a fraction of time, people or outcomes.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1">
+    <p class="plate-title"><b>Plate 1</b> · Surf the little web</p>
+    <svg class="gsvg" id="surfSvg" viewBox="0 0 300 330" role="img" aria-labelledby="surfTitle" style="aspect-ratio:300/330"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="surfTitle">The little web: five pages, A to E, with seven one-way links. The page the surfer is on is crimson, and its last move is drawn grey-blue: a solid arrow for a link it followed, a dashed one for a jump. Below the web, a grey-blue bar for each page shows the share of clicks that landed there; once the prediction is answered, a dashed green outline shows each page's share in the long run.</title></svg>
+    <div class="row" role="group" aria-label="How the surfer moves">
+      <button class="tog" type="button" data-d="0.85" aria-pressed="true">Jump 15 times in 100</button>
+      <button class="tog" type="button" data-d="1" aria-pressed="false">Links only</button>
+    </div>
+    <div class="row" role="group" aria-label="Plate controls">
+      <button class="btn" type="button" id="surfOne">One click</button>
+      <button class="btn" type="button" id="surfFixed">1,000 clicks: fixed run</button>
+      <button class="btn" type="button" id="surfNew">1,000 more: new run</button>
+      <button class="tog" type="button" id="surfReset">Start again</button>
+    </div>
+    <dl class="ro">
+      <dt>Clicks</dt><dd id="surfN"></dd>
+      <dt>Last move</dt><dd id="surfLast"></dd>
+      <dt>Visits</dt><dd id="surfVisits"></dd>
+      <dt>Long run</dt><dd id="surfLong"></dd>
+    </dl>
+    <p class="status" id="surfStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1: press One click to move the surfer, or run 1,000 clicks once the prediction is answered. The surfer starts on page D. Switch between jumping 15 times in 100 and following links only.</figcaption>
+  </figure>
+</header>
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 3 of Graphs, and lesson 18</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>A reader starts on page D of the little web and only follows links. Once the reader has reached C, can the reader ever get back to D?</p><div class="opts"><button class="opt" type="button">Yes: D links to C, so C links back to D</button><button class="opt" type="button" data-correct>No: from C the links reach only A, B and C</button><button class="opt" type="button">Only by way of E</button></div><p class="fb" hidden aria-live="polite">C links only to A, A to B and C, and B to C. No arrow leaves the group {A, B, C}, so it is a trap, as <a href="../../../graphs/connected-graphs/#plate-3-3">Plate 3.3 of Graphs lesson 3, connected graphs</a>, shows. A link is one-way: D's link to C says nothing about a link from C to D. E links only to D, and no arrow from A, B or C reaches E.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>One year of the two towns' machine <span class="vec">M</span> leaves the split (2/3, 1/3) unchanged: 20,000 people in Town A and 10,000 in Town B. In the words of lesson 18, what is (2/3, 1/3)?</p><div class="opts"><button class="opt" type="button" data-correct>An eigenvector of <span class="vec">M</span> with eigenvalue 1</button><button class="opt" type="button">An eigenvector of <span class="vec">M</span> with eigenvalue 0.7</button><button class="opt" type="button">The first column of <span class="vec">M</span></button></div><p class="fb" hidden aria-live="polite"><span class="vec">M</span> sends (2/3, 1/3) to itself, times 1, so it is an eigenvector with eigenvalue 1, as <a href="../../eigenvectors/#plate-18-3">Plate 18.3 of lesson 18, eigenvectors</a>, found by running the years. The eigenvalue 0.7 belongs to the direction (1, −1), the gap that shrinks. The first column of <span class="vec">M</span>, (0.9, 0.1), is where Town A's people go in one year, not the split that stays.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Fruit layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>The random surfer</a></li>
+    <li><a href="#l2"><span>2</span>The Google matrix</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: the real web</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: by hand, and dead ends</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: the damping dial</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">The random surfer: a vote that splits along the links</h2>
+  </div>
+  <div class="prose">
+    <p>A link from one page to another is a kind of vote. <a href="../../../graphs/directed-graphs/#l5">Lesson 2 of the Graphs leaf</a> found that counting the votes is easy to cheat: make a few empty pages that link to you. <a href="../../#term-pagerank">PageRank</a> weighs a vote by the page that casts it. Its picture is a <a href="../../#term-random-surfer">random surfer</a>, who reads a page, clicks one of its links at random, reads the next page, and so on. A page is important if the surfer is often there. The method is named after Larry Page.</p>
+    <p>Each click is a chance that depends only on the page the surfer is on now, so the surfer is a <a href="../../../probability/markov-chains/">Markov chain</a>, as in lesson 5 of the Probability leaf. Its transition matrix <span class="vec">S</span> is the little web's adjacency matrix <span class="m">L</span> from <a href="../../../graphs/adjacency-matrix/#l2">Graphs lesson 4</a>, with each column divided by its page's out-degree. Column <span class="m">j</span> lists where page <span class="m">j</span> sends the surfer, so each column adds up to 1. D links to C and E, so column D holds 1/2 for C and 1/2 for E:</p>
+  </div>
+  <div class="eq big" aria-label="S has rows: 0, 0, 1, 0, 0; one half, 0, 0, 0, 0; one half, 1, 0, one half, 0; 0, 0, 0, 0, 1; 0, 0, 0, one half, 0. The columns are the pages A to E."><span class="vec">S</span> = <span class="mat m5"><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>½</span><span>0</span><span>0</span><span>0</span><span>0</span><span>½</span><span>1</span><span>0</span><span>½</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>½</span><span>0</span></span></div>
+  <div class="prose">
+    <p>Read across row C: C gets half of A's surfer, all of B's and half of D's. A page splits its vote among its links, so a vote from D counts half as much as a vote from B. The surfer's long-run share of time on each page is the ranking.</p>
+    <p><strong>The trap, and the jump.</strong> Follow links only, and the surfer is caught. From C it can reach only A, B and C, as <a href="../../../graphs/connected-graphs/#l3">Graphs lesson 3</a> found, so in the long run D and E get a share of 0, however many links they hold. Brin and Page's surfer now and then gets bored and starts again on a page chosen at random. With chance <span class="m">d</span> it follows a link, and with chance 1 − <span class="m">d</span> it jumps to any of the <span class="m">n</span> pages. The number <span class="m">d</span> is the <a href="../../#term-damping-factor">damping factor</a>, and Brin and Page usually set it to 0.85. In Plate 1, switch to Links only and run the clicks: the bars of D and E fall to almost nothing.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A show of hands, or a surfer</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">In a meeting</p>
+        <h3>A show of hands</h3>
+        <p>Each person raises one hand for one choice, and the choice with the most hands wins. Every hand counts the same, whoever raises it.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A machine</p>
+        <h3>The surfer's matrix <span class="vec">S</span></h3>
+        <p>Each page votes with its links. A page's vote is worth its own share, and it is split equally among its links.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both rank by votes, and in both a vote goes from one voter to one choice. The comparison breaks in two places. A hand is one hand, while a page's vote weighs what the page itself holds: a link from a page the surfer often visits brings the surfer often. And a person with two hands up has cheated, while a page with two links simply gives each half its vote. So the most links in does not mean the top rank.</p>
+    </div>
+  </div>
+
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>In the surfer's matrix <span class="vec">S</span>, what is the entry in row C, column D: the chance of going from D to C in one click, with links only?</p><div class="opts"><button class="opt" type="button">1, because D links to C</button><button class="opt" type="button" data-correct>1/2</button><button class="opt" type="button">1/3, because three pages link to C</button></div><p class="fb" hidden aria-live="polite">D has two links, to C and to E, and the surfer picks one at random, so each gets 1/2. The 1 belongs to the adjacency matrix <span class="m">L</span>, which records that the link exists. The 3 pages that link to C fill row C; the entry in a column depends on the page the surfer leaves, not the page it reaches.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>With links only, what share of its time does the surfer spend on page E in the long run, whatever page it starts on?</p><div class="opts"><button class="opt" type="button">1/5: five pages, a fair share each</button><button class="opt" type="button">More than A, because E's only link goes to D, which links out twice</button><button class="opt" type="button" data-correct>0</button></div><p class="fb" hidden aria-live="polite">From D or E the surfer reaches C sooner or later, since D sends it to C half the time, and from C it never leaves A, B and C. So E's share of a long run shrinks to 0. That is the trap, and it is why the surfer must sometimes jump. Links decide where the surfer goes, not a fair share for every page.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The Google matrix, and PageRank as its eigenvector</h2>
+  </div>
+  <div class="prose">
+    <p>Put the link and the jump into one transition matrix. In one click, the chance of going from page <span class="m">j</span> to page <span class="m">i</span> is <span class="m">d</span> times the chance of a link, plus (1 − <span class="m">d</span>) ÷ <span class="m">n</span> for a jump, by <a href="../../../probability/law-of-total-probability/#l2">the law of total probability</a>:</p>
+  </div>
+  <div class="eq big" aria-label="G equals d times S, plus 1 minus d over n times the matrix of ones."><span class="vec">G</span> = <span class="m">d</span> <span class="vec">S</span> + ((1 − <span class="m">d</span>) ÷ <span class="m">n</span>) <span class="vec">J</span></div>
+  <div class="prose">
+    <p>Here <span class="vec">J</span> is the matrix whose every entry is 1, and <span class="vec">G</span> is called the <a href="../../#term-google-matrix">Google matrix</a>. For the little web, with <span class="m">d</span> = 0.85 and <span class="m">n</span> = 5, every entry gets 0.15 ÷ 5 = 0.03 from the jump, a half-link becomes 0.85 × ½ + 0.03 = 0.455, and a whole link 0.85 + 0.03 = 0.88. Each column still adds up to 1, since <span class="m">d</span> + (1 − <span class="m">d</span>) = 1, and now no entry is 0: every page reaches every page in one click, so there is no trap.</p>
+    <p><strong>The statement.</strong> The PageRank of the pages is the split <span class="vec">r</span>, with entries adding up to 1, that one click leaves unchanged:</p>
+  </div>
+  <div class="eq big" aria-label="G r equals r."><span class="vec">G</span><span class="vec">r</span> = <span class="vec">r</span></div>
+  <div class="prose">
+    <p>So <span class="vec">r</span> is an eigenvector of <span class="vec">G</span> with eigenvalue 1, as the two towns' steady split was for <span class="vec">M</span> in <a href="../../eigenvectors/#l3">lesson 18</a>. To find it, start from equal shares and apply <span class="vec">G</span> again and again: this is <a href="../../#term-power-iteration">power iteration</a>. After <span class="m">k</span> steps the split is <span class="vec">G</span><sup><span class="m">k</span></sup> times the start, and as for the towns in <a href="../../diagonalisation/#l3">lesson 19</a>, the columns of <span class="vec">G</span><sup><span class="m">k</span></sup> come to agree, so the start is forgotten. One step from (0.2, 0.2, 0.2, 0.2, 0.2) gives (0.2, 0.115, 0.37, 0.2, 0.115). After 10 steps every share is within 0.001 of the ranking:</p>
+  </div>
+  <div class="eq big" aria-label="r is about 0.327 for A, 0.169 for B, 0.350 for C, 0.087 for D and 0.067 for E."><span class="vec">r</span> ≈ (0.327, 0.169, 0.350, 0.087, 0.067)</div>
+  <details class="predict">
+    <summary>Predict first: start the surfer on D for certain, the split (0, 0, 0, 1, 0). After one step, what share is on D?</summary>
+    <p>0.03. Column D of <span class="vec">G</span> sends 0.455 to C and to E and 0.03 to every other page, and D does not link to itself, so only a jump brings the surfer back. Choose Everyone on D in Plate 2 and press One step. Ten more steps bring it near 0.087, the same ranking as from equal shares.</p>
+  </details>
+  <div class="plate" id="plate-2">
+    <p class="plate-title"><b>Plate 2</b> · Pass the votes until they settle</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="gsvg" id="iterSvg" viewBox="0 0 300 200" role="img" aria-labelledby="iterTitle" style="aspect-ratio:3/2"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="iterTitle">Five grey-blue bars, one for each page A to E, show the split after the steps taken so far, with its value above each bar. A dashed green outline on each bar shows the PageRank that the steps head for.</title></svg>
+        <div class="tbl-wrap"><table class="gm" aria-label="The Google matrix for the chosen damping factor">
+          <thead><tr><th class="corner" scope="col"><span class="vec">G</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead>
+          <tbody id="gmBody"></tbody>
+        </table></div>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose a start and a damping factor, then step. Each step multiplies the split by the Google matrix, whose columns say where each page sends the surfer.</p>
+        <div class="row" role="group" aria-label="Start">
+          <button class="tog" type="button" data-start="eq" aria-pressed="true">Equal shares</button>
+          <button class="tog" type="button" data-start="d" aria-pressed="false">Everyone on D</button>
+        </div>
+        <div class="ctl">
+          <label for="iterD">Damping factor <span class="m">d</span>: <output id="iterDOut">0.85</output></label>
+          <input type="range" id="iterD" min="0" max="1" step="0.01" value="0.85">
+        </div>
+        <div class="row" role="group" aria-label="Plate controls">
+          <button class="btn" type="button" id="iterOne">One step</button>
+          <button class="btn" type="button" id="iterTen">Ten steps</button>
+          <button class="tog" type="button" id="iterReset">Start again</button>
+        </div>
+        <dl class="ro">
+          <dt>Steps</dt><dd id="iterN"></dd>
+          <dt>Split</dt><dd id="iterR"></dd>
+          <dt>Largest change</dt><dd id="iterChange"></dd>
+          <dt>PageRank</dt><dd id="iterPR"></dd>
+        </dl>
+        <p class="status" id="iterStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This fruit loads three libraries: the <a href="../../../graphs/sam.js">Graphs sam.js</a>, with <code>adjacency</code> and <code>outDegree</code>; the <a href="../../../probability/sam.js">Probability sam.js</a>, with <code>chainStep</code>, <code>chainRun</code> and <code>isDistribution</code>; and this leaf's <a href="../../sam.js">sam.js</a>, which gains two functions with this fruit: <code>googleMatrix</code>, which builds <span class="vec">G</span> column by column, and <code>pageRank</code>, which runs power iteration with <code>chainRun</code>.</p>
+<pre><code>var W = { vertices: ["A", "B", "C", "D", "E"], directed: true,
+          edges: [["A", "B"], ["A", "C"], ["B", "C"], ["C", "A"], ["D", "C"], ["D", "E"], ["E", "D"]] };
+var G = googleMatrix(W, 0.85);
+G[2]                                        // about [0.455, 0.88, 0.03, 0.455, 0.03]: row C
+chainStep(G, [0.2, 0.2, 0.2, 0.2, 0.2])     // about [0.2, 0.115, 0.37, 0.2, 0.115]
+pageRank(W, 0.85, 100)                      // about [0.327, 0.169, 0.350, 0.087, 0.067]
+isDistribution(pageRank(W, 0.85, 100))      // true: the shares add up to 1</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Start the little web at equal shares, 0.2 on each page, and apply <span class="vec">G</span> once. What do the five new shares add up to?</p><div class="opts"><button class="opt" type="button">1.4: seven links each carry 0.2</button><button class="opt" type="button" data-correct>1</button><button class="opt" type="button">0.85: the jumps take 0.15 away</button></div><p class="fb" hidden aria-live="polite">Every column of <span class="vec">G</span> adds up to 1, so each page hands on exactly what it holds, and the total stays 1: 0.2 + 0.115 + 0.37 + 0.2 + 0.115 = 1. The total 1.4 is what <a href="../../../graphs/adjacency-matrix/#l3">Graphs lesson 4's spread</a> gives with <span class="m">L</span>, whose columns add up to the out-degrees. The jumps move 0.15 of the surfer to other pages; they take none of it away.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>Run power iteration twice with <span class="m">d</span> = 0.85: once from equal shares, once from everyone on D. After many steps, how do the two splits compare?</p><div class="opts"><button class="opt" type="button" data-correct>They are the same: (0.327, 0.169, 0.350, 0.087, 0.067)</button><button class="opt" type="button">D stays first in the run that started there</button><button class="opt" type="button">They differ, because D and E end with nothing in the run from D</button></div><p class="fb" hidden aria-live="polite">The columns of <span class="vec">G</span><sup><span class="m">k</span></sup> come to agree, so every start ends at the same eigenvector, as the two towns did from any start. D loses its head start after a few steps, and the jumps keep D and E above 0 from any start.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this fruit. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: the real web and a link farm, PageRank by hand with dead ends, and the damping dial. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The end of the route, and the promise to the next lessons</a>, are at the end of this page.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">The real web, and why a link farm gains little</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">How PageRank meets the real web, and what happens when a page buys empty links.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>History.</strong> Sergey Brin and Larry Page described PageRank in 1998, in the paper that presented their search engine, Google. Their surfer keeps clicking links and now and then gets bored and starts again on a random page, and they usually set the damping factor to 0.85. Their engine did not rank by PageRank alone: it combined it with how well the words of a page matched the search.</p>
+    <p><strong>The size of the web.</strong> The real web has billions of pages, so <span class="vec">G</span> is never written out. It is not needed: for every page, the entry of <span class="vec">G</span><span class="vec">r</span> is <span class="m">d</span> times the entry of <span class="vec">S</span><span class="vec">r</span>, plus (1 − <span class="m">d</span>) ÷ <span class="m">n</span>, because the entries of <span class="vec">r</span> add up to 1. <span class="vec">S</span> has one entry that is not 0 for each link, so each step of power iteration costs about one multiplication for each link of the web.</p>
+    <p><strong>A link farm.</strong> Lesson 2 of the Graphs leaf found that 3 empty pages, each made only to link to E, lift E's count of links in from 1 to 4, past C's 3, to the top. Plate 3 builds such a farm and ranks the pages both ways.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: with PageRank, where do 3 farm pages leave E among the five pages A to E?</summary>
+    <p>Last. E's PageRank rises from 0.067 to about 0.117, but D's rises too, to about 0.118, because E passes all its vote on to D. A farm page has no links in, so the surfer reaches it only by a jump; it has little to give, however many pages it links to.</p>
+  </details>
+  <div class="plate" id="plate-3">
+    <p class="plate-title"><b>Plate 3</b> · A link farm</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="gsvg" id="farmSvg" viewBox="0 0 300 290" role="img" aria-labelledby="farmTitle" style="aspect-ratio:30/29"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="farmTitle">The little web with page E in crimson and a row of small farm pages along the bottom, each with one grey-blue arrow to E. Each of the five pages shows its PageRank beside it, and the page with the highest PageRank is green.</title></svg>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Add farm pages with the slider. Each one links only to E, and no page links to it. The surfer still jumps 15 times in 100, now to any page of the larger web.</p>
+        <div class="ctl">
+          <label for="farmK">Farm pages: <output id="farmKOut">0</output></label>
+          <input type="range" id="farmK" min="0" max="10" step="1" value="0">
+        </div>
+        <dl class="ro">
+          <dt>E by links in</dt><dd id="farmIn"></dd>
+          <dt>E by PageRank</dt><dd id="farmPR"></dd>
+          <dt>A to E</dt><dd id="farmAll"></dd>
+          <dt>One farm page</dt><dd id="farmOne"></dd>
+        </dl>
+        <p class="status" id="farmStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>With 10 farm pages E is third, behind A and C. A farm of 1,000 pages lifts E past A, but still not past C. The farm pages share only the jumps, and the more of them there are, the more the jumps are spread among pages that hold nothing of value. One link from a page the surfer often visits is worth more than many links from pages that no page links to.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Why does a link farm lift a page far less with PageRank than with a count of links in?</p><div class="opts"><button class="opt" type="button">PageRank ignores links from new pages</button><button class="opt" type="button" data-correct>A farm page has no links in, so the surfer reaches it only by a jump, and it has little share to pass on</button><button class="opt" type="button">The jumps remove the farm pages from the web</button></div><p class="fb" hidden aria-live="polite">A vote is worth the share of the page that casts it. No page links to a farm page, so its share comes from the jumps alone, which is small, and that is all it can hand to E. PageRank counts every link, new or old, and the farm pages stay in the web: the surfer lands on them when it jumps.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">PageRank by hand, and pages with no links out</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Building the Google matrix, solving for two pages by hand, and what a dead end does.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>Build <span class="vec">G</span> column by column.</strong> Column D of <span class="vec">S</span> is (0, 0, ½, 0, ½). Times 0.85, plus 0.03 everywhere, it becomes (0.03, 0.03, 0.455, 0.03, 0.455), which adds up to 1.</p>
+    </div></li>
+    <li><div>
+      <p><strong>One step, read by rows.</strong> Row C of <span class="vec">G</span> is (0.455, 0.88, 0.03, 0.455, 0.03). Dotted with equal shares it gives 0.2 × (0.455 + 0.88 + 0.03 + 0.455 + 0.03) = 0.2 × 1.85 = 0.37, the share on C after one step, as <a href="../../../probability/law-of-total-probability/#l2">the law of total probability</a> gathers the roads into a town.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Solve instead of stepping.</strong> <span class="vec">G</span><span class="vec">r</span> = <span class="vec">r</span> is a system of equations, as in <a href="../../systems-of-linear-equations/">lesson 11</a>. Row by row it says that each page's share is 0.03 plus 0.85 times the votes that reach it, since the shares add up to 1.</p>
+    </div></li>
+  </ol>
+  <div class="worked">
+    <p class="plate-title"><b>Worked example</b> · the shares of D and E</p>
+    <p>Only E links to D, with its one link, and only D links to E, with one of its two. So <span class="m">r</span><sub>D</sub> = 0.03 + 0.85 <span class="m">r</span><sub>E</sub> and <span class="m">r</span><sub>E</sub> = 0.03 + 0.425 <span class="m">r</span><sub>D</sub>. Put the second into the first: <span class="m">r</span><sub>D</sub> = 0.03 + 0.85 × 0.03 + 0.36125 <span class="m">r</span><sub>D</sub>, so 0.63875 <span class="m">r</span><sub>D</sub> = 0.0555 and <span class="m">r</span><sub>D</sub> ≈ 0.0869. Then <span class="m">r</span><sub>E</sub> = 0.03 + 0.425 × 0.0869 ≈ 0.0669.</p>
+    <p><span class="check">Check:</span> the same rule for A, which only C links to, with its one link: 0.03 + 0.85 × 0.350 ≈ 0.327, as Layer 2 found.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Dead ends.</strong> A page with no links out is a dead end. Its column of <span class="vec">S</span> would be all 0s, so every step would lose the share it holds, and the total would leak away. The usual repair: from a dead end the surfer always jumps, so its column of <span class="vec">G</span> is 1/<span class="m">n</span> in every row. Add a page F to the little web, with one link to it from B and none out of it: <span class="m">n</span> is 6, F's column is 1/6 everywhere, and the ranking becomes about (0.268, 0.154, 0.268, 0.116, 0.089, 0.105).</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>In the web with the dead end F, six pages, what is F's column of <span class="vec">G</span>?</p><div class="opts"><button class="opt" type="button">All 0s: F has no links</button><button class="opt" type="button">0.025 in every row: only the jump part</button><button class="opt" type="button" data-correct>1/6 in every row</button></div><p class="fb" hidden aria-live="polite">From F the surfer must go somewhere, so it jumps to any of the 6 pages: 1/6 each, and the column adds up to 1. A column of 0s, or of 0.15 ÷ 6 = 0.025 each, adds up to less than 1, so every step would lose part of the surfer and the shares would no longer add up to 1.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">The damping dial: from equal shares to the trap</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">What the damping factor trades, and how fast power iteration settles.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>The damping factor is a dial. At <span class="m">d</span> = 0 the surfer only jumps, the links count for nothing, and every page gets 0.2. At <span class="m">d</span> = 1 it only follows links, and the trap takes everything. At <span class="m">d</span> = 0.5 the little web's ranking is about (0.242, 0.160, 0.284, 0.171, 0.143): D is already above B. Move the slider of <a href="#plate-2">Plate 2</a> and press Ten steps to see each one.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 2, move <span class="m">d</span> from 0.85 to 0.99. What happens to D's share?</summary>
+    <p>It falls towards 0, from about 0.087 to about 0.008. The surfer jumps only once in 100 clicks, and from D it soon falls back into the trap of A, B and C. The closer <span class="m">d</span> is to 1, the more the ranking follows the links alone, traps included.</p>
+  </details>
+  <div class="prose">
+    <p><strong>How fast it settles.</strong> Each step of power iteration shrinks the distance to the ranking. Haveliwala and Kamvar showed in 2003 that for every web the other eigenvalues of <span class="vec">G</span> are no larger than <span class="m">d</span> in size, so each step shrinks that distance at least as fast as multiplying by <span class="m">d</span>, in the long run. With <span class="m">d</span> = 0.85, fifty steps shrink it by roughly 0.85<sup>50</sup>, about 0.0003, on a web of any size. That is one more reason not to set <span class="m">d</span> close to 1. In <a href="../../diagonalisation/#l2">lesson 19</a> the two towns' gap shrank by 0.7 a year for the same reason: 0.7 was <span class="vec">M</span>'s other eigenvalue.</p>
+    <p><strong>Other jumps.</strong> The jump need not land on every page equally. A surfer who jumps only to pages about one subject ranks the web for that subject; this is called personalised PageRank. The eigenvector idea is the same, with a different <span class="vec">J</span>.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">PageRank is the share of time a random surfer spends on each page when it follows a link with chance <span class="m">d</span> and jumps with chance 1 − <span class="m">d</span>. It is the eigenvector with eigenvalue 1 of the Google matrix <span class="vec">G</span> = <span class="m">d</span><span class="vec">S</span> + ((1 − <span class="m">d</span>) ÷ <span class="m">n</span>)<span class="vec">J</span>, found by power iteration.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1" data-level="seed" data-mode="number" data-answer="0.0075" data-tolerance="0.0005">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The floor</h3></div>
+  <p class="needs">Needs: this fruit (Layer 2).</p>
+  <p>A web has 20 pages, and <span class="m">d</span> = 0.85. One of the pages has links out, but no page links to it. What is its PageRank? Commit a decimal.</p>
+  <form class="commit"><label><span>Its PageRank</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>How can the surfer arrive on a page that no page links to?</p></details><details class="hint"><summary>Hint 2</summary><p>Only by a jump. What is the chance that a click is a jump that lands on this page?</p></details><details class="hint"><summary>Hint 3</summary><p>A click is a jump with chance 0.15, and a jump picks this page with chance 1 in 20.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>No link leads to the page, so its row of <span class="vec">G</span> holds only the jump part, 0.15 ÷ 20 = 0.0075, in every column. Its share after any step is 0.0075 times the shares of all the pages, which add up to 1. So its PageRank is <strong>0.0075</strong>, whatever the rest of the web looks like.</p><p>This is the smallest PageRank a page can have on a web of 20 pages. It is the farm page's share in Layer 3: each farm page holds (1 − <span class="m">d</span>) ÷ <span class="m">n</span>, and that is all it can pass on.</p></details>
+</article>
+<article class="challenge" id="challenge-2" data-level="branch" data-mode="number" data-answer="0.476" data-tolerance="0.005">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Hub and spokes</h3></div>
+  <p class="needs">Needs: this fruit (Layers 2 and 4).</p>
+  <p>A web has five pages: a hub H and four spokes P, Q, R and S. H links to each spoke, and each spoke links only to H. With <span class="m">d</span> = 0.85, what is the PageRank of H? Commit a decimal to three places.</p>
+  <form class="commit"><label><span>The PageRank of H</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Every spoke gives all of its vote to H. Write H's share as the jump part plus 0.85 times the votes that reach it.</p></details><details class="hint"><summary>Hint 2</summary><p>You do not need each spoke's share, only their total. What do the shares of the four spokes add up to, in terms of H's?</p></details><details class="hint"><summary>Hint 3</summary><p>The spokes hold 1 − <span class="m">r</span><sub>H</sub> between them, so <span class="m">r</span><sub>H</sub> = 0.03 + 0.85 (1 − <span class="m">r</span><sub>H</sub>).</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The jump gives every page 0.15 ÷ 5 = 0.03. Each spoke has one link, to H, so H gets 0.85 times everything the spokes hold, which is 1 − <span class="m">r</span><sub>H</sub>. So <span class="m">r</span><sub>H</sub> = 0.03 + 0.85 (1 − <span class="m">r</span><sub>H</sub>), which gives 1.85 <span class="m">r</span><sub>H</sub> = 0.88 and <span class="m">r</span><sub>H</sub> = 0.88 ÷ 1.85 ≈ <strong>0.476</strong>. Each spoke then holds (1 − 0.476) ÷ 4 ≈ 0.131.</p><p>The reframe is to use the total instead of five equations: the shares add up to 1, so what the spokes hold is fixed by H's share. By symmetry the four spokes are equal, but the answer does not even need that.</p></details>
+</article>
+<article class="challenge" id="challenge-3" data-level="canopy" data-mode="number" data-answer="0.595" data-tolerance="0.002">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Damping the two towns</h3></div>
+  <p class="needs">Needs: this fruit (Layer 2), <a href="../../eigenvectors/">lesson 18</a> (the two towns), <a href="../../diagonalisation/">lesson 19</a> (the eigen-grid of <span class="vec">M</span>) and <a href="../../../probability/markov-chains/">lesson 5 of Probability</a> (a Markov chain).</p>
+  <p>Damp the two towns as the surfer is damped: each year, with chance 0.85 a person moves by <span class="vec">M</span> = <span class="mat"><span>0.9</span><span>0.2</span><span>0.1</span><span>0.8</span></span>, and with chance 0.15 they move to a town chosen at random. Without damping, the gap from the long-run split shrinks by 0.7 a year. By what factor does it shrink each year now? Commit a decimal to three places.</p>
+  <form class="commit"><label><span>The factor</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the new machine: 0.85 <span class="vec">M</span> + 0.075 <span class="vec">J</span>, with <span class="vec">J</span> the 2 × 2 matrix of 1s.</p></details><details class="hint"><summary>Hint 2</summary><p>In lesson 19 the gap lay along (1, −1), the eigenvector of <span class="vec">M</span> with eigenvalue 0.7. What does <span class="vec">J</span> do to (1, −1)?</p></details><details class="hint"><summary>Hint 3</summary><p><span class="vec">J</span> sends (1, −1) to (0, 0). So the new machine sends (1, −1) to 0.85 × 0.7 times itself.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The new machine is 0.85 <span class="vec">M</span> + 0.075 <span class="vec">J</span> = <span class="mat"><span>0.84</span><span>0.245</span><span>0.16</span><span>0.755</span></span>: each column still adds up to 1. Each row of <span class="vec">J</span> adds the two numbers of a vector, and (1, −1) adds to 0, so <span class="vec">J</span> sends (1, −1) to the origin. The new machine therefore sends (1, −1) to 0.85 × 0.7 (1, −1), and the gap shrinks by <strong>0.595</strong> a year. Its other eigenvalue is still 1, with the new steady split 49/81 ≈ 0.605 in Town A and 32/81 ≈ 0.395 in Town B, closer to half and half than 2/3.</p><p>The same holds for any web: the eigenvalues of <span class="vec">G</span> other than 1 are <span class="m">d</span> times those of <span class="vec">S</span>, because <span class="vec">J</span> sends every vector whose entries add to 0 to the origin. That is why they are never larger than <span class="m">d</span>, as Layer 5 states. The damping both lets the surfer out of traps and speeds up the settling.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>the end of Route 2, and the lessons it opens</b></p>
+  <p>This fruit ends the Ranking route: from the two towns' steady split to a ranking of the web, with the jump that keeps a surfer out of traps. Without the jump, some webs still settle to one ranking from every start, and some do not. Lesson 17 of the Probability leaf, settling down: stationary distribution, says which chains settle by themselves, and lesson 14 of the Graphs leaf, wandering: random walks on graphs, lets a walker loose on lines with no direction. In this leaf, lesson 20, symmetric matrices, reads the machines whose eigenvectors meet at right angles. All three are still to be written.</p>
+  <p class="exit">Without the jump, which webs would still give one ranking from every start?</p>
+  <p class="small routes">The lessons the Ranking route added, in the order they were built. Linear algebra: <a href="../../systems-of-linear-equations/">11, systems of linear equations</a>; <a href="../../column-space-and-null-space/">14, column space and null space</a>; <a href="../../eigenvectors/">18, eigenvectors</a>, retold; <a href="../../diagonalisation/">19, diagonalisation</a>. Graphs: <a href="../../../graphs/vertices-and-edges/">1, vertices and edges</a>; <a href="../../../graphs/directed-graphs/">2, directed graphs</a>; <a href="../../../graphs/connected-graphs/">3, connected graphs</a>; <a href="../../../graphs/adjacency-matrix/">4, the adjacency matrix</a>. Probability: <a href="../../../probability/probability-of-an-event/">1, the probability of an event</a>; <a href="../../../probability/probability-distributions/">2, probability distributions</a>; <a href="../../../probability/conditional-probability/">3, conditional probability</a>; <a href="../../../probability/law-of-total-probability/">4, the law of total probability</a>; <a href="../../../probability/markov-chains/">5, Markov chains</a>. The route also stands on lessons 1 to 10 and 12 of this leaf, which the <a href="../hill-cipher/">Cipher route</a> built first.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>This fruit hangs from lesson 19 and ends Route 2, the Ranking route. It is not counted among the leaf's 21 lessons. It joins three leaves: the eigenvector and the high power of Linear Algebra lessons 18 and 19, the little web and its trap of Graphs lessons 2 to 4, and the Markov chain of Probability lessons 4 and 5. Its claim is that a ranking of pages is the long-run split of a Markov chain, the eigenvector with eigenvalue 1 of a column-stochastic matrix, and that the damping factor is what makes that split exist, be unique and be found quickly. It keeps the column convention of the two towns' <span class="vec">M</span>, the Graphs leaf's <span class="m">L</span> and the Probability leaf's transition matrices: column <span class="m">j</span> lists where page <span class="m">j</span> sends the surfer.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1 lets the learner click the surfer round the little web before any matrix appears. The runs of 1,000 clicks and the green outlines of the long run stay closed until the hero prediction is committed. The page answers the exit question of Probability lesson 5, which page a random surfer visits most, and adds the jump.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which page the damped surfer visits most (C); its distractors are the undamped tie of A and C, the page with most links out, and equal shares. Layer 2 asks for D's share one step after starting on D (0.03); Layer 3 asks where 3 farm pages leave E (last of the five); Layer 5 asks what d = 0.99 does to D (it falls towards 0).</li>
+      <li><strong>Misconception first.</strong> "The most links in means the top rank" is cleared in Layer 1 by a show of hands against the surfer's matrix; the comparison breaks because a page's vote weighs what the page holds and is split among its links. "Following links is enough" is cleared by the trap, from Graphs lesson 3.</li>
+      <li><strong>Statement.</strong> <span class="vec">G</span> = <span class="m">d</span><span class="vec">S</span> + ((1 − <span class="m">d</span>) ÷ <span class="m">n</span>)<span class="vec">J</span>; PageRank is the split <span class="vec">r</span> with <span class="vec">G</span><span class="vec">r</span> = <span class="vec">r</span> whose entries add up to 1; power iteration finds it. For the little web with <span class="m">d</span> = 0.85, <span class="vec">r</span> ≈ (0.327, 0.169, 0.350, 0.087, 0.067), and 10 steps from equal shares bring every share within 0.001. sam.js gains <code>googleMatrix</code> and <code>pageRank</code>, which call the Graphs library's <code>adjacency</code> and <code>outDegree</code> and the Probability library's <code>chainRun</code>; the page loads all three libraries.</li>
+      <li><strong>Application.</strong> Brin and Page's paper of 1998, the size of the real web and why <span class="vec">G</span> is never stored, and a link farm against the count of links in. With 3 farm pages E rises from 0.067 to 0.117 and is still last of A to E; with 10 it is third; with 1,000 it passes A but not C.</li>
+      <li><strong>Specifics.</strong> Building <span class="vec">G</span> column by column, one step read by rows, and solving <span class="vec">G</span><span class="vec">r</span> = <span class="vec">r</span> as a system for D and E by hand (0.0869 and 0.0669); dead ends, whose column becomes 1/<span class="m">n</span>, with the page F linked from B as the example.</li>
+      <li><strong>Exploration.</strong> The damping dial from 0 to 1; the speed of power iteration, no slower than <span class="m">d</span> a step in the long run; personalised jumps, named.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a link carries a whole vote, or the entry depends on the links in (it is 1/2 for D to C). Q2: with links only every page keeps some share (E gets 0). Q3: a step changes the total, as the spread with <span class="m">L</span> did (it stays 1). Q4: the start matters in the long run (it does not, with damping). Q5: PageRank ignores new pages, or the jumps remove the farm (a farm page has only the jump's share to give). Q6: a dead end's column is 0s, or the jump part only (it is 1/<span class="m">n</span>).</li>
+      <li><strong>Challenges.</strong> Seed 1 is hard because the learner must see that a page with no links in is reached only by a jump, so its share is (1 − <span class="m">d</span>) ÷ <span class="m">n</span> whatever the rest of the web is. Branch 2 is hard because five equations collapse to one once the total of the spokes is written as 1 − <span class="m">r</span><sub>H</sub>. Canopy 3 crosses into lessons 18 and 19 and Probability lesson 5: it needs the insight that the matrix of 1s sends the gap direction (1, −1) to the origin, so the damping multiplies the second eigenvalue by <span class="m">d</span>, 0.85 × 0.7 = 0.595.</li>
+      <li><strong>Plate purposes.</strong> Plate 1: a surfer on the little web, with and without jumps, whose share of visits settles near the PageRank; without jumps D and E fade. Plate 2: power iteration as repeated multiplication by the Google matrix, from either start and for any damping factor, with <span class="vec">G</span> shown as an HTML table inside the plate because its point is arithmetic. Plate 3: a link farm lifts E's count of links in far more than its PageRank.</li>
+      <li><strong>Choices recorded.</strong> The page is a fruit, so its plates are numbered 1 to 3 without a lesson number and it carries no lesson strip; its eyebrow says fruit. The surfer's page is crimson, a move and the visits grey-blue, the long-run shares and the top page green, the web slate. The fixed run of Plate 1 is seeded (mulberry32, seed 88, chosen so that the run lies near the long-run shares in both modes) and draws each click with the Probability library's <code>sampleFrom</code>; no sentence quotes a run. The little web is the Graphs leaf's thread object; its undamped long-run split is left to Graphs lesson 14, still to be written. Sources: S. Brin and L. Page, "The anatomy of a large-scale hypertextual Web search engine", Computer Networks and ISDN Systems 30 (1998), for the random surfer and the damping factor 0.85; T. H. Haveliwala and S. D. Kamvar, "The second eigenvalue of the Google matrix", Stanford University technical report (2003), for the bound on the other eigenvalues; A. N. Langville and C. D. Meyer, Google's PageRank and Beyond (Princeton, 2006), for dead ends and personalised jumps. Every number on the page was computed by script with the three libraries.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1 to 3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../../sam.js (googleMatrix, pageRank), ../../../graphs/sam.js
+   (inDegree) and ../../../probability/sam.js (chainStep, sampleFrom). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function f3(x){ return (Math.abs(x) < 0.0005 ? 0 : x).toFixed(3); }
+/* a run that is the same every time: a small seeded generator (mulberry32) */
+function seeded(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var NAMES = ['A', 'B', 'C', 'D', 'E'];
+var LINKS = [['A', 'B'], ['A', 'C'], ['B', 'C'], ['C', 'A'], ['D', 'C'], ['D', 'E'], ['E', 'D']];
+var WEB = { vertices: NAMES.slice(), edges: LINKS.map(function(e){ return e.slice(); }), directed: true };
+var POS = { A: [58, 52], B: [58, 192], C: [152, 122], D: [246, 56], E: [246, 192] };
+var R = 16;
+function twoWay(u, v){ return LINKS.some(function(e){ return e[0] === v && e[1] === u; }); }
+function colOf(G, j){ return G.map(function(row){ return row[j]; }); }
+
+/* An arrow from a to b, stopping at the rim of a dot of radius r; bend > 0 curves it to its right. */
+function arrowPath(a, b, r, bend){
+  var dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+  var q = [(a[0] + b[0]) / 2 - uy * bend * 2, (a[1] + b[1]) / 2 + ux * bend * 2];
+  function at(t){ var s = 1 - t; return [s * s * a[0] + 2 * s * t * q[0] + t * t * b[0], s * s * a[1] + 2 * s * t * q[1] + t * t * b[1]]; }
+  var lo = 0.5, hi = 1;
+  for (var i = 0; i < 30; i++){ var mid = (lo + hi) / 2, p = at(mid); if (Math.hypot(p[0] - b[0], p[1] - b[1]) > r) lo = mid; else hi = mid; }
+  var tip = at(lo), t = lo, tx = 2 * (1 - t) * (q[0] - a[0]) + 2 * t * (b[0] - q[0]), ty = 2 * (1 - t) * (q[1] - a[1]) + 2 * t * (b[1] - q[1]);
+  var tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+  var L = 11, Wd = 5.5, base = [tip[0] - tx * L, tip[1] - ty * L];
+  var head = [tip, [base[0] - ty * Wd, base[1] + tx * Wd], [base[0] + ty * Wd, base[1] - tx * Wd]];
+  var stop = [tip[0] - tx * (L - 2), tip[1] - ty * (L - 2)];
+  return { d: 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' ' + stop[0].toFixed(1) + ' ' + stop[1].toFixed(1),
+           head: head.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') };
+}
+function drawArrow(g, a, b, r, bend, colour, width, dash){
+  var A = arrowPath(a, b, r, bend);
+  mk('path', { d: A.d, style: 'fill:none;stroke:' + colour + ';stroke-width:' + width + ';stroke-linecap:round' + (dash ? ';stroke-dasharray:' + dash : '') }, g);
+  mk('polygon', { points: A.head, style: 'fill:' + colour + ';stroke:' + colour + ';stroke-width:1;stroke-linejoin:round' }, g);
+}
+function drawPage(g, v, p, r, fill, stroke, text){
+  mk('circle', { cx: p[0], cy: p[1], r: r, style: 'fill:' + fill + ';stroke:' + stroke + ';stroke-width:2.5' }, g);
+  var t = mk('text', { x: p[0], y: p[1], 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:' + (r * 1.15).toFixed(1) + 'px;font-weight:700;fill:' + text }, g);
+  t.textContent = v;
+}
+function label(g, x, y, s, style){
+  var t = mk('text', { x: x, y: y, 'text-anchor': 'middle', style: 'font-family:var(--f-mono);font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;' + (style || '') }, g);
+  t.textContent = s; return t;
+}
+/* five bars, one per page, between y0 (base) and y0 - h; share 0.5 fills the height */
+function bars(g, x0, w, y0, h, shares, ghost, colour){
+  var gap = w / 5;
+  NAMES.forEach(function(v, i){
+    var cx = x0 + gap * (i + 0.5), bw = gap * 0.56, sh = Math.max(0, shares[i]) / 0.5 * h;
+    if (sh > 0) mk('rect', { x: (cx - bw / 2).toFixed(1), y: (y0 - sh).toFixed(1), width: bw.toFixed(1), height: sh.toFixed(1), style: 'fill:' + colour + ';fill-opacity:.85' }, g);
+    if (ghost){ var gh = ghost[i] / 0.5 * h; mk('rect', { x: (cx - bw / 2 - 3).toFixed(1), y: (y0 - gh).toFixed(1), width: (bw + 6).toFixed(1), height: gh.toFixed(1), style: 'fill:none;stroke:var(--eig);stroke-width:2;stroke-dasharray:5 3' }, g); }
+    var t = mk('text', { x: cx.toFixed(1), y: y0 + 16, 'text-anchor': 'middle', style: FONT + ';font-size:15px;font-weight:700;fill:var(--ink)' }, g); t.textContent = v;
+    label(g, cx, Math.min(y0 - sh, ghost ? y0 - ghost[i] / 0.5 * h : y0) - 6, f3(shares[i]), 'font-size:12px');
+  });
+  mk('line', { x1: x0, y1: y0, x2: x0 + w, y2: y0, style: 'stroke:var(--res);stroke-width:1.5' }, g);
+}
+
+/* ========== Plate 1: surf the little web ========== */
+(function(){
+  var svg = $('surfSvg'), g = mk('g', {}, svg), modeB = all('#plate-1 [data-d]'), st = $('surfStatus');
+  var d = 0.85, at = 3, counts = [0, 0, 0, 0, 0], n = 0, last = null, predicted = false, msg = '';
+  var MAX = 100000;
+  function G(){ return googleMatrix(WEB, d); }
+  function click(rand){
+    var from = at, links = LINKS.filter(function(e){ return e[0] === NAMES[from]; });
+    /* the chance of a jump that lands on each page, against the chance of each link, so the move can be named */
+    var to = sampleFrom(colOf(G(), from), rand);
+    var jumpShare = (1 - d) / 5, linkShare = links.some(function(e){ return e[1] === NAMES[to]; }) ? d / links.length : 0;
+    var jumped = linkShare === 0 || (rand || Math.random)() < jumpShare / (jumpShare + linkShare);
+    at = to; counts[to]++; n++;
+    last = { from: from, to: to, jumped: jumped };
+  }
+  function draw(){
+    clear(g);
+    var ge = mk('g', {}, g);
+    LINKS.forEach(function(e){ drawArrow(ge, POS[e[0]], POS[e[1]], R + 2, twoWay(e[0], e[1]) ? 9 : 0, 'var(--res)', 2.5); });
+    if (last){
+      var a = POS[NAMES[last.from]], b = POS[NAMES[last.to]];
+      if (last.from === last.to) mk('circle', { cx: a[0], cy: a[1], r: R + 7, style: 'fill:none;stroke:var(--av);stroke-width:3;stroke-dasharray:5 4' }, ge);
+      else drawArrow(ge, a, b, R + 2, last.jumped ? 0 : (twoWay(NAMES[last.from], NAMES[last.to]) ? 9 : 0), 'var(--av)', 4.5, last.jumped ? '6 5' : null);
+    }
+    NAMES.forEach(function(v, i){
+      if (i === at) drawPage(g, v, POS[v], R, 'var(--v)', 'var(--v)', 'var(--paper)');
+      else drawPage(g, v, POS[v], R, 'var(--paper)', 'var(--ink)', 'var(--ink)');
+    });
+    var share = counts.map(function(c){ return n ? c / n : 0; });
+    bars(g, 20, 260, 304, 72, share, predicted ? pageRank(WEB, d, 200) : null, 'var(--av)');
+  }
+  function update(){
+    draw();
+    var share = counts.map(function(c){ return n ? c / n : 0; });
+    $('surfN').textContent = n.toLocaleString('en-GB');
+    $('surfLast').textContent = !last ? 'none yet: the surfer is on D' : last.jumped ? 'jumped from ' + NAMES[last.from] + ' to ' + NAMES[last.to] : 'followed the link ' + NAMES[last.from] + ' → ' + NAMES[last.to];
+    $('surfVisits').textContent = n ? NAMES.map(function(v, i){ return v + '\u00a0' + f3(share[i]); }).join(', ') : 'no clicks yet';
+    $('surfLong').textContent = predicted ? NAMES.map(function(v, i){ return v + '\u00a0' + f3(pageRank(WEB, d, 200)[i]); }).join(', ') : 'answer the prediction first';
+    press(modeB, function(b){ return Number(b.getAttribute('data-d')) === d; });
+    $('surfFixed').disabled = !predicted; $('surfNew').disabled = !predicted;
+    st.className = 'status';
+    if (msg) st.textContent = msg;
+    else if (!predicted) st.textContent = 'Press One click a few times, then answer the prediction to run 1,000 clicks.';
+    else if (n < 200) st.textContent = 'Run 1,000 clicks and compare the grey-blue bars with the green outlines.';
+    else st.textContent = d === 1 ? 'With links only the surfer is caught in A, B and C, and the bars of D and E stay near nothing.'
+      : 'The bars sit close to the green outlines: the share of clicks on each page heads for its PageRank.';
+  }
+  function restart(){ at = 3; counts = [0, 0, 0, 0, 0]; n = 0; last = null; msg = ''; }
+  $('surfOne').addEventListener('click', function(){ if (n >= MAX){ msg = 'That is enough clicks. Press Start again.'; update(); return; } msg = ''; click(); update(); });
+  $('surfFixed').addEventListener('click', function(){ restart(); var r = seeded(88); for (var k = 0; k < 1000; k++) click(r); update(); });
+  $('surfNew').addEventListener('click', function(){ if (n >= MAX){ msg = 'That is enough clicks. Press Start again.'; update(); return; } msg = ''; for (var k = 0; k < 1000; k++) click(); update(); });
+  $('surfReset').addEventListener('click', function(){ restart(); update(); });
+  modeB.forEach(function(b){ b.addEventListener('click', function(){ d = Number(b.getAttribute('data-d')); restart(); update(); }); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  update();
+})();
+
+/* ========== Plate 2: pass the votes until they settle ========== */
+(function(){
+  var svg = $('iterSvg'), g = mk('g', {}, svg), sb = all('#plate-2 [data-start]'), slider = $('iterD'), st = $('iterStatus');
+  var STARTS = { eq: [0.2, 0.2, 0.2, 0.2, 0.2], d: [0, 0, 0, 1, 0] };
+  var start = 'eq', d = 0.85, r = STARTS.eq.slice(), n = 0, change = null, MAX = 200;
+  function table(G){
+    var body = $('gmBody'); body.textContent = '';
+    G.forEach(function(row, i){
+      var tr = document.createElement('tr'), th = document.createElement('th');
+      th.scope = 'row'; th.textContent = NAMES[i]; tr.appendChild(th);
+      row.forEach(function(x){ var td = document.createElement('td'); td.textContent = f3(x).replace(/0+$/, '').replace(/\.$/, ''); td.className = x > 0.2 ? 'big' : 'small'; tr.appendChild(td); });
+      body.appendChild(tr);
+    });
+  }
+  function update(){
+    var G = googleMatrix(WEB, d), pr = pageRank(WEB, d, 500);
+    clear(g); bars(g, 20, 260, 170, 120, r, pr, 'var(--av)');
+    table(G);
+    $('iterDOut').textContent = d.toFixed(2);
+    $('iterN').textContent = String(n);
+    $('iterR').textContent = NAMES.map(function(v, i){ return v + '\u00a0' + f3(r[i]); }).join(', ');
+    $('iterChange').textContent = change === null ? 'no step yet' : f3(change);
+    $('iterPR').textContent = NAMES.map(function(v, i){ return v + '\u00a0' + f3(pr[i]); }).join(', ');
+    press(sb, function(b){ return b.getAttribute('data-start') === start; });
+    var off = Math.max.apply(null, r.map(function(x, i){ return Math.abs(x - pr[i]); }));
+    st.className = 'status' + (off < 0.001 ? ' on' : '');
+    st.textContent = off < 0.001 ? 'Every share is within 0.001 of the PageRank: one more step barely moves it.'
+      : n === 0 ? 'Press One step: the split is multiplied by the Google matrix.'
+      : d === 1 ? 'With d = 1 there are no jumps: the steps carry everything into the trap of A, B and C.'
+      : 'Still moving. Each step brings the split closer to the green outlines.';
+  }
+  function step(k){
+    var G = googleMatrix(WEB, d);
+    for (var i = 0; i < k && n < MAX; i++){ var next = chainStep(G, r); change = Math.max.apply(null, next.map(function(x, j){ return Math.abs(x - r[j]); })); r = next; n++; }
+    update();
+  }
+  function restart(){ r = STARTS[start].slice(); n = 0; change = null; }
+  $('iterOne').addEventListener('click', function(){ step(1); });
+  $('iterTen').addEventListener('click', function(){ step(10); });
+  $('iterReset').addEventListener('click', function(){ restart(); update(); });
+  sb.forEach(function(b){ b.addEventListener('click', function(){ start = b.getAttribute('data-start'); restart(); update(); }); });
+  slider.addEventListener('input', function(){ d = Math.round(Number(slider.value) * 100) / 100; restart(); update(); });
+  update();
+})();
+
+/* ========== Plate 3: a link farm ========== */
+(function(){
+  var svg = $('farmSvg'), g = mk('g', {}, svg), slider = $('farmK'), st = $('farmStatus');
+  var k = 0;
+  function place(names){ return names.map(function(v, i){ return v + '\u00a0' + (i + 1); }); }
+  function farmWeb(){
+    var names = NAMES.slice(), edges = LINKS.map(function(e){ return e.slice(); });
+    for (var i = 1; i <= k; i++){ names.push('F' + i); edges.push(['F' + i, 'E']); }
+    return { vertices: names, edges: edges, directed: true };
+  }
+  function order(values){
+    return NAMES.map(function(v, i){ return i; }).sort(function(a, b){ return values[b] - values[a]; });
+  }
+  function update(){
+    var W = farmWeb(), pr = pageRank(W, 0.85, 400), mine = pr.slice(0, 5);
+    var ins = NAMES.map(function(v){ return inDegree(W, v); });
+    var byPR = order(mine);
+    var above = ins.filter(function(x){ return x > ins[4]; }).length, level = ins.filter(function(x, j){ return j !== 4 && x === ins[4]; }).length;
+    var top = byPR[0];
+    clear(g);
+    var ge = mk('g', {}, g);
+    LINKS.forEach(function(e){ drawArrow(ge, POS[e[0]], POS[e[1]], R + 2, twoWay(e[0], e[1]) ? 9 : 0, 'var(--res)', 2.5); });
+    for (var i = 0; i < k; i++){
+      var fx = 40 + i * 24, fy = 268;
+      drawArrow(ge, [fx, fy], POS.E, R + 2, 0, 'var(--av)', 1.6);
+      mk('circle', { cx: fx, cy: fy, r: 7, style: 'fill:var(--paper);stroke:var(--res);stroke-width:2' }, g);
+    }
+    NAMES.forEach(function(v, j){
+      var fill = j === top ? 'var(--eig)' : j === 4 ? 'var(--v)' : 'var(--paper)', ink = (j === top || j === 4) ? 'var(--paper)' : 'var(--ink)';
+      drawPage(g, v, POS[v], R, fill, j === top ? 'var(--eig)' : j === 4 ? 'var(--v)' : 'var(--ink)', ink);
+      var off = { A: [0, -24], B: [-6, 34], C: [0, 36], D: [0, -24], E: [-46, 5] }[v];
+      label(g, POS[v][0] + off[0], POS[v][1] + off[1], f3(mine[j]), 'font-weight:700;font-size:14px');
+    });
+    $('farmKOut').textContent = String(k);
+    var inPlace = above + 1, prPlace = byPR.indexOf(4) + 1;
+    $('farmIn').textContent = ins[4] + (ins[4] === 1 ? ' link in' : ' links in') + ', place ' + inPlace + ' of 5' + (level ? ', level with ' + level + (level === 1 ? ' other page' : ' other pages') : '');
+    $('farmPR').textContent = f3(mine[4]) + ', place ' + prPlace + ' of 5';
+    $('farmAll').textContent = NAMES.map(function(v, j){ return v + '\u00a0' + f3(mine[j]); }).join(', ');
+    $('farmOne').textContent = k ? f3(pr[5]) + ', with no links in' : 'no farm yet';
+    st.className = 'status';
+    st.textContent = k === 0 ? 'No farm: E has 1 link in and the lowest PageRank of the five.'
+      : 'By links in E is in place ' + inPlace + (level ? ', level with another page' : '') + '; by PageRank it is in place ' + prPlace + '.';
+  }
+  slider.addEventListener('input', function(){ k = Number(slider.value); update(); });
+  update();
+})();
+});
+</script>
+</body>
+</html>
