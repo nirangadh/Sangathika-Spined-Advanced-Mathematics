@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="statistics">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Covariance: how two variables lean together | Sangathika</title>
+<meta name="description" content="The covariance of two variables is the mean of the products of their deviations. Draw each student&#x27;s rectangle and predict the sign of the total.">
+<link rel="canonical" href="https://www.sangathika.com/statistics/covariance/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Covariance: how two variables lean together">
+<meta property="og:description" content="The covariance of two variables is the mean of the products of their deviations. Draw each student&#x27;s rectangle and predict the sign of the total.">
+<meta property="og:url" content="https://www.sangathika.com/statistics/covariance/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/statistics-covariance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Leaning together: covariance lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Leaning together: covariance","description":"The covariance of two variables is the mean of the products of their deviations. Draw each student's rectangle and predict the sign of the total.","url":"https://www.sangathika.com/statistics/covariance/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"covariance","url":"https://www.sangathika.com/statistics/#term-covariance"},{"@type":"DefinedTerm","name":"deviation rectangle","url":"https://www.sangathika.com/statistics/#term-deviation-rectangle"}],"isPartOf":{"@type":"Course","name":"Statistics and data","url":"https://www.sangathika.com/statistics/"},"position":7,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.sangathika.com/assets/cards/statistics-covariance.png","competencyRequired":[{"@type":"DefinedTerm","name":"standard deviation"},{"@type":"DefinedTerm","name":"scatter plots"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Statistics and data","item":"https://www.sangathika.com/statistics/"},{"@type":"ListItem","position":3,"name":"Leaning together: covariance","item":"https://www.sangathika.com/statistics/covariance/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 7.1 to 7.3: deviation rectangles, a change of units, two arrows in fifteen dimensions */
+.hero-fig canvas#rectCv{max-width:32rem;aspect-ratio:5/4}
+#unitCv{aspect-ratio:5/4}
+#arrowCv{aspect-ratio:4/3}
+@media (max-width:600px){.hero-fig canvas#rectCv,#unitCv{aspect-ratio:1/1}#arrowCv{aspect-ratio:5/6}}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Statistics</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Statistics and data · lesson 7</p>
+    <h1>Leaning together: covariance</h1>
+    <p class="idea">The <strong>covariance</strong> of two variables is the mean of the products of their deviations from their means.</p>
+    <p class="lede">When a student studies more than the mean, how far does their mark tend to sit above the mean, and how can one number add that up for the whole class? The plate draws a rectangle from the cloud's centre to each student you tap. Tap a few. Then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Each rectangle runs from the mean point (6, 60) to one student. Its area is the student's hours deviation times their mark deviation: positive top right and bottom left, negative top left and bottom right. Add the areas of all fifteen rectangles. What do you get?</p><div class="opts"><button class="opt" type="button" data-correct>A positive number</button><button class="opt" type="button">0, because deviations always add up to 0</button><button class="opt" type="button">A negative number</button><button class="opt" type="button">It depends on the order of the students</button></div><p class="fb" hidden aria-live="polite">A positive number: 540. The large rectangles top right and bottom left outweigh the two small negative ones top left, and student 10, at exactly 6 hours, adds 0. The deviations of each list add up to 0, but their products do not. Divide by 15 and the mean area is 36: the covariance of hours and marks. The plate now shows the total, and Draw every rectangle completes it.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../scatter-plots/">lesson 6, the cloud: scatter plots</a>, for the mean point and its four corners, and <a href="../standard-deviation/">lesson 2, how far from the middle: standard deviation</a>, for the variance. Layer 5 also uses <a href="../../linear-algebra/dot-product/">Linear Algebra lesson 6, the dot product</a>. The fifteen are invented students; their data are synthetic and free to reuse under CC0: <a href="../data/fifteen.csv">the fifteen as a data file</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. <a href="../#term-the-fifteen">The fifteen</a> are the leaf's fifteen invented students, <a href="../#term-the-cloud">the cloud</a> is the points of a scatter plot, and <a href="../#term-balance-point">the balance point</a> is the mean.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-7-1">
+    <p class="plate-title"><b>Plate 7.1</b> · Rectangles from the centre</p>
+    <canvas id="rectCv" class="plane" tabindex="0" aria-label="A scatter plot of the fifteen, hours from 0 to 12 across and marks from 0 to 100 up, with a slate dashed cross through the mean point (6, 60). Each chosen student has a rectangle from the mean point to their dot: crimson when its area is positive, top right and bottom left, and slate when it is negative, top left. At the start, students 6 and 15 have their rectangles drawn."></canvas>
+    <div class="row" role="group" aria-label="Rectangles">
+      <button class="btn" type="button" id="rectAll">Draw every rectangle</button>
+      <button class="btn" type="button" id="rectClear">Clear</button>
+    </div>
+    <dl class="ro">
+      <dt>Student</dt><dd id="roStu"></dd>
+      <dt>Deviations</dt><dd id="roDev"></dd>
+      <dt>Area</dt><dd id="roArea"></dd>
+      <dt>Drawn</dt><dd id="roDrawn"></dd>
+      <dt>Areas added</dt><dd id="roSum"></dd>
+    </dl>
+    <p class="status" id="rectStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 7.1: each crimson dot is one of the fifteen, at their weekly study hours across (0 to 12) and their mark up (0 to 100). Tap a dot, or choose it with the arrow keys and press Enter, to draw or remove its rectangle from the mean point (6, 60). A rectangle's area is the student's two deviations multiplied: crimson when positive, slate when negative. After the prediction, the areas are added. The fifteen are invented students; their data are synthetic and free to reuse (CC0).</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../mean-and-median/" title="Lesson 1: The middle" aria-label="Lesson 1: The middle">01</a></li><li class="built"><a href="../standard-deviation/" title="Lesson 2: How far from the middle" aria-label="Lesson 2: How far from the middle">02</a></li><li><span title="Lesson 3: Five numbers and a box" aria-label="Lesson 3: Five numbers and a box">03</span></li><li><span title="Lesson 4: The shape of a list" aria-label="Lesson 4: The shape of a list">04</span></li><li><span title="Lesson 5: How unusual" aria-label="Lesson 5: How unusual">05</span></li><li class="built"><a href="../scatter-plots/" title="Lesson 6: The cloud" aria-label="Lesson 6: The cloud">06</a></li><li class="built current"><a href="../covariance/" title="Lesson 7: Leaning together" aria-label="Lesson 7: Leaning together" aria-current="page">07</a></li><li><span title="Lesson 8: The best line" aria-label="Lesson 8: The best line">08</span></li><li><span title="Lesson 9: Together, in standard units" aria-label="Lesson 9: Together, in standard units">09</span></li><li><span title="Lesson 10: What the line explains" aria-label="Lesson 10: What the line explains">10</span></li><li><span title="Lesson 11: One point that pulls" aria-label="Lesson 11: One point that pulls">11</span></li><li><span title="Lesson 12: Every spread at once" aria-label="Lesson 12: Every spread at once">12</span></li><li><span title="Lesson 13: A few for the many" aria-label="Lesson 13: A few for the many">13</span></li><li><span title="Lesson 14: How averages wobble" aria-label="Lesson 14: How averages wobble">14</span></li><li><span title="Lesson 15: A range for the truth" aria-label="Lesson 15: A range for the truth">15</span></li><li><span title="Lesson 16: Could it be chance?" aria-label="Lesson 16: Could it be chance?">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 6 and Linear Algebra lesson 6</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Student 5 studies 3.5 hours and scores 62. In which corner of the cross through the mean point (6, 60) does student 5 sit?</p><div class="opts"><button class="opt" type="button">Bottom left</button><button class="opt" type="button" data-correct>Top left</button><button class="opt" type="button">Top right</button></div><p class="fb" hidden aria-live="polite">The deviations are 3.5 − 6 = −2.5 hours and 62 − 60 = 2 marks: below the mean hours and above the mean mark, so top left, against the trend, as in <a href="../scatter-plots/#l4">Layer 4 of lesson 6, scatter plots</a>. Student 5 is one of only two students in that corner. This lesson gives each corner a sign.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>What is the dot product of (3, 4) and (2, 1)?</p><div class="opts"><button class="opt" type="button">(6, 4)</button><button class="opt" type="button" data-correct>10</button><button class="opt" type="button">7</button></div><p class="fb" hidden aria-live="polite">Multiply the matching numbers and add: 3 × 2 + 4 × 1 = 10, as in <a href="../../linear-algebra/dot-product/#l2">Layer 2 of Linear Algebra lesson 6, the dot product</a>. The answer is one number, not an arrow. This lesson makes the same move with fifteen pairs of numbers.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Rectangles from the centre</a></li>
+    <li><a href="#l2"><span>2</span>The formula, the shortcut, the variance</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: units and scaling</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: the covariance by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: two arrows in fifteen dimensions</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Rectangles from the centre: how far each student leans</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 6 sorted the fifteen into four corners round the mean point and counted them. Counting treats every student alike: student 15, far up and to the right, counts no more than student 8, just below and to the left of the centre. The <a href="../#term-covariance">covariance</a>, written cov(hours, marks), weighs each student by how far they sit from the centre in both directions at once.</p>
+    <p><strong>A rectangle for each student.</strong> Draw a rectangle with one corner at the mean point (6, 60) and the opposite corner at the student's point. Its width is the hours deviation, hours minus 6, and its height is the mark deviation, mark minus 60. Its area is the two deviations multiplied. Student 15 studies 11 hours and scores 81, so the rectangle is 5 hours wide and 21 marks tall, with area 5 × 21 = 105. This leaf calls it a <a href="../#term-deviation-rectangle">deviation rectangle</a>.</p>
+    <p><strong>Signs by corner.</strong> Give each area the sign of its product. Top right, both deviations are positive; bottom left, both are negative; either way the product is positive, and the student follows the upward trend. Top left and bottom right, one deviation is negative, so the product is negative. Student 6, at (4, 69), has deviations −2 and 9 and a product of −18. Lesson 6's corners have become signs, and its counts have become areas.</p>
+    <p><strong>One number.</strong> Add the fifteen signed areas: 540. Divide by 15 for the mean area: 36. That mean is the covariance. It is positive because the cloud leans up.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: student 10 studies exactly 6 hours, the mean, and scores 78. What does student 10's rectangle add to the total?</summary>
+    <p>Nothing: 0. The rectangle is 0 hours wide, a flat line, so its area is 0 × 18 = 0. A student on a line of the cross adds nothing, just as lesson 6 counted them in no corner.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A price, and a covariance</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A unit you can read</p>
+        <h3>A bus fare</h3>
+        <p>A bus fare is 50 rupees, or 5,000 cents. Change the unit and the number grows 100 times, but the fare does not change, and anyone who reads it knows what it buys.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">This lesson</p>
+        <h3>The covariance</h3>
+        <p>With marks out of 100, the fifteen's covariance is 36. Mark the same tests out of 10 and it is 3.6, ten times smaller. The cloud did not change at all.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The comparison breaks here. A fare is still a fare in any unit: 5,000 cents is 50 rupees, and you can pay it. A covariance's unit is hours times marks, which pictures nothing. So the size of a covariance cannot tell you how strongly a cloud leans: a larger number may only mean a smaller unit. Its sign can be read; its size alone cannot. Lesson 9 of this leaf, together in standard units: correlation, still to be written, divides the units away.</p>
+    </div>
+  </div>
+  <div class="plate" id="plate-7-2">
+    <p class="plate-title"><b>Plate 7.2</b> · Change the units</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="unitCv" class="plane drag" tabindex="0" aria-label="The fifteen as a scatter plot with a slate dashed cross through the mean point. The axis labels change with the units chosen, while the dots stay where they are. Any dot can be dragged, and the cross follows the mean point."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Change the units: the dots stay put and only the axis labels change. Then drag a dot to change the cloud itself, and compare.</p>
+        <p class="small">Keyboard: Tab to the plate, press Enter to choose the next student, and use the arrow keys to move them by half an hour or 1 mark (5 marks with Shift).</p>
+        <div class="row" role="group" aria-label="Unit of study time">
+          <button class="tog" type="button" data-hu="1" aria-pressed="true">Hours</button>
+          <button class="tog" type="button" data-hu="2" aria-pressed="false">Half hours</button>
+        </div>
+        <div class="row" role="group" aria-label="Unit of the mark">
+          <button class="tog" type="button" data-mu="1" aria-pressed="true">Out of 100</button>
+          <button class="tog" type="button" data-mu="0.5" aria-pressed="false">Out of 50</button>
+          <button class="tog" type="button" data-mu="0.1" aria-pressed="false">Out of 10</button>
+        </div>
+        <div class="row"><button class="btn" type="button" id="unitReset">Put the fifteen back</button></div>
+        <dl class="ro">
+          <dt>Units</dt><dd id="unUnits"></dd>
+          <dt>Mean point</dt><dd id="unMean"></dd>
+          <dt>Covariance</dt><dd id="unCov"></dd>
+        </dl>
+        <p class="status" id="unitStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>In class A, study hours and marks have a covariance of 50. In class B they have a covariance of 5. Which cloud leans more strongly?</p><div class="opts"><button class="opt" type="button">Class A, ten times more strongly</button><button class="opt" type="button">Class B, because its points sit closer together</button><button class="opt" type="button" data-correct>You cannot tell from these two numbers alone</button></div><p class="fb" hidden aria-live="polite">Both are positive, so both clouds lean up. But the size of a covariance depends on the units: if class B's marks are out of 10 and class A's out of 100, the same cloud would give 5 and 50. The size alone does not measure how strongly a cloud leans.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>A cloud has a covariance of exactly 0. What does that tell you about its points?</p><div class="opts"><button class="opt" type="button">No point sits top left or bottom right</button><button class="opt" type="button">Every point sits on a line of the cross</button><button class="opt" type="button" data-correct>The positive and negative rectangles cancel</button></div><p class="fb" hidden aria-live="polite">A total of 0 means the positive areas, top right and bottom left, are balanced exactly by the negative areas, top left and bottom right. Points can sit in every corner. Only if every rectangle had area 0 would every point lie on a line of the cross.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The covariance formula, the shortcut, and a variable with itself</h2>
+  </div>
+  <div class="prose">
+    <p>For n pairs of values (x, y), with means x̄ and ȳ, the covariance is</p>
+    <p class="eq">cov(x, y) = Σ (x − x̄)(y − ȳ) ÷ n</p>
+    <p>In words: multiply each pair's two deviations, add the products, and divide by n. For the fifteen, 540 ÷ 15 = 36. This leaf divides by n, as lesson 2 did for the variance.</p>
+    <p><strong>Units and sign.</strong> Each product is hours times marks, so the fifteen's covariance is 36 hours × marks. A positive covariance means the cloud leans up, a positive association; a negative one means it leans down. A covariance of 0 means the positive and negative rectangles cancel exactly: the cloud has no straight-line lean, though it may still bend, like lesson 6's arch.</p>
+    <p><strong>The shortcut.</strong> The mean of the products minus the product of the means gives the same number. The fifteen's hours times marks add up to 5,940, whose mean is 396, and 396 − 6 × 60 = 36. It is lesson 2's shortcut for the variance, with two variables in place of one.</p>
+    <p><strong>A variable with itself.</strong> Put the hours in both places. Every rectangle becomes a square on the hours deviation, and the mean of the squares is lesson 2's variance: cov(hours, hours) = 9. The variance of one variable is its covariance with itself.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: score the fifteen by marks lost, 100 minus each mark. What sign has the covariance of hours with marks lost?</summary>
+    <p>Negative: −36. A mark 10 above the mean mark is 10 marks lost below the mean number lost, so every mark deviation changes sign, every rectangle flips, and the total flips with it. More hours go with fewer marks lost: a negative association.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. The leaf's library, <a href="../sam.js">sam.js</a>, gains one function. <code>covariance</code> takes two lists of the same length, finds each list's deviations with lesson 2's <code>deviations</code>, multiplies them in pairs and returns the mean of the products. Plates 7.1 and 7.2 call it.</p>
+<pre><code>var hours = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var marks = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+covariance(hours, marks)          // 36: the mean of the fifteen products
+covariance(hours, hours)          // 9: the variance of the hours
+covariance([1, 2, 3], [3, 2, 1])  // about -0.667: a downward lean
+deviations(hours)[14] * deviations(marks)[14]   // 105, student 15's rectangle</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The covariance of the fifteen's weekly study hours and marks is 36. What is its unit?</p><div class="opts"><button class="opt" type="button">Marks</button><button class="opt" type="button">Hours</button><button class="opt" type="button" data-correct>Hours times marks</button></div><p class="fb" hidden aria-live="polite">Each product multiplies an hours deviation by a mark deviation, so it is in hours times marks, and so is their mean. That mixed unit pictures nothing, which is why the size of a covariance cannot be read on its own.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>What is the covariance of the fifteen's hours with the hours themselves?</p><div class="opts"><button class="opt" type="button">0, because a variable cannot lean against itself</button><button class="opt" type="button" data-correct>9</button><button class="opt" type="button">36</button></div><p class="fb" hidden aria-live="polite">With the hours in both places, each product is an hours deviation times itself, a square, and the mean of the squares is the variance from lesson 2: 135 ÷ 15 = 9. The covariance of a variable with itself is its variance, and it is never negative.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: what a change of unit, or an added number, does to a covariance, and why it cannot compare two clouds; the covariance of the fifteen worked by hand; and the covariance as a dot product of two arrows in fifteen dimensions. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Units and scaling: why a covariance alone cannot compare clouds</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See what changing a unit, or adding a number, does to the covariance.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Scaling one variable.</strong> Mark the tests out of 50 instead of 100, and every mark, every mean and every mark deviation halves. Each rectangle keeps its width and loses half its height, so each area halves, and so does their mean: the covariance becomes 18. Multiply one variable by a number k and the covariance is multiplied by k. Plate 7.2 shows it for half hours and for marks out of 50 or 10.</p>
+    <p><strong>Scaling both.</strong> Multiply one variable by k and the other by c, and each rectangle is stretched both ways, so the covariance is multiplied by k × c. The five people below have their heights and arm spans measured in metres. Their covariance is 0.0105 square metres.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="counts">
+      <caption class="small">Five invented people: height and arm span in metres.</caption>
+      <thead><tr><th scope="col">Person</th><th scope="col">Height</th><th scope="col">Arm span</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1.50</td><td>1.48</td></tr>
+        <tr><td>2</td><td>1.60</td><td>1.62</td></tr>
+        <tr><td>3</td><td>1.65</td><td>1.66</td></tr>
+        <tr><td>4</td><td>1.70</td><td>1.68</td></tr>
+        <tr><td>5</td><td>1.80</td><td>1.81</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="predict">
+    <summary>Predict first: measure the same five people in centimetres. What is their covariance now?</summary>
+    <p>105 square centimetres. Both variables are multiplied by 100, so the covariance is multiplied by 100 × 100 = 10,000: 0.0105 × 10,000 = 105. The five people did not change.</p>
+  </details>
+  <div class="prose">
+    <p><strong>Adding a number.</strong> Add 5 to every mark and the mean mark rises by 5 as well, so every mark deviation stays the same: every rectangle, and the covariance, are unchanged. Adding a number slides the whole cloud, cross and all; the rectangles ride along.</p>
+    <p><strong>Why covariance cannot compare clouds.</strong> The five people lean far more tightly than the fifteen: their points lie almost on one line. Yet in metres their covariance, 0.0105, is thousands of times smaller than the fifteen's 36, and in centimetres it is 105, nearly three times larger. The tighter cloud can have the smaller or the larger covariance, depending only on units. To compare how tightly two clouds lean, the units must be divided away. Lesson 9 of this leaf, together in standard units: correlation, does that; it is still to be written.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A teacher adds 5 marks to every one of the fifteen marks. What is the covariance of hours and marks now?</p><div class="opts"><button class="opt" type="button">41, because every mark rose by 5</button><button class="opt" type="button" data-correct>36, unchanged</button><button class="opt" type="button">180, five times as much</button></div><p class="fb" hidden aria-live="polite">The mean mark rises by 5 too, from 60 to 65, so every mark deviation is unchanged, and so is every rectangle. Adding a number slides the cloud without changing how it leans. Only multiplying a variable changes the covariance.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">The covariance by hand, from the table of the fifteen</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Work out the fifteen products in a table, corner by corner, and add them.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A covariance by hand needs one table with three working columns: each student's hours deviation, their mark deviation, and the product of the two. Add the last column and divide by the number of students.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: student 4 studies 3.5 hours and scores 39. What is student 4's product?</summary>
+    <p>52.5. The deviations are 3.5 − 6 = −2.5 and 39 − 60 = −21, and −2.5 × −21 = 52.5: two minus signs make a positive area, bottom left.</p>
+  </details>
+  <div class="tbl-wrap">
+    <table class="counts">
+      <caption class="small">The fifteen's deviations from 6 hours and 60 marks, and their products.</caption>
+      <thead><tr><th scope="col">Student</th><th scope="col">Hours dev.</th><th scope="col">Mark dev.</th><th scope="col">Product</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>−4</td><td>−7</td><td>28</td></tr>
+        <tr><td>2</td><td>−3</td><td>−27</td><td>81</td></tr>
+        <tr><td>3</td><td>−3</td><td>−22</td><td>66</td></tr>
+        <tr><td>4</td><td>−2.5</td><td>−21</td><td>52.5</td></tr>
+        <tr><td>5</td><td>−2.5</td><td>2</td><td>−5</td></tr>
+        <tr><td>6</td><td>−2</td><td>9</td><td>−18</td></tr>
+        <tr><td>7</td><td>−1</td><td>−14</td><td>14</td></tr>
+        <tr><td>8</td><td>−1</td><td>−4</td><td>4</td></tr>
+        <tr><td>9</td><td>−0.5</td><td>−13</td><td>6.5</td></tr>
+        <tr><td>10</td><td>0</td><td>18</td><td>0</td></tr>
+        <tr><td>11</td><td>2</td><td>19</td><td>38</td></tr>
+        <tr><td>12</td><td>3.5</td><td>8</td><td>28</td></tr>
+        <tr><td>13</td><td>4</td><td>15</td><td>60</td></tr>
+        <tr><td>14</td><td>5</td><td>16</td><td>80</td></tr>
+        <tr><td>15</td><td>5</td><td>21</td><td>105</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><strong>Corner by corner.</strong> The five students top right add 38 + 28 + 60 + 80 + 105 = 311. The seven bottom left add 28 + 81 + 66 + 52.5 + 14 + 4 + 6.5 = 252. The two top left add −5 − 18 = −23, and student 10 adds 0. The total is 311 + 252 − 23 = 540, and 540 ÷ 15 = 36. The two deviation columns each add up to 0, as lesson 1 promised; the product column does not.</p>
+    <p><strong>Who counts most.</strong> Students far from the centre in both directions give the largest products: student 15's 105 is nearly a fifth of the total by itself. Student 5, close to the centre, gives only −5, although lesson 6 counted it as fully against the trend.</p>
+    <p><strong>Order does not matter.</strong> Each product is the same whichever deviation is written first, −2.5 × −21 or −21 × −2.5, so cov(marks, hours) = cov(hours, marks) = 36.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Ravi works out the covariance with the hours in the first column and the marks in the second. Asha puts the marks first and the hours second. Ravi gets 36. What does Asha get?</p><div class="opts"><button class="opt" type="button">−36, because the order is reversed</button><button class="opt" type="button" data-correct>36</button><button class="opt" type="button">1 ÷ 36</button></div><p class="fb" hidden aria-live="polite">Every product is the same in either order, because a × b = b × a, so the total and the mean are the same: cov(marks, hours) = cov(hours, marks) = 36. Swapping the axes of a scatter plot does not change which way the cloud leans, as lesson 6 found.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Two arrows in fifteen dimensions: covariance as a dot product</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Read the covariance as a dot product of two arrows, one for each list of deviations.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><a href="../standard-deviation/#l5">Lesson 2's Layer 5</a> wrote the fifteen hours deviations as one arrow with fifteen components, <b>d</b><sub>h</sub> = (−4, −3, −3, −2.5, …, 5). The marks give a second arrow, <b>d</b><sub>m</sub> = (−7, −27, −22, −21, …, 21). <a href="../../linear-algebra/dot-product/#l2">Linear Algebra lesson 6, the dot product</a>, multiplies matching components and adds the results. For these two arrows that is exactly Layer 4's product column, added: <b>d</b><sub>h</sub> · <b>d</b><sub>m</sub> = 540. So the covariance is a dot product divided by n:</p>
+    <p class="eq">cov(hours, marks) = <b>d</b><sub>h</sub> · <b>d</b><sub>m</sub> ÷ 15 = 540 ÷ 15 = 36</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: what is the dot product of the hours arrow <b>d</b><sub>h</sub> with itself?</summary>
+    <p>135: the sum of the squared hours deviations, from lesson 2. Divided by 15 it is the variance, 9. Choose Hours with hours on Plate 7.3 to watch it add up.</p>
+  </details>
+  <div class="plate" id="plate-7-3">
+    <p class="plate-title"><b>Plate 7.3</b> · Two arrows in fifteen dimensions</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="arrowCv" class="plane" tabindex="0" aria-label="Three rows of fifteen bars, one bar for each student. The top row shows the first arrow's components and the middle row the second arrow's. The bottom row shows their products as they are added: crimson when positive, slate when negative. Students are numbered 1 to 15 under the bars."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Choose two arrows. Each press of Next student multiplies one more pair of components and adds the product to the dot product.</p>
+        <div class="row" role="group" aria-label="The two arrows">
+          <button class="tog" type="button" data-pr="hm" aria-pressed="true">Hours with marks</button>
+          <button class="tog" type="button" data-pr="hh" aria-pressed="false">Hours with hours</button>
+          <button class="tog" type="button" data-pr="mm" aria-pressed="false">Marks with marks</button>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="arNext">Next student</button>
+          <button class="btn" type="button" id="arAll">All fifteen</button>
+          <button class="btn" type="button" id="arReset">Start again</button>
+        </div>
+        <dl class="ro">
+          <dt>Students</dt><dd id="arK"></dd>
+          <dt>Dot so far</dt><dd id="arDot"></dd>
+          <dt>Divided by 15</dt><dd id="arCov"></dd>
+        </dl>
+        <p class="status" id="arStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>Lengths.</strong> The dot product of an arrow with itself is its length squared. The hours arrow has <b>d</b><sub>h</sub> · <b>d</b><sub>h</sub> = 135 and length √135 ≈ 11.62; the marks arrow has 3,840 and length √3,840 ≈ 61.97. Divided by 15, the two squared lengths are the two variances, 9 and 256.</p>
+    <p><strong>Direction.</strong> Linear Algebra lesson 6 read the sign of a dot product as direction: positive when two arrows point roughly the same way, 0 when they are perpendicular, negative when they point roughly opposite ways. A positive covariance therefore says that the two deviation arrows point roughly the same way in fifteen dimensions: students above the mean in hours tend to be above it in marks. A covariance of 0 says the two arrows are perpendicular. That lesson also turns a dot product and two lengths into an angle; the Canopy challenge below asks for it.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The covariance of two variables is the mean of the products of their deviations: the mean signed area of the rectangles from the mean point to each point. For the fifteen it is 540 ÷ 15 = 36 hours × marks. Its sign says which way the cloud leans; its size depends on the units, so it cannot say how strongly. A variable's covariance with itself is its variance.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-7-1" data-level="seed" data-mode="number" data-answer="2160">
+  <div class="chead"><span class="chip seed">Seed</span><h3>In minutes</h3></div>
+  <p class="needs">Needs: this lesson (deviation rectangles and the covariance) and lesson 2 (the variance).</p>
+  <p>The fifteen's weekly study time is recorded in minutes instead of hours, and the marks stay out of 100. What is the covariance of study time and marks now?</p>
+  <form class="commit"><label><span>The covariance</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>An hour is 60 minutes. What happens to each student's hours deviation when it is written in minutes?</p></details><details class="hint"><summary>Hint 2</summary><p>Every rectangle becomes 60 times as wide. What happens to its height?</p></details><details class="hint"><summary>Hint 3</summary><p>The heights are in marks, which did not change. So each area is multiplied by 60 once, not by 60 × 60.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Each hours deviation is multiplied by 60, and each mark deviation is unchanged, so every product, and their mean, is multiplied by 60: 36 × 60 = <strong>2,160</strong> minutes × marks.</p><p>The trap is to multiply by 60 × 60 = 3,600, as for the variance of the time in minutes, 9 × 3,600 = 32,400 square minutes, where both sides of every square are in minutes. Here only one side of each rectangle changed. In the same way, marks out of 50 with the time in hours give 36 × 0.5 = 18. The cloud is the same in every case; only the numbers changed.</p></details>
+</article>
+<article class="challenge" id="challenge-7-2" data-level="branch" data-mode="number" data-answer="0">
+  <div class="chead"><span class="chip branch">Branch</span><h3>What is left after the trend</h3></div>
+  <p class="needs">Needs: this lesson (Layer 2, the covariance and the variance as a covariance) and lesson 2 (the variance).</p>
+  <p>For each of the fifteen, work out a new number: their mark minus 4 times their hours. Student 1, for example, gets 53 − 4 × 2 = 45. What is the covariance of the hours with these new numbers?</p>
+  <form class="commit"><label><span>The covariance</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You could list fifteen new numbers and their deviations. There is a shorter way: what is the deviation of a new number, in terms of the student's mark deviation and hours deviation?</p></details><details class="hint"><summary>Hint 2</summary><p>The mean of the new numbers is 60 − 4 × 6 = 36, so a student's new deviation is their mark deviation minus 4 times their hours deviation. Multiply that by the hours deviation.</p></details><details class="hint"><summary>Hint 3</summary><p>Each product is (hours deviation × mark deviation) − 4 × (hours deviation)². Take the mean of each part: you met both means in Layer 2.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>A student's new number has deviation (mark deviation) − 4 × (hours deviation), so its product with the hours deviation is (hours deviation × mark deviation) − 4 × (hours deviation)². The mean of the first part is cov(hours, marks) = 36, and the mean of the second is 4 × cov(hours, hours) = 4 × 9 = 36. The covariance is 36 − 36 = <strong>0</strong>. The fifteen new numbers are 45, 21, 26, 25, 48, 53, 26, 36, 25, 54, 47, 30, 35, 32 and 37, and a program that works out their covariance with the hours gives 0 too.</p><p>The reframe is that a covariance spreads over sums: cov(h, m − 4h) = cov(h, m) − 4 cov(h, h). And 4 is the only number that makes it 0, since 36 ÷ 9 = 4. Once 4 marks for each hour are taken away, what is left of the marks no longer leans with the hours at all. Lesson 8 of this leaf meets that 4 again, as a slope.</p></details>
+</article>
+<article class="challenge" id="challenge-7-3" data-level="canopy" data-mode="number" data-answer="41.41" data-tolerance="0.05">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>The angle between two arrows</h3></div>
+  <p class="needs">Needs: this lesson (Layer 5) and <a href="../../linear-algebra/dot-product/">Linear Algebra lesson 6, the dot product</a>.</p>
+  <p>In fifteen dimensions, what is the angle between the hours deviation arrow <b>d</b><sub>h</sub> and the marks deviation arrow <b>d</b><sub>m</sub>? Give it in degrees, to two decimal places.</p>
+  <form class="commit"><label><span>The angle in degrees</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Linear Algebra lesson 6 gives two descriptions of a dot product. One of them uses the angle.</p></details><details class="hint"><summary>Hint 2</summary><p><b>d</b><sub>h</sub> · <b>d</b><sub>m</sub> = |<b>d</b><sub>h</sub>| |<b>d</b><sub>m</sub>| cos θ. Layer 5 gives the dot product and both lengths.</p></details><details class="hint"><summary>Hint 3</summary><p>cos θ = 540 ÷ (√135 × √3,840). Work out the cosine first, then the angle.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>cos θ = 540 ÷ (√135 × √3,840) = 540 ÷ 720 = 0.75, since 135 × 3,840 = 518,400 = 720². So θ = arccos 0.75 ≈ <strong>41.41</strong> degrees: the two arrows point roughly the same way, but well apart.</p><p>Divide the top and bottom by 15 and the same cosine reads cov(hours, marks) ÷ (σ<sub>hours</sub> × σ<sub>marks</sub>) = 36 ÷ (3 × 16) = 0.75. A cosine has no unit and stays between −1 and 1, whatever the units of the data. Lesson 9 of this leaf calls it the correlation; it is still to be written.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 8, the best line</b></p>
+  <p>This lesson turned the cloud's lean into one number, the covariance: the mean area of the rectangles from the mean point. It says which way the cloud leans, but not which line fits it. Lesson 8 of this leaf, the best line: the regression line, draws one straight line through the cloud to predict a mark from hours, and uses the covariance and the variance to find it. It is still to be written.</p>
+  <p class="exit">Which straight line through the cloud predicts a mark from hours best, and what should best mean?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the seventh lesson of the Statistics and data leaf and the fourth of its lessons on the Best line route, which ends at linear regression. It weighs each student by both deviations, where lesson 6 only counted corners and pairs, and turns the lean into one number. It is the meeting point of covariance and the dot product with Linear Algebra lesson 6, linked both ways. Its warm-up draws on lesson 6 (a student's corner from the signs of the deviations) and Linear Algebra lesson 6 (a dot product of two arrows).</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 7.1 lets the learner draw deviation rectangles, one student at a time, before the covariance is defined. Their total opens only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks the sign of the total area. Layer 1 asks what student 10's rectangle adds (0); Layer 2 asks the sign for marks lost (negative); Layer 3 asks the five people's covariance in centimetres (105); Layer 4 asks student 4's product (52.5); Layer 5 asks the dot product of the hours arrow with itself (135).</li>
+      <li><strong>Misconception first.</strong> "The size of the covariance says how strongly the cloud leans" is cleared in Layer 1 by a pair: a bus fare in rupees and in cents against the fifteen's covariance with marks out of 100 and out of 10 (36 and 3.6). The pair breaks where a fare's unit buys something and a covariance's unit, hours times marks, pictures nothing. Plate 7.2 shows the same cloud under different units, and lets the learner change the cloud itself.</li>
+      <li><strong>Principle.</strong> Deviation rectangles from the mean point, signed by corner; lesson 6's corners become signs and its counts become areas; the total 540 and its mean 36.</li>
+      <li><strong>Statement.</strong> cov(x, y) = Σ (x − x̄)(y − ȳ) ÷ n; its unit and sign; 0 as cancelling; the shortcut 5,940 ÷ 15 − 6 × 60 = 36; a variable's covariance with itself is its variance, 9. sam.js gains <code>covariance</code>.</li>
+      <li><strong>Application.</strong> Scaling one variable by k scales the covariance by k (marks out of 50 give 18), both by k and c scales it by k × c (five invented people, 0.0105 square metres or 105 square centimetres); adding a number changes nothing; so a covariance cannot compare clouds, which lesson 9 settles. The time in minutes is left to the Seed.</li>
+      <li><strong>Specifics.</strong> The table of the fifteen's deviations and products; corner sums 311, 252 and −23; the two deviation columns add up to 0 and the product column does not; order does not matter.</li>
+      <li><strong>Exploration.</strong> The covariance as the dot product of the two deviation arrows divided by 15, 540 ÷ 15; the lengths √135 and √3,840; the sign of a dot product as direction. The angle is left to the Canopy.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a bigger covariance means a stronger lean. Q2: a covariance of 0 needs no points in the disagreeing corners. Q3: the covariance is in the data's units. Q4: the covariance of hours with hours is 0. Q5: adding 5 to every mark changes the covariance. Q6: changing the order of the variables changes the covariance.</li>
+      <li><strong>Challenges.</strong> Seed 7.1 is hard because of the variance: in minutes the variance of the time is multiplied by 3,600, but the covariance only by 60, since only one side of each rectangle changes (2,160). Branch 7.2 needs a reframe the page did not state, that a covariance spreads over sums: cov(h, m − 4h) = 36 − 4 × 9 = 0; it plants lesson 8's slope. Canopy 7.3 crosses into Linear Algebra: the dot product's second description gives cos θ = 540 ÷ 720 = 0.75, θ ≈ 41.41°, a seed for lesson 9's correlation.</li>
+      <li><strong>Plate purposes.</strong> Plate 7.1: each student's lean as a signed area from the mean point, and the cloud's lean as their total. Plate 7.2: a change of unit changes the covariance without changing the cloud, while dragging a student changes both. Plate 7.3: the covariance is a dot product of two arrows with fifteen components, divided by 15, and an arrow dotted with itself gives a variance.</li>
+      <li><strong>Choices recorded.</strong> Crimson marks the students and positive areas; slate the mean point, the cross, the axes and negative areas; grey-blue the second arrow on Plate 7.3. Hours run from 0 to 12 across and marks from 0 to 100 up on Plates 7.1 and 7.2. The students, the five people's heights and arm spans, and the bus fare are invented, and the page says so where they appear. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 7.1 to 7.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (covariance, deviations, meanPoint). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+var fmt = P.fmt;
+/* the fifteen, students 1 to 15 in order of hours (../data/fifteen.csv) */
+var HOURS = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var MARKS = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+var DH = deviations(HOURS), DM = deviations(MARKS);
+var RANGE = { x0: -1.8, x1: 12.6, y0: -13, y1: 105 };
+
+function text(c, s, x, y, col, o){
+  o = o || {}; c.save(); c.font = o.font || ('500 12px ' + P.MONO); c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+  c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = C.paper; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y); c.restore();
+}
+function radius(p){ return P.clamp(p.unit() * 0.19, 4.2, 6.5); }
+/* axes: hours 0 to 12 across, marks 0 to 100 up; ha and mb scale the labels for other units */
+function frame(p, ha, mb, hname, mname){
+  var c = p.ctx; ha = ha || 1; mb = mb || 1;
+  c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+  for (var h = 2; h <= 12; h += 2){ c.moveTo(p.X(h), p.Y(0)); c.lineTo(p.X(h), p.Y(100)); }
+  for (var m = 20; m <= 100; m += 20){ c.moveTo(p.X(0), p.Y(m)); c.lineTo(p.X(12), p.Y(m)); }
+  c.stroke(); c.restore();
+  c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath();
+  c.moveTo(p.X(0), p.Y(100)); c.lineTo(p.X(0), p.Y(0)); c.lineTo(p.X(12), p.Y(0)); c.stroke(); c.restore();
+  for (h = 0; h <= 12; h += 2) text(c, fmt(h * ha), p.X(h), p.Y(0) + 11, C.ink, { font: '500 10.5px ' + P.MONO });
+  for (m = 20; m <= 100; m += 20) text(c, fmt(m * mb), p.X(0) - 5, p.Y(m), C.ink, { align: 'right', font: '500 10.5px ' + P.MONO });
+  text(c, hname || 'hours a week', p.X(12), p.Y(0) + 25, C.muted, { align: 'right', font: '500 10.5px ' + P.MONO });
+  text(c, mname || 'mark', p.X(0) + 6, p.Y(100), C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+}
+function cross(p, cx, cy){
+  p.line(cx, 0, cx, 100, C.res, { dash: [6, 4], w: 1.5, alpha: 0.8 });
+  p.line(0, cy, 12, cy, C.res, { dash: [6, 4], w: 1.5, alpha: 0.8 });
+}
+function nearest(p, hs, ms, qx, qy, lim){
+  var best = -1, bd = lim || 22;
+  hs.forEach(function(h, i){ var d = Math.hypot(p.X(h) - qx, p.Y(ms[i]) - qy); if (d < bd){ bd = d; best = i; } });
+  return best;
+}
+function pt(cv, e){ var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+
+/* ========== Plate 7.1: rectangles from the centre ========== */
+(function(){
+  var cv = $('rectCv'), st = $('rectStatus');
+  var p = new P.Plane(cv, RANGE);
+  var on = HOURS.map(function(){ return false; }); on[5] = true; on[14] = true;
+  var last = 14, focus = 14, predicted = false;
+  function rect(i){
+    var c = p.ctx, x0 = p.X(6), y0 = p.Y(60), x1 = p.X(HOURS[i]), y1 = p.Y(MARKS[i]);
+    var a = DH[i] * DM[i], col = a > 0 ? C.v : C.res;
+    c.save();
+    c.globalAlpha = 0.16; c.fillStyle = col; c.fillRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0));
+    c.globalAlpha = 0.9; c.strokeStyle = col; c.lineWidth = a === 0 ? 3 : 1.5; c.strokeRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0));
+    c.restore();
+  }
+  function draw(){
+    p.fit();
+    var c = p.ctx, r = radius(p), k = 0, s = 0;
+    frame(p);
+    cross(p, 6, 60);
+    on.forEach(function(v, i){ if (v){ rect(i); k++; s += DH[i] * DM[i]; } });
+    p.dot(6, 60, r + 2.5, C.res, { ring: true, lw: 2.5 });
+    text(c, '(6, 60)', p.X(6) + 8, p.Y(60) + 15, C.res, { align: 'left', font: '700 11px ' + P.MONO });
+    HOURS.forEach(function(h, i){ p.dot(h, MARKS[i], r, C.v); });
+    if (last >= 0){
+      var right = HOURS[last] > 8;
+      text(c, String(last + 1), p.X(HOURS[last]) + (right ? -r - 6 : r + 6), p.Y(MARKS[last]) - r - 6, C.v, { align: right ? 'right' : 'left', font: '700 12px ' + P.MONO });
+    }
+    if (document.activeElement === cv) p.dot(HOURS[focus], MARKS[focus], r + 4, C.av, { ring: true, fill: 'transparent', lw: 2 });
+    var i = last;
+    $('roStu').textContent = i < 0 ? 'tap a dot' : (i + 1) + ': ' + fmt(HOURS[i]) + ' h, mark ' + MARKS[i];
+    $('roDev').textContent = i < 0 ? '' : fmt(DH[i]) + ' and ' + fmt(DM[i]);
+    $('roArea').textContent = i < 0 ? '' : fmt(DH[i] * DM[i]);
+    $('roDrawn').textContent = k + ' of 15';
+    $('roSum').textContent = !predicted ? 'predict first' : fmt(s) + (k === 15 ? '; ÷ 15 = ' + fmt(covariance(HOURS, MARKS)) : '');
+  }
+  function say(m, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = m; }
+  function toggle(i){
+    on[i] = !on[i]; last = i; focus = i; draw();
+    var a = DH[i] * DM[i];
+    say('Student ' + (i + 1) + (on[i] ? ': a rectangle ' + fmt(Math.abs(DH[i])) + ' hours wide and ' + fmt(Math.abs(DM[i])) + ' marks tall, area ' + fmt(a) + '.' : ': rectangle removed.'));
+  }
+  cv.addEventListener('click', function(e){ var q = pt(cv, e), i = nearest(p, HOURS, MARKS, q.x, q.y); if (i >= 0) toggle(i); });
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp'){ e.preventDefault(); focus = Math.min(14, focus + 1); draw(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ e.preventDefault(); focus = Math.max(0, focus - 1); draw(); }
+    else if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(focus); }
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  $('rectAll').addEventListener('click', function(){
+    on = on.map(function(){ return true; }); draw();
+    say(predicted ? 'All fifteen rectangles: the areas add up to 540, and 540 ÷ 15 = 36.' : 'All fifteen rectangles are drawn. Answer the prediction above the plate to see their total.', predicted ? 'on' : 'off');
+  });
+  $('rectClear').addEventListener('click', function(){ on = on.map(function(){ return false; }); last = -1; draw(); say('No rectangle is drawn. Tap a dot.'); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; draw(); say('The areas are now added as you draw. All fifteen add up to 540, a mean of 36.'); }); });
+  P.watch(cv, draw);
+  draw(); say('Students 6 and 15 have their rectangles drawn. Tap other dots to add theirs.');
+})();
+
+/* ========== Plate 7.2: change the units ========== */
+(function(){
+  var cv = $('unitCv'), st = $('unitStatus'), hb = all('#plate-7-2 [data-hu]'), mbt = all('#plate-7-2 [data-mu]');
+  var p = new P.Plane(cv, RANGE);
+  var hs = HOURS.slice(), ms = MARKS.slice(), ha = 1, mb = 1, sel = 14, moved = false;
+  var HN = { 1: 'hours a week', 2: 'half hours a week' }, MN = { 1: 'mark out of 100', 0.5: 'mark out of 50', 0.1: 'mark out of 10' };
+  function scaled(xs, k){ return xs.map(function(x){ return x * k; }); }
+  function cov(){ return covariance(scaled(hs, ha), scaled(ms, mb)); }
+  function draw(){
+    p.fit();
+    var c = p.ctx, r = radius(p), q = meanPoint(hs, ms);
+    frame(p, ha, mb, HN[ha], MN[mb]);
+    cross(p, q[0], q[1]);
+    p.dot(q[0], q[1], r + 2.5, C.res, { ring: true, lw: 2.5 });
+    hs.forEach(function(h, i){ p.dot(h, ms[i], r, C.v); });
+    if (document.activeElement === cv) p.dot(hs[sel], ms[sel], r + 3.5, C.av, { ring: true, fill: 'transparent', lw: 2 });
+    $('unUnits').textContent = (ha === 1 ? 'hours' : 'half hours') + ', marks /' + (100 * mb);
+    $('unMean').textContent = P.pair(q[0] * ha, q[1] * mb, 2);
+    $('unCov').textContent = fmt(cov(), 3);
+    press(hb, 'data-hu', ha); press(mbt, 'data-mu', mb);
+  }
+  function say(m){ st.className = 'status'; st.textContent = m; }
+  function move(i, h, m){
+    hs[i] = P.clamp(Math.round(h * 2) / 2, 0, 12); ms[i] = P.clamp(Math.round(m), 0, 100); sel = i; moved = true; draw();
+    say('Student ' + (i + 1) + ' moved, so the cloud itself changed: the covariance is now ' + fmt(cov(), 3) + '.');
+  }
+  P.draggable(p, function(){ return hs.map(function(h, i){ return { id: i, x: h, y: ms[i] }; }); }, function(id, x, y){ move(id, x, y); });
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); sel = (sel + 1) % 15; draw(); say('Student ' + (sel + 1) + ' is chosen.'); return; }
+    var big = e.shiftKey ? 5 : 1, d = { ArrowRight: [0.5, 0], ArrowLeft: [-0.5, 0], ArrowUp: [0, big], ArrowDown: [0, -big] }[e.key];
+    if (d){ e.preventDefault(); move(sel, hs[sel] + d[0], ms[sel] + d[1]); }
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  function unitSaid(){ say('The dots did not move: the same ' + (moved ? 'cloud' : 'fifteen') + ', new units, and a covariance of ' + fmt(cov(), 3) + '.'); }
+  hb.forEach(function(b){ b.addEventListener('click', function(){ ha = Number(b.getAttribute('data-hu')); draw(); unitSaid(); }); });
+  mbt.forEach(function(b){ b.addEventListener('click', function(){ mb = Number(b.getAttribute('data-mu')); draw(); unitSaid(); }); });
+  $('unitReset').addEventListener('click', function(){ hs = HOURS.slice(); ms = MARKS.slice(); moved = false; draw(); say('The fifteen are back, with the mean point at (6, 60) in hours and marks out of 100.'); });
+  P.watch(cv, draw);
+  draw(); say('The fifteen in hours and marks out of 100: covariance 36. Change a unit, or drag a dot.');
+})();
+
+/* ========== Plate 7.3: two arrows in fifteen dimensions ========== */
+(function(){
+  var cv = $('arrowCv'), st = $('arStatus'), pb = all('#plate-7-3 [data-pr]');
+  var p = new P.Plane(cv, { x0: 0, x1: 1, y0: 0, y1: 1 });
+  var pairName = 'hm', k = 0;
+  var ARR = { h: { v: DH, name: 'hours deviations', col: function(){ return C.v; } }, m: { v: DM, name: 'mark deviations', col: function(){ return C.av; } } };
+  function arrows(){ return [ARR[pairName[0]], ARR[pairName[1]]]; }
+  function prods(){ var a = arrows(); return a[0].v.map(function(x, i){ return x * a[1].v[i]; }); }
+  function strip(c, vals, top, h, L, w, col, upto, tint, label){
+    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(0, Math.max.apply(null, vals));
+    var Y = function(v){ return top + 16 + (hi - v) / (hi - lo || 1) * (h - 22); };
+    text(c, label, L, top + 6, C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+    c.save(); c.strokeStyle = C.muted; c.lineWidth = 1; c.globalAlpha = 0.7; c.beginPath(); c.moveTo(L, Y(0)); c.lineTo(L + 15 * w, Y(0)); c.stroke(); c.restore();
+    vals.forEach(function(v, i){
+      if (i >= upto) return;
+      var x = L + i * w + w * 0.18, bw = w * 0.64, y0 = Y(0), y1 = Y(v), cl = tint ? (v >= 0 ? C.v : C.res) : col;
+      c.save();
+      if (tint){ c.globalAlpha = 0.25; c.fillStyle = cl; c.fillRect(x, Math.min(y0, y1), bw, Math.abs(y1 - y0)); c.globalAlpha = 1; c.strokeStyle = cl; c.lineWidth = 1.5; c.strokeRect(x, Math.min(y0, y1), bw, Math.abs(y1 - y0)); }
+      else { c.fillStyle = cl; c.fillRect(x, Math.min(y0, y1), bw, Math.max(1, Math.abs(y1 - y0))); }
+      c.restore();
+    });
+    return Y;
+  }
+  function draw(){
+    p.fit();
+    var c = p.ctx, W = p.W, H = p.H, L = 6, w = (W - 12) / 15, sh = (H - 22) / 3, a = arrows(), pr = prods();
+    if (k > 0 && k <= 15){
+      c.save(); c.fillStyle = C.eig; c.globalAlpha = 0.14; c.fillRect(L + (k - 1) * w, 16, w, H - 34); c.restore();
+    }
+    strip(c, a[0].v, 0, sh, L, w, a[0].col(), 15, false, 'first arrow: ' + a[0].name);
+    strip(c, a[1].v, sh, sh, L, w, a[1].col(), 15, false, 'second arrow: ' + a[1].name);
+    strip(c, pr, 2 * sh, sh, L, w, C.v, k, true, 'products added');
+    for (var i = 0; i < 15; i++) text(c, String(i + 1), L + (i + 0.5) * w, H - 9, i < k ? C.ink : C.muted, { font: '500 ' + (w < 22 ? 9.5 : 10.5) + 'px ' + P.MONO });
+    var s = 0; pr.forEach(function(x, j){ if (j < k) s += x; });
+    $('arK').textContent = k + ' of 15';
+    $('arDot').textContent = fmt(s);
+    $('arCov').textContent = k === 15 ? fmt(s / 15) : 'after all 15';
+    press(pb, 'data-pr', pairName);
+  }
+  function say(m){ st.className = 'status'; st.textContent = m; }
+  function report(){
+    var pr = prods();
+    if (k === 0){ say('No component is multiplied yet. Press Next student.'); return; }
+    if (k === 15){
+      var s = pr.reduce(function(x, y){ return x + y; }, 0);
+      say('All fifteen: the dot product is ' + fmt(s) + ', and ' + fmt(s) + ' ÷ 15 = ' + fmt(s / 15) + (pairName === 'hm' ? ', the covariance.' : ', a variance.'));
+      return;
+    }
+    var a = arrows(); say('Student ' + k + ': ' + fmt(a[0].v[k - 1]) + ' × ' + fmt(a[1].v[k - 1]) + ' = ' + fmt(pr[k - 1]) + '.');
+  }
+  $('arNext').addEventListener('click', function(){ k = Math.min(15, k + 1); draw(); report(); });
+  $('arAll').addEventListener('click', function(){ k = 15; draw(); report(); });
+  $('arReset').addEventListener('click', function(){ k = 0; draw(); report(); });
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' '){ e.preventDefault(); k = Math.min(15, k + 1); draw(); report(); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); k = Math.max(0, k - 1); draw(); report(); }
+  });
+  pb.forEach(function(b){ b.addEventListener('click', function(){ pairName = b.getAttribute('data-pr'); k = 0; draw(); report(); }); });
+  P.watch(cv, draw);
+  draw(); say('Hours with marks. Press Next student to multiply the first pair of components.');
+})();
+});
+</script>
+</body>
+</html>

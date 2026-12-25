@@ -48,3 +48,14 @@ function sd(xs){
 function meanPoint(xs, ys){
   return [mean(xs), mean(ys)];
 }
+
+// page 07: covariance. How two variables lean together: multiply each member's two deviations
+// (each value minus the mean of its own list), then take the mean of the products. Positive
+// when the cloud leans up, negative when it leans down. It divides by n, as every function in
+// this leaf does. covariance([1, 2, 3], [3, 2, 1]) is -2 / 3; the fifteen's hours and marks give
+// 540 / 15 = 36; covariance(xs, xs) is the variance of xs, the square of sd(xs).
+function covariance(xs, ys){
+  var dx = deviations(xs), dy = deviations(ys), total = 0;
+  for (var i = 0; i < dx.length; i++) total += dx[i] * dy[i];
+  return total / dx.length;
+}

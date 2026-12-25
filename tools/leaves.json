@@ -3776,7 +3776,7 @@
      "title": "Leaning together",
      "standard_term": "covariance",
      "slug": "covariance",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>covariance</b> of two variables is the mean of the products of their deviations from their means.",
      "demos": [
       {
@@ -3797,7 +3797,20 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "how the cloud leans, as one number"
+     "forward": "how the cloud leans, as one number",
+     "seo_title": "Covariance: how two variables lean together",
+     "description": "The covariance of two variables is the mean of the products of their deviations. Draw each student's rectangle and predict the sign of the total.",
+     "idea": "The covariance of two variables is the mean of the products of their deviations from their means.",
+     "prerequisites": [
+      2,
+      6
+     ],
+     "teaches": [
+      "covariance",
+      "deviation rectangle"
+     ],
+     "card": "#rectCv",
+     "published": "2026-12-25"
     },
     {
      "number": 8,
@@ -4142,6 +4155,16 @@
      "term": "agreeing pair",
      "page": 6,
      "def": "Two members of a dataset of pairs in which the one with the larger first value also has the larger second value, so the line joining their points rises. In a disagreeing pair it falls."
+    },
+    {
+     "term": "covariance",
+     "page": 7,
+     "def": "The mean of the products of two variables' deviations from their means: positive when the cloud leans up, negative when it leans down. Its size depends on the units. For the fifteen's hours and marks it is 36 hours × marks."
+    },
+    {
+     "term": "deviation rectangle",
+     "page": 7,
+     "def": "The rectangle from the mean point of a scatter plot to one of its points. Its area, with a sign, is the product of the point's two deviations: positive top right and bottom left, negative top left and bottom right."
     }
    ],
    "teacher": "Three parts. Part I, one list of numbers (lessons 1 to 5), finds the middle of a dataset with the mean and the median, its spread with the standard deviation, its quartiles and box plot, its shape in a histogram, and each value's standard score. Part II, two lists side by side (lessons 6 to 12), draws pairs as a scatter plot, measures how the cloud leans with the covariance, fits the regression line by least squares, reads the correlation and the coefficient of determination, watches one point pull the line, and gathers every variance and covariance into a symmetric matrix, where the leaf meets Linear algebra. Part III, from a few to many (lessons 13 to 16), takes random samples and asks how much their means wobble, how wide a confidence interval must be, and how often chance alone could explain a pattern. One dataset runs through the leaf: the fifteen, the weekly study hours and module marks of fifteen invented students, published as CC0 data in this leaf's data folder. Variances and covariances divide by the number of values, n, throughout; the n − 1 of sample statistics is named where it matters and never used in a computed value."
