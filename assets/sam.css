@@ -135,6 +135,10 @@ figure.tree figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
 .go:hover{border-color:var(--crimson);color:var(--crimson)}
 .go.primary:hover{background:var(--crimson);color:#fff}
 .go[hidden]{display:none}
+/* the routes under the start links (tools/build.py, from the routes in tools/leaves.json) */
+.routes{margin:1rem 0 0}
+.routes p{margin:0}
+.routes ul{margin:.3rem 0 0;padding-left:1.2rem}
 
 /* two columns. The leaves come first in the source, so a phone meets them before the briefing. */
 .columns{display:grid;grid-template-columns:1fr;gap:2.5rem;padding:2rem 0 3rem}

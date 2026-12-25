@@ -175,10 +175,16 @@ def check_search():
         if not (ROOT / "assets" / "cards" / f"{r['card']}.png").exists():
             fails.append(f"social card missing: assets/cards/{r['card']}.png")
     tree = (ROOT / "index.html").read_text(encoding="utf-8")
-    for marker, want, why in (("sam:leaves", build.leaf_cards(), "leaf cards"), ("sam:start", build.start_links(), "start link")):
+    for marker, want, why in (("sam:leaves", build.leaf_cards(), "leaf cards"), ("sam:start", build.start_links(), "start link"),
+                              ("sam:routes", build.routes_list(), "routes")):
         m = re.search(r"<!-- %s -->\n(.*?)\n<!-- /%s -->" % (marker, marker), tree, flags=re.S)
         if not m or m.group(1) != want:
             fails.append(f"tree page {why} out of date (run tools/build.py): index.html")
+    for r in build.DATA.get("routes", []):  # a route the tree page shows names only built lessons and a built fruit
+        if build.route_fruit(r):
+            for L, q in build.route_lessons(r):
+                if q.get("status") != "built":
+                    fails.append(f"route {r['name']} is shown but names lesson {q['number']} of {L['slug']}, which is not built")
     for L in build.LEAVES.values():
         leaf_html = (ROOT / L["slug"] / "index.html").read_text(encoding="utf-8")
         for p in L.get("pages", []):

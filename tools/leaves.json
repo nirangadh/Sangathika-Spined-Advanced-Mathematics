@@ -33,6 +33,116 @@
   "integration"
  ],
  "redirects": [],
+ "routes": [
+  {
+   "name": "Cipher",
+   "leaf": "linear-algebra",
+   "fruit": "hill-cipher",
+   "to": "the Hill cipher, a secret code made with matrices",
+   "lessons": {
+    "linear-algebra": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12
+    ],
+    "modular-arithmetic": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "name": "Ranking",
+   "leaf": "linear-algebra",
+   "fruit": "pagerank",
+   "to": "PageRank, which ranks web pages by the links between them",
+   "stands_on": {
+    "linear-algebra": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   "lessons": {
+    "linear-algebra": [
+     11,
+     14,
+     18,
+     19
+    ],
+    "graphs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "probability": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "name": "Best line",
+   "leaf": "linear-algebra",
+   "fruit": "linear-regression",
+   "to": "linear regression, which fits a model to data",
+   "stands_on": {
+    "linear-algebra": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14
+    ]
+   },
+   "lessons": {
+    "linear-algebra": [
+     15,
+     16
+    ],
+    "statistics": [
+     1,
+     2,
+     6,
+     7,
+     8
+    ]
+   }
+  }
+ ],
  "leaves": [
   {
    "slug": "linear-algebra",
