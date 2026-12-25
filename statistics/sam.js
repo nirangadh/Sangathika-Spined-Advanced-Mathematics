@@ -23,3 +23,21 @@ function median(xs){
   var n = s.length, h = Math.floor(n / 2);
   return n % 2 === 1 ? s[h] : (s[h - 1] + s[h]) / 2;
 }
+
+// page 02: deviations. Each value minus the mean of the dataset: how far it sits from the
+// balance point, positive above and negative below. The deviations always add up to 0.
+// deviations([1, 6, 11]) is [-5, 0, 5].
+function deviations(xs){
+  var m = mean(xs);
+  return xs.map(function(x){ return x - m; });
+}
+
+// page 02: sd. The standard deviation: square each deviation, take the mean of the squares
+// (the variance), then the square root. It divides by n, the number of values, as every
+// function in this leaf does. sd([1, 6, 11]) is the root of 50 / 3, about 4.08; the fifteen's
+// hours give the root of 135 / 15 = 9, which is 3.
+function sd(xs){
+  var d = deviations(xs), total = 0;
+  for (var i = 0; i < d.length; i++) total += d[i] * d[i];
+  return Math.sqrt(total / d.length);
+}

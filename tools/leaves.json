@@ -3607,7 +3607,7 @@
      "title": "How far from the middle",
      "standard_term": "standard deviation",
      "slug": "standard-deviation",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>standard deviation</b> measures spread: the square root of the mean squared distance from the mean.",
      "demos": [
       {
@@ -3628,7 +3628,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the spread of one variable, ready to set beside another"
+     "forward": "the spread of one variable, ready to set beside another",
+     "seo_title": "Standard deviation: how spread out a dataset is",
+     "description": "The standard deviation measures spread: the square root of the mean squared distance from the mean. Draw a square on each student's gap and see why.",
+     "idea": "The standard deviation measures spread: the square root of the mean squared distance from the mean.",
+     "prerequisites": [
+      1
+     ],
+     "teaches": [
+      "standard deviation",
+      "variance",
+      "spread",
+      "mean absolute deviation"
+     ],
+     "card": "#sqCv",
+     "published": "2026-12-25"
     },
     {
      "number": 3,
@@ -4063,6 +4077,26 @@
      "term": "the middle",
      "page": 1,
      "def": "This leaf's house word for a centre of a dataset, either the mean or the median, when it does not matter which."
+    },
+    {
+     "term": "standard deviation",
+     "page": 2,
+     "def": "A measure of spread: the square root of the mean of the squared deviations from the mean. Written σ or SD, in the data's own unit."
+    },
+    {
+     "term": "variance",
+     "page": 2,
+     "def": "The mean of the squared deviations from the mean: the square of the standard deviation, in squared units."
+    },
+    {
+     "term": "spread",
+     "page": 2,
+     "def": "How far the values of a dataset sit from its middle, measured in this leaf by the standard deviation."
+    },
+    {
+     "term": "mean absolute deviation",
+     "page": 2,
+     "def": "The mean of the plain distances from the mean, with the signs dropped and nothing squared: 2.6 hours for the fifteen, against a standard deviation of 3."
     }
    ],
    "teacher": "Three parts. Part I, one list of numbers (lessons 1 to 5), finds the middle of a dataset with the mean and the median, its spread with the standard deviation, its quartiles and box plot, its shape in a histogram, and each value's standard score. Part II, two lists side by side (lessons 6 to 12), draws pairs as a scatter plot, measures how the cloud leans with the covariance, fits the regression line by least squares, reads the correlation and the coefficient of determination, watches one point pull the line, and gathers every variance and covariance into a symmetric matrix, where the leaf meets Linear algebra. Part III, from a few to many (lessons 13 to 16), takes random samples and asks how much their means wobble, how wide a confidence interval must be, and how often chance alone could explain a pattern. One dataset runs through the leaf: the fifteen, the weekly study hours and module marks of fifteen invented students, published as CC0 data in this leaf's data folder. Variances and covariances divide by the number of values, n, throughout; the n − 1 of sample statistics is named where it matters and never used in a computed value."
