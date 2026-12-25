@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="statistics">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Scatter plots: a dataset of pairs as a cloud | Sangathika</title>
+<meta name="description" content="A scatter plot draws each pair of values as one point, so a dataset of pairs becomes a cloud. Tap the students and predict where most sit.">
+<link rel="canonical" href="https://www.sangathika.com/statistics/scatter-plots/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Scatter plots: a dataset of pairs as a cloud">
+<meta property="og:description" content="A scatter plot draws each pair of values as one point, so a dataset of pairs becomes a cloud. Tap the students and predict where most sit.">
+<meta property="og:url" content="https://www.sangathika.com/statistics/scatter-plots/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/statistics-scatter-plots.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the The cloud: scatter plots lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The cloud: scatter plots","description":"A scatter plot draws each pair of values as one point, so a dataset of pairs becomes a cloud. Tap the students and predict where most sit.","url":"https://www.sangathika.com/statistics/scatter-plots/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"scatter plot","url":"https://www.sangathika.com/statistics/#term-scatter-plot"},{"@type":"DefinedTerm","name":"mean point","url":"https://www.sangathika.com/statistics/#term-mean-point"},{"@type":"DefinedTerm","name":"positive association","url":"https://www.sangathika.com/statistics/#term-positive-association"},{"@type":"DefinedTerm","name":"negative association","url":"https://www.sangathika.com/statistics/#term-negative-association"}],"isPartOf":{"@type":"Course","name":"Statistics and data","url":"https://www.sangathika.com/statistics/"},"position":6,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.sangathika.com/assets/cards/statistics-scatter-plots.png","competencyRequired":[{"@type":"DefinedTerm","name":"mean and median"},{"@type":"DefinedTerm","name":"standard deviation"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Statistics and data","item":"https://www.sangathika.com/statistics/"},{"@type":"ListItem","position":3,"name":"The cloud: scatter plots","item":"https://www.sangathika.com/statistics/scatter-plots/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 6.1 to 6.3: the fifteen as a scatter plot; four small clouds in Layer 3 */
+.hero-fig canvas#cloudCv{max-width:32rem;aspect-ratio:5/4}
+#cornCv,#pairCv{aspect-ratio:5/4}
+@media (max-width:600px){.hero-fig canvas#cloudCv,#cornCv,#pairCv{aspect-ratio:1/1}}
+.clouds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin:0}
+.clouds > div{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.clouds svg{width:100%;height:auto;aspect-ratio:1/1;display:block}
+.clouds p{margin:0}
+@media (max-width:760px){.clouds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Statistics</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Statistics and data · lesson 6</p>
+    <h1>The cloud: scatter plots</h1>
+    <p class="idea">A <strong>scatter plot</strong> draws each pair of values as one point, so a dataset of pairs becomes a cloud.</p>
+    <p class="lede">Do students who study more score higher marks? The plate draws each of the fifteen students as one dot: weekly study hours across, module mark up. Tap a few dots to read their pairs. Then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Draw a cross through the slate ring at (6, 60), the mean hours and the mean mark. The cross cuts the plot into four corners. Where do most of the fifteen sit?</p><div class="opts"><button class="opt" type="button" data-correct>Top right and bottom left</button><button class="opt" type="button">Top left and bottom right</button><button class="opt" type="button">About the same number in each corner</button><button class="opt" type="button">Bottom left only</button></div><p class="fb" hidden aria-live="polite">Top right and bottom left. 5 students sit top right, with more hours and a higher mark than the means, and 7 sit bottom left, with fewer hours and a lower mark. Only 2 sit top left and none sit bottom right. Student 10, with exactly 6 hours, sits on the upright line of the cross, in no corner. The cloud leans up from left to right. The plate now draws the cross, and Show the cross is open.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../mean-and-median/">lesson 1, the middle: mean and median</a>, for the mean and the deviation, and <a href="../standard-deviation/">lesson 2, how far from the middle: standard deviation</a>, for spread. The fifteen are invented students; their data are synthetic and free to reuse under CC0: <a href="../data/fifteen.csv">the fifteen as a data file</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. <a href="../#term-the-fifteen">The fifteen</a> are the leaf's fifteen invented students, <a href="../#term-the-cloud">the cloud</a> is the points of a scatter plot, and <a href="../#term-balance-point">the balance point</a> is the mean.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-6-1">
+    <p class="plate-title"><b>Plate 6.1</b> · The fifteen as a cloud</p>
+    <canvas id="cloudCv" class="plane" tabindex="0" aria-label="A scatter plot with weekly study hours from 0 to 12 across and marks from 0 to 100 up. Fifteen crimson dots rise from the lower left to the upper right. A slate ring marks the point (6, 60). After the prediction, a slate cross through the ring splits the plot into four corners, each labelled with its number of students, and the top right and bottom left corners are tinted green."></canvas>
+    <div class="row" role="group" aria-label="The cross">
+      <button class="btn" type="button" id="crossShow">Show the cross</button>
+      <button class="btn" type="button" id="crossHide">Hide the cross</button>
+    </div>
+    <dl class="ro">
+      <dt>Student</dt><dd id="roStu"></dd>
+      <dt>Corner</dt><dd id="roCorner"></dd>
+    </dl>
+    <p class="status" id="cloudStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 6.1: each crimson dot is one of the fifteen, at their weekly study hours across (0 to 12) and their mark up (0 to 100). Tap a dot, or choose it with the arrow keys, to read its pair. The slate ring is the point (6, 60). After the prediction, a slate cross through it splits the plot into four corners, each with its number of students; the two corners that follow the trend are tinted green. The fifteen are invented students; their data are synthetic and free to reuse (CC0).</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../mean-and-median/" title="Lesson 1: The middle" aria-label="Lesson 1: The middle">01</a></li><li class="built"><a href="../standard-deviation/" title="Lesson 2: How far from the middle" aria-label="Lesson 2: How far from the middle">02</a></li><li><span title="Lesson 3: Five numbers and a box" aria-label="Lesson 3: Five numbers and a box">03</span></li><li><span title="Lesson 4: The shape of a list" aria-label="Lesson 4: The shape of a list">04</span></li><li><span title="Lesson 5: How unusual" aria-label="Lesson 5: How unusual">05</span></li><li class="built current"><a href="../scatter-plots/" title="Lesson 6: The cloud" aria-label="Lesson 6: The cloud" aria-current="page">06</a></li><li class="built"><a href="../covariance/" title="Lesson 7: Leaning together" aria-label="Lesson 7: Leaning together">07</a></li><li class="built"><a href="../regression-line/" title="Lesson 8: The best line" aria-label="Lesson 8: The best line">08</a></li><li><span title="Lesson 9: Together, in standard units" aria-label="Lesson 9: Together, in standard units">09</span></li><li><span title="Lesson 10: What the line explains" aria-label="Lesson 10: What the line explains">10</span></li><li><span title="Lesson 11: One point that pulls" aria-label="Lesson 11: One point that pulls">11</span></li><li><span title="Lesson 12: Every spread at once" aria-label="Lesson 12: Every spread at once">12</span></li><li><span title="Lesson 13: A few for the many" aria-label="Lesson 13: A few for the many">13</span></li><li><span title="Lesson 14: How averages wobble" aria-label="Lesson 14: How averages wobble">14</span></li><li><span title="Lesson 15: A range for the truth" aria-label="Lesson 15: A range for the truth">15</span></li><li><span title="Lesson 16: Could it be chance?" aria-label="Lesson 16: Could it be chance?">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 1 and 2</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Student 6 studies 4 hours and scores 69. The mean hours are 6 and the mean mark is 60. What are student 6's two deviations, for the hours and for the mark?</p><div class="opts"><button class="opt" type="button">2 and −9</button><button class="opt" type="button" data-correct>−2 and 9</button><button class="opt" type="button">−2 and −9</button></div><p class="fb" hidden aria-live="polite">A deviation is the value minus the mean, as in <a href="../mean-and-median/#l2">Layer 2 of lesson 1, the mean and median</a>: 4 − 6 = −2 hours and 69 − 60 = 9 marks. Below the mean hours, above the mean mark. This lesson uses the two signs together to place each student in one of four corners.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The fifteen's hours have standard deviation 3 hours. Every value is turned into minutes, times 60. What is the standard deviation now?</p><div class="opts"><button class="opt" type="button">3 minutes</button><button class="opt" type="button">63 minutes</button><button class="opt" type="button" data-correct>180 minutes</button></div><p class="fb" hidden aria-live="polite">Multiplying every value by 60 multiplies every deviation by 60, so the standard deviation becomes 3 × 60 = 180 minutes, as in <a href="../standard-deviation/#l3">Layer 3 of lesson 2, the standard deviation</a>. The students are just as spread out; only the unit changed. In this lesson's picture, a change of unit only relabels an axis.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>One point per student</a></li>
+    <li><a href="#l2"><span>2</span>The mean point and four corners</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: reading other clouds</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: the corners by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: pairs that agree</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">One point per student: pairs, two axes and a trend</h2>
+  </div>
+  <div class="prose">
+    <p>Lessons 1 and 2 looked at one list at a time: the hours, then the marks. But each student has both, a pair such as (4, 69) for student 6. A <a href="../#term-scatter-plot">scatter plot</a> draws every pair as one point, the first value across and the second up. It is also called a scatter graph, and data that come in pairs are called bivariate data.</p>
+    <p><strong>Two axes, two scales.</strong> Here the across axis runs from 0 to 12 hours and the up axis from 0 to 100 marks. Each axis has its own unit and its own scale, and a plot must state both. One hour across is drawn much wider than one mark up; that is a choice of drawing, not a fact about the students. The variable you predict from usually goes across, so the hours go across and the marks go up. Swap them, marks across and hours up, and the picture turns over as if mirrored, but its lean keeps its direction: more hours still go with higher marks.</p>
+    <p><strong>The cloud.</strong> Fifteen points make a <a href="../#term-the-cloud">cloud</a>, this leaf's house word for the points of a scatter plot. The cloud shows something that neither list shows alone: it rises from left to right. Students who study more tend to score higher. A tendency like this is called a trend.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: a sixteenth student joins and studies 12 hours a week, more than anyone. Must their mark be the highest?</summary>
+    <p>No. The trend makes a high mark likely, not certain: the newcomer could score 40. Only a rule, like the timetable below, would fix their mark from their hours.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A timetable, and a cloud</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A rule</p>
+        <h3>The bus timetable</h3>
+        <p>Buses leave a bus stand at 7:00, 7:20 and 7:40, and each takes 30 minutes to reach town. A bus that leaves later always arrives later. Put leaving time across and arriving time up, and every point sits on one rising line.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">This lesson</p>
+        <h3>The cloud</h3>
+        <p>The fifteen rise too, but not every point follows. Student 6 studies 4 hours and scores 69. Student 9 studies 5.5 hours and scores 47: more hours, yet a lower mark.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The comparison breaks here. A timetable is a rule: one leaving time gives exactly one arriving time. The cloud is a tendency: a number of hours does not fix a mark. Students 4 and 5 both study 3.5 hours, and they score 39 and 62. A trend says what usually happens across the group, never what must happen to one student.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A cloud leans up from left to right. Two of its students are picked, and the first studies more hours than the second. What can you be sure of?</p><div class="opts"><button class="opt" type="button">The first has the higher mark</button><button class="opt" type="button" data-correct>Nothing about this one pair: the lean is a tendency, not a rule</button><button class="opt" type="button">The first's mark is at most 10 marks lower</button></div><p class="fb" hidden aria-live="polite">An upward lean says that more hours usually go with higher marks, across the group. It fixes nothing for one pair: student 6 has fewer hours than student 9 and the higher mark. Only a rule, like a timetable, would let you be sure.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The fifteen are drawn again with the marks across and the hours up. Which way does the cloud lean now?</p><div class="opts"><button class="opt" type="button">Down from left to right, because the axes were swapped</button><button class="opt" type="button" data-correct>Still up from left to right</button><button class="opt" type="button">It has no lean, because hours should go across</button></div><p class="fb" hidden aria-live="polite">Swapping the axes turns the picture over, but a student with a higher mark still tends to have more hours, so the points still rise from left to right. The lean belongs to the students, not to the choice of which variable goes across.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The centre of a scatter plot: the mean point and four corners</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 1 found a balance point for one list. A cloud has one for each of its two variables: the mean hours, 6, and the mean mark, 60. Together they make the <a href="../#term-mean-point">mean point</a>, (6, 60), the centre of the cloud. It is not the middle of the plot, (6, 50), which depends only on where the axes were drawn.</p>
+    <p><strong>Four corners.</strong> Draw a cross through the mean point. Each student's corner is set by the signs of their two deviations. Top right means above the mean in both; bottom left means below it in both. These two corners follow an upward trend. Top left and bottom right go against it. A student exactly at a mean, like student 10 with 6 hours, sits on a line of the cross and in no corner.</p>
+    <p>For the fifteen, 12 students sit in the two corners that follow the trend and 2 sit against it. When most points fall top right and bottom left, the two variables have a <a href="../#term-positive-association">positive association</a>: as one grows, the other tends to grow. When most fall top left and bottom right, they have a <a href="../#term-negative-association">negative association</a>: as one grows, the other tends to shrink. When the corners hold about equal numbers, the cloud has no lean.</p>
+    <p><strong>Together is not because.</strong> A lean shows that hours and marks go together. It does not show that studying causes the higher marks. Something else could raise both, such as interest in the subject, and a scatter plot cannot tell the difference. Lesson 9 of this leaf, together in standard units: correlation, still to be written, comes back to this.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: put the cross at the middle of the plot, (6, 50), instead of the mean point. Will more or fewer students sit in the two corners that follow the trend?</summary>
+    <p>Fewer: 10 instead of 12, and the corners against the trend rise from 2 to 4. Students 1 and 8, with marks 53 and 56, move from bottom left to top left. A cross away from the centre blurs the lean. Press Cross at the middle of the plot to see it.</p>
+  </details>
+  <div class="plate" id="plate-6-2">
+    <p class="plate-title"><b>Plate 6.2</b> · Four corners round the means</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="cornCv" class="plane drag" tabindex="0" aria-label="The fifteen as a scatter plot, hours from 0 to 12 across and marks from 0 to 100 up. A slate cross splits the plot into four corners, each labelled with its number of students. The two corners that follow an upward trend are tinted green. Any dot can be dragged, and the cross follows the mean point."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Drag any dot to change that student's hours and mark. With the cross at the means, it follows the mean point as you drag. Each corner shows its number of students.</p>
+        <p class="small">Keyboard: Tab to the plate, press Enter to choose the next student, and use the arrow keys to move them by half an hour or 1 mark (5 marks with Shift).</p>
+        <div class="row" role="group" aria-label="Where the cross sits">
+          <button class="tog" type="button" data-cross="mean" aria-pressed="true">Cross at the means</button>
+          <button class="tog" type="button" data-cross="mid" aria-pressed="false">Cross at the middle of the plot</button>
+        </div>
+        <div class="row"><button class="btn" type="button" id="cornReset">Put the fifteen back</button></div>
+        <dl class="ro">
+          <dt>Cross at</dt><dd id="cornAt"></dd>
+          <dt>With the trend</dt><dd id="cornWith"></dd>
+          <dt>Against it</dt><dd id="cornAgainst"></dd>
+          <dt>On a line</dt><dd id="cornLine"></dd>
+        </dl>
+        <p class="status" id="cornStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. The leaf's library, <a href="../sam.js">sam.js</a>, gains one function. <code>meanPoint</code> takes two lists of the same length, one value for each student in each, and returns the centre of their cloud: the mean of each list, as one point. Plate 6.2 calls it every time a dot moves.</p>
+<pre><code>var hours = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var marks = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+meanPoint(hours, marks)          // [6, 60], the centre of the cloud
+meanPoint([1, 2, 3], [2, 4, 9])  // [2, 5]
+deviations(hours)[5]             // -2, student 6: left of the cross
+deviations(marks)[5]             // 9, student 6: above it, so top left</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>A plot of the fifteen runs from 0 to 12 hours across and from 0 to 100 marks up. Which point is the centre of the cloud?</p><div class="opts"><button class="opt" type="button">(6, 50), the middle of the plot</button><button class="opt" type="button" data-correct>(6, 60), the mean point</button><button class="opt" type="button">(6.5, 57), halfway between each list's smallest and largest values</button></div><p class="fb" hidden aria-live="polite">The centre is the mean point, the mean hours and the mean mark: (6, 60). The middle of the plot depends only on where the axes were drawn, and halfway between the ends listens only to the two extreme students. The mean point moves when any student moves.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A scatter plot of the hours that people sleep and their reaction times leans down: more sleep, faster reactions. What does the plot show?</p><div class="opts"><button class="opt" type="button">That more sleep causes faster reactions</button><button class="opt" type="button" data-correct>That the two go together, with a negative association, not why</button><button class="opt" type="button">That faster reactions cause more sleep</button></div><p class="fb" hidden aria-live="polite">A downward lean is a negative association: as sleep grows, reaction time tends to shrink. The plot shows only that the two go together. A cause, in either direction, or a third thing that affects both, needs evidence that a scatter plot cannot give.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: four other clouds, leaning up, leaning down, not leaning, and bending; the corners counted by hand from the table of the fifteen; and pairs of students that agree or disagree with the trend. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Reading other clouds: up, down, no lean, and a curve</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Read four invented clouds, and see why no lean does not mean no relation.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Scatter plots are read the same way whatever they show. The four clouds below are invented for this lesson, fourteen points each, to show four shapes. Each axis would carry its own scale; only the shapes matter here.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: a car's fuel use for each kilometre, against its speed. Which way does that cloud lean?</summary>
+    <p>It does not lean, and yet the two are clearly related. A car uses most fuel for each kilometre when it crawls and when it races, and least at a middle speed, so the cloud is an arch that opens upward. Its four corners hold about equal numbers. The fourth drawing shows it.</p>
+  </details>
+  <figure style="margin:1rem 0">
+    <div class="clouds">
+      <div>
+        <svg viewBox="0 0 160 160" role="img" aria-labelledby="c1t"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="c1t">Arm span against height: fourteen crimson dots lying close to a rising line.</title><path d="M20 10 V140 H154" style="fill:none;stroke:var(--ink);stroke-width:2"/><g style="fill:var(--v)"><circle cx="113.7" cy="42.9" r="4"/><circle cx="105.1" cy="55.3" r="4"/><circle cx="45.4" cy="110.0" r="4"/><circle cx="131.8" cy="36.6" r="4"/><circle cx="104.5" cy="48.5" r="4"/><circle cx="77.1" cy="79.6" r="4"/><circle cx="41.3" cy="114.6" r="4"/><circle cx="138.4" cy="27.7" r="4"/><circle cx="38.2" cy="109.7" r="4"/><circle cx="94.0" cy="56.8" r="4"/><circle cx="46.6" cy="113.2" r="4"/><circle cx="67.0" cy="85.3" r="4"/><circle cx="115.5" cy="41.1" r="4"/><circle cx="95.6" cy="56.6" r="4"/></g></svg>
+        <p class="small"><b>1.</b> Arm span (up) against height (across): a tight upward lean.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 160 160" role="img" aria-labelledby="c2t"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="c2t">Price against age of used cars: fourteen crimson dots falling from the upper left to the lower right.</title><path d="M20 10 V140 H154" style="fill:none;stroke:var(--ink);stroke-width:2"/><g style="fill:var(--v)"><circle cx="38.7" cy="62.7" r="4"/><circle cx="71.5" cy="64.6" r="4"/><circle cx="39.2" cy="36.5" r="4"/><circle cx="35.9" cy="28.5" r="4"/><circle cx="118.3" cy="85.1" r="4"/><circle cx="139.3" cy="112.7" r="4"/><circle cx="86.8" cy="75.7" r="4"/><circle cx="139.6" cy="96.0" r="4"/><circle cx="101.4" cy="90.0" r="4"/><circle cx="32.7" cy="36.4" r="4"/><circle cx="127.5" cy="115.9" r="4"/><circle cx="97.7" cy="73.4" r="4"/><circle cx="89.4" cy="73.6" r="4"/><circle cx="78.6" cy="60.3" r="4"/></g></svg>
+        <p class="small"><b>2.</b> Price (up) against age (across) of used cars: a downward lean.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 160 160" role="img" aria-labelledby="c3t"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="c3t">Mark against shoe size: fourteen crimson dots scattered with no lean.</title><path d="M20 10 V140 H154" style="fill:none;stroke:var(--ink);stroke-width:2"/><g style="fill:var(--v)"><circle cx="44.3" cy="100.9" r="4"/><circle cx="101.5" cy="27.9" r="4"/><circle cx="95.7" cy="83.4" r="4"/><circle cx="141.0" cy="118.7" r="4"/><circle cx="127.7" cy="94.2" r="4"/><circle cx="46.7" cy="111.5" r="4"/><circle cx="65.3" cy="41.1" r="4"/><circle cx="50.8" cy="64.8" r="4"/><circle cx="102.8" cy="85.9" r="4"/><circle cx="92.4" cy="117.1" r="4"/><circle cx="37.1" cy="102.6" r="4"/><circle cx="107.5" cy="80.3" r="4"/><circle cx="65.9" cy="64.4" r="4"/><circle cx="81.7" cy="93.2" r="4"/></g></svg>
+        <p class="small"><b>3.</b> Mark (up) against shoe size (across): no lean.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 160 160" role="img" aria-labelledby="c4t"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="c4t">Fuel use for each kilometre against speed: fourteen crimson dots on an arch that opens upward, high at both ends and low in the middle.</title><path d="M20 10 V140 H154" style="fill:none;stroke:var(--ink);stroke-width:2"/><g style="fill:var(--v)"><circle cx="30.3" cy="45.5" r="4"/><circle cx="39.0" cy="63.8" r="4"/><circle cx="47.7" cy="85.2" r="4"/><circle cx="56.5" cy="100.1" r="4"/><circle cx="65.2" cy="113.7" r="4"/><circle cx="73.9" cy="117.7" r="4"/><circle cx="82.6" cy="115.5" r="4"/><circle cx="91.4" cy="118.6" r="4"/><circle cx="100.1" cy="112.2" r="4"/><circle cx="108.8" cy="108.5" r="4"/><circle cx="117.5" cy="96.9" r="4"/><circle cx="126.3" cy="83.4" r="4"/><circle cx="135.0" cy="73.4" r="4"/><circle cx="143.7" cy="40.6" r="4"/></g></svg>
+        <p class="small"><b>4.</b> Fuel use for each kilometre (up) against speed (across): no lean, but a curve.</p>
+      </div>
+    </div>
+    <figcaption class="small">Four invented clouds, drawn to show four shapes a scatter plot can take: leaning up, leaning down, no lean, and a curve with no lean.</figcaption>
+  </figure>
+  <div class="prose">
+    <p><strong>Up, down, none.</strong> Taller people tend to have longer arms, so cloud 1 leans up, and tightly: its points lie close to a line. Older cars tend to sell for less, so cloud 2 leans down, a negative association. Shoe size tells you nothing about a mark, so cloud 3 has no lean: its corners round the mean point hold about equal numbers.</p>
+    <p><strong>No lean is not no relation.</strong> Cloud 4 has no lean either, but its points lie on a clear curve. Speed tells you a great deal about fuel use; it just does not push it one way. A lean measures only how far a cloud follows a straight-line tendency. Always look at the cloud before you trust a number that sums it up.</p>
+    <p><strong>How tight.</strong> Clouds 1 and 2 also differ in how close their points sit to a line. The fifteen sit between the two: a clear lean, with plenty of scatter. Lesson 9 of this leaf puts a number on how tight a lean is.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>The four corners round a cloud's mean point hold about equal numbers of points, but the points lie on a clear arch. Are the two variables related?</p><div class="opts"><button class="opt" type="button">No: equal corners mean the variables are unrelated</button><button class="opt" type="button" data-correct>Yes: knowing one tells you a lot about the other, though the cloud does not lean</button><button class="opt" type="button">Only if the arch opens downward</button></div><p class="fb" hidden aria-live="polite">Equal corners mean no lean, not no relation. On an arch, each value across fixes the value up quite closely, so the two are strongly related; the relation is just not a straight-line tendency. Cloud 4, fuel use against speed, is such an arch.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">The corners by hand, from the table of the fifteen</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Place every student in a corner from the signs of their two deviations.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>You do not need a drawing to count the corners. Take each student's two deviations, hours minus 6 and mark minus 60, and write down only their signs. Two minus signs mean bottom left; two plus signs, top right; minus then plus, top left; plus then minus, bottom right. A deviation of 0 puts the student on a line of the cross.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: student 12 studies 9.5 hours and scores 68. Which corner?</summary>
+    <p>Top right. 9.5 − 6 = 3.5 and 68 − 60 = 8: both signs are plus. Student 12 has the lowest mark of the five students in that corner, but it is still above the mean.</p>
+  </details>
+  <div class="tbl-wrap">
+    <table class="counts">
+      <caption class="small">The fifteen as pairs (hours, mark), with the signs of the deviations from 6 hours and 60 marks.</caption>
+      <thead><tr><th scope="col">Student</th><th scope="col">Pair</th><th scope="col">Signs</th><th scope="col">Corner</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>(2, 53)</td><td>−, −</td><td>bottom left</td></tr>
+        <tr><td>2</td><td>(3, 33)</td><td>−, −</td><td>bottom left</td></tr>
+        <tr><td>3</td><td>(3, 38)</td><td>−, −</td><td>bottom left</td></tr>
+        <tr><td>4</td><td>(3.5, 39)</td><td>−, −</td><td>bottom left</td></tr>
+        <tr><td>5</td><td>(3.5, 62)</td><td>−, +</td><td>top left</td></tr>
+        <tr><td>6</td><td>(4, 69)</td><td>−, +</td><td>top left</td></tr>
+        <tr><td>7</td><td>(5, 46)</td><td>−, −</td><td>bottom left</td></tr>
+        <tr><td>8</td><td>(5, 56)</td><td>−, −</td><td>bottom left</td></tr>
+        <tr><td>9</td><td>(5.5, 47)</td><td>−, −</td><td>bottom left</td></tr>
+        <tr><td>10</td><td>(6, 78)</td><td>0, +</td><td>on a line</td></tr>
+        <tr><td>11</td><td>(8, 79)</td><td>+, +</td><td>top right</td></tr>
+        <tr><td>12</td><td>(9.5, 68)</td><td>+, +</td><td>top right</td></tr>
+        <tr><td>13</td><td>(10, 75)</td><td>+, +</td><td>top right</td></tr>
+        <tr><td>14</td><td>(11, 76)</td><td>+, +</td><td>top right</td></tr>
+        <tr><td>15</td><td>(11, 81)</td><td>+, +</td><td>top right</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Count the last column: 7 bottom left, 5 top right, 2 top left, none bottom right, and 1 on a line. The two corners that follow the trend hold 12 of the 15.</p>
+    <p><strong>Equal hours.</strong> Four pairs of students share their hours: students 2 and 3 (3 hours), 4 and 5 (3.5), 7 and 8 (5), and 14 and 15 (11). In lesson 1's dot plot of the hours, each pair stacked into one column. In the scatter plot they stand one above the other on the same upright line, kept apart by their marks. Two students with the same pair would share one point; none of the fifteen do.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Student 10 studies 6 hours, exactly the mean, and scores 78. Where does student 10 count?</p><div class="opts"><button class="opt" type="button">In both top corners, once in each</button><button class="opt" type="button">Top right, because the mark is high</button><button class="opt" type="button" data-correct>In no corner: on the upright line of the cross</button></div><p class="fb" hidden aria-live="polite">The hours deviation is 6 − 6 = 0, neither plus nor minus, so student 10 sits on the line between top left and top right and counts in neither. Counting a point twice would make the corners add up to more than the students.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Pairs that agree: reading the lean two students at a time</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Join two students and ask whether the one with more hours has the higher mark.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>The corners compare every student with the mean point. A second way compares students with each other. Take any two students with different hours. They form an <a href="../#term-agreeing-pair">agreeing pair</a> if the one with more hours also has the higher mark: the line joining them rises. They form a disagreeing pair if the line falls. Two students with the same hours neither agree nor disagree: the line joining them stands upright.</p>
+    <p>Fifteen students make 105 pairs. Each student can be paired with 14 others, which gives 15 × 14 = 210, but that counts every pair twice, once from each end, so there are 210 ÷ 2 = 105.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: students 1 (2 hours, 53) and 7 (5 hours, 46). Do they agree or disagree?</summary>
+    <p>They disagree. Student 7 has more hours and the lower mark, so the line from student 1 to student 7 falls. Choose both on Plate 6.3 to see the slate dashed line.</p>
+  </details>
+  <div class="plate" id="plate-6-3">
+    <p class="plate-title"><b>Plate 6.3</b> · Pairs that agree</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="pairCv" class="plane" tabindex="0" aria-label="The fifteen as a scatter plot, hours from 0 to 12 across and marks from 0 to 100 up. Two chosen students are ringed in crimson and joined by a line: grey-blue and solid if it rises, slate and dashed if it falls, slate and dotted if it stands upright."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Tap two dots to join them. A third tap starts a new pair from the last dot you chose.</p>
+        <p class="small">Keyboard: Tab to the plate, use the arrow keys to move between students, and press Enter to choose one.</p>
+        <div class="row"><button class="btn" type="button" id="pairClear">Clear</button></div>
+        <dl class="ro">
+          <dt>Pair</dt><dd id="prPair"></dd>
+          <dt>Hours</dt><dd id="prHours"></dd>
+          <dt>Marks</dt><dd id="prMarks"></dd>
+          <dt>The pair</dt><dd id="prVerdict"></dd>
+        </dl>
+        <p class="status" id="pairStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>A cloud with a strong upward lean has many more agreeing pairs than disagreeing ones; a cloud with a downward lean has the reverse; a cloud with no lean has about as many of each. Counting the pairs gives a measure of lean that uses only order, not distance. It is the idea behind Kendall's rank correlation, named after the statistician Maurice Kendall, who published it in 1938.</p>
+    <p>Neither the corners nor the pairs notice how far a point sits from the mean point: a student just above the mean mark counts as much as one far above it. <a href="../covariance/">Lesson 7 of this leaf, leaning together: covariance</a>, weighs each student by both of their deviations, and so turns the lean into one number that listens to distance.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A scatter plot draws each pair of values as one point, so the fifteen students become a cloud. Its centre is the mean point (6, 60). A cross through the mean point makes four corners: most points top right and bottom left show a positive association, most top left and bottom right a negative one. A lean shows a tendency, never a rule, and never a cause.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-6-1" data-level="seed" data-mode="number" data-answer="4">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Beaten by fewer hours</h3></div>
+  <p class="needs">Needs: this lesson (the cloud, and a cross that sorts it into corners).</p>
+  <p>Student 6 studies 4 hours a week and scores 69. How many of the fifteen study more hours than student 6, yet score a lower mark?</p>
+  <form class="commit"><label><span>The number of students</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>On the cloud, where do those students sit, seen from student 6's point?</p></details><details class="hint"><summary>Hint 2</summary><p>Draw a cross through student 6's own point, (4, 69), instead of through the mean point. Which of its corners holds them?</p></details><details class="hint"><summary>Hint 3</summary><p>Count the points in the bottom right corner of that cross. Student 9 is one of them, from Layer 1.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The students with more than 4 hours and a mark below 69 sit bottom right of a cross through (4, 69). They are student 7 (5 hours, 46), student 8 (5, 56), student 9 (5.5, 47) and student 12 (9.5, 68): <strong>4</strong> students. Student 10, with 78, and every student with 8 hours or more except student 12 score above 69.</p><p>The step that takes thought is to move the cross. The lesson always drew it through the mean point, but a cross through any point sorts the cloud the same way, and through a student's own point it sorts everyone else into those who beat them, those they beat, and those who go against the trend.</p></details>
+</article>
+<article class="challenge" id="challenge-6-2" data-level="branch" data-mode="number" data-answer="19">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Disagreeing pairs</h3></div>
+  <p class="needs">Needs: this lesson (Layer 5, agreeing and disagreeing pairs) and the cross of the Seed challenge.</p>
+  <p>A pair of students disagrees when the one with more hours has the lower mark. Of the 105 pairs of students in the fifteen, how many disagree? A pair with equal hours neither agrees nor disagrees.</p>
+  <form class="commit"><label><span>The number of disagreeing pairs</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Go student by student, from the fewest hours. For each, count only the students with more hours and a lower mark. That counts every disagreeing pair exactly once.</p></details><details class="hint"><summary>Hint 2</summary><p>For each student, that is the bottom right corner of a cross through their own point, as in the Seed challenge. Student 1, at (2, 53), has 5 students there: 2, 3, 4, 7 and 9.</p></details><details class="hint"><summary>Hint 3</summary><p>Only six students have anyone in that corner: students 1, 5, 6, 8, 10 and 11.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Count, for each student, the students with more hours and a lower mark. Student 1 (2, 53): students 2, 3, 4, 7 and 9, so 5. Student 5 (3.5, 62): students 7, 8 and 9, so 3. Student 6 (4, 69): students 7, 8, 9 and 12, so 4. Student 8 (5, 56): student 9, so 1. Student 10 (6, 78): students 12, 13 and 14, so 3. Student 11 (8, 79): students 12, 13 and 14, so 3. Every other student has none. The total is 5 + 3 + 4 + 1 + 3 + 3 = <strong>19</strong> disagreeing pairs.</p><p>The reframe is that a question about all 105 pairs becomes fifteen questions about one corner each, as long as each pair is counted from one end only, its student with fewer hours. A program that checks all 105 pairs gives the same 19.</p></details>
+</article>
+<article class="challenge" id="challenge-6-3" data-level="canopy" data-mode="number" data-answer="0.781" data-tolerance="0.005">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>A pair at random</h3></div>
+  <p class="needs">Needs: this lesson (Layer 5) and <a href="../../probability/probability-of-an-event/">Probability lesson 1, the share that counts: the probability of an event</a>.</p>
+  <p>Two different students of the fifteen are picked at random, every pair equally likely. What is the chance that they agree, so that the one with more hours has the higher mark? Give it to three decimal places.</p>
+  <form class="commit"><label><span>The chance they agree</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Probability lesson 1: a chance is the share of equally likely outcomes in which the event happens. What are the outcomes here, and how many are there?</p></details><details class="hint"><summary>Hint 2</summary><p>The outcomes are the 105 pairs. Every pair agrees, disagrees, or has equal hours.</p></details><details class="hint"><summary>Hint 3</summary><p>Layer 4 lists the pairs with equal hours. The Branch challenge counts the disagreeing ones.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The 105 pairs are equally likely. Four have equal hours (students 2 and 3, 4 and 5, 7 and 8, 14 and 15), and 19 disagree (the Branch challenge). The rest agree: 105 − 4 − 19 = 82. The chance is 82 ÷ 105 ≈ <strong>0.781</strong>. A program that checks all 105 pairs confirms the three counts.</p><p>Agreeing pairs outnumber disagreeing ones by 82 to 19. Score each pair +1 if it agrees, −1 if it disagrees and 0 for equal hours, and the mean score is (82 − 19) ÷ 105 = 0.6 exactly. That number, Kendall's rank correlation, runs from −1 (every pair disagrees) to 1 (every pair agrees). Lesson 9 of this leaf meets a second measure of lean that also runs from −1 to 1, built from distances instead of order.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 7, leaning together</b></p>
+  <p>This lesson drew the fifteen as a cloud, found its centre at the mean point, and read its lean by counting corners and pairs. Counting ignores distance: a point far from the mean point counts no more than one close to it. <a href="../covariance/">Lesson 7 of this leaf, leaning together: covariance</a>, multiplies each student's two deviations, so that far points count more, and adds them into one number.</p>
+  <p class="exit">What one number adds up how the cloud leans?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the sixth lesson of the Statistics and data leaf and the third of its lessons on the Best line route, which ends at linear regression; the route skips lessons 3 to 5, so this lesson follows lesson 2 directly. It sets the two lists of the fifteen side by side for the first time. It reads the lean only by order (corners round the mean point, agreeing pairs), leaving distance to lesson 7's covariance. Its warm-up draws on lesson 1 (a deviation and its sign) and lesson 2 (a change of unit scales the standard deviation).</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 6.1 lets the learner tap students and read their pairs before the words mean point and corner appear. The cross and its counts open only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks where most students sit round (6, 60). Layer 1 asks whether a sixteenth student with 12 hours must have the top mark; Layer 2 asks what moving the cross to the middle of the plot does (Plate 6.2); Layer 3 asks which way fuel use against speed leans; Layer 4 asks student 12's corner; Layer 5 asks whether students 1 and 7 agree (Plate 6.3).</li>
+      <li><strong>Misconception first.</strong> "Every point follows the trend" is cleared in Layer 1 by a pair: a bus timetable, a rule whose points lie on one rising line, against the cloud, a tendency in which student 6 (4 hours, 69) beats student 9 (5.5 hours, 47). The pair breaks where a rule fixes one value from the other and a tendency does not; students 4 and 5 share 3.5 hours and score 39 and 62.</li>
+      <li><strong>Principle.</strong> Pairs, the two axes and their scales, which variable goes across, swapping the axes, the cloud, a trend; the alternative names scatter graph and bivariate data.</li>
+      <li><strong>Statement.</strong> The mean point (6, 60) as the centre, not the middle of the plot (6, 50); four corners from the signs of the two deviations; 12 students with the trend and 2 against; positive and negative association, and no lean; association is not causation, with interest in the subject as a possible third variable, left to lesson 9. sam.js gains <code>meanPoint</code>.</li>
+      <li><strong>Application.</strong> Four invented clouds: arm span against height (tight, up), price against age of used cars (down), mark against shoe size (none), fuel use for each kilometre against speed (an arch with no lean). No lean is not no relation.</li>
+      <li><strong>Specifics.</strong> The corners by hand from the signs of the deviations, in a table of the fifteen; the four pairs of students with equal hours, which stacked in lesson 1's dot plot and stand one above the other here.</li>
+      <li><strong>Exploration.</strong> Agreeing and disagreeing pairs, 105 pairs in all, counted as 15 × 14 ÷ 2. Kendall's rank correlation is named in plain text (M. G. Kendall, "A new measure of rank correlation", Biometrika 30, 1938, which counts concordant and discordant pairs). The counts are left to the Branch and Canopy challenges. It plants lesson 7, which weighs each student by distance.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: every point follows the trend. Q2: swapping the axes changes the lean. Q3: the cloud's centre is the middle of the plot. Q4: a scatter plot shows cause. Q5: no lean means no relation. Q6: a point on a line of the cross counts in two corners.</li>
+      <li><strong>Challenges.</strong> Seed 6.1 is hard only at its first step: the cross the lesson drew through the mean point must be moved to student 6's own point, after which the bottom right corner holds students 7, 8, 9 and 12 (4). Branch 6.2 needs a reframe: the 105 pairs are counted from one end only, as fifteen one-corner counts, 5 + 3 + 4 + 1 + 3 + 3 = 19. Canopy 6.3 crosses into Probability: the outcomes are the 105 equally likely pairs, and the agreeing ones are what remains after the 4 equal-hours pairs and the 19 disagreeing ones, 82 ÷ 105 ≈ 0.781; the solution names Kendall's (82 − 19) ÷ 105 = 0.6.</li>
+      <li><strong>Plate and illustration purposes.</strong> Plate 6.1: the fifteen as one cloud that leans up, with most students in the two corners round the mean point that follow the trend. Plate 6.2: the corners depend on where the cross sits, and the mean point, which moves with the data, is the cloud's centre. Plate 6.3: a pair agrees when the line joining it rises. The four small clouds of Layer 3 show four shapes a scatter plot can take, including a curve with no lean.</li>
+      <li><strong>Choices recorded.</strong> Crimson marks the students; slate the mean point, the cross and the axes; green the two corners that follow the trend; grey-blue a rising line between two students, and slate dashed a falling one. Hours run from 0 to 12 across and marks from 0 to 100 up on every plate. The students and their data are invented, and the page says so where they appear. Every number on the page was computed by script, and every count of corners and pairs was confirmed by checking every student and every pair.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 6.1 to 6.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (meanPoint, deviations). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+var fmt = P.fmt;
+/* the fifteen, students 1 to 15 in order of hours (../data/fifteen.csv) */
+var HOURS = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var MARKS = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+var RANGE = { x0: -1.8, x1: 12.6, y0: -13, y1: 105 };
+
+function text(c, s, x, y, col, o){
+  o = o || {}; c.save(); c.font = o.font || ('500 12px ' + P.MONO); c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+  c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = C.paper; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y); c.restore();
+}
+function radius(p){ return P.clamp(p.unit() * 0.19, 4.2, 6.5); }
+/* axes: hours 0 to 12 across, marks 0 to 100 up, with light grid lines */
+function frame(p){
+  var c = p.ctx;
+  c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+  for (var h = 2; h <= 12; h += 2){ c.moveTo(p.X(h), p.Y(0)); c.lineTo(p.X(h), p.Y(100)); }
+  for (var m = 20; m <= 100; m += 20){ c.moveTo(p.X(0), p.Y(m)); c.lineTo(p.X(12), p.Y(m)); }
+  c.stroke(); c.restore();
+  c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath();
+  c.moveTo(p.X(0), p.Y(100)); c.lineTo(p.X(0), p.Y(0)); c.lineTo(p.X(12), p.Y(0)); c.stroke(); c.restore();
+  for (h = 0; h <= 12; h += 2) text(c, String(h), p.X(h), p.Y(0) + 11, C.ink, { font: '500 10.5px ' + P.MONO });
+  for (m = 20; m <= 100; m += 20) text(c, String(m), p.X(0) - 5, p.Y(m), C.ink, { align: 'right', font: '500 10.5px ' + P.MONO });
+  text(c, 'hours a week', p.X(12), p.Y(0) + 25, C.muted, { align: 'right', font: '500 10.5px ' + P.MONO });
+  text(c, 'mark', p.X(0) + 6, p.Y(100), C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+}
+function corner(h, m, cx, cy){
+  if (h === cx || m === cy) return 'line';
+  if (h > cx) return m > cy ? 'TR' : 'BR';
+  return m > cy ? 'TL' : 'BL';
+}
+var CNAME = { TR: 'top right', BL: 'bottom left', TL: 'top left', BR: 'bottom right', line: 'on a line of the cross' };
+function countCorners(hs, ms, cx, cy){
+  var k = { TR: 0, BL: 0, TL: 0, BR: 0, line: 0 };
+  hs.forEach(function(h, i){ k[corner(h, ms[i], cx, cy)]++; });
+  return k;
+}
+/* the cross through (cx, cy), the two trend corners tinted, and the count in each corner */
+function drawCross(p, cx, cy, k){
+  var c = p.ctx, x = p.X(cx), y = p.Y(cy), L = p.X(0), R = p.X(12), T = p.Y(100), B = p.Y(0);
+  c.save(); c.fillStyle = C.eig; c.globalAlpha = 0.12; c.fillRect(x, T, R - x, y - T); c.fillRect(L, y, x - L, B - y); c.restore();
+  c.save(); c.strokeStyle = C.res; c.lineWidth = 2; c.setLineDash([6, 4]); c.beginPath();
+  c.moveTo(x, T); c.lineTo(x, B); c.moveTo(L, y); c.lineTo(R, y); c.stroke(); c.restore();
+  var f = '700 12.5px ' + P.MONO;
+  text(c, String(k.TL), L + 10, T + 26, C.res, { align: 'left', font: f });
+  text(c, String(k.TR), R - 6, T + 26, C.eig, { align: 'right', font: f });
+  text(c, String(k.BL), L + 10, B - 11, C.eig, { align: 'left', font: f });
+  text(c, String(k.BR), R - 6, B - 11, C.res, { align: 'right', font: f });
+}
+function nearest(p, hs, ms, qx, qy, lim){
+  var best = -1, bd = lim || 22;
+  hs.forEach(function(h, i){ var d = Math.hypot(p.X(h) - qx, p.Y(ms[i]) - qy); if (d < bd){ bd = d; best = i; } });
+  return best;
+}
+function pt(cv, e){ var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+
+/* ========== Plate 6.1: the fifteen as a cloud ========== */
+(function(){
+  var cv = $('cloudCv'), st = $('cloudStatus');
+  var p = new P.Plane(cv, RANGE);
+  var sel = 5, predicted = false, cross = false;
+  var K = countCorners(HOURS, MARKS, 6, 60);
+  function draw(){
+    p.fit();
+    var c = p.ctx, r = radius(p);
+    frame(p);
+    if (cross) drawCross(p, 6, 60, K);
+    if (sel >= 0){
+      c.save(); c.strokeStyle = C.v; c.globalAlpha = 0.6; c.lineWidth = 1.2; c.setLineDash([3, 3]); c.beginPath();
+      c.moveTo(p.X(HOURS[sel]), p.Y(MARKS[sel])); c.lineTo(p.X(HOURS[sel]), p.Y(0));
+      c.moveTo(p.X(HOURS[sel]), p.Y(MARKS[sel])); c.lineTo(p.X(0), p.Y(MARKS[sel])); c.stroke(); c.restore();
+    }
+    p.dot(6, 60, r + 2.5, C.res, { ring: true, lw: 2.5 });
+    text(c, '(6, 60)', p.X(6) + 8, p.Y(60) + 15, C.res, { align: 'left', font: '700 11px ' + P.MONO });
+    HOURS.forEach(function(h, i){ p.dot(h, MARKS[i], r, C.v); });
+    if (sel >= 0){
+      p.dot(HOURS[sel], MARKS[sel], r + 3.5, C.v, { ring: true, fill: 'transparent', lw: 2.5 });
+      var h = HOURS[sel], right = h > 8;
+      text(c, String(sel + 1), p.X(h) + (right ? -r - 6 : r + 6), p.Y(MARKS[sel]) - r - 6, C.v, { align: right ? 'right' : 'left', font: '700 12px ' + P.MONO });
+    }
+    $('roStu').textContent = sel < 0 ? 'tap a dot' : (sel + 1) + ': ' + fmt(HOURS[sel]) + ' hours, mark ' + MARKS[sel];
+    $('roCorner').textContent = !predicted ? 'predict first' : (sel < 0 ? '' : CNAME[corner(HOURS[sel], MARKS[sel], 6, 60)]);
+  }
+  function say(m, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = m; }
+  function choose(i){
+    sel = i; draw();
+    say('Student ' + (i + 1) + ' studies ' + fmt(HOURS[i]) + ' hours a week and scores ' + MARKS[i] + ': the point ' + P.pair(HOURS[i], MARKS[i]) + '.');
+  }
+  cv.addEventListener('click', function(e){ var q = pt(cv, e), i = nearest(p, HOURS, MARKS, q.x, q.y); if (i >= 0) choose(i); });
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp'){ e.preventDefault(); choose(Math.min(14, sel + 1)); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ e.preventDefault(); choose(Math.max(0, sel - 1)); }
+  });
+  $('crossShow').addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above the plate first: where do most of the fifteen sit?', 'off'); return; }
+    cross = true; draw(); say('12 students sit in the two green corners, which follow the trend, and 2 sit top left. Student 10 is on the upright line.', 'on');
+  });
+  $('crossHide').addEventListener('click', function(){ cross = false; draw(); say('The cross is hidden.'); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; cross = true; draw(); say('Top right 5, bottom left 7, top left 2, bottom right 0, and student 10 on the upright line.'); }); });
+  P.watch(cv, draw);
+  draw(); say('Student 6 is chosen. Tap other dots to read their pairs.');
+})();
+
+/* ========== Plate 6.2: four corners round the means ========== */
+(function(){
+  var cv = $('cornCv'), st = $('cornStatus'), cb = all('#plate-6-2 [data-cross]');
+  var p = new P.Plane(cv, RANGE);
+  var hs = HOURS.slice(), ms = MARKS.slice(), mode = 'mean', sel = 14;
+  function centre(){ return mode === 'mean' ? meanPoint(hs, ms) : [6, 50]; }
+  function draw(){
+    p.fit();
+    var c = p.ctx, r = radius(p), q = centre(), k = countCorners(hs, ms, q[0], q[1]);
+    frame(p);
+    drawCross(p, q[0], q[1], k);
+    p.dot(q[0], q[1], r + 2.5, C.res, { ring: true, lw: 2.5 });
+    hs.forEach(function(h, i){ p.dot(h, ms[i], r, C.v); });
+    if (document.activeElement === cv) p.dot(hs[sel], ms[sel], r + 3.5, C.av, { ring: true, fill: 'transparent', lw: 2 });
+    $('cornAt').textContent = P.pair(q[0], q[1], 2) + (mode === 'mean' ? ', the means' : ', the middle');
+    $('cornWith').textContent = String(k.TR + k.BL);
+    $('cornAgainst').textContent = String(k.TL + k.BR);
+    $('cornLine').textContent = String(k.line);
+    press(cb, function(b){ return b.getAttribute('data-cross') === mode; });
+  }
+  function say(m){ st.className = 'status'; st.textContent = m; }
+  function move(i, h, m){
+    hs[i] = P.clamp(Math.round(h * 2) / 2, 0, 12); ms[i] = P.clamp(Math.round(m), 0, 100); sel = i; draw();
+    var q = meanPoint(hs, ms);
+    say('Student ' + (i + 1) + ' is at ' + P.pair(hs[i], ms[i]) + '. The mean point is now ' + P.pair(q[0], q[1], 2) + '.');
+  }
+  P.draggable(p, function(){ return hs.map(function(h, i){ return { id: i, x: h, y: ms[i] }; }); }, function(id, x, y){ move(id, x, y); });
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); sel = (sel + 1) % 15; draw(); say('Student ' + (sel + 1) + ' is chosen, at ' + P.pair(hs[sel], ms[sel]) + '.'); return; }
+    var big = e.shiftKey ? 5 : 1, d = { ArrowRight: [0.5, 0], ArrowLeft: [-0.5, 0], ArrowUp: [0, big], ArrowDown: [0, -big] }[e.key];
+    if (d){ e.preventDefault(); move(sel, hs[sel] + d[0], ms[sel] + d[1]); }
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  cb.forEach(function(b){ b.addEventListener('click', function(){
+    mode = b.getAttribute('data-cross'); draw();
+    var q = centre(), k = countCorners(hs, ms, q[0], q[1]);
+    say('With the cross at ' + P.pair(q[0], q[1], 2) + ', ' + (k.TR + k.BL) + ' students sit in the corners that follow the trend and ' + (k.TL + k.BR) + ' against it.');
+  }); });
+  $('cornReset').addEventListener('click', function(){ hs = HOURS.slice(); ms = MARKS.slice(); draw(); say('The fifteen are back, with the mean point at (6, 60).'); });
+  P.watch(cv, draw);
+  draw(); say('The cross is at the mean point, (6, 60). Drag a dot, or move the cross to the middle of the plot.');
+})();
+
+/* ========== Plate 6.3: pairs that agree ========== */
+(function(){
+  var cv = $('pairCv'), st = $('pairStatus');
+  var p = new P.Plane(cv, RANGE);
+  var chosen = [], focus = 0;
+  function verdict(a, b){
+    if (HOURS[a] === HOURS[b]) return 'tie';
+    return (HOURS[b] - HOURS[a]) * (MARKS[b] - MARKS[a]) > 0 ? 'agree' : 'disagree';
+  }
+  function draw(){
+    p.fit();
+    var c = p.ctx, r = radius(p);
+    frame(p);
+    if (chosen.length === 2){
+      var a = chosen[0], b = chosen[1], v = verdict(a, b);
+      c.save(); c.lineWidth = 3; c.strokeStyle = v === 'agree' ? C.av : C.res;
+      if (v === 'disagree') c.setLineDash([8, 5]); else if (v === 'tie') c.setLineDash([2, 4]);
+      c.beginPath(); c.moveTo(p.X(HOURS[a]), p.Y(MARKS[a])); c.lineTo(p.X(HOURS[b]), p.Y(MARKS[b])); c.stroke(); c.restore();
+    }
+    HOURS.forEach(function(h, i){ p.dot(h, MARKS[i], r, C.v); });
+    chosen.forEach(function(i){
+      p.dot(HOURS[i], MARKS[i], r + 3.5, C.v, { ring: true, fill: 'transparent', lw: 2.5 });
+      var right = HOURS[i] > 8;
+      text(c, String(i + 1), p.X(HOURS[i]) + (right ? -r - 6 : r + 6), p.Y(MARKS[i]) - r - 6, C.v, { align: right ? 'right' : 'left', font: '700 12px ' + P.MONO });
+    });
+    if (document.activeElement === cv) p.dot(HOURS[focus], MARKS[focus], r + 6, C.av, { ring: true, fill: 'transparent', lw: 2 });
+    var s = chosen.slice().sort(function(x, y){ return HOURS[x] - HOURS[y] || x - y; });
+    if (s.length === 2){
+      var v2 = verdict(s[0], s[1]);
+      $('prPair').textContent = 'students ' + (s[0] + 1) + ' and ' + (s[1] + 1);
+      $('prHours').textContent = fmt(HOURS[s[0]]) + ' and ' + fmt(HOURS[s[1]]);
+      $('prMarks').textContent = MARKS[s[0]] + ' and ' + MARKS[s[1]];
+      $('prVerdict').textContent = v2 === 'agree' ? 'agrees: the line rises' : v2 === 'disagree' ? 'disagrees: the line falls' : 'equal hours: neither';
+    } else {
+      $('prPair').textContent = s.length ? 'student ' + (s[0] + 1) + ' and ?' : 'choose two students';
+      $('prHours').textContent = s.length ? fmt(HOURS[s[0]]) : '';
+      $('prMarks').textContent = s.length ? String(MARKS[s[0]]) : '';
+      $('prVerdict').textContent = '';
+    }
+  }
+  function say(m){ st.className = 'status'; st.textContent = m; }
+  function pick(i){
+    if (chosen.length && chosen[chosen.length - 1] === i) return;
+    chosen.push(i); if (chosen.length > 2) chosen = chosen.slice(-2);
+    focus = i; draw();
+    if (chosen.length === 2){
+      var s = chosen.slice().sort(function(x, y){ return HOURS[x] - HOURS[y] || x - y; }), v = verdict(s[0], s[1]);
+      say(v === 'tie' ? 'Students ' + (s[0] + 1) + ' and ' + (s[1] + 1) + ' study the same hours, so the pair neither agrees nor disagrees.'
+        : 'Student ' + (s[1] + 1) + ' studies more hours than student ' + (s[0] + 1) + ' and has the ' + (v === 'agree' ? 'higher' : 'lower') + ' mark, so the pair ' + (v === 'agree' ? 'agrees.' : 'disagrees.'));
+    } else say('Student ' + (i + 1) + ' is chosen. Choose a second student.');
+  }
+  cv.addEventListener('click', function(e){ var q = pt(cv, e), i = nearest(p, HOURS, MARKS, q.x, q.y); if (i >= 0) pick(i); });
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp'){ e.preventDefault(); focus = Math.min(14, focus + 1); draw(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ e.preventDefault(); focus = Math.max(0, focus - 1); draw(); }
+    else if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(focus); }
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  $('pairClear').addEventListener('click', function(){ chosen = []; draw(); say('No student is chosen. Tap two dots.'); });
+  P.watch(cv, draw);
+  draw(); say('Tap two dots to join them.');
+})();
+});
+</script>
+</body>
+</html>

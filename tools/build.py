@@ -3,7 +3,7 @@
 """Build helper. The site needs no build step to be served; this script keeps the
 generated parts in step with tools/leaves.json, and its output is committed.
 
-Writes: the tree illustration and the QR code into index.html; the thirteen leaf
+Writes: the tree illustration, the QR code, the start links, the routes and the leaf cards into index.html; the thirteen leaf
 pages; the head region (between <!-- sam:head --> and <!-- /sam:head -->) of every
 page; the sunflower mark in the top bar and footer of every page; sitemap.xml;
 robots.txt (once); 404.html; assets/mark.svg and assets/icon.svg (from tools/mark.py);
@@ -342,12 +342,48 @@ def start_links():
                         f'<a class="go" data-continue hidden href="{slug}/">Continue: <span data-title></span></a></p>')
     return ""
 
+def route_lessons(r):
+    """Every lesson a route walks, as (leaf, lesson) pairs: the lessons it stands on from earlier routes
+    ("stands_on"), then its own ("lessons"), each a map from leaf slug to lesson numbers. Stops the build
+    on a lesson that does not exist."""
+    out = []
+    for part in ("stands_on", "lessons"):
+        for slug, nums in r.get(part, {}).items():
+            by_num = {q["number"]: q for q in LEAVES.get(slug, {}).get("pages", [])}
+            for n in nums:
+                if n not in by_num:
+                    sys.exit(f"route {r['name']} names lesson {n} of {slug}, which does not exist")
+                out.append((LEAVES[slug], by_num[n]))
+    return out
+
+def route_fruit(r):
+    """The fruit a route ends in, or None while no fruit of that slug is built."""
+    for f in LEAVES[r["leaf"]].get("fruit", []):
+        if f.get("slug") == r["fruit"] and f.get("status") == "built":
+            return f
+    return None
+
+def routes_list():
+    """The tree page's routes, from the top-level "routes" list: a route is shown once its fruit is built."""
+    items = []
+    for r in DATA.get("routes", []):
+        f = route_fruit(r)
+        if not f:
+            continue
+        n = len({(L["slug"], q["number"]) for L, q in route_lessons(r)})
+        items.append(f'<li><a href="{r["leaf"]}/applications/{f["slug"]}/">{esc(r["name"])}</a>: {n} lessons to {esc(r["to"])}.</li>')
+    if not items:
+        return ""
+    return ('<div class="routes">\n<p class="small">Or follow a route: the shortest path of lessons to one application.</p>\n'
+            '<ul class="small">\n' + "\n".join(items) + "\n</ul>\n</div>")
+
 def inline_tree_and_qr():
     idx = ROOT / "index.html"
     text = idx.read_text(encoding="utf-8")
     text = set_region(text, "<!-- TREE -->", "<!-- /TREE -->", tree_svg())
     text = set_region(text, "<!-- sam:leaves -->", "<!-- /sam:leaves -->", leaf_cards())
     text = set_region(text, "<!-- sam:start -->", "<!-- /sam:start -->", start_links())
+    text = set_region(text, "<!-- sam:routes -->", "<!-- /sam:routes -->", routes_list())
     try:
         text = set_region(text, "<!-- QR -->", "<!-- /QR -->", qr_svg())
     except ImportError:
@@ -706,6 +742,8 @@ def main():
     for L in LEAVES.values():  # stop on a fruit that names a missing lesson, before any file is written
         for f in L.get("fruit", []):
             fruit_needs(L, f)
+    for r in DATA.get("routes", []):  # and on a route that names a missing lesson
+        route_lessons(r)
     inline_tree_and_qr()
     for slug in DATA["order"]:
         d = ROOT / slug

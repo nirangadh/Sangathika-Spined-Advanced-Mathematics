@@ -33,6 +33,116 @@
   "integration"
  ],
  "redirects": [],
+ "routes": [
+  {
+   "name": "Cipher",
+   "leaf": "linear-algebra",
+   "fruit": "hill-cipher",
+   "to": "the Hill cipher, a secret code made with matrices",
+   "lessons": {
+    "linear-algebra": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12
+    ],
+    "modular-arithmetic": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "name": "Ranking",
+   "leaf": "linear-algebra",
+   "fruit": "pagerank",
+   "to": "PageRank, which ranks web pages by the links between them",
+   "stands_on": {
+    "linear-algebra": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   "lessons": {
+    "linear-algebra": [
+     11,
+     14,
+     18,
+     19
+    ],
+    "graphs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "probability": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "name": "Best line",
+   "leaf": "linear-algebra",
+   "fruit": "linear-regression",
+   "to": "linear regression, which fits a model to data",
+   "stands_on": {
+    "linear-algebra": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14
+    ]
+   },
+   "lessons": {
+    "linear-algebra": [
+     15,
+     16
+    ],
+    "statistics": [
+     1,
+     2,
+     6,
+     7,
+     8
+    ]
+   }
+  }
+ ],
  "leaves": [
   {
    "slug": "linear-algebra",
@@ -3433,7 +3543,7 @@
    "slug": "statistics",
    "name": "Statistics and data",
    "group": "Chance and data",
-   "status": "hatched",
+   "status": "building",
    "target": 16,
    "brief": "A dataset is a cloud of points, and statistics are the few numbers that describe its shape.",
    "sentence": "A dataset is a cloud of points, and statistics are the few numbers that describe its shape.",
@@ -3456,7 +3566,7 @@
      "title": "The middle",
      "standard_term": "mean and median",
      "slug": "mean-and-median",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>mean and median</b> are two centres of a dataset: its balance point and its middle value.",
      "demos": [
       {
@@ -3477,14 +3587,27 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the mean, the centre every spread is measured from"
+     "forward": "the mean, the centre every spread is measured from",
+     "seo_title": "Mean and median: the middle of a dataset",
+     "description": "The mean and median are two centres of a dataset: its balance point and its middle value. Balance fifteen students' study hours on a ruler and see why.",
+     "idea": "The mean and median are two centres of a dataset: its balance point and its middle value.",
+     "prerequisites": [],
+     "teaches": [
+      "mean",
+      "median",
+      "dataset",
+      "dot plot",
+      "deviation"
+     ],
+     "card": "#balCv",
+     "published": "2026-12-25"
     },
     {
      "number": 2,
      "title": "How far from the middle",
      "standard_term": "standard deviation",
      "slug": "standard-deviation",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>standard deviation</b> measures spread: the square root of the mean squared distance from the mean.",
      "demos": [
       {
@@ -3505,7 +3628,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the spread of one variable, ready to set beside another"
+     "forward": "the spread of one variable, ready to set beside another",
+     "seo_title": "Standard deviation: how spread out a dataset is",
+     "description": "The standard deviation measures spread: the square root of the mean squared distance from the mean. Draw a square on each student's gap and see why.",
+     "idea": "The standard deviation measures spread: the square root of the mean squared distance from the mean.",
+     "prerequisites": [
+      1
+     ],
+     "teaches": [
+      "standard deviation",
+      "variance",
+      "spread",
+      "mean absolute deviation"
+     ],
+     "card": "#sqCv",
+     "published": "2026-12-25"
     },
     {
      "number": 3,
@@ -3596,7 +3733,7 @@
      "title": "The cloud",
      "standard_term": "scatter plots",
      "slug": "scatter-plots",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>scatter plot</b> draws each pair of values as one point, so a dataset of pairs becomes a cloud.",
      "demos": [
       {
@@ -3617,14 +3754,29 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the cloud and its centre at the two means"
+     "forward": "the cloud and its centre at the two means",
+     "seo_title": "Scatter plots: a dataset of pairs as a cloud",
+     "description": "A scatter plot draws each pair of values as one point, so a dataset of pairs becomes a cloud. Tap the students and predict where most sit.",
+     "idea": "A scatter plot draws each pair of values as one point, so a dataset of pairs becomes a cloud.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "scatter plot",
+      "mean point",
+      "positive association",
+      "negative association"
+     ],
+     "card": "#cloudCv",
+     "published": "2026-12-25"
     },
     {
      "number": 7,
      "title": "Leaning together",
      "standard_term": "covariance",
      "slug": "covariance",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>covariance</b> of two variables is the mean of the products of their deviations from their means.",
      "demos": [
       {
@@ -3645,14 +3797,28 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "how the cloud leans, as one number"
+     "forward": "how the cloud leans, as one number",
+     "seo_title": "Covariance: how two variables lean together",
+     "description": "The covariance of two variables is the mean of the products of their deviations. Draw each student's rectangle and predict the sign of the total.",
+     "idea": "The covariance of two variables is the mean of the products of their deviations from their means.",
+     "prerequisites": [
+      2,
+      6
+     ],
+     "teaches": [
+      "covariance",
+      "deviation rectangle"
+     ],
+     "card": "#rectCv",
+     "published": "2026-12-25"
     },
     {
      "number": 8,
      "title": "The best line",
      "standard_term": "regression line",
      "slug": "regression-line",
-     "status": "planned",
+     "status": "built",
+     "name": "The best line: the regression line",
      "brief": "The <b>regression line</b> makes the sum of the squared vertical gaps from the points as small as possible.",
      "demos": [
       {
@@ -3673,7 +3839,23 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the least-squares line, which Linear algebra lesson 16 reads as a projection"
+     "forward": "the least-squares line, which Linear algebra lesson 16 reads as a projection",
+     "seo_title": "Regression line: the line of best fit, visually",
+     "description": "The regression line makes the sum of the squared vertical gaps from the points as small as possible. Drag a line and predict its slope.",
+     "idea": "The regression line makes the sum of the squared vertical gaps from the points as small as possible.",
+     "prerequisites": [
+      1,
+      2,
+      7
+     ],
+     "teaches": [
+      "regression line",
+      "residual",
+      "sum of squared residuals",
+      "extrapolation"
+     ],
+     "card": "#fitCv",
+     "published": "2026-12-25"
     },
     {
      "number": 9,
@@ -3898,6 +4080,133 @@
       "Canopy"
      ],
      "forward": "the leaf's last question: is the pattern real"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "mean",
+     "page": 1,
+     "def": "The balance point of a dataset: the sum of its values divided by how many there are. Also called the average or the arithmetic mean, and written x̄ (x bar)."
+    },
+    {
+     "term": "median",
+     "page": 1,
+     "def": "The middle value of a dataset once its values are sorted: the value at position (n + 1)/2, or the mean of the two middle values when n is even."
+    },
+    {
+     "term": "dataset",
+     "page": 1,
+     "def": "A list of values of one kind, one for each member of a group, such as the weekly study hours of fifteen students."
+    },
+    {
+     "term": "dot plot",
+     "page": 1,
+     "def": "A number line with one dot for each value of a dataset, with dots stacked where values repeat."
+    },
+    {
+     "term": "deviation",
+     "page": 1,
+     "def": "A value minus the mean of its dataset: positive above the mean and negative below. The deviations of a dataset always add up to 0."
+    },
+    {
+     "term": "the fifteen",
+     "page": 1,
+     "def": "This leaf's dataset: the weekly study hours and module marks of fifteen invented students, numbered 1 to 15 in order of hours. The data are synthetic and free to reuse under CC0."
+    },
+    {
+     "term": "balance point",
+     "page": 1,
+     "def": "This leaf's house word for the mean: the point where a ruler holding the dataset as dots would balance, because the deviations on the two sides cancel."
+    },
+    {
+     "term": "the middle",
+     "page": 1,
+     "def": "This leaf's house word for a centre of a dataset, either the mean or the median, when it does not matter which."
+    },
+    {
+     "term": "standard deviation",
+     "page": 2,
+     "def": "A measure of spread: the square root of the mean of the squared deviations from the mean. Written σ or SD, in the data's own unit."
+    },
+    {
+     "term": "variance",
+     "page": 2,
+     "def": "The mean of the squared deviations from the mean: the square of the standard deviation, in squared units."
+    },
+    {
+     "term": "spread",
+     "page": 2,
+     "def": "How far the values of a dataset sit from its middle, measured in this leaf by the standard deviation."
+    },
+    {
+     "term": "mean absolute deviation",
+     "page": 2,
+     "def": "The mean of the plain distances from the mean, with the signs dropped and nothing squared: 2.6 hours for the fifteen, against a standard deviation of 3."
+    },
+    {
+     "term": "scatter plot",
+     "page": 6,
+     "def": "A plot that draws each pair of values as one point, the first value across and the second up, so that a dataset of pairs becomes a cloud. Also called a scatter graph."
+    },
+    {
+     "term": "the cloud",
+     "page": 6,
+     "def": "This leaf's house word for the points of a scatter plot, such as the fifteen drawn with hours across and marks up."
+    },
+    {
+     "term": "mean point",
+     "page": 6,
+     "def": "The centre of a scatter plot: the mean of the values across and the mean of the values up, as one point. For the fifteen it is (6, 60)."
+    },
+    {
+     "term": "positive association",
+     "page": 6,
+     "def": "Two variables have a positive association when larger values of one tend to go with larger values of the other: the cloud leans up from left to right."
+    },
+    {
+     "term": "negative association",
+     "page": 6,
+     "def": "Two variables have a negative association when larger values of one tend to go with smaller values of the other: the cloud leans down from left to right."
+    },
+    {
+     "term": "agreeing pair",
+     "page": 6,
+     "def": "Two members of a dataset of pairs in which the one with the larger first value also has the larger second value, so the line joining their points rises. In a disagreeing pair it falls."
+    },
+    {
+     "term": "covariance",
+     "page": 7,
+     "def": "The mean of the products of two variables' deviations from their means: positive when the cloud leans up, negative when it leans down. Its size depends on the units. For the fifteen's hours and marks it is 36 hours × marks."
+    },
+    {
+     "term": "deviation rectangle",
+     "page": 7,
+     "def": "The rectangle from the mean point of a scatter plot to one of its points. Its area, with a sign, is the product of the point's two deviations: positive top right and bottom left, negative top left and bottom right."
+    },
+    {
+     "term": "gap",
+     "page": 8,
+     "def": "This leaf's house word for the distance straight up or down from a point of a scatter plot to a line: the point's value minus the line's value at the same place. Statistics calls it a residual."
+    },
+    {
+     "term": "residual",
+     "page": 8,
+     "def": "A member's actual value minus the value a line predicts for it: positive above the line, negative below. For the fifteen and the line mark = 36 + 4 × hours, student 10's residual is 78 − 60 = 18."
+    },
+    {
+     "term": "regression line",
+     "page": 8,
+     "def": "The straight line that makes the sum of the squared vertical gaps from the points as small as possible. It passes through the mean point, and its slope is the covariance divided by the variance. Also called the least-squares line or the line of best fit."
+    },
+    {
+     "term": "sum of squared residuals",
+     "page": 8,
+     "def": "Each residual squared, then all added: the total that the regression line makes as small as possible. 1,680 for the fifteen and their regression line."
+    },
+    {
+     "term": "extrapolation",
+     "page": 8,
+     "def": "Using a line, or any rule fitted to data, beyond the range of the data it was fitted to. Its predictions there assume the trend goes on, and deserve far less trust."
     }
    ],
    "teacher": "Three parts. Part I, one list of numbers (lessons 1 to 5), finds the middle of a dataset with the mean and the median, its spread with the standard deviation, its quartiles and box plot, its shape in a histogram, and each value's standard score. Part II, two lists side by side (lessons 6 to 12), draws pairs as a scatter plot, measures how the cloud leans with the covariance, fits the regression line by least squares, reads the correlation and the coefficient of determination, watches one point pull the line, and gathers every variance and covariance into a symmetric matrix, where the leaf meets Linear algebra. Part III, from a few to many (lessons 13 to 16), takes random samples and asks how much their means wobble, how wide a confidence interval must be, and how often chance alone could explain a pattern. One dataset runs through the leaf: the fifteen, the weekly study hours and module marks of fifteen invented students, published as CC0 data in this leaf's data folder. Variances and covariances divide by the number of values, n, throughout; the n − 1 of sample statistics is named where it matters and never used in a computed value."

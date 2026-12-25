@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="statistics">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Standard deviation: how spread out a dataset is | Sangathika</title>
+<meta name="description" content="The standard deviation measures spread: the square root of the mean squared distance from the mean. Draw a square on each student&#x27;s gap and see why.">
+<link rel="canonical" href="https://www.sangathika.com/statistics/standard-deviation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Standard deviation: how spread out a dataset is">
+<meta property="og:description" content="The standard deviation measures spread: the square root of the mean squared distance from the mean. Draw a square on each student&#x27;s gap and see why.">
+<meta property="og:url" content="https://www.sangathika.com/statistics/standard-deviation/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/statistics-standard-deviation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the How far from the middle: standard deviation lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"How far from the middle: standard deviation","description":"The standard deviation measures spread: the square root of the mean squared distance from the mean. Draw a square on each student's gap and see why.","url":"https://www.sangathika.com/statistics/standard-deviation/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"standard deviation","url":"https://www.sangathika.com/statistics/#term-standard-deviation"},{"@type":"DefinedTerm","name":"variance","url":"https://www.sangathika.com/statistics/#term-variance"},{"@type":"DefinedTerm","name":"spread","url":"https://www.sangathika.com/statistics/#term-spread"},{"@type":"DefinedTerm","name":"mean absolute deviation","url":"https://www.sangathika.com/statistics/#term-mean-absolute-deviation"}],"isPartOf":{"@type":"Course","name":"Statistics and data","url":"https://www.sangathika.com/statistics/"},"position":2,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.sangathika.com/assets/cards/statistics-standard-deviation.png","competencyRequired":[{"@type":"DefinedTerm","name":"mean and median"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Statistics and data","item":"https://www.sangathika.com/statistics/"},{"@type":"ListItem","position":3,"name":"How far from the middle: standard deviation","item":"https://www.sangathika.com/statistics/standard-deviation/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 2.1 to 2.3: squares on a number line, two dot plots, and a chart against n */
+.hero-fig canvas#sqCv{max-width:34rem;aspect-ratio:16/9}
+#sprCv{aspect-ratio:3/2}
+#nCv{aspect-ratio:2/1}
+@media (max-width:600px){#sprCv{aspect-ratio:1/1}#nCv{aspect-ratio:4/3}}
+.calc{display:flex;flex-wrap:wrap;gap:.6rem;margin:.2rem 0}
+.calc .key{flex:1 1 9rem;border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:.5rem .7rem}
+.calc .key b{display:block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.calc .key span{font-family:var(--f-serif, "STIX Two Text", Georgia, serif);font-size:1.25rem}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Statistics</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Statistics and data · lesson 2</p>
+    <h1>How far from the middle: standard deviation</h1>
+    <p class="idea">The <strong>standard deviation</strong> measures spread: the square root of the mean squared distance from the mean.</p>
+    <p class="lede">How far from the middle do the values of a list usually sit? The plate shows the fifteen students' weekly study hours again, with their mean, 6, as a slate line. Tap a student's dot, and the plate draws a square on the distance from that student to the mean. Draw a few, then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The fifteen squares have some total area. Fifteen equal squares with the same total area would each have one side. How long is that side, in hours?</p><div class="opts"><button class="opt" type="button">0, because the distances above and below the mean cancel</button><button class="opt" type="button">2.6, the mean distance from 6</button><button class="opt" type="button" data-correct>3</button><button class="opt" type="button">9</button></div><p class="fb" hidden aria-live="polite">3 hours. The fifteen squares have a total area of 135, so each equal square has area 135 ÷ 15 = 9, and a square of area 9 has side 3. Nothing cancels: a square has no sign, so every student adds area. 2.6 is the mean of the plain distances, a different and honest measure that this lesson names in Layer 1. 9 is the area of the square, not its side. The plate now draws the equal square in green, and Show the typical square is open.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../mean-and-median/">lesson 1, the middle: mean and median</a>, where the mean is the balance point and each value's deviation is its distance from the mean, with a sign. Layer 1 also uses a length from squares, as in <a href="../../linear-algebra/vectors/">Linear Algebra lesson 1, vectors</a>. The fifteen are invented students; their data are synthetic and free to reuse under CC0: <a href="../data/fifteen.csv">the fifteen as a data file</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. <a href="../#term-the-fifteen">The fifteen</a> are the leaf's fifteen invented students, <a href="../#term-the-middle">the middle</a> is a centre of a list, and <a href="../#term-balance-point">the balance point</a> is the mean.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-2-1">
+    <p class="plate-title"><b>Plate 2.1</b> · Squares of the gaps</p>
+    <canvas id="sqCv" class="plane" tabindex="0" aria-label="A number line from 0 to 12 hours with the fifteen's hours as crimson dots under it. A slate dashed line stands at the mean, 6. Each chosen student has a crimson square standing on the number line, between the student's hours and the mean, with the distance to the mean as its side. After the prediction, a green square of side 3 stands at the mean."></canvas>
+    <div class="row" role="group" aria-label="Squares on the plate">
+      <button class="btn" type="button" id="sqAll">Draw every square</button>
+      <button class="btn" type="button" id="sqNone">Clear</button>
+      <button class="btn" type="button" id="sqTyp">Show the typical square</button>
+    </div>
+    <dl class="ro">
+      <dt>Student</dt><dd id="roStu"></dd>
+      <dt>Squares drawn</dt><dd id="roCount"></dd>
+      <dt>Deviations add to</dt><dd id="roDev"></dd>
+      <dt>Squares add to</dt><dd id="roSq"></dd>
+      <dt>Typical square</dt><dd id="roTyp"></dd>
+    </dl>
+    <p class="status" id="sqStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 2.1: each crimson dot is one student, at their weekly study hours; students with the same hours stack. Tap a dot, or choose it with the arrow keys and press Enter, to draw or remove its square. A square's side is the student's distance from the mean, so its area is that distance squared. The readouts add the deviations, with their signs, and the squares. After the prediction, a green square shows the typical square. The fifteen are invented students; their data are synthetic and free to reuse (CC0).</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../mean-and-median/" title="Lesson 1: The middle" aria-label="Lesson 1: The middle">01</a></li><li class="built current"><a href="../standard-deviation/" title="Lesson 2: How far from the middle" aria-label="Lesson 2: How far from the middle" aria-current="page">02</a></li><li><span title="Lesson 3: Five numbers and a box" aria-label="Lesson 3: Five numbers and a box">03</span></li><li><span title="Lesson 4: The shape of a list" aria-label="Lesson 4: The shape of a list">04</span></li><li><span title="Lesson 5: How unusual" aria-label="Lesson 5: How unusual">05</span></li><li class="built"><a href="../scatter-plots/" title="Lesson 6: The cloud" aria-label="Lesson 6: The cloud">06</a></li><li class="built"><a href="../covariance/" title="Lesson 7: Leaning together" aria-label="Lesson 7: Leaning together">07</a></li><li class="built"><a href="../regression-line/" title="Lesson 8: The best line" aria-label="Lesson 8: The best line">08</a></li><li><span title="Lesson 9: Together, in standard units" aria-label="Lesson 9: Together, in standard units">09</span></li><li><span title="Lesson 10: What the line explains" aria-label="Lesson 10: What the line explains">10</span></li><li><span title="Lesson 11: One point that pulls" aria-label="Lesson 11: One point that pulls">11</span></li><li><span title="Lesson 12: Every spread at once" aria-label="Lesson 12: Every spread at once">12</span></li><li><span title="Lesson 13: A few for the many" aria-label="Lesson 13: A few for the many">13</span></li><li><span title="Lesson 14: How averages wobble" aria-label="Lesson 14: How averages wobble">14</span></li><li><span title="Lesson 15: A range for the truth" aria-label="Lesson 15: A range for the truth">15</span></li><li><span title="Lesson 16: Could it be chance?" aria-label="Lesson 16: Could it be chance?">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 1 and Linear Algebra lesson 1</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>The lists 6, 6, 6 and 1, 6, 11 both have mean 6. What do the deviations from the mean add up to in each list?</p><div class="opts"><button class="opt" type="button">0 for the first list and 10 for the second</button><button class="opt" type="button" data-correct>0 for both lists</button><button class="opt" type="button">0 for the first list and 12 for the second</button></div><p class="fb" hidden aria-live="polite">The deviations of 1, 6, 11 are −5, 0 and 5, which add up to 0, as in <a href="../mean-and-median/#l2">Layer 2 of lesson 1, the mean and median</a>: the deviations of every list add up to 0. So their total cannot tell the two lists apart. That was the question lesson 1 ended on, and this lesson answers it.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The arrow (−4, 3) has components −4 and 3. What is its length?</p><div class="opts"><button class="opt" type="button">−1, the sum of the components</button><button class="opt" type="button" data-correct>5</button><button class="opt" type="button">7</button></div><p class="fb" hidden aria-live="polite">Square the components, add, and take the square root: √(16 + 9) = √25 = 5, as in <a href="../../linear-algebra/vectors/#l2">Layer 2 of Linear Algebra lesson 1, vectors</a>. Squaring removes the sign, so the −4 cannot cancel the 3. Adding the components gives −1, which is no length at all; 7 adds their sizes without squaring. This lesson measures spread the same way.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Squares that cannot cancel</a></li>
+    <li><a href="#l2"><span>2</span>Variance and standard deviation</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: same mean, different spread</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: by hand, n or n − 1</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: one arrow, fifteen components</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Why spread needs squares: deviations cancel, squares do not</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 1 found the middle of the hours: the mean, 6. This lesson measures <a href="../#term-spread">spread</a>, how far the values sit from that middle. The usual measure is the <a href="../#term-standard-deviation">standard deviation</a>, often written SD or σ (the Greek letter sigma). Its square is called the <a href="../#term-variance">variance</a>.</p>
+    <p><strong>The deviations cancel.</strong> Each student has a <a href="../#term-deviation">deviation</a>, their hours minus the mean. Student 1, with 2 hours, has deviation −4; student 15, with 11 hours, has 5. A first idea is to average the deviations. That always gives 0, because the deviations of every list add up to 0. The lists 6, 6, 6 and 1, 6, 11 both give 0, though the second is spread out and the first is not.</p>
+    <p><strong>The squares do not.</strong> Square each deviation first. A square is never negative, so nothing cancels. For 1, 6, 11 the squares are 25, 0 and 25, with mean 50 ÷ 3 ≈ 16.67. That mean square is the variance. It is an area, so take its square root to get back to a distance: √16.67 ≈ 4.08. That is the standard deviation of 1, 6, 11. For 6, 6, 6 every square is 0, and so is the standard deviation.</p>
+    <p>For the fifteen, Plate 2.1 draws the squares. Their areas add up to 135, the mean square is 135 ÷ 15 = 9, and the standard deviation is √9 = 3 hours. A typical student sits about 3 hours from the mean.</p>
+    <p>You have met this recipe before. Linear Algebra lesson 1 finds the length of an arrow by squaring its components, adding, and taking the square root. The standard deviation does the same to the deviations, with one more step: it divides by how many there are before the root.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: two students study 4 and 8 hours. What is their standard deviation?</summary>
+    <p>2. The mean is 6, the deviations are −2 and 2, and the squares are 4 and 4. Their mean is 4, and √4 = 2. With only two values, each sits exactly one standard deviation from the mean.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A seesaw, and squares</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Lesson 1</p>
+        <h3>The seesaw</h3>
+        <p>Children sit along a seesaw. The pushes on the left and on the right cancel at the balance point. Add the signed distances from that point and you get 0, however far apart the children sit.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">This lesson</p>
+        <h3>The squares</h3>
+        <p>Draw a square on each child's distance from the balance point. A square has no side of the seesaw to cancel against: every square adds area, and children far from the middle give large squares.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The seesaw finds the middle; the squares measure the spread around it. The comparison breaks in one place. On the seesaw, a child twice as far from the middle pushes twice as hard. A square on a distance twice as long has four times the area. So the squares give far values more weight than the seesaw does.</p>
+      <p><strong>Not the mean distance.</strong> You could also drop the signs without squaring and average the plain distances. For the hours that gives 39 ÷ 15 = 2.6. This is a real measure, the <a href="../#term-mean-absolute-deviation">mean absolute deviation</a>, but it is not the standard deviation, and it is usually a little smaller. The standard deviation is the one most of statistics uses, because squares work well in algebra: lesson 1 found that the mean is the guess with the smallest total of squared misses, and <a href="../regression-line/">lesson 8, the best line</a>, finds a best line the same way.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A class's deviations from the mean hours add up to 0. What does that tell you about how spread out the hours are?</p><div class="opts"><button class="opt" type="button" data-correct>Nothing: the deviations of every list add up to 0</button><button class="opt" type="button">The spread is 0: every student studies the mean</button><button class="opt" type="button">The spread is small, because large deviations would not cancel</button></div><p class="fb" hidden aria-live="polite">The deviations always add up to 0, for a tight list and for a wide one, because the mean is where they cancel. Their total says nothing about spread. Squaring them first is what lets large distances count.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Four students study 3, 5, 7 and 9 hours. Their mean is 6. What is their standard deviation?</p><div class="opts"><button class="opt" type="button">5</button><button class="opt" type="button" data-correct>√5, about 2.24</button><button class="opt" type="button">2</button></div><p class="fb" hidden aria-live="polite">The deviations are −3, −1, 1 and 3, and their squares 9, 1, 1 and 9. The mean square is 20 ÷ 4 = 5, the variance, and its square root is √5 ≈ 2.24 hours. 5 is the variance, which still needs its root. 2 is the mean of the plain distances, 8 ÷ 4, the mean absolute deviation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The variance, the standard deviation, and their units</h2>
+  </div>
+  <div class="prose">
+    <p>For a dataset <span class="m">x</span><sub>1</sub>, …, <span class="m">x</span><sub><span class="m">n</span></sub> with mean <span class="m">x̄</span>, the variance is the mean of the squared deviations, and the standard deviation is its square root:</p>
+  </div>
+  <div class="eq big" aria-label="sigma squared equals the sum of x i minus x bar, squared, divided by n. Sigma is the square root of sigma squared.">
+    <span style="white-space:nowrap">σ<sup>2</sup> = ((<span class="m">x</span><sub>1</sub> − <span class="m">x̄</span>)<sup>2</sup> + … + (<span class="m">x</span><sub><span class="m">n</span></sub> − <span class="m">x̄</span>)<sup>2</sup>)</span> <span style="white-space:nowrap">÷ <span class="m">n</span>,</span> <span style="white-space:nowrap">σ = √σ<sup>2</sup>.</span>
+  </div>
+  <div class="prose">
+    <p>For the hours: σ<sup>2</sup> = 135 ÷ 15 = 9, and σ = 3. For the marks the squared deviations from 60 add up to 3,840, so σ<sup>2</sup> = 3,840 ÷ 15 = 256 and σ = 16 marks.</p>
+    <p><strong>A shortcut.</strong> The variance is also the mean of the squares minus the square of the mean. The hours' squares add up to 675, so σ<sup>2</sup> = 675 ÷ 15 − 6<sup>2</sup> = 45 − 36 = 9, the same answer with no deviations to work out. It is handy by hand; Layer 4 and the Canopy challenge come back to it.</p>
+    <p><strong>Units.</strong> A deviation of the hours is in hours, so its square is in square hours. The variance of the hours is 9 square hours, a unit that means little on its own. The square root brings the measure back to the data's own unit: the standard deviation is 3 hours, and the marks' is 16 marks. That is why the standard deviation, not the variance, is the number to report.</p>
+    <p><strong>Never negative.</strong> Squares are 0 or more, so the variance and the standard deviation are 0 or more. They are 0 only when every value equals the mean.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: which has the larger standard deviation, the fifteen's hours or the fifteen's marks?</summary>
+    <p>The marks: 16 marks against 3 hours. But the two are in different units, so the bigger number does not mean the marks are more spread out in any deeper sense. A standard deviation compares lists measured in the same unit; lesson 5 of this leaf, how unusual, puts different units on one scale.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. The leaf's library, <a href="../sam.js">sam.js</a>, gains two functions. <code>deviations</code> subtracts the mean from every value. <code>sd</code> squares the deviations, takes their mean (the variance) and returns its square root. Like every function in the leaf, it divides by <span class="m">n</span>. Plates 2.1 to 2.3 call them.</p>
+<pre><code>var hours = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+deviations(hours)      // [-4, -3, -3, -2.5, -2.5, -2, -1, -1, -0.5, 0, 2, 3.5, 4, 5, 5]
+sd(hours)              // the root of 135 / 15 = 9, which is 3
+sd([6, 6, 6])          // 0
+sd([1, 6, 11])         // the root of 50 / 3, about 4.08
+deviations([1, 6, 11]) // [-5, 0, 5], adding up to 0</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The variance of the hours is 9. In what unit is it, and in what unit is the standard deviation?</p><div class="opts"><button class="opt" type="button">Both in hours</button><button class="opt" type="button" data-correct>The variance in square hours, the standard deviation, 3, in hours</button><button class="opt" type="button">Neither has a unit, because they are made from squares</button></div><p class="fb" hidden aria-live="polite">The variance is a mean of squared hours, so it is in square hours. The square root takes the unit back to hours: σ = 3 hours. That is why the standard deviation can be read beside the data, and the variance cannot.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>In a list that leans to the right, most deviations are negative: most values sit below the mean. What can you say about its standard deviation?</p><div class="opts"><button class="opt" type="button">It is negative, because most deviations are</button><button class="opt" type="button" data-correct>It is 0 or more, because the squares are never negative</button><button class="opt" type="button">It could have either sign</button></div><p class="fb" hidden aria-live="polite">Every deviation is squared before anything is added, and a square is never negative. So the variance and its square root are 0 or more for every list. The hours themselves have nine negative deviations and still have σ = 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: two classes with the same mean and different spread, and what adding or multiplying does to the standard deviation; the standard deviation by hand, and why calculators have two buttons for it; and the deviations as one arrow with fifteen components. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Same mean, different spread: adding and multiplying</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Compare two classes with the same mean, then shift and stretch them.</span><span class="mins">about 7 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Plate 2.2 draws two classes of fifteen. The top row is the fifteen's hours. The bottom row is another class, invented for this plate, whose hours also have mean 6. The green bar under each row runs from one standard deviation below the mean to one above it.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: every student in both classes studies 2 hours more. What happens to the means and to the standard deviations?</summary>
+    <p>Each mean grows by 2, to 8. Each standard deviation stays the same, 3 and 1, because every value and the mean move together, so no deviation changes. Press Add 2 hours and watch both rows slide without changing shape.</p>
+  </details>
+  <div class="plate" id="plate-2-2">
+    <p class="plate-title"><b>Plate 2.2</b> · Same mean, different spread</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="sprCv" class="plane drag" tabindex="0" aria-label="Two dot plots on number lines from 0 to 24 hours. The top row is the fifteen's hours in crimson; the bottom row is a second class in grey-blue. Under each row a slate triangle marks the mean and can be dragged, and a green bar runs from one standard deviation below the mean to one above."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Change every student's hours in both classes at once. Drag a slate triangle to add the same number of hours to everyone in its class.</p>
+        <p class="small">Keyboard: Tab to the plate and use the arrow keys to move the top class by half an hour, or Shift and the arrow keys for the bottom class.</p>
+        <div class="row" role="group" aria-label="Add to every value">
+          <button class="tog" type="button" data-add="0" aria-pressed="true">Add 0</button>
+          <button class="tog" type="button" data-add="2" aria-pressed="false">Add 2 hours</button>
+        </div>
+        <div class="row" role="group" aria-label="Multiply every value">
+          <button class="tog" type="button" data-mul="1" aria-pressed="true">Times 1</button>
+          <button class="tog" type="button" data-mul="2" aria-pressed="false">Times 2</button>
+          <button class="tog" type="button" data-mul="0.5" aria-pressed="false">Times 0.5</button>
+        </div>
+        <dl class="ro">
+          <dt>Top: mean, SD</dt><dd id="sprTop"></dd>
+          <dt>Top: within 1 SD</dt><dd id="sprTopIn"></dd>
+          <dt>Bottom: mean, SD</dt><dd id="sprBot"></dd>
+          <dt>Bottom: within 1 SD</dt><dd id="sprBotIn"></dd>
+        </dl>
+        <p class="status" id="sprStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>Same mean, different spread.</strong> The two classes balance at the same point, 6 hours, but the bottom class sits close to it: its standard deviation is 1 hour, against the fifteen's 3. A mean alone cannot tell the classes apart. The mean and the standard deviation together describe a list far better than either alone.</p>
+    <p><strong>A rule of thumb.</strong> In many datasets about two thirds of the values lie within one standard deviation of the mean, and nearly all lie within two. For the fifteen's hours, 10 of the 15 lie from 3 to 9 hours, and all 15 lie from 0 to 12. For the marks, from 44 to 76 (counting 76), 9 of the 15 lie within one standard deviation, and all 15 within two. A rule of thumb is a guide, not a law: a list can break it.</p>
+    <p><strong>Adding.</strong> Add the same number to every value, and the mean moves by that number while every deviation stays the same. The standard deviation does not change. Two hours more for everyone moves the mean from 6 to 8 and leaves σ at 3.</p>
+    <p><strong>Multiplying.</strong> Multiply every value by the same positive number, and every deviation is multiplied by it too. The standard deviation is multiplied by that number, and the variance by its square. Doubling the hours gives mean 12, σ = 6 and variance 36, four times 9. Hours turned into minutes, times 60, have σ = 180 minutes.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>An examiner adds 10 marks to every one of the fifteen's marks. What is the new standard deviation of the marks?</p><div class="opts"><button class="opt" type="button">26</button><button class="opt" type="button" data-correct>16, as before</button><button class="opt" type="button">16 × 10 = 160</button></div><p class="fb" hidden aria-live="polite">Every mark and the mean grow by 10, from 60 to 70, so every deviation stays the same and so does σ = 16. Adding moves the middle and leaves the spread alone. Only multiplying stretches the spread.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">By hand, and the two buttons: divide by n or by n − 1</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Work the standard deviation from a table, then see why calculators give two answers.</span><span class="mins">about 7 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>The table method.</strong> List each value once with how many students have it. Beside it write the deviation from the mean, its square, and the square times the count. The last column adds up to the sum of squared deviations.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="counts">
+      <caption class="small">The fifteen's hours: deviations from the mean 6, and their squares.</caption>
+      <thead><tr><th scope="col">Hours</th><th scope="col">Students</th><th scope="col">Deviation</th><th scope="col">Square</th><th scope="col">Students × square</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td>1</td><td>−4</td><td>16</td><td>16</td></tr>
+        <tr><td>3</td><td>2</td><td>−3</td><td>9</td><td>18</td></tr>
+        <tr><td>3.5</td><td>2</td><td>−2.5</td><td>6.25</td><td>12.5</td></tr>
+        <tr><td>4</td><td>1</td><td>−2</td><td>4</td><td>4</td></tr>
+        <tr><td>5</td><td>2</td><td>−1</td><td>1</td><td>2</td></tr>
+        <tr><td>5.5</td><td>1</td><td>−0.5</td><td>0.25</td><td>0.25</td></tr>
+        <tr><td>6</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>8</td><td>1</td><td>2</td><td>4</td><td>4</td></tr>
+        <tr><td>9.5</td><td>1</td><td>3.5</td><td>12.25</td><td>12.25</td></tr>
+        <tr><td>10</td><td>1</td><td>4</td><td>16</td><td>16</td></tr>
+        <tr><td>11</td><td>2</td><td>5</td><td>25</td><td>50</td></tr>
+        <tr><th scope="row">Total</th><td>15</td><td></td><td></td><td>135</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Divide by the count, 135 ÷ 15 = 9, and take the root: σ = 3. A check on the arithmetic: the deviations times the counts add up to 0.</p>
+    <p><strong>Two buttons.</strong> Many calculators have two standard deviation buttons, often marked σ and s. Spreadsheets have two functions, STDEV.P and STDEV.S, and Python's statistics module has <code>pstdev</code> and <code>stdev</code>. The first of each pair divides by <span class="m">n</span>, as this leaf does. The second divides by <span class="m">n</span> − 1, which gives a slightly larger answer.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: for the fifteen's hours, how much larger is the answer that divides by n − 1?</summary>
+    <p>About 3.5% larger. Dividing 135 by 14 instead of 15 gives 9.64 instead of 9, and the root gives about 3.105 instead of 3. The two answers differ by the factor √(15/14) ≈ 1.035. Plate 2.3 draws that factor for every <span class="m">n</span>.</p>
+  </details>
+  <div class="plate" id="plate-2-3">
+    <p class="plate-title"><b>Plate 2.3</b> · Divide by n or n − 1</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="nCv" class="plane drag" tabindex="0" aria-label="A chart of the factor by which dividing by n minus 1 enlarges the standard deviation, against n from 2 to 40. The slate curve starts at about 1.41 for n equal to 2 and falls towards 1. A grey-blue handle on the curve marks the chosen n."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Choose a list, or drag the grey-blue handle along the curve to choose any number of values <span class="m">n</span>. The keys show what the two buttons give for the chosen list.</p>
+        <div class="row" role="group" aria-label="The list">
+          <button class="tog" type="button" data-list="h" aria-pressed="true">The hours</button>
+          <button class="tog" type="button" data-list="m" aria-pressed="false">The marks</button>
+          <button class="tog" type="button" data-list="s" aria-pressed="false">1, 6, 11</button>
+        </div>
+        <div class="calc" aria-live="polite">
+          <div class="key"><b>Divide by n</b><span id="calcN"></span></div>
+          <div class="key"><b>Divide by n − 1</b><span id="calcN1"></span></div>
+        </div>
+        <dl class="ro">
+          <dt>Values, n</dt><dd id="nN"></dd>
+          <dt>Factor</dt><dd id="nF"></dd>
+        </dl>
+        <p class="status" id="nStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>Which to use.</strong> Divide by <span class="m">n</span> when the list is the whole group you want to describe. The fifteen are a whole class, so this leaf divides by <span class="m">n</span> everywhere. Divide by <span class="m">n</span> − 1 when the list is a sample taken from a much larger group and you want to estimate that group's spread. Lesson 14 of this leaf, how averages wobble, meets <span class="m">n</span> − 1 again and says why. For long lists the two buttons nearly agree: at <span class="m">n</span> = 100 the factor is about 1.005.</p>
+    <p>If one of the fifteen is picked at random, their hours are a random variable, and its variance is exactly the 9 found here. Probability lesson 11, how far from the middle: variance and standard deviation, still to be written, does the same arithmetic with chances in place of counts.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>List A is 0, 5, 5, 10, with range 10. List B is 1, 1, 9, 9, with range 8. Both have mean 5. Which has the larger standard deviation?</p><div class="opts"><button class="opt" type="button">A, because its range is larger</button><button class="opt" type="button" data-correct>B</button><button class="opt" type="button">They are equal, because the means are equal</button></div><p class="fb" hidden aria-live="polite">A's squares are 25, 0, 0 and 25, with mean 12.5, so σ ≈ 3.54. B's squares are all 16, so σ = 4. B is more spread out, though its range is smaller: every value of B sits 4 from the mean, while two values of A sit on it. The range listens only to the two ends; the standard deviation listens to every value.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">The deviations as one arrow with fifteen components</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Read the standard deviation as the length of an arrow, divided by the square root of n.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Linear Algebra lesson 1 writes an arrow as a list of components and finds its length by Pythagoras: square, add, take the root. Nothing stops a list from having more than two components. Write the deviations of a dataset as one arrow, with one component for each value.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the deviations of 1, 6, 11 make the arrow (−5, 0, 5), with three components. How long is it, and how does its length give the standard deviation?</summary>
+    <p>Its length is √(25 + 0 + 25) = √50 ≈ 7.07. Divide by √3, the root of the number of values: 7.07 ÷ 1.732 ≈ 4.08, the standard deviation Layer 1 found.</p>
+  </details>
+  <div class="prose">
+    <p>The fifteen's hours give an arrow with fifteen components, −4, −3, −3, and so on up to 5 and 5. You cannot draw it, but you can measure it. The squares of its components add up to 135, so its length is √135 ≈ 11.62. Divide by √15 ≈ 3.873 and you get 3, the standard deviation. In general,</p>
+  </div>
+  <div class="eq" aria-label="sigma equals the length of the deviation arrow divided by the square root of n.">
+    <span style="white-space:nowrap">σ = (length of the deviation arrow) ÷ √<span class="m">n</span>.</span>
+  </div>
+  <div class="prose">
+    <p>The division by √<span class="m">n</span> is what lets lists of different lengths be compared: a longer list has a longer arrow even when its values are no more spread out.</p>
+    <p>The arrow will return. The marks have a deviation arrow too, with fifteen components of their own. <a href="../covariance/#l5">Lesson 7 of this leaf, leaning together: covariance</a>, sets the two arrows side by side and takes their dot product, the operation of Linear Algebra lesson 6, to measure whether hours and marks rise together.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The standard deviation measures spread: square each deviation from the mean, take the mean of the squares (the variance), then the square root. It is in the data's own unit, never negative, unchanged when the same number is added to every value, and multiplied by any positive number that multiplies every value.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-2-1" data-level="seed" data-mode="number" data-answer="20">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Marks out of 125</h3></div>
+  <p class="needs">Needs: this lesson (the standard deviation, and what multiplying does to it).</p>
+  <p>The fifteen's module is reweighted, and every mark, now out of 100, is turned into a mark out of 125. What is the standard deviation of the new marks?</p>
+  <form class="commit"><label><span>The new standard deviation</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>What one operation turns a mark out of 100 into a mark out of 125?</p></details><details class="hint"><summary>Hint 2</summary><p>Every mark is multiplied by 125 ÷ 100 = 1.25, and so is the mean.</p></details><details class="hint"><summary>Hint 3</summary><p>Every deviation is multiplied by 1.25 too. The marks' standard deviation was 16.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Each mark is multiplied by 1.25, so the mean becomes 60 × 1.25 = 75 and each deviation is multiplied by 1.25. The standard deviation becomes 16 × 1.25 = <strong>20</strong>. The variance becomes 256 × 1.25<sup>2</sup> = 400, whose root is again 20.</p><p>The step that takes thought is to see a change of scale as multiplying. Once it is, no new mark needs to be worked out: the spread stretches by the same factor as the marks.</p></details>
+</article>
+<article class="challenge" id="challenge-2-2" data-level="branch" data-mode="number" data-answer="2.905" data-tolerance="0.005">
+  <div class="chead"><span class="chip branch">Branch</span><h3>A student at the mean</h3></div>
+  <p class="needs">Needs: this lesson (the variance as a mean of squares) and lesson 1 (the mean as a balance point), and a reframe the lesson does not state.</p>
+  <p>A sixteenth student joins the fifteen and studies exactly 6 hours a week. What is the standard deviation of the sixteen students' hours? Give it to three decimal places.</p>
+  <form class="commit"><label><span>The standard deviation of the sixteen</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>First find the mean of the sixteen. Does the newcomer move it?</p></details><details class="hint"><summary>Hint 2</summary><p>The mean stays 6, so the fifteen's deviations do not change. What does the newcomer add to the sum of squared deviations?</p></details><details class="hint"><summary>Hint 3</summary><p>The sum stays 135, but now it is shared by 16 values.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The sixteen's hours add up to 90 + 6 = 96, and 96 ÷ 16 = 6, so the mean does not move. The fifteen's deviations stay as they were, and the newcomer's is 0, so the sum of squared deviations stays 135. The variance is 135 ÷ 16 = 8.4375, and the standard deviation is √8.4375 ≈ <strong>2.905</strong> hours, less than 3.</p><p>The reframe is that a value at the mean adds a count but no area. It is one more student who sits at no distance from the middle, so the typical distance falls. Adding a value can lower the spread, as long as it lands close enough to the mean.</p></details>
+</article>
+<article class="challenge" id="challenge-2-3" data-level="canopy" data-mode="number" data-answer="90" data-tolerance="0.5">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Perpendicular in fifteen dimensions</h3></div>
+  <p class="needs">Needs: this lesson (Layer 5, the deviation arrow), <a href="../../linear-algebra/vectors/">Linear Algebra lesson 1, vectors</a>, and <a href="../../linear-algebra/dot-product/">Linear Algebra lesson 6, dot product</a>.</p>
+  <p>Write the fifteen's hours as an arrow <b>h</b> with fifteen components, and split it into two arrows: <b>m</b>, whose fifteen components are all 6, the mean, and <b>d</b>, the deviation arrow, so that <b>h</b> = <b>m</b> + <b>d</b>. What is the angle between <b>m</b> and <b>d</b>, in degrees? The solution then reads Layer 2's shortcut as Pythagoras.</p>
+  <form class="commit"><label><span>The angle, in degrees</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Linear Algebra lesson 6 finds angles from the dot product: multiply matching components and add.</p></details><details class="hint"><summary>Hint 2</summary><p>Every component of <b>m</b> is 6, so <b>m</b> · <b>d</b> is 6 times the sum of the components of <b>d</b>.</p></details><details class="hint"><summary>Hint 3</summary><p>Lesson 1 showed what the deviations of every list add up to.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><b>m</b> · <b>d</b> = 6 × (−4) + 6 × (−3) + … + 6 × 5 = 6 × (the sum of the deviations) = 6 × 0 = 0. A dot product of 0 means the arrows are perpendicular, so the angle is <strong>90</strong> degrees. This holds for every dataset, because the deviations always add up to 0.</p><p>Since <b>m</b> and <b>d</b> are perpendicular and <b>h</b> = <b>m</b> + <b>d</b>, Pythagoras holds in fifteen dimensions: |<b>h</b>|<sup>2</sup> = |<b>m</b>|<sup>2</sup> + |<b>d</b>|<sup>2</sup>. Here |<b>h</b>|<sup>2</sup> is the sum of the squared hours, 675; |<b>m</b>|<sup>2</sup> = 15 × 6<sup>2</sup> = 540; and |<b>d</b>|<sup>2</sup> = 135. Indeed 675 = 540 + 135. Divide by 15: 45 = 36 + 9, the mean of the squares equals the square of the mean plus the variance. That is Layer 2's shortcut, which is therefore a right-angled triangle. <a href="../covariance/#l5">Lesson 7 of this leaf, covariance</a>, takes the dot product of the hours' deviation arrow with the marks'.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 3, five numbers and a box</b></p>
+  <p>This lesson measured spread around the mean: the standard deviation, the square root of the mean squared deviation. Lesson 3 of this leaf, five numbers and a box: box plots, describes spread a second way, by order instead of by distance, with quartiles that cut the sorted list into four equal parts. It is still to be written.</p>
+  <p class="exit">Between which two numbers of hours does the middle half of the fifteen lie?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the second lesson of the Statistics and data leaf and the second of its lessons on the Best line route, which ends at linear regression. It measures the spread of one list with the standard deviation, dividing by n as the whole leaf does, because the fifteen are described as a whole class, not as a sample. It stays with the hours on the core path (σ = 3) and gives the marks once (σ = 16), so that later lessons can use both. Its warm-up draws on lesson 1 (the deviations add up to 0) and on Linear Algebra lesson 1 (a length from squares).</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 2.1 lets the learner draw a square on each student's distance from the mean, with running totals of the signed deviations and of the squares, before the words variance and standard deviation appear. The typical square opens only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks for the side of the equal square (3). Layer 1 asks the standard deviation of 4 and 8; Layer 2 asks whether the hours or the marks have the larger standard deviation; Layer 3 asks what adding 2 hours does (Plate 2.2); Layer 4 asks how much larger the n − 1 answer is (Plate 2.3); Layer 5 asks the length of the arrow (−5, 0, 5).</li>
+      <li><strong>Misconception first.</strong> "The average deviation is the spread" is cleared in Layer 1, before the formulas, with lesson 1's lists 6, 6, 6 and 1, 6, 11, and by a pair: lesson 1's seesaw, whose signed distances cancel, against squares, which cannot. The pair breaks where the squares weigh far values more: a child twice as far pushes twice as hard, but its square has four times the area. The mean absolute deviation, 2.6 for the hours, is named as a real and different measure.</li>
+      <li><strong>Principle.</strong> Deviations, why they cancel, squares, the mean square named variance and its root the standard deviation; the alternative names SD, σ and variance; the link to Pythagoras from Linear Algebra lesson 1.</li>
+      <li><strong>Statement.</strong> σ² = Σ(x − x̄)² ÷ n and σ = √σ²; hours 135 ÷ 15 = 9, σ = 3; marks 3,840 ÷ 15 = 256, σ = 16; the shortcut 675 ÷ 15 − 36 = 9; units (square hours against hours); never negative. sam.js gains <code>deviations</code> and <code>sd</code>.</li>
+      <li><strong>Application.</strong> Two classes with mean 6: the fifteen (σ = 3) and an invented class (σ = 1: 4, 4.5, 5, 5.5, 5.5, 6, 6, 6, 6, 6.5, 6.5, 6.5, 6.5, 7.5 and 8 hours). A rule of thumb, stated as one: 10 of 15 hours and 9 of 15 marks within one standard deviation, all 15 of each within two. Adding moves the mean and keeps σ; multiplying by a positive number multiplies σ, and the variance by its square (doubling: σ 6, variance 36; minutes: σ 180).</li>
+      <li><strong>Specifics.</strong> The table method for the hours (total 135); calculators' two buttons and spreadsheets' STDEV.P and STDEV.S, and Python's <code>statistics.pstdev</code> and <code>statistics.stdev</code> (checked: 3 and about 3.105 for the hours); the factor √(n/(n − 1)), 1.035 at n = 15 and 1.005 at n = 100; when each divisor is used, with lesson 14 named; the variance of a randomly picked student's hours named as Probability lesson 11's subject, in plain text until that lesson is built.</li>
+      <li><strong>Exploration.</strong> The deviations as one arrow in fifteen dimensions, length √135 ≈ 11.62, σ = length ÷ √n. It plants lesson 7, where covariance is the dot product of two deviation arrows divided by n.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the mean deviation measures the spread. Q2: the variance, or the mean plain distance, is the standard deviation. Q3: the variance is in the data's own unit. Q4: the standard deviation can be negative. Q5: adding the same number to every value changes the standard deviation. Q6: a larger range always means a larger standard deviation.</li>
+      <li><strong>Challenges.</strong> Seed 2.1 is hard only at its first step: a change of scale must be seen as multiplying every mark by 1.25, after which σ = 16 × 1.25 = 20. Branch 2.2 is hard because adding a student feels as if it must add spread; the reframe is that a value at the mean keeps the mean and the sum of squares and only adds to the count, so σ falls to √(135/16) ≈ 2.905. Canopy 2.3 crosses into Linear Algebra and needs invention: the sum of the deviations must be read as a dot product with an arrow of equal components, which makes the mean arrow and the deviation arrow perpendicular (90°) and turns Layer 2's shortcut into Pythagoras, 675 = 540 + 135.</li>
+      <li><strong>Plate purposes.</strong> Plate 2.1: signed deviations cancel and their squares do not, and the standard deviation is the side of the typical square. Plate 2.2: the standard deviation separates lists with the same mean, ignores adding and follows multiplying. Plate 2.3: dividing by n − 1 enlarges the answer by √(n/(n − 1)), which matters only for short lists.</li>
+      <li><strong>Choices recorded.</strong> Crimson marks the fifteen's dots and their squares; slate the mean and the number lines; grey-blue the second class and the chosen n; green what is found, the typical square and the one-standard-deviation bars. The students and their data are invented, and the page says so where they appear. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 2.1 to 2.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (mean, deviations, sd). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+var fmt = P.fmt;
+/* the fifteen, students 1 to 15 in order of hours (../data/fifteen.csv) */
+var HOURS = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var MARKS = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+/* the second class of Plate 2.2, invented for the plate: mean 6, standard deviation 1 */
+var CLASSB = [4, 4.5, 5, 5.5, 5.5, 6, 6, 6, 6, 6.5, 6.5, 6.5, 6.5, 7.5, 8];
+function sum(xs){ return xs.reduce(function(a, b){ return a + b; }, 0); }
+/* the row of each dot: in order of value, each dot takes the lowest row where it does not overlap
+   a dot already placed, so equal values stack, and so do values too close to tell apart. */
+function stackRows(xs, px, r){
+  var order = xs.map(function(x, i){ return i; }).sort(function(a, b){ return xs[a] - xs[b] || a - b; });
+  var placed = [], rows = [];
+  order.forEach(function(i){
+    var k = 0, x = px(xs[i]);
+    while (placed.some(function(q){ return q.k === k && Math.abs(q.x - x) < 2 * r - 0.5; })) k++;
+    placed.push({ k: k, x: x }); rows[i] = k;
+  });
+  return rows;
+}
+function text(c, s, x, y, col, o){
+  o = o || {}; c.save(); c.font = o.font || ('500 12px ' + P.MONO); c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+  c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = C.paper; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y); c.restore();
+}
+
+/* ========== Plate 2.1: squares of the gaps ========== */
+(function(){
+  var cv = $('sqCv'), st = $('sqStatus');
+  var D = deviations(HOURS);
+  var on = HOURS.map(function(h, i){ return i === 0 || i === 14; }), focus = 14, last = 14, predicted = false, typ = false;
+  var p = new P.Plane(cv, { x0: -0.9, x1: 12.9, y0: 0, y1: 1 });
+  function geom(){
+    var u = p.unit(), r = P.clamp(u * 0.22, 4, 8);
+    return { u: u, r: r, base: p.H - (4 * r + 26) };
+  }
+  function X(h){ return p.X(h); }
+  function draw(){
+    p.fit();
+    var c = p.ctx, g = geom(), b = g.base, xm = X(6);
+    var rows = stackRows(HOURS, X, g.r);
+    /* the squares, each standing on the number line between the student and the mean */
+    HOURS.forEach(function(h, i){
+      if (!on[i] || D[i] === 0) return;
+      var x0 = Math.min(X(h), xm), s = Math.abs(D[i]) * g.u;
+      c.save(); c.globalAlpha = 0.13; c.fillStyle = C.v; c.fillRect(x0, b - s, s, s); c.restore();
+      c.save(); c.strokeStyle = C.v; c.globalAlpha = i === last ? 1 : 0.65; c.lineWidth = i === last ? 2.5 : 1.4; c.strokeRect(x0, b - s, s, s); c.restore();
+    });
+    if (typ){
+      var s3 = 3 * g.u;
+      c.save(); c.strokeStyle = C.eig; c.lineWidth = 3; c.setLineDash([6, 4]); c.strokeRect(xm, b - s3, s3, s3); c.restore();
+      text(c, 'side 3, area 9', xm + s3 / 2, b - s3 - 10, C.eig, { font: '700 12px ' + P.MONO });
+    }
+    /* the mean */
+    c.save(); c.strokeStyle = C.res; c.lineWidth = 2; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(xm, b + 2); c.lineTo(xm, 6); c.stroke(); c.restore();
+    text(c, 'mean 6', xm - 6, 12, C.res, { align: 'right', font: '700 11.5px ' + P.MONO });
+    /* the number line, with the dots hanging under it */
+    c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(0), b); c.lineTo(X(12), b);
+    for (var t = 0; t <= 12; t++){ c.moveTo(X(t), b); c.lineTo(X(t), b - (t % 2 ? 3 : 5)); }
+    c.stroke(); c.restore();
+    HOURS.forEach(function(h, i){
+      var x = X(h), y = b + g.r + 3 + rows[i] * (2 * g.r + 2);
+      c.save(); c.fillStyle = C.v; c.globalAlpha = on[i] ? 1 : 0.55; c.beginPath(); c.arc(x, y, g.r, 0, Math.PI * 2); c.fill(); c.restore();
+      if (i === focus && document.activeElement === cv){ c.save(); c.strokeStyle = C.av; c.lineWidth = 2; c.beginPath(); c.arc(x, y, g.r + 3, 0, Math.PI * 2); c.stroke(); c.restore(); }
+    });
+    for (t = 0; t <= 12; t += 2) text(c, String(t), X(t), p.H - 8, C.ink, { font: '500 11px ' + P.MONO });
+    text(c, 'hours a week', X(-0.6), 12, C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+    var n = 0, sd2 = 0, sq = 0;
+    on.forEach(function(v, i){ if (v){ n++; sd2 += D[i]; sq += D[i] * D[i]; } });
+    $('roStu').textContent = (last + 1) + ': deviation ' + fmt(D[last]) + ', square ' + fmt(D[last] * D[last]);
+    $('roCount').textContent = n + ' of 15';
+    $('roDev').textContent = fmt(sd2);
+    $('roSq').textContent = fmt(sq);
+    $('roTyp').textContent = predicted ? '135 ÷ 15 = 9; side 3 hours' : 'predict first';
+  }
+  function say(m, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = m; }
+  function toggle(i){
+    on[i] = !on[i]; last = i; focus = i; draw();
+    say(on[i] ? 'Student ' + (i + 1) + ' sits ' + fmt(Math.abs(D[i])) + ' hours from the mean' + (D[i] === 0 ? ', so their square has no area.' : ': their square has area ' + fmt(D[i] * D[i]) + '.') : 'Student ' + (i + 1) + "'s square is removed.");
+  }
+  cv.addEventListener('click', function(e){
+    var r = cv.getBoundingClientRect(), qx = e.clientX - r.left, qy = e.clientY - r.top, g = geom(), rows = stackRows(HOURS, X, g.r), best = -1, bd = 22;
+    HOURS.forEach(function(h, i){ var d = Math.hypot(X(h) - qx, g.base + g.r + 3 + rows[i] * (2 * g.r + 2) - qy); if (d < bd){ bd = d; best = i; } });
+    if (best < 0){
+      /* a tap away from the dots picks the student whose hours are nearest, among those not yet drawn first */
+      var hx = p.inv(qx, qy).x, cand = HOURS.map(function(h, i){ return i; }).filter(function(i){ return Math.abs(HOURS[i] - hx) < 0.3; });
+      if (!cand.length) return;
+      best = cand.filter(function(i){ return !on[i]; })[0];
+      if (best === undefined) best = cand[0];
+    }
+    toggle(best);
+  });
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp'){ e.preventDefault(); focus = Math.min(14, focus + 1); last = focus; draw(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ e.preventDefault(); focus = Math.max(0, focus - 1); last = focus; draw(); }
+    else if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(focus); }
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  $('sqAll').addEventListener('click', function(){ on = on.map(function(){ return true; }); draw(); say('All fifteen squares are drawn. Student 10 sits on the mean, so their square has no area.'); });
+  $('sqNone').addEventListener('click', function(){ on = on.map(function(){ return false; }); typ = false; draw(); say('Every square is removed. Tap a dot to draw its square.'); });
+  $('sqTyp').addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above the plate first: how long is the side of the equal square?', 'off'); return; }
+    typ = true; draw(); say('The green square has area 9, the mean of the fifteen squares. Its side, 3 hours, is the standard deviation.', 'on');
+  });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; typ = true; draw(); say('The green square has the mean area, 9, and side 3: the typical distance from the mean.'); }); });
+  P.watch(cv, draw);
+  draw(); say('Two squares are drawn, for students 1 and 15. Tap other dots to draw theirs.');
+})();
+
+/* ========== Plate 2.2: same mean, different spread ========== */
+(function(){
+  var cv = $('sprCv'), st = $('sprStatus'), ab = all('#plate-2-2 [data-add]'), mb = all('#plate-2-2 [data-mul]');
+  var p = new P.Plane(cv, { x0: -1, x1: 25, y0: 0, y1: 1 });
+  var mul = 1, add = [0, 0];
+  var ROWS = [{ xs: HOURS, col: function(){ return C.v; } }, { xs: CLASSB, col: function(){ return C.av; } }];
+  function vals(k){ return ROWS[k].xs.map(function(x){ return x * mul + add[k]; }); }
+  function limits(k){ var xs = ROWS[k].xs; return [-Math.min.apply(null, xs) * mul, 24 - Math.max.apply(null, xs) * mul]; }
+  function fixAdd(){ for (var k = 0; k < 2; k++){ var L = limits(k); add[k] = P.clamp(add[k], L[0], L[1]); } }
+  function geom(){ var u = p.unit(), r = P.clamp(u * 0.3, 3.5, 6.5); return { r: r, base: [p.H * 0.42, p.H - 42] }; }
+  function within(xs){ var m = mean(xs), s = sd(xs); return xs.filter(function(x){ return Math.abs(x - m) <= s + 1e-9; }).length; }
+  function draw(){
+    p.fit();
+    var c = p.ctx, g = geom();
+    for (var k = 0; k < 2; k++){
+      var xs = vals(k), b = g.base[k], m = mean(xs), s = sd(xs), rows = stackRows(xs, function(h){ return p.X(h); }, g.r);
+      c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath(); c.moveTo(p.X(0), b); c.lineTo(p.X(24), b);
+      for (var t = 0; t <= 24; t += 2){ c.moveTo(p.X(t), b); c.lineTo(p.X(t), b + (t % 4 ? 3 : 5)); }
+      c.stroke(); c.restore();
+      for (t = 0; t <= 24; t += 4) text(c, String(t), p.X(t), b + 13, C.ink, { font: '500 10.5px ' + P.MONO });
+      /* the green bar, one standard deviation either side of the mean */
+      c.save(); c.globalAlpha = 0.85; c.fillStyle = C.eig; c.fillRect(p.X(m - s), b + 22, p.X(m + s) - p.X(m - s), 5); c.restore();
+      c.save(); c.fillStyle = C.res; c.beginPath(); c.moveTo(p.X(m), b + 24); c.lineTo(p.X(m) - 8, b + 38); c.lineTo(p.X(m) + 8, b + 38); c.closePath(); c.fill(); c.restore();
+      xs.forEach(function(h, i){
+        var y = b - g.r - 2 - rows[i] * (2 * g.r + 1.5);
+        c.save(); c.fillStyle = ROWS[k].col(); c.beginPath(); c.arc(p.X(h), y, g.r, 0, Math.PI * 2); c.fill(); c.restore();
+      });
+      text(c, k === 0 ? 'the fifteen' : 'second class', p.X(24.6), b - 44 * (k === 0 ? 1 : 0.9), k === 0 ? C.v : C.av, { align: 'right', font: '700 11px ' + P.MONO });
+      $(k === 0 ? 'sprTop' : 'sprBot').textContent = fmt(m) + ', ' + fmt(s, 3);
+      $(k === 0 ? 'sprTopIn' : 'sprBotIn').textContent = within(xs) + ' of 15';
+    }
+    press(ab, function(bt){ var a = Number(bt.getAttribute('data-add')); return add[0] === a && add[1] === a; });
+    press(mb, function(bt){ return Number(bt.getAttribute('data-mul')) === mul; });
+  }
+  function say(m){ st.className = 'status'; st.textContent = m; }
+  function report(){
+    var a = vals(0), bb = vals(1);
+    say('Top: mean ' + fmt(mean(a)) + ', SD ' + fmt(sd(a), 3) + '. Bottom: mean ' + fmt(mean(bb)) + ', SD ' + fmt(sd(bb), 3) + '.');
+  }
+  function shift(k, v){ add[k] = Math.round(v * 2) / 2; fixAdd(); draw(); report(); }
+  P.draggable(p, function(){
+    var g = geom();
+    return [0, 1].map(function(k){ return { id: k, x: mean(vals(k)), y: p.inv(0, g.base[k] + 32).y }; });
+  }, function(id, x){ if (id === 0 || id === 1) shift(id, add[id] + x - mean(vals(id))); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowRight: 0.5, ArrowUp: 0.5, ArrowLeft: -0.5, ArrowDown: -0.5 }[e.key];
+    if (d){ e.preventDefault(); var k = e.shiftKey ? 1 : 0; shift(k, add[k] + d); }
+  });
+  ab.forEach(function(bt){ bt.addEventListener('click', function(){ var a = Number(bt.getAttribute('data-add')); add = [a, a]; fixAdd(); draw(); report(); }); });
+  mb.forEach(function(bt){ bt.addEventListener('click', function(){ mul = Number(bt.getAttribute('data-mul')); fixAdd(); draw(); report(); }); });
+  P.watch(cv, draw);
+  draw(); say('Both classes have mean 6. Drag a slate triangle, or press a button.');
+})();
+
+/* ========== Plate 2.3: divide by n or n - 1 ========== */
+(function(){
+  var cv = $('nCv'), st = $('nStatus'), lb = all('#plate-2-3 [data-list]');
+  var LISTS = { h: { xs: HOURS, unit: ' hours' }, m: { xs: MARKS, unit: ' marks' }, s: { xs: [1, 6, 11], unit: '' } };
+  var list = 'h', n = 15;
+  var p = new P.Plane(cv, { x0: -2, x1: 42, y0: 0.8, y1: 1.5 });
+  function F(k){ return Math.sqrt(k / (k - 1)); }
+  function draw(){
+    p.fit();
+    var c = p.ctx, y0 = p.Y(1), x0 = p.X(2);
+    c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x0, y0); c.lineTo(p.X(40), y0); c.moveTo(x0, y0); c.lineTo(x0, p.Y(1.45)); c.stroke(); c.restore();
+    for (var t = 5; t <= 40; t += 5){ text(c, String(t), p.X(t), y0 + 13, C.ink, { font: '500 10.5px ' + P.MONO }); }
+    [1, 1.1, 1.2, 1.3, 1.4].forEach(function(v){
+      c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, p.Y(v)); c.lineTo(p.X(40), p.Y(v)); c.stroke(); c.restore();
+      text(c, v.toFixed(1), x0 - 4, p.Y(v), C.muted, { align: 'right', font: '500 10px ' + P.MONO });
+    });
+    text(c, 'n, the number of values', p.X(40), y0 + 30, C.muted, { align: 'right', font: '500 10.5px ' + P.MONO });
+    text(c, 'factor', x0 + 6, p.Y(1.47), C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+    c.save(); c.strokeStyle = C.res; c.lineWidth = 2.5; c.beginPath();
+    for (var k = 2; k <= 40; k++){ if (k === 2) c.moveTo(p.X(k), p.Y(F(k))); else c.lineTo(p.X(k), p.Y(F(k))); }
+    c.stroke(); c.restore();
+    for (k = 2; k <= 40; k++){ c.save(); c.fillStyle = C.res; c.globalAlpha = 0.5; c.beginPath(); c.arc(p.X(k), p.Y(F(k)), 1.8, 0, Math.PI * 2); c.fill(); c.restore(); }
+    var ln = LISTS[list].xs.length;
+    c.save(); c.strokeStyle = C.eig; c.lineWidth = 2.5; c.beginPath(); c.arc(p.X(ln), p.Y(F(ln)), 8, 0, Math.PI * 2); c.stroke(); c.restore();
+    c.save(); c.fillStyle = C.av; c.beginPath(); c.arc(p.X(n), p.Y(F(n)), 6.5, 0, Math.PI * 2); c.fill(); c.restore();
+    text(c, '×' + F(n).toFixed(3), p.X(n) + (n > 32 ? -12 : 12), p.Y(F(n)) - 14, C.av, { align: n > 32 ? 'right' : 'left', font: '700 12px ' + P.MONO });
+    var xs = LISTS[list].xs, s = sd(xs), u = LISTS[list].unit;
+    $('calcN').textContent = fmt(s, 3) + u;
+    $('calcN1').textContent = fmt(s * F(xs.length), 3) + u;
+    $('nN').textContent = String(n) + (n === ln ? ', the chosen list' : '');
+    $('nF').textContent = '√(' + n + ' ÷ ' + (n - 1) + ') ≈ ' + F(n).toFixed(3);
+    press(lb, function(b){ return b.getAttribute('data-list') === list; });
+  }
+  function setN(v){ n = Math.round(P.clamp(v, 2, 40)); draw(); st.className = 'status'; st.textContent = 'With ' + n + ' values, dividing by ' + (n - 1) + ' instead of ' + n + ' makes the standard deviation ' + F(n).toFixed(3) + ' times as large.'; }
+  P.draggable(p, function(){ return [{ id: 'n', x: n, y: F(n) }]; }, function(id, x){ setN(x); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (d){ e.preventDefault(); setN(n + d); }
+  });
+  lb.forEach(function(b){ b.addEventListener('click', function(){ list = b.getAttribute('data-list'); setN(LISTS[list].xs.length); }); });
+  P.watch(cv, draw);
+  draw(); st.className = 'status'; st.textContent = 'The green ring marks the chosen list. Drag the grey-blue handle to any n.';
+})();
+});
+</script>
+</body>
+</html>
