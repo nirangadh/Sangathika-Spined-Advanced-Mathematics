@@ -783,12 +783,20 @@
      "title": "Least squares",
      "standard_term": "least squares",
      "slug": "least-squares",
-     "status": "planned",
-     "brief": "When no exact answer exists, <b>least squares</b> finds the nearest one.",
+     "status": "built",
+     "brief": "When Ax = b has no solution, <b>least squares</b> finds the x whose output Ax lies closest to b.",
      "demos": [
       {
        "k": 1,
        "name": "Drop the marks onto the plane"
+      },
+      {
+       "k": 2,
+       "name": "Two pictures of one gap"
+      },
+      {
+       "k": 3,
+       "name": "Fifteen numbers in one arrow"
       }
      ],
      "levels": [
@@ -796,7 +804,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the normal equations, for the regression fruit"
+     "forward": "the normal equations, one column for each term, for the regression fruit",
+     "seo_title": "Least squares: the normal equations, visually",
+     "description": "When Ax = b has no solution, least squares finds the x whose output Ax lies closest to b. Drop three marks onto a plane and predict the best line.",
+     "idea": "When Ax = b has no solution, least squares finds the x whose output Ax lies closest to b.",
+     "prerequisites": [
+      6,
+      11,
+      15
+     ],
+     "teaches": [
+      "least squares",
+      "normal equations"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-25"
     },
     {
      "number": 17,
@@ -1346,7 +1368,12 @@
     {
      "term": "least squares",
      "page": 16,
-     "def": "The nearest reachable answer when no exact one exists."
+     "def": "The method that answers Ax = b when it has no solution: it finds the x whose output Ax is closest to b, the projection of b onto the column space, which makes the sum of squared gaps smallest."
+    },
+    {
+     "term": "normal equations",
+     "page": 16,
+     "def": "AᵀAx = Aᵀb: the equations that say the error b − Ax is perpendicular to every column of A. Their answer is the least-squares solution."
     },
     {
      "term": "orthonormal",

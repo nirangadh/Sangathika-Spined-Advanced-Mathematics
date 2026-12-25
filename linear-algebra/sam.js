@@ -213,6 +213,15 @@ function project(b, cols){
   return { x: x, p: p, e: b.map(function(bi, i){ return bi - p[i] + 0; }) };
 }
 
+// page 16: normalEquations. The normal equations AᵀA x = Aᵀb, for two columns and a target b, each an arrow
+// with one number for every equation. AᵀA holds every column dotted with every column, written row by row as
+// a 2 x 2 matrix; Aᵀb holds every column dotted with b. Page 11's solve(AtA, Atb) then gives the least-squares
+// recipe, the same amounts as page 15's project(b, cols).x: the error is perpendicular to both columns.
+function normalEquations(cols, b){
+  var a = cols[0], c = cols[1];
+  return { AtA: [dot(a, a), dot(a, c), dot(c, a), dot(c, c)], Atb: [dot(a, b), dot(c, b)] };
+}
+
 // page 18: eigen. The directions a matrix only stretches, from det(A - λI) = 0.
 // Returns the trace, determinant, discriminant, a kind ('two', 'one', 'scalar', 'complex')
 // and the eigenvalue and unit direction of each eigenvector it finds.
