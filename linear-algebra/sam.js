@@ -177,6 +177,29 @@ function hill(text, K){
   return toLetters(out);
 }
 
+// page 13: eliminate. Solve n equations in n unknowns, A x = b, with A an array of rows: take a multiple of one
+// equation from the others until each unknown is left in one equation, then read the answers off. Before each
+// step the equation whose number in that column is largest is moved up, which keeps the rounding small. Null
+// when A crushes space (det 0), because then there is no single answer. Used early by the regression fruit.
+// eliminate([[2, 1], [1, 2]], [4, 5]) is [1, 2], the answer page 11's solve gives for S and (4, 5).
+function eliminate(A, b){
+  var n = b.length, M = A.map(function(r, i){ return r.slice().concat([b[i]]); }), i, j, k;
+  for (k = 0; k < n; k++){
+    var p = k;
+    for (i = k + 1; i < n; i++) if (Math.abs(M[i][k]) > Math.abs(M[p][k])) p = i;
+    var big = 0;
+    for (i = 0; i < n; i++) for (j = 0; j < n; j++) big = Math.max(big, Math.abs(A[i][j]));
+    if (Math.abs(M[p][k]) <= 1e-12 * (big || 1)) return null;
+    var t = M[k]; M[k] = M[p]; M[p] = t;
+    for (i = 0; i < n; i++){
+      if (i === k) continue;
+      var f = M[i][k] / M[k][k];
+      for (j = k; j <= n; j++) M[i][j] -= f * M[k][j];
+    }
+  }
+  return M.map(function(r, i){ return r[n] / r[i] + 0; });
+}
+
 // page 14: rank. How many dimensions the machine reaches: the dimension of its column space, the span of
 // its columns. 2 when det(A) is not 0, 1 when the columns lie on one line, 0 when both columns are (0, 0).
 function rank(A){
@@ -288,4 +311,27 @@ function googleMatrix(G, d){
 function pageRank(G, d, steps){
   var n = G.vertices.length, start = G.vertices.map(function(){ return 1 / n; });
   return chainRun(googleMatrix(G, d), start, steps);
+}
+
+// fruit, linear regression: powerColumns. The columns 1, x, x squared, up to x to the power k, for a list xs:
+// one column for each term of a polynomial model. powerColumns([2, 3], 2) is [[1, 1], [2, 3], [4, 9]].
+function powerColumns(xs, k){
+  var out = [];
+  for (var j = 0; j <= k; j++) out.push(xs.map(function(x){ return Math.pow(x, j); }));
+  return out;
+}
+
+// fruit, linear regression: leastSquares. Least squares with any number of columns, each an arrow with one
+// number for every equation: the columns of the design matrix X. The normal equations XᵀX x = Xᵀb hold every
+// column dotted with every column, and every column dotted with b; page 13's eliminate solves them. Returns
+// the amounts x, the fit p = X x (the projection of b onto the column space, as page 15's project gives for
+// one or two columns) and the error e = b - p, which is perpendicular to every column. Null when the columns
+// are dependent, because then the amounts are not unique. With the fifteen's hours and marks,
+// leastSquares(powerColumns(hours, 1), marks).x is [36, 4], Statistics lesson 8's line.
+function leastSquares(cols, b){
+  var XtX = cols.map(function(a){ return cols.map(function(c){ return dot(a, c); }); });
+  var x = eliminate(XtX, cols.map(function(a){ return dot(a, b); }));
+  if (!x) return null;
+  var p = b.map(function(bi, i){ var s = 0; for (var k = 0; k < cols.length; k++) s += x[k] * cols[k][i]; return s + 0; });
+  return { x: x, p: p, e: b.map(function(bi, i){ return bi - p[i] + 0; }) };
 }

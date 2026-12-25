@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Linear regression: the design matrix, visually | Sangathika</title>
+<meta name="description" content="Linear regression fits a model by least squares, with one column of the design matrix for each term. Choose the columns and predict the fit.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/applications/linear-regression/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Linear regression: the design matrix, visually">
+<meta property="og:description" content="Linear regression fits a model by least squares, with one column of the design matrix for each term. Choose the columns and predict the fit.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/applications/linear-regression/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-linear-regression.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Linear regression fruit">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Linear regression","description":"Linear regression fits a model by least squares, with one column of the design matrix for each term. Choose the columns and predict the fit.","url":"https://www.sangathika.com/linear-algebra/applications/linear-regression/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"linear regression","url":"https://www.sangathika.com/linear-algebra/#term-linear-regression"},{"@type":"DefinedTerm","name":"design matrix","url":"https://www.sangathika.com/linear-algebra/#term-design-matrix"},{"@type":"DefinedTerm","name":"overfitting","url":"https://www.sangathika.com/linear-algebra/#term-overfitting"},{"@type":"DefinedTerm","name":"leave-one-out","url":"https://www.sangathika.com/linear-algebra/#term-leave-one-out"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.sangathika.com/assets/cards/linear-algebra-linear-regression.png","competencyRequired":[{"@type":"DefinedTerm","name":"systems of linear equations"},{"@type":"DefinedTerm","name":"projection"},{"@type":"DefinedTerm","name":"least squares"},{"@type":"DefinedTerm","name":"mean and median"},{"@type":"DefinedTerm","name":"standard deviation"},{"@type":"DefinedTerm","name":"scatter plots"},{"@type":"DefinedTerm","name":"covariance"},{"@type":"DefinedTerm","name":"regression line"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Linear regression","item":"https://www.sangathika.com/linear-algebra/applications/linear-regression/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../../assets/sam.css">
+<link rel="stylesheet" href="../../../assets/lesson.css">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<style>
+/* Plate 2: the normal equations as a table, one row and one column for each column of the model */
+.lesson table.ne{width:auto;border-collapse:collapse;font-family:var(--f-mono);margin:0 auto}
+.lesson table.ne th,.lesson table.ne td{padding:.25rem .35rem;text-align:right;border:1px solid var(--rule);font-size:.78rem;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.lesson table.ne th{font-family:var(--f-display);font-weight:700;color:var(--ink);background:var(--surface);font-size:.86rem;text-align:center}
+.lesson table.ne th.corner{background:transparent;border-color:transparent}
+.ne td.b{color:var(--v);font-weight:700}
+.mat.m3{grid-template-columns:repeat(3,auto)}
+.routes a{white-space:nowrap}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../../assets/site.js" defer></script>
+<script src="../../../assets/lesson.js" defer></script>
+<script src="../../../assets/plane.js" defer></script>
+<script src="../../../statistics/sam.js" defer></script>
+<script src="../../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · fruit</p>
+    <h1>Linear regression</h1>
+    <p class="idea"><strong>Linear regression</strong> fits a model by least squares, with one column of the design matrix for each term.</p>
+    <p class="lede">Must the best model through the fifteen students be a straight line? A model is a list of terms, and each term is one column of numbers: a column of 1s, a column of hours, a column of hours squared. Least squares then chooses how much of each column to use. In the plate, switch columns on and off and watch the fitted model and the sum of its squared gaps.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The columns of 1s and hours give the regression line, mark = 36 + 4 × hours, which leaves a sum of squared gaps of 1,680. Add a third column, hours squared. What happens to the sum of squared gaps?</p><div class="opts"><button class="opt" type="button">It rises: a curve bends away from points that lie near a line</button><button class="opt" type="button">It stays at exactly 1,680</button><button class="opt" type="button" data-correct>It falls a little, to about 1,650</button><button class="opt" type="button">It falls to about 840, half of 1,680</button></div><p class="fb" hidden aria-live="polite">It falls to about 1,650.2, with the curve mark ≈ 28.32 + 6.875 × hours − 0.2126 × hours². It cannot rise: the line is still one choice with three columns, with the amount 0 on hours squared, and least squares takes the best choice, so it can only do as well or better. It falls only a little, because the cloud bends only a little. Switch on the third column in the plate and compare.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../../projection/">lesson 15, projection</a>: the closest point of a subspace, with its error perpendicular; <a href="../../least-squares/">lesson 16, least squares</a>: the normal equations. From the Statistics and data leaf: <a href="../../../statistics/mean-and-median/">lesson 1, mean and median</a>, and <a href="../../../statistics/regression-line/">lesson 8, the regression line</a>: mark = 36 + 4 × hours. The fifteen students are invented, and <a href="../../../statistics/data/fifteen.csv">their data</a> are synthetic and free to reuse (CC0). This fruit hangs from lesson 16.</p>
+    <p class="onramp"><b>New here?</b> This fruit uses a few house words. A <a href="../../#term-recipe">recipe</a> is a list of amounts, one for each arrow, that are scaled and added. <a href="../../../statistics/#term-the-fifteen">The fifteen</a> are fifteen invented students, with their weekly study hours and module marks, drawn as <a href="../../../statistics/#term-the-cloud">the cloud</a>. A <a href="../../../statistics/#term-gap">gap</a> is the vertical distance from a student's point to the model.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1">
+    <p class="plate-title"><b>Plate 1</b> · Choose the columns</p>
+    <canvas id="heroCv" class="plane" aria-label="The fifteen as a cloud of crimson points, hours a week across from 0 to 12 and marks up from 0 to 100. The model that least squares fits with the chosen columns is drawn in green, and a dashed crimson gap joins each student to it."></canvas>
+    <div class="row" role="group" aria-label="Columns of the model">
+      <button class="tog" type="button" data-col="0" aria-pressed="true">Column of 1s</button>
+      <button class="tog" type="button" data-col="1" aria-pressed="true">Column of hours</button>
+      <button class="tog" type="button" data-col="2" aria-pressed="false">Column of hours²</button>
+    </div>
+    <dl class="ro">
+      <dt>Columns</dt><dd id="heroCols"></dd>
+      <dt>Mark =</dt><dd id="heroModel"></dd>
+      <dt>Squares added</dt><dd id="heroSq"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1: switch each column on or off. Least squares fits the model with the columns that are on, and the readouts give the model and its sum of squared gaps. The column of hours² opens once you have answered the prediction. The students are invented, and their data are synthetic.</figcaption>
+  </figure>
+</header>
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 8 of Statistics, and lesson 16</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>For a line through the mean point (6, 60) with slope <span class="m">b</span>, the sum of squared gaps of the fifteen is 135(<span class="m">b</span> − 4)² + 1,680. What is the smallest sum that any straight line through the cloud can leave?</p><div class="opts"><button class="opt" type="button" data-correct>1,680</button><button class="opt" type="button">0, at <span class="m">b</span> = 4</button><button class="opt" type="button">135</button></div><p class="fb" hidden aria-live="polite">The square 135(<span class="m">b</span> − 4)² is never below 0 and is 0 at <span class="m">b</span> = 4, so the smallest sum is 1,680, as <a href="../../../statistics/regression-line/#plate-8-2">Plate 8.2 of Statistics lesson 8, the regression line</a>, shows. A line that misses the mean point leaves even more. The sum cannot reach 0: no line passes through all fifteen points.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>In the words of lesson 11, systems of linear equations, what is least squares doing?</p><div class="opts"><button class="opt" type="button" data-correct>Answering <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> when it has no solution, by solving <span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">x̂</span> = <span class="vec">A</span><sup>T</sup><span class="vec">b</span>, whose output is the reachable point closest to <span class="vec">b</span></button><button class="opt" type="button">Finding the inverse of <span class="vec">A</span>, which has fifteen rows and two columns</button><button class="opt" type="button">Changing <span class="vec">b</span> until <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> has endlessly many solutions</button></div><p class="fb" hidden aria-live="polite">Fifteen equations in two unknowns have no solution, because <span class="vec">b</span> lies off the column space. <a href="../../least-squares/#l2">Lesson 16</a> answers with the normal equations, whose solution sends <span class="vec">A</span><span class="vec">x̂</span> to the projection of <span class="vec">b</span>. A matrix with fifteen rows and two columns has no inverse, and least squares keeps <span class="vec">b</span>, the marks, as they are.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Fruit layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>A model is a recipe of columns</a></li>
+    <li><a href="#l2"><span>2</span>Any columns, one projection</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: choosing the columns</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: curves that need logs</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">A model is a recipe of columns</h2>
+  </div>
+  <div class="prose">
+    <p>Statistics lesson 8 fitted a line, and lesson 16 read the same line as a projection of the marks onto two columns: a column of fifteen 1s and a column of the fifteen hours. <a href="../../#term-linear-regression">Linear regression</a> keeps that method and changes the columns. Write one row for each student and one column for each term of the model. This table of numbers is the <a href="../../#term-design-matrix">design matrix</a>, <span class="vec">X</span>. The method is also called linear least squares; with a column of hours squared it is called polynomial regression, and with several inputs, multiple regression.</p>
+    <p>For the curve of the plate, the terms are 1, hours and hours squared, so <span class="vec">X</span> has fifteen rows and three columns. Student 1, who studies 2 hours, has the row (1, 2, 4); student 15, who studies 11 hours, has the row (1, 11, 121). The model's amounts form one vector <span class="vec">β</span> = (<span class="m">a</span>, <span class="m">b</span>, <span class="m">c</span>), and the fifteen predictions are <span class="vec">X</span><span class="vec">β</span>, a recipe of the columns:</p>
+  </div>
+  <div class="eq big" aria-label="Predicted marks equal a times the column of 1s, plus b times the column of hours, plus c times the column of hours squared.">predictions = <span class="m">a</span> (1s) + <span class="m">b</span> (hours) + <span class="m">c</span> (hours²) = <span class="vec">X</span><span class="vec">β</span></div>
+  <div class="prose">
+    <p>Each column is one model you could fit alone. The column of 1s alone predicts the same mark for everyone: least squares gives 60, the mean, leaving 3,840. The column of hours alone gives a line through the origin, mark = 8.8 × hours, leaving 5,568. The two together give the regression line, leaving 1,680, and all three give the curve, leaving about 1,650.2.</p>
+    <p><strong>Why it is called linear.</strong> The curve is not a straight line, yet this is still linear regression. The word describes the recipe, not the picture: the predictions are the amounts times the columns, added. The columns themselves may be any numbers you can work out from the data: hours squared, the square root of the hours, or 1 for students who study 6 hours or more and 0 for the rest.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Paint from tins, or a model from columns</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">In a paint shop</p>
+        <h3>A colour mixed from three tins</h3>
+        <p>The shop pours some of each tin into one can. The tins may hold any colours at all, even strange ones; the mix is always some amount of each, poured together.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A machine</p>
+        <h3>A model from three columns</h3>
+        <p>Least squares takes some amount of each column and adds them. The columns may hold any numbers, even a curved shape such as hours squared; the model is always an amount of each, added.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>In both, what goes in can be curved or strange, and only the mixing must be simple: amounts, poured or multiplied, then added. The comparison breaks at the amounts. A painter cannot pour less than nothing, while least squares may take a negative amount of a column: the curve takes −0.2126 of the hours squared, which bends it down. So a straight line is not what makes a regression linear: a model whose prediction is a sum of amounts times columns is linear in its amounts, whatever the columns look like.</p>
+    </div>
+  </div>
+
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Which of these models can linear regression fit, with one column of the design matrix for each term?</p><div class="opts"><button class="opt" type="button">Only mark = <span class="m">a</span> + <span class="m">b</span> × hours, because linear means a straight line</button><button class="opt" type="button" data-correct>mark = <span class="m">a</span> + <span class="m">b</span> × hours + <span class="m">c</span> × hours² as well</button><button class="opt" type="button">mark = <span class="m">a</span> × hours<sup><span class="m">b</span></sup> as well, because it has two amounts</button></div><p class="fb" hidden aria-live="polite">The curve's prediction is <span class="m">a</span> times 1, plus <span class="m">b</span> times the hours, plus <span class="m">c</span> times the hours squared: amounts times columns, added. That is what linear means here. In <span class="m">a</span> × hours<sup><span class="m">b</span></sup> the amount <span class="m">b</span> is a power, not a multiplier of a column, so no choice of columns gives that model as a recipe; Layer 5 shows a way round it.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Student 9 studies 5.5 hours and scores 47. What is student 9's row of the design matrix for the curve, with columns 1s, hours and hours squared?</p><div class="opts"><button class="opt" type="button" data-correct>(1, 5.5, 30.25)</button><button class="opt" type="button">(5.5, 30.25, 47)</button><button class="opt" type="button">(28.32, 6.875, −0.2126)</button></div><p class="fb" hidden aria-live="polite">A row holds that student's value of each term: 1, the hours, and the hours squared, 5.5 × 5.5 = 30.25. The mark is not in <span class="vec">X</span>: the marks are <span class="vec">b</span>, the target that the recipe of columns tries to reach. The three amounts are <span class="vec">β</span>, one number per column, the same for every student.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Any columns, one projection: the normal equations</h2>
+  </div>
+  <div class="prose">
+    <p>Whatever the columns, least squares asks one question: which recipe of the columns of <span class="vec">X</span> comes closest to the marks <span class="vec">b</span>? <a href="../../projection/#l2">Lesson 15</a> answered it: the closest point is the projection of <span class="vec">b</span> onto the column space, and its error is perpendicular to every column. Written for every column at once, that is the normal equations of <a href="../../least-squares/#l2">lesson 16</a>, with one equation for each column:</p>
+  </div>
+  <div class="eq big" aria-label="X transpose X times beta hat equals X transpose b.">The statement: <span class="vec">X</span><sup>T</sup><span class="vec">X</span><span class="vec">β̂</span> = <span class="vec">X</span><sup>T</sup><span class="vec">b</span></div>
+  <div class="prose">
+    <p>The matrix <span class="vec">X</span><sup>T</sup><span class="vec">X</span> holds every column dotted with every column, so with three columns it is 3 by 3, however many students there are. For the curve, its three equations say that the gaps <span class="vec">e</span> = <span class="vec">b</span> − <span class="vec">X</span><span class="vec">β̂</span> add up to 0, that the gaps times the hours add up to 0, and that the gaps times the hours squared add up to 0. The line needed only the first two; Statistics lesson 8 checked them by hand.</p>
+    <p><strong>A column never makes the fit worse.</strong> Every recipe of the line's two columns is also a recipe of the curve's three, with the amount 0 on the hours squared. Adding a column makes the column space larger, and the closest point of a larger space is at least as close. So the sum of squared gaps can stay the same or fall, and never rise. That is why it cannot choose a model by itself: the model with more columns always looks at least as good on the data it was fitted to. Layer 3 shows what can choose.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the curve's gaps add up to 0, and so do the gaps times the hours. What do the gaps times the hours squared add up to?</summary>
+    <p>0 as well. It is the third normal equation: the error is perpendicular to the third column too. For the line, the gaps times the hours squared add up to −140, which is why the curve could still bring the marks a little closer. Choose each model in Plate 2 and read the last readout.</p>
+  </details>
+  <div class="plate" id="plate-2">
+    <p class="plate-title"><b>Plate 2</b> · The normal equations, column by column</p>
+    <div class="row" role="group" aria-label="Choose a model">
+      <button class="tog" type="button" data-m="0" aria-pressed="false">1s</button>
+      <button class="tog" type="button" data-m="01" aria-pressed="true">1s and hours</button>
+      <button class="tog" type="button" data-m="012" aria-pressed="false">1s, hours and hours²</button>
+      <button class="tog" type="button" data-m="1" aria-pressed="false">Hours only</button>
+    </div>
+    <div class="tbl-wrap"><table class="ne" aria-label="The normal equations of the chosen model: every column dotted with every column, and with the marks">
+      <thead id="neHead"></thead>
+      <tbody id="neBody"></tbody>
+    </table></div>
+    <p class="small" style="margin:.4rem 0 0">Each row is one normal equation: the row's column dotted with every column of the model on the left, and with the marks <span class="vec">b</span> on the right.</p>
+    <dl class="ro">
+      <dt>Amounts</dt><dd id="neX"></dd>
+      <dt>Squares added</dt><dd id="neSq"></dd>
+      <dt>Gaps · columns</dt><dd id="neE"></dd>
+      <dt>Gaps · hours²</dt><dd id="neE2"></dd>
+    </dl>
+    <p class="status" id="neStatus" aria-live="polite"></p>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This fruit loads two libraries: this leaf's <a href="../../sam.js">sam.js</a>, which gains three functions with this fruit, and the <a href="../../../statistics/sam.js">Statistics sam.js</a>, for <code>fitLine</code>. <code>powerColumns</code> makes the columns 1, hours, hours squared and so on; <code>leastSquares</code> builds the normal equations from dot products, as <code>normalEquations</code> did for two columns, and solves them with <code>eliminate</code>, which takes a multiple of one equation from another until each unknown stands alone.</p>
+<pre><code>var hours = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var marks = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+var X = powerColumns(hours, 2);           // three columns: 1s, hours, hours squared
+var fit = leastSquares(X, marks);
+fit.x                                     // about [28.32, 6.875, -0.2126]
+dot(fit.e, fit.e)                         // about 1650.2, against 1680 for the line
+X.map(function(col){ return dot(fit.e, col); })   // [0, 0, 0], up to rounding
+leastSquares(powerColumns(hours, 1), marks).x     // [36, 4]
+fitLine(hours, marks)                     // { a: 36, b: 4 }: Statistics lesson 8's line</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>A fourth column, hours cubed, is added to the curve, which leaves about 1,650.2. Which of these can the new sum of squared gaps <em>not</em> be?</p><div class="opts"><button class="opt" type="button">About 1,596.7</button><button class="opt" type="button">About 1,650.2, the same as before</button><button class="opt" type="button" data-correct>About 1,700</button></div><p class="fb" hidden aria-live="polite">The curve is still a recipe of the four columns, with the amount 0 on hours cubed, so the best recipe of four columns leaves at most 1,650.2. It may leave exactly that, if the new column helps not at all, and here it leaves about 1,596.7. It can never leave more: a larger column space never puts the closest point further away.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>For the curve's gaps <span class="vec">e</span>, which of these sums are 0: the gaps, the gaps times the hours, and the gaps times the hours squared?</p><div class="opts"><button class="opt" type="button">Only the gaps, as for every line through the mean point</button><button class="opt" type="button">The gaps and the gaps times the hours, as for the regression line</button><button class="opt" type="button" data-correct>All three</button></div><p class="fb" hidden aria-live="polite">Each sum is the error dotted with one column, and the normal equations say the error is perpendicular to every column of <span class="vec">X</span>. The curve has three columns, so all three sums are 0. The regression line's gaps make only the first two 0, because hours squared is not one of its columns.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this fruit. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: choosing the columns by leaving students out, the normal equations by hand, and curves that need logs. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The end of the route, and the promise to the next lessons</a>, are at the end of this page.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Choosing the columns: leave one student out</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Why the best fit is not the best model, and a test that can tell them apart.</span><span class="mins">about 7 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Keep adding columns of powers, 1, hours, hours², hours³ and so on, and the sum of squared gaps keeps falling: 3,840 with one column, 1,680 with two, 1,650.2 with three, and down to 339.5 with eleven. The fifteen have eleven different numbers of hours, and with eleven columns the curve can pass through the mean mark of the students at each of them. It cannot go lower: students 2 and 3 both study 3 hours and score 33 and 38, and no model of the hours can give them different marks.</p>
+    <p>A model is meant to predict students it has not seen. So test it that way: leave out one student, fit the model to the other fourteen, predict the student left out, and square the miss. Do this for each of the fifteen in turn and add the squares. This is <a href="../../#term-leave-one-out">leave-one-out</a> testing, one kind of cross-validation. A column that only follows the fourteen it was fitted to will miss the fifteenth.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3, how many columns predict the students left out best?</summary>
+    <p>Two, the regression line, which misses the left-out students by 2,104.1 in all. The curve's misses add up to 2,557.0, and they grow from there: with seven columns the curve fits the fourteen closely and swings far from the student left out. Fitting the data you have more closely than the pattern deserves is called <a href="../../#term-overfitting">overfitting</a>.</p>
+  </details>
+  <div class="plate" id="plate-3">
+    <p class="plate-title"><b>Plate 3</b> · More columns, new students</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="looCv" class="plane" aria-label="The fifteen as crimson points, hours across from 0 to 12 and marks up from 0 to 100. The model fitted with the chosen number of columns of powers of the hours is drawn in green. When the left-out view is on, a grey-blue ring marks the student left out and a dashed grey-blue curve shows the model fitted without them."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose how many columns of powers the model uses: 1, then hours, then hours², and so on. Then step through the students to see each one left out and predicted.</p>
+        <div class="ctl">
+          <label for="looK">Columns: <output id="looKOut">2</output></label>
+          <input type="range" id="looK" min="1" max="11" step="1" value="2">
+        </div>
+        <div class="row" role="group" aria-label="Leave one out">
+          <button class="btn" type="button" id="looNext">Leave out the next student</button>
+          <button class="tog" type="button" id="looOff">Fit all fifteen</button>
+        </div>
+        <dl class="ro">
+          <dt>Columns</dt><dd id="looCols"></dd>
+          <dt>Fitted, squares</dt><dd id="looFit"></dd>
+          <dt>Left out, squares</dt><dd id="looOut"></dd>
+          <dt>Student left out</dt><dd id="looOne"></dd>
+        </dl>
+        <p class="status" id="looStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The left-out sum is smallest at two columns and rises after it: 4,408.2 with one column, 2,104.1 with two, 2,557.0 with three, 3,050.7 with four, and over 18,000 with six. With eleven columns it cannot be computed at all, because leaving out a student whose hours no one else shares leaves only ten numbers of hours for eleven columns, and the columns are then dependent. For the fifteen, the line is the model to keep.</p>
+    <p><strong>Beyond the data.</strong> The two best models also disagree outside the cloud. The curve has its top at about 16.2 hours, so it predicts that studying 25 hours gives about 67; the line predicts 136, more than the test allows. Neither can be trusted there, as <a href="../../../statistics/regression-line/#l3">Statistics lesson 8</a> said of extrapolation: a model learns only from the hours it has seen.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>From two columns to three, the fitted sum of squares falls from 1,680 to 1,650.2, but the left-out sum rises from 2,104.1 to 2,557.0. Why can both happen?</p><div class="opts"><button class="opt" type="button">The curve has a mistake in it: a better fit must predict better</button><button class="opt" type="button" data-correct>The extra column bends the model towards the students it was fitted to, and the bend misses the student left out</button><button class="opt" type="button">The two sums cannot be compared, because leaving out a student changes the data</button></div><p class="fb" hidden aria-live="polite">A new column can only lower the fitted sum, because it is fitted to those very students. The left-out sum asks a harder question, how well the model predicts a student it did not see, and an extra bend can make that worse. Both sums are over the same fifteen students, so they can be compared, and the comparison is the point.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">The normal equations by hand, from one column to three</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">One column, the mean; three columns, solved by elimination; and a column that repeats the others.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>One column of 1s.</strong> The normal equation is one number: the 1s dotted with the 1s is 15, and the 1s dotted with the marks is their total, 900. So 15<span class="m">a</span> = 900 and <span class="m">a</span> = 60, the mean. <a href="../../../statistics/mean-and-median/#l5">Statistics lesson 1</a> found the same: the best single guess, by squared misses, is the mean.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Three columns: build <span class="vec">X</span><sup>T</sup><span class="vec">X</span>.</strong> Its entries are sums over the fifteen: of 1 (15), of the hours (90), of the hours squared (675), cubed (5,875.5) and to the fourth power (55,718.25). <span class="vec">X</span><sup>T</sup><span class="vec">b</span> holds the sums of the marks (900), of the hours times the marks (5,940) and of the hours squared times the marks (47,662). The sum of the hours squared appears twice, as 1s · hours² and as hours · hours.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Take multiples of one equation from the others.</strong> This is <a href="../../#term-elimination">elimination</a>, the move of <a href="../../systems-of-linear-equations/#l4">lesson 11's Layer 4</a> with one more equation. Lesson 13, elimination, which does it for any number of equations, is still to be written.</p>
+    </div></li>
+  </ol>
+  <div class="eq big" aria-label="X transpose X equals the rows 15, 90, 675; 90, 675, 5,875.5; 675, 5,875.5, 55,718.25. X transpose b equals 900, 5,940, 47,662."><span class="vec">X</span><sup>T</sup><span class="vec">X</span> = <span class="mat m3"><span>15</span><span>90</span><span>675</span><span>90</span><span>675</span><span>5,875.5</span><span>675</span><span>5,875.5</span><span>55,718.25</span></span>, &nbsp; <span class="vec">X</span><sup>T</sup><span class="vec">b</span> = (900, 5,940, 47,662)</div>
+  <div class="worked">
+    <p class="plate-title"><b>Worked example</b> · the curve's three amounts</p>
+    <p>Take 6 times the first equation from the second: 135<span class="m">b</span> + 1,825.5<span class="m">c</span> = 540. Take 45 times the first from the third: 1,825.5<span class="m">b</span> + 25,343.25<span class="m">c</span> = 7,162. Take 1,825.5 ÷ 135, about 13.52, times the new second equation from the new third: about 658.43<span class="m">c</span> = −140, so <span class="m">c</span> ≈ −0.2126. Then <span class="m">b</span> = (540 + 1,825.5 × 0.2126) ÷ 135 ≈ 6.875, and from the first equation, <span class="m">a</span> = (900 − 90<span class="m">b</span> − 675<span class="m">c</span>) ÷ 15 ≈ 28.32.</p>
+    <p><span class="check">Check:</span> student 10, at 6 hours, is predicted 28.32 + 6.875 × 6 − 0.2126 × 36 ≈ 61.91, close to the line's 60 at the mean hours, and the fifteen gaps add up to 0.</p>
+  </div>
+  <div class="prose">
+    <p><strong>A column that repeats the others.</strong> Add a column of hours measured in minutes, 60 times the hours, to the line. The column space does not grow, so the closest point stays the same, but the recipe is no longer unique: <span class="vec">X</span><sup>T</sup><span class="vec">X</span> crushes space, as <a href="../../least-squares/#l4">lesson 16's Layer 4</a> found, and elimination stops at a 0 where it needs a number to divide by. <code>leastSquares</code> then returns null.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Five invented students score 50, 60, 64, 66 and 90. Least squares with the single column of 1s predicts the same mark for each of them. Which mark?</p><div class="opts"><button class="opt" type="button">64, the median</button><button class="opt" type="button" data-correct>66, the mean</button><button class="opt" type="button">70, halfway between the lowest and the highest</button></div><p class="fb" hidden aria-live="polite">The normal equation is 5<span class="m">a</span> = 50 + 60 + 64 + 66 + 90 = 330, so <span class="m">a</span> = 66, the mean. The median, 64, makes the plain distances smallest, not the squared ones. Halfway between 50 and 90 is the middle of the range, which neither measure uses.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Curves that need logs, and models that are not linear at all</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A power curve fitted after taking logs, and what that changes.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Check 1 set aside mark = <span class="m">k</span> × hours<sup><span class="m">p</span></sup>: its power <span class="m">p</span> is not an amount of a column. Take the natural log of both sides: log mark = log <span class="m">k</span> + <span class="m">p</span> × log hours. Now the amounts are log <span class="m">k</span> and <span class="m">p</span>, the columns are 1s and the logs of the hours, and the target is the logs of the marks, so linear regression applies. It gives log <span class="m">k</span> ≈ 3.391 and <span class="m">p</span> ≈ 0.399, so mark ≈ 29.71 × hours<sup>0.399</sup>.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: is 29.71 × hours<sup>0.399</sup> the power curve with the smallest sum of squared gaps in marks?</summary>
+    <p>No. It leaves about 1,698.3 in marks. It made the squared gaps in the logs of the marks smallest, which weighs a miss of 5 at a mark of 33 more than the same miss at 81. The best power curve in marks is about 30.62 × hours<sup>0.392</sup>, leaving about 1,681.1, still a little more than the line's 1,680.</p>
+  </details>
+  <div class="prose">
+    <p>That best power curve cannot come from one projection. For each power <span class="m">p</span>, the column hours<sup><span class="m">p</span></sup> is fixed, and the best <span class="m">k</span> is a one-column projection, (column · marks) ÷ (column · column); the 0.392 was found by trying powers until the sum stopped falling. Models such as mark = 100 − <span class="m">k</span> × 0.8<sup>hours</sup> with an unknown base are found the same way, step by step, as the gradient descent fruit of the Differentiation leaf will show. It is still to be written.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Linear regression fits a model that is a recipe of columns, the columns of the design matrix <span class="vec">X</span>, by least squares: the amounts solve <span class="vec">X</span><sup>T</sup><span class="vec">X</span><span class="vec">β̂</span> = <span class="vec">X</span><sup>T</sup><span class="vec">b</span>, and the fit is the projection of the data onto the column space. Fit alone never rejects a column; leaving data out can.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1" data-level="seed" data-mode="number" data-answer="8.673" data-tolerance="0.01">
+  <div class="chead"><span class="chip seed">Seed</span><h3>One curved column</h3></div>
+  <p class="needs">Needs: this fruit (Layers 1 and 2), <a href="../../projection/">lesson 15</a>.</p>
+  <p>Three invented students study 1, 2 and 3 hours and score 20, 50 and 70. Fit the model mark = <span class="m">c</span> × hours², with the single column of hours squared, by least squares. What is <span class="m">c</span>? Commit a decimal to two places.</p>
+  <form class="commit"><label><span>The amount <span class="m">c</span></span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the design matrix. How many columns does it have, and what are its three numbers?</p></details><details class="hint"><summary>Hint 2</summary><p>One column: the projection of the marks onto one arrow, as lesson 15 found for a line, is (column · marks) ÷ (column · column).</p></details><details class="hint"><summary>Hint 3</summary><p>The column is (1, 4, 9). Its dot product with the marks (20, 50, 70) is 20 + 200 + 630.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The design matrix is one column, the hours squared, (1, 4, 9). With one column the normal equation is one number: (1, 4, 9) · (1, 4, 9) <span class="m">c</span> = (1, 4, 9) · (20, 50, 70), so 98<span class="m">c</span> = 850 and <span class="m">c</span> = 850 ÷ 98 ≈ <strong>8.67</strong>. The predictions are about 8.7, 34.7 and 78.1.</p><p>The column is curved, yet the method is the one-column projection of lesson 15: a curved column is a column like any other.</p></details>
+</article>
+<article class="challenge" id="challenge-2" data-level="branch" data-mode="number" data-answer="4.324" data-tolerance="0.01">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Same curve, other columns</h3></div>
+  <p class="needs">Needs: this fruit (Layers 1 and 2), <a href="../../least-squares/">lesson 16</a>.</p>
+  <p>Fit the fifteen with the columns 1s, hours − 6 and (hours − 6)², that is, with the hours measured from 6. What amount does least squares give the column hours − 6? Commit a decimal to two places.</p>
+  <form class="commit"><label><span>The amount on hours − 6</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Can every recipe of the new columns be written as a recipe of 1s, hours and hours², and the other way round?</p></details><details class="hint"><summary>Hint 2</summary><p>The two sets of columns have the same column space, so the closest point, the fitted curve, is the same. Only the amounts change.</p></details><details class="hint"><summary>Hint 3</summary><p>Expand <span class="m">A</span> + <span class="m">B</span>(hours − 6) + <span class="m">C</span>(hours − 6)² and match it with 28.32 + 6.875 × hours − 0.2126 × hours².</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The new columns are recipes of the old ones (hours − 6 is hours minus 6 times the 1s), and the old ones of the new, so the column space is the same and least squares finds the same curve. Expand: <span class="m">A</span> + <span class="m">B</span>(hours − 6) + <span class="m">C</span>(hours − 6)² has <span class="m">C</span> on hours², so <span class="m">C</span> ≈ −0.2126; it has <span class="m">B</span> − 12<span class="m">C</span> on hours, so <span class="m">B</span> = 6.875 + 12 × (−0.2126) ≈ <strong>4.32</strong>; and <span class="m">A</span> ≈ 61.91, the curve's prediction at 6 hours.</p><p>The reframe: a model is its column space, and the amounts depend on which columns span it. Here <span class="m">B</span> is the slope of the curve at 6 hours, close to the line's 4. Measuring from the mean hours also makes the columns 1s and hours − 6 perpendicular, the idea lesson 17, orthonormal bases and Gram–Schmidt, will take further.</p></details>
+</article>
+<article class="challenge" id="challenge-3" data-level="canopy" data-mode="number" data-answer="26.944" data-tolerance="0.01">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>A column that is a step</h3></div>
+  <p class="needs">Needs: this fruit (Layers 1 and 2), <a href="../../../statistics/mean-and-median/">lesson 1 of Statistics</a> (the mean as the best single guess) and the fifteen.</p>
+  <p>Fit the fifteen with two columns: the 1s, and a step column that is 1 for each student who studies 6 hours or more and 0 for the rest. What amount does least squares give the step column? Commit a decimal to two places.</p>
+  <form class="commit"><label><span>The amount on the step</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The model predicts only two marks: <span class="m">a</span> for students under 6 hours, and <span class="m">a</span> + <span class="m">s</span> for the rest. Which students are in each group?</p></details><details class="hint"><summary>Hint 2</summary><p>Within one group every student gets the same prediction. What single prediction makes a group's squared misses smallest?</p></details><details class="hint"><summary>Hint 3</summary><p>Students 1 to 9 study under 6 hours and students 10 to 15 study 6 or more. Each group's prediction is its mean mark.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The 1s and the step span the same space as two separate columns, one marking each group, so least squares predicts each group by its own mean, as Statistics lesson 1 found for one list. Students 1 to 9 score 443 in all, a mean of 443 ÷ 9 ≈ 49.22, which is <span class="m">a</span>. Students 10 to 15 score 457, a mean of 457 ÷ 6 ≈ 76.17, which is <span class="m">a</span> + <span class="m">s</span>. So <span class="m">s</span> = 457 ÷ 6 − 443 ÷ 9 = 485 ÷ 18 ≈ <strong>26.94</strong>, the difference of the two group means. The normal equations agree: the gaps add up to 0 over everyone and over the second group, so over each group.</p><p>This model leaves 22,075 ÷ 18 ≈ 1,226.4, less than the line's 1,680, with the same number of columns. But the 6 was chosen after looking at the cloud, and a column chosen by looking fits the data it was chosen on. A column of 1s and 0s is how a regression takes in groups, such as two classes or two teachers.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>the end of Route 3, and the lessons it opens</b></p>
+  <p>This fruit ends the Best line route: from the middle of one list to a model of many columns, fitted by one projection and tested by leaving data out. The line leaves 1,680 of the 3,840 by which the marks spread round their mean. Lesson 10 of the Statistics and data leaf, what the line explains: coefficient of determination, turns that into one share. In this leaf, lesson 17, orthonormal bases and Gram–Schmidt, makes the columns perpendicular so that each amount is a shadow, and the gradient descent fruit of the Differentiation leaf fits models that are not linear in their amounts. All three are still to be written.</p>
+  <p class="exit">The line leaves 1,680 of the 3,840. What share of the spread in marks does it explain?</p>
+  <p class="small routes">The lessons the Best line route added, in the order they were built. Linear algebra: <a href="../../projection/">15, projection</a>. Statistics and data: <a href="../../../statistics/mean-and-median/">1, mean and median</a>; <a href="../../../statistics/standard-deviation/">2, standard deviation</a>; <a href="../../../statistics/scatter-plots/">6, scatter plots</a>; <a href="../../../statistics/covariance/">7, covariance</a>; <a href="../../../statistics/regression-line/">8, the regression line</a>. Linear algebra: <a href="../../least-squares/">16, least squares</a>. The route also stands on lessons 1 to 12 and 14 of this leaf, which the <a href="../hill-cipher/">Cipher route</a> and the <a href="../pagerank/">Ranking route</a> built first.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>This fruit hangs from lesson 16 and ends Route 3, the Best line route. It is not counted among the leaf's 21 lessons. Statistics lesson 8 taught the least-squares line by completing a square, and lesson 16 read the same line as a projection onto two columns; the fruit keeps the projection and changes the columns. Its claim is that a model is a choice of columns, that least squares fits any such choice with the same normal equations, and that the fit alone can never reject a column, so a model must be chosen another way.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1 lets the learner switch the columns of 1s and hours on and off before the design matrix is named: one column gives a flat line at 60 or a line through the origin, both give the regression line. The column of hours² opens only after the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks what a third column does to the line's 1,680 (it falls a little, to about 1,650.2); its distractors are that a curve rises, stays the same, or halves the sum. Layer 2 asks whether the curve's gaps times the hours squared add up to 0 (yes; for the line they give −140); Layer 3 asks how many columns predict left-out students best (two); Layer 5 asks whether the curve fitted after logs is the best power curve in marks (no).</li>
+      <li><strong>Misconception first.</strong> "Linear regression fits straight lines" is cleared in Layer 1 with paint mixed from three tins against a model from three columns; the comparison breaks at negative amounts. "More columns make a better model" is cleared in Layer 2, by the fact that a column never raises the sum of squares, and in Layer 3, by leave-one-out testing.</li>
+      <li><strong>Statement.</strong> The normal equations <span class="vec">X</span><sup>T</sup><span class="vec">X</span><span class="vec">β̂</span> = <span class="vec">X</span><sup>T</sup><span class="vec">b</span> for any number of columns; the fit is the projection of the marks onto the column space; the error is perpendicular to every column. For the fifteen: 1s alone 60, leaving 3,840; hours alone 8.8, leaving 5,568; the line 36 + 4 × hours, 1,680; the curve 28.32 + 6.875 × hours − 0.2126 × hours², about 1,650.2 (exactly 32,597,040 ÷ 19,753). sam.js gains <code>powerColumns</code> and <code>leastSquares</code> for the fruit, and <code>eliminate</code> under lesson 13, used early, since that lesson is still to be written.</li>
+      <li><strong>Application.</strong> Leave-one-out testing over 1 to 11 columns of powers: the fitted sums 3,840, 1,680, 1,650.2, 1,596.7, 1,464.9, 1,457.4, 1,323.4, 799.6, 664.1, 351.9 and 339.5; the left-out sums 4,408.2, 2,104.1, 2,557.0, 3,050.7, 3,471.7, 18,016.3, 92,004.5, 29,474.5, about 2.03 million, about 2.09 million, and none for eleven columns. The 339.5 is what remains among students with the same hours (3, 3.5, 5 and 11 hours). Extrapolation: the curve's top is at about 16.2 hours.</li>
+      <li><strong>Specifics.</strong> The 1s alone give the mean; the curve's 3 × 3 normal equations built from five sums of powers and three sums with the marks, and solved by elimination; a repeated column leaves the closest point unique and the recipe not.</li>
+      <li><strong>Exploration.</strong> A power curve fitted after taking natural logs, 29.71 × hours<sup>0.399</sup>, leaves about 1,698.3 in marks, while the best power curve in marks, 30.62 × hours<sup>0.392</sup>, found by trying powers, leaves about 1,681.1. Models that are not linear in their amounts are left to the gradient descent fruit.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: linear means a straight line. Q2: the mark, or the amounts, belong in a row of the design matrix. Q3: a column can raise the sum of squares. Q4: only the line's two sums are 0. Q5: a better fit always predicts better, or the two sums cannot be compared. Q6: the single column of 1s gives the median or the middle of the range.</li>
+      <li><strong>Challenges.</strong> Seed 1 is hard because the learner must see that a curved column is still one column, so the one-column projection of lesson 15 applies (850 ÷ 98 ≈ 8.67). Branch 2 is hard because it needs the reframe that a model is its column space: columns that span the same space give the same curve, and the amounts follow by expanding (4.32, the curve's slope at 6 hours). Canopy 3 crosses into Statistics lesson 1: a step column splits the students into two groups, each predicted by its mean, so the amount is the difference of the means, 485 ÷ 18 ≈ 26.94; its solution notes that the step leaves 1,226.4 with two columns, a warning about columns chosen after looking at the data.</li>
+      <li><strong>Plate purposes.</strong> Plate 1: a model is a choice of columns, and each choice is fitted by least squares; the column of hours² lowers the sum of squares only a little. Plate 2: the normal equations as a table of dot products, one row per column, and the error perpendicular to every column of the chosen model; it is an HTML table inside the plate because its point is arithmetic. Plate 3: the fitted sum of squares falls with every column, while the sum for students left out is smallest at two columns.</li>
+      <li><strong>Choices recorded.</strong> The page is a fruit, so its plates are numbered 1 to 3 without a lesson number and it carries no lesson strip; its eyebrow says fruit. Data points are crimson, the fitted model green, the left-out student and its model grey-blue, the axes slate. Plate 3 fits its powers of (hours − 6.5) ÷ 4.5 rather than of the hours, which spans the same columns and so gives the same curves and sums, while keeping the computer's arithmetic steady for eleven columns. The fifteen are the Statistics leaf's cast object, unchanged. Every number on the page was computed by script with exact fractions where they exist and checked with the two libraries.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1 to 3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../../sam.js (dot, powerColumns, leastSquares); drawing from PL in assets/plane.js.
+   The fifteen are the Statistics leaf's invented students (../../../statistics/data/fifteen.csv). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function thousands(n, d){ var s = fmt(n, d === undefined ? 1 : d); return Math.abs(n) >= 1000 ? s.replace(/^(−?)(\d+?)(\d{3})(\d{3})?(?=\.|$)/, function(m, sg, a, b, c){ return sg + a + ',' + b + (c ? ',' + c : ''); }) : s; }
+function sig(x){ if (Math.abs(x) < 1e-9) return '0'; var s = Number(x.toPrecision(4)).toString(); return s.replace('-', '\u2212'); }
+var HOURS = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var MARKS = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+var SUP = ['', '', '\u00b2', '\u00b3', '\u2074', '\u2075', '\u2076', '\u2077', '\u2078', '\u2079', '\u00b9\u2070'];
+var SQ = '\u00b2', NAMES = ['1s', 'hours', 'hours' + SQ];
+var COLS = [HOURS.map(function(){ return 1; }), HOURS.slice(), HOURS.map(function(h){ return h * h; })];
+function value(x, k, h){ return k === 0 ? x : k === 1 ? x * h : x * h * h; }
+function modelText(keys, x){
+  var s = '';
+  keys.forEach(function(k, i){
+    var a = x[i], term = k === 0 ? '' : k === 1 ? '\u00a0×\u00a0hours' : '\u00a0×\u00a0hours' + SQ, mag = sig(Math.abs(a)) + term;
+    s += i === 0 ? (a < 0 ? '\u2212' : '') + mag : (a < 0 ? ' \u2212 ' : ' + ') + mag;
+  });
+  return s;
+}
+/* the cloud's frame: hours 0 to 12 across, marks 0 to 100 up */
+function frame(p){
+  var c = p.ctx, h, m;
+  c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+  for (h = 2; h <= 12; h += 2){ c.moveTo(p.X(h), p.Y(0)); c.lineTo(p.X(h), p.Y(100)); }
+  for (m = 20; m <= 100; m += 20){ c.moveTo(p.X(0), p.Y(m)); c.lineTo(p.X(12), p.Y(m)); }
+  c.stroke(); c.restore();
+  c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath();
+  c.moveTo(p.X(0), p.Y(100)); c.lineTo(p.X(0), p.Y(0)); c.lineTo(p.X(12), p.Y(0)); c.stroke(); c.restore();
+  function text(s, x, y, col, align){ c.save(); c.font = '500 10.5px ' + P.MONO; c.textAlign = align || 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = C.paper; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y); c.restore(); }
+  for (h = 0; h <= 12; h += 2) text(fmt(h), p.X(h), p.Y(0) + 11, C.ink);
+  for (m = 20; m <= 100; m += 20) text(fmt(m), p.X(0) - 5, p.Y(m), C.ink, 'right');
+  text('hours a week', p.X(12), p.Y(0) + 25, C.muted, 'right');
+  text('mark', p.X(0) + 6, p.Y(100), C.muted, 'left');
+}
+function clipPlot(p){ var c = p.ctx; c.beginPath(); c.rect(p.X(0), p.Y(100), p.X(12) - p.X(0), p.Y(0) - p.Y(100)); c.clip(); }
+function curve(p, f, col, o){
+  o = o || {}; var c = p.ctx; c.save(); clipPlot(p);
+  c.strokeStyle = col; c.lineWidth = o.w || 2.75; if (o.dash) c.setLineDash(o.dash);
+  c.beginPath();
+  for (var i = 0; i <= 240; i++){ var h = i / 20, y = f(h), py = Math.max(-2000, Math.min(4000, p.Y(y))); if (i === 0) c.moveTo(p.X(h), py); else c.lineTo(p.X(h), py); }
+  c.stroke(); c.restore();
+}
+function radius(p){ return P.clamp(p.unit() * 0.2, 4.5, 6.5); }
+
+/* ========== Plate 1: choose the columns ========== */
+(function(){
+  var cv = $('heroCv'), st = $('heroStatus'), p = new P.Plane(cv, { x0: -1.8, x1: 12.8, y0: -13, y1: 105 });
+  var tb = all('#plate-1 [data-col]'), on = [true, true, false], predicted = false;
+  function keys(){ return [0, 1, 2].filter(function(k){ return on[k]; }); }
+  function fit(){ var K = keys(); return K.length ? { K: K, r: leastSquares(K.map(function(k){ return COLS[k]; }), MARKS) } : null; }
+  function predict(F, h){ var s = 0; F.K.forEach(function(k, i){ s += value(F.r.x[i], k, h); }); return s; }
+  function draw(){
+    p.fit(); frame(p);
+    var F = fit(), r = radius(p);
+    if (F){
+      curve(p, function(h){ return predict(F, h); }, C.eig);
+      HOURS.forEach(function(h, i){ p.line(h, MARKS[i], h, F.r.p[i], C.v, { dash: [4, 3], w: 1.5 }); });
+    }
+    HOURS.forEach(function(h, i){ p.dot(h, MARKS[i], r, C.v); });
+  }
+  function update(){
+    draw();
+    var F = fit();
+    tb.forEach(function(b){ var k = +b.getAttribute('data-col'); b.setAttribute('aria-pressed', String(on[k])); b.disabled = k === 2 && !predicted; });
+    $('heroCols').textContent = F ? F.K.map(function(k){ return NAMES[k]; }).join(', ') : 'none';
+    $('heroModel').textContent = F ? modelText(F.K, F.r.x) : 'no model: choose a column';
+    $('heroSq').textContent = F ? thousands(dot(F.r.e, F.r.e)) : '';
+    st.className = 'status';
+    if (!F) st.textContent = 'Switch on at least one column.';
+    else if (!predicted) st.textContent = 'Try one column, then both. Answer the prediction to open the column of hours' + SQ + '.';
+    else if (F.K.length === 3) st.textContent = 'Three columns: the sum of squares falls from 1,680 to about 1,650.2, and the curve bends down a little.';
+    else st.textContent = 'Each choice of columns is a model, and least squares fits it. Compare the squares added.';
+  }
+  tb.forEach(function(b){ b.addEventListener('click', function(){ var k = +b.getAttribute('data-col'); on[k] = !on[k]; update(); }); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 2: the normal equations, column by column ========== */
+(function(){
+  var mb = all('#plate-2 [data-m]'), st = $('neStatus'), m = '01';
+  function keysOf(code){ return code.split('').map(Number); }
+  function cell(tag, txt, cls){ var e = document.createElement(tag); e.textContent = txt; if (cls) e.className = cls; return e; }
+  function update(){
+    var K = keysOf(m), cols = K.map(function(k){ return COLS[k]; }), r = leastSquares(cols, MARKS);
+    var head = $('neHead'), body = $('neBody'), tr = document.createElement('tr');
+    head.textContent = ''; body.textContent = '';
+    tr.appendChild(cell('th', '·', 'corner'));
+    K.forEach(function(k){ tr.appendChild(cell('th', NAMES[k])); });
+    tr.appendChild(cell('th', 'marks'));
+    head.appendChild(tr);
+    K.forEach(function(k, i){
+      var tline = document.createElement('tr'), th = cell('th', NAMES[k]); th.scope = 'row'; tline.appendChild(th);
+      K.forEach(function(j){ tline.appendChild(cell('td', thousands(dot(COLS[k], COLS[j]), 2))); });
+      tline.appendChild(cell('td', thousands(dot(COLS[k], MARKS), 2), 'b'));
+      body.appendChild(tline);
+    });
+    $('neX').textContent = K.map(function(k, i){ return NAMES[k] + '\u00a0' + sig(r.x[i]); }).join(', ');
+    $('neSq').textContent = thousands(dot(r.e, r.e));
+    $('neE').textContent = K.map(function(k){ return NAMES[k] + '\u00a0' + fmt(dot(r.e, COLS[k]), 6); }).join(', ');
+    $('neE2').textContent = fmt(dot(r.e, COLS[2]), 6).replace(/^(−?)(\d+)(\d{3})/, '$1$2,$3');
+    mb.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === m)); });
+    var perp = K.indexOf(2) >= 0;
+    st.className = 'status' + (perp ? ' on' : '');
+    st.textContent = perp ? 'The gaps are perpendicular to all three columns, hours' + SQ + ' included.'
+      : 'The gaps are perpendicular to the model\u2019s own columns only: their dot product with hours' + SQ + ' is not 0.';
+  }
+  mb.forEach(function(b){ b.addEventListener('click', function(){ m = b.getAttribute('data-m'); update(); }); });
+  update();
+})();
+
+/* ========== Plate 3: more columns, new students ========== */
+(function(){
+  var cv = $('looCv'), st = $('looStatus'), p = new P.Plane(cv, { x0: -1.8, x1: 12.8, y0: -13, y1: 105 });
+  var slider = $('looK'), off = $('looOff'), k = 2, out = -1;
+  /* powers of t = (hours - 6.5) / 4.5 span the same columns as powers of the hours */
+  function t(h){ return (h - 6.5) / 4.5; }
+  var T = HOURS.map(t);
+  function fitOn(idx){ return leastSquares(powerColumns(idx.map(function(i){ return T[i]; }), k - 1), idx.map(function(i){ return MARKS[i]; })); }
+  function at(r, h){ var s = 0, u = t(h); for (var j = 0; j < r.x.length; j++) s += r.x[j] * Math.pow(u, j); return s; }
+  var ALL = HOURS.map(function(h, i){ return i; });
+  function looSum(){
+    var tot = 0;
+    for (var i = 0; i < 15; i++){
+      var r = fitOn(ALL.filter(function(j){ return j !== i; }));
+      if (!r) return null;
+      var miss = MARKS[i] - at(r, HOURS[i]); tot += miss * miss;
+    }
+    return tot;
+  }
+  function draw(){
+    p.fit(); frame(p);
+    var R = fitOn(ALL), rad = radius(p);
+    if (R) curve(p, function(h){ return at(R, h); }, C.eig);
+    if (out >= 0){
+      var r = fitOn(ALL.filter(function(j){ return j !== out; }));
+      if (r){ curve(p, function(h){ return at(r, h); }, C.av, { w: 2, dash: [6, 4] }); p.line(HOURS[out], MARKS[out], HOURS[out], at(r, HOURS[out]), C.av, { w: 1.75, dash: [3, 3] }); }
+    }
+    HOURS.forEach(function(h, i){ p.dot(h, MARKS[i], rad, C.v); });
+    if (out >= 0) p.dot(HOURS[out], MARKS[out], rad + 4, C.av, { ring: true, fill: 'transparent', lw: 2.5 });
+  }
+  function update(){
+    draw();
+    var R = fitOn(ALL), L = looSum();
+    $('looKOut').textContent = String(k);
+    $('looCols').textContent = k <= 5 ? ['1s', 'hours', 'hours' + SQ, 'hours\u00b3', 'hours\u2074'].slice(0, k).join(', ') : '1s, hours, hours' + SQ + ', ..., hours' + SUP[k - 1];
+    $('looFit').textContent = thousands(dot(R.e, R.e));
+    $('looOut').textContent = L === null ? 'cannot be computed: too few different hours' : thousands(L);
+    if (out >= 0){
+      var r = fitOn(ALL.filter(function(j){ return j !== out; }));
+      $('looOne').textContent = r ? 'student ' + (out + 1) + ', ' + fmt(HOURS[out]) + ' hours, mark ' + MARKS[out] + ', predicted ' + fmt(at(r, HOURS[out]), 1) : 'student ' + (out + 1) + ': no unique model without them';
+    } else $('looOne').textContent = 'none: the model is fitted to all fifteen';
+    off.setAttribute('aria-pressed', String(out < 0));
+    st.className = 'status' + (k === 2 ? ' on' : '');
+    st.textContent = L === null ? 'Eleven columns pass through the mean mark at each of the eleven numbers of hours, but leave a student out and the columns are dependent.'
+      : k === 2 ? 'Two columns: the smallest left-out sum of any number of columns.'
+      : k < 2 ? 'One column predicts every student the mean of the others.'
+      : 'The fitted sum is lower than with two columns, but the left-out sum is higher.';
+  }
+  slider.addEventListener('input', function(){ k = +slider.value; update(); });
+  $('looNext').addEventListener('click', function(){ out = (out + 1) % 15; update(); });
+  off.addEventListener('click', function(){ out = -1; update(); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>
