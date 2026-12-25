@@ -41,3 +41,10 @@ function sd(xs){
   for (var i = 0; i < d.length; i++) total += d[i] * d[i];
   return Math.sqrt(total / d.length);
 }
+
+// page 06: meanPoint. The centre of a cloud of pairs: the mean of the first variable and the
+// mean of the second, as one point [x, y]. The two arrays hold one value for each member.
+// meanPoint([1, 2, 3], [2, 4, 9]) is [2, 5]; the fifteen's hours and marks give [6, 60].
+function meanPoint(xs, ys){
+  return [mean(xs), mean(ys)];
+}

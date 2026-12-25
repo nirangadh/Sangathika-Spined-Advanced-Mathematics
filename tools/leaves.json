@@ -3733,7 +3733,7 @@
      "title": "The cloud",
      "standard_term": "scatter plots",
      "slug": "scatter-plots",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>scatter plot</b> draws each pair of values as one point, so a dataset of pairs becomes a cloud.",
      "demos": [
       {
@@ -3754,7 +3754,22 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the cloud and its centre at the two means"
+     "forward": "the cloud and its centre at the two means",
+     "seo_title": "Scatter plots: a dataset of pairs as a cloud",
+     "description": "A scatter plot draws each pair of values as one point, so a dataset of pairs becomes a cloud. Tap the students and predict where most sit.",
+     "idea": "A scatter plot draws each pair of values as one point, so a dataset of pairs becomes a cloud.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "scatter plot",
+      "mean point",
+      "positive association",
+      "negative association"
+     ],
+     "card": "#cloudCv",
+     "published": "2026-12-25"
     },
     {
      "number": 7,
@@ -4097,6 +4112,36 @@
      "term": "mean absolute deviation",
      "page": 2,
      "def": "The mean of the plain distances from the mean, with the signs dropped and nothing squared: 2.6 hours for the fifteen, against a standard deviation of 3."
+    },
+    {
+     "term": "scatter plot",
+     "page": 6,
+     "def": "A plot that draws each pair of values as one point, the first value across and the second up, so that a dataset of pairs becomes a cloud. Also called a scatter graph."
+    },
+    {
+     "term": "the cloud",
+     "page": 6,
+     "def": "This leaf's house word for the points of a scatter plot, such as the fifteen drawn with hours across and marks up."
+    },
+    {
+     "term": "mean point",
+     "page": 6,
+     "def": "The centre of a scatter plot: the mean of the values across and the mean of the values up, as one point. For the fifteen it is (6, 60)."
+    },
+    {
+     "term": "positive association",
+     "page": 6,
+     "def": "Two variables have a positive association when larger values of one tend to go with larger values of the other: the cloud leans up from left to right."
+    },
+    {
+     "term": "negative association",
+     "page": 6,
+     "def": "Two variables have a negative association when larger values of one tend to go with smaller values of the other: the cloud leans down from left to right."
+    },
+    {
+     "term": "agreeing pair",
+     "page": 6,
+     "def": "Two members of a dataset of pairs in which the one with the larger first value also has the larger second value, so the line joining their points rises. In a disagreeing pair it falls."
     }
    ],
    "teacher": "Three parts. Part I, one list of numbers (lessons 1 to 5), finds the middle of a dataset with the mean and the median, its spread with the standard deviation, its quartiles and box plot, its shape in a histogram, and each value's standard score. Part II, two lists side by side (lessons 6 to 12), draws pairs as a scatter plot, measures how the cloud leans with the covariance, fits the regression line by least squares, reads the correlation and the coefficient of determination, watches one point pull the line, and gathers every variance and covariance into a symmetric matrix, where the leaf meets Linear algebra. Part III, from a few to many (lessons 13 to 16), takes random samples and asks how much their means wobble, how wide a confidence interval must be, and how often chance alone could explain a pattern. One dataset runs through the leaf: the fifteen, the weekly study hours and module marks of fifteen invented students, published as CC0 data in this leaf's data folder. Variances and covariances divide by the number of values, n, throughout; the n − 1 of sample statistics is named where it matters and never used in a computed value."
