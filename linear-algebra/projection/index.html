@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Projection onto a subspace, visually | Sangathika</title>
+<meta name="description" content="The projection of a vector onto a subspace is the closest point in it. Drag a point over a tilted board, predict the nearest point, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/projection/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Projection onto a subspace, visually">
+<meta property="og:description" content="The projection of a vector onto a subspace is the closest point in it. Drag a point over a tilted board, predict the nearest point, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/projection/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-projection.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Projection onto a subspace lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Projection onto a subspace","description":"The projection of a vector onto a subspace is the closest point in it. Drag a point over a tilted board, predict the nearest point, then see why.","url":"https://www.sangathika.com/linear-algebra/projection/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"projection","url":"https://www.sangathika.com/linear-algebra/#term-projection"},{"@type":"DefinedTerm","name":"subspace","url":"https://www.sangathika.com/linear-algebra/#term-subspace"},{"@type":"DefinedTerm","name":"projection matrix","url":"https://www.sangathika.com/linear-algebra/#term-projection-matrix"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":15,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.sangathika.com/assets/cards/linear-algebra-projection.png","competencyRequired":[{"@type":"DefinedTerm","name":"dot product"},{"@type":"DefinedTerm","name":"matrix-vector multiplication"},{"@type":"DefinedTerm","name":"column space and null space"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Projection onto a subspace","item":"https://www.sangathika.com/linear-algebra/projection/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 15</p>
+    <h1>Projection onto a subspace</h1>
+    <p class="idea">The <strong>projection</strong> of a vector onto a subspace is the closest point in it, and its error is perpendicular.</p>
+    <p class="lede">What is the nearest point of a flat surface to a point off it? In the plate, a flat board leans on the north axis and rises 1 step for every 2 steps east. The crimson point <span class="vec">b</span> = (1, 2, 3) hangs above it. Move the grey-blue point <span class="vec">q</span> over the board with the first two sliders, and turn the view with the other two. Which point of the board is nearest to <span class="vec">b</span>?</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The board is every recipe of <span class="vec">a</span><sub>1</sub> = (2, 0, 1), which runs up the slope, and <span class="vec">a</span><sub>2</sub> = (0, 1, 0), which runs along it. Which point of the board is closest to <span class="vec">b</span> = (1, 2, 3)?</p><div class="opts"><button class="opt" type="button">(1, 2, 0.5), straight below <span class="vec">b</span></button><button class="opt" type="button" data-correct>(2, 2, 1), further up the board, to the east</button><button class="opt" type="button">(0, 2, 0), down the board, where it meets the ground</button></div><p class="fb" hidden aria-live="polite">The gaps are 2.5 straight down, about 2.24 to (2, 2, 1) and about 3.16 to (0, 2, 0). The gap from <span class="vec">b</span> to (2, 2, 1) is (1, 2, 3) − (2, 2, 1) = (−1, 0, 2), and it meets the board at a right angle: its dot product with <span class="vec">a</span><sub>1</sub> is −2 + 0 + 2 = 0, and with <span class="vec">a</span><sub>2</sub> it is 0. The straight-down gap (0, 0, 2.5) is at right angles to <span class="vec">a</span><sub>2</sub> but not to <span class="vec">a</span><sub>1</sub>: its dot product with <span class="vec">a</span><sub>1</sub> is 2.5. The plate now draws the closest point and its gap in green.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../dot-product/">lesson 6, dot product</a>: perpendicular means dot product 0, and the foot of a shadow; <a href="../matrix-vector-multiplication/">lesson 8, matrix times vector</a>: each output number is a row dotted with the input, and the transpose; <a href="../column-space-and-null-space/">lesson 14, column space and null space</a>: everything a machine reaches.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every arrow.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-15-1">
+    <p class="plate-title"><b>Plate 15.1</b> · Drop b onto a plane</p>
+    <canvas id="heroCv" class="plane" aria-label="A view of space with three axes, east, north and up. A flat grey-blue board leans along the north axis and rises towards the east. Two slate arrows from the origin, a1 and a2, lie on the board. A crimson point b hangs above the board, with a dashed line straight down from it to the board. A grey-blue point q moves over the board with two sliders, and a dashed slate line joins it to b. After the prediction, the closest point of the board is drawn in green, with its green gap to b and a right-angle mark."></canvas>
+    <div class="ctl">
+      <label for="heroS">Amount of <span class="vec">a</span><sub>1</sub>, up the slope: <output id="heroSOut">0</output></label>
+      <input type="range" id="heroS" min="0" max="2.5" step="0.1" value="0">
+      <label for="heroU">Amount of <span class="vec">a</span><sub>2</sub>, along the slope: <output id="heroUOut">0</output></label>
+      <input type="range" id="heroU" min="-1" max="4" step="0.1" value="0">
+      <div class="row" role="group" aria-label="Jump to a point">
+        <button class="btn" type="button" id="heroDown">Straight below b</button>
+        <button class="btn" type="button" id="heroFoot" disabled>The closest point</button>
+      </div>
+      <label for="heroTurn">Turn the view: <output id="heroTurnOut">−120</output>°</label>
+      <input type="range" id="heroTurn" min="-180" max="180" step="1" value="-120">
+      <label for="heroRaise">Raise the view: <output id="heroRaiseOut">20</output>°</label>
+      <input type="range" id="heroRaise" min="0" max="80" step="1" value="20">
+    </div>
+    <dl class="ro">
+      <dt>Point <span class="vec">q</span></dt><dd id="heroQ"></dd>
+      <dt>Gap from <span class="vec">b</span></dt><dd id="heroGap"></dd>
+      <dt>Gap · <span class="vec">a</span><sub>1</sub>, gap · <span class="vec">a</span><sub>2</sub></dt><dd id="heroDots"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 15.1: move <span class="vec">q</span> over the board with the first two sliders, and turn the view with the other two. The dashed muted line drops straight down from <span class="vec">b</span>; the closest point and its gap are drawn in green once you have answered the prediction.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</a></li><li class="built"><a href="../systems-of-linear-equations/" title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</a></li><li class="built"><a href="../inverse-matrix/" title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</a></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li class="built"><a href="../column-space-and-null-space/" title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</a></li><li class="built current"><a href="../projection/" title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace" aria-current="page">15</a></li><li><span title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</span></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li class="built"><a href="../diagonalisation/" title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</a></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 14 and 6</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>A machine on 3D inputs has rank 1. What does its null space look like?</p><div class="opts"><button class="opt" type="button">A line through the origin</button><button class="opt" type="button" data-correct>A plane through the origin</button><button class="opt" type="button">A plane that misses the origin</button></div><p class="fb" hidden aria-live="polite">Rank + nullity = 3, the number of columns, so the nullity is 3 − 1 = 2: the null space is a plane. It always holds the origin, and sums and multiples of its members stay in it, as <a href="../column-space-and-null-space/#l1">Layer 1 of lesson 14, column space and null space</a>, showed. A line or a plane through the origin, made of every recipe of some arrows, is what this lesson calls a subspace.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Lesson 6 dropped the tip of <span class="vec">w</span> = (4, 2) onto the line of <span class="vec">v</span> = (3, 4), and found the foot (2.4, 3.2). What is the dot product of the drop, (4, 2) − (2.4, 3.2) = (1.6, −1.2), with <span class="vec">v</span>?</p><div class="opts"><button class="opt" type="button">20, the dot product of <span class="vec">v</span> and <span class="vec">w</span></button><button class="opt" type="button">2, the length of the drop</button><button class="opt" type="button" data-correct>0</button></div><p class="fb" hidden aria-live="polite">3 × 1.6 + 4 × (−1.2) = 4.8 − 4.8 = 0, so the drop meets the line of <span class="vec">v</span> at a right angle, as in the worked example of <a href="../dot-product/#l4">Layer 4 of lesson 6, dot product</a>. Its length is 2. This lesson shows why such a foot is the closest point of the line.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Closest means a right angle</a></li>
+    <li><a href="#l2"><span>2</span>Perpendicular to every column</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: snap to the road</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: projection by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: two shadows</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Why the closest point is where the gap meets at a right angle</h2>
+  </div>
+  <div class="prose">
+    <p>The closest point of the board to <span class="vec">b</span> is called the projection of <span class="vec">b</span> onto the board; books also call it the orthogonal projection. In the plate it is (2, 2, 1), about 2.24 from <span class="vec">b</span>. Straight below <span class="vec">b</span>, at (1, 2, 0.5), the gap is 2.5. Straight down is not the shortest way to a board that slopes.</p>
+  </div>
+  <div class="sub" style="padding-top:0">
+    <h3>Which way is shortest?</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A field</p>
+        <h3>A walk to a straight road</h3>
+        <p>You stand in a field, and a straight road runs past. The shortest walk to it meets the road at a right angle, whichever way the road runs. Walking due south is shortest only when the road runs east to west.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Space</p>
+        <h3>The drop to the board</h3>
+        <p>The shortest gap from <span class="vec">b</span> to the board meets the board at a right angle. Dropping straight down is shortest only when the board lies flat, like the ground.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>It is tempting to think that the closest point is always straight down, because on level ground it is. Closest means at a right angle to the surface, and straight down is a right angle only to a level surface. On the board, the straight-down gap (0, 0, 2.5) meets <span class="vec">a</span><sub>2</sub>, the direction along the slope, at a right angle, but not <span class="vec">a</span><sub>1</sub>, the direction up the slope.</p>
+      <p>The comparison breaks in one place. A road is a line, so the walk needs one right angle. The board is a plane, so the gap needs two: one with each direction of the board. Layer 2 asks for both at once.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Why does a right angle give the closest point? Start on a line. Lesson 3's ring <span class="vec">b</span> = (−2, −5) stayed 1.4 from the line of <span class="vec">v</span> = (3, 4), in <a href="../span/#plate-3-3">Plate 3.3 of lesson 3, span</a>. Drop it onto that line at a right angle, as lesson 6 dropped a shadow. The foot is <span class="vec">p</span> = (−3.12, −4.16), which is −1.04<span class="vec">v</span>. The gap <span class="vec">e</span> = <span class="vec">b</span> − <span class="vec">p</span> = (1.12, −0.84) is called the error. Its length is 1.4, and <span class="vec">e</span> · <span class="vec">v</span> = 3.36 − 3.36 = 0.</p>
+    <p>Now take any other point <span class="vec">q</span> of the line. The points <span class="vec">b</span>, <span class="vec">p</span> and <span class="vec">q</span> make a triangle with a right angle at <span class="vec">p</span>, so Pythagoras gives |<span class="vec">b</span> − <span class="vec">q</span>|² = |<span class="vec">e</span>|² + |<span class="vec">p</span> − <span class="vec">q</span>|². The first part is fixed, and the second part is more than 0 unless <span class="vec">q</span> is <span class="vec">p</span>. So every other point is further away. At <span class="vec">q</span> = −<span class="vec">v</span> = (−3, −4), the gap squared is 1.96 + 0.04 = 2, and the gap is about 1.41. At the origin it is 1.96 + 27.04 = 29, and the gap is about 5.39.</p>
+    <p>The same argument works on a plane, as long as the error meets every direction of the plane at a right angle: then every triangle <span class="vec">b</span>, <span class="vec">p</span>, <span class="vec">q</span> has its right angle at <span class="vec">p</span>.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 15.2, slide <span class="vec">q</span> along the line until the gap from the ring is as short as you can make it. At that point, what angle does the gap make with the line?</summary>
+    <p>A right angle. Then <span class="vec">q</span> is the foot (−3.12, −4.16), and the gap is 1.4. Press Show the foot to see the triangle and its two squares add up.</p>
+  </details>
+  <div class="plate" id="plate-15-2">
+    <p class="plate-title"><b>Plate 15.2</b> · Drop onto a line</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="lnCv" class="plane drag" tabindex="0" aria-label="A square grid with a grey-blue line through the origin and a slate arrow a along it. A crimson point b can be dragged. A grey-blue point q slides along the line with the slider, and a dashed slate line joins it to b. When the foot is shown, the closest point p is drawn in green, with the green error from p to b and a right-angle mark."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a line, drag the crimson point <span class="vec">b</span> or move it with the arrow keys, and slide <span class="vec">q</span> along the line.</p>
+        <div class="row" role="group" aria-label="Choose a line">
+          <button class="tog" type="button" data-a="3,4" aria-pressed="true">The line of <span class="vec">v</span> = (3, 4)</button>
+          <button class="tog" type="button" data-a="4,3" aria-pressed="false">A road along (4, 3)</button>
+          <button class="tog" type="button" data-a="1,0" aria-pressed="false">The east axis</button>
+        </div>
+        <div class="ctl">
+          <label for="lnD">Where <span class="vec">q</span> sits on the line: <output id="lnDOut">0</output></label>
+          <input type="range" id="lnD" min="-7" max="7" step="0.05" value="0">
+        </div>
+        <p style="margin:0"><button class="tog" type="button" id="lnFoot" aria-pressed="false">Show the foot</button></p>
+        <dl class="ro">
+          <dt>Point <span class="vec">b</span></dt><dd id="lnB"></dd>
+          <dt>Point <span class="vec">q</span></dt><dd id="lnQ"></dd>
+          <dt>Gap |<span class="vec">b</span> − <span class="vec">q</span>|</dt><dd id="lnGap"></dd>
+          <dt>Foot <span class="vec">p</span></dt><dd id="lnP"></dd>
+          <dt>Error |<span class="vec">e</span>|</dt><dd id="lnE"></dd>
+          <dt>Squares</dt><dd id="lnSq"></dd>
+        </dl>
+        <p class="status" id="lnStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>The error from <span class="vec">b</span> to the foot <span class="vec">p</span> on a line is 3 long. Another point <span class="vec">q</span> of the line is 4 from <span class="vec">p</span>. How far is <span class="vec">b</span> from <span class="vec">q</span>?</p><div class="opts"><button class="opt" type="button">7: the 3 and the 4 add</button><button class="opt" type="button" data-correct>5</button><button class="opt" type="button">3: every point of the line is as far as the foot</button></div><p class="fb" hidden aria-live="polite">The error meets the line at a right angle, so <span class="vec">b</span>, <span class="vec">p</span> and <span class="vec">q</span> make a right-angled triangle with its corner at <span class="vec">p</span>. Pythagoras gives 3² + 4² = 25, so the gap is 5: the 3-4-5 triangle. Lengths at right angles do not add like numbers, and any point other than the foot is further away.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>A straight road runs through the origin along (2, 1). You stand at (0, 5). Which point of the road is closest to you?</p><div class="opts"><button class="opt" type="button">(0, 0), due south of you</button><button class="opt" type="button" data-correct>(2, 1)</button><button class="opt" type="button">(10, 5), due east of you</button></div><p class="fb" hidden aria-live="polite">The walk from (2, 1) to you is (0, 5) − (2, 1) = (−2, 4), and (−2, 4) · (2, 1) = −4 + 4 = 0: it meets the road at a right angle. Its length is √20, about 4.47. Due south, to the origin, is 5; due east, to (10, 5), is 10. Due south is shortest only for a road that runs east to west.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Projection onto a subspace: perpendicular to every column at once</h2>
+  </div>
+  <div class="prose">
+    <p>A <strong>subspace</strong> is a span: every recipe of some arrows. It is the origin alone, a line or a plane through the origin, or the whole space. The board is one, and so is every column space and null space of lesson 14.</p>
+    <p>The <strong>projection</strong> of <span class="vec">b</span> onto a subspace is the point <span class="vec">p</span> of the subspace whose error <span class="vec">e</span> = <span class="vec">b</span> − <span class="vec">p</span> is perpendicular to every arrow of the subspace. By Layer 1 it is the closest point. Two right angles are enough on a plane: if <span class="vec">e</span> · <span class="vec">a</span><sub>1</sub> = 0 and <span class="vec">e</span> · <span class="vec">a</span><sub>2</sub> = 0, then for every arrow of the board, <span class="vec">e</span> · (<span class="m">s</span><span class="vec">a</span><sub>1</sub> + <span class="m">t</span><span class="vec">a</span><sub>2</sub>) = <span class="m">s</span> × 0 + <span class="m">t</span> × 0 = 0, because the dot product spreads over sums, as lesson 6 found.</p>
+    <p>Now let the subspace be the column space of a matrix <span class="vec">A</span>. Its points are <span class="vec">A</span><span class="vec">x</span>, so the projection is <span class="vec">p</span> = <span class="vec">A</span><span class="vec">x̂</span> for some recipe <span class="vec">x̂</span> (say x-hat). The board is the column space of the matrix with columns <span class="vec">a</span><sub>1</sub> and <span class="vec">a</span><sub>2</sub>, and its transpose has them as its rows:</p>
+  </div>
+  <div class="eq" aria-label="A equals the matrix with columns 2, 0, 1 and 0, 1, 0. A transpose equals the matrix with rows 2, 0, 1 and 0, 1, 0."><span style="white-space:nowrap"><span class="vec">A</span> = <span class="mat"><span>2</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span></span></span>&emsp;<span style="white-space:nowrap"><span class="vec">A</span><sup>T</sup> = <span class="mat m3"><span>2</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span></span></span></div>
+  <div class="prose">
+    <p>Lesson 8 read each output number of a matrix as a row dotted with the input, and warned that dotting the columns instead runs the transpose. Here that is exactly what we want. The rows of <span class="vec">A</span><sup>T</sup> are the columns of <span class="vec">A</span>, so <span class="vec">A</span><sup>T</sup><span class="vec">e</span> lists <span class="vec">a</span><sub>1</sub> · <span class="vec">e</span> and <span class="vec">a</span><sub>2</sub> · <span class="vec">e</span>. The two right angles are one equation:</p>
+  </div>
+  <div class="eq" aria-label="A transpose times, b minus A x-hat, equals 0."><span style="white-space:nowrap"><span class="vec">A</span><sup>T</sup>(<span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span>) = 0</span></div>
+  <div class="prose">
+    <p>The transpose is how linear algebra says "perpendicular to every column at once". Multiplied out, it reads <span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">x̂</span> = <span class="vec">A</span><sup>T</sup><span class="vec">b</span>: two equations for the two amounts. For the board, <span class="vec">A</span><sup>T</sup><span class="vec">A</span> holds the dot products of the columns with each other, <span class="mat"><span>5</span><span>0</span><span>0</span><span>1</span></span>, and <span class="vec">A</span><sup>T</sup><span class="vec">b</span> = (2 + 0 + 3, 0 + 2 + 0) = (5, 2). So 5<span class="m">x̂</span><sub>1</sub> = 5 and <span class="m">x̂</span><sub>2</sub> = 2: <span class="vec">x̂</span> = (1, 2), and <span class="vec">p</span> = 1(2, 0, 1) + 2(0, 1, 0) = (2, 2, 1), the hero's answer.</p>
+    <p>For a line, with one column <span class="vec">a</span>, the equation is one number: <span class="vec">a</span> · <span class="vec">a</span> <span class="m">x̂</span> = <span class="vec">a</span> · <span class="vec">b</span>. So <span class="m">x̂</span> = (<span class="vec">a</span> · <span class="vec">b</span>) ÷ (<span class="vec">a</span> · <span class="vec">a</span>), and for lesson 3's ring that is −26 ÷ 25 = −1.04.</p>
+    <p>One more reading. When <span class="vec">b</span> lies off the column space, <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> has no answer, as lesson 11 found. But <span class="vec">A</span><span class="vec">x̂</span> = <span class="vec">p</span> always has one, and <span class="vec">p</span> is the output of <span class="vec">A</span> nearest to <span class="vec">b</span>. Lesson 16 starts from there.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the straight-down gap of the hero is <span class="vec">g</span> = (0, 0, 2.5). What is <span class="vec">A</span><sup>T</sup><span class="vec">g</span>?</summary>
+    <p>(2.5, 0). Its first number, <span class="vec">a</span><sub>1</sub> · <span class="vec">g</span> = 2 × 0 + 0 × 0 + 1 × 2.5, is not 0, so the straight-down gap is not perpendicular to the board, and (1, 2, 0.5) is not the projection. For the true error <span class="vec">e</span> = (−1, 0, 2), <span class="vec">A</span><sup>T</sup><span class="vec">e</span> = (−2 + 2, 0) = (0, 0).</p>
+  </details>
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>project</code>, which takes <span class="vec">b</span> and a list of one or two columns, solves <span class="vec">A</span><sup>T</sup>(<span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span>) = 0 with lesson 12's <code>inverse</code>, and returns the recipe, the projection and the error. <code>dot</code> works for arrows in space as well as in the plane.</p>
+<pre><code>var a1 = [2, 0, 1], a2 = [0, 1, 0], b = [1, 2, 3];
+var r = project(b, [a1, a2]);
+r.x                              // [1, 2]: the recipe x-hat
+r.p                              // [2, 2, 1]: the closest point of the board
+r.e                              // [-1, 0, 2]: the error b - p
+[dot(a1, r.e), dot(a2, r.e)]     // [0, 0]: A-transpose times e, perpendicular to both columns
+project(vec(-2, -5), [vec(3, 4)]).p   // [-3.12, -4.16]: lesson 3's ring, dropped onto the line of v</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p><span class="vec">A</span> has the columns <span class="vec">a</span><sub>1</sub> and <span class="vec">a</span><sub>2</sub>, both arrows in space, and <span class="vec">e</span> is an arrow in space. Which product lists the two dot products <span class="vec">a</span><sub>1</sub> · <span class="vec">e</span> and <span class="vec">a</span><sub>2</sub> · <span class="vec">e</span>?</p><div class="opts"><button class="opt" type="button"><span class="vec">A</span><span class="vec">e</span></button><button class="opt" type="button" data-correct><span class="vec">A</span><sup>T</sup><span class="vec">e</span></button><button class="opt" type="button"><span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">e</span></button></div><p class="fb" hidden aria-live="polite">Each number of a product is a row dotted with the input (lesson 8). The rows of <span class="vec">A</span><sup>T</sup> are <span class="vec">a</span><sub>1</sub> and <span class="vec">a</span><sub>2</sub>, so <span class="vec">A</span><sup>T</sup><span class="vec">e</span> = (<span class="vec">a</span><sub>1</sub> · <span class="vec">e</span>, <span class="vec">a</span><sub>2</sub> · <span class="vec">e</span>). <span class="vec">A</span> takes a recipe of two amounts, not an arrow of three numbers, so <span class="vec">A</span><span class="vec">e</span> cannot be formed, and neither can <span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">e</span>, whose first step is the same.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The error (−1, 0, 2) is perpendicular to the board of the hero. Which other arrow is perpendicular to the board?</p><div class="opts"><button class="opt" type="button">(0, 0, 1), straight up</button><button class="opt" type="button">(2, 0, 1), the column up the slope</button><button class="opt" type="button" data-correct>(1, 0, −2)</button></div><p class="fb" hidden aria-live="polite">(1, 0, −2) · (2, 0, 1) = 2 − 2 = 0, and (1, 0, −2) · (0, 1, 0) = 0: it is −1 times the error, on the same line. Straight up fails with the slope: (0, 0, 1) · (2, 0, 1) = 1. And (2, 0, 1) lies in the board. Straight up is perpendicular to the ground, not to a board that slopes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: a map that snaps your position onto a road, the projection worked by hand with its matrix, and when two shadows add up to the whole. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Two challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Projection at work: snapping a position onto a road</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A map puts a wandering position on the nearest point of the road, and the noon sun casts the nearest shadow.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A position from a phone's satellite fix wanders by a few metres, so a map that knows you are driving puts your dot on the road. A common way is to put it at the nearest point of the road, and on a straight stretch that is the projection. Take a road through the origin along (4, 3), in kilometres, and a reading of (2, 4).</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: does the map put the dot due south of the reading?</summary>
+    <p>No. Due south of (2, 4), the road is at (2, 1.5), 2.5 km away. The projection is ((4, 3) · (2, 4) ÷ 25)(4, 3) = (20 ÷ 25)(4, 3) = 0.8(4, 3) = (3.2, 2.4), and the error (−1.2, 1.6) is 2 km long, at right angles to the road: −4.8 + 4.8 = 0. Pick the road in Plate 15.2 and drag <span class="vec">b</span> to (2, 4) to see it.</p>
+  </details>
+  <div class="prose">
+    <p>Shadows are the second example. Lesson 14's shadow machine slid every point along slanting sunlight, (1, 1, −1), onto the ground. A point at height 2 above (0, 0) cast its shadow at (2, 2, 0), which is not the nearest point of the ground. Only when the sun stands straight overhead does each point fall straight down, and straight down is a right angle to level ground. So the noon shadow on level ground is the projection, and the shadows of lesson 14 are not.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>The road runs through the origin along (4, 3), and a reading of your position is (1, 7). Where on the road is the nearest point?</p><div class="opts"><button class="opt" type="button">(1, 0.75), due south of the reading</button><button class="opt" type="button" data-correct>(4, 3)</button><button class="opt" type="button">(5.66, 4.24), as far from the origin as the reading</button></div><p class="fb" hidden aria-live="polite">(4, 3) · (1, 7) = 4 + 21 = 25 and (4, 3) · (4, 3) = 25, so the amount is 1 and the nearest point is (4, 3). The error (1, 7) − (4, 3) = (−3, 4) is 5 km long and at right angles to the road: −12 + 12 = 0. Due south the gap is 7 − 0.75 = 6.25 km. Turning the reading onto the road keeps its distance from the origin, √50 ≈ 7.07, but that is a turn, not a drop.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Projection by hand, and the projection matrix</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">One division for a line, two equations for a plane, and a matrix that projects every arrow at once.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>Onto a line.</strong> With one column <span class="vec">a</span>, Layer 2's equation gives <span class="vec">p</span> = ((<span class="vec">a</span> · <span class="vec">b</span>) ÷ (<span class="vec">a</span> · <span class="vec">a</span>)) <span class="vec">a</span>. Divide by <span class="vec">a</span> · <span class="vec">a</span>, the length squared, not by the length: the dot product already holds one length of <span class="vec">a</span>, and the arrow <span class="vec">a</span> brings another.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The projection matrix.</strong> Projecting onto a line is a machine: it keeps sums and multiples, because the dot product does. Lesson 7 builds any machine from where <span class="vec">i</span> and <span class="vec">j</span> land. Onto the line of <span class="vec">v</span> = (3, 4), <span class="vec">i</span> lands on (3 ÷ 25)<span class="vec">v</span> = (0.36, 0.48) and <span class="vec">j</span> on (4 ÷ 25)<span class="vec">v</span> = (0.48, 0.64). So the <strong>projection matrix</strong> onto that line is</p>
+    </div></li>
+  </ol>
+  <div class="eq" aria-label="P equals one twenty-fifth of the matrix with rows 9, 12 and 12, 16, which is the matrix with rows 0.36, 0.48 and 0.48, 0.64."><span style="white-space:nowrap"><span class="vec">P</span> = <sup>1</sup>⁄<sub>25</sub><span class="mat"><span>9</span><span>12</span><span>12</span><span>16</span></span></span> <span style="white-space:nowrap">= <span class="mat"><span>0.36</span><span>0.48</span><span>0.48</span><span>0.64</span></span></span></div>
+  <div class="prose">
+    <p>In general it is <span class="vec">a</span><span class="vec">a</span><sup>T</sup> ÷ (<span class="vec">a</span> · <span class="vec">a</span>): a column times a row, which is the table of every product of two components of <span class="vec">a</span>, here 3 × 3, 3 × 4 and 4 × 4. Check it on the ring: <span class="vec">P</span>(−2, −5) = (−0.72 − 2.4, −0.96 − 3.2) = (−3.12, −4.16), the foot of Layer 1. And read it with lesson 14: det <span class="vec">P</span> = 0.2304 − 0.2304 = 0, its column space is the line of <span class="vec">v</span>, and its null space is the perpendicular line through (4, −3), since <span class="vec">P</span>(4, −3) = (1.44 − 1.44, 1.92 − 1.92) = (0, 0). Every arrow is split into a part it keeps and a part at right angles that it loses.</p>
+  </div>
+  <ol class="steps" start="3">
+    <li><div>
+      <p><strong>Onto a plane, with columns that are not perpendicular.</strong> The board of the hero is also every recipe of <span class="vec">a</span><sub>1</sub> = (2, 0, 1) and <span class="vec">c</span> = (2, 1, 1), since <span class="vec">c</span> = <span class="vec">a</span><sub>1</sub> + <span class="vec">a</span><sub>2</sub>. Now <span class="vec">a</span><sub>1</sub> · <span class="vec">c</span> = 5, so the two equations of <span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">x̂</span> = <span class="vec">A</span><sup>T</sup><span class="vec">b</span> mix: <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="mat"><span>5</span><span>5</span><span>5</span><span>6</span></span> and <span class="vec">A</span><sup>T</sup><span class="vec">b</span> = (5, 2 + 2 + 3) = (5, 7). That is 5<span class="m">x̂</span><sub>1</sub> + 5<span class="m">x̂</span><sub>2</sub> = 5 and 5<span class="m">x̂</span><sub>1</sub> + 6<span class="m">x̂</span><sub>2</sub> = 7. Take the first from the second, as lesson 11 did.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: with the columns <span class="vec">a</span><sub>1</sub> and <span class="vec">c</span>, which point of the board is closest to <span class="vec">b</span>?</summary>
+    <p>The same point, (2, 2, 1). The equations give <span class="m">x̂</span><sub>2</sub> = 2 and then <span class="m">x̂</span><sub>1</sub> = −1, so <span class="vec">p</span> = −(2, 0, 1) + 2(2, 1, 1) = (2, 2, 1). The recipe changed because the columns changed; the closest point did not, because it depends only on the board. Check the error: (−1, 0, 2) · (2, 1, 1) = −2 + 0 + 2 = 0.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>What is the projection of <span class="vec">b</span> = (5, 0) onto the line through <span class="vec">a</span> = (2, 1)?</p><div class="opts"><button class="opt" type="button" data-correct>(4, 2)</button><button class="opt" type="button">(8.94, 4.47): divided by the length of <span class="vec">a</span></button><button class="opt" type="button">(20, 10): the dot product times <span class="vec">a</span></button></div><p class="fb" hidden aria-live="polite"><span class="vec">a</span> · <span class="vec">b</span> = 10 and <span class="vec">a</span> · <span class="vec">a</span> = 5, so the amount is 10 ÷ 5 = 2 and <span class="vec">p</span> = 2(2, 1) = (4, 2). The error (1, −2) is at right angles to (2, 1): 2 − 2 = 0. Dividing by the length, √5, leaves one length of <span class="vec">a</span> too many, and not dividing leaves two; neither point is on a right angle from <span class="vec">b</span>.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Two shadows add up only at a right angle</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Projecting onto each column and adding gives the projection only when the columns are perpendicular.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Projecting onto a line takes one division. Projecting onto a plane took two equations that mix. Could the plane be done line by line instead: drop <span class="vec">b</span> onto the line of each column, and add the two shadows?</p>
+    <p>For the hero's columns it works. The shadow of <span class="vec">b</span> on the line of <span class="vec">a</span><sub>1</sub> is (5 ÷ 5)(2, 0, 1) = (2, 0, 1), on the line of <span class="vec">a</span><sub>2</sub> it is 2(0, 1, 0) = (0, 2, 0), and the sum is (2, 2, 1). For Layer 4's columns it fails: the shadow on the line of <span class="vec">c</span> is (7 ÷ 6)(2, 1, 1), and the sum is about (4.33, 1.17, 2.17), off the closest point. The difference is the dot product of the columns: <span class="vec">a</span><sub>1</sub> · <span class="vec">a</span><sub>2</sub> = 0, while <span class="vec">a</span><sub>1</sub> · <span class="vec">c</span> = 5.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in the plane, the two columns (1, 0) and (1, 2) reach every point, so the projection of <span class="vec">b</span> = (4, 3) onto their span is <span class="vec">b</span> itself. Do the shadows of <span class="vec">b</span> on the two lines add up to <span class="vec">b</span>?</summary>
+    <p>No. The shadow on the east axis is (4, 0), and on the line of (1, 2) it is ((4 + 6) ÷ 5)(1, 2) = (2, 4). The sum is (6, 4), not (4, 3): the two shadows overlap, because (1, 0) · (1, 2) = 1 is not 0. With the columns (1, 0) and (0, 1) the shadows are (4, 0) and (0, 3), and they add up to (4, 3). Try both in Plate 15.3.</p>
+  </details>
+  <div class="plate" id="plate-15-3">
+    <p class="plate-title"><b>Plate 15.3</b> · Add two shadows</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="shCv" class="plane drag" tabindex="0" aria-label="A square grid. Two slate arrows a1 and a2 start at the origin, with their lines drawn faintly; a2 can be dragged. A crimson point b can be dragged. The shadows of b on the two lines are grey-blue arrows, and their sum is a dashed grey-blue arrow, which lands on b only when a1 and a2 are perpendicular."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Drag the crimson point <span class="vec">b</span>, or move it with the arrow keys. Drag the tip of <span class="vec">a</span><sub>2</sub>, move it with Shift and the arrow keys, or pick one.</p>
+        <div class="row" role="group" aria-label="Choose the second column">
+          <button class="tog" type="button" data-c="1,2" aria-pressed="true"><span class="vec">a</span><sub>2</sub> = (1, 2)</button>
+          <button class="tog" type="button" data-c="0,1" aria-pressed="false"><span class="vec">a</span><sub>2</sub> = (0, 1)</button>
+          <button class="tog" type="button" data-c="-1,1" aria-pressed="false"><span class="vec">a</span><sub>2</sub> = (−1, 1)</button>
+        </div>
+        <dl class="ro">
+          <dt><span class="vec">a</span><sub>1</sub> · <span class="vec">a</span><sub>2</sub></dt><dd id="shDot"></dd>
+          <dt>Shadow on <span class="vec">a</span><sub>1</sub></dt><dd id="shP1"></dd>
+          <dt>Shadow on <span class="vec">a</span><sub>2</sub></dt><dd id="shP2"></dd>
+          <dt>Their sum</dt><dd id="shSum"></dd>
+          <dt>Point <span class="vec">b</span></dt><dd id="shB"></dd>
+        </dl>
+        <p class="status" id="shStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The reason is Layer 2's equation. <span class="vec">A</span><sup>T</sup><span class="vec">A</span> holds the dot products of the columns with each other. When the columns are perpendicular, the entries off its main diagonal are 0, each equation holds one amount, and each amount is a shadow: (<span class="vec">a</span><sub><span class="m">k</span></sub> · <span class="vec">b</span>) ÷ (<span class="vec">a</span><sub><span class="m">k</span></sub> · <span class="vec">a</span><sub><span class="m">k</span></sub>). When they are not, the equations mix, and shadows taken one at a time count the shared part twice. This is why lesson 5 could read coordinates in a perpendicular basis as half-sums and half-differences, with no equations to solve. Lesson 17, orthonormal bases, makes any basis perpendicular so that projection becomes this easy.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The projection of <span class="vec">b</span> onto a subspace is its closest point <span class="vec">p</span>, the one whose error <span class="vec">b</span> − <span class="vec">p</span> is perpendicular to the subspace. For the column space of <span class="vec">A</span>, that is <span class="vec">A</span><sup>T</sup>(<span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span>) = 0: the transpose says "perpendicular to every column at once".</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed and Branch</b></p>
+    <h2 id="ch-h">Two challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-15-1" data-level="seed" data-mode="ordered" data-answer="3.5, 3.5">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Onto the diagonal, without the formula</h3></div>
+  <p class="needs">Needs: this lesson (the error is perpendicular), and lesson 6 (perpendicular means dot product 0).</p>
+  <p>Find the projection of (3, 4) onto the line through (1, 1), without the formula of Layer 2: use only the fact that the error is perpendicular to the line. Enter the point as two numbers, in order.</p>
+  <form class="commit"><label><span>The projection, first number then second</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Every point of the line has two equal numbers: (<span class="m">t</span>, <span class="m">t</span>) for some <span class="m">t</span>.</p></details><details class="hint"><summary>Hint 2</summary><p>The error is (3 − <span class="m">t</span>, 4 − <span class="m">t</span>). Its dot product with (1, 1) must be 0.</p></details><details class="hint"><summary>Hint 3</summary><p>(3 − <span class="m">t</span>) + (4 − <span class="m">t</span>) = 0 is one equation for <span class="m">t</span>.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>A point of the line is (<span class="m">t</span>, <span class="m">t</span>), and its error is (3 − <span class="m">t</span>, 4 − <span class="m">t</span>). Perpendicular to (1, 1) means 7 − 2<span class="m">t</span> = 0, so <span class="m">t</span> = 3.5 and the projection is <strong>(3.5, 3.5)</strong>. The error is (−0.5, 0.5), about 0.71 long, and it points along (1, −1).</p><p>This is lesson 5 again. There, (3, 4) had the coordinates (3.5, −0.5) in the basis <span class="vec">b</span><sub>1</sub> = (1, 1), <span class="vec">b</span><sub>2</sub> = (1, −1): (3, 4) = 3.5(1, 1) − 0.5(1, −1). Because <span class="vec">b</span><sub>1</sub> and <span class="vec">b</span><sub>2</sub> are perpendicular, the first part is the projection onto the line of <span class="vec">b</span><sub>1</sub>, and the second part is the error, as Layer 5 explains.</p></details>
+</article>
+<article class="challenge" id="challenge-15-2" data-level="branch" data-mode="ordered" data-answer="0.2, 0.4, 0.4, 0.8">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Project, then project again</h3></div>
+  <p class="needs">Needs: this lesson (the projection matrix of Layer 4), and lesson 9 (one machine after another, and powers).</p>
+  <p>The machine <span class="vec">P</span> projects every arrow of the plane onto the line through (1, 2). Find <span class="vec">P</span><sup>10</sup>, which runs <span class="vec">P</span> ten times in a row. Enter its four entries row by row, as decimals.</p>
+  <form class="commit"><label><span>The four entries of <span class="vec">P</span><sup>10</sup>, row by row</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>After one run, where is every arrow? Think of the picture before any numbers.</p></details><details class="hint"><summary>Hint 2</summary><p>An arrow that already lies on the line is its own closest point of the line, with error 0. So what does a second run of <span class="vec">P</span> do?</p></details><details class="hint"><summary>Hint 3</summary><p>So <span class="vec">P</span><sup>10</sup> is <span class="vec">P</span>. Build <span class="vec">P</span> as in Layer 4: its columns are where <span class="vec">i</span> and <span class="vec">j</span> land, ((1, 2) · <span class="vec">i</span> ÷ 5)(1, 2) and ((1, 2) · <span class="vec">j</span> ÷ 5)(1, 2).</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>From the picture: the first run puts every arrow on the line. An arrow on the line is already its own closest point, so the second run leaves it where it is, and so does every run after it. So <span class="vec">P</span><sup>2</sup> = <span class="vec">P</span>, and <span class="vec">P</span><sup>10</sup> = <span class="vec">P</span>.</p><p>From the matrix: <span class="vec">P</span> = (1 ÷ 5)<span class="mat"><span>1</span><span>2</span><span>2</span><span>4</span></span> = <span class="mat"><span>0.2</span><span>0.4</span><span>0.4</span><span>0.8</span></span>, so the answer is <strong>0.2, 0.4, 0.4, 0.8</strong>. Multiply it by itself with lesson 9's rule: row 1 times column 1 is 0.04 + 0.16 = 0.2, row 1 times column 2 is 0.08 + 0.32 = 0.4, and row 2 times column 2 is 0.16 + 0.64 = 0.8. So <span class="vec">P</span><sup>2</sup> = <span class="vec">P</span>. In letters, <span class="vec">a</span><span class="vec">a</span><sup>T</sup><span class="vec">a</span><span class="vec">a</span><sup>T</sup> holds <span class="vec">a</span><sup>T</sup><span class="vec">a</span> = <span class="vec">a</span> · <span class="vec">a</span> in its middle, which cancels one of the two divisions.</p><p>Lesson 14 reads the same fact. <span class="vec">P</span> has rank 1 and det 0; its null space is the line through (2, −1), the line that lesson 11's <span class="vec">L</span> also loses. Every run keeps what is on the line of (1, 2) and loses what is at right angles to it, and after the first run there is nothing left to lose.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 16, least squares</b></p>
+  <p>This lesson found the closest point of a subspace by asking the error to be perpendicular to every column, and wrote that ask with the transpose. Lesson 16, least squares, turns it on systems with no answer: when three or more equations in two unknowns disagree, as in lesson 11's Layer 5, it finds the recipe whose output is closest to <span class="vec">b</span>. Lesson 17, orthonormal bases, makes the columns perpendicular, so that Layer 5's shadows simply add.</p>
+  <p class="exit">Why does the error have to be perpendicular?</p>
+  <p class="small">Lessons 16 and 17 are still to be written.</p>
+  <p>Go <a href="../">back to the Linear algebra leaf</a>, where every lesson is listed, or on to <a href="../eigenvectors/">lesson 18, eigenvectors</a>.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page asks for the nearest point of a subspace to a point off it. It starts in space, with a tilted board, because a level surface would make the right answer look like "straight down" and hide the idea; it then proves the right-angle condition on a line, where Pythagoras is visible, and writes the condition for a column space with the transpose, the meaning that lesson 8 promised. The warm-up draws on lesson 14 (a plane through the origin is a null space, so a subspace) and lesson 6 (the foot of a shadow, whose drop is perpendicular). Lesson 3's ring returns as the line example, with the foot (−3.12, −4.16) that the roadmap set aside for it. The lesson hands lesson 16 the equation <span class="vec">A</span><sup>T</sup>(<span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span>) = 0 and the reading of <span class="vec">p</span> as the nearest output, and hands lesson 17 the observation that shadows add only for perpendicular columns.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 15.1 lets the learner move a point over the board before any term is defined. The gap's length, its dot products with the columns and the closest point stay hidden until the hero prediction is committed, so the prediction is made from the picture.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which point of the board is closest (straight below, up the board, or down to the ground). Layer 1 asks what angle the shortest gap makes with the line; Layer 2 asks for <span class="vec">A</span><sup>T</sup> times the straight-down gap; Layer 3 asks whether a map snaps a reading due south; Layer 4 asks whether new columns move the closest point; Layer 5 asks whether two shadows add up to <span class="vec">b</span>.</li>
+      <li><strong>Misconception first.</strong> "The closest point is straight down" is cleared in Layer 1 by a pair: a walk from a field to a straight road, where due south is shortest only for a road that runs east to west, against the drop to the board, where straight down is shortest only for a level board. The pair breaks because a road is a line, needing one right angle, while the board is a plane, needing two, which is the step to Layer 2.</li>
+      <li><strong>Principle.</strong> The foot at a right angle is the closest point, by Pythagoras: |<span class="vec">b</span> − <span class="vec">q</span>|² = |<span class="vec">e</span>|² + |<span class="vec">p</span> − <span class="vec">q</span>|². Worked on lesson 3's ring and the line of <span class="vec">v</span>, with <span class="vec">q</span> = −<span class="vec">v</span> (gap squared 2) and <span class="vec">q</span> = 0 (29).</li>
+      <li><strong>Statement.</strong> Subspace and projection defined; two right angles are enough on a plane, because the dot product spreads over sums; for a column space, <span class="vec">A</span><sup>T</sup>(<span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span>) = 0, multiplied out as <span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">x̂</span> = <span class="vec">A</span><sup>T</sup><span class="vec">b</span> and solved for the board; the one-column case; <span class="vec">p</span> as the nearest output when <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> has no answer. The name "normal equations" is left to lesson 16. sam.js gains <code>project</code>.</li>
+      <li><strong>Application.</strong> A map snapping a satellite reading onto a straight road (the reading (2, 4) km goes to (3.2, 2.4), 2 km away, not due south to (2, 1.5), 2.5 km away), and the noon sun, the only sun whose shadows on level ground are projections; lesson 14's slanting shadows are not. The road and the readings are the page's own; that maps snap to the nearest point is stated as one common way, not as how any named product works.</li>
+      <li><strong>Specifics.</strong> The line formula, with the division by <span class="vec">a</span> · <span class="vec">a</span>; the projection matrix built from where <span class="vec">i</span> and <span class="vec">j</span> land, <span class="vec">a</span><span class="vec">a</span><sup>T</sup> ÷ (<span class="vec">a</span> · <span class="vec">a</span>), read with lesson 14 (rank 1, null space the perpendicular line through (4, −3)); the board again with the columns (2, 0, 1) and (2, 1, 1), whose equations mix and whose recipe (−1, 2) differs while the closest point does not.</li>
+      <li><strong>Exploration.</strong> Shadows on the separate columns add up to the projection only when the columns are perpendicular, because then <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is diagonal. It looks back to lesson 5 (coordinates in a perpendicular basis) and forward to lesson 17.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: lengths at right angles add like numbers, or every point of the line is as far as the foot. Q2: the closest point of a road is due south. Q3: the dot products with the columns are <span class="vec">A</span><span class="vec">e</span>. Q4: the direction perpendicular to a tilted plane is straight up. Q5: the nearest point of the road is due south, or keeps the distance from the origin. Q6: the line formula divides by the length, or does not divide.</li>
+      <li><strong>Challenges.</strong> Seed 15.1 is hard because it forbids the formula: the learner must write a general point of the line, (<span class="m">t</span>, <span class="m">t</span>), and turn "perpendicular" into an equation; the solution ties it to lesson 5's coordinates (3.5, −0.5). Branch 15.2 is hard because it rewards the picture over the arithmetic: a learner who sees that a second projection changes nothing needs only <span class="vec">P</span>, while one who multiplies must run nine products; it combines Layer 4's matrix with lesson 9's powers. The page does not state that projecting twice changes nothing.</li>
+      <li><strong>Plate purposes.</strong> Plate 15.1: the nearest point of a tilted plane is not straight down, and its gap is perpendicular to both columns. Plate 15.2: on a line, the gap is shortest at the right angle, and the squares of Pythagoras add up for every other point; the three lines include the east axis, where the foot is straight below. Plate 15.3: shadows on two columns add up to <span class="vec">b</span> only when the columns are perpendicular.</li>
+      <li><strong>Choices recorded.</strong> The given point <span class="vec">b</span> is crimson; the subspace and the moving point grey-blue; the columns slate; the closest point and its error green, as a special direction. The board is the page's own, chosen so that its columns are perpendicular on the core path and its numbers are whole. In the plates, the lines of Plate 15.2 are chosen from three presets, and none of them is the line of a challenge.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 15.1 to 15.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, dot, project); drawing from PL in assets/plane.js.
+   Plate 15.1 projects space onto the canvas as lesson 14's Plate 14.1 does. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, clamp = P.clamp;
+function pair(x, y){ return P.pair(x, y).replace(', ', ',\u00a0'); }
+function triple(q){ return '(' + q.map(function(n){ return fmt(n); }).join(',\u00a0') + ')'; }
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function nums(s){ return s.split(',').map(Number); }
+function size(u){ return Math.sqrt(dot(u, u)); }
+function mix(s, u, t, w){ return u.map(function(x, i){ return s * x + t * w[i]; }); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+/* a right-angle mark at q, with sides along the unit directions u and w (plane coordinates) */
+function corner(p, q, u, w, k, col){
+  var a = [q[0] + k * u[0], q[1] + k * u[1]], b = [a[0] + k * w[0], a[1] + k * w[1]], c = [q[0] + k * w[0], q[1] + k * w[1]];
+  p.line(a[0], a[1], b[0], b[1], col, { w: 1.5 }); p.line(b[0], b[1], c[0], c[1], col, { w: 1.5 });
+}
+
+/* ========== Plate 15.1: drop b onto a plane ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -3, x1: 5.8, y0: -2.4, y1: 6.4 });
+  var A1 = [2, 0, 1], A2 = [0, 1, 0], B = [1, 2, 3], R = project(B, [A1, A2]), FOOT = R.p, DOWN = [1, 2, 0.5];
+  var s = 0, u = 0, th = -120, ph = 20, predicted = false;
+  var sS = $('heroS'), sU = $('heroU'), turn = $('heroTurn'), raise = $('heroRaise'), st = $('heroStatus');
+  function proj(q){
+    var a = th * Math.PI / 180, f = ph * Math.PI / 180;
+    var Rt = [-Math.sin(a), Math.cos(a), 0], Up = [-Math.sin(f) * Math.cos(a), -Math.sin(f) * Math.sin(a), Math.cos(f)];
+    return [dot(q, Rt), dot(q, Up)];
+  }
+  function seg(q0, q1, col, o){ var a = proj(q0), b = proj(q1); p.line(a[0], a[1], b[0], b[1], col, o); }
+  function arrow3(q0, q1, col, o){ var a = proj(q0), b = proj(q1); p.arrow(a[0], a[1], b[0], b[1], col, o); }
+  function dot3(q, r, col){ var a = proj(q); p.dot(a[0], a[1], r, col); }
+  function at(q, s0, col, dx, dy){ var a = proj(q); label(p, s0, a, col, dx, dy); }
+  function draw(){
+    p.fit();
+    var c = p.ctx, k;
+    /* axes */
+    [[[6, 0, 0], 'east'], [[0, 4.5, 0], 'north'], [[0, 0, 5], 'up']].forEach(function(ax){
+      var e = ax[0], m = [-e[0] * 0.4, -e[1] * 0.3, 0];
+      seg(m, e, C.muted, { w: 1.25, alpha: 0.6 });
+      var q = proj(e); p.text(ax[1], q[0], q[1], C.muted, { font: '11px ' + P.MONO, dy: -8 });
+    });
+    /* the board: recipes s a1 + u a2 for s from 0 to 2.5 and u from -1 to 4 */
+    var corners = [[0, -1], [2.5, -1], [2.5, 4], [0, 4]].map(function(r){ return proj(mix(r[0], A1, r[1], A2)); });
+    c.save(); c.fillStyle = C.av; c.globalAlpha = 0.16; c.beginPath();
+    corners.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+    c.closePath(); c.fill(); c.restore();
+    for (k = 0; k <= 2.5001; k += 0.5) seg(mix(k, A1, -1, A2), mix(k, A1, 4, A2), C.steel, { w: 1, alpha: 0.4 });
+    for (k = -1; k <= 4.0001; k += 1) seg(mix(0, A1, k, A2), mix(2.5, A1, k, A2), C.steel, { w: 1, alpha: 0.4 });
+    /* the columns */
+    arrow3([0, 0, 0], A1, C.res, { w: 2.6 }); at(A1, 'a\u2081', C.res, 10, 12);
+    arrow3([0, 0, 0], A2, C.res, { w: 2.6 }); at(A2, 'a\u2082', C.res, -4, 14);
+    /* straight down from b to the board */
+    seg(B, DOWN, C.muted, { w: 1.5, dash: [3, 4] });
+    var d = proj(DOWN); p.dot(d[0], d[1], 4, C.muted, { ring: true, lw: 1.5 });
+    /* q, its recipe path and its gap to b */
+    var q = mix(s, A1, u, A2);
+    seg([0, 0, 0], mix(s, A1, 0, A2), C.res, { w: 1.2, dash: [4, 4], alpha: 0.7 });
+    seg(mix(s, A1, 0, A2), q, C.res, { w: 1.2, dash: [4, 4], alpha: 0.7 });
+    seg(B, q, C.res, { w: 2, dash: [6, 4] });
+    dot3(q, 5.5, C.av);
+    if (!(predicted && size(B.map(function(x, i){ return x - q[i]; })) - size(R.e) < 1e-9)) at(q, 'q', C.av, 14, 12);
+    /* after the prediction: the closest point, its error and a right-angle mark */
+    if (predicted){
+      seg(B, FOOT, C.eig, { w: 3 });
+      var f2 = proj(FOOT), eu = proj(R.e.map(function(x){ return x / size(R.e); })), du = proj(A1.map(function(x){ return x / size(A1); }));
+      var n1 = Math.hypot(eu[0], eu[1]) || 1, n2 = Math.hypot(du[0], du[1]) || 1;
+      corner(p, f2, [eu[0] / n1, eu[1] / n1], [du[0] / n2, du[1] / n2], 0.32, C.eig);
+      p.dot(f2[0], f2[1], 5, C.eig); label(p, 'p', f2, C.eig, 14, 10);
+    }
+    dot3(B, 6, C.v); at(B, 'b', C.v, 12, -10);
+    var o = proj([0, 0, 0]); p.dot(o[0], o[1], 3.5, C.ink);
+  }
+  function update(){
+    s = Math.round(s * 10) / 10; u = Math.round(u * 10) / 10;
+    sS.value = s; sU.value = u; turn.value = Math.round(th); raise.value = Math.round(ph);
+    $('heroSOut').textContent = fmt(s); $('heroUOut').textContent = fmt(u);
+    $('heroTurnOut').textContent = fmt(Math.round(th)); $('heroRaiseOut').textContent = String(Math.round(ph));
+    draw();
+    var q = mix(s, A1, u, A2), g = B.map(function(x, i){ return x - q[i]; });
+    $('heroQ').textContent = triple(q);
+    $('heroGap').textContent = predicted ? fmt(size(g)) : 'answer the prediction first';
+    $('heroDots').textContent = predicted ? fmt(dot(g, A1)) + ' and ' + fmt(dot(g, A2)) : 'answer the prediction first';
+    $('heroFoot').disabled = !predicted;
+    var atFoot = Math.abs(s - R.x[0]) < 1e-9 && Math.abs(u - R.x[1]) < 1e-9, atDown = Math.abs(s - 0.5) < 1e-9 && Math.abs(u - 2) < 1e-9;
+    st.className = 'status' + (predicted && atFoot ? ' on' : '');
+    if (!predicted) st.textContent = 'Move q with the first two sliders and judge the dashed gap by eye, then answer the prediction.';
+    else if (atFoot) st.textContent = 'The closest point, (2,\u00a02,\u00a01). The gap is perpendicular to both columns, so every other point of the board is further from b.';
+    else if (atDown) st.textContent = 'Straight below b. The gap is perpendicular to a\u2082 but not to a\u2081, so a point further up the board is closer.';
+    else st.textContent = 'The gap is ' + fmt(size(g)) + ' long. It is perpendicular to the board only when both dot products are 0.';
+  }
+  sS.addEventListener('input', function(){ s = +sS.value; update(); });
+  sU.addEventListener('input', function(){ u = +sU.value; update(); });
+  turn.addEventListener('input', function(){ th = +turn.value; update(); });
+  raise.addEventListener('input', function(){ ph = +raise.value; update(); });
+  $('heroDown').addEventListener('click', function(){ s = 0.5; u = 2; update(); });
+  $('heroFoot').addEventListener('click', function(){ s = R.x[0]; u = R.x[1]; update(); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 15.2: drop onto a line ========== */
+(function(){
+  var cv = $('lnCv'), p = new P.Plane(cv, { x0: -7, x1: 7, y0: -7, y1: 7 });
+  var a = vec(3, 4), b = vec(-2, -5), d = 0, foot = false, st = $('lnStatus'), sl = $('lnD'), lb = all('#plate-15-2 [data-a]'), fb = $('lnFoot');
+  function snap(x){ return clamp(Math.round(x * 2) / 2, -6, 6); }
+  function unit(){ var L = size(a); return [a[0] / L, a[1] / L]; }
+  function draw(){
+    p.fit(); p.grid({ every: 2 });
+    var n = unit(), q = [d * n[0], d * n[1]], r = project(b, [a]);
+    p.fullLine(a[0], a[1], C.av, { w: 4, alpha: 0.35 });
+    p.arrow(0, 0, a[0], a[1], C.res, { w: 2.6 }); label(p, 'a', a, C.res, 12, 12);
+    p.line(b[0], b[1], q[0], q[1], C.res, { w: 2, dash: [6, 4] });
+    if (foot){
+      p.line(b[0], b[1], r.p[0], r.p[1], C.eig, { w: 3 });
+      var e = r.e, L = size(e);
+      if (L > 1e-9) corner(p, r.p, [e[0] / L * 0.45, e[1] / L * 0.45], [n[0] * 0.45, n[1] * 0.45], 1, C.eig);
+      p.dot(r.p[0], r.p[1], 5, C.eig); label(p, 'p', r.p, C.eig, -14, 12);
+    }
+    p.dot(q[0], q[1], 5.5, C.av); label(p, 'q', q, C.av, 14, -12);
+    p.dot(b[0], b[1], 6, C.v); label(p, 'b', b, C.v, 12, -12);
+    p.dot(0, 0, 3.5, C.ink);
+  }
+  function update(){
+    d = Math.round(d * 100) / 100;
+    draw();
+    var n = unit(), q = [d * n[0], d * n[1]], r = project(b, [a]), g = [b[0] - q[0], b[1] - q[1]], pq = [r.p[0] - q[0], r.p[1] - q[1]];
+    sl.value = d; $('lnDOut').textContent = fmt(d);
+    press(lb, 'data-a', a.join(','));
+    fb.setAttribute('aria-pressed', String(foot));
+    $('lnB').textContent = pair(b[0], b[1]); $('lnQ').textContent = pair(q[0], q[1]);
+    $('lnGap').textContent = fmt(size(g));
+    $('lnP').textContent = foot ? pair(r.p[0], r.p[1]) : 'press Show the foot';
+    $('lnE').textContent = foot ? fmt(size(r.e)) : 'press Show the foot';
+    $('lnSq').textContent = foot ? fmt(dot(g, g)) + ' = ' + fmt(dot(r.e, r.e)) + ' + ' + fmt(dot(pq, pq)) : 'press Show the foot';
+    var near = size(pq) < 0.03;
+    st.className = 'status' + (near ? ' on' : '');
+    if (near) st.textContent = 'This is the closest point: the gap meets the line at a right angle.';
+    else st.textContent = 'The gap is ' + fmt(size(g)) + '. Slide q towards the point where the gap meets the line at a right angle.';
+  }
+  lb.forEach(function(bt){ bt.addEventListener('click', function(){ a = nums(bt.getAttribute('data-a')); d = 0; update(); }); });
+  fb.addEventListener('click', function(){ foot = !foot; update(); });
+  sl.addEventListener('input', function(){ d = +sl.value; update(); });
+  P.draggable(p, function(){ return [{ id: 0, x: b[0], y: b[1] }]; }, function(id, x, y){ b = vec(snap(x), snap(y)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var m = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!m) return; e.preventDefault(); b = vec(snap(b[0] + m[0]), snap(b[1] + m[1])); update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 15.3: add two shadows ========== */
+(function(){
+  var cv = $('shCv'), p = new P.Plane(cv, { x0: -6, x1: 8, y0: -5, y1: 7 });
+  var a1 = vec(1, 0), a2 = vec(1, 2), b = vec(4, 3), st = $('shStatus'), cb = all('#plate-15-3 [data-c]');
+  function snap(x, m){ return clamp(Math.round(x * 2) / 2, -m, m); }
+  function shadows(){ return [project(b, [a1]).p, project(b, [a2]).p]; }
+  function draw(){
+    p.fit(); p.grid({ every: 2 });
+    var sh = shadows(), sum = [sh[0][0] + sh[1][0], sh[0][1] + sh[1][1]];
+    p.fullLine(a1[0], a1[1], C.steel, { w: 1.5, alpha: 0.45 });
+    p.fullLine(a2[0], a2[1], C.steel, { w: 1.5, alpha: 0.45 });
+    p.line(b[0], b[1], sh[0][0], sh[0][1], C.muted, { w: 1, dash: [3, 3] });
+    p.line(b[0], b[1], sh[1][0], sh[1][1], C.muted, { w: 1, dash: [3, 3] });
+    p.line(sh[0][0], sh[0][1], sum[0], sum[1], C.av, { w: 1.2, dash: [4, 4], alpha: 0.7 });
+    p.line(sh[1][0], sh[1][1], sum[0], sum[1], C.av, { w: 1.2, dash: [4, 4], alpha: 0.7 });
+    p.arrow(0, 0, sh[0][0], sh[0][1], C.av, { w: 3 });
+    p.arrow(0, 0, sh[1][0], sh[1][1], C.av, { w: 3 });
+    p.arrow(0, 0, sum[0], sum[1], C.av, { w: 2, dash: [6, 4] }); label(p, 'sum', sum, C.av, 18, -12);
+    p.arrow(0, 0, a1[0], a1[1], C.res, { w: 2.6 }); label(p, 'a\u2081', a1, C.res, 4, 16);
+    p.arrow(0, 0, a2[0], a2[1], C.res, { w: 2.6 }); label(p, 'a\u2082', a2, C.res, -14, -8);
+    p.dot(b[0], b[1], 6, C.v); label(p, 'b', b, C.v, 12, 14);
+    p.dot(0, 0, 3.5, C.ink);
+  }
+  function update(){
+    draw();
+    var sh = shadows(), sum = [sh[0][0] + sh[1][0], sh[0][1] + sh[1][1]], k = dot(a1, a2), hit = Math.hypot(sum[0] - b[0], sum[1] - b[1]) < 1e-9;
+    press(cb, 'data-c', a2.join(','));
+    $('shDot').textContent = fmt(k); $('shP1').textContent = pair(sh[0][0], sh[0][1]); $('shP2').textContent = pair(sh[1][0], sh[1][1]);
+    $('shSum').textContent = pair(sum[0], sum[1]); $('shB').textContent = pair(b[0], b[1]);
+    st.className = 'status' + (hit ? ' on' : '');
+    if (Math.abs(k) < 1e-9) st.textContent = 'a\u2081 and a\u2082 are perpendicular: the two shadows add up to b.';
+    else if (Math.abs(a1[0] * a2[1] - a1[1] * a2[0]) < 1e-9) st.textContent = 'a\u2081 and a\u2082 lie on one line, so they span only that line, and both shadows are the same.';
+    else if (hit) st.textContent = 'The shadows add up to b here, but only because b lies on one of the two lines. Move b off them.';
+    else st.textContent = 'a\u2081 \u00b7 a\u2082 is ' + fmt(k) + ', not 0: the shadows overlap, and their sum misses b.';
+  }
+  cb.forEach(function(bt){ bt.addEventListener('click', function(){ a2 = nums(bt.getAttribute('data-c')); update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: b[0], y: b[1] }, { id: 1, x: a2[0], y: a2[1] }]; }, function(id, x, y){
+    if (id === 0) b = vec(snap(x, 5), snap(y, 5));
+    else { var c = vec(snap(x, 4), snap(y, 4)); if (c[0] || c[1]) a2 = c; }
+    update();
+  });
+  cv.addEventListener('keydown', function(e){
+    var m = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!m) return; e.preventDefault();
+    if (e.shiftKey){ var c = vec(snap(a2[0] + m[0], 4), snap(a2[1] + m[1], 4)); if (c[0] || c[1]) a2 = c; }
+    else b = vec(snap(b[0] + m[0], 5), snap(b[1] + m[1], 5));
+    update();
+  });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

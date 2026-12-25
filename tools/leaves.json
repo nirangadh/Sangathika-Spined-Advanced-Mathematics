@@ -631,19 +631,42 @@
      "title": "Projection onto a subspace",
      "standard_term": "projection",
      "slug": "projection",
-     "status": "planned",
-     "brief": "A <b>projection</b> is the closest point, and its error is perpendicular.",
+     "status": "built",
+     "brief": "The <b>projection</b> of a vector onto a subspace is the closest point in it, and its error is perpendicular.",
      "demos": [
       {
        "k": 1,
        "name": "Drop b onto a plane"
+      },
+      {
+       "k": 2,
+       "name": "Drop onto a line"
+      },
+      {
+       "k": 3,
+       "name": "Add two shadows"
       }
      ],
      "levels": [
       "Seed",
       "Branch"
      ],
-     "forward": "the transpose earns its meaning"
+     "forward": "the perpendicular error, written with the transpose, for least squares",
+     "seo_title": "Projection onto a subspace, visually",
+     "description": "The projection of a vector onto a subspace is the closest point in it. Drag a point over a tilted board, predict the nearest point, then see why.",
+     "idea": "The projection of a vector onto a subspace is the closest point in it, and its error is perpendicular.",
+     "prerequisites": [
+      6,
+      8,
+      14
+     ],
+     "teaches": [
+      "projection",
+      "subspace",
+      "projection matrix"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-25"
     },
     {
      "number": 16,
@@ -1198,7 +1221,17 @@
     {
      "term": "projection",
      "page": 15,
-     "def": "The closest point in a subspace; its error is perpendicular."
+     "def": "The closest point of a subspace to a given vector: the point whose error, the vector minus the point, is perpendicular to the subspace. Also called the orthogonal projection."
+    },
+    {
+     "term": "subspace",
+     "page": 15,
+     "def": "A span: every recipe of some vectors. It is the origin alone, a line or a plane through the origin, or the whole space; every column space and null space is one."
+    },
+    {
+     "term": "projection matrix",
+     "page": 15,
+     "def": "The matrix that sends every vector to its projection onto a subspace. Onto the line through a, it is aaᵀ divided by a · a."
     },
     {
      "term": "least squares",
