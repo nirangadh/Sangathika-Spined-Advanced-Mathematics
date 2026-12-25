@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="statistics">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Mean and median: the middle of a dataset | Sangathika</title>
+<meta name="description" content="The mean and median are two centres of a dataset: its balance point and its middle value. Balance fifteen students&#x27; study hours on a ruler and see why.">
+<link rel="canonical" href="https://www.sangathika.com/statistics/mean-and-median/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Mean and median: the middle of a dataset">
+<meta property="og:description" content="The mean and median are two centres of a dataset: its balance point and its middle value. Balance fifteen students&#x27; study hours on a ruler and see why.">
+<meta property="og:url" content="https://www.sangathika.com/statistics/mean-and-median/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/statistics-mean-and-median.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the The middle: mean and median lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The middle: mean and median","description":"The mean and median are two centres of a dataset: its balance point and its middle value. Balance fifteen students' study hours on a ruler and see why.","url":"https://www.sangathika.com/statistics/mean-and-median/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"mean","url":"https://www.sangathika.com/statistics/#term-mean"},{"@type":"DefinedTerm","name":"median","url":"https://www.sangathika.com/statistics/#term-median"},{"@type":"DefinedTerm","name":"dataset","url":"https://www.sangathika.com/statistics/#term-dataset"},{"@type":"DefinedTerm","name":"dot plot","url":"https://www.sangathika.com/statistics/#term-dot-plot"},{"@type":"DefinedTerm","name":"deviation","url":"https://www.sangathika.com/statistics/#term-deviation"}],"isPartOf":{"@type":"Course","name":"Statistics and data","url":"https://www.sangathika.com/statistics/"},"position":1,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.sangathika.com/assets/cards/statistics-mean-and-median.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Statistics and data","item":"https://www.sangathika.com/statistics/"},{"@type":"ListItem","position":3,"name":"The middle: mean and median","item":"https://www.sangathika.com/statistics/mean-and-median/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 1.1 to 1.3: dot plots on a number line, wider than they are tall */
+.hero-fig canvas#balCv{max-width:34rem;aspect-ratio:2/1}
+#oneCv{aspect-ratio:2/1}
+#guessCv{aspect-ratio:5/2}
+#sumCv{aspect-ratio:2/1}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Statistics</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Statistics and data · lesson 1</p>
+    <h1>The middle: mean and median</h1>
+    <p class="idea">The <strong>mean and median</strong> are two centres of a dataset: its balance point and its middle value.</p>
+    <p class="lede">Where is the middle of a list of numbers? The plate shows how many hours fifteen students study each week, one dot per student, on a ruler that rests on a pivot. Drag the pivot and the ruler tips. Then predict where it balances.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Put the fifteen in order of hours. The middle student, the eighth, studies 5 hours. Where does the ruler balance?</p><div class="opts"><button class="opt" type="button">Under the middle student, at 5</button><button class="opt" type="button" data-correct>To the right of the middle student</button><button class="opt" type="button">To the left of the middle student</button><button class="opt" type="button">At 6.5, halfway from 2 to 11</button></div><p class="fb" hidden aria-live="polite">To the right: it balances at 6 hours. In order of hours, seven students come before the middle student and seven after, but the seven after sit much further away: four of them study 9.5 hours or more. A dot pulls harder the further it sits from the pivot, so the few far dots on the right move the balance point past the middle student. It is not 6.5 either: halfway from 2 to 11 listens only to the two end students. The plate now marks both middles, and Balance it is open.</p></div>
+    </div>
+    <p class="prereq">Before you start: adding, dividing, and putting numbers in order. This is the first lesson of the leaf, and the first to meet the fifteen: fifteen students whose weekly study hours and module marks run through the whole leaf. The students are invented, and the data are synthetic and free to reuse under CC0: <a href="../data/fifteen.csv">the fifteen as a data file</a>.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1-1">
+    <p class="plate-title"><b>Plate 1.1</b> · Balance the fifteen</p>
+    <canvas id="balCv" class="plane drag" tabindex="0" aria-label="A ruler marked from 0 to 12 hours rests on a slate pivot. Fifteen crimson dots stand on the ruler, one for each student at their weekly study hours, stacked where two students study the same hours. The eighth student in order of hours, at 5, is ringed in grey-blue. The ruler tips down on its heavier side. After the prediction, a green line marks the balance point at 6 and a grey-blue line the middle value at 5."></canvas>
+    <div class="row" role="group" aria-label="Move the pivot">
+      <button class="btn" type="button" id="pivRange">Pivot at 6.5</button>
+      <button class="btn" type="button" id="pivMid">Pivot under the middle student</button>
+      <button class="btn" type="button" id="pivBal">Balance it</button>
+    </div>
+    <dl class="ro">
+      <dt>Pivot at</dt><dd id="roPiv"></dd>
+      <dt>The ruler</dt><dd id="roTilt"></dd>
+      <dt>Distances</dt><dd id="roPull"></dd>
+      <dt>Two middles</dt><dd id="roMid"></dd>
+    </dl>
+    <p class="status" id="balStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1.1: each crimson dot is one student, placed at their weekly study hours; two students with the same hours stack. Drag the slate pivot, or press the arrow keys on the plate, and the ruler tips towards its heavier side. Distances adds up how far the dots on each side are from the pivot. After the prediction, a green line marks the balance point and a grey-blue line the middle student's value. The fifteen are invented students; their data are synthetic and free to reuse (CC0).</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built current"><a href="../mean-and-median/" title="Lesson 1: The middle" aria-label="Lesson 1: The middle" aria-current="page">01</a></li><li><span title="Lesson 2: How far from the middle" aria-label="Lesson 2: How far from the middle">02</span></li><li><span title="Lesson 3: Five numbers and a box" aria-label="Lesson 3: Five numbers and a box">03</span></li><li><span title="Lesson 4: The shape of a list" aria-label="Lesson 4: The shape of a list">04</span></li><li><span title="Lesson 5: How unusual" aria-label="Lesson 5: How unusual">05</span></li><li><span title="Lesson 6: The cloud" aria-label="Lesson 6: The cloud">06</span></li><li><span title="Lesson 7: Leaning together" aria-label="Lesson 7: Leaning together">07</span></li><li><span title="Lesson 8: The best line" aria-label="Lesson 8: The best line">08</span></li><li><span title="Lesson 9: Together, in standard units" aria-label="Lesson 9: Together, in standard units">09</span></li><li><span title="Lesson 10: What the line explains" aria-label="Lesson 10: What the line explains">10</span></li><li><span title="Lesson 11: One point that pulls" aria-label="Lesson 11: One point that pulls">11</span></li><li><span title="Lesson 12: Every spread at once" aria-label="Lesson 12: Every spread at once">12</span></li><li><span title="Lesson 13: A few for the many" aria-label="Lesson 13: A few for the many">13</span></li><li><span title="Lesson 14: How averages wobble" aria-label="Lesson 14: How averages wobble">14</span></li><li><span title="Lesson 15: A range for the truth" aria-label="Lesson 15: A range for the truth">15</span></li><li><span title="Lesson 16: Could it be chance?" aria-label="Lesson 16: Could it be chance?">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>The balance point and the middle value</a></li>
+    <li><a href="#l2"><span>2</span>Mean, median, deviations</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: one far value</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: the best single guess</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Two middles: the balance point and the middle value</h2>
+  </div>
+  <div class="prose">
+    <p>A <a href="../#term-dataset">dataset</a> is a list of values of one kind, one for each member of a group. This leaf's dataset is <a href="../#term-the-fifteen">the fifteen</a>: the weekly study hours and module marks of fifteen students. This lesson finds the middle of the hours in two ways, the mean and the median. They are the two most used measures of centre, and the mean is what most people call the average.</p>
+    <p>Plate 1.1 draws the hours as a <a href="../#term-dot-plot">dot plot</a>: a number line with one dot for each value, stacked where values repeat. Two students study 3 hours, so two dots stand at 3. The students are numbered 1 to 15 in order of hours, from 2 hours to 11.</p>
+    <p><strong>The balance point.</strong> Each dot pulls its side of the ruler down, and a dot twice as far from the pivot pulls twice as hard. The ruler balances where the pulls on the two sides cancel: at 6 hours. That point is the <a href="../#term-mean">mean</a>. Add the fifteen values, 90 hours in all, and share them out equally: 90 ÷ 15 = 6. If every student studied the same amount, with the same total, each would study 6 hours. This leaf also calls the mean the <a href="../#term-balance-point">balance point</a>.</p>
+    <p><strong>The middle value.</strong> Line the fifteen up in order of hours. The eighth student has seven students before and seven after, and studies 5 hours. That value is the <a href="../#term-median">median</a>. It listens only to order: the seven students above it could study 6 hours each or 60, and it would still be 5.</p>
+    <p>The two middles differ because the hours lean: most students study a little, and a few study much more. The few far dots on the right pull the balance point past the middle student. Neither middle is wrong; they answer different questions. This leaf calls either one <a href="../#term-the-middle">the middle</a> of a dataset when it does not matter which.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: every student studies one hour more than now. Where does the ruler balance, and who is the middle student?</summary>
+    <p>Every dot moves one hour to the right, so the balance point moves to 7 and the middle value to 6. The order of the students does not change, so the eighth is still the middle student. Adding the same amount to every value adds it to both middles.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A seesaw, and a queue</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A playground</p>
+        <h3>The seesaw</h3>
+        <p>Children sit along a seesaw. A child far from the middle pushes harder than a child close to it, so the seesaw balances where the pushes cancel. Move one child to the far end, and the balance point moves.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A bus stand</p>
+        <h3>The queue</h3>
+        <p>Fifteen people queue for a bus. The middle person is the eighth, with seven ahead and seven behind. Move the last person further back, and the middle person stays the same.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The seesaw finds the mean, where distance counts. The queue finds the median, where only order counts. The comparison breaks in one place. Two children cannot sit on one spot, and two people cannot stand in one place in a queue. Two values can be equal: two students study 3 hours, and two study 5. On the ruler they stack, and each still pulls with its full weight; in the queue they stand one behind the other, and each still takes its own place. The eighth place goes to one of the two students with 5 hours, and the median is 5 either way.</p>
+      <p><strong>Not the middle of the range.</strong> The hours run from 2 to 11, and halfway between them is 6.5. That number is neither middle. It listens to only two students, the first and the last, and the thirteen in between could move anywhere without changing it.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Five students study 2, 3, 3, 4 and 11 hours a week. What is the median?</p><div class="opts"><button class="opt" type="button">6.5, halfway from 2 to 11</button><button class="opt" type="button" data-correct>3</button><button class="opt" type="button">4.6</button></div><p class="fb" hidden aria-live="polite">The list is already in order, and the third of five values is the middle one: 3. Halfway from 2 to 11 is 6.5, which listens only to the two ends. 4.6 is the mean, 23 ÷ 5, pulled up by the one far value, 11.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Three students study 2, 4 and 8 hours. What is their mean?</p><div class="opts"><button class="opt" type="button">4: a mean must be one of the values, and 4 is the middle one</button><button class="opt" type="button" data-correct>14 ÷ 3, about 4.67, which none of them studies</button><button class="opt" type="button">5, halfway from 2 to 8</button></div><p class="fb" hidden aria-live="polite">The total is 2 + 4 + 8 = 14 hours, shared by 3 students: 14 ÷ 3 ≈ 4.67. A balance point can fall between the dots, and here it does. 4 is the median, the middle value, which is always one of the values when the count is odd; 5 is the middle of the range.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The mean, the median, and why the balance point balances</h2>
+  </div>
+  <div class="prose">
+    <p>Write the values of a dataset as <span class="m">x</span><sub>1</sub>, <span class="m">x</span><sub>2</sub>, …, <span class="m">x</span><sub><span class="m">n</span></sub>, where <span class="m">n</span> is how many there are. The mean is often written <span class="m">x̄</span>, read "x bar":</p>
+  </div>
+  <div class="eq big" aria-label="x bar equals the sum of the values, divided by n.">
+    <span style="white-space:nowrap"><span class="m">x̄</span> = (<span class="m">x</span><sub>1</sub> + <span class="m">x</span><sub>2</sub> + … + <span class="m">x</span><sub><span class="m">n</span></sub>)</span> <span style="white-space:nowrap">÷ <span class="m">n</span>.</span>
+  </div>
+  <div class="prose">
+    <p>For the hours, <span class="m">x̄</span> = 90 ÷ 15 = 6.</p>
+    <p>The median needs the values in order first. When <span class="m">n</span> is odd, it is the value at position (<span class="m">n</span> + 1) ÷ 2. For the fifteen that is position 8, so the median of the hours is 5. When <span class="m">n</span> is even, two values share the middle, and the median is their mean.</p>
+    <p><strong>Why the balance point balances.</strong> A value minus the mean is its <a href="../#term-deviation">deviation</a>: how far it lies from the balance point, positive above and negative below. A student with 2 hours has deviation 2 − 6 = −4; a student with 11 has 11 − 6 = 5. Add up the deviations of every value, and the total is always 0:</p>
+  </div>
+  <div class="eq" aria-label="The sum of x i minus x bar equals the sum of the x i, minus n times x bar, which is 0.">
+    <span style="white-space:nowrap">(<span class="m">x</span><sub>1</sub> − <span class="m">x̄</span>) + … + (<span class="m">x</span><sub><span class="m">n</span></sub> − <span class="m">x̄</span>)</span> <span style="white-space:nowrap">= (<span class="m">x</span><sub>1</sub> + … + <span class="m">x</span><sub><span class="m">n</span></sub>) − <span class="m">n</span><span class="m">x̄</span> = 0,</span>
+  </div>
+  <div class="prose">
+    <p>because <span class="m">n</span><span class="m">x̄</span> is the total itself. For the hours, the students below 6 fall short of it by 19.5 hours in all, and the students above 6 go past it by 19.5 hours in all. On the ruler, a deviation is a distance from the pivot with a sign for its side. The two sides cancel exactly at the mean, which is why Distances in Plate 1.1 reads 19.5 on each side there. Every dataset balances at its mean, whichever way it leans.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: four students study 1, 6, 11 and 14 hours. What is their median?</summary>
+    <p>8.5. With four values, the second and third share the middle: 6 and 11, whose mean is (6 + 11) ÷ 2 = 8.5. No student studies 8.5 hours, and that is fine: when the count is even, the median can fall between two values.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, begins with two functions. <code>mean</code> adds the values and divides by how many there are. <code>median</code> sorts a copy of the list and takes the middle value, or the mean of the two middle values. Plate 1.2 calls both.</p>
+<pre><code>var hours = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+mean(hours)            // 90 / 15 = 6
+median(hours)          // 5, the 8th of 15 in order
+median([11, 2, 6])     // 6: median sorts first, it does not take the middle entry
+median([2, 9, 4, 7])   // (4 + 7) / 2 = 5.5
+mean([1, 6, 11])       // 6</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The marks of students 1 to 5 are 53, 33, 38, 39 and 62. What is their median?</p><div class="opts"><button class="opt" type="button">38, the middle entry of the list</button><button class="opt" type="button" data-correct>39</button><button class="opt" type="button">45</button></div><p class="fb" hidden aria-live="polite">Sort first: 33, 38, 39, 53, 62. The third of five is 39. The list was in order of hours, not of marks, so its middle entry, 38, is not the middle mark. 45 is the mean, 225 ÷ 5.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The hours lean to the right: a few students study far more than the rest. Take each student's hours minus the mean, 6, and add up all fifteen. What is the total?</p><div class="opts"><button class="opt" type="button" data-correct>0</button><button class="opt" type="button">More than 0, because the far values are on the right</button><button class="opt" type="button">Less than 0, because most students are below 6</button></div><p class="fb" hidden aria-live="polite">The deviations from the mean always add up to 0, whichever way the data lean. The total of the hours is 90 and 15 × 6 is also 90, so the difference is 0. The students below 6 fall short by 19.5 hours in all, and the few above go past it by 19.5. Many small shortfalls and a few large excesses cancel exactly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: one far value that moves the mean but not the median; the mean and median of the marks by hand, and a mean from a table of counts; and the best single guess for every student, which is the mean or the median depending on how misses are counted. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">One far value: why incomes and house prices quote the median</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Drag one student far away and watch which middle follows.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Plate 1.2 draws the fifteen's hours on a longer ruler, from 0 to 30 hours. Student 15, one of the two who study 11 hours, is crimson. Drag that dot, or choose a value below, and watch the two middles.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: student 15 studies 26 hours instead of 11. What happens to the mean and to the median?</summary>
+    <p>The total grows by 15 hours, from 90 to 105, so the mean grows by 15 ÷ 15 = 1 hour, to 7. The median stays 5: student 15 was above the middle student before and is still above, so the order of the first eight does not change. One far value moves the mean and leaves the median where it was.</p>
+  </details>
+  <div class="plate" id="plate-1-2">
+    <p class="plate-title"><b>Plate 1.2</b> · One far value</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="oneCv" class="plane drag" tabindex="0" aria-label="A number line from 0 to 30 hours with the fifteen's hours as dots. Fourteen dots are slate; student 15's dot is crimson and can be dragged. Below the line, a green triangle marks the mean and a grey-blue triangle marks the median."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Drag the crimson dot, student 15, anywhere from 0 to 30 hours, or choose a value. The green triangle is the mean and the grey-blue triangle the median.</p>
+        <p class="small">Keyboard: Tab to the plate and use the arrow keys to move student 15 by half an hour.</p>
+        <div class="row" role="group" aria-label="Student 15's hours">
+          <button class="tog" type="button" data-v="11" aria-pressed="true">11, as in the data</button>
+          <button class="tog" type="button" data-v="26" aria-pressed="false">26 hours</button>
+          <button class="tog" type="button" data-v="0" aria-pressed="false">0 hours</button>
+        </div>
+        <dl class="ro">
+          <dt>Student 15</dt><dd id="oneX"></dd>
+          <dt>Mean</dt><dd id="oneMean"></dd>
+          <dt>Median</dt><dd id="oneMed"></dd>
+        </dl>
+        <p class="status" id="oneStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Wherever student 15 goes, from 0 hours to 30, the median stays 5. Two students study 5 hours, and whichever side student 15 joins, one of those two is still eighth in line. The mean follows every move: each hour that student 15 adds moves it by 1/15 of an hour.</p>
+    <p><strong>Incomes and house prices.</strong> In a village of 10 households, nine earn 50,000 rupees a month and one earns 1,000,000. The mean income is 1,450,000 ÷ 10 = 145,000 rupees, more than nine of the ten households earn. The median is 50,000, what a typical household earns. Reports of incomes and house prices often quote the median for this reason: a few very large values pull the mean far from where most values sit.</p>
+    <p><strong>The marks lean the other way.</strong> The fifteen's marks have mean 60 and median 62. A few low marks, 33, 38 and 39, pull the balance point below the middle student. When a dataset leans to the left, its mean usually sits below its median; when it leans to the right, as the hours do, above.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Student 1 studied 0 hours instead of 2. What happens to the mean and the median of the hours?</p><div class="opts"><button class="opt" type="button">Both fall by the same amount</button><button class="opt" type="button" data-correct>The mean falls to 88 ÷ 15, about 5.87; the median stays 5</button><button class="opt" type="button">The median falls to 4.5; the mean stays 6</button></div><p class="fb" hidden aria-live="polite">The total falls by 2, from 90 to 88, so the mean falls to 88 ÷ 15 ≈ 5.87. Student 1 was below the middle student and is still below, so the eighth in order is still a student with 5 hours. One value moving at the edge moves the mean a little and the median not at all.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">By hand: the marks, an even count, and a table of counts</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find the mean and median of the marks with pencil and paper, then a mean from a table.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The marks, in order.</strong> The fifteen's module marks, out of 100 and sorted from lowest to highest, are 33, 38, 39, 46, 47, 53, 56, 62, 68, 69, 75, 76, 78, 79 and 81.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The mean.</strong> They add up to 900, so the mean mark is 900 ÷ 15 = 60. No student scored 60.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The median.</strong> The eighth of the fifteen sorted marks is 62.</p>
+    </div></li>
+    <li><div>
+      <p><strong>An even count.</strong> Leave out the top mark, 81. Fourteen marks remain, and the seventh and eighth share the middle: 56 and 62. The median of the fourteen is (56 + 62) ÷ 2 = 59.</p>
+    </div></li>
+    <li><div>
+      <p><strong>A table of counts.</strong> When values repeat, a table can list each value once with how many times it occurs. Multiply each value by its count, add the products, and divide by the total count. For the hours, the products add up to 90 and the counts to 15, so the mean is 6, as before.</p>
+    </div></li>
+  </ol>
+  <div class="tbl-wrap">
+    <table class="counts">
+      <caption class="small">The fifteen's hours as a table of counts.</caption>
+      <thead><tr><th scope="col">Hours</th><th scope="col">Students</th><th scope="col">Hours × students</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td>1</td><td>2</td></tr>
+        <tr><td>3</td><td>2</td><td>6</td></tr>
+        <tr><td>3.5</td><td>2</td><td>7</td></tr>
+        <tr><td>4</td><td>1</td><td>4</td></tr>
+        <tr><td>5</td><td>2</td><td>10</td></tr>
+        <tr><td>5.5</td><td>1</td><td>5.5</td></tr>
+        <tr><td>6</td><td>1</td><td>6</td></tr>
+        <tr><td>8</td><td>1</td><td>8</td></tr>
+        <tr><td>9.5</td><td>1</td><td>9.5</td></tr>
+        <tr><td>10</td><td>1</td><td>10</td></tr>
+        <tr><td>11</td><td>2</td><td>22</td></tr>
+        <tr><th scope="row">Total</th><td>15</td><td>90</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in the table, the median is the hours of the eighth student. Count down the Students column. In which row does the count reach 8?</summary>
+    <p>The row for 5 hours. The counts run 1, 3, 5, 6 and then 8: the fifth row holds the seventh and eighth students, so the median is 5, as the dot plot showed.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Five marks are 40, 70, 72, 75 and 98. What is their mean?</p><div class="opts"><button class="opt" type="button">69, halfway from the lowest to the highest</button><button class="opt" type="button" data-correct>71</button><button class="opt" type="button">72</button></div><p class="fb" hidden aria-live="polite">The marks add up to 355, and 355 ÷ 5 = 71. Halfway from 40 to 98 is 69, which uses only the lowest and the highest marks. 72 is the median, the third of five in order.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">The best single guess: which middle misses least?</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Guess one number for every student, and find which middle makes the misses smallest.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Suppose you must guess every student's hours with one number, <span class="m">c</span>. Each guess misses by the distance from the student's hours to <span class="m">c</span>. Which <span class="m">c</span> misses least? That depends on how you add up the misses.</p>
+    <p>Plate 1.3 offers two ways. Plain distances adds the misses as they are. Squared misses squares each miss first, so a miss of 4 hours costs 16 and a miss of 1 hour costs 1: big misses cost far more than small ones. The lower chart draws the total for every guess from 0 to 12.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: where is the total of squared misses smallest, at the median 5, at the mean 6, or at 6.5? And the total of plain distances?</summary>
+    <p>The squared misses are smallest at the mean: 135 at <span class="m">c</span> = 6, against 150 at 5 and 138.75 at 6.5. The plain distances are smallest at the median: 37 at <span class="m">c</span> = 5, against 39 at 6. Each middle is the best guess for its own way of counting misses.</p>
+  </details>
+  <div class="plate" id="plate-1-3">
+    <p class="plate-title"><b>Plate 1.3</b> · The best single guess</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="guessCv" class="plane drag" tabindex="0" aria-label="The fifteen's hours as crimson dots on a number line from 0 to 12. A grey-blue line stands at the guess c, with a handle under the number line, and a slate line runs from each dot to the guess."></canvas>
+        <canvas id="sumCv" class="plane" aria-label="A chart of the total miss against the guess c from 0 to 12, as a slate curve, with a grey-blue dot at the current guess."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Drag the grey-blue guess along the number line, or use the arrow keys on the plate. Choose how the misses are added; the lower chart shows that total for every guess.</p>
+        <div class="row" role="group" aria-label="How to add the misses">
+          <button class="tog" type="button" data-m="sq" aria-pressed="true">Squared misses</button>
+          <button class="tog" type="button" data-m="abs" aria-pressed="false">Plain distances</button>
+        </div>
+        <dl class="ro">
+          <dt>Guess c</dt><dd id="gC"></dd>
+          <dt>Squared misses</dt><dd id="gSq"></dd>
+          <dt>Plain distances</dt><dd id="gAbs"></dd>
+        </dl>
+        <p class="status" id="guessStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Why the mean wins the squares. Move the guess from the mean by an amount <span class="m">d</span>. Every squared miss changes, but because the deviations add to 0, the total grows by exactly 15<span class="m">d</span><sup>2</sup>: 135 + 15 × 1<sup>2</sup> = 150 at 5 and at 7. Any step away from the balance point costs more. Why the median wins the plain distances. Step the guess one hour to the right of 5: the guesses for the students at or below 5 get worse by 1 each, and the guesses for the students above 5 get better by at most 1 each. There are more students at or below 5 than above it, so the step costs more than it saves.</p>
+    <p>Squares will return. Lesson 2 of this leaf, how far from the middle, measures spread with the squared misses from the mean, and lesson 8 finds the best line through the fifteen by making a total of squared misses as small as it can be.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The mean is the balance point of a dataset: the sum of its values divided by how many there are, where the deviations add up to 0. The median is the middle value once the values are sorted. One far value moves the mean and leaves the median where it was.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1-1" data-level="seed" data-mode="number" data-answer="14">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The sixteenth student</h3></div>
+  <p class="needs">Needs: this lesson (the mean as a total shared out).</p>
+  <p>A sixteenth student joins the fifteen. With them, the mean of the hours becomes 6.5. How many hours a week does the new student study?</p>
+  <form class="commit"><label><span>The new student's hours</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A mean is a total shared out. Work with totals, not with means.</p></details><details class="hint"><summary>Hint 2</summary><p>Sixteen students with mean 6.5 have a total of 16 × 6.5 hours.</p></details><details class="hint"><summary>Hint 3</summary><p>The fifteen had a total of 90 hours. The new student brings the difference.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>With sixteen students, the total is 16 × 6.5 = 104 hours. The fifteen bring 90, so the new student studies 104 − 90 = <strong>14</strong> hours.</p><p>The trap is to think the newcomer needs only a little more than 6. The newcomer must reach the new mean, 6.5, and also lift each of the other fifteen by half an hour: 6.5 + 15 × 0.5 = 14. Working with totals makes this count easy.</p></details>
+</article>
+<article class="challenge" id="challenge-1-2" data-level="branch" data-mode="number" data-answer="61.67" data-tolerance="0.01">
+  <div class="chead"><span class="chip branch">Branch</span><h3>A moderation</h3></div>
+  <p class="needs">Needs: this lesson (the mean as a total, and the median as a place in order), and a reframe the lesson does not state.</p>
+  <p>An examiner raises every mark below 50 by 5 marks, and leaves the other marks as they are. What is the new mean of the fifteen's marks? Give it to two decimal places. The solution also says what happens to the median.</p>
+  <form class="commit"><label><span>The new mean mark</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You do not need to add up fifteen new marks. How much does the total grow?</p></details><details class="hint"><summary>Hint 2</summary><p>Layer 4 lists the marks in order. How many of them are below 50?</p></details><details class="hint"><summary>Hint 3</summary><p>Five marks are below 50, so the total grows by 5 × 5 = 25, from 900.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The marks below 50 are 33, 38, 39, 46 and 47: five of them. Each gains 5, so the total grows by 25, from 900 to 925. The new mean is 925 ÷ 15 ≈ <strong>61.67</strong>.</p><p>The median stays 62. The raised marks become 38, 43, 44, 51 and 52, all still below 62, so the order of the eighth mark and those above it does not change. The reframe is to follow the total and the order, not the fifteen marks one by one: a change that stays on one side of the middle moves the mean and not the median.</p></details>
+</article>
+<article class="challenge" id="challenge-1-3" data-level="canopy" data-mode="number" data-answer="0.333" data-tolerance="0.005">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Above the mean</h3></div>
+  <p class="needs">Needs: this lesson, and <a href="../../probability/probability-of-an-event/">Probability lesson 1, the share that counts: the probability of an event</a>.</p>
+  <p>One of the fifteen students is picked at random, each as likely as any other. What is the probability that their hours are above the mean of the hours? Give a decimal to three places. The solution also asks why so many students can sit below the mean.</p>
+  <form class="commit"><label><span>The probability, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The fifteen students are the equally likely outcomes. The event is a set of them.</p></details><details class="hint"><summary>Hint 2</summary><p>The mean of the hours is 6. Above means more than 6, not 6 or more.</p></details><details class="hint"><summary>Hint 3</summary><p>Count the students who study 8 hours or more.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The mean is 6. The students above it study 8, 9.5, 10, 11 and 11 hours: five of the fifteen. So the probability is 5/15 = 1/3 ≈ <strong>0.333</strong>. Student 10 studies exactly 6 hours and is not above the mean. Above the median, 5, the chance is 7/15, the seven students after the middle one.</p><p>Why so many sit below the mean: the balance point is where the deviations cancel, not where the students split in half. A few students far above the mean can balance many students a little below it. Here nine students fall short of 6 by 19.5 hours in all, and five go past it by the same 19.5. In a dataset that leans right, most values sit below the mean, as most households in Layer 3's village earn less than its mean income.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 2, how far from the middle</b></p>
+  <p>This lesson found two middles of a dataset: the mean, where the deviations cancel, and the median, the middle value in order. Lesson 2 of this leaf, how far from the middle: standard deviation, asks how far the values typically sit from the mean, and squares the deviations so that they can no longer cancel. It is still to be written.</p>
+  <p class="exit">The lists 6, 6, 6 and 1, 6, 11 both have mean 6. What one number tells them apart?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page opens the Statistics and data leaf and introduces its dataset, the fifteen: the weekly study hours and module marks of fifteen invented students, published as synthetic CC0 data in the leaf's data folder. Students are numbered 1 to 15 in order of hours. The lesson takes the hours alone, because they lean right (mean 6, median 5) while the marks lean left (mean 60, median 62), so one list shows the two middles apart and the other shows them apart the other way. As the leaf's first lesson it has no warm-up and no on-ramp; it needs only adding, dividing and sorting.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1.1 lets the learner drag the pivot and feel the ruler tip before the words mean and median appear. The two middles and Balance it open only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks where the ruler balances against the middle student. Layer 1 asks what an extra hour for everyone does; Layer 2 asks the median of four values; Layer 3 asks what student 15 at 26 hours does (Plate 1.2); Layer 4 asks in which row of the table of counts the eighth student falls; Layer 5 asks where each total of misses is smallest (Plate 1.3).</li>
+      <li><strong>Misconception first.</strong> "The middle of a dataset is one thing" is cleared in Layer 1, before the formulas, by a pair: a seesaw against a queue at a bus stand. The seesaw finds the mean, where distance counts; the queue finds the median, where only order counts. The pair breaks where values tie: people cannot share a place, but two students can share a value, and each still counts once. "The median is the middle of the range" is cleared in the same layer.</li>
+      <li><strong>Principle.</strong> A dataset; the fifteen and its synthetic label; the dot plot; the balance point (90 ÷ 15 = 6) and the middle value (the eighth, 5); the alternative names average and measures of centre.</li>
+      <li><strong>Statement.</strong> x̄ = sum ÷ n; the median at position (n + 1)/2, or the mean of the two middle values when n is even; deviations, which add up to 0 because n x̄ is the total, and which is why the mean balances. sam.js begins with <code>mean</code> and <code>median</code>.</li>
+      <li><strong>Application.</strong> One far value: student 15 anywhere from 0 to 30 hours leaves the median at 5, because two students share 5 hours; at 26 hours the mean is 7. A village of ten incomes, mean 145,000 against median 50,000 rupees (invented). The marks lean left, mean below median.</li>
+      <li><strong>Specifics.</strong> The marks in order, mean 900 ÷ 15 = 60 and median 62; fourteen marks without the top one, median (56 + 62) ÷ 2 = 59; the mean from a table of counts.</li>
+      <li><strong>Exploration.</strong> The best single guess: the total of squared misses is smallest at the mean (135 at 6, 150 at 5, 138.75 at 6.5; it grows by 15d² for a step d from the mean), and the total of plain distances is smallest at the median (37 at 5, 39 at 6). It plants lesson 2 (spread as squared deviations) and lesson 8 (least squares).</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the median is the middle of the range. Q2: the mean must be one of the values. Q3: the median of an unsorted list is its middle entry. Q4: the deviations from the mean add to more than 0 when the data lean. Q5: one far value moves the median as much as the mean. Q6: the mean is halfway from the lowest value to the highest.</li>
+      <li><strong>Challenges.</strong> Seed 1.1 is hard because the natural move is to work with means, not totals: the new student must bring 6.5 for themselves and half an hour for each of the fifteen, 14 hours. Branch 1.2 is hard because fifteen new marks invite fifteen sums; the reframe is to follow the total (it grows by 25) and the order (every raised mark stays below 62, so the median does not move), which no layer does. Canopy 1.3 crosses into Probability and is hard at its end: 5/15 is a count, but the question behind it, why two thirds of the students sit at or below the mean, needs the balance of deviations, not of heads. Each answer is a number, because the challenge box reads only the first number of a fraction.</li>
+      <li><strong>Plate purposes.</strong> Plate 1.1: the mean is where the deviations balance, and it is not the middle value when the data lean. Plate 1.2: one far value moves the mean and not the median. Plate 1.3: the mean is the guess that makes the squared misses smallest, and the median the guess that makes the plain distances smallest.</li>
+      <li><strong>Choices recorded.</strong> Crimson marks the data, or the one student being moved; slate is the ruler, the pivot and the other students; grey-blue marks the median and the guess; green marks what is found, the balance point. Variances and covariances in this leaf divide by n; this lesson needs neither. The students and their data are invented, and the page says so wherever they appear. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1.1 to 1.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (mean, median). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function snap(v, step, lo, hi){ return P.clamp(Math.round(v / step) * step, lo, hi); }
+var fmt = P.fmt;
+/* the fifteen's hours, students 1 to 15 in order of hours (../data/fifteen.csv) */
+var HOURS = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var SERIF = '"STIX Two Text", Georgia, serif';
+/* the row of each dot: in order of value (ties in student order), each dot takes the lowest row
+   where it does not overlap a dot already placed, so equal values stack, and so do values too close
+   to tell apart on a narrow screen. px turns a value into a canvas position; r is the dot's radius. */
+function stackRows(xs, px, r){
+  var order = xs.map(function(x, i){ return i; }).sort(function(a, b){ return xs[a] - xs[b] || a - b; });
+  var placed = [], rows = [];
+  order.forEach(function(i){
+    var k = 0, x = px(xs[i]);
+    while (placed.some(function(q){ return q.k === k && Math.abs(q.x - x) < 2 * r - 0.5; })) k++;
+    placed.push({ k: k, x: x }); rows[i] = k;
+  });
+  return rows;
+}
+function text(c, s, x, y, col, o){
+  o = o || {}; c.save(); c.font = o.font || ('500 12px ' + P.MONO); c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+  c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = C.paper; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y); c.restore();
+}
+function keyMove(cv, step, get, set){
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step }[e.key];
+    if (d){ e.preventDefault(); set(get() + d); }
+  });
+}
+
+/* ========== Plate 1.1: balance the fifteen ========== */
+(function(){
+  var cv = $('balCv'), st = $('balStatus');
+  var p = new P.Plane(cv, { x0: -0.9, x1: 12.9, y0: -4, y1: 5 });
+  var piv = 6.5, predicted = false;
+  function pulls(q){
+    var L = 0, R = 0;
+    HOURS.forEach(function(h){ if (h < q) L += q - h; else if (h > q) R += h - q; });
+    return { L: L, R: R, T: R - L };
+  }
+  function geom(){
+    var u = p.unit();
+    return { u: u, r: P.clamp(u * 0.25, 4.5, 9), base: p.H * 0.64, bar: P.clamp(u * 0.75, 13, 22) };
+  }
+  function draw(){
+    p.fit();
+    var c = p.ctx, g = geom(), pl = pulls(piv), px = p.X(piv), rows = stackRows(HOURS, function(h){ return p.X(h); }, g.r);
+    var ang = Math.abs(pl.T) < 1e-9 ? 0 : P.clamp(pl.T / 40, -1, 1) * 0.12;
+    var top = g.base - g.bar / 2, bot = g.base + g.bar / 2;
+    /* the ground and the pivot do not tip */
+    c.save(); c.strokeStyle = C.muted; c.lineWidth = 1.5; c.beginPath(); c.moveTo(p.X(-0.6), bot + 28); c.lineTo(p.X(12.6), bot + 28); c.stroke(); c.restore();
+    text(c, 'hours a week', p.X(12.6), bot + 40, C.muted, { align: 'right', font: '500 10.5px ' + P.MONO });
+    c.save(); c.fillStyle = ang === 0 ? C.eig : C.res; c.beginPath(); c.moveTo(px, bot); c.lineTo(px - 14, bot + 28); c.lineTo(px + 14, bot + 28); c.closePath(); c.fill(); c.restore();
+    /* the ruler, its dots and its marks tip about the pivot */
+    c.save(); c.translate(px, bot); c.rotate(ang); c.translate(-px, -bot);
+    c.save(); c.fillStyle = C.surface; c.strokeStyle = C.ink; c.lineWidth = 2;
+    c.fillRect(p.X(-0.5), top, p.X(12.5) - p.X(-0.5), g.bar); c.strokeRect(p.X(-0.5), top, p.X(12.5) - p.X(-0.5), g.bar); c.restore();
+    c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.2; c.beginPath();
+    for (var t = 0; t <= 12; t++){ c.moveTo(p.X(t), top); c.lineTo(p.X(t), top + (t % 2 ? 4 : 7)); }
+    c.stroke(); c.restore();
+    for (t = 0; t <= 12; t += 2) text(c, String(t), p.X(t), top + g.bar * 0.62, C.ink, { font: '500 ' + (g.bar < 16 ? 9.5 : 11) + 'px ' + P.MONO });
+    if (predicted){
+      var hi = top - g.r * 2 - (Math.max.apply(null, rows) + 1) * (2 * g.r + 2) - 16;
+      [[5, C.av, 'median 5', 'right', -4], [6, C.eig, 'mean 6', 'left', 4]].forEach(function(m){
+        c.save(); c.strokeStyle = m[1]; c.lineWidth = 2.5; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(p.X(m[0]), top); c.lineTo(p.X(m[0]), hi); c.stroke(); c.restore();
+        text(c, m[2], p.X(m[0]) + m[4], hi - 2, m[1], { align: m[3], base: 'bottom', font: '700 12px ' + P.MONO });
+      });
+    }
+    HOURS.forEach(function(h, i){
+      var x = p.X(h), y = top - g.r - 1 - rows[i] * (2 * g.r + 2);
+      c.save(); c.fillStyle = C.v; c.beginPath(); c.arc(x, y, g.r, 0, Math.PI * 2); c.fill(); c.restore();
+      if (i === 7){
+        c.save(); c.strokeStyle = C.av; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, g.r + 3.5, 0, Math.PI * 2); c.stroke(); c.restore();
+        if (!predicted) text(c, 'middle', x, y - g.r - 12, C.av, { font: '700 11px ' + P.MONO });
+      }
+    });
+    c.restore();
+    $('roPiv').textContent = fmt(piv) + ' hours';
+    $('roTilt').textContent = pl.T > 1e-9 ? 'tips down on the right' : pl.T < -1e-9 ? 'tips down on the left' : 'level: it balances';
+    $('roPull').textContent = 'left ' + fmt(pl.L) + ', right ' + fmt(pl.R);
+    $('roMid').textContent = predicted ? 'balance point 6, middle value 5' : 'predict first';
+  }
+  function say(m, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = m; }
+  function setPiv(v, msg){
+    piv = snap(v, 0.5, 0, 12); draw();
+    var pl = pulls(piv);
+    say(msg || (Math.abs(pl.T) < 1e-9 ? 'Level. The distances on the two sides are equal, ' + fmt(pl.L) + ' hours each.' :
+      'The ' + (pl.T > 0 ? 'right' : 'left') + ' side is heavier: its dots are ' + fmt(Math.abs(pl.T)) + ' hours of distance ahead.'), Math.abs(pl.T) < 1e-9 ? 'on' : '');
+  }
+  P.draggable(p, function(){ var g = geom(); return [{ id: 'piv', x: piv, y: p.inv(0, g.base + g.bar / 2 + 16).y }]; }, function(id, x){ setPiv(x); });
+  keyMove(cv, 0.5, function(){ return piv; }, function(v){ setPiv(v); });
+  $('pivRange').addEventListener('click', function(){ setPiv(6.5, 'The pivot is at 6.5, halfway from 2 to 11. The ruler tips down on the left.'); });
+  $('pivMid').addEventListener('click', function(){ setPiv(5, 'The pivot is under the middle student, at 5. The ruler tips down on the right.'); });
+  $('pivBal').addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above the plate first: where does the ruler balance?', 'off'); return; }
+    setPiv(6);
+  });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; draw(); say('The green line is the balance point, the mean, at 6. The grey-blue line is the middle value, the median, at 5.'); }); });
+  P.watch(cv, draw);
+  draw(); say('Drag the pivot under the ruler, or press the arrow keys on the plate.');
+})();
+
+/* ========== Plate 1.2: one far value ========== */
+(function(){
+  var cv = $('oneCv'), st = $('oneStatus'), vb = all('#plate-1-2 [data-v]');
+  var p = new P.Plane(cv, { x0: -1.5, x1: 31.5, y0: -3, y1: 5 });
+  var x15 = 11;
+  function data(){ return HOURS.slice(0, 14).concat([x15]); }
+  function geom(){ var u = p.unit(); return { r: P.clamp(u * 0.42, 4.5, 7.5), base: p.H * 0.5 }; }
+  function draw(){
+    p.fit();
+    var c = p.ctx, g = geom(), xs = data(), rows = stackRows(xs, function(h){ return p.X(h); }, g.r), m = mean(xs), md = median(xs);
+    c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath(); c.moveTo(p.X(0), g.base); c.lineTo(p.X(30), g.base);
+    for (var t = 0; t <= 30; t += 5){ c.moveTo(p.X(t), g.base); c.lineTo(p.X(t), g.base + 5); }
+    c.stroke(); c.restore();
+    for (t = 0; t <= 30; t += 5) text(c, String(t), p.X(t), g.base + 13, C.ink, { font: '500 11px ' + P.MONO });
+    text(c, 'hours a week', p.X(-1), 10, C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+    xs.forEach(function(h, i){
+      var x = p.X(h), y = g.base - g.r - 1 - rows[i] * (2 * g.r + 2), me = i === 14;
+      c.save(); c.fillStyle = me ? C.v : C.res; c.globalAlpha = me ? 1 : 0.75; c.beginPath(); c.arc(x, y, me ? g.r + 1.5 : g.r, 0, Math.PI * 2); c.fill(); c.restore();
+      if (me){ c.save(); c.strokeStyle = C.v; c.lineWidth = 2; c.setLineDash([3, 3]); c.beginPath(); c.arc(x, y, g.r + 6, 0, Math.PI * 2); c.stroke(); c.restore(); }
+    });
+    [[md, C.av, 'median ' + fmt(md), 32], [m, C.eig, 'mean ' + fmt(m, 2), 54]].forEach(function(k){
+      var x = p.X(k[0]), y = g.base + k[3];
+      c.save(); c.fillStyle = k[1]; c.beginPath(); c.moveTo(x, y - 8); c.lineTo(x - 7, y + 4); c.lineTo(x + 7, y + 4); c.closePath(); c.fill(); c.restore();
+      text(c, k[2], x + 11, y - 1, k[1], { align: 'left', font: '700 12px ' + P.MONO });
+    });
+    $('oneX').textContent = fmt(x15) + ' hours';
+    var tot = xs.reduce(function(a, b){ return a + b; }, 0);
+    $('oneMean').textContent = fmt(tot) + ' ÷ 15 ' + (Math.abs(m * 100 - Math.round(m * 100)) < 1e-9 ? '= ' : '≈ ') + fmt(m, 2);
+    $('oneMed').textContent = fmt(md) + ', the 8th in order';
+    press(vb, function(b){ return Number(b.getAttribute('data-v')) === x15; });
+  }
+  function setX(v){
+    x15 = snap(v, 0.5, 0, 30); draw();
+    st.className = 'status'; st.textContent = 'Student 15 studies ' + fmt(x15) + ' hours. The mean is ' + fmt(mean(data()), 2) + '; the median is ' + fmt(median(data())) + '.';
+  }
+  function handle(){ var g = geom(), rows = stackRows(data(), function(h){ return p.X(h); }, g.r); return [{ id: 's15', x: x15, y: p.inv(0, g.base - g.r - 1 - rows[14] * (2 * g.r + 2)).y }]; }
+  P.draggable(p, handle, function(id, x){ setX(x); });
+  keyMove(cv, 0.5, function(){ return x15; }, setX);
+  vb.forEach(function(b){ b.addEventListener('click', function(){ setX(Number(b.getAttribute('data-v'))); }); });
+  P.watch(cv, draw);
+  draw(); st.className = 'status'; st.textContent = 'Drag student 15, the crimson dot, or choose a value.';
+})();
+
+/* ========== Plate 1.3: the best single guess ========== */
+(function(){
+  var gcv = $('guessCv'), scv = $('sumCv'), st = $('guessStatus'), mb = all('#plate-1-3 [data-m]');
+  var gp = new P.Plane(gcv, { x0: -0.9, x1: 12.9, y0: -3, y1: 5 });
+  var sp = new P.Plane(scv, { x0: -0.9, x1: 12.9, y0: 0, y1: 1 });
+  var cg = 3, mode = 'sq';
+  function total(c, m){ return HOURS.reduce(function(a, h){ var d = h - c; return a + (m === 'sq' ? d * d : Math.abs(d)); }, 0); }
+  function base(){ return gp.H * 0.62; }
+  function axis(pl, y){
+    var c = pl.ctx; c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath(); c.moveTo(pl.X(0), y); c.lineTo(pl.X(12), y);
+    for (var t = 0; t <= 12; t++){ c.moveTo(pl.X(t), y); c.lineTo(pl.X(t), y + (t % 2 ? 3 : 5)); }
+    c.stroke(); c.restore();
+    for (t = 0; t <= 12; t += 2) text(c, String(t), pl.X(t), y + 13, C.ink, { font: '500 11px ' + P.MONO });
+  }
+  function draw(){
+    gp.fit(); sp.fit();
+    var c = gp.ctx, b = base(), r = P.clamp(gp.unit() * 0.25, 4.5, 8.5), xc = gp.X(cg), rows = stackRows(HOURS, function(h){ return gp.X(h); }, r);
+    axis(gp, b);
+    HOURS.forEach(function(h, i){
+      var x = gp.X(h), y = b - r - 1 - rows[i] * (2 * r + 2);
+      c.save(); c.strokeStyle = C.res; c.globalAlpha = 0.8; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, y); c.lineTo(xc, y); c.stroke(); c.restore();
+      c.save(); c.fillStyle = C.v; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.restore();
+    });
+    c.save(); c.strokeStyle = C.av; c.lineWidth = 3; c.beginPath(); c.moveTo(xc, 8); c.lineTo(xc, b + 22); c.stroke();
+    c.fillStyle = C.paper; c.lineWidth = 3; c.beginPath(); c.arc(xc, b + 30, 9, 0, Math.PI * 2); c.fill(); c.stroke(); c.restore();
+    text(gcv.getContext('2d'), 'c', xc, b + 30, C.av, { font: 'italic 700 13px ' + SERIF });
+    /* the lower chart: the chosen total for every guess from 0 to 12 */
+    var sc = sp.ctx, top = mode === 'sq' ? 700 : 95, y0 = sp.H - 26, y1 = 14;
+    function Y(v){ return y0 - v / top * (y0 - y1); }
+    axis(sp, y0);
+    sc.save(); sc.strokeStyle = C.res; sc.lineWidth = 2.5; sc.beginPath();
+    for (var k = 0; k <= 240; k++){ var cx = k / 20, yy = Y(total(cx, mode)); if (k) sc.lineTo(sp.X(cx), yy); else sc.moveTo(sp.X(cx), yy); }
+    sc.stroke(); sc.restore();
+    var v = total(cg, mode);
+    sc.save(); sc.fillStyle = C.av; sc.beginPath(); sc.arc(sp.X(cg), Y(v), 6, 0, Math.PI * 2); sc.fill(); sc.restore();
+    text(sc, mode === 'sq' ? 'total of squared misses' : 'total of plain distances', sp.X(-0.6), 10, C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+    text(sc, fmt(v, 2), sp.X(cg) + (cg > 9 ? -10 : 10), Y(v) - 10, C.av, { align: cg > 9 ? 'right' : 'left', font: '700 12px ' + P.MONO });
+    $('gC').textContent = fmt(cg) + ' hours';
+    $('gSq').textContent = fmt(total(cg, 'sq'), 4);
+    $('gAbs').textContent = fmt(total(cg, 'abs'), 4);
+    press(mb, function(bt){ return bt.getAttribute('data-m') === mode; });
+  }
+  function setC(v){
+    cg = snap(v, 0.25, 0, 12); draw();
+    st.className = 'status'; st.textContent = 'Guess ' + fmt(cg) + ' hours for every student. The slate lines are the misses.';
+  }
+  P.draggable(gp, function(){ return [{ id: 'c', x: cg, y: gp.inv(0, base() + 30).y }, { id: 'c2', x: cg, y: gp.inv(0, base() - 40).y }]; }, function(id, x){ setC(x); });
+  keyMove(gcv, 0.25, function(){ return cg; }, setC);
+  mb.forEach(function(bt){ bt.addEventListener('click', function(){ mode = bt.getAttribute('data-m'); draw(); }); });
+  P.watch(gcv, draw); P.watch(scv, draw);
+  draw(); st.className = 'status'; st.textContent = 'Drag the grey-blue guess c along the number line.';
+})();
+});
+</script>
+</body>
+</html>
