@@ -10,7 +10,7 @@ boundary (no internal references or personal addresses in files or the latest co
 With --render: no horizontal page scroll at 360 px and 1280 px, and no console errors.
 Exit code 1 on any failure.
 """
-import hashlib, importlib.util, json, pathlib, re, subprocess, sys, html.parser
+import hashlib, html, importlib.util, json, pathlib, re, subprocess, sys, html.parser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEXT_EXT = {".html", ".css", ".js", ".md", ".svg", ".json", ".py", ".txt", ".xml"}
@@ -244,6 +244,9 @@ def check_contract(L, pgd, path, strip=None):
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", t, flags=re.S)
     if not h1 or pgd["standard_term"].lower() not in re.sub(r"<[^>]+>", "", h1.group(1)).lower():
         fails.append(f"h1 does not contain the standard term '{pgd['standard_term']}': {where}")
+    h1_text = " ".join(html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).split()) if h1 else ""
+    if h1 and h1_text != build.lesson_name(pgd):
+        fails.append(f"generated name '{build.lesson_name(pgd)}' differs from the h1 '{h1_text}' (set \"name\" in leaves.json): {where}")
     if not fruit:
         m = re.search(r"<!-- sam:midrib -->\n(.*?)\n<!-- /sam:midrib -->", t, flags=re.S)
         if not m or m.group(1) != strip:

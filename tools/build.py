@@ -150,7 +150,11 @@ def pages():
     return recs
 
 def lesson_name(p):
-    """The H1: the house title where it already is the standard term, otherwise both joined by a colon."""
+    """The H1: the entry's own "name" where the H1 is worded differently, otherwise the house title where it
+    already is the standard term, otherwise both joined by a colon. Used for the structured data, the
+    breadcrumb and the social card, so that each names the lesson as its H1 does."""
+    if p.get("name"):
+        return p["name"]
     t, st = p["title"], p["standard_term"]
     if st.lower() in t.lower():
         return t
