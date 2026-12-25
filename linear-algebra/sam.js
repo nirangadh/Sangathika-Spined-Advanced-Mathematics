@@ -193,6 +193,26 @@ function nullSpace(A){
   return s.step ? [s.step] : [vec(1, 0), vec(0, 1)];
 }
 
+// page 15: project. The projection of b onto the span of the columns in cols (one arrow, or two arrows that
+// point two ways), with arrows of any number of components: the closest point p, found from one fact, that the
+// error e = b - p is perpendicular to every column. For one column a, that gives the amount dot(a, b) / dot(a, a).
+// For two, the facts dot(a1, e) = 0 and dot(a2, e) = 0 are the two numbers of Aᵀ(b - A x) = 0: two equations
+// for the two amounts, solved with page 12's inverse. Returns the amounts x, the point p and the error e; null
+// when the columns lie on one line, because then p has more than one recipe.
+function project(b, cols){
+  var x;
+  if (cols.length === 1){
+    if (dot(cols[0], cols[0]) < 1e-12) return null;
+    x = [dot(cols[0], b) / dot(cols[0], cols[0])];
+  } else {
+    var a = cols[0], c = cols[1], inv = inverse([dot(a, a), dot(a, c), dot(c, a), dot(c, c)]);
+    if (!inv) return null;
+    x = apply(inv, [dot(a, b), dot(c, b)]);
+  }
+  var p = b.map(function(bi, i){ var s = 0; for (var k = 0; k < cols.length; k++) s += x[k] * cols[k][i]; return s + 0; });
+  return { x: x, p: p, e: b.map(function(bi, i){ return bi - p[i] + 0; }) };
+}
+
 // page 18: eigen. The directions a matrix only stretches, from det(A - λI) = 0.
 // Returns the trace, determinant, discriminant, a kind ('two', 'one', 'scalar', 'complex')
 // and the eigenvalue and unit direction of each eigenvector it finds.

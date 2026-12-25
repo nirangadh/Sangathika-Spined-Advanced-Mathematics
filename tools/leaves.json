@@ -519,6 +519,7 @@
      "number": 12,
      "title": "Inverse",
      "standard_term": "inverse matrix",
+     "name": "Inverse: the inverse matrix",
      "slug": "inverse-matrix",
      "status": "built",
      "brief": "The <b>inverse matrix</b> undoes a matrix: it sends every output back to the input it came from.",
@@ -584,6 +585,7 @@
      "number": 14,
      "title": "Column space, null space, rank",
      "standard_term": "column space and null space",
+     "name": "Rank, column space and null space",
      "slug": "column-space-and-null-space",
      "status": "built",
      "brief": "A matrix's <b>column space and null space</b> are the outputs it reaches and the inputs it sends to 0.",
@@ -629,19 +631,42 @@
      "title": "Projection onto a subspace",
      "standard_term": "projection",
      "slug": "projection",
-     "status": "planned",
-     "brief": "A <b>projection</b> is the closest point, and its error is perpendicular.",
+     "status": "built",
+     "brief": "The <b>projection</b> of a vector onto a subspace is the closest point in it, and its error is perpendicular.",
      "demos": [
       {
        "k": 1,
        "name": "Drop b onto a plane"
+      },
+      {
+       "k": 2,
+       "name": "Drop onto a line"
+      },
+      {
+       "k": 3,
+       "name": "Add two shadows"
       }
      ],
      "levels": [
       "Seed",
       "Branch"
      ],
-     "forward": "the transpose earns its meaning"
+     "forward": "the perpendicular error, written with the transpose, for least squares",
+     "seo_title": "Projection onto a subspace, visually",
+     "description": "The projection of a vector onto a subspace is the closest point in it. Drag a point over a tilted board, predict the nearest point, then see why.",
+     "idea": "The projection of a vector onto a subspace is the closest point in it, and its error is perpendicular.",
+     "prerequisites": [
+      6,
+      8,
+      14
+     ],
+     "teaches": [
+      "projection",
+      "subspace",
+      "projection matrix"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-25"
     },
     {
      "number": 16,
@@ -653,7 +678,7 @@
      "demos": [
       {
        "k": 1,
-       "name": "Fit the line"
+       "name": "Drop the marks onto the plane"
       }
      ],
      "levels": [
@@ -661,7 +686,7 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "regression, for the Statistics leaf"
+     "forward": "the normal equations, for the regression fruit"
     },
     {
      "number": 17,
@@ -919,8 +944,8 @@
     },
     {
      "title": "Regression",
-     "brief": "Least squares on the fifteen is a regression line.",
-     "needs": "lesson 16; Statistics leaf"
+     "brief": "<b>Linear regression</b> fits a model by least squares, with one column of the design matrix for each term.",
+     "needs": "lesson 16; Statistics lessons 1, 2, 6, 7 and 8"
     },
     {
      "title": "PageRank",
@@ -985,7 +1010,7 @@
     {
      "title": "PCA",
      "brief": "The covariance matrix of the fifteen is symmetric, and its eigenvectors point along the data.",
-     "needs": "lessons 20 and 21; Statistics leaf"
+     "needs": "lessons 20 and 21; Statistics lesson 12"
     }
    ],
    "glossary": [
@@ -1196,7 +1221,17 @@
     {
      "term": "projection",
      "page": 15,
-     "def": "The closest point in a subspace; its error is perpendicular."
+     "def": "The closest point of a subspace to a given vector: the point whose error, the vector minus the point, is perpendicular to the subspace. Also called the orthogonal projection."
+    },
+    {
+     "term": "subspace",
+     "page": 15,
+     "def": "A span: every recipe of some vectors. It is the origin alone, a line or a plane through the origin, or the whole space; every column space and null space is one."
+    },
+    {
+     "term": "projection matrix",
+     "page": 15,
+     "def": "The matrix that sends every vector to its projection onto a subspace. Onto the line through a, it is aaᵀ divided by a · a."
     },
     {
      "term": "least squares",
@@ -1383,6 +1418,7 @@
      "number": 1,
      "title": "The dial",
      "standard_term": "modulo operation",
+     "name": "The dial: the modulo operation",
      "slug": "modulo-operation",
      "status": "built",
      "brief": "The <b>modulo operation</b> gives the remainder after division: where a dial of n marks lands.",
@@ -1546,6 +1582,7 @@
      "number": 5,
      "title": "Greatest common divisor",
      "standard_term": "Euclidean algorithm",
+     "name": "Greatest common divisor: the Euclidean algorithm",
      "slug": "euclidean-algorithm",
      "status": "built",
      "brief": "The <b>Euclidean algorithm</b> finds the greatest common divisor by taking remainders until one is zero.",
@@ -1589,6 +1626,7 @@
      "number": 6,
      "title": "Euclid backwards",
      "standard_term": "extended Euclidean algorithm",
+     "name": "Euclid backwards: the extended Euclidean algorithm",
      "slug": "extended-euclidean-algorithm",
      "status": "built",
      "brief": "The <b>extended Euclidean algorithm</b> writes gcd(a, b) as xa + yb by running Euclid backwards.",
@@ -1629,6 +1667,7 @@
      "number": 7,
      "title": "Inverses on the dial",
      "standard_term": "modular inverse",
+     "name": "Inverses on the dial: the modular inverse",
      "slug": "modular-inverse",
      "status": "built",
      "brief": "The <b>modular inverse</b> of a is the mark that undoes multiplication by a on the dial.",
@@ -2139,6 +2178,7 @@
      "number": 3,
      "title": "Getting there",
      "standard_term": "connected graph",
+     "name": "Getting there: connected graphs",
      "slug": "connected-graphs",
      "status": "built",
      "brief": "A <b>connected graph</b> has a path along its edges between every pair of vertices.",
@@ -2182,6 +2222,7 @@
      "number": 4,
      "title": "The graph as a table",
      "standard_term": "adjacency matrix",
+     "name": "The graph as a table: the adjacency matrix",
      "slug": "adjacency-matrix",
      "status": "built",
      "brief": "The <b>adjacency matrix</b> of a graph has a 1 where an edge joins two vertices, and 0 elsewhere.",
@@ -2700,6 +2741,7 @@
      "number": 1,
      "title": "The share that counts",
      "standard_term": "probability of an event",
+     "name": "The share that counts: the probability of an event",
      "slug": "probability-of-an-event",
      "status": "built",
      "brief": "The <b>probability of an event</b> is the share of equally likely outcomes in which the event happens.",
@@ -2823,6 +2865,7 @@
      "number": 4,
      "title": "Every road in",
      "standard_term": "law of total probability",
+     "name": "Every road in: the law of total probability",
      "slug": "law-of-total-probability",
      "status": "built",
      "brief": "The <b>law of total probability</b> adds each case's chance times the event's chance in that case.",
@@ -3390,7 +3433,7 @@
    "slug": "statistics",
    "name": "Statistics and data",
    "group": "Chance and data",
-   "status": "planned",
+   "status": "hatched",
    "target": 16,
    "brief": "A dataset is a cloud of points, and statistics are the few numbers that describe its shape.",
    "sentence": "A dataset is a cloud of points, and statistics are the few numbers that describe its shape.",
@@ -3406,7 +3449,458 @@
    ],
    "why": "Regression is the anchor Linear Algebra lesson 16 promises, and the covariance matrix is symmetric, so PCA becomes a branch off lessons 19 and 20. This leaf's hatch fixes the fifteen's values.",
    "seo_name": "Statistics and data",
-   "card": "leaf"
+   "card": "leaf",
+   "pages": [
+    {
+     "number": 1,
+     "title": "The middle",
+     "standard_term": "mean and median",
+     "slug": "mean-and-median",
+     "status": "planned",
+     "brief": "The <b>mean and median</b> are two centres of a dataset: its balance point and its middle value.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Balance the fifteen"
+      },
+      {
+       "k": 2,
+       "name": "One far value"
+      },
+      {
+       "k": 3,
+       "name": "The best single guess"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the mean, the centre every spread is measured from"
+    },
+    {
+     "number": 2,
+     "title": "How far from the middle",
+     "standard_term": "standard deviation",
+     "slug": "standard-deviation",
+     "status": "planned",
+     "brief": "The <b>standard deviation</b> measures spread: the square root of the mean squared distance from the mean.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Squares of the gaps"
+      },
+      {
+       "k": 2,
+       "name": "Same mean, different spread"
+      },
+      {
+       "k": 3,
+       "name": "Divide by n or n − 1"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the spread of one variable, ready to set beside another"
+    },
+    {
+     "number": 3,
+     "title": "Five numbers and a box",
+     "standard_term": "box plots",
+     "slug": "box-plots",
+     "status": "planned",
+     "brief": "A <b>box plot</b> draws five numbers: the least, the lower quartile, the median, the upper quartile and the greatest.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Cut the fifteen in quarters"
+      },
+      {
+       "k": 2,
+       "name": "Hours and marks side by side"
+      },
+      {
+       "k": 3,
+       "name": "Fences for outliers"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "quartiles, and a rule for values far from the rest"
+    },
+    {
+     "number": 4,
+     "title": "The shape of a list",
+     "standard_term": "histograms",
+     "slug": "histograms",
+     "status": "planned",
+     "brief": "A <b>histogram</b> counts the values in equal bins, so its bars show where the data bunch.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Choose the bins"
+      },
+      {
+       "k": 2,
+       "name": "Area, not height"
+      },
+      {
+       "k": 3,
+       "name": "Leaning left, leaning right"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the shape of a distribution, and skew"
+    },
+    {
+     "number": 5,
+     "title": "How unusual",
+     "standard_term": "standard scores",
+     "slug": "standard-scores",
+     "status": "planned",
+     "brief": "A <b>standard score</b> counts how many standard deviations a value lies above or below the mean.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Hours against marks"
+      },
+      {
+       "k": 2,
+       "name": "Shift and rescale"
+      },
+      {
+       "k": 3,
+       "name": "One scale for every list"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "values in standard units, ready for correlation"
+    },
+    {
+     "number": 6,
+     "title": "The cloud",
+     "standard_term": "scatter plots",
+     "slug": "scatter-plots",
+     "status": "planned",
+     "brief": "A <b>scatter plot</b> draws each pair of values as one point, so a dataset of pairs becomes a cloud.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "The fifteen as a cloud"
+      },
+      {
+       "k": 2,
+       "name": "Four corners round the means"
+      },
+      {
+       "k": 3,
+       "name": "Pairs that agree"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the cloud and its centre at the two means"
+    },
+    {
+     "number": 7,
+     "title": "Leaning together",
+     "standard_term": "covariance",
+     "slug": "covariance",
+     "status": "planned",
+     "brief": "The <b>covariance</b> of two variables is the mean of the products of their deviations from their means.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Rectangles from the centre"
+      },
+      {
+       "k": 2,
+       "name": "Change the units"
+      },
+      {
+       "k": 3,
+       "name": "Two arrows in fifteen dimensions"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "how the cloud leans, as one number"
+    },
+    {
+     "number": 8,
+     "title": "The best line",
+     "standard_term": "regression line",
+     "slug": "regression-line",
+     "status": "planned",
+     "brief": "The <b>regression line</b> makes the sum of the squared vertical gaps from the points as small as possible.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Drag the line"
+      },
+      {
+       "k": 2,
+       "name": "The squares that remain"
+      },
+      {
+       "k": 3,
+       "name": "Three lines through one cloud"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the least-squares line, which Linear algebra lesson 16 reads as a projection"
+    },
+    {
+     "number": 9,
+     "title": "Together, in standard units",
+     "standard_term": "correlation",
+     "slug": "correlation",
+     "status": "planned",
+     "brief": "The <b>correlation</b> is the mean product of two variables' standard scores, a number from −1 to 1.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Change the units, keep r"
+      },
+      {
+       "k": 2,
+       "name": "Regression to the mean"
+      },
+      {
+       "k": 3,
+       "name": "Tied but not straight"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "r, and why predictions regress to the mean"
+    },
+    {
+     "number": 10,
+     "title": "What the line explains",
+     "standard_term": "coefficient of determination",
+     "slug": "coefficient-of-determination",
+     "status": "planned",
+     "brief": "The <b>coefficient of determination</b>, R², is the share of the spread in y that the regression line explains.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Before and after the line"
+      },
+      {
+       "k": 2,
+       "name": "The residual plot"
+      },
+      {
+       "k": 3,
+       "name": "R² is r squared"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "R², and residuals that should look like noise"
+    },
+    {
+     "number": 11,
+     "title": "One point that pulls",
+     "standard_term": "outliers and influential points",
+     "slug": "outliers-and-influential-points",
+     "status": "planned",
+     "brief": "An <b>outlier</b> lies far from the rest of the data, and it is influential when it pulls the regression line.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Add a sixteenth student"
+      },
+      {
+       "k": 2,
+       "name": "Leverage at the edges"
+      },
+      {
+       "k": 3,
+       "name": "Leave one out"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "a check to make before trusting any line"
+    },
+    {
+     "number": 12,
+     "title": "Every spread at once",
+     "standard_term": "covariance matrix",
+     "slug": "covariance-matrix",
+     "status": "planned",
+     "brief": "The <b>covariance matrix</b> lists every variance and covariance of a dataset, and it is symmetric.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Spread along any direction"
+      },
+      {
+       "k": 2,
+       "name": "The matrix of the fifteen"
+      },
+      {
+       "k": 3,
+       "name": "In standard scores"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the symmetric matrix that PCA reads"
+    },
+    {
+     "number": 13,
+     "title": "A few for the many",
+     "standard_term": "random sampling",
+     "slug": "random-sampling",
+     "status": "planned",
+     "brief": "A <b>random sample</b> picks members of a population by chance, so that no group is favoured.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Draw three of the fifteen"
+      },
+      {
+       "k": 2,
+       "name": "Fair and unfair samples"
+      },
+      {
+       "k": 3,
+       "name": "Every sample of three"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "samples whose means vary"
+    },
+    {
+     "number": 14,
+     "title": "How averages wobble",
+     "standard_term": "standard error",
+     "slug": "standard-error",
+     "status": "planned",
+     "brief": "The <b>standard error</b> is the standard deviation of a sample mean, and it shrinks as the sample grows.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Means of many samples"
+      },
+      {
+       "k": 2,
+       "name": "Four times the sample"
+      },
+      {
+       "k": 3,
+       "name": "Without putting back"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "how far a sample mean strays"
+    },
+    {
+     "number": 15,
+     "title": "A range for the truth",
+     "standard_term": "confidence intervals",
+     "slug": "confidence-intervals",
+     "status": "planned",
+     "brief": "A <b>confidence interval</b> is a range, built from a sample, that catches the true mean in most samples.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "A hundred intervals"
+      },
+      {
+       "k": 2,
+       "name": "Wider for more confidence"
+      },
+      {
+       "k": 3,
+       "name": "Larger samples"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "a range, and how often it misses"
+    },
+    {
+     "number": 16,
+     "title": "Could it be chance?",
+     "standard_term": "hypothesis testing",
+     "slug": "hypothesis-testing",
+     "status": "planned",
+     "brief": "A <b>hypothesis test</b> asks how often chance alone would give a result as extreme as the one seen.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Shuffle the marks"
+      },
+      {
+       "k": 2,
+       "name": "The p-value"
+      },
+      {
+       "k": 3,
+       "name": "Two kinds of mistake"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the leaf's last question: is the pattern real"
+    }
+   ],
+   "teacher": "Three parts. Part I, one list of numbers (lessons 1 to 5), finds the middle of a dataset with the mean and the median, its spread with the standard deviation, its quartiles and box plot, its shape in a histogram, and each value's standard score. Part II, two lists side by side (lessons 6 to 12), draws pairs as a scatter plot, measures how the cloud leans with the covariance, fits the regression line by least squares, reads the correlation and the coefficient of determination, watches one point pull the line, and gathers every variance and covariance into a symmetric matrix, where the leaf meets Linear algebra. Part III, from a few to many (lessons 13 to 16), takes random samples and asks how much their means wobble, how wide a confidence interval must be, and how often chance alone could explain a pattern. One dataset runs through the leaf: the fifteen, the weekly study hours and module marks of fifteen invented students, published as CC0 data in this leaf's data folder. Variances and covariances divide by the number of values, n, throughout; the n − 1 of sample statistics is named where it matters and never used in a computed value."
   },
   {
    "slug": "sequences-limits",
