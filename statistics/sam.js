@@ -59,3 +59,21 @@ function covariance(xs, ys){
   for (var i = 0; i < dx.length; i++) total += dx[i] * dy[i];
   return total / dx.length;
 }
+
+// page 08: fitLine. The regression line of ys on xs, the line y = a + b x that makes the sum of
+// the squared vertical gaps from the points as small as possible. Its slope is the covariance
+// divided by the variance of xs, and it passes through the mean point, which gives the
+// intercept. Returned as { a, b }: the intercept and the slope. For the fifteen's hours and
+// marks, b = 36 / 9 = 4 and a = 60 - 4 * 6 = 36, so the line is mark = 36 + 4 * hours.
+function fitLine(xs, ys){
+  var b = covariance(xs, ys) / covariance(xs, xs), c = meanPoint(xs, ys);
+  return { a: c[1] - b * c[0], b: b };
+}
+
+// page 08: residuals. Each member's gap from a line { a, b }: the value of ys minus the value
+// the line predicts, a + b x. Positive above the line, negative below. For the line from
+// fitLine the residuals add up to 0. residuals([1, 2, 3], [2, 3, 7], { a: -1, b: 2.5 }) is
+// [0.5, -1, 0.5].
+function residuals(xs, ys, line){
+  return xs.map(function(x, i){ return ys[i] - (line.a + line.b * x); });
+}

@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="statistics">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Regression line: the line of best fit, visually | Sangathika</title>
+<meta name="description" content="The regression line makes the sum of the squared vertical gaps from the points as small as possible. Drag a line and predict its slope.">
+<link rel="canonical" href="https://www.sangathika.com/statistics/regression-line/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Regression line: the line of best fit, visually">
+<meta property="og:description" content="The regression line makes the sum of the squared vertical gaps from the points as small as possible. Drag a line and predict its slope.">
+<meta property="og:url" content="https://www.sangathika.com/statistics/regression-line/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/statistics-regression-line.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the The best line: the regression line lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The best line: the regression line","description":"The regression line makes the sum of the squared vertical gaps from the points as small as possible. Drag a line and predict its slope.","url":"https://www.sangathika.com/statistics/regression-line/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"regression line","url":"https://www.sangathika.com/statistics/#term-regression-line"},{"@type":"DefinedTerm","name":"residual","url":"https://www.sangathika.com/statistics/#term-residual"},{"@type":"DefinedTerm","name":"sum of squared residuals","url":"https://www.sangathika.com/statistics/#term-sum-of-squared-residuals"},{"@type":"DefinedTerm","name":"extrapolation","url":"https://www.sangathika.com/statistics/#term-extrapolation"}],"isPartOf":{"@type":"Course","name":"Statistics and data","url":"https://www.sangathika.com/statistics/"},"position":8,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.sangathika.com/assets/cards/statistics-regression-line.png","competencyRequired":[{"@type":"DefinedTerm","name":"mean and median"},{"@type":"DefinedTerm","name":"standard deviation"},{"@type":"DefinedTerm","name":"covariance"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Statistics and data","item":"https://www.sangathika.com/statistics/"},{"@type":"ListItem","position":3,"name":"The best line: the regression line","item":"https://www.sangathika.com/statistics/regression-line/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 8.1 to 8.3: a line on two handles, the squares that remain, three lines through one cloud */
+.hero-fig canvas#fitCv{max-width:32rem;aspect-ratio:5/4}
+#lineCv{aspect-ratio:5/4}
+#parCv{aspect-ratio:3/2}
+#threeCv{aspect-ratio:5/4}
+@media (max-width:600px){.hero-fig canvas#fitCv,#lineCv,#threeCv{aspect-ratio:1/1}}
+.eq.nowrap{white-space:nowrap}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Statistics</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Statistics and data · lesson 8</p>
+    <h1>The best line: the regression line</h1>
+    <p class="idea">The <strong>regression line</strong> makes the sum of the squared vertical gaps from the points as small as possible.</p>
+    <p class="lede">Which straight line through the cloud predicts a student's mark from their hours best, and what should best mean? The plate draws a line on two handles, and a square on each student's gap to it. Drag the handles until the squares, added up, are as small as you can make them. Then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The best line makes the total area of the fifteen squares as small as it can be. What is its slope, in marks for each extra hour of study?</p><div class="opts"><button class="opt" type="button">2</button><button class="opt" type="button" data-correct>4</button><button class="opt" type="button">7</button><button class="opt" type="button">10</button></div><p class="fb" hidden aria-live="polite">4 marks for each hour: the best line is mark = 36 + 4 × hours, and its squares add up to 1,680, less than for any other line. 10 is the mean mark divided by the mean hours, 60 ÷ 6: a line from the origin through the middle of the cloud, far too steep, with squares adding up to 6,540. 7 is about how steep a line drawn by eye along the length of the cloud tends to be; Layer 5 shows which gaps that line counts. 2 is too flat. The plate now shows the best line in green, and Show the best line moves your line onto it.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../covariance/">lesson 7, leaning together: covariance</a>, for the covariance; <a href="../standard-deviation/">lesson 2, how far from the middle: standard deviation</a>, for the variance; and <a href="../mean-and-median/#l5">Layer 5 of lesson 1, the middle</a>, for the best single guess. Layer 5 also uses <a href="../../linear-algebra/projection/">Linear Algebra lesson 15, projection</a>. The fifteen are invented students; their data are synthetic and free to reuse under CC0: <a href="../data/fifteen.csv">the fifteen as a data file</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. <a href="../#term-the-fifteen">The fifteen</a> are the leaf's fifteen invented students, <a href="../#term-the-cloud">the cloud</a> is the points of a scatter plot, and a <a href="../#term-gap">gap</a> is the distance straight up or down from a point to a line.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-8-1">
+    <p class="plate-title"><b>Plate 8.1</b> · Drag the line</p>
+    <canvas id="fitCv" class="plane drag" tabindex="0" aria-label="A scatter plot of the fifteen, hours from 0 to 12 across and marks from 0 to 100 up, with a grey-blue line through two round handles at 1 hour and 11 hours. A dashed crimson gap runs straight up or down from each dot to the line, and a crimson-tint square stands on each gap. At the start the line is flat at 60 marks. After the prediction, the best line is drawn dashed in green."></canvas>
+    <div class="row" role="group" aria-label="Line">
+      <button class="btn" type="button" id="fitBest" disabled>Show the best line</button>
+      <button class="btn" type="button" id="fitFlat">Flat at 60</button>
+    </div>
+    <dl class="ro">
+      <dt>At 1 h and 11 h</dt><dd id="roEnds"></dd>
+      <dt>Line</dt><dd id="roLine"></dd>
+      <dt>Squares added</dt><dd id="roSum"></dd>
+      <dt>Best possible</dt><dd id="roBest"></dd>
+    </dl>
+    <p class="status" id="fitStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 8.1: each crimson dot is one of the fifteen, at their weekly study hours across (0 to 12) and their mark up (0 to 100). Drag either grey-blue handle up or down, or choose a handle with the arrow keys left and right and move it with the arrow keys up and down (Shift for 5 marks). Each student's gap to the line has a square drawn on it, and the areas are added. The fifteen are invented students; their data are synthetic and free to reuse (CC0).</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../mean-and-median/" title="Lesson 1: The middle" aria-label="Lesson 1: The middle">01</a></li><li class="built"><a href="../standard-deviation/" title="Lesson 2: How far from the middle" aria-label="Lesson 2: How far from the middle">02</a></li><li><span title="Lesson 3: Five numbers and a box" aria-label="Lesson 3: Five numbers and a box">03</span></li><li><span title="Lesson 4: The shape of a list" aria-label="Lesson 4: The shape of a list">04</span></li><li><span title="Lesson 5: How unusual" aria-label="Lesson 5: How unusual">05</span></li><li class="built"><a href="../scatter-plots/" title="Lesson 6: The cloud" aria-label="Lesson 6: The cloud">06</a></li><li class="built"><a href="../covariance/" title="Lesson 7: Leaning together" aria-label="Lesson 7: Leaning together">07</a></li><li class="built current"><a href="../regression-line/" title="Lesson 8: The best line" aria-label="Lesson 8: The best line" aria-current="page">08</a></li><li><span title="Lesson 9: Together, in standard units" aria-label="Lesson 9: Together, in standard units">09</span></li><li><span title="Lesson 10: What the line explains" aria-label="Lesson 10: What the line explains">10</span></li><li><span title="Lesson 11: One point that pulls" aria-label="Lesson 11: One point that pulls">11</span></li><li><span title="Lesson 12: Every spread at once" aria-label="Lesson 12: Every spread at once">12</span></li><li><span title="Lesson 13: A few for the many" aria-label="Lesson 13: A few for the many">13</span></li><li><span title="Lesson 14: How averages wobble" aria-label="Lesson 14: How averages wobble">14</span></li><li><span title="Lesson 15: A range for the truth" aria-label="Lesson 15: A range for the truth">15</span></li><li><span title="Lesson 16: Could it be chance?" aria-label="Lesson 16: Could it be chance?">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 7 and Linear Algebra lesson 15</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Student 13 studies 10 hours and scores 75. What is the area of student 13's deviation rectangle, from the mean point (6, 60)?</p><div class="opts"><button class="opt" type="button">750</button><button class="opt" type="button" data-correct>60</button><button class="opt" type="button">19</button></div><p class="fb" hidden aria-live="polite">The deviations are 10 − 6 = 4 hours and 75 − 60 = 15 marks, and the area is 4 × 15 = 60, top right, as in <a href="../covariance/#l1">Layer 1 of lesson 7, covariance</a>. The fifteen areas add up to 540. This lesson divides that 540 by the hours' 135 and gets a slope.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Linear Algebra lesson 15 dropped a point onto a straight road. Which way does the shortest gap from the point to the road run?</p><div class="opts"><button class="opt" type="button">Straight down, due south</button><button class="opt" type="button" data-correct>At right angles to the road</button><button class="opt" type="button">Along the road</button></div><p class="fb" hidden aria-live="polite">At right angles: the nearest point of a line is the foot of the perpendicular, as in <a href="../../linear-algebra/projection/#l1">Layer 1 of Linear Algebra lesson 15, projection</a>. Due south is shortest only for a road that runs east to west. This lesson asks whether the best line through a cloud should use that shortest gap. It should not.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Gaps and their squares</a></li>
+    <li><a href="#l2"><span>2</span>Finding the best line</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: reading the line</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: the line by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: three lines through one cloud</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Gaps and their squares: what best means for a line</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 7 said which way the cloud leans. To predict a mark from hours, draw a straight line through the cloud and read off the mark the line gives at the student's hours. Each student then has a <a href="../#term-gap">gap</a>: their mark minus the mark the line predicts, measured straight up or down from the point to the line. A point above the line has a positive gap, a point below it a negative one. Statistics calls the gap a <a href="../#term-residual">residual</a>. The best line in the sense below is the <a href="../#term-regression-line">regression line</a>, also called the least-squares line or the line of best fit; finding it is called simple linear regression.</p>
+    <p><strong>Why squares.</strong> Adding the gaps does not work. As with lesson 2's deviations, positive and negative gaps cancel: a flat line at 60 marks, the mean mark, has gaps that add up to exactly 0, yet it ignores the lean completely. So square each gap and add the squares. The total is the <a href="../#term-sum-of-squared-residuals">sum of squared residuals</a>. Squares cannot cancel, and they make a big miss cost far more than a small one: a gap of 18 marks costs 324, nine times a gap of 6. The best line is the line with the smallest sum. Plate 8.1 draws each square on its gap.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the flat line at 60 marks predicts 60 for every student. What sum of squared gaps does it leave?</summary>
+    <p>3,840. Each gap is a mark minus 60, a mark deviation, so the sum is lesson 2's sum of squared deviations of the marks, 3,840. Press Flat at 60 on Plate 8.1 to see it. The best line leaves 1,680, so the lean of the cloud explains a good part of the marks.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A road past houses, and a line through the cloud</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Shortest is fair</p>
+        <h3>A road past fifteen houses</h3>
+        <p>A village builds a straight road to pass close to fifteen houses. Each house's distance from the road is the shortest walk to it, at right angles to the road, as in Linear Algebra lesson 15.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">This lesson</p>
+        <h3>The line through the fifteen</h3>
+        <p>The line predicts a mark from hours. A student's hours are known, so the line can only be wrong about the mark: by the gap straight up or down.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The comparison breaks here. In the village, east and north are both measured in metres, so a slanting walk is a fair distance. In the cloud, across is hours and up is marks. A gap at right angles to the line would mix hours with marks, and its length would change if the tests were marked out of 10, as lesson 7's units did. The vertical gap is a number of marks in any units, and it is the prediction's own error. So the regression line counts vertical gaps, not the shortest ones.</p>
+      <p><strong>Not through the most points.</strong> A good line need not pass through any point. The best line for the fifteen passes through only one, student 8, at 5 hours and 56 marks, and that is chance. What matters is the sum of the squares, not how many gaps are 0.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>The regression line predicts a mark from hours. How does it measure each student's gap to the line?</p><div class="opts"><button class="opt" type="button">At right angles to the line, the shortest way</button><button class="opt" type="button" data-correct>Straight up or down, in marks</button><button class="opt" type="button">Straight across, in hours</button></div><p class="fb" hidden aria-live="polite">Straight up or down. The student's hours are given; only the mark is predicted, so the error is the mark minus the predicted mark. A gap at right angles would mix hours with marks and change with the units.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The line mark = 15 + 6 × hours passes exactly through three of the fifteen: students 2, 13 and 15. The best line passes through only one. Which line leaves the smaller sum of squared gaps?</p><div class="opts"><button class="opt" type="button">The line through three students, because three of its gaps are 0</button><button class="opt" type="button" data-correct>The best line</button><button class="opt" type="button">They leave the same sum</button></div><p class="fb" hidden aria-live="polite">The best line: 1,680 against 3,435. The line through three students is too steep, and its gaps for the other twelve are large; squares make large gaps costly. The best line has the smallest sum of all lines, whichever points it happens to pass through.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Finding the best line: the mean point, then the slope</h2>
+  </div>
+  <div class="prose">
+    <p><strong>It passes through the mean point.</strong> Take any line and slide it up or down without turning it. Every gap changes by the same amount, just as every miss changed when lesson 1's single guess moved along the number line. <a href="../mean-and-median/#l5">Lesson 1's Layer 5</a> found that the squares are smallest when the misses add up to 0, and that a step of <span class="m">k</span> away costs 15<span class="m">k</span><sup>2</sup> more. So the best line, whatever its slope, is placed so that its gaps add up to 0, and that puts it through the mean point (6, 60).</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: move the best line up 2 marks, keeping its slope. How much does the sum of squared gaps grow?</summary>
+    <p>By 60, to 1,740: 15 students × 2<sup>2</sup>. Each gap falls by 2. The cross terms add up to 2 × 2 × (the sum of the gaps), which is 0, so only the 15 squares of 2 remain. Down 2 marks gives the same 1,740.</p>
+  </details>
+  <div class="prose">
+    <p><strong>The slope.</strong> For a line through (6, 60) with slope <span class="m">b</span>, a student's gap is their mark deviation minus <span class="m">b</span> times their hours deviation. Square the fifteen gaps and add them. Three sums from earlier lessons appear: the squared mark deviations, 3,840, and the squared hours deviations, 135, from lesson 2, and the deviation rectangles, 540, from lesson 7:</p>
+    <p class="eq">sum = 3,840 − 2 × 540 × <span class="m">b</span> + 135<span class="m">b</span><sup>2</sup></p>
+    <p>Complete the square. 135<span class="m">b</span><sup>2</sup> − 1,080<span class="m">b</span> is 135(<span class="m">b</span> − 4)<sup>2</sup> − 2,160, so</p>
+    <p class="eq nowrap">sum = 135(<span class="m">b</span> − 4)<sup>2</sup> + 1,680</p>
+    <p>The first part is a square times 135: never negative, and 0 only when <span class="m">b</span> = 4. So the smallest sum is 1,680, at slope 4. The 4 is 540 ÷ 135, which is the covariance divided by the variance, 36 ÷ 9.</p>
+    <p><strong>The regression line.</strong> For n pairs (<span class="m">x</span>, <span class="m">y</span>), the line that makes the sum of squared vertical gaps smallest has</p>
+    <p class="eq">slope <span class="m">b</span> = cov(<span class="m">x</span>, <span class="m">y</span>) ÷ var(<span class="m">x</span>),&nbsp; intercept <span class="m">a</span> = <span class="m">ȳ</span> − <span class="m">b</span><span class="m">x̄</span></p>
+    <p>For the fifteen, <span class="m">b</span> = 36 ÷ 9 = 4 and <span class="m">a</span> = 60 − 4 × 6 = 36, so the line is mark = 36 + 4 × hours. Its gaps add up to 0, because it passes through the mean point.</p>
+  </div>
+  <div class="plate" id="plate-8-2">
+    <p class="plate-title"><b>Plate 8.2</b> · The squares that remain</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="lineCv" class="plane" aria-label="The fifteen as a scatter plot with a slate ring at the mean point (6, 60). A grey-blue line passes at a height k above the mean point with slope b, and a dashed crimson gap joins each dot to it."></canvas>
+      </div>
+      <div class="side-col">
+        <canvas id="parCv" class="plane" aria-label="A chart of the sum of squared gaps against the slope b from 0 to 8. A slate curve shows the sum for lines at the chosen height, the green ring marks the lowest point, slope 4 and sum 1,680, and a grey-blue dot marks the chosen slope."></canvas>
+        <div class="ctl">
+          <label for="slB">Slope <span class="m">b</span>, marks per hour: <output id="slBOut">0</output></label>
+          <input type="range" id="slB" min="0" max="8" step="0.1" value="0">
+          <label for="slK">Height above the mean point, <span class="m">k</span> marks: <output id="slKOut">0</output></label>
+          <input type="range" id="slK" min="-15" max="15" step="1" value="0">
+        </div>
+        <dl class="ro">
+          <dt>Line</dt><dd id="pLine"></dd>
+          <dt>Sum</dt><dd id="pSum"></dd>
+        </dl>
+        <p class="status" id="parStatus" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="small">Plate 8.2: set a slope and a height. The sum is 135(<span class="m">b</span> − 4)<sup>2</sup> + 15<span class="m">k</span><sup>2</sup> + 1,680, so the curve is lowest at slope 4, and any height other than 0 lifts the whole curve.</p>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. The leaf's library, <a href="../sam.js">sam.js</a>, gains two functions. <code>fitLine</code> takes two lists and returns the intercept <code>a</code> and the slope <code>b</code> of the regression line of the second on the first, with lesson 7's <code>covariance</code> and lesson 6's <code>meanPoint</code>. <code>residuals</code> returns each member's gap from a line. Plates 8.1 and 8.2 call both.</p>
+<pre><code>var hours = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var marks = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+var line = fitLine(hours, marks)   // { a: 36, b: 4 }: mark = 36 + 4 × hours
+residuals(hours, marks, line)      // [9, -15, -10, -11, 12, 17, -10, 0, -11, 18, 11, -6, -1, -4, 1]
+residuals(hours, marks, { a: 60, b: 0 })   // the flat line: the mark deviations</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>In another class, the mean study time is 5 hours and the mean mark 55. The covariance of hours and marks is 20, and the variance of the hours is 4. What is the slope of its regression line?</p><div class="opts"><button class="opt" type="button">11, the mean mark divided by the mean hours</button><button class="opt" type="button">20, the covariance</button><button class="opt" type="button" data-correct>5</button></div><p class="fb" hidden aria-live="polite">The slope is the covariance divided by the variance of the hours: 20 ÷ 4 = 5 marks per hour, and the line is mark = 55 − 5 × 5 + 5 × hours = 30 + 5 × hours. The ratio of the means gives the line from the origin through the mean point, which is not the best line unless its intercept happens to be 0.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The fifteen's gaps from the best line, with their signs, are added up. What is the total?</p><div class="opts"><button class="opt" type="button" data-correct>0</button><button class="opt" type="button">1,680, the sum of squared gaps</button><button class="opt" type="button">A positive number, because the cloud leans up</button></div><p class="fb" hidden aria-live="polite">0. The best line passes through the mean point, which is where the gaps balance: if they added up to anything else, sliding the line up or down would lower the sum of squares. 1,680 is what the squares add up to.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: reading predictions, the slope and the gaps, and where the line should not be trusted; the line worked by hand from five sums; and two other lines through the same cloud, which count other gaps. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Reading the line: predictions, the slope and extrapolation</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Use the line to predict, read its slope and its gaps, and see where it stops working.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <details class="predict">
+    <summary>Predict first: what mark does the line predict for a student who studies 7 hours a week?</summary>
+    <p>64: 36 + 4 × 7 = 64. No student among the fifteen studies exactly 7 hours; the line still gives a prediction there, between its neighbours at 6 hours (60) and 8 hours (68).</p>
+  </details>
+  <div class="prose">
+    <p><strong>The slope as a rate.</strong> The slope says that, among these fifteen students, each extra hour of study goes with 4 more marks on average. It is a summary of the cloud, not a promise to one student: student 6 studies 4 hours and scores 69, far above the line's 52. Nor does it say that the hours cause the marks; lesson 6 warned that a cloud shows a tendency, not a cause.</p>
+    <p><strong>A gap as a surprise.</strong> A residual says how much better or worse a student did than the line predicts for their hours. Student 10 studies 6 hours and scores 78, 18 above the line's 60: the largest gap above. Student 2 studies 3 hours and scores 33, 15 below the line's 48: the largest gap below.</p>
+    <p><strong>Extrapolation.</strong> The fifteen study from 2 to 11 hours. Inside that range the line summarises what was seen. Outside it, the line only guesses that the same trend goes on. At 25 hours a week it predicts 36 + 4 × 25 = 136 marks out of 100, which is impossible. Using a line beyond its data is called <a href="../#term-extrapolation">extrapolation</a>, and its predictions deserve far less trust.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>The line predicts 96 marks for a student who studies 15 hours a week. How far should you trust that prediction?</p><div class="opts"><button class="opt" type="button">Fully: 96 is below 100, so it is possible</button><button class="opt" type="button" data-correct>Less than one inside the data: no student studies more than 11 hours</button><button class="opt" type="button">Not at all, because no student scored 96</button></div><p class="fb" hidden aria-live="polite">15 hours lies outside the 2 to 11 hours the line was fitted to, so the prediction assumes the trend goes on unchanged, which nothing in the data shows. Being possible is not the same as being supported. A prediction need not equal a mark some student scored: inside the range, the line predicts 64 at 7 hours although no one scored 64.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">The regression line by hand, from five sums</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find the line from five sums, then check its gaps three ways.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Five sums.</strong> By hand you need only n = 15 and five sums: the hours, 90; the marks, 900; the squared hours, 675; and the hours times the marks, 5,940. The means are 90 ÷ 15 = 6 and 900 ÷ 15 = 60. Lesson 2's shortcut gives the squared hours deviations, 675 − 15 × 6<sup>2</sup> = 135, and lesson 7's gives the rectangles, 5,940 − 15 × 6 × 60 = 540. So <span class="m">b</span> = 540 ÷ 135 = 4 and <span class="m">a</span> = 60 − 4 × 6 = 36. Spreadsheets and calculators use the same sums.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: student 6 studies 4 hours and scores 69. What is student 6's residual?</summary>
+    <p>17. The line predicts 36 + 4 × 4 = 52, and 69 − 52 = 17: student 6 sits 17 marks above the line.</p>
+  </details>
+  <div class="tbl-wrap">
+    <table class="counts">
+      <caption class="small">The fifteen, the line's predictions, 36 + 4 × hours, and the residuals.</caption>
+      <thead><tr><th scope="col">Student</th><th scope="col">Hours</th><th scope="col">Mark</th><th scope="col">Line</th><th scope="col">Residual</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>2</td><td>53</td><td>44</td><td>9</td></tr>
+        <tr><td>2</td><td>3</td><td>33</td><td>48</td><td>−15</td></tr>
+        <tr><td>3</td><td>3</td><td>38</td><td>48</td><td>−10</td></tr>
+        <tr><td>4</td><td>3.5</td><td>39</td><td>50</td><td>−11</td></tr>
+        <tr><td>5</td><td>3.5</td><td>62</td><td>50</td><td>12</td></tr>
+        <tr><td>6</td><td>4</td><td>69</td><td>52</td><td>17</td></tr>
+        <tr><td>7</td><td>5</td><td>46</td><td>56</td><td>−10</td></tr>
+        <tr><td>8</td><td>5</td><td>56</td><td>56</td><td>0</td></tr>
+        <tr><td>9</td><td>5.5</td><td>47</td><td>58</td><td>−11</td></tr>
+        <tr><td>10</td><td>6</td><td>78</td><td>60</td><td>18</td></tr>
+        <tr><td>11</td><td>8</td><td>79</td><td>68</td><td>11</td></tr>
+        <tr><td>12</td><td>9.5</td><td>68</td><td>74</td><td>−6</td></tr>
+        <tr><td>13</td><td>10</td><td>75</td><td>76</td><td>−1</td></tr>
+        <tr><td>14</td><td>11</td><td>76</td><td>80</td><td>−4</td></tr>
+        <tr><td>15</td><td>11</td><td>81</td><td>80</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><strong>Three checks.</strong> The residuals add up to 0: the positive ones, 9 + 12 + 17 + 18 + 11 + 1 = 68, balance the negative ones, 15 + 10 + 11 + 10 + 11 + 6 + 1 + 4 = 68. Each residual times its student's hours also adds up to 0: the gaps do not lean with the hours, as lesson 7's Branch challenge would put it. And the squared residuals add up to 1,680. A line that fails either of the first two checks is not the regression line. Linear Algebra lesson 16, least squares, still to be written, reads these two checks as two right angles.</p>
+    <p><strong>The intercept.</strong> The intercept 36 is the height of the line at 0 hours. It fixes where the line sits, but it is not a prediction for a student who never studies: no one among the fifteen studies under 2 hours, so 0 hours is extrapolation, and the line's lowest prediction inside the data is 44, at 2 hours.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>The fifteen's regression line is mark = 36 + 4 × hours. What does the 36 tell you?</p><div class="opts"><button class="opt" type="button">A student who does not study at all will score 36</button><button class="opt" type="button" data-correct>The height of the line at 0 hours, outside the data</button><button class="opt" type="button">The lowest mark among the fifteen</button></div><p class="fb" hidden aria-live="polite">36 is where the line meets 0 hours. Every student studied at least 2 hours, so the line says nothing reliable about 0 hours; the 36 places the line, nothing more. The lowest mark among the fifteen is 33, student 2's.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Three lines through one cloud: vertical, horizontal and perpendicular gaps</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Count the gaps across or at right angles instead, and compare the lines you get.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>The regression line counts vertical gaps because it predicts marks from hours. Turn the question round, to predict hours from marks, and the gaps run across, in hours. Or treat hours and marks alike and count the shortest gaps, at right angles to the line. Each choice gives its own best line through the same cloud.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the line that makes the squared horizontal gaps smallest. Is it the same line as the regression line, steeper, or flatter?</summary>
+    <p>Steeper. Plate 8.3 draws it. It predicts hours from marks, so it answers a different question, and it is a different line. The Canopy challenge below asks for its slope.</p>
+  </details>
+  <div class="plate" id="plate-8-3">
+    <p class="plate-title"><b>Plate 8.3</b> · Three lines through one cloud</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="threeCv" class="plane" tabindex="0" aria-label="The fifteen as a scatter plot with three faint lines through the mean point. The chosen line is drawn solid, with a dashed crimson gap from each dot to it: up or down, across, or at right angles in the plot's units."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Choose which gaps to count. The line that makes those squared gaps smallest is drawn solid, with its gaps. Then change the unit of the marks and see which lines move.</p>
+        <div class="row" role="group" aria-label="Which gaps">
+          <button class="tog" type="button" data-g="v" aria-pressed="true">Vertical gaps</button>
+          <button class="tog" type="button" data-g="h" aria-pressed="false">Horizontal gaps</button>
+          <button class="tog" type="button" data-g="p" aria-pressed="false">Perpendicular gaps</button>
+        </div>
+        <div class="row" role="group" aria-label="Unit of the mark">
+          <button class="tog" type="button" data-u="1" aria-pressed="true">Marks out of 100</button>
+          <button class="tog" type="button" data-u="0.1" aria-pressed="false">Marks out of 10</button>
+        </div>
+        <dl class="ro">
+          <dt>Gaps</dt><dd id="tGaps"></dd>
+          <dt>The line</dt><dd id="tLine"></dd>
+          <dt>Units</dt><dd id="tUnits"></dd>
+        </dl>
+        <p class="status" id="threeStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>Horizontal gaps.</strong> This line predicts hours from marks: it is the regression line of hours on marks, found by Layer 2's rule with the roles of the two variables swapped. It also passes through the mean point, and it is steeper than the regression line of marks on hours. The two lines would be the same only if every point lay on one line; lesson 9 explains why the weaker the lean, the further apart they swing.</p>
+    <p><strong>Perpendicular gaps.</strong> This line counts the shortest gaps, measured in hours and marks as if one hour were as long as one mark. On the plate the gaps look nearly sideways, because a mark is a tiny step next to an hour. Mark the tests out of 10 and the perpendicular line turns, while the other two stay where they are. That is the break point of Layer 1's road: a right angle mixes the two units, so the shortest gaps depend on the units chosen. The perpendicular line belongs to lesson 12 of this leaf, every spread at once: the covariance matrix, and to the PCA fruit, both still to be written.</p>
+    <p><strong>A little history.</strong> Adrien-Marie Legendre published the method of least squares in 1805, in a book on the orbits of comets. Carl Friedrich Gauss published it in 1809 and said he had used it since 1795, and the two disagreed over who came first. Both used it to fit orbits to observations that did not quite agree.</p>
+    <p><strong>The same line, in fifteen dimensions.</strong> Lessons 2 and 7 wrote the fifteen as arrows with fifteen components. Linear Algebra lesson 16, least squares, still to be written, reads this lesson's line that way. The fifteen marks are one arrow, and the line's fifteen predictions are a recipe of two arrows, fifteen 1s and the fifteen hours. The best recipe is the one nearest the marks arrow, and the gaps, vertical in the cloud, form one perpendicular drop in fifteen dimensions, as in <a href="../../linear-algebra/projection/">Linear Algebra lesson 15, projection</a>.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The regression line makes the sum of the squared vertical gaps from the points as small as possible. It passes through the mean point, and its slope is the covariance divided by the variance: for the fifteen, mark = 36 + 4 × hours, leaving a sum of 1,680. Its gaps add up to 0, it predicts well only inside the data, and it counts vertical gaps because it predicts marks from hours.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-8-1" data-level="seed" data-mode="number" data-answer="11">
+  <div class="chead"><span class="chip seed">Seed</span><h3>A target mark</h3></div>
+  <p class="needs">Needs: this lesson (Layer 2, the regression line of the fifteen).</p>
+  <p>A student wants the fifteen's regression line to predict a mark of 80 for them. How many hours a week would they need to study, according to the line?</p>
+  <form class="commit"><label><span>Hours a week</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The line turns hours into a predicted mark. Here the mark is given and the hours are missing.</p></details><details class="hint"><summary>Hint 2</summary><p>Write 80 = 36 + 4 × hours.</p></details><details class="hint"><summary>Hint 3</summary><p>Take 36 from both sides, then divide by 4.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>80 = 36 + 4 × hours gives 4 × hours = 44, so <strong>11</strong> hours a week. Students 14 and 15 study exactly 11 hours; their marks, 76 and 81, sit 4 below and 1 above the line's 80.</p><p>Reading the line backwards is not the same as predicting hours from marks. The regression line was chosen to predict marks, and it answers "what mark goes with these hours?" The best line for "what hours go with this mark?" counts other gaps; Layer 5 draws it, and the Canopy asks for it.</p></details>
+</article>
+<article class="challenge" id="challenge-8-2" data-level="branch" data-mode="number" data-answer="28">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Two hours more for everyone</h3></div>
+  <p class="needs">Needs: this lesson (Layer 2) and lesson 7 (what adding a number does to a covariance).</p>
+  <p>Suppose each of the fifteen had studied exactly 2 hours more every week and scored the same marks. Find the regression line of marks on hours for these new pairs. What is its intercept?</p>
+  <form class="commit"><label><span>The intercept</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You do not need fifteen new sums. Ask what happens to the covariance and to the variance of the hours when 2 is added to every hours value.</p></details><details class="hint"><summary>Hint 2</summary><p>Every hours deviation stays the same, so the slope stays 4. What is the new mean point?</p></details><details class="hint"><summary>Hint 3</summary><p>The new mean point is (8, 60), and the line passes through it with slope 4.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Adding 2 to every hours value adds 2 to the mean hours, so every hours deviation is unchanged. The covariance stays 36 (lesson 7: adding a number changes nothing) and the variance of the hours stays 9, so the slope stays 36 ÷ 9 = 4. The line passes through the new mean point (8, 60), so the intercept is 60 − 4 × 8 = <strong>28</strong>: mark = 28 + 4 × hours.</p><p>The reframe is to see the whole picture move: the cloud slides 2 hours to the right, and the best line slides with it. A line of slope 4 moved 2 hours to the right is 8 marks lower at every hours value, so the intercept falls from 36 to 28. Every gap is unchanged, so the sum of squared gaps is still 1,680.</p></details>
+</article>
+<article class="challenge" id="challenge-8-3" data-level="canopy" data-mode="number" data-answer="7.11" data-tolerance="0.01">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Count the gaps across</h3></div>
+  <p class="needs">Needs: this lesson (Layer 2), lesson 7 (covariance), lesson 2 (variance), and an idea of your own.</p>
+  <p>Instead of vertical gaps, count horizontal gaps: for each student, the distance in hours straight across from their point to the line. The line that makes the sum of the squared horizontal gaps smallest passes through the mean point of the fifteen. What is its slope, in marks per hour? Give it to two decimal places.</p>
+  <form class="commit"><label><span>The slope, marks per hour</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Turn the plot on its side, with marks across and hours up. Horizontal gaps become vertical gaps.</p></details><details class="hint"><summary>Hint 2</summary><p>On its side, the line is a regression line of hours on marks. Layer 2's rule gives its slope in hours per mark: the covariance divided by the variance of the marks.</p></details><details class="hint"><summary>Hint 3</summary><p>The slope is 36 ÷ 256 = 9/64 hours per mark. Turn the plot back: how many marks per hour is that?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>With marks across and hours up, the horizontal gaps are vertical, and the best line is the regression line of hours on marks. Its slope is cov(marks, hours) ÷ var(marks) = 36 ÷ 256 = 9/64 hours per mark, and it passes through the mean point. Turned back, the same line rises 64 marks for every 9 hours: 64 ÷ 9 ≈ <strong>7.11</strong> marks per hour, against the regression line's 4.</p><p>Why the two lines differ: the first slope is 36 ÷ 9 and the second, in marks per hour, is 256 ÷ 36. They agree only if 36 × 36 = 9 × 256, that is, if the covariance squared equals the product of the two variances, which happens only when every point lies on one line. Here 1,296 is less than 2,304. Lesson 9 of this leaf, correlation, still to be written, measures that shortfall: 1,296 ÷ 2,304 is the square of the correlation.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 9, together in standard units</b></p>
+  <p>This lesson found the best line through the fifteen, mark = 36 + 4 × hours, by making the sum of the squared vertical gaps as small as possible: it passes through the mean point, with slope covariance ÷ variance. Its slope, 4 marks per hour, still depends on the units. Lesson 9 of this leaf, together in standard units: correlation, removes the units and explains why predictions are less extreme than the students they predict. Linear Algebra lesson 16, least squares, reads this same line as a projection. Both are still to be written.</p>
+  <p class="exit">Put hours and marks in standard scores. What is the slope of the best line then?</p>
+  <p class="small"><a href="../">Go back to the Statistics and data leaf</a>.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the eighth lesson of the Statistics and data leaf and the fifth of its lessons on the Best line route, which ends at linear regression. It is the first lesson on the site to teach the least-squares line, and it does so without matrices, by completing a square; Linear Algebra lesson 16 will read the same line as a projection, and the regression fruit will choose other columns. It is one side of the meeting point "regression and least squares". Its warm-up draws on lesson 7 (a deviation rectangle) and Linear Algebra lesson 15 (the shortest gap to a line is perpendicular), which sets up the misconception the lesson clears.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 8.1 lets the learner drag a line and watch the total area of the squares on the gaps before any term is named. The line's equation and the best possible sum open only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks the best slope (4, against 2, 7 and 10). Layer 1 asks the sum for the flat line at 60 (3,840); Layer 2 asks what moving the best line up 2 marks costs (60); Layer 3 asks the prediction at 7 hours (64); Layer 4 asks student 6's residual (17); Layer 5 asks whether the horizontal-gap line is steeper (yes).</li>
+      <li><strong>Misconception first.</strong> "The best line minimises the shortest, perpendicular distances" is cleared in Layer 1 by a pair: a road past fifteen houses, where the shortest walk is fair because both directions are metres, against the line through the fifteen, which predicts marks and so is wrong only by a vertical gap. The pair breaks where a slanting gap mixes hours with marks and changes with the units. A second misconception, that the best line passes through as many points as it can, follows.</li>
+      <li><strong>Principle.</strong> Prediction, the gap (residual), why the gaps are squared (no cancelling, big misses cost more), the sum of squared residuals.</li>
+      <li><strong>Statement.</strong> Through the mean point, from lesson 1's best single guess (a step k away costs 15k²); the sum for slope b, 3,840 − 1,080b + 135b², completed to 135(b − 4)² + 1,680; slope = covariance ÷ variance, intercept ȳ − b x̄; mark = 36 + 4 × hours; the gaps add up to 0. sam.js gains <code>fitLine</code> and <code>residuals</code>.</li>
+      <li><strong>Application.</strong> A prediction (7 hours, 64); the slope as 4 marks for each extra hour on average among these students, not a promise and not a cause; residuals as surprises (student 10, +18; student 2, −15); extrapolation (25 hours, 136 of 100).</li>
+      <li><strong>Specifics.</strong> The line from five sums (90, 900, 675, 5,940 and n = 15); the table of predictions and residuals; three checks (the residuals add up to 0, so do their products with the hours, and their squares add up to 1,680), the first two planted for Linear Algebra lesson 16; the intercept as a height at 0 hours, outside the data.</li>
+      <li><strong>Exploration.</strong> Plate 8.3: the lines that count vertical, horizontal and perpendicular gaps, all through the mean point; the horizontal one is the regression of hours on marks and steeper; the perpendicular one turns when the marks are out of 10, the road pair's break point. Legendre (1805) and Gauss (1809) are named; Linear Algebra lesson 16 is named in plain text as the same line read as a projection. No slope of the two other lines is stated, so that the Canopy stays open.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the line minimises perpendicular distances. Q2: the best line passes through as many points as it can (the line mark = 15 + 6 × hours passes through students 2, 13 and 15 and leaves 3,435). Q3: the slope is the mean mark divided by the mean hours. Q4: the residuals of the best line add up to more than 0. Q5: the line can be trusted beyond the data. Q6: the intercept is what a student with no study will score.</li>
+      <li><strong>Challenges.</strong> Seed 8.1 is hard only because it runs the line backwards: 80 = 36 + 4 × hours gives 11; its solution warns that reading a line backwards is not predicting hours. Branch 8.2 needs a reframe the page did not state: adding 2 hours to everyone keeps the covariance and the variance, so the slope stays 4, and the line follows the mean point to (8, 60), intercept 28. Canopy 8.3 needs invention, turning the plot on its side: the horizontal-gap line has slope 36 ÷ 256 hours per mark, 64/9 ≈ 7.11 marks per hour; it plants lesson 9.</li>
+      <li><strong>Plate purposes.</strong> Plate 8.1: what "best" means, as the total area of the squares on the vertical gaps, and that the learner can lower it by hand. Plate 8.2: the sum as a parabola in the slope, lowest at 4, lifted by 15k² for any line not through the mean point. Plate 8.3: three different gaps give three different lines through one cloud, and only the perpendicular one depends on the units.</li>
+      <li><strong>Choices recorded.</strong> Crimson marks the students, their gaps and the squares; grey-blue the line the learner moves; green the best line; slate the axes and the mean point. Hours run from 0 to 12 across and marks from 0 to 100 up on every plate. The students, the road and the houses are invented, and the page says so where they appear. The history is from the MacTutor History of Mathematics archive (St Andrews) and Legendre's 1805 appendix on the method of least squares. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 8.1 to 8.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (fitLine, residuals, covariance, meanPoint). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+var fmt = P.fmt;
+/* the fifteen, students 1 to 15 in order of hours (../data/fifteen.csv) */
+var HOURS = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var MARKS = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+var BEST = fitLine(HOURS, MARKS);
+var RANGE = { x0: -1.8, x1: 12.6, y0: -13, y1: 105 };
+
+function text(c, s, x, y, col, o){
+  o = o || {}; c.save(); c.font = o.font || ('500 12px ' + P.MONO); c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+  c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = C.paper; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y); c.restore();
+}
+function radius(p){ return P.clamp(p.unit() * 0.19, 4.2, 6.5); }
+function thousands(n){ var s = fmt(n, 1); return Math.abs(n) >= 1000 ? s.replace(/^(−?)(\d+)(\d{3})/, '$1$2,$3') : s; }
+/* axes: hours 0 to 12 across, marks 0 to 100 up; mb scales the mark labels for other units */
+function frame(p, mb, mname){
+  var c = p.ctx; mb = mb || 1;
+  c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+  for (var h = 2; h <= 12; h += 2){ c.moveTo(p.X(h), p.Y(0)); c.lineTo(p.X(h), p.Y(100)); }
+  for (var m = 20; m <= 100; m += 20){ c.moveTo(p.X(0), p.Y(m)); c.lineTo(p.X(12), p.Y(m)); }
+  c.stroke(); c.restore();
+  c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath();
+  c.moveTo(p.X(0), p.Y(100)); c.lineTo(p.X(0), p.Y(0)); c.lineTo(p.X(12), p.Y(0)); c.stroke(); c.restore();
+  for (h = 0; h <= 12; h += 2) text(c, fmt(h), p.X(h), p.Y(0) + 11, C.ink, { font: '500 10.5px ' + P.MONO });
+  for (m = 20; m <= 100; m += 20) text(c, fmt(m * mb), p.X(0) - 5, p.Y(m), C.ink, { align: 'right', font: '500 10.5px ' + P.MONO });
+  text(c, 'hours a week', p.X(12), p.Y(0) + 25, C.muted, { align: 'right', font: '500 10.5px ' + P.MONO });
+  text(c, mname || 'mark', p.X(0) + 6, p.Y(100), C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+}
+/* clip drawing to the plot's own rectangle, hours 0 to 12 and marks 0 to 100 */
+function clipPlot(p){ var c = p.ctx; c.save(); c.beginPath(); c.rect(p.X(0), p.Y(100), p.X(12) - p.X(0), p.Y(0) - p.Y(100)); c.clip(); }
+function drawLine(p, a, b, col, o){ clipPlot(p); p.line(-1, a - b, 13, a + 13 * b, col, o); p.ctx.restore(); }
+function gap(p, h, m, h2, m2){ p.line(h, m, h2, m2, C.v, { dash: [4, 3], w: 1.5, alpha: 0.85 }); }
+
+/* ========== Plate 8.1: drag the line ========== */
+(function(){
+  var cv = $('fitCv'), st = $('fitStatus'), bestBtn = $('fitBest');
+  var p = new P.Plane(cv, RANGE);
+  var y = [60, 60], sel = 0, predicted = false, XS = [1, 11];
+  function line(){ var b = (y[1] - y[0]) / 10; return { a: y[0] - b, b: b }; }
+  function sum(L){ return residuals(HOURS, MARKS, L).reduce(function(s, r){ return s + r * r; }, 0); }
+  function draw(){
+    p.fit();
+    var c = p.ctx, r = radius(p), L = line(), res = residuals(HOURS, MARKS, L);
+    frame(p);
+    /* the squares on the gaps, drawn as screen squares beside each gap */
+    clipPlot(p);
+    HOURS.forEach(function(h, i){
+      var x = p.X(h), y0 = p.Y(MARKS[i]), y1 = p.Y(L.a + L.b * h), s = Math.abs(y1 - y0), left = h > 7;
+      c.save(); c.globalAlpha = 0.12; c.fillStyle = C.v;
+      c.fillRect(left ? x - s : x, Math.min(y0, y1), s, s);
+      c.globalAlpha = 0.45; c.strokeStyle = C.v; c.lineWidth = 1; c.strokeRect(left ? x - s : x, Math.min(y0, y1), s, s); c.restore();
+    });
+    c.restore();
+    if (predicted) drawLine(p, BEST.a, BEST.b, C.eig, { dash: [7, 5], w: 2.25 });
+    HOURS.forEach(function(h, i){ gap(p, h, MARKS[i], h, L.a + L.b * h); });
+    drawLine(p, L.a, L.b, C.av, { w: 2.75 });
+    HOURS.forEach(function(h, i){ p.dot(h, MARKS[i], r, C.v); });
+    XS.forEach(function(x, k){
+      p.dot(x, y[k], r + 3.5, C.av, { ring: true, lw: 3 });
+      if (document.activeElement === cv && k === sel) p.dot(x, y[k], r + 8, C.av, { ring: true, fill: 'transparent', lw: 1.5 });
+    });
+    $('roEnds').textContent = fmt(y[0]) + ' and ' + fmt(y[1]);
+    $('roLine').textContent = predicted ? 'mark = ' + fmt(L.a, 1) + (L.b < 0 ? ' − ' : ' + ') + fmt(Math.abs(L.b), 1) + ' × hours' : 'predict first';
+    $('roSum').textContent = thousands(sum(L));
+    $('roBest').textContent = predicted ? '1,680, at mark = 36 + 4 × hours' : 'predict first';
+  }
+  function say(m, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = m; }
+  function report(){
+    var s = sum(line());
+    if (Math.abs(s - 1680) < 1e-9) say('This is the best line: the squares add up to 1,680, and no line does better.', 'on');
+    else say('The squares add up to ' + thousands(s) + '.' + (predicted ? ' The best line leaves 1,680.' : ''));
+  }
+  function set(k, v){ y[k] = P.clamp(Math.round(v), 0, 100); sel = k; draw(); report(); }
+  P.draggable(p, function(){ return XS.map(function(x, k){ return { id: k, x: x, y: y[k] }; }); }, function(id, x, yy){ set(id, yy); });
+  cv.addEventListener('keydown', function(e){
+    var big = e.shiftKey ? 5 : 1;
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); sel = 0; draw(); }
+    else if (e.key === 'ArrowRight'){ e.preventDefault(); sel = 1; draw(); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); set(sel, y[sel] + big); }
+    else if (e.key === 'ArrowDown'){ e.preventDefault(); set(sel, y[sel] - big); }
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  bestBtn.addEventListener('click', function(){ y = [BEST.a + BEST.b * 1, BEST.a + BEST.b * 11]; draw(); report(); });
+  $('fitFlat').addEventListener('click', function(){ y = [60, 60]; draw(); report(); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; bestBtn.disabled = false; draw(); report(); }); });
+  P.watch(cv, draw);
+  draw(); say('The line is flat at 60 marks: the squares add up to 3,840. Drag a handle to lower the total.');
+})();
+
+/* ========== Plate 8.2: the squares that remain ========== */
+(function(){
+  var lc = $('lineCv'), pc = $('parCv'), st = $('parStatus'), sb = $('slB'), sk = $('slK');
+  var pl = new P.Plane(lc, RANGE), pp = new P.Plane(pc, { x0: -1.3, x1: 8.5, y0: -1700, y1: 8400 });
+  var b = 0, k = 0;
+  function sumAt(bb, kk){ var L = { a: 60 + kk - bb * 6, b: bb }; return residuals(HOURS, MARKS, L).reduce(function(s, r){ return s + r * r; }, 0); }
+  function drawLeft(){
+    pl.fit();
+    var r = radius(pl), a = 60 + k - b * 6;
+    frame(pl);
+    HOURS.forEach(function(h, i){ gap(pl, h, MARKS[i], h, a + b * h); });
+    drawLine(pl, a, b, C.av, { w: 2.75 });
+    pl.dot(6, 60, r + 2.5, C.res, { ring: true, lw: 2.5 });
+    HOURS.forEach(function(h, i){ pl.dot(h, MARKS[i], r, C.v); });
+  }
+  function curve(kk, col, o){
+    var c = pp.ctx; c.save(); c.strokeStyle = col; c.lineWidth = o.w || 2; c.globalAlpha = o.alpha || 1; if (o.dash) c.setLineDash(o.dash);
+    c.beginPath();
+    for (var i = 0; i <= 160; i++){ var bb = i / 20, s = sumAt(bb, kk); if (i === 0) c.moveTo(pp.X(bb), pp.Y(s)); else c.lineTo(pp.X(bb), pp.Y(s)); }
+    c.stroke(); c.restore();
+  }
+  function drawRight(){
+    pp.fit();
+    var c = pp.ctx;
+    c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+    for (var s = 2000; s <= 8000; s += 2000){ c.moveTo(pp.X(0), pp.Y(s)); c.lineTo(pp.X(8), pp.Y(s)); }
+    c.stroke(); c.restore();
+    c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath(); c.moveTo(pp.X(0), pp.Y(8000)); c.lineTo(pp.X(0), pp.Y(0)); c.lineTo(pp.X(8), pp.Y(0)); c.stroke(); c.restore();
+    for (var bb = 0; bb <= 8; bb += 2) text(c, fmt(bb), pp.X(bb), pp.Y(0) + 11, C.ink, { font: '500 10.5px ' + P.MONO });
+    for (s = 2000; s <= 8000; s += 2000) text(c, thousands(s), pp.X(0) - 4, pp.Y(s), C.ink, { align: 'right', font: '500 10px ' + P.MONO });
+    text(c, 'slope b', pp.X(8), pp.Y(0) + 25, C.muted, { align: 'right', font: '500 10.5px ' + P.MONO });
+    text(c, 'sum of squares', pp.X(0) + 6, pp.Y(8000), C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+    if (k !== 0) curve(0, C.res, { dash: [5, 4], w: 1.5, alpha: 0.7 });
+    curve(k, C.res, { w: 2 });
+    pp.dot(4, 1680, 7, C.eig, { ring: true, lw: 2.5, fill: 'transparent' });
+    pp.dot(b, sumAt(b, k), 5.5, C.av);
+  }
+  function draw(){
+    drawLeft(); drawRight();
+    var a = 60 + k - b * 6, s = sumAt(b, k);
+    $('slBOut').textContent = fmt(b, 1); $('slKOut').textContent = fmt(k);
+    $('pLine').textContent = 'mark = ' + fmt(a, 1) + ' + ' + fmt(b, 1) + ' × hours';
+    $('pSum').textContent = thousands(135 * (b - 4) * (b - 4)) + ' + ' + thousands(15 * k * k) + ' + 1,680 = ' + thousands(s);
+    st.className = 'status' + (Math.abs(s - 1680) < 1e-9 ? ' on' : '');
+    st.textContent = Math.abs(s - 1680) < 1e-9 ? 'Slope 4 through the mean point: the smallest sum, 1,680.' : (k !== 0 ? 'The line misses the mean point by ' + fmt(Math.abs(k)) + ' marks, which adds ' + thousands(15 * k * k) + '.' : 'Through the mean point with slope ' + fmt(b, 1) + '.');
+  }
+  sb.addEventListener('input', function(){ b = Number(sb.value); draw(); });
+  sk.addEventListener('input', function(){ k = Number(sk.value); draw(); });
+  P.watch(lc, draw); P.watch(pc, draw);
+  draw();
+})();
+
+/* ========== Plate 8.3: three lines through one cloud ========== */
+(function(){
+  var cv = $('threeCv'), st = $('threeStatus'), gb = all('#plate-8-3 [data-g]'), ub = all('#plate-8-3 [data-u]');
+  var p = new P.Plane(cv, RANGE);
+  var g = 'v', u = 1;
+  var VLINE = fitLine(HOURS, MARKS);                 /* marks on hours */
+  var HL = fitLine(MARKS, HOURS);                    /* hours on marks: hours = HL.a + HL.b * mark */
+  /* the long axis of the cloud with marks scaled by u: a line through the mean point */
+  function longAxis(s){
+    var sm = MARKS.map(function(m){ return m * s; });
+    var vh = covariance(HOURS, HOURS), vm = covariance(sm, sm), c = covariance(HOURS, sm);
+    var big = (vh + vm + Math.sqrt((vh - vm) * (vh - vm) + 4 * c * c)) / 2;
+    return (big - vh) / c;   /* slope in scaled marks per hour */
+  }
+  function lines(){
+    var t = longAxis(u);
+    return {
+      v: { a: VLINE.a, b: VLINE.b, col: C.eig },
+      h: { a: 60 - 6 / HL.b, b: 1 / HL.b, col: C.av },
+      p: { a: 60 - 6 * t / u, b: t / u, col: C.res }
+    };
+  }
+  function draw(){
+    p.fit();
+    var r = radius(p), Ls = lines(), L = Ls[g];
+    frame(p, u, u === 1 ? 'mark out of 100' : 'mark out of 10');
+    ['v', 'h', 'p'].forEach(function(key){ if (key !== g) drawLine(p, Ls[key].a, Ls[key].b, Ls[key].col, { w: 1.5, dash: [5, 4], alpha: 0.6 }); });
+    HOURS.forEach(function(h, i){
+      var m = MARKS[i];
+      if (g === 'v') gap(p, h, m, h, L.a + L.b * h);
+      else if (g === 'h') gap(p, h, m, HL.a + HL.b * m, m);
+      else {
+        /* foot of the perpendicular, measured in hours and scaled marks */
+        var t = L.b * u, n = Math.hypot(1, t), dx = h - 6, dy = (m - 60) * u, along = (dx + dy * t) / n;
+        gap(p, h, m, 6 + along / n, 60 + along * t / n / u);
+      }
+    });
+    drawLine(p, L.a, L.b, L.col, { w: 2.75 });
+    p.dot(6, 60, r + 2.5, C.res, { ring: true, lw: 2.5 });
+    HOURS.forEach(function(h, i){ p.dot(h, MARKS[i], r, C.v); });
+    $('tGaps').textContent = { v: 'up and down, in marks', h: 'across, in hours', p: 'at right angles' }[g];
+    $('tLine').textContent = g === 'v' ? 'mark = 36 + 4 × hours' : (L.b > 4.0001 ? 'steeper than the green line' : 'the green line');
+    $('tUnits').textContent = u === 1 ? 'hours, marks out of 100' : 'hours, marks out of 10';
+    press(gb, 'data-g', g); press(ub, 'data-u', u);
+  }
+  function report(){
+    st.className = 'status';
+    st.textContent = {
+      v: 'The regression line, in green: it predicts marks from hours. It does not move when the unit changes.',
+      h: 'The line that predicts hours from marks, in grey-blue: it passes through the mean point and is steeper. It does not move when the unit changes.',
+      p: u === 1 ? 'The line of the shortest gaps, in slate, with marks out of 100. Now change the unit of the marks.' : 'With marks out of 10 the line of the shortest gaps has turned, much closer to the green line.'
+    }[g];
+  }
+  gb.forEach(function(b){ b.addEventListener('click', function(){ g = b.getAttribute('data-g'); draw(); report(); }); });
+  ub.forEach(function(b){ b.addEventListener('click', function(){ u = Number(b.getAttribute('data-u')); draw(); report(); }); });
+  cv.addEventListener('keydown', function(e){
+    var order = ['v', 'h', 'p'], i = order.indexOf(g);
+    if (e.key === 'ArrowRight'){ e.preventDefault(); g = order[(i + 1) % 3]; draw(); report(); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); g = order[(i + 2) % 3]; draw(); report(); }
+  });
+  P.watch(cv, draw);
+  draw(); report();
+})();
+});
+</script>
+</body>
+</html>
