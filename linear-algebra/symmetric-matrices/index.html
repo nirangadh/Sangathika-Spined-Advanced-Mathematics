@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Symmetric matrices and the spectral theorem | Sangathika</title>
+<meta name="description" content="A symmetric matrix equals its own transpose, and it stretches the plane along perpendicular axes. Turn the dial into an ellipse and predict its axes.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/symmetric-matrices/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Symmetric matrices and the spectral theorem">
+<meta property="og:description" content="A symmetric matrix equals its own transpose, and it stretches the plane along perpendicular axes. Turn the dial into an ellipse and predict its axes.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/symmetric-matrices/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-symmetric-matrices.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Symmetric matrices lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Symmetric matrices","description":"A symmetric matrix equals its own transpose, and it stretches the plane along perpendicular axes. Turn the dial into an ellipse and predict its axes.","url":"https://www.sangathika.com/linear-algebra/symmetric-matrices/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"symmetric","url":"https://www.sangathika.com/linear-algebra/#term-symmetric"},{"@type":"DefinedTerm","name":"spectral theorem","url":"https://www.sangathika.com/linear-algebra/#term-spectral-theorem"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":20,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://www.sangathika.com/assets/cards/linear-algebra-symmetric-matrices.png","competencyRequired":[{"@type":"DefinedTerm","name":"matrix-vector multiplication"},{"@type":"DefinedTerm","name":"Gram–Schmidt"},{"@type":"DefinedTerm","name":"eigenvectors and eigenvalues"},{"@type":"DefinedTerm","name":"diagonalisation"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Symmetric matrices","item":"https://www.sangathika.com/linear-algebra/symmetric-matrices/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 20</p>
+    <h1>Symmetric matrices</h1>
+    <p class="idea">A <strong>symmetric matrix</strong> equals its own transpose, and it stretches the plane along perpendicular axes.</p>
+    <p class="lede">Which machines stretch the plane along two directions at a right angle, and do nothing else? In the plate, the dial, the circle of radius 1 that <a href="../../modular-arithmetic/modulo-operation/">Modular arithmetic lesson 1</a> first drew, is moved by <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span>. Press Play: the dial becomes an ellipse. Drag the crimson arrow <span class="vec">u</span> round the dial and watch where the machine sends it. The green lines are the eigenvectors of <span class="vec">S</span>, the directions it only stretches.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The ellipse of <span class="vec">S</span> is longest along (1, 1), 3 from the centre, and shortest along (1, −1), 1 from the centre: both are eigenvectors of <span class="vec">S</span>. The shear <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span> has one eigenvector, along (1, 0). Is the ellipse of <span class="vec">H</span> longest or shortest along (1, 0)?</p><div class="opts"><button class="opt" type="button">Longest: (1, 0) is the eigenvector of <span class="vec">H</span>, as (1, 1) is of <span class="vec">S</span></button><button class="opt" type="button">Shortest: <span class="vec">H</span> does not stretch (1, 0) at all</button><button class="opt" type="button" data-correct>Neither: some points of the ellipse are further out than (1, 0), and some are closer in</button><button class="opt" type="button">There is no ellipse: a shear keeps the dial a circle</button></div><p class="fb" hidden aria-live="polite">Neither. <span class="vec">H</span> sends (1, 0) to itself, 1 from the centre. It sends the point (0.8, 0.6) of the dial to (1.4, 0.6), about 1.52 from the centre, and (0.6, −0.8) to (−0.2, −0.8), about 0.82 from it. So (1, 0) lies between the longest and the shortest radius. A shear does turn the dial into an ellipse: it stretches one way and squeezes another, keeping the area (lesson 10). <span class="vec">S</span> equals its transpose and <span class="vec">H</span> does not. Choose <span class="vec">H</span> in the plate.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../eigenvectors/">lesson 18, eigenvectors</a>: the directions a machine only stretches; <a href="../diagonalisation/">lesson 19, diagonalisation</a>: a machine read in the grid of its eigenvectors, <span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹, with the trace and the determinant; <a href="../gram-schmidt/">lesson 17, Gram–Schmidt</a>: perpendicular arrows of length 1, whose matrix is undone by its transpose; <a href="../matrix-vector-multiplication/">lesson 8, matrix times vector</a>, for the transpose.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses two house words. An <a href="../#term-arrow">arrow</a> is a vector. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every vector. The dial is the circle of radius 1 round the origin: every arrow of length 1 ends on it.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-20-1">
+    <p class="plate-title"><b>Plate 20.1</b> · Dial to ellipse</p>
+    <canvas id="heroCv" class="plane drag" tabindex="0" aria-label="A square grid with the dial, the circle of radius 1, drawn dashed. A machine moves the dial into a grey-blue ellipse. A crimson arrow u of length 1 can be dragged round the dial, and a grey-blue arrow shows where the machine sends it. Green lines mark the directions the machine only stretches."></canvas>
+    <div class="row">
+      <button class="btn primary" type="button" id="heroPlay">Play</button>
+      <div class="ctl" style="flex:1;min-width:10rem">
+        <label for="heroT">How far the machine has run: <output id="heroTOut">0%</output></label>
+        <input type="range" id="heroT" min="0" max="100" step="5" value="0">
+      </div>
+    </div>
+    <div class="row" role="group" aria-label="Choose the machine">
+      <button class="tog" type="button" data-m="S" aria-pressed="true"><span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span></button>
+      <button class="tog" type="button" data-m="H" aria-pressed="false" disabled><span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span>, the shear</button>
+    </div>
+    <dl class="ro">
+      <dt>Machine now</dt><dd><span class="mat" id="heroA"><span></span><span></span><span></span><span></span></span></dd>
+      <dt><span class="vec">u</span></dt><dd id="heroU"></dd>
+      <dt>Where it goes</dt><dd id="heroAu"></dd>
+      <dt>From the centre</dt><dd id="heroLen"></dd>
+      <dt>Turned by</dt><dd id="heroAng"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 20.1: press Play or move the slider, then drag the tip of <span class="vec">u</span> round the dial, or turn it with the arrow keys on the plate. <span class="vec">H</span> opens once you have answered the prediction.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</a></li><li class="built"><a href="../systems-of-linear-equations/" title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</a></li><li class="built"><a href="../inverse-matrix/" title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</a></li><li class="built"><a href="../gaussian-elimination/" title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</a></li><li class="built"><a href="../column-space-and-null-space/" title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</a></li><li class="built"><a href="../projection/" title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</a></li><li class="built"><a href="../least-squares/" title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</a></li><li class="built"><a href="../gram-schmidt/" title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</a></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li class="built"><a href="../diagonalisation/" title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</a></li><li class="built current"><a href="../symmetric-matrices/" title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices" aria-current="page">20</a></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 19 and 17</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Lesson 19 asked: why is <span class="vec">A</span><sup><span class="m">n</span></sup> easy once <span class="vec">A</span> is diagonalised?</p><div class="opts"><button class="opt" type="button">Because <span class="vec">A</span><sup><span class="m">n</span></sup> is <span class="vec">A</span> with each entry raised to the power <span class="m">n</span></button><button class="opt" type="button" data-correct>Because <span class="vec">A</span><sup><span class="m">n</span></sup> = <span class="vec">P</span><span class="vec">D</span><sup><span class="m">n</span></sup><span class="vec">P</span>⁻¹, and <span class="vec">D</span><sup><span class="m">n</span></sup> only raises the eigenvalues to the power <span class="m">n</span></button><button class="opt" type="button">Because <span class="vec">A</span><sup><span class="m">n</span></sup> = <span class="m">n</span><span class="vec">A</span>: <span class="m">n</span> runs of one machine</button></div><p class="fb" hidden aria-live="polite">In <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹<span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹ each <span class="vec">P</span>⁻¹<span class="vec">P</span> in the middle is <span class="vec">I</span>, so only <span class="vec">D</span> is multiplied by itself, as in <a href="../diagonalisation/#l2">Layer 2 of lesson 19, diagonalisation</a>. This lesson asks when <span class="vec">P</span> can be made of perpendicular arrows of length 1, so that <span class="vec">P</span>⁻¹ needs no work at all.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Lesson 17 asked: why is the inverse of a rotation just its transpose?</p><div class="opts"><button class="opt" type="button">Because a rotation has determinant 1</button><button class="opt" type="button" data-correct>Because its columns are perpendicular and 1 long, so <span class="vec">Q</span><sup>T</sup><span class="vec">Q</span> = <span class="vec">I</span></button><button class="opt" type="button">Because the inverse of every matrix is its transpose</button></div><p class="fb" hidden aria-live="polite">Each entry of <span class="vec">Q</span><sup>T</sup><span class="vec">Q</span> is a column of <span class="vec">Q</span> dotted with a column: 1 on the main diagonal and 0 off it, as in <a href="../gram-schmidt/#l2">Layer 2 of lesson 17, Gram–Schmidt</a>. Determinant 1 is not enough: the shear <span class="vec">H</span> has determinant 1, and its inverse <span class="mat"><span>1</span><span>−1</span><span>0</span><span>1</span></span> is not its transpose.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>The axes of the ellipse</a></li>
+    <li><a href="#l2"><span>2</span>Symmetric matrices and the spectral theorem</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: where symmetric matrices come from</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: by hand, and why</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: build one from its axes</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">The axes of the ellipse: when the eigenvectors are perpendicular</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 18 found the two directions <span class="vec">S</span> only stretches: (1, 1), by 3, and (1, −1), by 1. The hook shows what that does to the whole dial. Shrink the two directions to length 1: <span class="vec">q</span><sub>1</sub> = (1, 1) ÷ √2 and <span class="vec">q</span><sub>2</sub> = (1, −1) ÷ √2. They are perpendicular, so every arrow <span class="vec">u</span> on the dial has coordinates <span class="m">c</span><sub>1</sub> = <span class="vec">q</span><sub>1</sub> · <span class="vec">u</span> and <span class="m">c</span><sub>2</sub> = <span class="vec">q</span><sub>2</sub> · <span class="vec">u</span>, with <span class="m">c</span><sub>1</sub>² + <span class="m">c</span><sub>2</sub>² = 1 (<a href="../gram-schmidt/#l1">lesson 17</a>).</p>
+    <p><span class="vec">S</span> stretches each part on its own: <span class="vec">S</span><span class="vec">u</span> = 3<span class="m">c</span><sub>1</sub><span class="vec">q</span><sub>1</sub> + <span class="m">c</span><sub>2</sub><span class="vec">q</span><sub>2</sub>. The two parts are perpendicular again, so by Pythagoras |<span class="vec">S</span><span class="vec">u</span>|² = 9<span class="m">c</span><sub>1</sub>² + <span class="m">c</span><sub>2</sub>². That is largest, 9, when <span class="vec">u</span> lies along <span class="vec">q</span><sub>1</sub>, and smallest, 1, when it lies along <span class="vec">q</span><sub>2</sub>. So the dial becomes an ellipse whose axes are the eigenvectors of <span class="vec">S</span>, 3 and 1 from the centre. The argument used one fact twice: the eigenvectors are perpendicular.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: <span class="vec">S</span> sends the point (0.8, 0.6) of the dial to (2.2, 2). Is that more than 3 from the centre, less than 1, or in between?</summary>
+    <p>In between: about 2.97. Here <span class="m">c</span><sub>1</sub> = 1.4 ÷ √2 and <span class="m">c</span><sub>2</sub> = 0.2 ÷ √2, so <span class="m">c</span><sub>1</sub>² = 0.98 and <span class="m">c</span><sub>2</sub>² = 0.02, and |<span class="vec">S</span><span class="vec">u</span>|² = 9 × 0.98 + 0.02 = 8.84. The point (0.8, 0.6) lies close to the line of (1, 1), so its image lies close to the far end of the ellipse. No point of the dial goes further than 3.</p>
+  </details>
+  <div class="sub" style="padding-top:0">
+    <h3>A cloth pulled two ways</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A cloth</p>
+        <h3>Pulled two ways</h3>
+        <p>Pull a square of stretchy cloth outwards at its left and right edges, and at its top and bottom. A thread across the middle, left to right, stays on its own line and gets longer. So does the thread from top to bottom. The two threads cross at a right angle, because the two pulls did.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A machine</p>
+        <h3>Two directions that lean</h3>
+        <p>The two towns' <span class="vec">M</span> of lesson 18 also keeps two directions on their own lines: (2, 1), stretched by 1, and (1, −1), stretched by 0.7. They meet at 71.57°, not at 90°. <span class="vec">H</span> keeps only one direction, and the quarter turn <span class="vec">R</span> keeps none.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>It is tempting to think that the directions a machine only stretches always meet at a right angle, since those of <span class="vec">S</span> do. Those of <span class="vec">M</span> do not, and for a machine like <span class="vec">M</span> the dial's ellipse has other axes. The comparison breaks here. The cloth's threads are perpendicular because the hands chose to pull that way. A machine has no hands: its eigenvectors come from its four numbers, and only some sets of four numbers make them perpendicular. Plate 20.2 lets you look for them.</p>
+    </div>
+  </div>
+  <div class="plate" id="plate-20-2">
+    <p class="plate-title"><b>Plate 20.2</b> · Make it symmetric</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="symCv" class="plane" tabindex="0" aria-label="The dial and the grey-blue ellipse that a machine with 3 and 1 on its main diagonal makes from it. Green lines mark the directions the machine only stretches, when it has any."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">The machine has 3 and 1 on its main diagonal. Move the number above the diagonal, <span class="m">b</span>, and the number below it, <span class="m">c</span>. Watch the angle between the green lines. The arrow keys on the plate move <span class="m">c</span>.</p>
+        <div class="ctl">
+          <label for="symB">Above the diagonal, <span class="m">b</span>: <output id="symBOut">1</output></label>
+          <input type="range" id="symB" min="-2" max="2" step="0.5" value="1">
+        </div>
+        <div class="ctl">
+          <label for="symC">Below the diagonal, <span class="m">c</span>: <output id="symCOut">0</output></label>
+          <input type="range" id="symC" min="-2" max="2" step="0.5" value="0">
+        </div>
+        <dl class="ro">
+          <dt>Machine</dt><dd><span class="mat" id="symA"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>Eigenvalues</dt><dd id="symL"></dd>
+          <dt>Angle between</dt><dd id="symAng"></dd>
+          <dt>Equals its transpose</dt><dd id="symT"></dd>
+        </dl>
+        <p class="status" id="symStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 20.2, keep <span class="m">b</span> = 1 and move <span class="m">c</span> to −1. How many eigen-directions are left?</summary>
+    <p>One. The machine <span class="mat"><span>3</span><span>1</span><span>−1</span><span>1</span></span> has trace 4 and determinant 4, so λ² − 4λ + 4 = 0 has the single answer 2 (lesson 19). It stretches only the line of (1, −1), and like <span class="vec">H</span> it cannot be diagonalised. Move <span class="m">c</span> lower still and no direction is left: every arrow comes out turned. Move <span class="m">c</span> up to 1, equal to <span class="m">b</span>, and the green lines meet at exactly 90°, along the axes of the ellipse. Try other values of <span class="m">b</span>: whenever <span class="m">c</span> = <span class="m">b</span>, the angle is 90°.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Lesson 19 diagonalised <span class="vec">L</span> = <span class="mat"><span>2</span><span>4</span><span>1</span><span>2</span></span> with the eigenvectors (2, 1) and (2, −1). What is their dot product?</p><div class="opts"><button class="opt" type="button">0: eigenvectors are always perpendicular</button><button class="opt" type="button" data-correct>3</button><button class="opt" type="button">5</button></div><p class="fb" hidden aria-live="polite">2 × 2 + 1 × (−1) = 3, so they are not perpendicular: they meet at 53.13°. Eigenvectors are perpendicular for some machines, not all. <span class="vec">L</span> has 4 above its diagonal and 1 below it, so it does not equal its transpose.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The machine <span class="mat"><span>5</span><span>2</span><span>2</span><span>2</span></span> has the eigenvectors (2, 1) and (−1, 2), which are perpendicular. How far from the centre is the furthest point of the ellipse it makes from the dial?</p><div class="opts"><button class="opt" type="button">5, its largest entry</button><button class="opt" type="button">About 5.39, the length of its first column</button><button class="opt" type="button" data-correct>6</button></div><p class="fb" hidden aria-live="polite">The machine sends (2, 1) to (12, 6), 6 times itself, and (−1, 2) to (−1, 2), 1 times itself. Since the two are perpendicular, the ellipse has its axes along them, 6 and 1 from the centre. The first column, (5, 2), is where (1, 0) lands, about 5.39 from the centre; (1, 0) is not on an axis, so it does not go furthest.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Symmetric matrices and the spectral theorem: A = QDQ<sup>T</sup></h2>
+  </div>
+  <div class="prose">
+    <p>A matrix is <a href="../#term-symmetric">symmetric</a> when it equals its own transpose, <span class="vec">A</span> = <span class="vec">A</span><sup>T</sup>: the number in row 1, column 2 equals the number in row 2, column 1, so the entries are mirrored across the main diagonal. <a href="../matrix-vector-multiplication/#challenge-8-2">Lesson 8's Branch</a> named it. <span class="vec">S</span> is symmetric; <span class="vec">H</span>, <span class="vec">M</span>, <span class="vec">L</span> and <span class="vec">R</span> are not.</p>
+    <p>The <strong>spectral theorem</strong> says what symmetry buys, for square matrices of any size. A symmetric matrix has only real eigenvalues. Its eigenvectors for different eigenvalues are perpendicular, and it always has enough of them to make an orthonormal basis (lesson 17). Put those arrows as the columns of <span class="vec">Q</span>, and the eigenvalues in the same order on the main diagonal of <span class="vec">D</span>. Lesson 19's <span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹ becomes <span class="vec">A</span> = <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>, because the inverse of <span class="vec">Q</span> is its transpose. The same result is also called orthogonal diagonalisation.</p>
+    <p>Read <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup> from right to left. <span class="vec">Q</span><sup>T</sup> finds the coordinates of an arrow along the perpendicular axes, by dot products. <span class="vec">D</span> stretches each coordinate by its eigenvalue. <span class="vec">Q</span> builds the arrow back. So a symmetric matrix is a stretch along perpendicular axes, and nothing more: a negative eigenvalue stretches with a flip, and 0 crushes that axis. For <span class="vec">S</span>, <span class="vec">Q</span> has the columns (1, 1) ÷ √2 and (1, −1) ÷ √2, and <span class="vec">D</span> = <span class="mat"><span>3</span><span>0</span><span>0</span><span>1</span></span>. The dial's ellipse has its axes along the columns of <span class="vec">Q</span>, as far from the centre as the sizes of the eigenvalues.</p>
+    <p>The theorem also runs backwards: every stretch along perpendicular axes is symmetric. In the plane, the number in row 1, column 2 of <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup> is λ<sub>1</sub> times the two numbers of <span class="vec">q</span><sub>1</sub> multiplied together, plus λ<sub>2</sub> times the two numbers of <span class="vec">q</span><sub>2</sub>, and so is the number in row 2, column 1. So the symmetric matrices are exactly the stretches along perpendicular axes. A general matrix may have eigenvectors that lean, like <span class="vec">M</span>, only one, like <span class="vec">H</span>, or none that is real, like <span class="vec">R</span>. Layer 4 shows why symmetry rules these out for 2 × 2 matrices.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: for the <span class="vec">Q</span> of <span class="vec">S</span>, where does <span class="vec">Q</span><sup>T</sup> send (1, 1)?</summary>
+    <p>About (1.41, 0), that is (√2, 0). The arrow (1, 1) is √2 long along <span class="vec">q</span><sub>1</sub> and has nothing along <span class="vec">q</span><sub>2</sub>. Then <span class="vec">D</span> makes it (3√2, 0), and <span class="vec">Q</span> builds 3√2 <span class="vec">q</span><sub>1</sub> = (3, 3), which is <span class="vec">S</span>(1, 1).</p>
+  </details>
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>isSymmetric</code>, which compares a matrix with its transpose, and <code>spectral</code>, which returns <code>Q</code> and <code>D</code> for a symmetric matrix: lesson 19's <code>diagonalise</code>, whose eigenvectors are already perpendicular and 1 long. <code>transpose</code> comes from lesson 8 and <code>compose</code> from lesson 9.</p>
+<pre><code>var S = matrix(vec(2, 1), vec(1, 2));
+isSymmetric(S)                           // true: S equals its transpose
+var s = spectral(S);
+s.D                                      // [3, 0, 0, 1]: the stretches along the axes
+dot(column(s.Q, 1), column(s.Q, 2))      // 0: the axes are perpendicular
+compose(s.Q, compose(s.D, transpose(s.Q)))   // [2, 1, 1, 2]: S = Q D Qᵀ, up to rounding
+spectral(matrix(vec(0.9, 0.1), vec(0.2, 0.8)))   // null: the two towns' M is not symmetric</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Which machine is sure to have perpendicular eigenvectors, before anything is computed?</p><div class="opts"><button class="opt" type="button"><span class="mat"><span>1</span><span>2</span><span>3</span><span>4</span></span>: every entry is positive</button><button class="opt" type="button"><span class="mat"><span>2</span><span>1</span><span>0</span><span>3</span></span>: its two eigenvalues, 2 and 3, are different</button><button class="opt" type="button" data-correct><span class="mat"><span>4</span><span>−2</span><span>−2</span><span>1</span></span></button></div><p class="fb" hidden aria-live="polite">The third equals its transpose, so the spectral theorem applies: its eigenvalues are 5 and 0, along (2, −1) and (1, 2), whose dot product is 0. The second has eigenvectors (1, 0) and (1, 1), at 45°, though its eigenvalues differ. The first has eigenvectors about 80.1° apart. Neither positive entries nor different eigenvalues are enough: the test is symmetry.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A machine stretches (1, 1) by 2 and stretches (1, −1) by −1, a flip. Is its matrix symmetric?</p><div class="opts"><button class="opt" type="button" data-correct>Yes: it is a stretch along perpendicular axes</button><button class="opt" type="button">No: a negative stretch breaks the symmetry</button><button class="opt" type="button">It cannot be told without working out the matrix</button></div><p class="fb" hidden aria-live="polite">Every stretch along perpendicular axes is symmetric, whatever the signs of the stretches. Here <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup> = <span class="mat"><span>0.5</span><span>1.5</span><span>1.5</span><span>0.5</span></span>: it sends (1, 1) to (2, 2) and (1, −1) to (−1, 1). The theorem gives the answer before the matrix is found.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: where symmetric matrices come from (two-way roads, columns dotted with columns, the spread of a cloud); a symmetric matrix by hand, with the reason its eigenvectors are perpendicular; and a symmetric matrix built from two axes and two stretches. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Where symmetric matrices come from: two-way roads, dot products and spread</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Two-way roads, every column dotted with every column, and the spread of a cloud all give symmetric matrices.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Two-way roads.</strong> A road that runs both ways is a line of a graph, not an arrow. <a href="../../graphs/adjacency-matrix/#l1">Graphs lesson 4</a> found that each line fills two cells of the adjacency matrix, row A, column B and row B, column A, so the table of the house is symmetric. A graph with one-way arrows, like the little web, gives a table that is not. Lesson 7's trip-counting machine <span class="vec">F</span> = <span class="mat"><span>0</span><span>1</span><span>1</span><span>1</span></span>, for the road between the two towns and a ring road at Town B, is symmetric. So the two eigenvectors that <a href="../diagonalisation/#challenge-19-3">lesson 19's Canopy</a> found, (1, 1.618) and (1, −0.618), must be perpendicular. Their dot product is 1 − 1.618 × 0.618, which is 0: the product is 1 to three decimal places, and exactly 1 before rounding.</p>
+    <p><strong>Every column dotted with every column.</strong> <a href="../least-squares/#l2">Lesson 16</a> built <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="mat"><span>15</span><span>90</span><span>90</span><span>675</span></span> for the fifteen students. The number in row <span class="m">i</span>, column <span class="m">j</span> of <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is column <span class="m">i</span> dotted with column <span class="m">j</span>, and a dot product does not care about order. So <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is symmetric for every matrix <span class="vec">A</span>, even one that is not. Lesson 21, the singular value decomposition, still to be written, uses this on every machine.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: put lesson 17's <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1) as the columns of <span class="vec">A</span>. What is <span class="vec">A</span><sup>T</sup><span class="vec">A</span>, and is it symmetric?</summary>
+    <p><span class="mat"><span>25</span><span>1</span><span>1</span><span>2</span></span>: <span class="vec">v</span> · <span class="vec">v</span> = 25, <span class="vec">v</span> · <span class="vec">w</span> = <span class="vec">w</span> · <span class="vec">v</span> = 1 and <span class="vec">w</span> · <span class="vec">w</span> = 2. It is symmetric, though <span class="vec">A</span> = <span class="mat"><span>3</span><span>−1</span><span>4</span><span>1</span></span> is not.</p>
+  </details>
+  <div class="prose">
+    <p><strong>The spread of a cloud.</strong> <a href="../../statistics/covariance-matrix/#l2">Statistics lesson 12</a> gathered the fifteen students' hours and marks into the covariance matrix <span class="vec">C</span> = <span class="mat"><span>9</span><span>36</span><span>36</span><span>256</span></span>, which is <span class="vec">A</span><sup>T</sup><span class="vec">A</span> for the students' deviations, divided by 15. It is symmetric, so the directions in which the cloud spreads most and least are eigenvectors of <span class="vec">C</span>, and they are perpendicular. That lesson saw it in standard units, where the axes are the two diagonals. The Canopy below finds them in hours and marks. The PCA fruit, still to be written, reads a cloud of data along these axes. (The data are synthetic and CC0: <a href="../../statistics/data/fifteen.csv">fifteen.csv</a>.)</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Which of these is sure to be symmetric?</p><div class="opts"><button class="opt" type="button">The product of two symmetric matrices</button><button class="opt" type="button" data-correct><span class="vec">A</span><sup>T</sup><span class="vec">A</span>, for any matrix <span class="vec">A</span></button><button class="opt" type="button">The adjacency matrix of any graph</button></div><p class="fb" hidden aria-live="polite">Each entry of <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is a column dotted with a column, and swapping the two columns changes nothing. A product of symmetric matrices need not be symmetric: <span class="vec">S</span> times <span class="mat"><span>1</span><span>0</span><span>0</span><span>2</span></span> is <span class="mat"><span>2</span><span>2</span><span>1</span><span>4</span></span>. A graph with one-way arrows, like the little web, has an arrow with no arrow back, so its table is not symmetric.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">By hand: one symmetric matrix, and why every 2 × 2 one has perpendicular eigenvectors</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A symmetric matrix written as two stretched projections, and the trace and the determinant showing why its eigenvectors meet at a right angle.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>Eigenvalues.</strong> <span class="vec">A</span> = <span class="mat"><span>6</span><span>2</span><span>2</span><span>3</span></span> has trace 9 and determinant 18 − 4 = 14, so λ² − 9λ + 14 = 0 gives λ = 7 and 2 (lesson 19).</p>
+    </div></li>
+    <li><div>
+      <p><strong>Eigenvectors.</strong> <span class="vec">A</span> − 7<span class="vec">I</span> = <span class="mat"><span>−1</span><span>2</span><span>2</span><span>−4</span></span> sends the line of (2, 1) to the origin: its null space (<a href="../column-space-and-null-space/#l2">lesson 14</a>). The other eigenvector needs no work.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: one eigenvector of <span class="vec">A</span> is (2, 1). Which direction does the other take?</summary>
+    <p>The line of (1, −2), perpendicular to (2, 1). Check: <span class="vec">A</span>(1, −2) = (2, −4), which is 2 times (1, −2). Its null space is the line of <span class="vec">A</span> − 2<span class="vec">I</span> = <span class="mat"><span>4</span><span>2</span><span>2</span><span>1</span></span>, which sends (1, −2) to the origin.</p>
+  </details>
+  <ol class="steps" start="3">
+    <li><div>
+      <p><strong>The axes.</strong> Shrink both to length 1: <span class="vec">q</span><sub>1</sub> = (2, 1) ÷ √5 and <span class="vec">q</span><sub>2</sub> = (1, −2) ÷ √5. Then <span class="vec">Q</span> = (1 ÷ √5)<span class="mat"><span>2</span><span>1</span><span>1</span><span>−2</span></span>, <span class="vec">D</span> = <span class="mat"><span>7</span><span>0</span><span>0</span><span>2</span></span>, and <span class="vec">A</span> = <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Two stretched projections.</strong> <a href="../projection/#l4">Lesson 15's projection matrix</a> onto the line of <span class="vec">q</span><sub>1</sub> is <span class="vec">q</span><sub>1</sub><span class="vec">q</span><sub>1</sub><sup>T</sup> = <span class="mat"><span>0.8</span><span>0.4</span><span>0.4</span><span>0.2</span></span>, and onto the line of <span class="vec">q</span><sub>2</sub> it is <span class="mat"><span>0.2</span><span>−0.4</span><span>−0.4</span><span>0.8</span></span>. Then 7 times the first plus 2 times the second is <span class="mat"><span>5.6</span><span>2.8</span><span>2.8</span><span>1.4</span></span> + <span class="mat"><span>0.4</span><span>−0.8</span><span>−0.8</span><span>1.6</span></span> = <span class="vec">A</span>. A symmetric matrix drops every arrow onto each axis, stretches each drop, and adds.</p>
+    </div></li>
+  </ol>
+  <div class="prose">
+    <p><strong>Why, for every 2 × 2 symmetric matrix.</strong> Write it <span class="mat"><span><span class="m">a</span></span><span><span class="m">b</span></span><span><span class="m">b</span></span><span><span class="m">d</span></span></span>. Its eigenvalues solve λ² − (<span class="m">a</span> + <span class="m">d</span>)λ + (<span class="m">a</span><span class="m">d</span> − <span class="m">b</span>²) = 0, and the number under the square root is (<span class="m">a</span> + <span class="m">d</span>)² − 4(<span class="m">a</span><span class="m">d</span> − <span class="m">b</span>²) = (<span class="m">a</span> − <span class="m">d</span>)² + 4<span class="m">b</span>². That is never negative, so both eigenvalues are real. It is 0 only when <span class="m">a</span> = <span class="m">d</span> and <span class="m">b</span> = 0: a multiple of <span class="vec">I</span>, which stretches every direction alike.</p>
+    <p>When <span class="m">b</span> is not 0, the eigenvector for λ is (<span class="m">b</span>, λ − <span class="m">a</span>), from the first row of <span class="vec">A</span> − λ<span class="vec">I</span>. The two eigenvectors have the dot product <span class="m">b</span>² + (λ<sub>1</sub> − <span class="m">a</span>)(λ<sub>2</sub> − <span class="m">a</span>) = <span class="m">b</span>² + λ<sub>1</sub>λ<sub>2</sub> − <span class="m">a</span>(λ<sub>1</sub> + λ<sub>2</sub>) + <span class="m">a</span>². Lesson 19 gives λ<sub>1</sub>λ<sub>2</sub> = <span class="m">a</span><span class="m">d</span> − <span class="m">b</span>² and λ<sub>1</sub> + λ<sub>2</sub> = <span class="m">a</span> + <span class="m">d</span>, so the dot product is <span class="m">b</span>² + <span class="m">a</span><span class="m">d</span> − <span class="m">b</span>² − <span class="m">a</span>² − <span class="m">a</span><span class="m">d</span> + <span class="m">a</span>² = 0. For <span class="vec">A</span> above, (2, 1) and (2, −4) give 4 − 4 = 0. The same proof fails without symmetry: with <span class="m">b</span> above the diagonal and <span class="m">c</span> below, the determinant is <span class="m">a</span><span class="m">d</span> − <span class="m">b</span><span class="m">c</span>, and the dot product is <span class="m">b</span>² − <span class="m">b</span><span class="m">c</span>, which is 0 only when <span class="m">c</span> = <span class="m">b</span>.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Are the eigenvalues of <span class="mat"><span>1</span><span>−3</span><span>−3</span><span>1</span></span> real?</p><div class="opts"><button class="opt" type="button">No: the negative numbers off the diagonal make it turn every arrow</button><button class="opt" type="button" data-correct>Yes: 4 and −2</button><button class="opt" type="button">Yes: 1 and 1, the numbers on the diagonal</button></div><p class="fb" hidden aria-live="polite">The matrix is symmetric, so its eigenvalues are real, whatever the signs. Trace 2 and determinant 1 − 9 = −8 give λ² − 2λ − 8 = 0, so λ = 4, along (1, −1), and −2, along (1, 1). The quarter turn <span class="vec">R</span> has no real eigenvalue because −1 sits above its diagonal and 1 below: it is not symmetric. The diagonal gives the eigenvalues only when the numbers off it are 0.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Build a symmetric matrix from its axes: projections, mirrors and the largest spread</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Choose two perpendicular axes and a stretch along each: the matrix always comes out symmetric.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Plate 20.3 runs the theorem backwards. Choose the direction θ of the first axis; the second is a quarter turn from it. Choose a stretch along each, λ<sub>1</sub> and λ<sub>2</sub>. The plate builds <span class="vec">A</span> = <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>, and whatever you choose, the number in row 1, column 2 equals the number in row 2, column 1.</p>
+  </div>
+  <div class="plate" id="plate-20-3">
+    <p class="plate-title"><b>Plate 20.3</b> · Build from axes</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="buildCv" class="plane" tabindex="0" aria-label="The dial, two green perpendicular axes, and the grey-blue ellipse that the machine built from them makes from the dial. A faint letter F and its grey-blue image show flips."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Turn the axes and set the two stretches. The arrow keys on the plate turn the axes.</p>
+        <div class="ctl">
+          <label for="bT">Direction of the first axis, θ: <output id="bTOut">30°</output></label>
+          <input type="range" id="bT" min="0" max="165" step="15" value="30">
+        </div>
+        <div class="ctl">
+          <label for="bL1">Stretch along the first axis, λ<sub>1</sub>: <output id="bL1Out">2</output></label>
+          <input type="range" id="bL1" min="-2" max="3" step="0.5" value="2">
+        </div>
+        <div class="ctl">
+          <label for="bL2">Stretch along the second axis, λ<sub>2</sub>: <output id="bL2Out">0.5</output></label>
+          <input type="range" id="bL2" min="-2" max="3" step="0.5" value="0.5">
+        </div>
+        <dl class="ro">
+          <dt>Built matrix</dt><dd><span class="mat" id="bA"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>Transpose</dt><dd><span class="mat" id="bAT"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>Determinant</dt><dd id="bDet"></dd>
+        </dl>
+        <p class="status" id="bStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: set λ<sub>1</sub> = 1 and λ<sub>2</sub> = 0. What does the machine do?</summary>
+    <p>It drops every arrow onto the first axis: lesson 15's projection, with the matrix <span class="vec">q</span><sub>1</sub><span class="vec">q</span><sub>1</sub><sup>T</sup>. At θ = 45° it is <span class="mat"><span>0.5</span><span>0.5</span><span>0.5</span><span>0.5</span></span>. The dial is crushed onto a segment 2 long, and the eigenvalues are 1 and 0, as for every projection onto a line.</p>
+  </details>
+  <div class="prose">
+    <p>Set λ<sub>1</sub> = 1 and λ<sub>2</sub> = −1 and the dial lands on itself, each point flipped across the first axis. That is a mirror, the second kind of <a href="../gram-schmidt/#l5">lesson 17's orthogonal matrices</a>, and every mirror is symmetric. A turn by any angle other than 0° or 180° is not: <span class="vec">R</span> has −1 above its diagonal and 1 below.</p>
+    <p>One more reading. For an arrow <span class="vec">u</span> on the dial, the number <span class="vec">u</span> · <span class="vec">A</span><span class="vec">u</span>, written <span class="vec">u</span><sup>T</sup><span class="vec">A</span><span class="vec">u</span>, is λ<sub>1</sub><span class="m">c</span><sub>1</sub>² + λ<sub>2</sub><span class="m">c</span><sub>2</sub>² in the axes' coordinates, as in Layer 1. Since <span class="m">c</span><sub>1</sub>² + <span class="m">c</span><sub>2</sub>² = 1, it lies between the two eigenvalues: largest along the axis of the larger one and smallest along the other. <a href="../../statistics/covariance-matrix/#l5">Statistics lesson 12</a> met it as the spread of the fifteen along <span class="vec">u</span>, with the correlation matrix as <span class="vec">A</span>: 1.75 along one diagonal and 0.25 along the other, its two eigenvalues.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A symmetric matrix equals its transpose. Its eigenvalues are real and its eigenvectors perpendicular, so it is <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>: a stretch along perpendicular axes, the axes of the ellipse it makes from the dial.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-20-1" data-level="seed" data-mode="number" data-answer="4">
+  <div class="chead"><span class="chip seed">Seed</span><h3>A circle again</h3></div>
+  <p class="needs">Needs: this lesson (the axes of the ellipse and their lengths) and lesson 19 (the trace and the determinant).</p>
+  <p>The symmetric matrix <span class="mat"><span>3</span><span><span class="m">b</span></span><span><span class="m">b</span></span><span>−3</span></span>, with <span class="m">b</span> greater than 0, turns the dial into a circle of radius 5, not an ellipse. Find <span class="m">b</span>.</p>
+  <form class="commit"><label><span><span class="m">b</span></span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A circle means the two axes are equally long, so the two eigenvalues have the same size.</p></details><details class="hint"><summary>Hint 2</summary><p>The trace is 0, so the eigenvalues are λ and −λ, and their product, the determinant, is −λ².</p></details><details class="hint"><summary>Hint 3</summary><p>The determinant is −9 − <span class="m">b</span>². The radius 5 asks for λ = 5.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>−λ² = −9 − <span class="m">b</span>², and λ = 5 gives <span class="m">b</span>² = 16, so <span class="m">b</span> = <strong>4</strong>. The matrix <span class="mat"><span>3</span><span>4</span><span>4</span><span>−3</span></span> stretches (2, 1) by 5 and (1, −2) by −5, so every point of the dial lands 5 from the centre, flipped across the line of (2, 1). It is 5 times a mirror, and its square is 25<span class="vec">I</span>. The 3, 4 and 5 are the leaf's 3-4-5 triangle again.</p><p>A symmetric matrix makes a circle exactly when its two eigenvalues have the same size: a multiple of <span class="vec">I</span>, or a multiple of a mirror.</p></details>
+</article>
+<article class="challenge" id="challenge-20-2" data-level="branch" data-mode="ordered" data-answer="0.8, 2.4">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Rebuild from one direction</h3></div>
+  <p class="needs">Needs: this lesson (perpendicular eigenvectors, <span class="vec">A</span> = <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>) and lesson 17 (coordinates in an orthonormal basis are dot products).</p>
+  <p>A symmetric 2 × 2 matrix stretches (3, 4) by 4. Its other eigenvalue is −1. Where does it send (1, 0)? Enter two numbers in order.</p>
+  <form class="commit"><label><span>Where (1, 0) lands, first number then second</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Symmetry decides the direction of the other eigenvector, with no equation to solve.</p></details><details class="hint"><summary>Hint 2</summary><p>It is the line of (−4, 3). Made 1 long, the two axes are <span class="vec">q</span><sub>1</sub> = (0.6, 0.8) and <span class="vec">q</span><sub>2</sub> = (−0.8, 0.6).</p></details><details class="hint"><summary>Hint 3</summary><p>(1, 0) has the coordinates <span class="vec">q</span><sub>1</sub> · (1, 0) = 0.6 and <span class="vec">q</span><sub>2</sub> · (1, 0) = −0.8. Stretch each by its eigenvalue, then build the arrow back.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Along <span class="vec">q</span><sub>1</sub> the coordinate 0.6 becomes 4 × 0.6 = 2.4; along <span class="vec">q</span><sub>2</sub>, −0.8 becomes −1 × −0.8 = 0.8. Built back: 2.4(0.6, 0.8) + 0.8(−0.8, 0.6) = (1.44 − 0.64, 1.92 + 0.48) = <strong>(0.8, 2.4)</strong>. The whole matrix is <span class="mat"><span>0.8</span><span>2.4</span><span>2.4</span><span>2.2</span></span>: trace 3 = 4 + (−1) and determinant −4 = 4 × (−1), as lesson 19 says they must be.</p><p>Why the other eigenvector must be perpendicular, for a symmetric matrix of any size. For every matrix, (<span class="vec">A</span><span class="vec">x</span>) · <span class="vec">y</span> = <span class="vec">x</span> · (<span class="vec">A</span><sup>T</sup><span class="vec">y</span>): both add up the same products, each entry of <span class="vec">A</span> times one number of <span class="vec">x</span> and one of <span class="vec">y</span>. Let <span class="vec">A</span><span class="vec">x</span> = λ<span class="vec">x</span> and <span class="vec">A</span><span class="vec">y</span> = μ<span class="vec">y</span>, with λ and μ different. When <span class="vec">A</span> = <span class="vec">A</span><sup>T</sup>, the left side is λ(<span class="vec">x</span> · <span class="vec">y</span>) and the right side is μ(<span class="vec">x</span> · <span class="vec">y</span>). So (λ − μ)(<span class="vec">x</span> · <span class="vec">y</span>) = 0, and since λ − μ is not 0, <span class="vec">x</span> · <span class="vec">y</span> = 0. Without symmetry the step fails: the two towns' <span class="vec">M</span> has the eigenvalues 1 and 0.7, and its eigenvectors lean at 71.57°.</p></details>
+</article>
+<article class="challenge" id="challenge-20-3" data-level="canopy" data-mode="number" data-answer="7.00" data-tolerance="0.01">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>The long way of the fifteen</h3></div>
+  <p class="needs">Needs: this lesson, lesson 19 (eigenvalues from the trace and the determinant), lesson 18 (an eigenvector from a row of <span class="vec">A</span> − λ<span class="vec">I</span>), and <a href="../../statistics/covariance-matrix/">Statistics lesson 12, the covariance matrix</a>.</p>
+  <p>In hours and marks, the fifteen students' covariance matrix is <span class="vec">C</span> = <span class="mat"><span>9</span><span>36</span><span>36</span><span>256</span></span>. It is symmetric, so its eigenvectors are perpendicular, and the one with the larger eigenvalue points the way the cloud spreads most. How many marks per hour does that direction rise? Give two decimal places.</p>
+  <form class="commit"><label><span>Marks per hour</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The trace is 265 and the determinant is 9 × 256 − 36² = 1,008.</p></details><details class="hint"><summary>Hint 2</summary><p>λ² − 265λ + 1,008 = 0 gives λ ≈ 261.14 and 3.86.</p></details><details class="hint"><summary>Hint 3</summary><p>The first row of <span class="vec">C</span> − λ<span class="vec">I</span> says that (36, λ − 9) is an eigenvector. Its slope is (λ − 9) ÷ 36.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>(261.14 − 9) ÷ 36 ≈ <strong>7.00</strong> marks per hour: the direction (0.141, 0.990), about 81.9° from the hours' axis, with a spread of 261.14. The other axis, (−0.990, 0.141), is perpendicular to it, with a spread of 3.86. The two spreads add up to the trace, 265, as along and across did in Statistics lesson 12.</p><p>The long way of the cloud rises 7.00 marks per hour, much more steeply than the regression line's 4 (Statistics lesson 8). The regression line makes the vertical gaps smallest; the long axis makes the perpendicular gaps smallest, and those depend on the units. In standard units the same cloud's long axis is the diagonal, as Statistics lesson 12 found. The PCA fruit, still to be written, reads the fifteen along these axes.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 21, the singular value decomposition</b></p>
+  <p>This lesson read a symmetric machine as a stretch along perpendicular axes, the axes of the ellipse it makes from the dial. Every machine makes an ellipse from the dial, <span class="vec">H</span> too, but for <span class="vec">H</span> its axes are not eigenvectors. Lesson 21, the singular value decomposition, finds those axes for every machine, with the help of the symmetric <span class="vec">A</span><sup>T</sup><span class="vec">A</span> of Layer 3. The PCA fruit, which hangs from lessons 20 and 21, reads a cloud of data along the axes of its covariance matrix.</p>
+  <p class="exit">What does symmetry buy you that a general matrix does not give?</p>
+  <p class="small">Lesson 21 and the PCA fruit are still to be written.</p>
+  <p>Go back to <a href="../diagonalisation/">lesson 19, diagonalisation</a>, to <a href="../../statistics/covariance-matrix/">Statistics lesson 12, the covariance matrix</a>, or to <a href="../">the Linear algebra leaf</a>, where every lesson is listed.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page answers the question lesson 19 left open: the eigen-grid of <span class="vec">S</span> was perpendicular and <span class="vec">S</span> equals its transpose; is that luck? It joins lesson 17 (an orthonormal basis is undone by its transpose) to lesson 19 (<span class="vec">A</span> = <span class="vec">P</span><span class="vec">D</span><span class="vec">P</span>⁻¹) and gives the symmetric case its own picture: the dial, linked to Modular arithmetic lesson 1, which first drew it, becomes an ellipse whose axes are the eigenvectors. It lies on the Shape of data route, after lesson 17 and Statistics lessons 5, 9 and 12, and before lesson 21 and the PCA fruit; its warm-up asks the exit questions of lessons 19 and 17, the lessons it stands on.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 20.1 runs <span class="vec">S</span> on the dial and lets the learner drag <span class="vec">u</span> before any term is named. <span class="vec">H</span> opens only after the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks whether the ellipse of <span class="vec">H</span> is longest or shortest along its eigenvector (neither). Layer 1 asks how far <span class="vec">S</span> sends (0.8, 0.6) (about 2.97, between 1 and 3) and how many eigen-directions are left at <span class="m">c</span> = −1 in Plate 20.2 (one); Layer 2 asks where <span class="vec">Q</span><sup>T</sup> sends (1, 1) ((√2, 0)); Layer 3 asks for <span class="vec">A</span><sup>T</sup><span class="vec">A</span> of <span class="vec">v</span> and <span class="vec">w</span> (<span class="mat"><span>25</span><span>1</span><span>1</span><span>2</span></span>); Layer 4 asks for the second eigenvector of <span class="mat"><span>6</span><span>2</span><span>2</span><span>3</span></span> ((1, −2)); Layer 5 asks what λ<sub>1</sub> = 1, λ<sub>2</sub> = 0 builds (a projection).</li>
+      <li><strong>Misconception first.</strong> "Eigenvectors are always perpendicular" is cleared in Layer 1 by a pair: a cloth pulled two ways, whose threads stay on their lines and cross at a right angle, against the two towns' <span class="vec">M</span>, whose two eigenvectors meet at 71.57°. The pair breaks because the cloth's directions are chosen by the hands, while a machine's come from its four numbers. Check 1 tests it again with lesson 19's <span class="vec">L</span>.</li>
+      <li><strong>Principle.</strong> With perpendicular unit eigenvectors, |<span class="vec">S</span><span class="vec">u</span>|² = 9<span class="m">c</span><sub>1</sub>² + <span class="m">c</span><sub>2</sub>², so the axes of the ellipse are the eigenvectors and their lengths the eigenvalues. Plate 20.2 fixes the diagonal at 3 and 1 and moves the two numbers off it: the eigen-directions meet at 90° exactly when they are equal, lean otherwise, merge into one at <span class="m">b</span><span class="m">c</span> = −1 and vanish below it.</li>
+      <li><strong>Statement.</strong> Symmetric, <span class="vec">A</span> = <span class="vec">A</span><sup>T</sup>; the spectral theorem (real eigenvalues, perpendicular eigenvectors, an orthonormal basis of them, <span class="vec">A</span> = <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>), read right to left; the converse, from the entries of <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>. The alternative name orthogonal diagonalisation is given once. sam.js gains <code>isSymmetric</code> and <code>spectral</code>; <code>spectral</code> is lesson 19's <code>diagonalise</code>, because for a symmetric matrix the unit eigenvectors it returns are already perpendicular.</li>
+      <li><strong>Application.</strong> Three sources of symmetric matrices: two-way roads (Graphs lesson 4's house, and lesson 7's <span class="vec">F</span>, whose eigenvectors from lesson 19's Canopy have dot product 1 − φ × (1 ÷ φ) = 0); <span class="vec">A</span><sup>T</sup><span class="vec">A</span> (lesson 16's normal equations, and <span class="mat"><span>25</span><span>1</span><span>1</span><span>2</span></span> for <span class="vec">v</span> and <span class="vec">w</span>); the covariance matrix of Statistics lesson 12, whose eigenvectors the Canopy finds.</li>
+      <li><strong>Specifics.</strong> <span class="mat"><span>6</span><span>2</span><span>2</span><span>3</span></span> by hand: eigenvalues 7 and 2, eigenvectors (2, 1) and (1, −2), <span class="vec">A</span> = 7<span class="vec">q</span><sub>1</sub><span class="vec">q</span><sub>1</sub><sup>T</sup> + 2<span class="vec">q</span><sub>2</sub><span class="vec">q</span><sub>2</sub><sup>T</sup>, lesson 15's projection matrices. For every 2 × 2 symmetric matrix the number under the square root is (<span class="m">a</span> − <span class="m">d</span>)² + 4<span class="m">b</span>², and the dot product of the eigenvectors (<span class="m">b</span>, λ − <span class="m">a</span>) is 0 by lesson 19's sum and product of the eigenvalues.</li>
+      <li><strong>Exploration.</strong> Plate 20.3 builds <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup> from an axis direction and two stretches: projections (1 and 0), mirrors (1 and −1), and <span class="vec">u</span><sup>T</sup><span class="vec">A</span><span class="vec">u</span> between the eigenvalues on the dial, Statistics lesson 12's spread.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: eigenvectors are always perpendicular. Q2: the ellipse reaches furthest along a column, or as far as the largest entry. Q3: positive entries, or different eigenvalues, make eigenvectors perpendicular. Q4: a negative stretch breaks symmetry. Q5: a product of symmetric matrices, or any adjacency matrix, is symmetric. Q6: negative numbers off the diagonal make the eigenvalues complex, or the diagonal holds the eigenvalues.</li>
+      <li><strong>Challenges.</strong> Seed 20.1 is hard because the page never asks when the ellipse is a circle: it needs equal sizes of eigenvalues, read through lesson 19's trace and determinant (<span class="m">b</span> = 4, the 3-4-5 triangle as 5 times a mirror). Branch 20.2 is hard because it needs a reframe the page does not state: symmetry gives the second eigenvector's direction for free, and lesson 17's dot products rebuild the machine ((0.8, 2.4)); its solution carries the planned proof, by the dot product, that eigenvectors of a symmetric matrix with different eigenvalues are perpendicular, for any size. Canopy 20.3 crosses into Statistics: the covariance matrix's eigenvector with the larger eigenvalue, in hours and marks, rises 7.00 marks per hour (direction about (0.141, 0.990)), against the regression line's 4; Statistics lesson 12 gave only the standard-unit diagonals.</li>
+      <li><strong>Plate purposes.</strong> Plate 20.1: the dial becoming an ellipse under <span class="vec">S</span>, whose axes are its eigenvectors, and under <span class="vec">H</span>, whose one eigenvector is not an axis; the axes of the ellipse of <span class="vec">H</span> are left undrawn for lesson 21. Plate 20.2: the angle between the eigen-directions as the two numbers off the diagonal move, 90° exactly when they are equal. Plate 20.3: any stretch along perpendicular axes, built as <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>, always symmetric. Its stretches run from −2 to 3 and its angle in steps of 15°, so it cannot build the Seed's or the Branch's matrix.</li>
+      <li><strong>Choices recorded.</strong> The given arrow <span class="vec">u</span> is crimson, images and the ellipse grey-blue, the eigen-directions green, as special directions. The H1 is the house title, which is the standard term. The plates keep the house word dial beside the unit circle.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 20.1 to 20.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, add, scale, len, dot, angle, matrix, apply, column,
+   transpose, compose, det, eigen, isSymmetric); drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, clamp = P.clamp;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-9, NB = '\u00a0';
+function pair(x, y, d){ return P.pair(x, y, d).replace(', ', ',' + NB); }
+function pv(q, d){ return pair(q[0], q[1], d); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+function setMat(id, A, d){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k], d === undefined ? 2 : d); }); }
+/* the dial: the circle of radius 1, dashed */
+function dial(p, alpha){
+  var c = p.ctx, r = p.unit(); c.save(); c.strokeStyle = C.muted; c.globalAlpha = alpha; c.lineWidth = 1.5; c.setLineDash([4, 4]);
+  c.beginPath(); c.arc(p.X(0), p.Y(0), r, 0, Math.PI * 2); c.stroke(); c.restore();
+}
+/* the image of the dial under A, filled and outlined */
+function ellipse(p, A, col){
+  var c = p.ctx, n = 144; c.save(); c.beginPath();
+  for (var k = 0; k <= n; k++){
+    var t = 2 * Math.PI * k / n, q = apply(A, vec(Math.cos(t), Math.sin(t)));
+    if (k) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1]));
+  }
+  c.closePath(); c.fillStyle = col; c.globalAlpha = 0.14; c.fill(); c.globalAlpha = 1;
+  c.strokeStyle = col; c.lineWidth = 2.25; c.stroke(); c.restore();
+}
+/* a small right-angle mark at the origin between the unit directions a and b */
+function corner(p, a, b, col){
+  var s = 0.3, A = scale(s, a), B = add(scale(s, a), scale(s, b)), D = scale(s, b);
+  p.line(A[0], A[1], B[0], B[1], col, { w: 1.5 }); p.line(B[0], B[1], D[0], D[1], col, { w: 1.5 });
+}
+function unit(t){ return vec(Math.cos(t * Math.PI / 180), Math.sin(t * Math.PI / 180)); }
+/* the acute angle between two lines, in degrees */
+function lineAngle(a, b){ var g = angle(a, b); return Math.min(g, 180 - g); }
+
+/* ========== Plate 20.1: dial to ellipse ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -2.8, x1: 2.8, y0: -2.8, y1: 2.8 });
+  var MACH = { S: matrix(vec(2, 1), vec(1, 2)), H: matrix(vec(1, 0), vec(1, 1)) };
+  var EIG = { S: [vec(1, 1), vec(1, -1)], H: [vec(1, 0)] };
+  var m = 'S', t = 0, th = 20, predicted = false, timer = null, st = $('heroStatus'), sl = $('heroT'), mb = all('#plate-20-1 [data-m]');
+  function cur(){ var A = MACH[m]; return [1 + t * (A[0] - 1), t * A[1], t * A[2], 1 + t * (A[3] - 1)]; }
+  function draw(){
+    var A = cur(), u = unit(th), Au = apply(A, u);
+    p.fit(); p.grid({ every: 1 });
+    EIG[m].forEach(function(e){ p.fullLine(e[0], e[1], C.eig, { w: 1.75, dash: [7, 5], alpha: 0.85 }); });
+    dial(p, 0.7);
+    ellipse(p, A, C.av);
+    if (m === 'S'){
+      var q1 = scale(1 / Math.SQRT2, vec(1, 1)), q2 = scale(1 / Math.SQRT2, vec(1, -1)), r1 = 1 + 2 * t;
+      [1, -1].forEach(function(s){ p.dot(s * r1 * q1[0], s * r1 * q1[1], 4.5, C.eig); p.dot(s * q2[0], s * q2[1], 4.5, C.eig); });
+      label(p, fmt(r1, 2), scale(r1 + 0.32, q1), C.eig);
+      label(p, '1', scale(1.32, q2), C.eig, 6, 0);
+    }
+    p.arrow(0, 0, Au[0], Au[1], C.av, { w: 2.75 });
+    p.arrow(0, 0, u[0], u[1], C.v, { w: 3 });
+    p.dot(u[0], u[1], 6, C.v, { ring: true });
+    label(p, 'u', scale(1.3, u), C.v);
+    if (len(Au) > 1.3){ var at = add(Au, scale(0.3 / len(Au), Au)); label(p, m + 'u', vec(clamp(at[0], -2.45, 2.45), clamp(at[1], -2.55, 2.55)), C.av, 0, -12); }
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    var A = cur(), u = unit(th), Au = apply(A, u), g = angle(u, Au);
+    draw();
+    sl.value = Math.round(t * 100); $('heroTOut').textContent = Math.round(t * 100) + '%';
+    press(mb, 'data-m', m);
+    setMat('heroA', A);
+    $('heroU').textContent = pv(u, 2);
+    $('heroAu').textContent = pv(Au, 2);
+    $('heroLen').textContent = fmt(len(Au), 2);
+    $('heroAng').textContent = fmt(g, 1) + '\u00b0';
+    st.className = 'status';
+    if (t < 0.999){ st.textContent = 'Press Play, or move the slider to the end, to run the whole machine.'; return; }
+    if (m === 'S'){
+      if (g < 0.5 || g > 179.5){ st.className = 'status on'; st.textContent = 'u lies on a green line: S only stretches it, by ' + fmt(dot(Au, u), 0) + '. That end of the ellipse is ' + fmt(len(Au), 0) + ' from the centre.'; }
+      else st.textContent = 'S turns u by ' + fmt(g, 1) + '\u00b0. Only the green lines are stretched without turning, and they are the axes of the ellipse.';
+    } else {
+      if (g < 0.5 || g > 179.5){ st.className = 'status off'; st.textContent = 'u lies on the green line, H\u2019s one eigenvector, and stays 1 from the centre: neither the furthest point of the ellipse nor the nearest.'; }
+      else st.textContent = 'H turns u by ' + fmt(g, 1) + '\u00b0 and sends it ' + fmt(len(Au), 2) + ' from the centre. Some points go further out than 1 and some come closer in.';
+    }
+  }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+  function play(){
+    stop(); if (t >= 0.999) t = 0;
+    if (P.reduceMotion){ t = 1; update(); return; }
+    timer = setInterval(function(){ t = Math.min(1, t + 0.025); update(); if (t >= 1) stop(); }, 40);
+  }
+  $('heroPlay').addEventListener('click', play);
+  sl.addEventListener('input', function(){ stop(); t = +sl.value / 100; update(); });
+  mb.forEach(function(b){ b.addEventListener('click', function(){ if (b.disabled) return; m = b.getAttribute('data-m'); t = 0; update(); play(); }); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){
+    predicted = true; mb.forEach(function(b){ b.disabled = false; });
+  }); });
+  P.draggable(p, function(){ var u = unit(th); return [{ id: 0, x: u[0], y: u[1] }]; }, function(id, a, b){
+    if (Math.hypot(a, b) < 0.15) return;
+    th = ((Math.round(Math.atan2(b, a) * 180 / Math.PI / 5) * 5) % 360 + 360) % 360; update();
+  });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: 5, ArrowUp: 5, ArrowRight: -5, ArrowDown: -5 }[e.key];
+    if (d === undefined) return; e.preventDefault(); th = ((th + d) % 360 + 360) % 360; update();
+  });
+  P.watch(cv, draw); update();
+  if (P.reduceMotion){ t = 1; update(); } else play();
+})();
+
+/* ========== Plate 20.2: make it symmetric ========== */
+(function(){
+  var cv = $('symCv'), p = new P.Plane(cv, { x0: -4.2, x1: 4.2, y0: -4.2, y1: 4.2 });
+  var b = 1, c = 0, st = $('symStatus'), sb = $('symB'), sc = $('symC');
+  function A(){ return [3, b, c, 1]; }
+  function draw(){
+    var M = A(), e = eigen(M);
+    p.fit(); p.grid({ every: 2 });
+    if (e.kind === 'two') e.pairs.forEach(function(q){ p.fullLine(q.v[0], q.v[1], C.eig, { w: 2, dash: [7, 5] }); });
+    if (e.kind === 'one') p.fullLine(e.pairs[0].v[0], e.pairs[0].v[1], C.eig, { w: 2, dash: [7, 5] });
+    if (e.kind === 'two' && isSymmetric(M)) corner(p, e.pairs[0].v, e.pairs[1].v, C.eig);
+    dial(p, 0.7);
+    ellipse(p, M, C.av);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    var M = A(), e = eigen(M), sym = isSymmetric(M);
+    draw();
+    $('symBOut').textContent = fmt(b, 1); $('symCOut').textContent = fmt(c, 1);
+    setMat('symA', M);
+    $('symT').textContent = sym ? 'yes' : 'no';
+    st.className = 'status';
+    if (e.kind === 'complex'){
+      $('symL').textContent = 'none real'; $('symAng').textContent = 'no green line';
+      st.className = 'status off'; st.textContent = 'No direction is only stretched: the machine turns every arrow.';
+    } else if (e.kind === 'one'){
+      $('symL').textContent = fmt(e.pairs[0].l, 2) + ', twice'; $('symAng').textContent = 'one green line';
+      st.className = 'status off'; st.textContent = 'One eigen-direction only, as for the shear H.';
+    } else {
+      var g = lineAngle(e.pairs[0].v, e.pairs[1].v);
+      $('symL').textContent = fmt(e.pairs[0].l, 2) + ' and ' + fmt(e.pairs[1].l, 2);
+      $('symAng').textContent = fmt(g, 2) + '\u00b0';
+      if (sym){ st.className = 'status on'; st.textContent = 'b = c: the matrix equals its transpose. Its eigen-directions meet at 90\u00b0, along the axes of the ellipse.'; }
+      else st.textContent = 'b and c differ: the eigen-directions lean, ' + fmt(g, 2) + '\u00b0 apart.';
+    }
+  }
+  sb.addEventListener('input', function(){ b = +sb.value; update(); });
+  sc.addEventListener('input', function(){ c = +sc.value; update(); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowUp: 0.5, ArrowRight: 0.5, ArrowDown: -0.5, ArrowLeft: -0.5 }[e.key];
+    if (d === undefined) return; e.preventDefault(); c = clamp(c + d, -2, 2); sc.value = c; update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 20.3: build from axes ========== */
+(function(){
+  var cv = $('buildCv'), p = new P.Plane(cv, { x0: -3.6, x1: 3.6, y0: -3.6, y1: 3.6 });
+  var F = [[0, 0], [0.8, 0], [0.8, 2.2], [2.4, 2.2], [2.4, 3], [0.8, 3], [0.8, 4.2], [3, 4.2], [3, 5], [0, 5]].map(function(q){ return scale(0.25, q); });
+  var th = 30, l1 = 2, l2 = 0.5, st = $('bStatus'), sT = $('bT'), s1 = $('bL1'), s2 = $('bL2');
+  function build(){
+    var q1 = unit(th), q2 = vec(-q1[1], q1[0]), Q = matrix(q1, q2);
+    return { q1: q1, q2: q2, A: compose(Q, compose([l1, 0, 0, l2], transpose(Q))).map(function(x){ return Math.abs(x) < 1e-12 ? 0 : x; }) };
+  }
+  function shape(pts, fill, stroke, alpha){
+    var c = p.ctx; c.save(); c.beginPath();
+    pts.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+    c.closePath(); c.fillStyle = fill; c.globalAlpha = alpha; c.fill(); c.globalAlpha = 1;
+    c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); c.restore();
+  }
+  function draw(){
+    var g = build();
+    p.fit(); p.grid({ every: 1 });
+    p.fullLine(g.q1[0], g.q1[1], C.eig, { w: 1.5, dash: [7, 5], alpha: 0.8 });
+    p.fullLine(g.q2[0], g.q2[1], C.eig, { w: 1.5, dash: [7, 5], alpha: 0.8 });
+    corner(p, g.q1, g.q2, C.eig);
+    dial(p, 0.7);
+    shape(F, C.rule, C.muted, 0.45);
+    ellipse(p, g.A, C.av);
+    shape(F.map(function(q){ return apply(g.A, q); }), C.av, C.av, 0.35);
+    if (Math.abs(l1) > EPS) p.arrow(0, 0, l1 * g.q1[0], l1 * g.q1[1], C.eig, { w: 3 });
+    if (Math.abs(l2) > EPS) p.arrow(0, 0, l2 * g.q2[0], l2 * g.q2[1], C.eig, { w: 3 });
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    var g = build(), d = det(g.A);
+    draw();
+    sT.value = th; s1.value = l1; s2.value = l2;
+    $('bTOut').textContent = th + '\u00b0'; $('bL1Out').textContent = fmt(l1, 1); $('bL2Out').textContent = fmt(l2, 1);
+    setMat('bA', g.A); setMat('bAT', transpose(g.A));
+    $('bDet').textContent = fmt(d, 2);
+    st.className = 'status on';
+    if (Math.abs(l1 - l2) < EPS) st.textContent = 'Equal stretches: every direction is stretched alike, and the matrix is ' + fmt(l1, 1) + ' times I.';
+    else if (Math.abs(l1) < EPS || Math.abs(l2) < EPS){
+      var other = Math.abs(l1) < EPS ? l2 : l1;
+      st.textContent = Math.abs(other - 1) < EPS ? 'One stretch is 1 and the other 0: a projection onto an axis.' : 'One stretch is 0: the dial is crushed onto a segment of one axis.';
+    }
+    else if (Math.abs(l1 + l2) < EPS) st.textContent = 'Equal sizes, opposite signs: the dial lands on a circle, flipped across an axis.';
+    else if (l1 < 0 || l2 < 0) st.textContent = 'A negative stretch flips that axis, as the F shows. The matrix is still symmetric.';
+    else st.textContent = 'A stretch along perpendicular axes: the matrix equals its transpose.';
+  }
+  sT.addEventListener('input', function(){ th = +sT.value; update(); });
+  s1.addEventListener('input', function(){ l1 = +s1.value; update(); });
+  s2.addEventListener('input', function(){ l2 = +s2.value; update(); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: 15, ArrowUp: 15, ArrowRight: -15, ArrowDown: -15 }[e.key];
+    if (d === undefined) return; e.preventDefault(); th = clamp(th + d, 0, 165); update();
+  });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

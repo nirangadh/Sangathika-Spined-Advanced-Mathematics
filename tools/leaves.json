@@ -986,12 +986,20 @@
      "title": "Symmetric matrices",
      "standard_term": "symmetric matrices",
      "slug": "symmetric-matrices",
-     "status": "planned",
-     "brief": "A <b>symmetric</b> matrix stretches along perpendicular axes.",
+     "status": "built",
+     "brief": "A <b>symmetric matrix</b> equals its own transpose, and it stretches the plane along perpendicular axes.",
      "demos": [
       {
        "k": 1,
        "name": "Dial to ellipse"
+      },
+      {
+       "k": 2,
+       "name": "Make it symmetric"
+      },
+      {
+       "k": 3,
+       "name": "Build from axes"
       }
      ],
      "levels": [
@@ -999,7 +1007,22 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "perpendicular eigenvectors"
+     "forward": "a stretch along perpendicular axes, and the symmetric AᵀA, for the singular value decomposition",
+     "seo_title": "Symmetric matrices and the spectral theorem",
+     "description": "A symmetric matrix equals its own transpose, and it stretches the plane along perpendicular axes. Turn the dial into an ellipse and predict its axes.",
+     "idea": "A symmetric matrix equals its own transpose, and it stretches the plane along perpendicular axes.",
+     "prerequisites": [
+      8,
+      17,
+      18,
+      19
+     ],
+     "teaches": [
+      "symmetric",
+      "spectral theorem"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-26"
     },
     {
      "number": 21,
@@ -1579,7 +1602,12 @@
     {
      "term": "symmetric",
      "page": 20,
-     "def": "A matrix equal to its transpose; it stretches along perpendicular axes."
+     "def": "A square matrix equal to its transpose: the number in row i, column j equals the number in row j, column i. Its eigenvalues are real and its eigenvectors can be chosen perpendicular, so it stretches along perpendicular axes."
+    },
+    {
+     "term": "spectral theorem",
+     "page": 20,
+     "def": "Every symmetric matrix can be written A = QDQᵀ, with orthonormal eigenvectors as the columns of Q and its real eigenvalues on the diagonal of D: a stretch along perpendicular axes. Also called orthogonal diagonalisation."
     }
    ],
    "seo_name": "Linear algebra",

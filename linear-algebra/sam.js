@@ -344,6 +344,20 @@ function matrixPower(A, n){
   return out;
 }
 
+// page 20: isSymmetric. A matrix equals its transpose when the number in row 1, column 2 equals the number in
+// row 2, column 1: the entries are mirrored across the main diagonal. isSymmetric(matrix(vec(2, 1), vec(1, 2))) is true.
+function isSymmetric(A){ return Math.abs(A[1] - A[2]) < 1e-9; }
+
+// page 20: spectral. A symmetric matrix as a stretch along perpendicular axes: A = Q D Qᵀ, with orthonormal
+// eigenvectors as the columns of Q and the real eigenvalues, in the same order, on the main diagonal of D. It is
+// page 19's diagonalise: for a symmetric matrix the unit eigenvectors it returns are already perpendicular, so
+// the inverse of P is its transpose. Null when A is not symmetric. spectral(S).D is [3, 0, 0, 1].
+function spectral(A){
+  if (!isSymmetric(A)) return null;
+  var d = diagonalise(A);
+  return d ? { Q: d.P, D: d.D } : null;
+}
+
 // fruit, PageRank: googleMatrix. The Google matrix of a directed graph G with damping factor d, as an
 // array of rows in the order of G.vertices, column = from, so that each column adds up to 1. Column j:
 // with chance d the surfer follows one of vertex j's arrows, each as likely as the others, and with
