@@ -677,19 +677,45 @@
      "title": "Elimination",
      "standard_term": "Gaussian elimination",
      "slug": "gaussian-elimination",
-     "status": "planned",
-     "brief": "<b>Elimination</b> changes the equations without changing the answer.",
+     "status": "built",
+     "brief": "<b>Gaussian elimination</b> solves a system by row operations, which change the equations but never the answer.",
      "demos": [
       {
        "k": 1,
+       "name": "Turn a line, keep the crossing"
+      },
+      {
+       "k": 2,
        "name": "Step the rows"
+      },
+      {
+       "k": 3,
+       "name": "Round, then swap"
       }
      ],
      "levels": [
       "Seed",
       "Branch"
      ],
-     "forward": "pivots count what survives"
+     "forward": "pivots count what survives",
+     "seo_title": "Gaussian elimination: row operations, visually",
+     "description": "Gaussian elimination solves a system by row operations, which change the equations but never the answer. Turn a line and predict the crossing.",
+     "idea": "Gaussian elimination solves a system by row operations, which change the equations but never the answer.",
+     "prerequisites": [
+      8,
+      10,
+      11
+     ],
+     "teaches": [
+      "elimination",
+      "row operation",
+      "augmented matrix",
+      "pivot",
+      "row echelon form",
+      "back substitution"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-26"
     },
     {
      "number": 14,
@@ -1380,7 +1406,37 @@
     {
      "term": "elimination",
      "page": 13,
-     "def": "Row moves that change the equations without changing the answer."
+     "def": "Gaussian elimination: row operations that bring a system to a staircase of pivots, then back substitution from the bottom up. Each row operation changes the equations but never the answers."
+    },
+    {
+     "term": "row operation",
+     "page": 13,
+     "def": "One of three moves on the equations of a system: swap two equations, multiply one by a number that is not 0, or add a multiple of one to another. Each can be undone, so the answers never change."
+    },
+    {
+     "term": "augmented matrix",
+     "page": 13,
+     "def": "The matrix of a system with the right sides b written as an extra column, [A | b]: one row for each equation."
+    },
+    {
+     "term": "pivot",
+     "page": 13,
+     "def": "The first number that is not 0 in a row of the staircase that elimination leaves. The number of pivots is the rank."
+    },
+    {
+     "term": "row echelon form",
+     "page": 13,
+     "def": "The staircase that elimination leaves: each row starts further right than the row above, with 0s below every pivot."
+    },
+    {
+     "term": "back substitution",
+     "page": 13,
+     "def": "Reading the answers of a staircase from the bottom up: the last row gives the last unknown, then each row above gives one more."
+    },
+    {
+     "term": "partial pivoting",
+     "page": 13,
+     "def": "Moving the row with the largest number in the column into the pivot place before each step, so that rounding stays small."
     },
     {
      "term": "column space",

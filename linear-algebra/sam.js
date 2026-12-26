@@ -180,7 +180,8 @@ function hill(text, K){
 // page 13: eliminate. Solve n equations in n unknowns, A x = b, with A an array of rows: take a multiple of one
 // equation from the others until each unknown is left in one equation, then read the answers off. Before each
 // step the equation whose number in that column is largest is moved up, which keeps the rounding small. Null
-// when A crushes space (det 0), because then there is no single answer. Used early by the regression fruit.
+// when A crushes space (det 0), because then there is no single answer. It also clears the numbers above each
+// pivot, so no back substitution is left (Gauss-Jordan elimination); the regression fruit used it before page 13.
 // eliminate([[2, 1], [1, 2]], [4, 5]) is [1, 2], the answer page 11's solve gives for S and (4, 5).
 function eliminate(A, b){
   var n = b.length, M = A.map(function(r, i){ return r.slice().concat([b[i]]); }), i, j, k;
@@ -198,6 +199,38 @@ function eliminate(A, b){
     }
   }
   return M.map(function(r, i){ return r[n] / r[i] + 0; });
+}
+
+// page 13: echelon. Gaussian elimination as it is done by hand, step by step, on A x = b with A an array of rows.
+// Work down the columns. In each, the first row from here down whose number in that column is not 0 is swapped
+// up if it is not already in place, and becomes the pivot row; a multiple of it is taken from every row below, so
+// that the column holds 0 under the pivot. Each step keeps the answers, because it can be undone. Returns the
+// steps ({ swap: [i, j] } or { take: k, from: i, to: j }, rows counted from 0, with the rows after the step),
+// the staircase of rows at the end (row echelon form, b as the last number of each row), the pivots as
+// [row, column], the rank (how many pivots survive) and the count of answers: 1, 0 (a row reads 0 = c with c
+// not 0) or Infinity. echelon([[2, 1], [1, 2]], [4, 5]) takes 0.5 of row 1 from row 2, leaving 1.5 y = 3.
+function echelon(A, b){
+  var n = A.length, m = A[0].length, M = A.map(function(r, i){ return r.slice().concat([b[i]]); });
+  var steps = [], pivots = [], r = 0, big = 0, i, j, c;
+  for (i = 0; i < n; i++) for (j = 0; j < m; j++) big = Math.max(big, Math.abs(A[i][j]));
+  var eps = 1e-12 * (big || 1);
+  function copy(){ return M.map(function(q){ return q.map(function(x){ return Math.abs(x) <= eps ? 0 : x + 0; }); }); }
+  for (c = 0; c < m && r < n; c++){
+    var p = -1;
+    for (i = r; i < n; i++) if (Math.abs(M[i][c]) > eps){ p = i; break; }
+    if (p < 0) continue;
+    if (p !== r){ var t = M[r]; M[r] = M[p]; M[p] = t; steps.push({ swap: [r, p], rows: copy() }); }
+    for (i = r + 1; i < n; i++){
+      if (Math.abs(M[i][c]) <= eps) continue;
+      var k = M[i][c] / M[r][c];
+      for (j = c; j <= m; j++) M[i][j] -= k * M[r][j];
+      M[i][c] = 0;
+      steps.push({ take: k, from: r, to: i, rows: copy() });
+    }
+    pivots.push([r, c]); r++;
+  }
+  var rows = copy(), none = rows.some(function(q){ return q.slice(0, m).every(function(x){ return x === 0; }) && q[m] !== 0; });
+  return { steps: steps, rows: rows, pivots: pivots, rank: pivots.length, count: none ? 0 : (pivots.length === m ? 1 : Infinity) };
 }
 
 // page 14: rank. How many dimensions the machine reaches: the dimension of its column space, the span of

@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Gaussian elimination: row operations, visually | Sangathika</title>
+<meta name="description" content="Gaussian elimination solves a system by row operations, which change the equations but never the answer. Turn a line and predict the crossing.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/gaussian-elimination/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Gaussian elimination: row operations, visually">
+<meta property="og:description" content="Gaussian elimination solves a system by row operations, which change the equations but never the answer. Turn a line and predict the crossing.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/gaussian-elimination/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-gaussian-elimination.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Gaussian elimination lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Gaussian elimination","description":"Gaussian elimination solves a system by row operations, which change the equations but never the answer. Turn a line and predict the crossing.","url":"https://www.sangathika.com/linear-algebra/gaussian-elimination/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"elimination","url":"https://www.sangathika.com/linear-algebra/#term-elimination"},{"@type":"DefinedTerm","name":"row operation","url":"https://www.sangathika.com/linear-algebra/#term-row-operation"},{"@type":"DefinedTerm","name":"augmented matrix","url":"https://www.sangathika.com/linear-algebra/#term-augmented-matrix"},{"@type":"DefinedTerm","name":"pivot","url":"https://www.sangathika.com/linear-algebra/#term-pivot"},{"@type":"DefinedTerm","name":"row echelon form","url":"https://www.sangathika.com/linear-algebra/#term-row-echelon-form"},{"@type":"DefinedTerm","name":"back substitution","url":"https://www.sangathika.com/linear-algebra/#term-back-substitution"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":13,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://www.sangathika.com/assets/cards/linear-algebra-gaussian-elimination.png","competencyRequired":[{"@type":"DefinedTerm","name":"matrix-vector multiplication"},{"@type":"DefinedTerm","name":"determinant"},{"@type":"DefinedTerm","name":"systems of linear equations"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Gaussian elimination","item":"https://www.sangathika.com/linear-algebra/gaussian-elimination/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plate 13.2: the augmented matrix, one row per equation, with a bar before the right sides */
+.lesson table.aug{width:auto;min-width:15rem;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.lesson table.aug th,.lesson table.aug td{text-align:right;padding:.4rem .7rem;white-space:nowrap}
+.lesson table.aug th{text-align:right;text-transform:none;letter-spacing:0}
+.lesson table.aug .bar{border-left:2px solid var(--muted)}
+.lesson table.aug tr.chg td{background:var(--fill)}
+.lesson table.aug td.pv{background:var(--eig-soft);font-weight:600}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 13</p>
+    <h1>Gaussian elimination</h1>
+    <p class="idea"><strong>Gaussian elimination</strong> solves a system by row operations, which change the equations but never the answer.</p>
+    <p class="lede">How do you solve two equations, or a hundred, without guessing? In the plate, the green line and the grey-blue line are the two equations of a system, and they cross at its answer. Move the slider to take some copies of the first equation away from the second, and watch the grey-blue line. It turns, and the crossing does not move.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The slider keeps the crossing at (1, 2). Two other changes wait in the plate until you answer. <b>B</b>: double the number in front of <span class="m">x</span> in both equations. <b>C</b>: take 2 copies of the left side of equation 1 from the left side of equation 2, and leave the right side of equation 2 as it was. Which of them keeps the answer (1, 2)?</p><div class="opts"><button class="opt" type="button">B only: it does the same thing to both equations</button><button class="opt" type="button">C only: it is the slider's move at 2</button><button class="opt" type="button">Both</button><button class="opt" type="button" data-correct>Neither</button></div><p class="fb" hidden aria-live="polite">Neither. B gives 4<span class="m">x</span> + <span class="m">y</span> = 4 and 2<span class="m">x</span> + 2<span class="m">y</span> = 5, which cross at (0.5, 2): doubling every <span class="m">x</span> changes what <span class="m">x</span> stands for, not the equations. C turns equation 2 into −3<span class="m">x</span> = 5, but (1, 2) gives −3 on the left. The slider's move at 2 also takes 2 × 4 = 8 from the right side, which leaves −3<span class="m">x</span> = −3. Try B and C in the plate.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../matrix-vector-multiplication/">lesson 8, matrix times vector</a>: each equation of <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> is one row dotted with the input; <a href="../systems-of-linear-equations/">lesson 11, systems Ax = b</a>: one answer, none, or endlessly many, and the row picture of crossing lines; <a href="../determinant/">lesson 10, the determinant</a>, for Layer 4.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses one house word. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every vector.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-13-1">
+    <p class="plate-title"><b>Plate 13.1</b> · Turn a line, keep the crossing</p>
+    <canvas id="heroCv" class="plane" tabindex="0" aria-label="A square grid of inputs. A green line holds the inputs that satisfy equation 1 and a grey-blue line those that satisfy equation 2. A crimson ring marks where they cross. As copies of equation 1 are taken from equation 2, the grey-blue line turns about the ring, and the old line stays as a faint dashed line."></canvas>
+    <div class="ctl">
+      <label for="heroK">Copies of equation 1 taken from equation 2: <output id="heroKOut">0</output></label>
+      <input type="range" id="heroK" min="-1" max="3" step="0.25" value="0">
+    </div>
+    <div class="row" role="group" aria-label="Choose a change">
+      <button class="tog" type="button" data-mode="row" aria-pressed="true">The slider's move</button>
+      <button class="tog" type="button" data-mode="B" aria-pressed="false" disabled>B: double every <span class="m">x</span></button>
+      <button class="tog" type="button" data-mode="C" aria-pressed="false" disabled>C: leave the right side</button>
+    </div>
+    <dl class="ro">
+      <dt>Equation 1</dt><dd id="heroE1"></dd>
+      <dt>Equation 2</dt><dd id="heroE2"></dd>
+      <dt>Crossing</dt><dd id="heroX"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 13.1: move the slider, or press the arrow keys on the plate. B and C open once you have answered the prediction. The faint dashed line is equation 2 before the change.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</a></li><li class="built"><a href="../systems-of-linear-equations/" title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</a></li><li class="built"><a href="../inverse-matrix/" title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</a></li><li class="built current"><a href="../gaussian-elimination/" title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination" aria-current="page">13</a></li><li class="built"><a href="../column-space-and-null-space/" title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</a></li><li class="built"><a href="../projection/" title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</a></li><li class="built"><a href="../least-squares/" title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</a></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li class="built"><a href="../diagonalisation/" title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</a></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 11 and 12</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Lesson 11 asked: in the column picture, what does "no solution" look like?</p><div class="opts"><button class="opt" type="button">The two columns are perpendicular</button><button class="opt" type="button" data-correct><span class="vec">b</span> lies off the line or point that the columns reach</button><button class="opt" type="button">The recipe needs a negative amount</button></div><p class="fb" hidden aria-live="polite">A recipe of the columns can land only on what the columns reach. When det <span class="vec">A</span> = 0 that is a line, or only the origin, and a <span class="vec">b</span> off it has no recipe, as in <a href="../systems-of-linear-equations/#l1">Layer 1 of lesson 11, systems Ax = b</a>. Negative amounts are allowed, and perpendicular columns reach the whole plane.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Lesson 12 found <span class="vec">S</span>⁻¹ = ⅓<span class="mat"><span>2</span><span>−1</span><span>−1</span><span>2</span></span>. Which input does <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span> send to (4, 5)?</p><div class="opts"><button class="opt" type="button">(13, 14): run <span class="vec">S</span> on (4, 5)</button><button class="opt" type="button" data-correct>(1, 2)</button><button class="opt" type="button">(4, 5) ÷ 3</button></div><p class="fb" hidden aria-live="polite"><span class="vec">S</span>⁻¹(4, 5) = ⅓(8 − 5, −4 + 10) = (1, 2), and forwards <span class="vec">S</span>(1, 2) = (2 + 2, 1 + 4) = (4, 5), as in <a href="../inverse-matrix/#l2">Layer 2 of lesson 12, the inverse matrix</a>. The hook's two lines are this system, 2<span class="m">x</span> + <span class="m">y</span> = 4 and <span class="m">x</span> + 2<span class="m">y</span> = 5. This lesson finds (1, 2) without an inverse.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Turn a line, keep the crossing</a></li>
+    <li><a href="#l2"><span>2</span>Row operations and pivots</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: the bakery's eggs</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: by hand, and the determinant</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: rounding and the swap</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Turn a line, keep the crossing: why a row operation keeps the answer</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 11 read a system by its rows: each equation is a line of inputs, and an answer lies on every line. For <span class="vec">S</span> and <span class="vec">b</span> = (4, 5) the lines are 2<span class="m">x</span> + <span class="m">y</span> = 4 and <span class="m">x</span> + 2<span class="m">y</span> = 5, and they cross at (1, 2). In the hook you took <span class="m">k</span> copies of equation 1 away from equation 2. That is a row operation. The second line turned, and it always passed through (1, 2).</p>
+    <p>Here is why. An input on both lines makes the left side of equation 1 equal to 4. Taking <span class="m">k</span> copies of equation 1 from equation 2 takes <span class="m">k</span> times that left side from the left of equation 2, and <span class="m">k</span> × 4 from its right. Equal amounts leave both sides, so the new equation 2 still holds. Every answer of the old system is an answer of the new one. The move can also be undone: add the <span class="m">k</span> copies back. So the new system has no answer that the old one lacked. The equations change; the answers do not.</p>
+    <p>The point of the move is the choice of <span class="m">k</span>. At <span class="m">k</span> = 0.5, equation 2 becomes 0<span class="m">x</span> + 1.5<span class="m">y</span> = 3. The <span class="m">x</span> has dropped out, the line is flat, and it says <span class="m">y</span> = 2 at once. Put <span class="m">y</span> = 2 into equation 1: 2<span class="m">x</span> + 2 = 4, so <span class="m">x</span> = 1. Making the unknowns drop out one at a time is called elimination. Its standard name is Gaussian elimination, and it is also called row reduction.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: which number of copies makes <span class="m">y</span> drop out of equation 2 instead?</summary>
+    <p>2 copies. Equation 2 becomes (1 − 4)<span class="m">x</span> + (2 − 2)<span class="m">y</span> = 5 − 8, which is −3<span class="m">x</span> = −3: an upright line, <span class="m">x</span> = 1. It passes through (1, 2) too. Set the slider to 2 and see.</p>
+  </details>
+  <div class="sub" style="padding-top:0">
+    <h3>Different directions, one place</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A tea shop</p>
+        <h3>Two ways to say where it is</h3>
+        <p>One friend says the tea shop is where the station road meets the market road. Another says it is where the river road meets the market road. Both are right, because the river road passes the shop too. If the river road runs straight north from where you stand, the second set of directions is the easier one to follow.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A system</p>
+        <h3>Two ways to write it</h3>
+        <p>Equation 2, <span class="m">x</span> + 2<span class="m">y</span> = 5, and the new equation 2, 1.5<span class="m">y</span> = 3, are two lines through (1, 2). Keep equation 1, swap the old line for the new one, and the crossing stays where it was. The new line is flat, so it is the easier one to read.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>It is tempting to treat elimination as bookkeeping, a list of moves with nothing to do with the picture. The tea shop shows what each move is: one road swapped for another road through the same place. The moves on the equations and the turning lines are one thing seen twice.</p>
+      <p>The comparison breaks in one place. A real junction has only the roads that were built. Through the answer of a system every line is on offer: each amount of equation 1 taken from equation 2 gives another line through the same point, and the flat line and the upright line are always among them.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>The system <span class="m">x</span> + <span class="m">y</span> = 3 and <span class="m">x</span> − <span class="m">y</span> = 1 has the answer (2, 1). Take equation 1 away from equation 2, which leaves −2<span class="m">y</span> = −2. What is the answer of the new system?</p><div class="opts"><button class="opt" type="button">(1, 1): the new equation gives <span class="m">y</span> = 1, and the old answer is gone</button><button class="opt" type="button" data-correct>(2, 1), the same answer</button><button class="opt" type="button">There is none: <span class="m">x</span> has dropped out</button></div><p class="fb" hidden aria-live="polite">The new system is <span class="m">x</span> + <span class="m">y</span> = 3 and −2<span class="m">y</span> = −2. The second gives <span class="m">y</span> = 1 and then the first gives <span class="m">x</span> = 2: (2, 1) again. A row operation never changes the answer. The <span class="m">x</span> dropping out of one equation is the point of the move, not a loss: equation 1 still holds it.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Which of these moves keeps the answers of every system?</p><div class="opts"><button class="opt" type="button">Multiply equation 2 by 0</button><button class="opt" type="button" data-correct>Multiply equation 2 by −3</button><button class="opt" type="button">Replace equation 2 by a copy of equation 1</button></div><p class="fb" hidden aria-live="polite">Multiplying by −3 can be undone by dividing by −3, so no answer is gained or lost. Multiplying by 0 turns equation 2 into 0 = 0, which every input satisfies, and nothing can bring the equation back. A copy of equation 1 leaves one equation twice: for the hook's system that gives endlessly many answers in place of one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Row operations, the staircase and the pivots</h2>
+  </div>
+  <div class="prose">
+    <p>Three moves change the equations of a system and never its answers, because each one can be undone. They are the <strong>row operations</strong>:</p>
+    <ul>
+      <li>swap two equations (undo: swap them back);</li>
+      <li>multiply an equation by a number that is not 0 (undo: divide by it);</li>
+      <li>add a multiple of one equation to another (undo: take it away again). Taking <span class="m">k</span> copies away is adding −<span class="m">k</span> copies.</li>
+    </ul>
+    <p>Gaussian elimination uses them in a fixed order. Write the system as its <strong>augmented matrix</strong> [<span class="vec">A</span> | <span class="vec">b</span>]: the matrix with <span class="vec">b</span> as an extra column, one row for each equation. Then work down the columns. In the first column, pick a row whose number there is not 0, and swap it to the top if it is not there already. That number is the first <strong>pivot</strong>. Take multiples of the pivot row from every row below it, until the column holds 0 under the pivot. Then do the same in the next column, using only the rows below, and so on.</p>
+    <p>The rows end as a staircase, called <strong>row echelon form</strong>: each row starts further right than the row above. Then <strong>back substitution</strong> reads the answer from the bottom up: the last row gives the last unknown, the row above it gives the next, and so on to the first.</p>
+    <p>The pivots count what survives. If a column gets no pivot, no row pins down its unknown. A row that gets no pivot has lost every number on its left and reads 0 = <span class="m">c</span>. So:</p>
+    <ul>
+      <li>as many pivots as unknowns: <strong>exactly one answer</strong>;</li>
+      <li>fewer pivots, and some row reads 0 = <span class="m">c</span> with <span class="m">c</span> not 0: <strong>no answer</strong>, because no input makes 0 equal to <span class="m">c</span>;</li>
+      <li>fewer pivots, and every such row reads 0 = 0: <strong>endlessly many answers</strong>, because that equation was a mix of the others and says nothing new.</li>
+    </ul>
+    <p>These are lesson 11's three outcomes, now for any number of equations. The number of pivots is the rank of <span class="vec">A</span>, the number of dimensions the machine reaches, from <a href="../column-space-and-null-space/">lesson 14, column space and null space</a>. For a 2 × 2 matrix it is 2 exactly when the determinant is not 0.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 13.2, pick Endlessly many and step to the end. How many pivots are left?</summary>
+    <p>2. The third equation, 3<span class="m">x</span> + 4<span class="m">y</span> + 2<span class="m">z</span> = 17, is the first plus the second, so elimination empties it: its row reads 0 = 0. Two pivots for three unknowns leave <span class="m">z</span> free, and the answers fill a line: (7 − 2<span class="m">z</span>, <span class="m">z</span> − 1, <span class="m">z</span>) for every <span class="m">z</span>, such as (1, 2, 3) and (7, −1, 0). With 18 on the right, Plate 13.2's No answer, the same row reads 0 = 1.</p>
+  </details>
+  <div class="plate" id="plate-13-2">
+    <p class="plate-title"><b>Plate 13.2</b> · Step the rows</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <div class="tbl-wrap"><table class="aug" id="augT" aria-label="The augmented matrix: three rows, one for each equation, with the numbers that multiply x, y and z, then a bar, then the right side.">
+          <thead><tr><th scope="col"><span class="m">x</span></th><th scope="col"><span class="m">y</span></th><th scope="col"><span class="m">z</span></th><th scope="col" class="bar">right side</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td class="bar"></td></tr>
+            <tr><td></td><td></td><td></td><td class="bar"></td></tr>
+            <tr><td></td><td></td><td></td><td class="bar"></td></tr>
+          </tbody>
+        </table></div>
+        <p class="small" style="margin:.6rem 0 0">A shaded row has just changed. At the end, the pivots are shaded green.</p>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Pick a system of three equations in <span class="m">x</span>, <span class="m">y</span> and <span class="m">z</span>, then step through elimination one row operation at a time.</p>
+        <div class="row" role="group" aria-label="Choose a system">
+          <button class="tog" type="button" data-p="one" aria-pressed="true">One answer</button>
+          <button class="tog" type="button" data-p="swap" aria-pressed="false">A swap first</button>
+          <button class="tog" type="button" data-p="none" aria-pressed="false">No answer</button>
+          <button class="tog" type="button" data-p="many" aria-pressed="false">Endlessly many</button>
+        </div>
+        <div class="row">
+          <button class="btn primary" type="button" id="augNext">Next step</button>
+          <button class="btn" type="button" id="augReset">Start again</button>
+        </div>
+        <dl class="ro">
+          <dt>Step</dt><dd id="augStep"></dd>
+          <dt>Pivots</dt><dd id="augPiv"></dd>
+          <dt>Answers</dt><dd id="augAns"></dd>
+        </dl>
+        <p class="status" id="augStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>echelon</code>, which does elimination as it is done by hand and returns every step, the staircase, the pivots and the count of answers. It already held <code>eliminate</code>, which the linear regression fruit used before this lesson was written. That one also clears the numbers above each pivot, so that no back substitution is left: this way is called Gauss–Jordan elimination.</p>
+<pre><code>var A = [[1, 1, 1], [2, 3, 1], [1, 2, 3]], b = [6, 11, 14];
+echelon(A, b).rows    // [[1, 1, 1, 6], [0, 1, -1, -1], [0, 0, 3, 9]]: a staircase
+echelon(A, b).rank    // 3 pivots for 3 unknowns, so echelon(A, b).count is 1
+eliminate(A, b)       // [1, 2, 3]: x = 1, y = 2, z = 3
+echelon([[2, 1], [1, 2]], [4, 5]).rows   // [[2, 1, 4], [0, 1.5, 3]]: the hook's flat line</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Elimination on three equations in <span class="m">x</span>, <span class="m">y</span> and <span class="m">z</span> ends with the rows (2, 1, −1 | 3), (0, 3, 2 | 1) and (0, 0, 0 | 4). How many answers does the system have?</p><div class="opts"><button class="opt" type="button">Exactly one: there are three rows</button><button class="opt" type="button">Endlessly many: a row has run out of numbers</button><button class="opt" type="button" data-correct>None</button></div><p class="fb" hidden aria-live="polite">The last row says 0<span class="m">x</span> + 0<span class="m">y</span> + 0<span class="m">z</span> = 4, and no input makes 0 equal to 4. Only two pivots survived, and the empty row has 4 on its right, not 0. With 0 on its right the system would have endlessly many answers; three rows alone never decide it.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A system has reached the staircase 2<span class="m">x</span> + <span class="m">y</span> − <span class="m">z</span> = 3, 3<span class="m">y</span> + 2<span class="m">z</span> = 1 and 4<span class="m">z</span> = 8. Which unknown does back substitution find first, and what is it?</p><div class="opts"><button class="opt" type="button"><span class="m">x</span> = 1.5, from the first row</button><button class="opt" type="button"><span class="m">y</span> = ⅓, from the middle row</button><button class="opt" type="button" data-correct><span class="m">z</span> = 2, from the last row</button></div><p class="fb" hidden aria-live="polite">Only the last row has one unknown left: 4<span class="m">z</span> = 8, so <span class="m">z</span> = 2. Then 3<span class="m">y</span> + 4 = 1 gives <span class="m">y</span> = −1, and 2<span class="m">x</span> − 1 − 2 = 3 gives <span class="m">x</span> = 3. Reading <span class="m">x</span> from the first row alone, or <span class="m">y</span> from the middle row alone, ignores the unknowns still in those rows.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: the bakery's three ingredients and why computers solve rather than invert, the bakery by hand and the determinant from the pivots, and how rounding can spoil elimination unless the largest number is moved up first. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Two challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Elimination at work: the bakery's eggs, and why computers do not invert</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A third ingredient tells the bakery's orders apart, and solving costs a third of inverting.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Three ingredients, three products.</strong> Lesson 8's bakery uses 3 kg of flour, 1 kg of sugar and 6 eggs for a tray of buns, and 2 kg of flour, 2 kg of sugar and 4 eggs for a tray of cake. Lesson 14 added bread: 5 kg of flour and 3 kg of sugar a tray, and it takes no eggs. In <a href="../column-space-and-null-space/#l3">Layer 3 of lesson 14</a> the flour and sugar alone could not tell orders apart: 4 trays of buns and 5 of cake need 22 kg and 14 kg, and so do 1 tray of cake and 4 of bread. Now count the eggs too. With <span class="m">a</span> trays of buns, <span class="m">c</span> of cake and <span class="m">d</span> of bread, a shopping list of 22 kg of flour, 14 kg of sugar and 44 eggs asks:</p>
+  </div>
+  <div class="eq" aria-label="3 a plus 2 c plus 5 d equals 22; a plus 2 c plus 3 d equals 14; 6 a plus 4 c equals 44.">
+    <span style="white-space:nowrap">3<span class="m">a</span> + 2<span class="m">c</span> + 5<span class="m">d</span> = 22,</span> &nbsp; <span style="white-space:nowrap"><span class="m">a</span> + 2<span class="m">c</span> + 3<span class="m">d</span> = 14,</span> &nbsp; <span style="white-space:nowrap">6<span class="m">a</span> + 4<span class="m">c</span> = 44</span>
+  </div>
+  <details class="predict">
+    <summary>Predict first: lesson 14 found five orders of whole trays that need 22 kg of flour and 14 kg of sugar. How many of them also need exactly 44 eggs?</summary>
+    <p>One. The five orders are (4, 5, 0), (3, 4, 1), (2, 3, 2), (1, 2, 3) and (0, 1, 4), and they need 44, 34, 24, 14 and 4 eggs. Elimination says so without the list: the system ends with three pivots, so it has exactly one answer, 4 trays of buns, 5 of cake and no bread. Layer 4 does it by hand.</p>
+  </details>
+  <div class="prose">
+    <p><strong>Solve, do not invert.</strong> Lesson 12's inverse also gives the answer, as <span class="vec">x</span> = <span class="vec">A</span>⁻¹<span class="vec">b</span>. For two equations either way is quick. For many it is not. To solve <span class="m">n</span> equations, elimination with back substitution needs about <span class="m">n</span>³ ÷ 3 multiplications and divisions. Finding <span class="vec">A</span>⁻¹ first needs about <span class="m">n</span>³, three times as many, before the product <span class="vec">A</span>⁻¹<span class="vec">b</span> adds <span class="m">n</span>² more. For 1,000 equations that is about 334 million against about a billion. So software solves a system by elimination, and finds an inverse only when the inverse itself is wanted.</p>
+    <p><strong>An old method.</strong> Elimination is set out in the Chinese book <i>The Nine Chapters on the Mathematical Art</i>, written about 2,000 years ago, where the numbers of each equation are laid out in a column of counting rods. It carries Gauss's name because he used it, around 1810, to solve the normal equations of least squares, <a href="../least-squares/">lesson 16's</a> equations, for the orbit of an asteroid.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A program must solve one system of 1,000 equations. Which way needs fewer multiplications?</p><div class="opts"><button class="opt" type="button">Find <span class="vec">A</span>⁻¹ first: after that the answer is one product</button><button class="opt" type="button">Neither: both need about the same</button><button class="opt" type="button" data-correct>Elimination: about a third as many</button></div><p class="fb" hidden aria-live="polite">Elimination needs about 1,000³ ÷ 3, roughly 334 million. Finding <span class="vec">A</span>⁻¹ needs about 1,000³, a billion, and the product <span class="vec">A</span>⁻¹<span class="vec">b</span> then adds a million more. The single product at the end is cheap; making <span class="vec">A</span>⁻¹ is not.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">By hand: the bakery's staircase, and the determinant from the pivots</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Four steps to the bakery's order, and the determinant as the product of the pivots.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>Swap.</strong> Put the sugar row first, so that the first pivot is 1 and no fraction appears: (1, 2, 3 | 14), (3, 2, 5 | 22), (6, 4, 0 | 44).</p>
+    </div></li>
+    <li><div>
+      <p><strong>Clear the first column.</strong> Take 3 copies of row 1 from row 2, and 6 copies from row 3: (0, −4, −4 | −20) and (0, −8, −18 | −40).</p>
+    </div></li>
+    <li><div>
+      <p><strong>Clear the second column.</strong> Take 2 copies of the new row 2 from row 3: (0, 0, −10 | 0). The staircase is done, with pivots 1, −4 and −10.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Back substitution.</strong> −10<span class="m">d</span> = 0, so <span class="m">d</span> = 0. Then −4<span class="m">c</span> − 0 = −20, so <span class="m">c</span> = 5. Then <span class="m">a</span> + 10 + 0 = 14, so <span class="m">a</span> = 4. Check: 12 + 10 = 22 kg of flour, 4 + 10 = 14 kg of sugar, 24 + 20 = 44 eggs.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: eliminate on <span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span>, as the hook did. What are the two pivots, and what is their product?</summary>
+    <p>2 and 1.5. Taking 0.5 of row 1 from row 2 leaves (0, 2 − 0.5) = (0, 1.5). Their product is 3, which is det <span class="vec">S</span>, lesson 10's area factor.</p>
+  </details>
+  <div class="prose">
+    <p>That is no accident. Taking a multiple of one row from another keeps the determinant: <a href="../determinant/#l2">lesson 10</a> found that sliding one column along the other keeps the area, and <span class="m">ad</span> − <span class="m">bc</span> reads rows just as it reads columns. A swap changes only the determinant's sign. And a staircase <span class="mat"><span>p</span><span>q</span><span>0</span><span>r</span></span> has determinant <span class="m">pr</span> − <span class="m">q</span> × 0 = <span class="m">pr</span>. So the determinant is the product of the pivots, with its sign changed once for each swap. A missing pivot makes it 0, which is lesson 10's crushed plane again. For larger matrices the same rule gives the factor by which the machine stretches volume, and it is how computers find determinants.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Elimination on a 2 × 2 matrix needs one swap and then ends with the pivots 2 and 3. What is the determinant of the matrix?</p><div class="opts"><button class="opt" type="button">6: the product of the pivots</button><button class="opt" type="button">5: the sum of the pivots</button><button class="opt" type="button" data-correct>−6</button></div><p class="fb" hidden aria-live="polite">The staircase has determinant 2 × 3 = 6, and the one swap changed the sign on the way, so the matrix itself has determinant −6. For example, <span class="mat"><span>0</span><span>3</span><span>2</span><span>1</span></span> needs a swap to put 2 in the pivot place, and its determinant is 0 × 1 − 3 × 2 = −6. The row additions changed nothing.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Rounding, and why the largest number moves up</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A tiny pivot can ruin a rounded answer, and one swap saves it.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A computer keeps a fixed number of digits, and elimination divides by each pivot. A tiny pivot makes a huge multiplier, which swamps the other numbers. Take 0.0001<span class="m">x</span> + <span class="m">y</span> = 1 and <span class="m">x</span> + <span class="m">y</span> = 2. Their lines cross at about (1.0001, 0.9999). Keep only 3 significant digits after every step.</p>
+    <p>With 0.0001 as the pivot, the multiplier is 10,000. Equation 2 becomes −9,999<span class="m">y</span> = −9,998, which rounds to −10,000<span class="m">y</span> = −10,000, so <span class="m">y</span> = 1. Equation 1 then says 0.0001<span class="m">x</span> = 1 − 1 = 0, so <span class="m">x</span> = 0. The answer is wrong by a whole unit, although every step rounded only in the fourth digit.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: swap the two equations before you start, so that the pivot is 1. With 3 digits, what does elimination give?</summary>
+    <p>(1, 1), right to 3 digits. The multiplier is now 0.0001. Equation 2 becomes 0.9999<span class="m">y</span> = 0.9998, which rounds to 1.00<span class="m">y</span> = 1.00, so <span class="m">y</span> = 1, and then <span class="m">x</span> = 2 − 1 = 1.</p>
+  </details>
+  <div class="plate" id="plate-13-3">
+    <p class="plate-title"><b>Plate 13.3</b> · Round, then swap</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="rndCv" class="plane" aria-label="A square grid with two lines: the nearly flat green line of equation 1 and the grey-blue line x plus y equals 2. A green dot marks where they truly cross; a crimson ring marks the answer that rounded elimination gives."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose the small number in equation 1, the digits kept, and whether to swap first. The green dot is the true crossing; the crimson ring is what rounded elimination finds.</p>
+        <div class="row" role="group" aria-label="The small number in equation 1">
+          <button class="tog" type="button" data-e="0.01" aria-pressed="false">0.01</button>
+          <button class="tog" type="button" data-e="0.0001" aria-pressed="true">0.0001</button>
+          <button class="tog" type="button" data-e="0.000001" aria-pressed="false">0.000001</button>
+        </div>
+        <div class="ctl">
+          <label for="rndD">Significant digits kept: <output id="rndDOut">3</output></label>
+          <input type="range" id="rndD" min="2" max="8" step="1" value="3">
+        </div>
+        <div class="row"><button class="tog" type="button" id="rndSwap" aria-pressed="false">Move the largest number up first</button></div>
+        <dl class="ro">
+          <dt>Pivot</dt><dd id="rndPiv"></dd>
+          <dt>Multiplier</dt><dd id="rndMul"></dd>
+          <dt>Rounded answer</dt><dd id="rndX"></dd>
+          <dt>True answer</dt><dd id="rndT"></dd>
+        </dl>
+        <p class="status" id="rndStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Moving the row with the largest number in the column into the pivot place, before each step, is called <strong>partial pivoting</strong>. A swap is a row operation, so it changes no answer, and it keeps every multiplier between −1 and 1, so no multiplier can swamp the other numbers. The library's <code>eliminate</code> does this before every step. The by-hand <code>echelon</code> swaps only when a pivot place holds 0, because a person working with whole numbers and fractions rounds nothing. <a href="../inverse-matrix/#l5">Layer 5 of lesson 12</a> met the same trouble from the other side: a machine that is nearly crushed is hard to undo in practice.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Gaussian elimination changes the equations of a system by row operations, each of which can be undone, so the answers never change; it stops at a staircase whose pivots count what survives, and back substitution reads the answer from the bottom up.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed and Branch</b></p>
+    <h2 id="ch-h">Two challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-13-1" data-level="seed" data-mode="ordered" data-answer="0, 1">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Two moves at once</h3></div>
+  <p class="needs">Needs: this lesson (a row operation keeps the answer because it can be undone).</p>
+  <p>The system 2<span class="m">x</span> + <span class="m">y</span> = 4 and <span class="m">x</span> + 2<span class="m">y</span> = 5 has one answer, (1, 2). A student makes two moves at once, both from the old equations: the new equation 1 is equation 1 minus equation 2, and the new equation 2 is equation 2 minus equation 1. Each move looks like a row operation. Find an input whose first number is 0 that the student's new pair of equations accepts. Enter it as two numbers, in order.</p>
+  <form class="commit"><label><span>The input, first number then second</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write out both new equations in full.</p></details><details class="hint"><summary>Hint 2</summary><p>They are <span class="m">x</span> − <span class="m">y</span> = −1 and −<span class="m">x</span> + <span class="m">y</span> = 1. Compare them.</p></details><details class="hint"><summary>Hint 3</summary><p>The second is the first multiplied by −1, so the pair says only one thing. Put <span class="m">x</span> = 0 into it.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The new equations are <span class="m">x</span> − <span class="m">y</span> = −1 and −<span class="m">x</span> + <span class="m">y</span> = 1, one line twice. With <span class="m">x</span> = 0 the first gives <span class="m">y</span> = 1, so the answer is <strong>(0, 1)</strong>. It is not an answer of the original system: 2 × 0 + 1 = 1, not 4. The student's pair accepts every point of the line <span class="m">y</span> = <span class="m">x</span> + 1, and (1, 2) is only one of them.</p><p>The trouble is that the second move used the old equation 1, which the first move had already replaced. Done at once, the two moves cannot be undone: the new equations are each other's negatives, and whatever told the two lines apart is gone. Done one after the other, the second move takes the new equation 1 from equation 2: (<span class="m">x</span> + 2<span class="m">y</span>) − (<span class="m">x</span> − <span class="m">y</span>) = 5 − (−1), so 3<span class="m">y</span> = 6, <span class="m">y</span> = 2 and <span class="m">x</span> = 1. That is why elimination makes one row operation at a time.</p></details>
+</article>
+<article class="challenge" id="challenge-13-2" data-level="branch" data-mode="ordered" data-answer="-2, 1, 1, 0">
+  <div class="chead"><span class="chip branch">Branch</span><h3>A move as a machine</h3></div>
+  <p class="needs">Needs: this lesson (row operations), lesson 8 (rows), and lesson 9 (one machine after another, and the order of a product).</p>
+  <p>Find the 2 × 2 matrix <span class="vec">E</span> such that, for every 2 × 2 matrix <span class="vec">A</span>, the product <span class="vec">E</span><span class="vec">A</span> is what you get from <span class="vec">A</span> by these two moves, in this order: first take 2 copies of row 1 from row 2; then swap the two rows. Enter <span class="vec">E</span> as four numbers, row by row.</p>
+  <form class="commit"><label><span>The four numbers of <span class="vec">E</span>, row by row</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Try <span class="vec">A</span> = <span class="vec">I</span>, the identity matrix. What is <span class="vec">E</span><span class="vec">I</span>?</p></details><details class="hint"><summary>Hint 2</summary><p><span class="vec">E</span><span class="vec">I</span> = <span class="vec">E</span>, so <span class="vec">E</span> is what the two moves do to <span class="vec">I</span>. The first move turns <span class="mat"><span>1</span><span>0</span><span>0</span><span>1</span></span> into <span class="mat"><span>1</span><span>0</span><span>−2</span><span>1</span></span>.</p></details><details class="hint"><summary>Hint 3</summary><p>Now swap the two rows of that matrix.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The two moves turn <span class="vec">I</span> into <span class="mat"><span>1</span><span>0</span><span>−2</span><span>1</span></span> and then into <strong><span class="vec">E</span> = <span class="mat"><span>−2</span><span>1</span><span>1</span><span>0</span></span></strong>, entered as −2, 1, 1, 0. Check on <span class="vec">S</span>: the moves give <span class="mat"><span>2</span><span>1</span><span>−3</span><span>0</span></span>, then <span class="mat"><span>−3</span><span>0</span><span>2</span><span>1</span></span>, and the product <span class="vec">E</span><span class="vec">S</span> is the same matrix.</p><p>It works for every <span class="vec">A</span> because each row of <span class="vec">E</span><span class="vec">A</span> is a mix of the rows of <span class="vec">A</span>, with the amounts written in the matching row of <span class="vec">E</span>: row 1 of <span class="vec">E</span>, (−2, 1), says "−2 of row 1 plus 1 of row 2". <span class="vec">E</span> is the product <span class="mat"><span>0</span><span>1</span><span>1</span><span>0</span></span><span class="mat"><span>1</span><span>0</span><span>−2</span><span>1</span></span>, and as in lesson 9 the move that runs first stands on the right. Its determinant is −1: the row move keeps it and the swap changes its sign, Layer 4's rule. Every row operation is a machine with an inverse (lesson 12), which is another way to see why the answers stay: <span class="vec">E</span><span class="vec">A</span><span class="vec">x</span> = <span class="vec">E</span><span class="vec">b</span> has exactly the answers of <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span>. Writing all the moves of elimination as such matrices leads to the LU decomposition, which stores the elimination so that a new right side costs only about <span class="m">n</span>² steps.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 14, column space and null space</b></p>
+  <p>This lesson changed the equations of a system one row operation at a time, without changing its answers, until a staircase of pivots showed how many answers there are. <a href="../column-space-and-null-space/">Lesson 14, column space and null space</a>, names what the pivots count: the rank, the number of dimensions a machine reaches, and the null space, every input the machine sends to the origin, which is what elimination finds when every right side is 0.</p>
+  <p class="exit">What stays fixed through every row operation?</p>
+  <p><a href="../column-space-and-null-space/">Go on to lesson 14, column space and null space</a>, or back to <a href="../systems-of-linear-equations/">lesson 11, systems Ax = b</a>, whose Layer 4 made the first move by hand.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page turns lesson 11's Layer 4 move, taking a multiple of one equation from another, into a method. It shows the move first as a picture: in the row picture of lessons 8 and 11, each row operation turns one line about the crossing point, so the answer cannot change. It keeps the leaf's <span class="vec">S</span> and lesson 11's system <span class="vec">S</span><span class="vec">x</span> = (4, 5), lesson 8's and lesson 14's bakery, lesson 10's determinant and lesson 14's rank. The lesson lies on no route; it is built in leaf order after lessons 11 and 12, which is why its warm-up draws on them.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 13.1 lets the learner take any amount of equation 1 from equation 2 before the term appears, and the crossing never moves. The two false moves, B and C, stay closed in the plate until the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which of two changes that look harmless keeps the answer (neither). Layer 1 asks which amount makes <span class="m">y</span> drop out (2); Layer 2 asks how many pivots the Endlessly many system keeps (2); Layer 3 asks how many of lesson 14's five orders need 44 eggs (one); Layer 4 asks the pivots of <span class="vec">S</span> and their product (2, 1.5 and 3); Layer 5 asks what the swap gives with 3 digits ((1, 1)).</li>
+      <li><strong>Misconception first.</strong> "Elimination is bookkeeping, separate from the geometry" is cleared in Layer 1 by a pair: two sets of directions to one tea shop, through different roads that meet at it, against equation 2 and the new equation 2, two lines through (1, 2). The pair breaks because a junction has only the roads that were built, while every line through the answer is a mix of the two equations. "Doing the same thing to both equations is always safe" and "only the left side matters" are the hero's distractors B and C.</li>
+      <li><strong>Principle.</strong> A row operation keeps every answer because equal amounts leave both sides, and gains none because it can be undone. Choosing the amount makes an unknown drop out. The alternative name row reduction is given once.</li>
+      <li><strong>Statement.</strong> The three row operations, each with its undo; the augmented matrix; Gaussian elimination as forward elimination to row echelon form, then back substitution; the pivots count what survives, giving lesson 11's three outcomes for any size; the number of pivots as lesson 14's rank. Gauss–Jordan elimination is named as what the library's <code>eliminate</code> does. sam.js gains <code>echelon</code>, the method as done by hand, with its steps.</li>
+      <li><strong>Application.</strong> Lesson 8's bakery with eggs (6 for buns, 4 for cake, as in lesson 8's Check 5) and lesson 14's bread (which, on this page, takes no eggs): 22 kg of flour, 14 kg of sugar and 44 eggs give only (4, 5, 0) of lesson 14's five orders. Elimination needs about <span class="m">n</span>³ ÷ 3 multiplications and divisions, the inverse about <span class="m">n</span>³; in floating-point operations, about 2<span class="m">n</span>³ ÷ 3 against 2<span class="m">n</span>³ (L. N. Trefethen and D. Bau, <i>Numerical Linear Algebra</i>, SIAM, 1997, Lecture 20; N. J. Higham, <i>Accuracy and Stability of Numerical Algorithms</i>, SIAM, 2002, chapter 14). The 334 million for 1,000 equations is <span class="m">n</span>³ ÷ 3 + <span class="m">n</span>² − <span class="m">n</span> ÷ 3, counted by script. History from J. F. Grcar, "Mathematicians of Gaussian elimination", Notices of the AMS 58 (2011): the method in <i>The Nine Chapters</i>, and Gauss's use of it for the least-squares orbit of Pallas in 1810.</li>
+      <li><strong>Specifics.</strong> The bakery by hand: a swap for a pivot of 1, then pivots −4 and −10, then back substitution. The determinant as the product of the pivots with a sign for each swap, shown for 2 × 2 from lesson 10's sliding rule and stated for larger matrices.</li>
+      <li><strong>Exploration.</strong> Rounding to 3 significant digits after every step: 0.0001<span class="m">x</span> + <span class="m">y</span> = 1 and <span class="m">x</span> + <span class="m">y</span> = 2 give (0, 1) with the tiny pivot and (1, 1) after the swap; the true crossing is about (1.0001, 0.9999). Partial pivoting is named, and tied to lesson 12's Layer 5.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a row operation changes the answer, or losing <span class="m">x</span> from one equation loses it. Q2: multiplying by 0, or copying an equation, is a harmless row operation. Q3: three rows mean one answer, or an empty row always means endlessly many. Q4: back substitution can start anywhere. Q5: inverting is the cheap way to solve. Q6: a swap does not touch the determinant, or pivots add.</li>
+      <li><strong>Challenges.</strong> Seed 13.1 is hard because each move alone is legal; the learner must see that two moves made at once from the old equations cannot be undone and leave one line twice, so the new system accepts (0, 1), which the old one rejects. Branch 13.2 is hard because it asks for a reframe the page never states: a row operation is multiplication on the left by a matrix, found by doing the moves to <span class="vec">I</span>, with lesson 9's order (the first move stands on the right). Its solution names the LU decomposition.</li>
+      <li><strong>Plate purposes.</strong> Plate 13.1: the row picture under a row operation, one line turning about a fixed crossing, and two false changes that move the crossing. Plate 13.2: elimination on three equations, step by step in the augmented matrix, to a staircase whose pivots give one answer, none or endlessly many. Plate 13.3: a tiny pivot spoiling a rounded answer, and the swap that saves it.</li>
+      <li><strong>Choices recorded.</strong> Equation 1 is green and equation 2 grey-blue, as rows 1 and 2 were in lessons 8 and 11; the crossing is a crimson ring. The H1 is the standard term, which holds the house title. Plate 13.2 is an HTML table inside the plate, as the leaf's ruling allows where a plate's point is arithmetic. Its systems are the page's own, built so that every step stays in whole numbers.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 13.1 to 13.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, matrix, solve, dot, scale, echelon, eliminate);
+   drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-9, MINUS = '−', NB = '\u00a0';
+function pair(x, y, d){ return P.pair(x, y, d).replace(', ', ',' + NB); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+/* an equation r = [a, b, c] meaning a x + b y = c, written for people */
+function term(k, name, first){
+  if (Math.abs(k) < EPS) return '';
+  var sgn = k < 0 ? MINUS : '+', m = Math.abs(k), num = Math.abs(m - 1) < EPS ? '' : fmt(m);
+  return first ? (k < 0 ? MINUS : '') + num + name : ' ' + sgn + ' ' + num + name;
+}
+function eqText(r){
+  var t = term(r[0], 'x', true); t += term(r[1], 'y', t === '');
+  return ((t || '0') + ' = ' + fmt(r[2])).replace(/ /g, NB);
+}
+/* the line of inputs (x, y) with r[0] x + r[1] y = r[2], drawn across the plane */
+function eqLine(p, r, col, o){
+  var n = [r[0], r[1]], L2 = dot(n, n); if (L2 < EPS) return;
+  var q = scale(r[2] / L2, n); o = o || {}; o.ox = q[0]; o.oy = q[1];
+  p.fullLine(-n[1], n[0], col, o);
+}
+function crossing(r1, r2){ return solve([r1[0], r1[1], r2[0], r2[1]], vec(r1[2], r2[2])); }
+
+/* ========== Plate 13.1: turn a line, keep the crossing ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -4, x1: 8, y0: -3, y1: 9 });
+  var E1 = [2, 1, 4], E2 = [1, 2, 5], k = 0, mode = 'row', predicted = false;
+  var sl = $('heroK'), st = $('heroStatus'), mb = all('#plate-13-1 [data-mode]');
+  function now(){
+    if (mode === 'B') return [[4, 1, 4], [2, 2, 5]];
+    if (mode === 'C') return [E1, [E2[0] - 2 * E1[0], E2[1] - 2 * E1[1], E2[2]]];
+    return [E1, [E2[0] - k * E1[0], E2[1] - k * E1[1], E2[2] - k * E1[2]]];
+  }
+  function draw(){
+    var r = now(), s = crossing(r[0], r[1]);
+    p.fit(); p.grid({ every: 2 });
+    var moved = mode !== 'row' || Math.abs(k) > EPS;
+    if (moved) eqLine(p, E2, C.av, { w: 2, alpha: 0.35, dash: [6, 5] });
+    if (mode === 'B') eqLine(p, E1, C.eig, { w: 2, alpha: 0.35, dash: [6, 5] });
+    eqLine(p, r[0], C.eig, { w: 2.75 });
+    eqLine(p, r[1], C.av, { w: 2.75 });
+    if (mode !== 'row'){ p.dot(1, 2, 6, C.muted, { ring: true, lw: 1.5 }); }
+    if (s.count === 1){ p.dot(s.x[0], s.x[1], 7, C.v, { ring: true }); label(p, 'x', s.x, C.v, 14, -13); }
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var r = now(), s = crossing(r[0], r[1]);
+    $('heroE1').textContent = eqText(r[0]); $('heroE2').textContent = eqText(r[1]);
+    $('heroX').textContent = s.count === 1 ? pair(s.x[0], s.x[1]) : 'none';
+    $('heroKOut').textContent = fmt(k); sl.value = k; sl.disabled = mode !== 'row';
+    press(mb, function(b){ return b.getAttribute('data-mode') === mode; });
+    st.className = 'status';
+    if (mode === 'B'){
+      st.className = 'status off';
+      st.textContent = 'Doubling every x moves the crossing to ' + pair(s.x[0], s.x[1]) + ': the old answer, the grey ring, no longer satisfies equation 1.';
+    } else if (mode === 'C'){
+      st.className = 'status off';
+      st.textContent = 'Equation 2 lost 2 copies of the left side of equation 1 but not of its right side, so the crossing moved to about ' + pair(s.x[0], s.x[1]) + '.';
+    } else if (Math.abs(k - 0.5) < EPS){
+      st.className = 'status on';
+      st.textContent = 'x has dropped out of equation 2: the line is flat and says y' + NB + '=' + NB + '2 at once.';
+    } else if (Math.abs(k - 2) < EPS){
+      st.className = 'status on';
+      st.textContent = 'y has dropped out of equation 2: the line is upright and says x' + NB + '=' + NB + '1 at once.';
+    } else if (Math.abs(k) < EPS){
+      st.textContent = 'The system as given. Move the slider to take copies of equation 1 from equation 2.';
+    } else {
+      st.textContent = 'Equation 2 has turned about the crossing, which is still (1,' + NB + '2).';
+    }
+  }
+  sl.addEventListener('input', function(){ k = +sl.value; update(); });
+  mb.forEach(function(b){ b.addEventListener('click', function(){ mode = b.getAttribute('data-mode'); update(); }); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: -0.25, ArrowDown: -0.25, ArrowRight: 0.25, ArrowUp: 0.25 }[e.key];
+    if (d === undefined || mode !== 'row') return; e.preventDefault();
+    k = P.clamp(Math.round((k + d) * 4) / 4, -1, 3); update();
+  });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){
+    predicted = true; mb.forEach(function(b){ b.disabled = false; }); update();
+  }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 13.2: step the rows ========== */
+(function(){
+  var SYS = {
+    one:  { A: [[1, 1, 1], [2, 3, 1], [1, 2, 3]], b: [6, 11, 14] },
+    swap: { A: [[0, 1, 2], [1, 1, 1], [2, 3, 1]], b: [8, 6, 11] },
+    none: { A: [[1, 1, 1], [2, 3, 1], [3, 4, 2]], b: [6, 11, 18] },
+    many: { A: [[1, 1, 1], [2, 3, 1], [3, 4, 2]], b: [6, 11, 17] }
+  };
+  var key = 'one', E, s = 0, st = $('augStatus'), pb = all('#plate-13-2 [data-p]');
+  var trs = all('#augT tbody tr'), next = $('augNext');
+  function start(){ E = echelon(SYS[key].A, SYS[key].b); s = 0; update(); }
+  function rowsAt(){
+    if (s === 0) return SYS[key].A.map(function(r, i){ return r.concat([SYS[key].b[i]]); });
+    if (s <= E.steps.length) return E.steps[s - 1].rows;
+    return E.rows;
+  }
+  function update(){
+    var R = rowsAt(), last = E.steps.length, step = s >= 1 && s <= last ? E.steps[s - 1] : null, done = s > last;
+    var changed = step ? (step.swap ? step.swap : [step.to]) : [];
+    trs.forEach(function(tr, i){
+      tr.classList.toggle('chg', changed.indexOf(i) >= 0);
+      Array.prototype.forEach.call(tr.children, function(td, j){
+        td.textContent = fmt(R[i][j]);
+        td.classList.toggle('pv', done && E.pivots.some(function(q){ return q[0] === i && q[1] === j; }));
+      });
+    });
+    press(pb, function(b){ return b.getAttribute('data-p') === key; });
+    next.disabled = done;
+    $('augStep').textContent = done ? 'staircase finished' : s + ' of ' + last;
+    $('augPiv').textContent = done ? String(E.rank) : 'shown at the end';
+    st.className = 'status';
+    if (s === 0){ $('augAns').textContent = 'shown at the end'; st.textContent = 'The augmented matrix [A | b], one row for each equation. Press Next step.'; return; }
+    if (step){
+      $('augAns').textContent = 'shown at the end';
+      if (step.swap) st.textContent = 'Swap rows ' + (step.swap[0] + 1) + ' and ' + (step.swap[1] + 1) + ', so that the pivot place holds a number that is not 0.';
+      else st.textContent = (step.take < 0 ? 'Add ' + fmt(-step.take) : 'Take ' + fmt(step.take)) + (Math.abs(Math.abs(step.take) - 1) < EPS ? ' copy' : ' copies') +
+        ' of row ' + (step.from + 1) + (step.take < 0 ? ' to' : ' from') + ' row ' + (step.to + 1) + ', which puts 0 under the pivot.';
+      return;
+    }
+    if (E.count === 1){
+      var x = eliminate(SYS[key].A, SYS[key].b);
+      $('augAns').textContent = 'exactly one: (' + x.map(function(v){ return fmt(v); }).join(',' + NB) + ')';
+      st.className = 'status on';
+      st.textContent = '3 pivots for 3 unknowns. Back substitution: z = ' + fmt(x[2]) + ' from the last row, then y = ' + fmt(x[1]) + ', then x = ' + fmt(x[0]) + '.';
+    } else if (E.count === 0){
+      $('augAns').textContent = 'none';
+      st.className = 'status off';
+      st.textContent = 'Only ' + E.rank + ' pivots. The last row reads 0' + NB + '=' + NB + fmt(E.rows[2][3]) + ', which no input satisfies.';
+    } else {
+      $('augAns').textContent = 'endlessly many, a line';
+      st.className = 'status on';
+      st.textContent = 'Only ' + E.rank + ' pivots. The last row reads 0' + NB + '=' + NB + '0, so z is free and the answers fill a line.';
+    }
+  }
+  pb.forEach(function(b){ b.addEventListener('click', function(){ key = b.getAttribute('data-p'); start(); }); });
+  next.addEventListener('click', function(){ if (s <= E.steps.length){ s++; update(); } });
+  $('augReset').addEventListener('click', function(){ s = 0; update(); });
+  start();
+})();
+
+/* ========== Plate 13.3: round, then swap ========== */
+(function(){
+  var cv = $('rndCv'), p = new P.Plane(cv, { x0: -0.75, x1: 2.75, y0: -0.75, y1: 2.75 });
+  var e = 0.0001, d = 3, swapped = false, st = $('rndStatus'), eb = all('#plate-13-3 [data-e]'), sb = $('rndSwap'), sl = $('rndD');
+  /* every number is rounded to d significant digits as soon as it is made, as a machine with d digits would */
+  function keep(x){ return x === 0 ? 0 : Number(x.toPrecision(d)); }
+  function run(){
+    var r1 = swapped ? [1, 1, 2] : [e, 1, 1], r2 = swapped ? [e, 1, 1] : [1, 1, 2];
+    var m = keep(r2[0] / r1[0]), b22 = keep(r2[1] - keep(m * r1[1])), c2 = keep(r2[2] - keep(m * r1[2]));
+    var y = keep(c2 / b22), x = keep(keep(r1[2] - keep(r1[1] * y)) / r1[0]);
+    return { piv: r1[0], m: m, x: [x, y] };
+  }
+  function truth(){ return solve([e, 1, 1, 1], vec(1, 2)).x; }
+  function draw(){
+    var t = truth(), r = run();
+    p.fit(); p.grid({ every: 1 });
+    eqLine(p, [e, 1, 1], C.eig, { w: 2.75 });
+    eqLine(p, [1, 1, 2], C.av, { w: 2.75 });
+    p.dot(t[0], t[1], 5, C.eig);
+    p.dot(r.x[0], r.x[1], 8, C.v, { ring: true, fill: 'rgba(0,0,0,0)' });
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var t = truth(), r = run(), err = Math.hypot(r.x[0] - t[0], r.x[1] - t[1]);
+    $('rndDOut').textContent = d; sl.value = d;
+    press(eb, function(b){ return +b.getAttribute('data-e') === e; });
+    sb.setAttribute('aria-pressed', String(swapped));
+    $('rndPiv').textContent = String(r.piv);
+    $('rndMul').textContent = r.m >= 1000 ? r.m.toLocaleString('en-GB') : String(r.m);
+    $('rndX').textContent = '(' + r.x[0] + ',' + NB + r.x[1] + ')';
+    $('rndT').textContent = 'about ' + pair(t[0], t[1], 7);
+    st.className = 'status' + (err > 0.05 ? ' off' : ' on');
+    st.textContent = err > 0.05 ? 'The tiny pivot made a huge multiplier, and rounding swamped the answer: it is off by about ' + fmt(err, 2) + '.'
+      : 'The rounded answer is close to the true one, within the digits kept.';
+  }
+  eb.forEach(function(b){ b.addEventListener('click', function(){ e = +b.getAttribute('data-e'); update(); }); });
+  sb.addEventListener('click', function(){ swapped = !swapped; update(); });
+  sl.addEventListener('input', function(){ d = +sl.value; update(); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>
