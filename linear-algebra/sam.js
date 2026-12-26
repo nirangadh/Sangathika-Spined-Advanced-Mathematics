@@ -180,7 +180,8 @@ function hill(text, K){
 // page 13: eliminate. Solve n equations in n unknowns, A x = b, with A an array of rows: take a multiple of one
 // equation from the others until each unknown is left in one equation, then read the answers off. Before each
 // step the equation whose number in that column is largest is moved up, which keeps the rounding small. Null
-// when A crushes space (det 0), because then there is no single answer. Used early by the regression fruit.
+// when A crushes space (det 0), because then there is no single answer. It also clears the numbers above each
+// pivot, so no back substitution is left (Gauss-Jordan elimination); the regression fruit used it before page 13.
 // eliminate([[2, 1], [1, 2]], [4, 5]) is [1, 2], the answer page 11's solve gives for S and (4, 5).
 function eliminate(A, b){
   var n = b.length, M = A.map(function(r, i){ return r.slice().concat([b[i]]); }), i, j, k;
@@ -198,6 +199,38 @@ function eliminate(A, b){
     }
   }
   return M.map(function(r, i){ return r[n] / r[i] + 0; });
+}
+
+// page 13: echelon. Gaussian elimination as it is done by hand, step by step, on A x = b with A an array of rows.
+// Work down the columns. In each, the first row from here down whose number in that column is not 0 is swapped
+// up if it is not already in place, and becomes the pivot row; a multiple of it is taken from every row below, so
+// that the column holds 0 under the pivot. Each step keeps the answers, because it can be undone. Returns the
+// steps ({ swap: [i, j] } or { take: k, from: i, to: j }, rows counted from 0, with the rows after the step),
+// the staircase of rows at the end (row echelon form, b as the last number of each row), the pivots as
+// [row, column], the rank (how many pivots survive) and the count of answers: 1, 0 (a row reads 0 = c with c
+// not 0) or Infinity. echelon([[2, 1], [1, 2]], [4, 5]) takes 0.5 of row 1 from row 2, leaving 1.5 y = 3.
+function echelon(A, b){
+  var n = A.length, m = A[0].length, M = A.map(function(r, i){ return r.slice().concat([b[i]]); });
+  var steps = [], pivots = [], r = 0, big = 0, i, j, c;
+  for (i = 0; i < n; i++) for (j = 0; j < m; j++) big = Math.max(big, Math.abs(A[i][j]));
+  var eps = 1e-12 * (big || 1);
+  function copy(){ return M.map(function(q){ return q.map(function(x){ return Math.abs(x) <= eps ? 0 : x + 0; }); }); }
+  for (c = 0; c < m && r < n; c++){
+    var p = -1;
+    for (i = r; i < n; i++) if (Math.abs(M[i][c]) > eps){ p = i; break; }
+    if (p < 0) continue;
+    if (p !== r){ var t = M[r]; M[r] = M[p]; M[p] = t; steps.push({ swap: [r, p], rows: copy() }); }
+    for (i = r + 1; i < n; i++){
+      if (Math.abs(M[i][c]) <= eps) continue;
+      var k = M[i][c] / M[r][c];
+      for (j = c; j <= m; j++) M[i][j] -= k * M[r][j];
+      M[i][c] = 0;
+      steps.push({ take: k, from: r, to: i, rows: copy() });
+    }
+    pivots.push([r, c]); r++;
+  }
+  var rows = copy(), none = rows.some(function(q){ return q.slice(0, m).every(function(x){ return x === 0; }) && q[m] !== 0; });
+  return { steps: steps, rows: rows, pivots: pivots, rank: pivots.length, count: none ? 0 : (pivots.length === m ? 1 : Infinity) };
 }
 
 // page 14: rank. How many dimensions the machine reaches: the dimension of its column space, the span of
@@ -245,6 +278,31 @@ function normalEquations(cols, b){
   return { AtA: [dot(a, a), dot(a, c), dot(c, a), dot(c, c)], Atb: [dot(a, b), dot(c, b)] };
 }
 
+// page 17: normalise. An arrow shrunk or stretched to length 1, keeping its direction: divide each number by
+// the length, the square root of the arrow's dot with itself. Any number of components. Null for the zero
+// arrow, which has no direction. normalise(vec(3, 4)) is [0.6, 0.8].
+function normalise(v){
+  var L = Math.sqrt(dot(v, v));
+  if (L < 1e-12) return null;
+  return v.map(function(x){ return x / L + 0; });
+}
+
+// page 17: gramSchmidt. Straighten a list of arrows, in order, into orthonormal arrows (perpendicular, each of
+// length 1) that span the same space. From each arrow take away its shadow on every arrow already made (page 15's
+// foot: on a unit arrow q the shadow of a is dot(a, q) copies of q), then shrink what is left to length 1. Null when
+// an arrow depends on the ones before it, because then nothing is left to shrink. Arrows of any number of components.
+// gramSchmidt([vec(3, 4), vec(-1, 1)]) is [[0.6, 0.8], [-0.8, 0.6]], up to rounding in the last digit.
+function gramSchmidt(list){
+  var qs = [];
+  for (var k = 0; k < list.length; k++){
+    var a = list[k], r = a.slice();
+    qs.forEach(function(q){ var s = dot(a, q); r = r.map(function(x, i){ return x - s * q[i]; }); });
+    if (Math.sqrt(dot(r, r)) <= 1e-9 * Math.max(1, Math.sqrt(dot(a, a)))) return null;
+    qs.push(normalise(r));
+  }
+  return qs;
+}
+
 // page 18: eigen. The directions a matrix only stretches, from det(A - λI) = 0.
 // Returns the trace, determinant, discriminant, a kind ('two', 'one', 'scalar', 'complex')
 // and the eigenvalue and unit direction of each eigenvector it finds.
@@ -284,6 +342,37 @@ function matrixPower(A, n){
   if (d) return compose(d.P, compose([Math.pow(d.D[0], n), 0, 0, Math.pow(d.D[3], n)], inverse(d.P)));
   for (var k = 0; k < n; k++) out = compose(A, out);
   return out;
+}
+
+// page 20: isSymmetric. A matrix equals its transpose when the number in row 1, column 2 equals the number in
+// row 2, column 1: the entries are mirrored across the main diagonal. isSymmetric(matrix(vec(2, 1), vec(1, 2))) is true.
+function isSymmetric(A){ return Math.abs(A[1] - A[2]) < 1e-9; }
+
+// page 20: spectral. A symmetric matrix as a stretch along perpendicular axes: A = Q D Qᵀ, with orthonormal
+// eigenvectors as the columns of Q and the real eigenvalues, in the same order, on the main diagonal of D. It is
+// page 19's diagonalise: for a symmetric matrix the unit eigenvectors it returns are already perpendicular, so
+// the inverse of P is its transpose. Null when A is not symmetric. spectral(S).D is [3, 0, 0, 1].
+function spectral(A){
+  if (!isSymmetric(A)) return null;
+  var d = diagonalise(A);
+  return d ? { Q: d.P, D: d.D } : null;
+}
+
+// page 21: svd. The singular value decomposition: every matrix A is U Σ Vᵀ, a turn, a stretch along the axes, then a
+// turn or a mirror. AᵀA is symmetric (page 20), so page 20's spectral gives its perpendicular unit eigenvectors: they
+// are the columns of V, the arrows of the dial that A sends furthest and least far, and V is made a turn. The square
+// roots of the eigenvalues, largest first, are the singular values on the diagonal of Σ (Sigma), the radii of the
+// ellipse A makes from the dial. Each column of U is A times a column of V, divided by its singular value; when a
+// singular value is 0, that column of U is a quarter turn from the first. svd(H).Sigma is about [1.618, 0, 0, 0.618].
+function svd(A){
+  var s = spectral(compose(transpose(A), A)), V = s.Q, l1 = Math.max(s.D[0], 0), l2 = Math.max(s.D[3], 0);
+  if (l2 > l1){ V = matrix(column(V, 2), column(V, 1)); var t = l1; l1 = l2; l2 = t; }
+  if (det(V) < 0) V = matrix(column(V, 1), scale(-1, column(V, 2)));
+  var s1 = Math.sqrt(l1), s2 = Math.sqrt(l2), u1, u2;
+  u1 = s1 > 1e-9 ? scale(1 / s1, apply(A, column(V, 1))) : vec(1, 0);
+  u2 = s2 > 1e-9 * Math.max(1, s1) ? scale(1 / s2, apply(A, column(V, 2))) : vec(-u1[1], u1[0]);
+  if (s2 <= 1e-9 * Math.max(1, s1)) s2 = 0;
+  return { U: matrix(u1, u2), Sigma: [s1, 0, 0, s2], V: V };
 }
 
 // fruit, PageRank: googleMatrix. The Google matrix of a directed graph G with damping factor d, as an
@@ -334,4 +423,22 @@ function leastSquares(cols, b){
   if (!x) return null;
   var p = b.map(function(bi, i){ var s = 0; for (var k = 0; k < cols.length; k++) s += x[k] * cols[k][i]; return s + 0; });
   return { x: x, p: p, e: b.map(function(bi, i){ return bi - p[i] + 0; }) };
+}
+
+// fruit, PCA: principalComponents. Principal component analysis of a dataset with two columns, one array for
+// each variable, such as the fifteen's hours and marks. The Statistics library's covarianceMatrix gives C, which
+// is symmetric, so page 20's spectral writes it as Q D Qᵀ, the larger variance first. The columns of Q are the
+// principal directions, perpendicular and of length 1, with Q made a turn. Each member's scores are Qᵀ times its
+// deviations from the mean point: its coordinates along the two directions. D holds the variances of the scores,
+// whose covariance is 0, and kept is the share of the total variance that the first direction keeps. It needs the
+// Statistics library too. For the fifteen, principalComponents([hours, marks]).Q is about
+// [0.141, -0.990, 0.990, 0.141], .D is about [261.14, 0, 0, 3.86] and .kept is about 0.985.
+function principalComponents(cols){
+  var S = covarianceMatrix(cols), s = spectral([S[0][0], S[0][1], S[1][0], S[1][1]]);
+  if (!s) return null;
+  var Q = s.Q, c = meanPoint(cols[0], cols[1]), Qt, scores = [[], []], tot = s.D[0] + s.D[3];
+  if (det(Q) < 0) Q = matrix(column(Q, 1), scale(-1, column(Q, 2)));
+  Qt = transpose(Q);
+  cols[0].forEach(function(x, i){ var z = apply(Qt, sub(vec(x, cols[1][i]), c)); scores[0].push(z[0]); scores[1].push(z[1]); });
+  return { centre: c, Q: Q, D: s.D, scores: scores, kept: tot > 0 ? s.D[0] / tot : 1 };
 }

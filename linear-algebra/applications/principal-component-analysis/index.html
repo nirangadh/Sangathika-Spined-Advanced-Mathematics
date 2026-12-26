@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Principal component analysis (PCA), visually | Sangathika</title>
+<meta name="description" content="Principal component analysis describes a dataset along the perpendicular axes of its covariance matrix. Turn a line through a cloud and predict what it keeps.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/applications/principal-component-analysis/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Principal component analysis (PCA), visually">
+<meta property="og:description" content="Principal component analysis describes a dataset along the perpendicular axes of its covariance matrix. Turn a line through a cloud and predict what it keeps.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/applications/principal-component-analysis/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-principal-component-analysis.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the PCA: principal component analysis fruit">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"PCA: principal component analysis","description":"Principal component analysis describes a dataset along the perpendicular axes of its covariance matrix. Turn a line through a cloud and predict what it keeps.","url":"https://www.sangathika.com/linear-algebra/applications/principal-component-analysis/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"principal component analysis","url":"https://www.sangathika.com/linear-algebra/#term-principal-component-analysis"},{"@type":"DefinedTerm","name":"principal component","url":"https://www.sangathika.com/linear-algebra/#term-principal-component"},{"@type":"DefinedTerm","name":"principal component score","url":"https://www.sangathika.com/linear-algebra/#term-principal-component-score"},{"@type":"DefinedTerm","name":"proportion of variance explained","url":"https://www.sangathika.com/linear-algebra/#term-proportion-of-variance-explained"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://www.sangathika.com/assets/cards/linear-algebra-principal-component-analysis.png","competencyRequired":[{"@type":"DefinedTerm","name":"projection"},{"@type":"DefinedTerm","name":"Gram–Schmidt"},{"@type":"DefinedTerm","name":"symmetric matrices"},{"@type":"DefinedTerm","name":"singular value decomposition"},{"@type":"DefinedTerm","name":"standard scores"},{"@type":"DefinedTerm","name":"correlation"},{"@type":"DefinedTerm","name":"covariance matrix"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"PCA: principal component analysis","item":"https://www.sangathika.com/linear-algebra/applications/principal-component-analysis/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../../assets/sam.css">
+<link rel="stylesheet" href="../../../assets/lesson.css">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<style>
+.mat.m3{grid-template-columns:repeat(3,auto)}
+.routes a{white-space:nowrap}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../../assets/site.js" defer></script>
+<script src="../../../assets/lesson.js" defer></script>
+<script src="../../../assets/plane.js" defer></script>
+<script src="../../../statistics/sam.js" defer></script>
+<script src="../../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · fruit</p>
+    <h1>PCA: principal component analysis</h1>
+    <p class="idea"><strong>Principal component analysis</strong> describes a dataset along the perpendicular axes of its covariance matrix, largest spread first.</p>
+    <p class="lede">Each of the fifteen students is two numbers, hours and a mark. Can one number for each student tell almost the same story? Draw a line through the middle of the cloud and replace every student by their shadow on it: one number each, the distance along the line. The gap from a student to the line is what the shadow loses. In the plate, turn the line and watch the dashed gaps. Principal component analysis, or PCA, finds the line where they are shortest.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The plate measures hours and marks from their means, one hour as long as one mark. Turn the line until the gaps are as short as they can be. What share of the cloud's spread do the shadows on that best line keep?</p><div class="opts"><button class="opt" type="button">About 56%, the share the regression line explains</button><button class="opt" type="button">75%, the correlation</button><button class="opt" type="button">87.5%, the share along the diagonal in standard units</button><button class="opt" type="button" data-correct>About 98.5%</button></div><p class="fb" hidden aria-live="polite">About 98.5%: the best line keeps a spread of 261.14 of the 265 that hours and marks have together, and the gaps lose only 3.86. It rises 7.00 marks per hour, the long way of the cloud that the Canopy of lesson 20 found. Before you call the cloud a line, look at the marks' own axis: it keeps 256 of the 265 by itself, 96.6%. Most of the 98.5% comes from the marks being larger numbers than the hours. Layer 3 asks what that means.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../../projection/">lesson 15, projection</a>: a shadow on a line; <a href="../../symmetric-matrices/">lesson 20, symmetric matrices</a>: perpendicular axes; <a href="../../singular-value-decomposition/">lesson 21, the singular value decomposition</a>. From the Statistics and data leaf: <a href="../../../statistics/standard-scores/">lesson 5, standard scores</a>, and <a href="../../../statistics/covariance-matrix/">lesson 12, the covariance matrix</a>, <span class="vec">C</span> = <span class="mat"><span>9</span><span>36</span><span>36</span><span>256</span></span>. The fifteen students are invented, and <a href="../../../statistics/data/fifteen.csv">their data</a> are synthetic and free to reuse (CC0). This fruit hangs from lessons 20 and 21.</p>
+    <p class="onramp"><b>New here?</b> This fruit uses a few house words. <a href="../../../statistics/#term-the-fifteen">The fifteen</a> are fifteen invented students, with their weekly study hours and module marks, drawn as <a href="../../../statistics/#term-the-cloud">the cloud</a>. A <a href="../../#term-machine">machine</a> is a matrix, read by what it does to arrows. The <a href="../../../statistics/#term-spread-along-a-direction">spread along a direction</a> is the variance of the cloud's shadows on a line.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1">
+    <p class="plate-title"><b>Plate 1</b> · One number per student</p>
+    <canvas id="heroCv" class="plane drag" tabindex="0" aria-label="The fifteen as crimson points, hours from 6 across and marks from 60 up, one hour as long as one mark, so the cloud is a tall thin stripe. A grey-blue line through the centre can be turned by its round handle. Each student's shadow on the line is a grey-blue dot, joined to the student by a dashed crimson gap. After the prediction the best line can be drawn in green."></canvas>
+    <div class="row">
+      <button class="btn" type="button" id="heroBest" disabled aria-pressed="false">Show the best line</button>
+      <button class="tog" type="button" id="heroMarks" aria-pressed="false">The marks' axis</button>
+    </div>
+    <dl class="ro">
+      <dt>Line's angle</dt><dd id="heroAng"></dd>
+      <dt>Shadows keep</dt><dd id="heroKept"></dd>
+      <dt>Gaps lose</dt><dd id="heroLost"></dd>
+      <dt>Share kept</dt><dd id="heroShare"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1: drag the round handle, or use the arrow keys, to turn the line through the mean point (6, 60); its angle is measured from the hours' axis. Each student is replaced by their shadow on the line, and the dashed gap is what the shadow loses. The readouts open once you have answered the prediction. The students are invented, and their data are synthetic.</figcaption>
+  </figure>
+</header>
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 20, and lesson 12 of Statistics</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>The covariance matrix <span class="vec">C</span> of the fifteen equals its own transpose. What does lesson 20 say that guarantees?</p><div class="opts"><button class="opt" type="button" data-correct>Real eigenvalues, and eigenvectors that can be chosen perpendicular, so <span class="vec">C</span> is a stretch along two perpendicular axes</button><button class="opt" type="button">That <span class="vec">C</span> has an inverse</button><button class="opt" type="button">That its eigenvectors lie along the two diagonals</button></div><p class="fb" hidden aria-live="polite">That is the spectral theorem of <a href="../../symmetric-matrices/#l2">lesson 20</a>: <span class="vec">C</span> = <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>, with orthonormal columns in <span class="vec">Q</span>. Symmetry says nothing about an inverse (a symmetric matrix can crush), and the axes are the diagonals only for special matrices, such as a correlation matrix.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The spread of the fifteen along a unit arrow <span class="vec">u</span> is <span class="vec">u</span><sup>T</sup><span class="vec">C</span><span class="vec">u</span>. What is it along the marks' axis, <span class="vec">u</span> = (0, 1)?</p><div class="opts"><button class="opt" type="button">16, the standard deviation of the marks</button><button class="opt" type="button" data-correct>256, the variance of the marks</button><button class="opt" type="button">36, the covariance</button></div><p class="fb" hidden aria-live="polite">With <span class="vec">u</span> = (0, 1), <span class="vec">u</span><sup>T</sup><span class="vec">C</span><span class="vec">u</span> picks out the bottom-right entry, 256: the shadows on the marks' axis are the marks themselves, measured from 60. <a href="../../../statistics/covariance-matrix/#l1">Statistics lesson 12</a> read every direction this way. The spread is a variance, so it is 16 squared.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Fruit layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Two numbers into one</a></li>
+    <li><a href="#l2"><span>2</span>The axes of the covariance matrix</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: units decide the axes</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: by hand, and by the SVD</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: more than two variables</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Two numbers into one: the shadow that loses least</h2>
+  </div>
+  <div class="prose">
+    <p>Measure each student from the mean point (6, 60): student 15, with 11 hours and 81 marks, becomes the arrow (5, 21). Choose a line through the mean point with a unit arrow <span class="vec">u</span> along it. <a href="../../projection/#l2">Lesson 15</a> drops each student onto the line: the shadow is <span class="m">z</span> = (5, 21) · <span class="vec">u</span> copies of <span class="vec">u</span>. The one number <span class="m">z</span> is the student's <a href="../../#term-principal-component-score">score</a> on that line, and the shadow is the point it rebuilds.</p>
+    <p>Each student's arrow is its shadow plus its gap, at a right angle, so Pythagoras splits it: arrow² = <span class="m">z</span>² + gap². Take the mean over the fifteen. The arrows' squares add up to the variance of the hours plus the variance of the marks, 9 + 256 = 265, the trace of <span class="vec">C</span>. So for every line, what the shadows keep plus what the gaps lose is 265, as <a href="../../../statistics/covariance-matrix/#l5">Statistics lesson 12</a> found along and across. Keeping the most and losing the least are the same aim.</p>
+    <p>What the shadows keep is the spread along <span class="vec">u</span>, <span class="vec">u</span><sup>T</sup><span class="vec">C</span><span class="vec">u</span>. Lesson 20 showed that for a symmetric matrix this is largest along the eigenvector with the larger eigenvalue. For the fifteen that is <span class="vec">q</span><sub>1</sub> ≈ (0.141, 0.990), with eigenvalue 261.14: the long way of the cloud, 7.00 marks per hour, that <a href="../../symmetric-matrices/#challenge-20-3">lesson 20's Canopy</a> found. This direction is the first <a href="../../#term-principal-component">principal component</a>. The second is perpendicular to it, <span class="vec">q</span><sub>2</sub> ≈ (−0.990, 0.141), and it keeps what is left, 3.86. Finding these directions is <a href="../../#term-principal-component-analysis">principal component analysis</a>, or PCA; the directions are also called the principal axes.</p>
+  </div>
+  <div class="eq big" aria-label="Kept plus lost equals 265 for every line; the best line keeps 261.14 and loses 3.86.">kept + lost = 265 for every line; the best: 261.14 + 3.86</div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A pencil's shadow, or a cloud's</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">At a desk</p>
+        <h3>A pencil in torchlight</h3>
+        <p>Hold a pencil between a torch and the wall and turn it. Its shadow is longest when the pencil lies flat to the wall, and shortest when it points at the torch. The longest shadow shows the pencil's own long way.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">The fifteen</p>
+        <h3>A cloud on a turning line</h3>
+        <p>Turn the line through the cloud. The shadows spread most along the first principal component, and least along the line at right angles to it. The widest spread of shadows shows the cloud's long way.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>In both, the long way is where the shadow is widest, and the short way is at a right angle to it. The comparison breaks at the units. A pencil is 18 centimetres long in any light, measured in centimetres or in inches. The cloud's long way is set by how hours and marks are measured: the plate counts one hour as long as one mark, and a different choice, such as marks out of 10, gives a different long way. Layer 3 shows how much.</p>
+    </div>
+  </div>
+
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Student 15 is (5, 21) from the mean point. What is student 15's score on the first principal component, <span class="vec">q</span><sub>1</sub> ≈ (0.141, 0.990)?</p><div class="opts"><button class="opt" type="button">81, the mark, because the line runs almost along the marks</button><button class="opt" type="button" data-correct>About 21.5, the dot product (5, 21) · <span class="vec">q</span><sub>1</sub></button><button class="opt" type="button">(9.04, 81.28), the point where the shadow lands</button></div><p class="fb" hidden aria-live="polite">The score is one number: 5 × 0.141 + 21 × 0.990 ≈ 21.5, how far along the line the shadow lies from the mean point. The point (9.04, 81.28) is the shadow rebuilt from the score, the mean point plus 21.5 copies of <span class="vec">q</span><sub>1</sub>. The mark 81 is measured from 0, not along the line.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Which line through the mean point gives the shadows the largest spread, and so the shortest gaps?</p><div class="opts"><button class="opt" type="button">The regression line, mark = 36 + 4 × hours, because it is the best line through the cloud</button><button class="opt" type="button" data-correct>The line of slope 7.00 marks per hour, along <span class="vec">q</span><sub>1</sub></button><button class="opt" type="button">The marks' axis, because the marks spread the most</button></div><p class="fb" hidden aria-live="polite">Along <span class="vec">q</span><sub>1</sub> the shadows keep 261.14. The regression line keeps about 258.41 and the marks' axis 256. The regression line is best at a different job: it makes the vertical gaps smallest, to predict a mark from hours. The first principal component makes the gaps at right angles smallest, treating hours and marks alike.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The principal components are the eigenvectors of the covariance matrix</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 20's spectral theorem writes the covariance matrix as a stretch along perpendicular axes:</p>
+  </div>
+  <div class="eq big" aria-label="C equals Q D Q transpose, where the columns of Q are the principal components and D holds the variances 261.14 and 3.86.">The statement: <span class="vec">C</span> = <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>, &nbsp; <span class="vec">z</span> = <span class="vec">Q</span><sup>T</sup>(<span class="vec">x</span> − <span class="vec">x̄</span>)</div>
+  <div class="prose">
+    <p>The columns of <span class="vec">Q</span> are the principal components <span class="vec">q</span><sub>1</sub> and <span class="vec">q</span><sub>2</sub>, the larger eigenvalue first. A student <span class="vec">x</span>, measured from the mean point <span class="vec">x̄</span>, gets two scores, <span class="vec">z</span> = <span class="vec">Q</span><sup>T</sup>(<span class="vec">x</span> − <span class="vec">x̄</span>): their coordinates in the grid of <span class="vec">q</span><sub>1</sub> and <span class="vec">q</span><sub>2</sub>. <span class="vec">Q</span> is an orthogonal matrix, so <span class="vec">Q</span><sup>T</sup> only turns the cloud (<a href="../../gram-schmidt/#l2">lesson 17</a>): every distance and every total spread stays the same.</p>
+    <p>Three facts follow. The variances of the two scores are the eigenvalues in <span class="vec">D</span>, 261.14 and 3.86. The covariance of the two scores is 0, because the covariance matrix of the turned cloud is <span class="vec">Q</span><sup>T</sup><span class="vec">C</span><span class="vec">Q</span> = <span class="vec">D</span>: the new variables do not lean together, though hours and marks do. And the share of the spread that the first score keeps is its eigenvalue over the trace, 261.14 ÷ 265 ≈ 98.5%, the <a href="../../#term-proportion-of-variance-explained">proportion of variance explained</a>. To keep one number per student, keep the first score and rebuild each student as <span class="vec">x̄</span> + <span class="m">z</span><sub>1</sub><span class="vec">q</span><sub>1</sub>.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 2, turn the cloud, keep only the first score, then turn back. Where do the fifteen rebuilt points lie?</summary>
+    <p>On one line through the mean point, along <span class="vec">q</span><sub>1</sub>, at 7.00 marks per hour: the shadows of Plate 1's best line. Their covariance matrix is 261.14 <span class="vec">q</span><sub>1</sub><span class="vec">q</span><sub>1</sub><sup>T</sup> ≈ <span class="mat"><span>5.22</span><span>36.54</span><span>36.54</span><span>255.92</span></span>, which crushes the plane onto that line.</p>
+  </details>
+  <div class="plate" id="plate-2">
+    <p class="plate-title"><b>Plate 2</b> · Turn the cloud onto its axes</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="turnCv" class="plane" aria-label="The fifteen as crimson points measured from their mean point, one unit as long as the other. The first principal component is a green line and the second a dashed slate line. The steps turn the cloud so that the green line lies across, keep only the first score, and turn back."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Step through: the cloud measured from its mean point, turned by <span class="vec">Q</span><sup>T</sup>, with the second score dropped, and turned back by <span class="vec">Q</span>.</p>
+        <div class="row" role="group" aria-label="Step">
+          <button class="tog" type="button" data-s="0" aria-pressed="true">Centred</button>
+          <button class="tog" type="button" data-s="1" aria-pressed="false">1 · Turn</button>
+          <button class="tog" type="button" data-s="2" aria-pressed="false">2 · Keep one score</button>
+          <button class="tog" type="button" data-s="3" aria-pressed="false">3 · Turn back</button>
+        </div>
+        <div class="row" role="group" aria-label="Units">
+          <button class="tog" type="button" data-u="raw" aria-pressed="true">Hours and marks</button>
+          <button class="tog" type="button" data-u="std" aria-pressed="false">Standard scores</button>
+        </div>
+        <dl class="ro">
+          <dt>Drawn</dt><dd id="tuWhat"></dd>
+          <dt>Covariance matrix</dt><dd id="tuC"></dd>
+          <dt>Total spread</dt><dd id="tuTot"></dd>
+        </dl>
+        <p class="status" id="tuStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This fruit loads two libraries: this leaf's <a href="../../sam.js">sam.js</a>, which gains <code>principalComponents</code> with this fruit, and the <a href="../../../statistics/sam.js">Statistics sam.js</a>, for <code>covarianceMatrix</code>, <code>meanPoint</code> and <code>zScores</code>. <code>principalComponents</code> calls <code>spectral</code> on the covariance matrix and turns every student with <code>transpose</code> of <span class="vec">Q</span>.</p>
+<pre><code>var hours = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var marks = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+covarianceMatrix([hours, marks])          // [[9, 36], [36, 256]]
+var pc = principalComponents([hours, marks]);
+column(pc.Q, 1)                           // about [0.141, 0.990], the first principal component
+pc.D                                      // about [261.14, 0, 0, 3.86]: the variances of the scores
+covarianceMatrix(pc.scores)               // about [[261.14, 0], [0, 3.86]]: the scores do not lean together
+pc.kept                                   // about 0.985
+add(pc.centre, scale(pc.scores[0][14], column(pc.Q, 1)))   // about [9.04, 81.28]: student 15 rebuilt
+principalComponents([zScores(hours), zScores(marks)]).kept // 0.875</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Hours and marks have a covariance of 36. What is the covariance of the fifteen's first and second scores?</p><div class="opts"><button class="opt" type="button">36, because turning the cloud does not change how it leans</button><button class="opt" type="button" data-correct>0</button><button class="opt" type="button">0.75, the correlation</button></div><p class="fb" hidden aria-live="polite">The covariance matrix of the scores is <span class="vec">Q</span><sup>T</sup><span class="vec">C</span><span class="vec">Q</span> = <span class="vec">D</span>, which has 0 off its diagonal. Turning keeps the total spread, 265, but it changes how that spread is shared between the two directions, and along the principal axes nothing is left over to lean.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>Another cloud's covariance matrix has eigenvalues 12 and 4. What share of its spread does the first principal component keep?</p><div class="opts"><button class="opt" type="button" data-correct>75%, 12 ÷ (12 + 4)</button><button class="opt" type="button">About 63%, √12 ÷ (√12 + √4)</button><button class="opt" type="button">33%, 4 ÷ 12</button></div><p class="fb" hidden aria-live="polite">The eigenvalues are the variances of the two scores, and the variances add up to the total spread, 16, the trace. So the first keeps 12 ÷ 16 = 75%. Square roots give standard deviations, and standard deviations do not add up this way.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this fruit. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: how units decide the axes, PCA by hand and by the singular value decomposition, and datasets with more than two variables. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The end of the route, and the promise to the next fruit</a>, are at the end of this page.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Units decide the axes: covariance or correlation</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Why the 98.5% is mostly the marks' units, and what standard scores do.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>The hook's 98.5% sounds as if the fifteen lie almost on a line. But the marks' axis alone keeps 256 of the 265, because marks run over about 50 numbers and hours over about 9. PCA on raw numbers ranks the variables by the size of their numbers. Change the units and the axes move. With the hours in minutes, <span class="vec">C</span> becomes <span class="mat"><span>32,400</span><span>2,160</span><span>2,160</span><span>256</span></span>, and the first principal component lies only 3.8° from the hours' axis, keeping 99.7%. Nothing about the students changed.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: keep the hours, but mark the tests out of 10. Which way does the first principal component point now?</summary>
+    <p>Between the two axes, about 24.1° from the hours' axis, keeping about 91.8%. <span class="vec">C</span> becomes <span class="mat"><span>9</span><span>3.6</span><span>3.6</span><span>2.56</span></span>, so now the hours have the larger numbers. Try it in Plate 3.</p>
+  </details>
+  <div class="plate" id="plate-3">
+    <p class="plate-title"><b>Plate 3</b> · Units decide the axes</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="unitCv" class="plane" aria-label="The fifteen as crimson points measured from their mean point in the chosen units, one unit as long as the other. The first principal component is a green line and the second a dashed slate line."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose the units. The plate always draws one unit across as long as one unit up, as PCA treats them.</p>
+        <div class="row" role="group" aria-label="Hours in">
+          <button class="tog" type="button" data-h="1" aria-pressed="true">Hours</button>
+          <button class="tog" type="button" data-h="60" aria-pressed="false">Minutes</button>
+        </div>
+        <div class="row" role="group" aria-label="Marks out of">
+          <button class="tog" type="button" data-k="1" aria-pressed="true">Marks out of 100</button>
+          <button class="tog" type="button" data-k="0.1" aria-pressed="false">Marks out of 10</button>
+        </div>
+        <div class="row">
+          <button class="tog" type="button" id="unitStd" aria-pressed="false">Standard scores</button>
+        </div>
+        <dl class="ro">
+          <dt>Covariance matrix</dt><dd id="unC"></dd>
+          <dt>First component</dt><dd id="unQ"></dd>
+          <dt>From the hours' axis</dt><dd id="unAng"></dd>
+          <dt>Share kept</dt><dd id="unKept"></dd>
+        </dl>
+        <p class="status" id="unStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>Standard scores.</strong> <a href="../../../statistics/standard-scores/#l2">Statistics lesson 5</a> measures each variable in its own standard deviations. Then <span class="vec">C</span> becomes the <a href="../../../statistics/#term-correlation-matrix">correlation matrix</a> <span class="vec">R</span> = <span class="mat"><span>1</span><span>0.75</span><span>0.75</span><span>1</span></span>, and no unit can win. Its eigenvalues are 1 + 0.75 = 1.75 and 1 − 0.75 = 0.25, along the diagonals (1, 1) ÷ √2 and (−1, 1) ÷ √2, and the first keeps 1.75 ÷ 2 = 87.5%.</p>
+    <p>Say it plainly: every 2 × 2 correlation matrix gives the diagonals. <span class="vec">R</span> is <span class="vec">I</span> plus <span class="m">r</span> times the swap <span class="mat"><span>0</span><span>1</span><span>1</span><span>0</span></span>, and the swap's eigenvectors, (1, 1) and (−1, 1), do not depend on <span class="m">r</span>. The eigenvalues are 1 ± <span class="m">r</span>, so the first component is (1, 1) when <span class="m">r</span> is positive and (−1, 1) when it is negative, and it keeps (1 + |<span class="m">r</span>|) ÷ 2. With two standardised variables, PCA adds nothing to the correlation. With three or more, it does (Layer 5).</p>
+    <p>Which to use? When the variables are in different units, like hours and marks, standardise first, or the axes report the units. When they share a unit, like two tests marked out of 100, the raw covariance matrix keeps the fact that one test spreads more.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Measure the hours in minutes and keep the marks out of 100. Where does the first principal component of the fifteen point?</p><div class="opts"><button class="opt" type="button">Still at 7.00 marks per hour: changing units does not change the students</button><button class="opt" type="button" data-correct>Almost along the hours, because the minutes are now the larger numbers</button><button class="opt" type="button">Along the diagonal, as in standard scores</button></div><p class="fb" hidden aria-live="polite">The variance of the hours becomes 9 × 60² = 32,400, far above the marks' 256, so the long way lies about 3.8° from the hours' axis. The students did not change, but PCA on raw numbers reads their units. Only standard scores give the diagonal.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">By hand, and by the singular value decomposition</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">The eigenvalues of C from its trace and determinant, and the same axes from the SVD of the data.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>The eigenvalues.</strong> <span class="vec">C</span> has trace 9 + 256 = 265 and determinant 9 × 256 − 36² = 1,008. The eigenvalues add up to the trace and multiply to the determinant, so they solve λ² − 265λ + 1,008 = 0: λ = (265 ± √66,193) ÷ 2, about 261.14 and 3.86.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The first direction.</strong> The null space of <span class="vec">C</span> − 261.14<span class="vec">I</span> (<a href="../../column-space-and-null-space/">lesson 14</a>) holds (36, 261.14 − 9) = (36, 252.14), from its first row. Its length is about 254.70, so <span class="vec">q</span><sub>1</sub> ≈ (0.141, 0.990). The second direction is a quarter turn of it.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The scores.</strong> Each student's first score is the dot product of their arrow from (6, 60) with <span class="vec">q</span><sub>1</sub>. Student 2, at 3 hours and 33 marks, is (−3, −27) from the mean point, with first score about −27.15.</p>
+    </div></li>
+  </ol>
+  <div class="prose">
+    <p><strong>The same axes from the data, by the SVD.</strong> Put the fifteen arrows from the mean point as the rows of a matrix <span class="vec">A</span>, with fifteen rows and two columns. Then <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="mat"><span>135</span><span>540</span><span>540</span><span>3,840</span></span> = 15<span class="vec">C</span>, as <a href="../../../statistics/covariance-matrix/#l4">Statistics lesson 12</a> found. <a href="../../singular-value-decomposition/#l2">Lesson 21</a> takes the right singular vectors of <span class="vec">A</span> from the eigenvectors of <span class="vec">A</span><sup>T</sup><span class="vec">A</span>, so they are the principal components. That answers lesson 21's last question: the first right singular vector <span class="vec">v</span><sub>1</sub> of the fifteen points along (0.141, 0.990). The singular values are √(15 × 261.14) ≈ 62.59 and √(15 × 3.86) ≈ 7.61, and <span class="vec">A</span><span class="vec">v</span><sub>1</sub> = σ<sub>1</sub><span class="vec">u</span><sub>1</sub> lists the fifteen first scores. <a href="../../singular-value-decomposition/#l5">Lesson 21's Layer 5</a> showed that a machine that is not square still has an SVD; this is one. Statistical software usually computes PCA this way, from the SVD of the centred data, without forming <span class="vec">C</span>.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>The fifteen's centred matrix <span class="vec">A</span> has largest singular value about 62.59. What is the variance of the first scores?</p><div class="opts"><button class="opt" type="button">About 62.59, the singular value itself</button><button class="opt" type="button" data-correct>About 261.14, 62.59² ÷ 15</button><button class="opt" type="button">About 4.17, 62.59 ÷ 15</button></div><p class="fb" hidden aria-live="polite">σ<sub>1</sub>² is the largest eigenvalue of <span class="vec">A</span><sup>T</sup><span class="vec">A</span>, which is 15<span class="vec">C</span>, so the variance is 62.59² ÷ 15 ≈ 3,917.1 ÷ 15 ≈ 261.14. The singular value is the length of the arrow of fifteen first scores, not their variance.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">More than two variables: how many components to keep</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Three exam papers, a share kept for each component, and where PCA came from.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>With <span class="m">k</span> variables, <span class="vec">C</span> is <span class="m">k</span> by <span class="m">k</span> and symmetric, so it has <span class="m">k</span> perpendicular eigenvectors: <span class="m">k</span> principal components, each keeping its eigenvalue's share of the trace. Statistics lesson 12's three invented exam papers have <span class="vec">C</span> = <span class="mat m3"><span>100</span><span>40</span><span>30</span><span>40</span><span>64</span><span>36</span><span>30</span><span>36</span><span>81</span></span>, trace 245. A computer finds its eigenvalues, about 153.95, 59.73 and 31.32. The first component keeps about 62.8%, the first two about 87.2%.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the first component of the three papers is about (0.675, 0.513, 0.531). What does it measure?</summary>
+    <p>A weighted total of the three papers: every weight has the same sign, so a student who does well on all three scores high. The second component, about (−0.671, 0.128, 0.730), sets the first paper against the third. Reading what a component measures is part of the work, and it is not always this clear.</p>
+  </details>
+  <div class="prose">
+    <p>A common rule keeps components until their shares add up to a chosen amount, such as 90%; another draws the eigenvalues largest first and keeps those before the line flattens. Either way, a few scores per student replace many variables, at a known cost: the eigenvalues left out.</p>
+    <p>Karl Pearson described the line and plane of closest fit to a cloud of points in 1901, and Harold Hotelling named the principal components in 1933. The same pieces σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup> that rebuild a cloud from a few scores rebuild a picture from a few patterns: the image compression fruit, which hangs from lesson 21, keeps the largest of them. It is still to be written.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Principal component analysis turns a dataset onto the perpendicular eigenvectors of its covariance matrix: the scores along them do not lean together, their variances are the eigenvalues, and the first few keep the largest share of the spread. The units decide the axes, so standardise when they differ.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1" data-level="seed" data-mode="number" data-answer="80" data-tolerance="0.1">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Two quizzes of equal spread</h3></div>
+  <p class="needs">Needs: this fruit (Layers 1 and 2).</p>
+  <p>Two quizzes are marked in the same units. Each has variance 25, and their covariance is 15. What percentage of the total spread does the first principal component keep? Commit a number of percent.</p>
+  <form class="commit"><label><span>Share kept, in %</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the covariance matrix. What is its trace?</p></details><details class="hint"><summary>Hint 2</summary><p>The matrix is 25 times a matrix with 1 on its diagonal and 0.6 off it. What are that matrix's eigenvalues?</p></details><details class="hint"><summary>Hint 3</summary><p>The eigenvalues of <span class="mat"><span>25</span><span>15</span><span>15</span><span>25</span></span> are 25 + 15 and 25 − 15.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="vec">C</span> = <span class="mat"><span>25</span><span>15</span><span>15</span><span>25</span></span> = 25 <span class="mat"><span>1</span><span>0.6</span><span>0.6</span><span>1</span></span>. Its eigenvectors are the diagonals, as for any correlation matrix, with eigenvalues 25 × 1.6 = 40 and 25 × 0.4 = 10. The trace is 50, so the first component keeps 40 ÷ 50 = <strong>80%</strong>.</p><p>Equal variances make the covariance matrix a multiple of a correlation matrix, so the diagonals are the axes without standardising: the first component is the sum of the two quizzes, the second their difference.</p></details>
+</article>
+<article class="challenge" id="challenge-2" data-level="branch" data-mode="number" data-answer="83.833" data-tolerance="0.05">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Rebuild a mark from one standard score</h3></div>
+  <p class="needs">Needs: this fruit (Layers 2 and 3), <a href="../../../statistics/standard-scores/">lesson 5 of Statistics</a>.</p>
+  <p>Put the fifteen in standard scores and keep one number per student: the first principal component score. Rebuild student 15 (11 hours, 81 marks) from that one number, and turn the result back into marks out of 100. What mark do you get? Commit a decimal to two places.</p>
+  <form class="commit"><label><span>Rebuilt mark</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Student 15's standard scores are (11 − 6) ÷ 3 for hours and (81 − 60) ÷ 16 for the mark.</p></details><details class="hint"><summary>Hint 2</summary><p>In standard scores the first component is (1, 1) ÷ √2. Its shadow of a point (<span class="m">a</span>, <span class="m">b</span>) is the point ((<span class="m">a</span> + <span class="m">b</span>) ÷ 2, (<span class="m">a</span> + <span class="m">b</span>) ÷ 2).</p></details><details class="hint"><summary>Hint 3</summary><p>The rebuilt mark's standard score is (5/3 + 21/16) ÷ 2. Undo the standard score: 60 + 16 times it.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Student 15 is (5/3, 21/16) ≈ (1.667, 1.313) in standard scores. The first component is (1, 1) ÷ √2, so the score is (1.667 + 1.313) ÷ √2 ≈ 2.107, and the rebuilt point is 2.107 ÷ √2 × (1, 1) ≈ (1.490, 1.490), the mean of the two standard scores in both places. The mark is 60 + 16 × 1.490 = 503 ÷ 6 ≈ <strong>83.83</strong>, and the hours 6 + 3 × 1.490 ≈ 10.47.</p><p>Keeping one score in standard units pulls the two standard scores together: the mark rises from 81 and the hours fall from 11. In hours and marks the same student is rebuilt at about (9.04, 81.28), with the mark almost kept, because there the first component lies almost along the marks.</p></details>
+</article>
+<article class="challenge" id="challenge-3" data-level="canopy" data-mode="number" data-answer="87.27" data-tolerance="0.05">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>A spin and the total</h3></div>
+  <p class="needs">Needs: this fruit (Layers 1 and 2), <a href="../../../probability/probability-of-an-event/">lesson 1 of Probability</a> (the 36 pairs of two spins), <a href="../../../statistics/covariance/">lesson 7 of Statistics</a> and <a href="../../singular-value-decomposition/">lesson 21</a>.</p>
+  <p>Spin a dial marked 1 to 6 twice, and record two numbers: the first spin, and the total of both spins. Over the 36 equally likely pairs, both numbers are in the dial's own units, so use their covariance matrix as it is. What percentage of the total spread does the first principal component keep? Commit a number of percent to two decimal places.</p>
+  <form class="commit"><label><span>Share kept, in %</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>One spin has variance <span class="m">s</span> = 35/12. The two spins have covariance 0. What are the variance of the total and its covariance with the first spin?</p></details><details class="hint"><summary>Hint 2</summary><p>The covariance matrix is <span class="m">s</span> times <span class="mat"><span>1</span><span>1</span><span>1</span><span>2</span></span>. Where has that matrix appeared before?</p></details><details class="hint"><summary>Hint 3</summary><p>It is <span class="vec">H</span><sup>T</sup><span class="vec">H</span> for lesson 21's shear, with eigenvalues about 2.618 and 0.382.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The total's variance is <span class="m">s</span> + <span class="m">s</span> = 2<span class="m">s</span>, because the spins do not lean together, and its covariance with the first spin is <span class="m">s</span> + 0 = <span class="m">s</span>. So <span class="vec">C</span> = <span class="m">s</span> <span class="mat"><span>1</span><span>1</span><span>1</span><span>2</span></span>, which is <span class="m">s</span> times <span class="vec">H</span><sup>T</sup><span class="vec">H</span> from lesson 21. Its eigenvalues are <span class="m">s</span> times (3 ± √5) ÷ 2, about 2.618<span class="m">s</span> and 0.382<span class="m">s</span>, the golden ratio squared and its inverse squared. The trace is 3<span class="m">s</span>, so the first component keeps (3 + √5) ÷ 6 ≈ <strong>87.27%</strong>. The value of <span class="m">s</span> cancels.</p><p>The first component points along about (0.526, 0.851), 58.3° from the first spin's axis: lesson 21's <span class="vec">v</span><sub>1</sub> for the shear. In standard scores it would be the diagonal instead, keeping (1 + 1/√2) ÷ 2 ≈ 85.36%, because the correlation is 1/√2.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>the end of Route 4, and the fruit it opens</b></p>
+  <p>This fruit ends the Shape of data route: from a standard score and a correlation to the covariance matrix, read as a symmetric machine and taken apart by its eigenvectors. The cloud of fifteen students became one number each, at a known cost. The image compression fruit, which hangs from <a href="../../singular-value-decomposition/#l5">lesson 21</a>, does the same to a picture: it keeps the largest pieces σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup> of the picture's matrix. It is still to be written.</p>
+  <p class="exit">A grey picture is a table of numbers, one for each dot. If you keep only its largest pieces σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup>, how many numbers must you store?</p>
+  <p class="small routes">The lessons the Shape of data route added, in the order they were built. Linear algebra: <a href="../../gram-schmidt/">17, orthonormal bases and Gram–Schmidt</a>. Statistics and data: <a href="../../../statistics/standard-scores/">5, standard scores</a>; <a href="../../../statistics/correlation/">9, correlation</a>; <a href="../../../statistics/covariance-matrix/">12, the covariance matrix</a>. Linear algebra: <a href="../../symmetric-matrices/">20, symmetric matrices</a>; <a href="../../singular-value-decomposition/">21, the singular value decomposition</a>. The route also stands on lessons 1 to 12, 14 to 16, 18 and 19 of this leaf and lessons 1, 2, 6, 7 and 8 of Statistics and data, which the <a href="../hill-cipher/">Cipher route</a>, the <a href="../pagerank/">Ranking route</a> and the <a href="../linear-regression/">Best line route</a> built first.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>This fruit hangs from lessons 20 and 21 and ends Route 4, the Shape of data route. It is not counted among the leaf's 21 lessons. Statistics lesson 12 built the covariance matrix and read the spread along any direction from it; lesson 20 showed that a symmetric matrix stretches along perpendicular eigenvectors, and its Canopy found the long way of the fifteen; lesson 21 found the same axes for any matrix through <span class="vec">A</span><sup>T</sup><span class="vec">A</span>. The fruit turns these into a method: describe a dataset by its scores along the eigenvectors of its covariance matrix, keep the first few, and know what is lost.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1 asks for one number per student and lets the learner turn a line through the cloud, watching the gaps, before principal components are named. It draws hours and marks at the same scale, because PCA treats one hour and one mark as equal lengths; the cloud is therefore a tall thin stripe, which is itself the point of Layer 3. The numbers and the best line open only after the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks for the share the best line keeps (about 98.5%), against the regression line's R² (56.25%), the correlation and the standard-units share (87.5%); its feedback adds at once that the marks' axis alone keeps 96.6%. Layer 2 asks where the rebuilt points lie; Layer 3 asks where the first component points with marks out of 10 (about 24.1° from the hours); Layer 5 asks what the first of three components measures.</li>
+      <li><strong>Misconception first.</strong> "The first principal component is the regression line" is cleared in Layer 1 by Check 2 and by the split kept + lost = 265 (the regression line keeps about 258.41). "PCA finds the shape of the data, whatever the units" is set up by the pair (a pencil's shadow does not depend on units; a cloud's long way does) and cleared in Layer 3.</li>
+      <li><strong>Statement.</strong> <span class="vec">C</span> = <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>; scores <span class="vec">z</span> = <span class="vec">Q</span><sup>T</sup>(<span class="vec">x</span> − <span class="vec">x̄</span>) with covariance matrix <span class="vec">D</span>; the proportion of variance explained λ<sub>1</sub> ÷ trace. For the fifteen, the eigenvalues (265 ± √66,193) ÷ 2 ≈ 261.14 and 3.86, directions (0.141, 0.990) and (−0.990, 0.141), share 98.5%. These directions and spreads were first stated in the solution of lesson 20's Canopy (slope 7.00), which the fruit links and does not set again. sam.js gains <code>principalComponents</code> for the fruit.</li>
+      <li><strong>Application.</strong> Units: minutes give <span class="vec">C</span> = [32,400 2,160; 2,160 256], first component 3.8° from the hours' axis, 99.7%; marks out of 10 give [9 3.6; 3.6 2.56], 24.1°, 91.8%. Standard scores give the correlation matrix, whose eigenvectors are the diagonals for every 2 × 2 correlation matrix with <span class="m">r</span> not 0 (eigenvalues 1 ± <span class="m">r</span>), so two standardised variables give nothing beyond the correlation; for the fifteen, 87.5%.</li>
+      <li><strong>Specifics.</strong> The eigenvalues from trace 265 and determinant 1,008; the first eigenvector from the null space of <span class="vec">C</span> − λ<sub>1</sub><span class="vec">I</span>; student 2's first score, −27.15. The SVD of the centred 15 × 2 matrix: <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = 15<span class="vec">C</span>, singular values about 62.59 and 7.61, <span class="vec">v</span><sub>1</sub> ≈ (0.141, 0.990), which answers lesson 21's exit question. R's <code>prcomp</code> documents that it computes PCA by the SVD of the centred data matrix rather than from the covariance matrix.</li>
+      <li><strong>Exploration.</strong> Statistics lesson 12's three invented exam papers: eigenvalues about 153.95, 59.73 and 31.32 (trace 245), shares 62.8% and 87.2% for the first one and two; first component about (0.675, 0.513, 0.531), second about (−0.671, 0.128, 0.730). History: K. Pearson, "On lines and planes of closest fit to systems of points in space", Philosophical Magazine, series 6, volume 2 (1901), pages 559 to 572; H. Hotelling, "Analysis of a complex of statistical variables into principal components", Journal of Educational Psychology 24 (1933), pages 417 to 441 and 498 to 520.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a score is the mark, or a point. Q2: the first component is the regression line, or the axis of the larger variance. Q3: the scores lean together as hours and marks do. Q4: shares are taken from standard deviations. Q5: units do not change the components. Q6: a singular value is the variance of the scores.</li>
+      <li><strong>Challenges.</strong> Seed 1 is hard because equal variances must be read as a multiple of a correlation matrix, so the diagonals and the eigenvalues 40 and 10 follow without computing (80%). Branch 2 combines standard scores (Statistics lesson 5) with a rebuild from one score and the way back to marks; the reframe is that the rebuilt point is the mean of the two standard scores in both places (503 ÷ 6 ≈ 83.83). Canopy 3 crosses into Probability and lesson 21: the first spin and the total have covariance matrix (35/12)[1 1; 1 2], the shear's <span class="vec">H</span><sup>T</sup><span class="vec">H</span>, so the share is (3 + √5) ÷ 6 ≈ 87.27%, with the golden ratio in its eigenvalues; checked over all 36 pairs.</li>
+      <li><strong>Plate purposes.</strong> Plate 1: one number per student, the shadow on a turning line, and what the gaps lose; the best line keeps most. Plate 2: the scores are the cloud turned by <span class="vec">Q</span><sup>T</sup>, their covariance matrix is diagonal, and keeping one score rebuilds the cloud on the first axis. Plate 3: the units decide the axes, and standard scores give the diagonals.</li>
+      <li><strong>Choices recorded.</strong> The page is a fruit, so its plates are numbered 1 to 3 without a lesson number and it carries no lesson strip; its eyebrow says fruit. Data points are crimson, the turning line and the shadows grey-blue, a principal component found green, the second component and the axes slate. Every plate draws its two units at the same scale. No plate shows a single student's score or a challenge's matrix. The fifteen are the Statistics leaf's cast object, unchanged. Every number on the page was computed by script and checked with the two libraries.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1 to 3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../../sam.js (principalComponents, spectral, dot) and ../../../statistics/sam.js
+   (covarianceMatrix, zScores); drawing from PL in assets/plane.js.
+   The fifteen are the Statistics leaf's invented students (../../../statistics/data/fifteen.csv). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function th(n, d){ var s = fmt(n, d === undefined ? 2 : d), m = s.match(/^(−?)(\d+)(.*)$/); if (!m) return s; return m[1] + m[2].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + m[3]; }
+function matText(S, d){ return '[' + th(S[0][0], d) + ' ' + th(S[0][1], d) + '; ' + th(S[1][0], d) + ' ' + th(S[1][1], d) + ']'; }
+var HOURS = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var MARKS = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+var PC = principalComponents([HOURS, MARKS]), Q1 = column(PC.Q, 1);
+var DEV = HOURS.map(function(h, i){ return [h - 6, MARKS[i] - 60]; });
+/* a square frame, one unit across as long as one unit up */
+function frame(p, step, names){
+  var c = p.ctx, r = p.r, k;
+  c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+  for (k = Math.ceil(r.x0 / step) * step; k <= r.x1; k += step){ c.moveTo(p.X(k), 0); c.lineTo(p.X(k), p.H); }
+  for (k = Math.ceil(r.y0 / step) * step; k <= r.y1; k += step){ c.moveTo(0, p.Y(k)); c.lineTo(p.W, p.Y(k)); }
+  c.stroke();
+  c.strokeStyle = C.muted; c.globalAlpha = 0.6; c.lineWidth = 1.25; c.beginPath();
+  c.moveTo(0, p.Y(0)); c.lineTo(p.W, p.Y(0)); c.moveTo(p.X(0), 0); c.lineTo(p.X(0), p.H); c.stroke(); c.globalAlpha = 1;
+  c.fillStyle = C.muted; c.font = '10.5px ' + P.MONO; c.textAlign = 'center'; c.textBaseline = 'top';
+  for (k = Math.ceil(r.x0 / step) * step; k < r.x1; k += step){ if (Math.abs(k) < 1e-9 || k <= r.x0) continue; c.fillText(th(k), p.X(k), p.Y(0) + 4); }
+  c.textAlign = 'left'; c.textBaseline = 'bottom';
+  for (k = Math.ceil(r.y0 / step) * step; k < r.y1; k += step){ if (Math.abs(k) < 1e-9 || k <= r.y0) continue; c.fillText(th(k), 4, p.Y(k) - 2); }
+  c.font = '11px ' + P.MONO;
+  c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText(names[0], p.W - 6, p.Y(0) - 4);
+  c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText(names[1], p.X(0) + 6, 6);
+  c.restore();
+}
+function radius(p){ return P.clamp(p.W / 75, 3.5, 5.5); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+
+/* ========== Plate 1: one number per student ========== */
+(function(){
+  var cv = $('heroCv'), st = $('heroStatus'), p = new P.Plane(cv, { x0: -32, x1: 32, y0: -32, y1: 32 });
+  var ang = 45, predicted = false, best = false, bb = $('heroBest'), mb = $('heroMarks'), BEST = Math.atan2(Q1[1], Q1[0]) * 180 / Math.PI;
+  function u(){ var t = ang * Math.PI / 180; return [Math.cos(t), Math.sin(t)]; }
+  function kept(){ var w = u(), S = covarianceMatrix([HOURS, MARKS]); return w[0] * w[0] * S[0][0] + 2 * w[0] * w[1] * S[0][1] + w[1] * w[1] * S[1][1]; }
+  function draw(){
+    p.fit(); frame(p, 10, ['hours from 6', 'marks from 60']);
+    var w = u(), rad = radius(p);
+    if (best) p.fullLine(Q1[0], Q1[1], C.eig, { w: 2.5, dash: [8, 5] });
+    p.fullLine(w[0], w[1], C.av, { w: 2.25 });
+    DEV.forEach(function(d){ var z = dot(d, w); p.line(d[0], d[1], z * w[0], z * w[1], C.v, { dash: [3, 3], w: 1.5 }); });
+    DEV.forEach(function(d){ var z = dot(d, w); p.dot(z * w[0], z * w[1], rad * 0.7, C.av); });
+    DEV.forEach(function(d){ p.dot(d[0], d[1], rad, C.v); });
+    p.dot(0, 0, 4, C.ink);
+    p.dot(26 * w[0], 26 * w[1], 8, C.av, { ring: true });
+  }
+  function update(){
+    draw();
+    var k = kept();
+    $('heroAng').textContent = fmt(ang, 1) + '\u00b0';
+    bb.disabled = !predicted;
+    bb.setAttribute('aria-pressed', String(best));
+    mb.setAttribute('aria-pressed', String(Math.abs(ang - 90) < 1e-9));
+    st.className = 'status';
+    if (!predicted){
+      $('heroKept').textContent = $('heroLost').textContent = $('heroShare').textContent = 'predict first';
+      st.textContent = 'Turn the line. Where are the dashed gaps shortest?';
+      return;
+    }
+    $('heroKept').textContent = fmt(k, 2);
+    $('heroLost').textContent = fmt(265 - k, 2);
+    $('heroShare').textContent = fmt(100 * k / 265, 1) + '% of 265';
+    if (Math.abs(ang - BEST) < 0.05){ st.className = 'status on'; st.textContent = 'The first principal component: no line keeps more, and none loses less.'; }
+    else if (Math.abs(ang - 90) < 1e-9) st.textContent = 'The marks\u2019 axis keeps the marks\u2019 own variance, 256, without any help from the hours.';
+    else st.textContent = 'Kept plus lost is 265 for every line. Turn to make the gaps lose less.';
+  }
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  bb.addEventListener('click', function(){ if (bb.disabled) return; best = true; ang = Math.round(BEST * 100) / 100; update(); });
+  mb.addEventListener('click', function(){ ang = 90; update(); });
+  P.draggable(p, function(){ var w = u(); return [{ id: 0, x: 26 * w[0], y: 26 * w[1] }]; }, function(id, a, b){
+    if (Math.hypot(a, b) < 3) return;
+    ang = ((Math.round(Math.atan2(b, a) * 180 / Math.PI) % 180) + 180) % 180; update();
+  });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 }[e.key];
+    if (d === undefined) return; e.preventDefault(); ang = ((Math.round(ang) + d) % 180 + 180) % 180; update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 2: turn the cloud onto its axes ========== */
+(function(){
+  var cv = $('turnCv'), st = $('tuStatus'), p = new P.Plane(cv, { x0: -32, x1: 32, y0: -32, y1: 32 });
+  var sb = all('#plate-2 [data-s]'), ub = all('#plate-2 [data-u]'), s = 0, un = 'raw';
+  function data(){
+    var cols = un === 'raw' ? [HOURS, MARKS] : [zScores(HOURS), zScores(MARKS)];
+    var pc = principalComponents(cols), z = pc.scores, q1 = column(pc.Q, 1), pts;
+    if (s === 0) pts = cols[0].map(function(x, i){ return sub(vec(x, cols[1][i]), pc.centre); });
+    else if (s === 1) pts = z[0].map(function(a, i){ return vec(a, z[1][i]); });
+    else if (s === 2) pts = z[0].map(function(a){ return vec(a, 0); });
+    else pts = z[0].map(function(a){ return scale(a, q1); });
+    return { pc: pc, pts: pts };
+  }
+  function draw(){
+    var g = data(), w = un === 'raw' ? 32 : 3.2, Q = g.pc.Q, rad = radius(p);
+    p.r = { x0: -w, x1: w, y0: -w, y1: w };
+    p.fit(); frame(p, un === 'raw' ? 10 : 1, s === 1 || s === 2 ? ['score 1', 'score 2'] : un === 'raw' ? ['hours from 6', 'marks from 60'] : ['hours, standard', 'marks, standard']);
+    var a1 = s === 1 || s === 2 ? [1, 0] : column(Q, 1), a2 = s === 1 || s === 2 ? [0, 1] : column(Q, 2);
+    p.fullLine(a2[0], a2[1], C.res, { w: 1.75, dash: [6, 5] });
+    p.fullLine(a1[0], a1[1], C.eig, { w: 2.5 });
+    g.pts.forEach(function(q){ p.dot(q[0], q[1], rad, C.v); });
+    p.dot(0, 0, 4, C.ink);
+  }
+  var WHAT = ['every student from the mean point', 'the two scores: the cloud turned by Q\u1d40', 'the first score only', 'the first score turned back by Q'];
+  function update(){
+    draw();
+    var g = data(), S = covarianceMatrix([g.pts.map(function(q){ return q[0]; }), g.pts.map(function(q){ return q[1]; })]), d = un === 'raw' ? 2 : 3;
+    press(sb, 'data-s', s); press(ub, 'data-u', un);
+    $('tuWhat').textContent = WHAT[s];
+    $('tuC').textContent = matText(S, d);
+    $('tuTot').textContent = fmt(S[0][0] + S[1][1], d) + (s >= 2 ? ', ' + fmt(100 * g.pc.kept, 1) + '% kept' : '');
+    st.className = 'status' + (s === 1 ? ' on' : '');
+    st.textContent = ['The green line is the first principal component, the dashed line the second.',
+      'Turned: the axes lie across and up, and the two scores do not lean together. The total spread has not changed.',
+      'The second score is dropped. What is left is one number per student.',
+      'Turned back, every student lies on the first principal component.'][s];
+  }
+  sb.forEach(function(b){ b.addEventListener('click', function(){ s = +b.getAttribute('data-s'); update(); }); });
+  ub.forEach(function(b){ b.addEventListener('click', function(){ un = b.getAttribute('data-u'); update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 3: units decide the axes ========== */
+(function(){
+  var cv = $('unitCv'), st = $('unStatus'), p = new P.Plane(cv, { x0: -32, x1: 32, y0: -32, y1: 32 });
+  var hb = all('#plate-3 [data-h]'), kb = all('#plate-3 [data-k]'), sb = $('unitStd'), fh = 1, fk = 1, std = false;
+  function cols(){
+    if (std) return [zScores(HOURS), zScores(MARKS)];
+    return [HOURS.map(function(h){ return h * fh; }), MARKS.map(function(m){ return m * fk; })];
+  }
+  function niceStep(w){ var s = Math.pow(10, Math.floor(Math.log10(w))); return w / s > 5 ? s * 2 : w / s > 2 ? s : s / 2; }
+  function draw(){
+    var cs = cols(), pc = principalComponents(cs), D = cs[0].map(function(x, i){ return sub(vec(x, cs[1][i]), pc.centre); });
+    var m = 0; D.forEach(function(d){ m = Math.max(m, Math.abs(d[0]), Math.abs(d[1])); });
+    var w = m * 1.18, rad = radius(p);
+    p.r = { x0: -w, x1: w, y0: -w, y1: w };
+    p.fit(); frame(p, niceStep(w), std ? ['hours, standard', 'marks, standard'] : [fh === 60 ? 'minutes from 360' : 'hours from 6', fk === 1 ? 'marks from 60' : 'marks from 6']);
+    p.fullLine(column(pc.Q, 2)[0], column(pc.Q, 2)[1], C.res, { w: 1.75, dash: [6, 5] });
+    p.fullLine(column(pc.Q, 1)[0], column(pc.Q, 1)[1], C.eig, { w: 2.5 });
+    D.forEach(function(d){ p.dot(d[0], d[1], rad, C.v); });
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var cs = cols(), pc = principalComponents(cs), q = column(pc.Q, 1), a = Math.atan2(q[1], q[0]) * 180 / Math.PI;
+    press(hb, 'data-h', fh); press(kb, 'data-k', fk);
+    hb.concat(kb).forEach(function(b){ b.disabled = std; });
+    sb.setAttribute('aria-pressed', String(std));
+    $('unC').textContent = matText(covarianceMatrix(cs), 2);
+    $('unQ').textContent = '(' + q[0].toFixed(3).replace('-', '\u2212') + ', ' + q[1].toFixed(3).replace('-', '\u2212') + ')';
+    $('unAng').textContent = fmt(a, 1) + '\u00b0';
+    $('unKept').textContent = fmt(100 * pc.kept, pc.kept > 0.999 ? 3 : 1) + '%';
+    st.className = 'status' + (std ? ' on' : '');
+    st.textContent = std ? 'In standard scores the axes are the diagonals, as for every 2 \u00d7 2 correlation matrix.'
+      : 'The students are the same in every choice; only the numbers that measure them change.';
+  }
+  hb.forEach(function(b){ b.addEventListener('click', function(){ if (std) return; fh = +b.getAttribute('data-h'); update(); }); });
+  kb.forEach(function(b){ b.addEventListener('click', function(){ if (std) return; fk = +b.getAttribute('data-k'); update(); }); });
+  sb.addEventListener('click', function(){ std = !std; update(); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

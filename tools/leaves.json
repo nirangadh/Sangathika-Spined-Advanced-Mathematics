@@ -141,6 +141,52 @@
      8
     ]
    }
+  },
+  {
+   "name": "Shape of data",
+   "leaf": "linear-algebra",
+   "fruit": "principal-component-analysis",
+   "to": "principal component analysis, which finds the directions a cloud of data spreads along",
+   "stands_on": {
+    "linear-algebra": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15,
+     16,
+     18,
+     19
+    ],
+    "statistics": [
+     1,
+     2,
+     6,
+     7,
+     8
+    ]
+   },
+   "lessons": {
+    "linear-algebra": [
+     17,
+     20,
+     21
+    ],
+    "statistics": [
+     5,
+     9,
+     12
+    ]
+   }
   }
  ],
  "leaves": [
@@ -677,19 +723,45 @@
      "title": "Elimination",
      "standard_term": "Gaussian elimination",
      "slug": "gaussian-elimination",
-     "status": "planned",
-     "brief": "<b>Elimination</b> changes the equations without changing the answer.",
+     "status": "built",
+     "brief": "<b>Gaussian elimination</b> solves a system by row operations, which change the equations but never the answer.",
      "demos": [
       {
        "k": 1,
+       "name": "Turn a line, keep the crossing"
+      },
+      {
+       "k": 2,
        "name": "Step the rows"
+      },
+      {
+       "k": 3,
+       "name": "Round, then swap"
       }
      ],
      "levels": [
       "Seed",
       "Branch"
      ],
-     "forward": "pivots count what survives"
+     "forward": "pivots count what survives",
+     "seo_title": "Gaussian elimination: row operations, visually",
+     "description": "Gaussian elimination solves a system by row operations, which change the equations but never the answer. Turn a line and predict the crossing.",
+     "idea": "Gaussian elimination solves a system by row operations, which change the equations but never the answer.",
+     "prerequisites": [
+      8,
+      10,
+      11
+     ],
+     "teaches": [
+      "elimination",
+      "row operation",
+      "augmented matrix",
+      "pivot",
+      "row echelon form",
+      "back substitution"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-26"
     },
     {
      "number": 14,
@@ -825,19 +897,43 @@
      "title": "Orthonormal bases and Gram–Schmidt",
      "standard_term": "Gram–Schmidt",
      "slug": "gram-schmidt",
-     "status": "planned",
-     "brief": "<b>Orthonormal</b> vectors are perpendicular and of length 1, so coordinates become dot products.",
+     "status": "built",
+     "brief": "The <b>Gram–Schmidt</b> process turns any basis into perpendicular vectors of length 1, so coordinates become dot products.",
      "demos": [
       {
        "k": 1,
        "name": "Straighten a basis"
+      },
+      {
+       "k": 2,
+       "name": "Two grids, one point"
+      },
+      {
+       "k": 3,
+       "name": "Every orthonormal pair"
       }
      ],
      "levels": [
       "Seed",
       "Branch"
      ],
-     "forward": "the inverse of a rotation is its transpose"
+     "forward": "the inverse of a rotation is its transpose",
+     "seo_title": "Gram–Schmidt and orthonormal bases, visually",
+     "description": "The Gram–Schmidt process turns any basis into perpendicular vectors of length 1. Straighten a basis step by step and predict the next arrow.",
+     "idea": "The Gram–Schmidt process turns any basis into perpendicular vectors of length 1, so coordinates become dot products.",
+     "prerequisites": [
+      5,
+      6,
+      12,
+      15
+     ],
+     "teaches": [
+      "orthonormal",
+      "Gram–Schmidt process",
+      "orthogonal matrix"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-26"
     },
     {
      "number": 18,
@@ -936,12 +1032,20 @@
      "title": "Symmetric matrices",
      "standard_term": "symmetric matrices",
      "slug": "symmetric-matrices",
-     "status": "planned",
-     "brief": "A <b>symmetric</b> matrix stretches along perpendicular axes.",
+     "status": "built",
+     "brief": "A <b>symmetric matrix</b> equals its own transpose, and it stretches the plane along perpendicular axes.",
      "demos": [
       {
        "k": 1,
        "name": "Dial to ellipse"
+      },
+      {
+       "k": 2,
+       "name": "Make it symmetric"
+      },
+      {
+       "k": 3,
+       "name": "Build from axes"
       }
      ],
      "levels": [
@@ -949,15 +1053,30 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "perpendicular eigenvectors"
+     "forward": "a stretch along perpendicular axes, and the symmetric AᵀA, for the singular value decomposition",
+     "seo_title": "Symmetric matrices and the spectral theorem",
+     "description": "A symmetric matrix equals its own transpose, and it stretches the plane along perpendicular axes. Turn the dial into an ellipse and predict its axes.",
+     "idea": "A symmetric matrix equals its own transpose, and it stretches the plane along perpendicular axes.",
+     "prerequisites": [
+      8,
+      17,
+      18,
+      19
+     ],
+     "teaches": [
+      "symmetric",
+      "spectral theorem"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-26"
     },
     {
      "number": 21,
      "title": "SVD",
      "standard_term": "singular value decomposition",
      "slug": "singular-value-decomposition",
-     "status": "planned",
-     "brief": "Every matrix is a rotation, a stretch and a rotation.",
+     "status": "built",
+     "brief": "The <b>singular value decomposition</b> writes every matrix as a rotation, a stretch, then a rotation or a reflection.",
      "demos": [
       {
        "k": 1,
@@ -965,7 +1084,11 @@
       },
       {
        "k": 2,
-       "name": "Compress an image"
+       "name": "Turn, stretch, turn"
+      },
+      {
+       "k": 3,
+       "name": "Near to crushing"
       }
      ],
      "levels": [
@@ -973,7 +1096,25 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the capstone"
+     "forward": "every matrix as a turn, a stretch and a turn, for the PCA and image compression fruit",
+     "name": "SVD: the singular value decomposition",
+     "seo_title": "Singular value decomposition (SVD), visually",
+     "description": "The singular value decomposition writes every matrix as a rotation, a stretch, then a rotation or a reflection. Drag the dial through a shear and find its axes.",
+     "idea": "The singular value decomposition writes every matrix as a rotation, a stretch, then a rotation or a reflection.",
+     "prerequisites": [
+      10,
+      17,
+      18,
+      20
+     ],
+     "teaches": [
+      "singular value decomposition",
+      "singular values",
+      "singular vectors",
+      "condition number"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-26"
     }
    ],
    "fruit": [
@@ -1075,7 +1216,7 @@
      "published": "2026-12-22"
     },
     {
-     "title": "Regression",
+     "title": "Linear regression",
      "standard_term": "linear regression",
      "slug": "linear-regression",
      "status": "built",
@@ -1188,8 +1329,59 @@
     },
     {
      "title": "PCA",
-     "brief": "The covariance matrix of the fifteen is symmetric, and its eigenvectors point along the data.",
-     "needs": "lessons 20 and 21; Statistics lesson 12"
+     "standard_term": "principal component analysis",
+     "slug": "principal-component-analysis",
+     "status": "built",
+     "brief": "<b>Principal component analysis</b> describes a dataset along the perpendicular axes of its covariance matrix, largest spread first.",
+     "needs": "lessons 20 and 21; Statistics lesson 12",
+     "demos": [
+      {
+       "k": 1,
+       "name": "One number per student"
+      },
+      {
+       "k": 2,
+       "name": "Turn the cloud onto its axes"
+      },
+      {
+       "k": 3,
+       "name": "Units decide the axes"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "Principal component analysis (PCA), visually",
+     "description": "Principal component analysis describes a dataset along the perpendicular axes of its covariance matrix. Turn a line through a cloud and predict what it keeps.",
+     "idea": "Principal component analysis describes a dataset along the perpendicular axes of its covariance matrix, largest spread first.",
+     "prerequisites": [
+      15,
+      17,
+      20,
+      21
+     ],
+     "cross_prerequisites": {
+      "statistics": [
+       5,
+       9,
+       12
+      ]
+     },
+     "teaches": [
+      "principal component analysis",
+      "principal component",
+      "principal component score",
+      "proportion of variance explained"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-26"
+    },
+    {
+     "title": "Image compression",
+     "brief": "A picture is a matrix, and keeping only its largest stretches stores it with far fewer numbers.",
+     "needs": "lesson 21"
     }
    ],
    "glossary": [
@@ -1375,7 +1567,37 @@
     {
      "term": "elimination",
      "page": 13,
-     "def": "Row moves that change the equations without changing the answer."
+     "def": "Gaussian elimination: row operations that bring a system to a staircase of pivots, then back substitution from the bottom up. Each row operation changes the equations but never the answers."
+    },
+    {
+     "term": "row operation",
+     "page": 13,
+     "def": "One of three moves on the equations of a system: swap two equations, multiply one by a number that is not 0, or add a multiple of one to another. Each can be undone, so the answers never change."
+    },
+    {
+     "term": "augmented matrix",
+     "page": 13,
+     "def": "The matrix of a system with the right sides b written as an extra column, [A | b]: one row for each equation."
+    },
+    {
+     "term": "pivot",
+     "page": 13,
+     "def": "The first number that is not 0 in a row of the staircase that elimination leaves. The number of pivots is the rank."
+    },
+    {
+     "term": "row echelon form",
+     "page": 13,
+     "def": "The staircase that elimination leaves: each row starts further right than the row above, with 0s below every pivot."
+    },
+    {
+     "term": "back substitution",
+     "page": 13,
+     "def": "Reading the answers of a staircase from the bottom up: the last row gives the last unknown, then each row above gives one more."
+    },
+    {
+     "term": "partial pivoting",
+     "page": 13,
+     "def": "Moving the row with the largest number in the column into the pivot place before each step, so that rounding stays small."
     },
     {
      "term": "column space",
@@ -1449,7 +1671,17 @@
     {
      "term": "orthonormal",
      "page": 17,
-     "def": "Perpendicular arrows of length 1."
+     "def": "Vectors that are each of length 1 and perpendicular to one another. In an orthonormal basis every coordinate of a vector is its dot product with one basis vector."
+    },
+    {
+     "term": "Gram–Schmidt process",
+     "page": 17,
+     "def": "The method that turns a basis into an orthonormal one, in order: from each vector take away its shadow on every vector already made, then divide what is left by its length. Also called Gram–Schmidt orthogonalisation."
+    },
+    {
+     "term": "orthogonal matrix",
+     "page": 17,
+     "def": "A square matrix whose columns are orthonormal. Its inverse is its transpose, and it keeps every length; in the plane it is a turn or a mirror."
     },
     {
      "term": "eigenvector",
@@ -1484,7 +1716,56 @@
     {
      "term": "symmetric",
      "page": 20,
-     "def": "A matrix equal to its transpose; it stretches along perpendicular axes."
+     "def": "A square matrix equal to its transpose: the number in row i, column j equals the number in row j, column i. Its eigenvalues are real and its eigenvectors can be chosen perpendicular, so it stretches along perpendicular axes."
+    },
+    {
+     "term": "spectral theorem",
+     "page": 20,
+     "def": "Every symmetric matrix can be written A = QDQᵀ, with orthonormal eigenvectors as the columns of Q and its real eigenvalues on the diagonal of D: a stretch along perpendicular axes. Also called orthogonal diagonalisation."
+    },
+    {
+     "term": "singular value decomposition",
+     "page": 21,
+     "def": "Writing any matrix as A = UΣVᵀ: a turn (Vᵀ), a stretch along perpendicular axes (Σ), then a turn or a mirror (U). Also called the SVD."
+    },
+    {
+     "term": "singular values",
+     "page": 21,
+     "def": "The numbers on the diagonal of Σ in the SVD, largest first: the square roots of the eigenvalues of AᵀA, and the radii of the ellipse a 2 × 2 matrix makes from the dial. They are never negative."
+    },
+    {
+     "term": "singular vectors",
+     "page": 21,
+     "def": "The columns of V (right) and of U (left) in the SVD: perpendicular arrows of length 1, with the matrix sending each vᵢ to σᵢ times uᵢ."
+    },
+    {
+     "term": "condition number",
+     "page": 21,
+     "def": "The largest singular value divided by the smallest: the most that solving Ax = b can multiply a small relative error in b."
+    },
+    {
+     "term": "principal component analysis",
+     "page": 21,
+     "fruit": "principal-component-analysis",
+     "def": "Describing a dataset by its scores along the perpendicular eigenvectors of its covariance matrix, the largest variance first, often keeping only the first few. Also called PCA. Taught in the PCA fruit, which hangs from lessons 20 and 21."
+    },
+    {
+     "term": "principal component",
+     "page": 21,
+     "fruit": "principal-component-analysis",
+     "def": "One of the perpendicular directions of principal component analysis: an eigenvector of the covariance matrix. The first keeps the largest spread of the shadows on it. Taught in the PCA fruit, which hangs from lessons 20 and 21."
+    },
+    {
+     "term": "principal component score",
+     "page": 21,
+     "fruit": "principal-component-analysis",
+     "def": "A member's coordinate along a principal component: the dot product of its arrow from the mean point with the unit direction. The scores of different components do not lean together. Taught in the PCA fruit, which hangs from lessons 20 and 21."
+    },
+    {
+     "term": "proportion of variance explained",
+     "page": 21,
+     "fruit": "principal-component-analysis",
+     "def": "The share of a dataset's total variance, the trace of its covariance matrix, that one principal component keeps: its eigenvalue divided by the trace. Taught in the PCA fruit, which hangs from lessons 20 and 21."
     }
    ],
    "seo_name": "Linear algebra",
@@ -3803,7 +4084,7 @@
      "title": "How unusual",
      "standard_term": "standard scores",
      "slug": "standard-scores",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>standard score</b> counts how many standard deviations a value lies above or below the mean.",
      "demos": [
       {
@@ -3824,7 +4105,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "values in standard units, ready for correlation"
+     "forward": "values in standard units, ready for correlation",
+     "seo_title": "Standard scores: how unusual a value is",
+     "description": "A standard score counts how many standard deviations a value lies above or below the mean. Compare hours with marks and see which is more unusual.",
+     "idea": "A standard score counts how many standard deviations a value lies above or below the mean.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "standard score",
+      "standard units",
+      "standardise"
+     ],
+     "card": "#zCv",
+     "published": "2026-12-26"
     },
     {
      "number": 6,
@@ -3960,7 +4255,7 @@
      "title": "Together, in standard units",
      "standard_term": "correlation",
      "slug": "correlation",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>correlation</b> is the mean product of two variables' standard scores, a number from −1 to 1.",
      "demos": [
       {
@@ -3981,7 +4276,23 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "r, and why predictions regress to the mean"
+     "forward": "r, and why predictions regress to the mean",
+     "seo_title": "Correlation: how tightly two variables lean",
+     "description": "The correlation is the mean product of two variables' standard scores, from −1 to 1. Change the units, predict what stays, then see why.",
+     "idea": "The correlation is the mean product of two variables' standard scores, a number from −1 to 1.",
+     "prerequisites": [
+      2,
+      5,
+      7,
+      8
+     ],
+     "teaches": [
+      "correlation",
+      "regression to the mean",
+      "confounding variable"
+     ],
+     "card": "#rCv",
+     "published": "2026-12-26"
     },
     {
      "number": 10,
@@ -4044,7 +4355,8 @@
      "title": "Every spread at once",
      "standard_term": "covariance matrix",
      "slug": "covariance-matrix",
-     "status": "planned",
+     "status": "built",
+     "name": "Every spread at once: the covariance matrix",
      "brief": "The <b>covariance matrix</b> lists every variance and covariance of a dataset, and it is symmetric.",
      "demos": [
       {
@@ -4057,7 +4369,7 @@
       },
       {
        "k": 3,
-       "name": "In standard scores"
+       "name": "Along and across"
       }
      ],
      "levels": [
@@ -4065,7 +4377,22 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the symmetric matrix that PCA reads"
+     "forward": "the symmetric matrix that PCA reads",
+     "seo_title": "Covariance matrix: spread in every direction",
+     "description": "The covariance matrix lists every variance and covariance of a dataset, and it is symmetric. Turn an arrow and predict where the cloud spreads most.",
+     "idea": "The covariance matrix lists every variance and covariance of a dataset, and it is symmetric.",
+     "prerequisites": [
+      5,
+      7,
+      9
+     ],
+     "teaches": [
+      "covariance matrix",
+      "correlation matrix",
+      "spread along a direction"
+     ],
+     "card": "#spreadCv",
+     "published": "2026-12-26"
     },
     {
      "number": 13,
@@ -4242,6 +4569,21 @@
      "def": "The mean of the plain distances from the mean, with the signs dropped and nothing squared: 2.6 hours for the fifteen, against a standard deviation of 3."
     },
     {
+     "term": "standard score",
+     "page": 5,
+     "def": "A value's distance from the mean counted in standard deviations: (value − mean) ÷ standard deviation, positive above the mean and negative below. Also called a z-score."
+    },
+    {
+     "term": "standard units",
+     "page": 5,
+     "def": "The scale on which 0 is the mean of a list and one unit is one standard deviation; a value read on it is its standard score."
+    },
+    {
+     "term": "standardise",
+     "page": 5,
+     "def": "To turn every value of a list into its standard score: subtract the mean, then divide by the standard deviation. The result has mean 0, standard deviation 1 and no unit, and keeps the list's shape."
+    },
+    {
      "term": "scatter plot",
      "page": 6,
      "def": "A plot that draws each pair of values as one point, the first value across and the second up, so that a dataset of pairs becomes a cloud. Also called a scatter graph."
@@ -4305,6 +4647,36 @@
      "term": "extrapolation",
      "page": 8,
      "def": "Using a line, or any rule fitted to data, beyond the range of the data it was fitted to. Its predictions there assume the trend goes on, and deserve far less trust."
+    },
+    {
+     "term": "correlation",
+     "page": 9,
+     "def": "The mean product of two variables' standard scores, which is their covariance divided by both standard deviations. It has no unit and lies from −1 to 1, reaching them only when every point is on one straight line. 0.75 for the fifteen's hours and marks. Also called the Pearson correlation coefficient, r."
+    },
+    {
+     "term": "regression to the mean",
+     "page": 9,
+     "def": "The way a prediction from a line lies closer to the mean, in standard units, than the value it was made from, whenever the correlation is between −1 and 1. For the fifteen, 11 hours is 1.67 standard deviations above the mean and predicts a mark only 1.25 above."
+    },
+    {
+     "term": "confounding variable",
+     "page": 9,
+     "def": "A third variable that moves two others, so that they lean together without either causing the other. A correlation alone cannot rule one out."
+    },
+    {
+     "term": "covariance matrix",
+     "page": 12,
+     "def": "A square table of every variance and covariance of a dataset: row i, column j holds the covariance of variable i with variable j, so the variances sit on the diagonal. It is symmetric. Also called the variance-covariance matrix."
+    },
+    {
+     "term": "correlation matrix",
+     "page": 12,
+     "def": "The covariance matrix of the standard scores: 1s on the diagonal and the correlation of each pair of variables off it. For the fifteen it is [1 0.75; 0.75 1]."
+    },
+    {
+     "term": "spread along a direction",
+     "page": 12,
+     "def": "The variance of a cloud's shadows on the line of an arrow u of length 1: the mean of the squared shadows, measured from the mean point. It equals uᵀCu, where C is the covariance matrix."
     }
    ],
    "teacher": "Three parts. Part I, one list of numbers (lessons 1 to 5), finds the middle of a dataset with the mean and the median, its spread with the standard deviation, its quartiles and box plot, its shape in a histogram, and each value's standard score. Part II, two lists side by side (lessons 6 to 12), draws pairs as a scatter plot, measures how the cloud leans with the covariance, fits the regression line by least squares, reads the correlation and the coefficient of determination, watches one point pull the line, and gathers every variance and covariance into a symmetric matrix, where the leaf meets Linear algebra. Part III, from a few to many (lessons 13 to 16), takes random samples and asks how much their means wobble, how wide a confidence interval must be, and how often chance alone could explain a pattern. One dataset runs through the leaf: the fifteen, the weekly study hours and module marks of fifteen invented students, published as CC0 data in this leaf's data folder. Variances and covariances divide by the number of values, n, throughout; the n − 1 of sample statistics is named where it matters and never used in a computed value."
