@@ -141,6 +141,52 @@
      8
     ]
    }
+  },
+  {
+   "name": "Shape of data",
+   "leaf": "linear-algebra",
+   "fruit": "principal-component-analysis",
+   "to": "principal component analysis, which finds the directions a cloud of data spreads along",
+   "stands_on": {
+    "linear-algebra": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15,
+     16,
+     18,
+     19
+    ],
+    "statistics": [
+     1,
+     2,
+     6,
+     7,
+     8
+    ]
+   },
+   "lessons": {
+    "linear-algebra": [
+     17,
+     20,
+     21
+    ],
+    "statistics": [
+     5,
+     9,
+     12
+    ]
+   }
   }
  ],
  "leaves": [
@@ -1283,8 +1329,54 @@
     },
     {
      "title": "PCA",
-     "brief": "The covariance matrix of the fifteen is symmetric, and its eigenvectors point along the data.",
-     "needs": "lessons 20 and 21; Statistics lesson 12"
+     "standard_term": "principal component analysis",
+     "slug": "principal-component-analysis",
+     "status": "built",
+     "brief": "<b>Principal component analysis</b> describes a dataset along the perpendicular axes of its covariance matrix, largest spread first.",
+     "needs": "lessons 20 and 21; Statistics lesson 12",
+     "demos": [
+      {
+       "k": 1,
+       "name": "One number per student"
+      },
+      {
+       "k": 2,
+       "name": "Turn the cloud onto its axes"
+      },
+      {
+       "k": 3,
+       "name": "Units decide the axes"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "Principal component analysis (PCA), visually",
+     "description": "Principal component analysis describes a dataset along the perpendicular axes of its covariance matrix. Turn a line through a cloud and predict what it keeps.",
+     "idea": "Principal component analysis describes a dataset along the perpendicular axes of its covariance matrix, largest spread first.",
+     "prerequisites": [
+      15,
+      17,
+      20,
+      21
+     ],
+     "cross_prerequisites": {
+      "statistics": [
+       5,
+       9,
+       12
+      ]
+     },
+     "teaches": [
+      "principal component analysis",
+      "principal component",
+      "principal component score",
+      "proportion of variance explained"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-26"
     },
     {
      "title": "Image compression",
@@ -1650,6 +1742,30 @@
      "term": "condition number",
      "page": 21,
      "def": "The largest singular value divided by the smallest: the most that solving Ax = b can multiply a small relative error in b."
+    },
+    {
+     "term": "principal component analysis",
+     "page": 21,
+     "fruit": "principal-component-analysis",
+     "def": "Describing a dataset by its scores along the perpendicular eigenvectors of its covariance matrix, the largest variance first, often keeping only the first few. Also called PCA. Taught in the PCA fruit, which hangs from lessons 20 and 21."
+    },
+    {
+     "term": "principal component",
+     "page": 21,
+     "fruit": "principal-component-analysis",
+     "def": "One of the perpendicular directions of principal component analysis: an eigenvector of the covariance matrix. The first keeps the largest spread of the shadows on it. Taught in the PCA fruit, which hangs from lessons 20 and 21."
+    },
+    {
+     "term": "principal component score",
+     "page": 21,
+     "fruit": "principal-component-analysis",
+     "def": "A member's coordinate along a principal component: the dot product of its arrow from the mean point with the unit direction. The scores of different components do not lean together. Taught in the PCA fruit, which hangs from lessons 20 and 21."
+    },
+    {
+     "term": "proportion of variance explained",
+     "page": 21,
+     "fruit": "principal-component-analysis",
+     "def": "The share of a dataset's total variance, the trace of its covariance matrix, that one principal component keeps: its eigenvalue divided by the trace. Taught in the PCA fruit, which hangs from lessons 20 and 21."
     }
    ],
    "seo_name": "Linear algebra",

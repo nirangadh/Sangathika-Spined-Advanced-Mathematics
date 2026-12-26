@@ -424,3 +424,21 @@ function leastSquares(cols, b){
   var p = b.map(function(bi, i){ var s = 0; for (var k = 0; k < cols.length; k++) s += x[k] * cols[k][i]; return s + 0; });
   return { x: x, p: p, e: b.map(function(bi, i){ return bi - p[i] + 0; }) };
 }
+
+// fruit, PCA: principalComponents. Principal component analysis of a dataset with two columns, one array for
+// each variable, such as the fifteen's hours and marks. The Statistics library's covarianceMatrix gives C, which
+// is symmetric, so page 20's spectral writes it as Q D Qᵀ, the larger variance first. The columns of Q are the
+// principal directions, perpendicular and of length 1, with Q made a turn. Each member's scores are Qᵀ times its
+// deviations from the mean point: its coordinates along the two directions. D holds the variances of the scores,
+// whose covariance is 0, and kept is the share of the total variance that the first direction keeps. It needs the
+// Statistics library too. For the fifteen, principalComponents([hours, marks]).Q is about
+// [0.141, -0.990, 0.990, 0.141], .D is about [261.14, 0, 0, 3.86] and .kept is about 0.985.
+function principalComponents(cols){
+  var S = covarianceMatrix(cols), s = spectral([S[0][0], S[0][1], S[1][0], S[1][1]]);
+  if (!s) return null;
+  var Q = s.Q, c = meanPoint(cols[0], cols[1]), Qt, scores = [[], []], tot = s.D[0] + s.D[3];
+  if (det(Q) < 0) Q = matrix(column(Q, 1), scale(-1, column(Q, 2)));
+  Qt = transpose(Q);
+  cols[0].forEach(function(x, i){ var z = apply(Qt, sub(vec(x, cols[1][i]), c)); scores[0].push(z[0]); scores[1].push(z[1]); });
+  return { centre: c, Q: Q, D: s.D, scores: scores, kept: tot > 0 ? s.D[0] / tot : 1 };
+}
