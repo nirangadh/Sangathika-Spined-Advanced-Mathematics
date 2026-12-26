@@ -52,11 +52,12 @@
  "probability-probability-of-an-event": "c1ebc0ba99482ed12ba2b82777a7def5029510785bc0efcc85ff3d720bcc8ea5",
  "sequences-limits": "154899f08971e617232bf9da4156316a5f233523dd420a73b42365b614d37f4a",
  "statistics": "c601278d3386b5f0d1147ddeffbd4c5cff8014c455a968cb232237c1f3ae19c4",
- "statistics-covariance": "7c581615ab5244f3998d16228673b752119cc18b2bcbac66c28f35fa798f62b4",
- "statistics-mean-and-median": "fa1a9eb8de3cf521fb37f26cf6b4a3a64adbfa749e46bec95ce82840fb0bdf66",
- "statistics-regression-line": "1bb8817b4dc66f2bc2ff382ea9e957efe23142796c45067334e4665d174ba8f1",
- "statistics-scatter-plots": "a3a825e2e68b175384cc3ac9cd9f2af0d6057842c98c4440f1514a07a4478c44",
- "statistics-standard-deviation": "81c184c86ea886816ff030dbcbccf7af71d4ccde98fe5b2a965923cc3f0f28b3",
+ "statistics-covariance": "05635e2ea9961d20613602248ea6102144fa908331f5b4b7d7bb0ce3d783259f",
+ "statistics-mean-and-median": "a49725c511f9505e9e7d5b8e210e89f8cf0fab4fdc741a99b100b0a1c64e0d99",
+ "statistics-regression-line": "64f4cb64b8a1db1b183a4a1a5cd087c6b5d0d3c700c5a954b9ae703f2259b714",
+ "statistics-scatter-plots": "dfd32f80d5ddb7f6e3e0655314c228d5d0a87894fcabbedb3e9d0dca105d27a4",
+ "statistics-standard-deviation": "f0dd5a6eeb7b494f99d51854f101158df3a800ec47d2b49cf518d5d8fea35f69",
+ "statistics-standard-scores": "b22495681b829ce36a249dc29e2878600adb6beb4d8849503c430c9ab1a618df",
  "tree": "41ddf554d10cf75807ad3e8394df195c2a4ed26864fa5a3191421e0691155a3b",
  "trigonometry": "85c23ce59337600a9dc1f35935231db0342862f6e7bce2d914b5746a9068442c"
 }

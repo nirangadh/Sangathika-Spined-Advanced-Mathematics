@@ -3898,7 +3898,7 @@
      "title": "How unusual",
      "standard_term": "standard scores",
      "slug": "standard-scores",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>standard score</b> counts how many standard deviations a value lies above or below the mean.",
      "demos": [
       {
@@ -3919,7 +3919,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "values in standard units, ready for correlation"
+     "forward": "values in standard units, ready for correlation",
+     "seo_title": "Standard scores: how unusual a value is",
+     "description": "A standard score counts how many standard deviations a value lies above or below the mean. Compare hours with marks and see which is more unusual.",
+     "idea": "A standard score counts how many standard deviations a value lies above or below the mean.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "standard score",
+      "standard units",
+      "standardise"
+     ],
+     "card": "#zCv",
+     "published": "2026-12-26"
     },
     {
      "number": 6,
@@ -4335,6 +4349,21 @@
      "term": "mean absolute deviation",
      "page": 2,
      "def": "The mean of the plain distances from the mean, with the signs dropped and nothing squared: 2.6 hours for the fifteen, against a standard deviation of 3."
+    },
+    {
+     "term": "standard score",
+     "page": 5,
+     "def": "A value's distance from the mean counted in standard deviations: (value − mean) ÷ standard deviation, positive above the mean and negative below. Also called a z-score."
+    },
+    {
+     "term": "standard units",
+     "page": 5,
+     "def": "The scale on which 0 is the mean of a list and one unit is one standard deviation; a value read on it is its standard score."
+    },
+    {
+     "term": "standardise",
+     "page": 5,
+     "def": "To turn every value of a list into its standard score: subtract the mean, then divide by the standard deviation. The result has mean 0, standard deviation 1 and no unit, and keeps the list's shape."
     },
     {
      "term": "scatter plot",

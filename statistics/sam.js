@@ -42,6 +42,17 @@ function sd(xs){
   return Math.sqrt(total / d.length);
 }
 
+// page 05: zScores. The standard score of every value: its deviation from the mean divided by the standard
+// deviation, so a count of standard deviations above (positive) or below (negative) the mean. Standard
+// scores have no unit, mean 0 and standard deviation 1. Null when every value is equal, since then the
+// standard deviation is 0. zScores([1, 6, 11]) is about [-1.22, 0, 1.22]; the fifteen's hours give
+// (hours - 6) / 3, so 11 hours scores 5 / 3, about 1.67.
+function zScores(xs){
+  var s = sd(xs);
+  if (s < 1e-12) return null;
+  return deviations(xs).map(function(d){ return d / s; });
+}
+
 // page 06: meanPoint. The centre of a cloud of pairs: the mean of the first variable and the
 // mean of the second, as one point [x, y]. The two arrays hold one value for each member.
 // meanPoint([1, 2, 3], [2, 4, 9]) is [2, 5]; the fifteen's hours and marks give [6, 60].

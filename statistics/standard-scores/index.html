@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="statistics">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Standard scores: how unusual a value is | Sangathika</title>
+<meta name="description" content="A standard score counts how many standard deviations a value lies above or below the mean. Compare hours with marks and see which is more unusual.">
+<link rel="canonical" href="https://www.sangathika.com/statistics/standard-scores/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Standard scores: how unusual a value is">
+<meta property="og:description" content="A standard score counts how many standard deviations a value lies above or below the mean. Compare hours with marks and see which is more unusual.">
+<meta property="og:url" content="https://www.sangathika.com/statistics/standard-scores/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/statistics-standard-scores.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the How unusual: standard scores lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"How unusual: standard scores","description":"A standard score counts how many standard deviations a value lies above or below the mean. Compare hours with marks and see which is more unusual.","url":"https://www.sangathika.com/statistics/standard-scores/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"standard score","url":"https://www.sangathika.com/statistics/#term-standard-score"},{"@type":"DefinedTerm","name":"standard units","url":"https://www.sangathika.com/statistics/#term-standard-units"},{"@type":"DefinedTerm","name":"standardise","url":"https://www.sangathika.com/statistics/#term-standardise"}],"isPartOf":{"@type":"Course","name":"Statistics and data","url":"https://www.sangathika.com/statistics/"},"position":5,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://www.sangathika.com/assets/cards/statistics-standard-scores.png","competencyRequired":[{"@type":"DefinedTerm","name":"mean and median"},{"@type":"DefinedTerm","name":"standard deviation"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Statistics and data","item":"https://www.sangathika.com/statistics/"},{"@type":"ListItem","position":3,"name":"How unusual: standard scores","item":"https://www.sangathika.com/statistics/standard-scores/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 5.1 to 5.3: two number lines with their own rulers, a ruler that slides and stretches, three lists on one scale */
+.hero-fig canvas#zCv{max-width:34rem;aspect-ratio:16/10}
+#rulerCv{aspect-ratio:2/1}
+#oneCv{aspect-ratio:16/10}
+@media (max-width:600px){.hero-fig canvas#zCv{aspect-ratio:1/1}#rulerCv{aspect-ratio:4/3}#oneCv{aspect-ratio:1/1}}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Statistics</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Statistics and data · lesson 5</p>
+    <h1>How unusual: standard scores</h1>
+    <p class="idea">A <strong>standard score</strong> counts how many standard deviations a value lies above or below the mean.</p>
+    <p class="lede">Is 11 hours of study a week more unusual among the fifteen's hours than a mark of 33 among their marks? The plate draws both lists, each on its own number line, with its mean as a slate line. Tap any value to see how far it sits from its mean. Then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Which is more unusual: 11 hours among the hours, or a mark of 33 among the marks?</p><div class="opts"><button class="opt" type="button">11 hours, because nobody studies more</button><button class="opt" type="button">33, by far, because it is 27 from its mean and 11 hours is only 5 from its mean</button><button class="opt" type="button" data-correct>33, but only just</button><button class="opt" type="button">Neither: hours and marks are in different units, so they cannot be compared</button></div><p class="fb" hidden aria-live="polite">The mark of 33, but only just. The hours have a standard deviation of 3, so 11 hours, 5 above the mean of 6, lies 5 ÷ 3 ≈ 1.67 standard deviations above it. The marks have a standard deviation of 16, so 33, 27 below the mean of 60, lies 27 ÷ 16 = 1.6875 standard deviations below it. 27 against 5 compares marks with hours, which says nothing. Different units are not a dead end: counting in each list's own standard deviations removes them. The plate now draws each list's ruler in standard deviations, in green.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../mean-and-median/">lesson 1, the middle: mean and median</a>, for the mean and each value's deviation from it, and <a href="../standard-deviation/">lesson 2, how far from the middle: standard deviation</a>, for the typical distance from the mean: 3 hours for the hours and 16 marks for the marks. The fifteen are invented students; their data are synthetic and free to reuse under CC0: <a href="../data/fifteen.csv">the fifteen as a data file</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. <a href="../#term-the-fifteen">The fifteen</a> are the leaf's fifteen invented students, <a href="../#term-the-middle">the middle</a> is a centre of a list, and <a href="../#term-balance-point">the balance point</a> is the mean.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-5-1">
+    <p class="plate-title"><b>Plate 5.1</b> · Hours against marks</p>
+    <canvas id="zCv" class="plane" tabindex="0" aria-label="Two number lines. The top one runs from 0 to 12 hours with the fifteen's hours as crimson dots; the bottom one runs from 22 to 98 marks with their marks as crimson dots. Each has its mean as a slate dashed line. One value on each line is ringed in grey-blue, with a grey-blue bracket from the mean to it. After the prediction, a green ruler under each line counts standard deviations from its mean."></canvas>
+    <div class="row" role="group" aria-label="The rulers">
+      <button class="btn" type="button" id="zRuler">Show the rulers</button>
+      <button class="btn" type="button" id="zBack">Back to 11 and 33</button>
+    </div>
+    <dl class="ro">
+      <dt>Hours</dt><dd id="zHo"></dd>
+      <dt>Marks</dt><dd id="zMa"></dd>
+      <dt>More unusual</dt><dd id="zWin"></dd>
+    </dl>
+    <p class="status" id="zStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 5.1: each crimson dot is one value; equal or very close values stack. Tap a dot, or use the arrow keys (up and down change the line), to choose a value. The grey-blue bracket shows how far it sits from its own mean. After the prediction, a green ruler under each line marks the mean as 0 and steps of one standard deviation, and the readouts give each value's standard score. The fifteen are invented students; their data are synthetic and free to reuse (CC0).</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../mean-and-median/" title="Lesson 1: The middle" aria-label="Lesson 1: The middle">01</a></li><li class="built"><a href="../standard-deviation/" title="Lesson 2: How far from the middle" aria-label="Lesson 2: How far from the middle">02</a></li><li><span title="Lesson 3: Five numbers and a box" aria-label="Lesson 3: Five numbers and a box">03</span></li><li><span title="Lesson 4: The shape of a list" aria-label="Lesson 4: The shape of a list">04</span></li><li class="built current"><a href="../standard-scores/" title="Lesson 5: How unusual" aria-label="Lesson 5: How unusual" aria-current="page">05</a></li><li class="built"><a href="../scatter-plots/" title="Lesson 6: The cloud" aria-label="Lesson 6: The cloud">06</a></li><li class="built"><a href="../covariance/" title="Lesson 7: Leaning together" aria-label="Lesson 7: Leaning together">07</a></li><li class="built"><a href="../regression-line/" title="Lesson 8: The best line" aria-label="Lesson 8: The best line">08</a></li><li><span title="Lesson 9: Together, in standard units" aria-label="Lesson 9: Together, in standard units">09</span></li><li><span title="Lesson 10: What the line explains" aria-label="Lesson 10: What the line explains">10</span></li><li><span title="Lesson 11: One point that pulls" aria-label="Lesson 11: One point that pulls">11</span></li><li><span title="Lesson 12: Every spread at once" aria-label="Lesson 12: Every spread at once">12</span></li><li><span title="Lesson 13: A few for the many" aria-label="Lesson 13: A few for the many">13</span></li><li><span title="Lesson 14: How averages wobble" aria-label="Lesson 14: How averages wobble">14</span></li><li><span title="Lesson 15: A range for the truth" aria-label="Lesson 15: A range for the truth">15</span></li><li><span title="Lesson 16: Could it be chance?" aria-label="Lesson 16: Could it be chance?">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 2 and Linear Algebra lesson 17</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Every one of the fifteen's hours is doubled. The hours had mean 6 and standard deviation 3. What are the new mean and standard deviation?</p><div class="opts"><button class="opt" type="button">12 and 3</button><button class="opt" type="button" data-correct>12 and 6</button><button class="opt" type="button">12 and 36</button></div><p class="fb" hidden aria-live="polite">Doubling every value doubles the mean and every deviation, so the standard deviation doubles too: 12 and 6, as in <a href="../standard-deviation/#l3">Layer 3 of lesson 2, the standard deviation</a>. 36 is the new variance, which grows by the square of the factor. This lesson runs that rule the other way: dividing by the standard deviation brings it down to 1.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Linear Algebra lesson 17 shrinks an arrow to length 1 by dividing it by its own length. What is the arrow (6, 8) after that?</p><div class="opts"><button class="opt" type="button">(1, 1)</button><button class="opt" type="button" data-correct>(0.6, 0.8)</button><button class="opt" type="button">(6/14, 8/14)</button></div><p class="fb" hidden aria-live="polite">The length of (6, 8) is √(36 + 64) = 10, so dividing gives (0.6, 0.8), a unit arrow pointing the same way, as in <a href="../../linear-algebra/gram-schmidt/#l1">Layer 1 of Linear Algebra lesson 17, orthonormal bases and Gram–Schmidt</a>. (1, 1) changes the direction; 6/14 and 8/14 divide by the sum of the components, which is not a length. A standard score also divides by a length of a kind, the standard deviation, and Layer 5 comes back to the arrow.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Count in standard deviations</a></li>
+    <li><a href="#l2"><span>2</span>The standard score</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: one scale for every list</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: how unusual can one value be?</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Why a distance needs its own list's ruler: count in standard deviations</h2>
+  </div>
+  <div class="prose">
+    <p>Student 15 studies 11 hours, 5 hours above the mean. Student 2 scores 33, 27 marks below the mean. The numbers 5 and 27 cannot be compared: one is in hours and one is in marks. Even in one unit they could mislead, because a distance is large or small only next to the list's usual distance from its mean.</p>
+    <p>Lesson 2 measured that usual distance: the standard deviation, 3 hours for the hours and 16 marks for the marks. So count each distance in standard deviations of its own list. 11 hours is 5 ÷ 3 ≈ 1.67 standard deviations above the mean. 33 is 27 ÷ 16 = 1.6875 standard deviations below. Now both numbers have no unit, and they can be set side by side: the mark is a little more unusual.</p>
+    <p>That count, with a sign, is the value's <a href="../#term-standard-score">standard score</a>, also called its z-score. A value above the mean has a positive standard score, a value below it a negative one, and a value at the mean has 0. 11 hours has standard score about 1.67, and 33 has −1.6875. Turning a list into standard scores is called <a href="../#term-standardise">standardising</a> it.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: student 14 scores 76. What is the standard score of that mark?</summary>
+    <p>1. The mark is 76 − 60 = 16 above the mean, exactly one standard deviation of the marks. Tap 76 on Plate 5.1 after the prediction and read it.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A currency, and a standard score</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A familiar change of unit</p>
+        <h3>Rupees into dollars</h3>
+        <p>A price in rupees is turned into dollars by dividing by one exchange rate. The rate is the same for every price, and 0 rupees is 0 dollars.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">This lesson</p>
+        <h3>Values into standard scores</h3>
+        <p>A value is turned into a standard score by dividing its distance from the mean by the standard deviation. Like a rate, the standard deviation turns one unit into another, here into a count of standard deviations.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The comparison breaks in two places. A currency keeps 0 where it was; a standard score moves 0 to the list's mean, so a value is measured from the middle of its own list. And a currency has one rate for everybody; each list has its own mean and its own standard deviation. So the same 8 hours can be ordinary in one class and rare in another, which Layer 3 shows.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>In race A, the runners' times have standard deviation 10 seconds, and Ama finishes 30 seconds slower than the mean. In race B, the standard deviation is 60 seconds, and Ama finishes 120 seconds slower than the mean. In which race is her time more unusual?</p><div class="opts"><button class="opt" type="button">Race B, because 120 seconds is more than 30</button><button class="opt" type="button" data-correct>Race A</button><button class="opt" type="button">Neither: the two are equally unusual</button></div><p class="fb" hidden aria-live="polite">In race A she is 30 ÷ 10 = 3 standard deviations slower than the mean; in race B, 120 ÷ 60 = 2. Race A is more unusual. A raw distance means little until it is set against how far the other runners usually are from their mean.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>A student's mark has standard score −0.5. What does that say?</p><div class="opts"><button class="opt" type="button">The mark is half the mean</button><button class="opt" type="button" data-correct>The mark is half a standard deviation below the mean</button><button class="opt" type="button">The mark cannot be right, because marks are never negative</button></div><p class="fb" hidden aria-live="polite">The sign gives the side and the size gives the count of standard deviations: −0.5 is half a standard deviation below the mean. For the fifteen's marks that is 60 − 8 = 52. The mark itself is positive; only its distance from the mean is negative.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The standard score: subtract the mean, divide by the standard deviation</h2>
+  </div>
+  <div class="prose">
+    <p>For a value <span class="m">x</span> in a list with mean <span class="m">x̄</span> and standard deviation σ, the standard score is</p>
+  </div>
+  <div class="eq big" aria-label="z equals x minus x bar, divided by sigma.">
+    <span style="white-space:nowrap"><span class="m">z</span> = (<span class="m">x</span> − <span class="m">x̄</span>) ÷ σ.</span>
+  </div>
+  <div class="prose">
+    <p>Two steps: subtract the mean, which moves the middle to 0, then divide by the standard deviation, which makes one standard deviation the new unit. For the hours, <span class="m">z</span> = (<span class="m">x</span> − 6) ÷ 3; for the marks, <span class="m">z</span> = (<span class="m">x</span> − 60) ÷ 16. The new scale, where 0 is the mean and 1 is one standard deviation, is called <a href="../#term-standard-units">standard units</a>.</p>
+    <p><strong>A new ruler, not new data.</strong> Standardising reads the same dots against a new ruler. Plate 5.2 lets you slide and stretch that ruler under the fifteen's hours. The dots never move, so their order, their gaps compared with one another, and the shape of the list all stay. The hours still lean right and the marks still lean left.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: on Plate 5.2, put the ruler's 0 on the mean, 6 hours. Where must its 1 go so that the readings have standard deviation 1?</summary>
+    <p>At 9 hours, one standard deviation above the mean. Then one unit of the new ruler is 3 hours long, and the readings are the standard scores: mean 0, standard deviation 1. Press Standard units to see it.</p>
+  </details>
+  <div class="plate" id="plate-5-2">
+    <p class="plate-title"><b>Plate 5.2</b> · Shift and rescale</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="rulerCv" class="plane drag" tabindex="0" aria-label="The fifteen's hours as crimson dots on a slate number line from 0 to 12 hours. Above them runs a grey-blue ruler with its own numbers. Its 0 mark is a grey-blue ring, dragged to slide the ruler, and its 1 mark a grey-blue square, dragged to stretch it. Each dot is read on the ruler where a faint line from the dot meets it."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Drag the grey-blue ring, the ruler's 0, to slide the whole ruler. Drag the grey-blue square, its 1, to stretch or shrink it. The readouts read every student's hours on the new ruler.</p>
+        <p class="small">Keyboard: Tab to the plate; the arrow keys slide the ruler by half an hour, and Shift with the arrow keys moves its 1.</p>
+        <div class="row" role="group" aria-label="The ruler">
+          <button class="tog" type="button" data-rul="0,1" aria-pressed="true">Hours as they are</button>
+          <button class="tog" type="button" data-rul="6,7" aria-pressed="false">Zero at the mean</button>
+          <button class="tog" type="button" data-rul="6,9" aria-pressed="false">Standard units</button>
+        </div>
+        <dl class="ro">
+          <dt>Ruler</dt><dd id="rRul"></dd>
+          <dt>Readings: mean</dt><dd id="rMean"></dd>
+          <dt>Readings: SD</dt><dd id="rSd"></dd>
+          <dt>Student 15 reads</dt><dd id="rS15"></dd>
+        </dl>
+        <p class="status" id="rStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>Mean 0 and standard deviation 1, always.</strong> Lesson 2 showed that subtracting the same number from every value moves the mean by that number and leaves the standard deviation alone, and that dividing every value by a positive number divides the standard deviation by it. So subtracting the mean gives mean 0, and dividing by σ then gives standard deviation σ ÷ σ = 1. This holds for every list whose values are not all equal.</p>
+    <p><strong>No unit.</strong> A standard score is hours divided by hours, or marks divided by marks, so it has no unit at all. That is what lets 11 hours and 33 marks be compared.</p>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. The leaf's library, <a href="../sam.js">sam.js</a>, gains <code>zScores</code>, which takes each value's deviation (lesson 2's <code>deviations</code>) and divides it by the standard deviation (lesson 2's <code>sd</code>). Plates 5.1 to 5.3 call it.</p>
+<pre><code>var hours = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+zScores(hours)          // [-1.33, -1, -1, -0.83, -0.83, -0.67, -0.33, -0.33, -0.17, 0, 0.67, 1.17, 1.33, 1.67, 1.67]
+mean(zScores(hours))    // 0
+sd(zScores(hours))      // 1
+zScores([1, 6, 11])     // [-1.22, 0, 1.22], since sd([1, 6, 11]) is about 4.08</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Every one of the fifteen's hours is turned into its standard score. What are the mean and the standard deviation of the fifteen standard scores?</p><div class="opts"><button class="opt" type="button">6 and 3, as for the hours</button><button class="opt" type="button">0 and 3</button><button class="opt" type="button" data-correct>0 and 1</button></div><p class="fb" hidden aria-live="polite">Subtracting the mean, 6, moves the mean to 0 and keeps the standard deviation at 3; dividing by 3 then keeps the mean at 0 and brings the standard deviation to 1. Standard scores have mean 0 and standard deviation 1 for every list.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The fifteen's marks lean left: their mean, 60, sits below their median, 62. After the marks are turned into standard scores, which way do they lean?</p><div class="opts"><button class="opt" type="button">They lean neither way: standard scores are always balanced</button><button class="opt" type="button" data-correct>Still left: the standard scores have mean 0 and median 0.125</button><button class="opt" type="button">Right: the signs flip</button></div><p class="fb" hidden aria-live="polite">Standardising slides and stretches the ruler; it moves no dot against another. The median mark, 62, becomes (62 − 60) ÷ 16 = 0.125, still above the mean 0, so the marks still lean left. Mean 0 and standard deviation 1 are the same for every list; the shape is not.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: three lists on one scale, and why the same value can be ordinary in one list and rare in another; the hours' standard scores by hand; and how far from the mean one value can possibly be. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">One scale for every list: comparing across units and classes</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Put three lists on one scale and compare values that have different units or come from different groups.</span><span class="mins">about 7 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Plate 5.3 draws three lists: the fifteen's hours, the fifteen's marks, and the second class of <a href="../standard-deviation/#plate-2-2">lesson 2's Plate 2.2</a>, fifteen invented students whose hours also have mean 6 but standard deviation 1. In raw units each list has its own number line. In standard units all three share one line, from −3 to 3.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: a student studies 8 hours. Is that more unusual among the fifteen or in the second class?</summary>
+    <p>In the second class. There 8 hours is (8 − 6) ÷ 1 = 2 standard deviations above the mean, the most anyone in that class studies. Among the fifteen it is (8 − 6) ÷ 3 ≈ 0.67, quite ordinary. The same value, two lists, two standard scores. Tap 8 in each hours row to read them.</p>
+  </details>
+  <div class="plate" id="plate-5-3">
+    <p class="plate-title"><b>Plate 5.3</b> · One scale for every list</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="oneCv" class="plane" tabindex="0" aria-label="Three rows of dots: the fifteen's hours and the fifteen's marks in crimson, and a second class's hours in grey-blue. In raw units each row has its own number line. In standard units all three rows share one line from minus 3 to 3, with faint vertical lines at whole standard scores and the mean of every row at 0."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Switch between raw units and standard units, and tap a dot, or use the arrow keys, to read its value and its standard score.</p>
+        <div class="row" role="group" aria-label="Units">
+          <button class="tog" type="button" data-units="raw" aria-pressed="true">Raw units</button>
+          <button class="tog" type="button" data-units="std" aria-pressed="false">Standard units</button>
+        </div>
+        <dl class="ro">
+          <dt>List</dt><dd id="oList"></dd>
+          <dt>Value</dt><dd id="oVal"></dd>
+          <dt>Standard score</dt><dd id="oZ"></dd>
+        </dl>
+        <p class="status" id="oStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>Three lists, one middle, one spread.</strong> In standard units every row has its mean at 0 and its standard deviation 1, so the rows line up. What still differs is the shape: the hours lean right, the marks lean left, and the second class bunches at its middle with a few values further out.</p>
+    <p><strong>The unit never matters.</strong> Turn hours into minutes and every deviation and the standard deviation are multiplied by 60, so the standard score does not change. The same holds for marks out of 50, or temperatures in Fahrenheit and in Celsius.</p>
+    <p><strong>Two modules.</strong> Standard scores let a teacher compare marks from two modules that were marked differently. Suppose one module's marks have mean 60 and standard deviation 16, and another's have mean 50 and standard deviation 8, invented for this example. A 76 in the first is 1 standard deviation above its mean; a 62 in the second is 12 ÷ 8 = 1.5. The lower mark is the stronger result.</p>
+    <p><strong>How far is far.</strong> Lesson 2 found that, for the fifteen, every value lies within two standard deviations of its mean. In standard units that reads: every standard score lies between −2 and 2. In many datasets a standard score beyond 2 or 3 is rare enough to look at twice. Lesson 11 of this leaf, one point that pulls: outliers and influential points, still to be written, asks what such a value does to a line.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>The fifteen's hours are written in minutes: mean 360 minutes, standard deviation 180 minutes. Student 15 studies 660 minutes. What is the standard score?</p><div class="opts"><button class="opt" type="button">300, the distance from the mean</button><button class="opt" type="button" data-correct>About 1.67, as in hours</button><button class="opt" type="button">About 100, which is 1.67 × 60</button></div><p class="fb" hidden aria-live="polite">(660 − 360) ÷ 180 = 300 ÷ 180 ≈ 1.67, the same as (11 − 6) ÷ 3 in hours. Changing the unit multiplies the distance and the standard deviation by the same 60, and the 60 cancels. A standard score has no unit to change.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">By hand: the hours in standard scores, and the other button</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Work the hours' standard scores from a table, and see what dividing by n − 1 would change.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>The hours have mean 6 and standard deviation 3, so each standard score is the deviation divided by 3. Thirds are easier to check than decimals, so the table keeps the fractions.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: student 12 studies 9.5 hours. What is their standard score?</summary>
+    <p>(9.5 − 6) ÷ 3 = 3.5 ÷ 3 = 7/6 ≈ 1.17.</p>
+  </details>
+  <div class="tbl-wrap">
+    <table class="counts">
+      <caption class="small">The fifteen's hours: deviations from the mean 6, and standard scores.</caption>
+      <thead><tr><th scope="col">Hours</th><th scope="col">Students</th><th scope="col">Deviation</th><th scope="col">Standard score</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td>1</td><td>−4</td><td>−4/3 ≈ −1.33</td></tr>
+        <tr><td>3</td><td>2</td><td>−3</td><td>−1</td></tr>
+        <tr><td>3.5</td><td>2</td><td>−2.5</td><td>−5/6 ≈ −0.83</td></tr>
+        <tr><td>4</td><td>1</td><td>−2</td><td>−2/3 ≈ −0.67</td></tr>
+        <tr><td>5</td><td>2</td><td>−1</td><td>−1/3 ≈ −0.33</td></tr>
+        <tr><td>5.5</td><td>1</td><td>−0.5</td><td>−1/6 ≈ −0.17</td></tr>
+        <tr><td>6</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>8</td><td>1</td><td>2</td><td>2/3 ≈ 0.67</td></tr>
+        <tr><td>9.5</td><td>1</td><td>3.5</td><td>7/6 ≈ 1.17</td></tr>
+        <tr><td>10</td><td>1</td><td>4</td><td>4/3 ≈ 1.33</td></tr>
+        <tr><td>11</td><td>2</td><td>5</td><td>5/3 ≈ 1.67</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p><strong>A check on the arithmetic.</strong> The standard scores, each counted as often as its students, add up to 0, because the deviations do. Ten of the fifteen lie from −1 to 1: they are lesson 2's ten students within one standard deviation of the mean.</p>
+    <p><strong>The other button.</strong> Lesson 2 met calculators' two standard deviation buttons. This leaf divides by <span class="m">n</span>, as everywhere. With the other button, which divides by <span class="m">n</span> − 1, the hours' standard deviation is about 3.105, and every standard score shrinks by the same factor, about 1.035: 11 hours would score about 1.61 instead of 1.67. Comparisons inside one list do not change, but two scores are comparable only when both use the same divisor. A spreadsheet's STANDARDIZE function takes the mean and standard deviation you give it, so it uses whichever you computed.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Square each of the fifteen standard scores of the hours, and add the squares. What do they add up to?</p><div class="opts"><button class="opt" type="button">1, because the standard deviation is 1</button><button class="opt" type="button" data-correct>15</button><button class="opt" type="button">135, as the squared deviations do</button></div><p class="fb" hidden aria-live="polite">The standard scores have standard deviation 1, so their variance, the mean of their squared deviations from their mean 0, is 1. The mean of the fifteen squares is 1, so the squares add up to 15. Another way: the squared deviations add up to 135, and each was divided by 3² = 9, giving 135 ÷ 9 = 15.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">How unusual can one value be? A limit set by the size of the list</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find the largest standard score a list of n values can hold, with the standard scores as one arrow.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A standard score can be as large as you like, it seems: make one value huge. But a huge value also pulls the mean towards itself and swells the standard deviation. In a short list it cannot escape both.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: a list holds fourteen 0s and one 1. What is the standard score of the 1?</summary>
+    <p>About 3.74. The mean is 1/15 and the standard deviation is √14 ÷ 15 ≈ 0.249, so the 1 scores (14/15) ÷ (√14/15) = √14 ≈ 3.74. Make the 1 a million and the score is still √14: the mean and the standard deviation grow with it.</p>
+  </details>
+  <div class="prose">
+    <p><strong>The standard scores as an arrow.</strong> As in lesson 2's Layer 5, write the fifteen standard scores as one arrow with fifteen components. Check 6 found that their squares add up to 15, so the arrow's length is √15. It is the deviation arrow divided by the standard deviation, which is the deviation arrow shrunk to length 1, as <a href="../../linear-algebra/gram-schmidt/#l1">Linear Algebra lesson 17</a> does, and then stretched to length √15. Every list of <span class="m">n</span> values that are not all equal standardises to an arrow of length √<span class="m">n</span> whose components add up to 0.</p>
+    <p><strong>The limit.</strong> Say one component is <span class="m">z</span>. The other <span class="m">n</span> − 1 components add up to −<span class="m">z</span>, and by lesson 2's shortcut (the mean of the squares is the square of the mean plus the variance) their squares add up to at least <span class="m">n</span> − 1 times the square of their mean, −<span class="m">z</span> ÷ (<span class="m">n</span> − 1), with equality when they are all equal. So <span class="m">z</span><sup>2</sup> + <span class="m">z</span><sup>2</sup> ÷ (<span class="m">n</span> − 1) is at most <span class="m">n</span>, which simplifies to</p>
+  </div>
+  <div class="eq" aria-label="z squared is at most n minus 1, so the size of z is at most the square root of n minus 1.">
+    <span style="white-space:nowrap"><span class="m">z</span><sup>2</sup> ≤ <span class="m">n</span> − 1, so |<span class="m">z</span>| ≤ √(<span class="m">n</span> − 1).</span>
+  </div>
+  <div class="prose">
+    <p>For fifteen values the limit is √14 ≈ 3.74, reached by the list in the prediction. For two values it is √1 = 1: two values always sit exactly one standard deviation either side of their mean, as lesson 2 found for 4 and 8. The bound was published by the economist Paul Samuelson in 1968 under the title "How deviant can you be?", and is known as Samuelson's inequality. It is one reason a standard score of 3 means more in a list of a thousand than in a list of five.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A standard score is a value's distance from the mean, counted in standard deviations: subtract the mean, divide by the standard deviation. Standard scores have no unit, mean 0 and standard deviation 1; they keep the list's order and shape, and they let values from different lists be compared.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-5-1" data-level="seed" data-mode="number" data-answer="80">
+  <div class="chead"><span class="chip seed">Seed</span><h3>A score of 1.25</h3></div>
+  <p class="needs">Needs: this lesson (the standard score).</p>
+  <p>Measured against the fifteen's marks, with their mean 60 and standard deviation 16, which mark has standard score 1.25?</p>
+  <form class="commit"><label><span>The mark</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The lesson goes from a mark to a standard score. Run the rule backwards.</p></details><details class="hint"><summary>Hint 2</summary><p>A standard score of 1.25 means 1.25 standard deviations above the mean.</p></details><details class="hint"><summary>Hint 3</summary><p>How many marks are 1.25 standard deviations of 16 marks?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>1.25 standard deviations is 1.25 × 16 = 20 marks, so the mark is 60 + 20 = <strong>80</strong>. In general, a value with standard score <span class="m">z</span> is <span class="m">x</span> = <span class="m">x̄</span> + <span class="m">z</span> × σ: multiply, then add back the mean.</p><p>No student scores exactly 80, but students 14 and 15 come close, and <a href="../regression-line/">lesson 8's best line</a> predicts 80 for 11 hours. The step that takes thought is the order: undo the division first, then the subtraction, the reverse of the order in which the score was made.</p></details>
+</article>
+<article class="challenge" id="challenge-5-2" data-level="branch" data-mode="number" data-answer="56">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Equally unusual twice</h3></div>
+  <p class="needs">Needs: this lesson (standard scores in two lists) and the fifteen's pairs of hours and marks, from <a href="../data/fifteen.csv">the data file</a> or the table in <a href="../scatter-plots/#l4">Layer 4 of lesson 6, scatter plots</a>.</p>
+  <p>Each of the fifteen students has two standard scores: one for their hours, among the hours, and one for their mark, among the marks. Which student's two standard scores are closest to each other? Commit that student's mark.</p>
+  <form class="commit"><label><span>The student's mark</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The hours' standard scores are (hours − 6) ÷ 3, and the marks' are (mark − 60) ÷ 16. Work out both for every student.</p></details><details class="hint"><summary>Hint 2</summary><p>Every hours score is a multiple of 1/6, and every marks score a multiple of 1/16. Keep the fractions, or use two decimal places.</p></details><details class="hint"><summary>Hint 3</summary><p>Look for a pair less than 0.1 apart. Only one student has one.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Student 8 studies 5 hours and scores 56. Their standard scores are (5 − 6) ÷ 3 = −1/3 ≈ −0.33 and (56 − 60) ÷ 16 = −1/4 = −0.25, only 1/12 ≈ 0.083 apart. The next closest is student 15, (11, 81), whose scores 1.67 and 1.31 are about 0.35 apart. The answer is <strong>56</strong>.</p><p>The reframe is to read the two scores as one student's place in two lists. Student 8 is also the student who lies exactly on <a href="../regression-line/">lesson 8's best line</a>, and that is no accident: in standard units the best line predicts a marks score of 0.75 times the hours score, and 0.75 × (−1/3) = −1/4. Lesson 9 of this leaf, together, in standard units: correlation, still to be written, explains the 0.75.</p></details>
+</article>
+<article class="challenge" id="challenge-5-3" data-level="canopy" data-mode="number" data-answer="0.75" data-tolerance="0.005">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Two arrows of standard scores</h3></div>
+  <p class="needs">Needs: this lesson, <a href="../covariance/">lesson 7, leaning together: covariance</a>, and <a href="../../linear-algebra/dot-product/">Linear Algebra lesson 6, dot product</a>.</p>
+  <p>Write the fifteen's hours scores as one arrow with fifteen components, and their marks scores as another, student by student in the same order. Take the dot product of the two arrows and divide by 15: in other words, the mean of the products of each student's two standard scores. What number do you get?</p>
+  <form class="commit"><label><span>The mean of the products</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>You can multiply fifteen pairs. Or write each product as a product of two deviations divided by something.</p></details><details class="hint"><summary>Hint 2</summary><p>Each product is (hours deviation × marks deviation) ÷ (3 × 16).</p></details><details class="hint"><summary>Hint 3</summary><p>Lesson 7 found the mean of the products of the two deviations.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Each product is the product of the two deviations divided by 3 × 16 = 48. The mean of the products of the deviations is the covariance, 36, from lesson 7. So the mean of the products of the standard scores is 36 ÷ 48 = <strong>0.75</strong>. Multiplying the fifteen pairs by hand gives 11.25 ÷ 15, the same.</p><p>Both arrows have length √15 (Layer 5), so the dot product divided by 15 is also the dot product divided by the product of the lengths: the cosine of the angle between the arrows, the 0.75 behind the angle in lesson 7's Canopy. The number is the correlation of hours and marks, the subject of lesson 9 of this leaf, together, in standard units: correlation, still to be written. It is the covariance with the units taken out.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 6, the cloud</b></p>
+  <p>This lesson put the hours and the marks on one scale, value by value, but always one list at a time. <a href="../scatter-plots/">Lesson 6 of this leaf, the cloud: scatter plots</a>, draws both of each student's values at once, as one point.</p>
+  <p class="exit">Draw each student as one point, hours across and mark up. Which way does the cloud lean?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the fifth lesson of the Statistics and data leaf, the last of Part I, one list of numbers, and the first of the leaf's lessons on the Shape of data route, which ends at principal component analysis. It was built after lessons 1, 2, 6, 7 and 8, ahead of lessons 3 and 4, which lie on no route yet. It measures how unusual a value is by its standard score, dividing by the standard deviation with divisor n, as the whole leaf does. Its warm-up draws on lesson 2 (multiplying every value) and on Linear Algebra lesson 17 (shrinking an arrow to length 1), the latest built lesson of the route.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 5.1 sets the fifteen's hours and marks on two number lines, each with its own scale, and shows the raw distance from each mean before the word standard score appears. The green rulers in standard deviations, and the standard scores in the readouts, open only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks whether 11 hours or a mark of 33 is more unusual (the mark, 1.6875 against about 1.67, so close that only the standard scores decide). Layer 1 asks the standard score of student 14's 76 (1); Layer 2 asks where the ruler's 1 must go (9 hours, Plate 5.2); Layer 3 asks where 8 hours is more unusual (the second class, 2 against 0.67, Plate 5.3); Layer 4 asks student 12's score (7/6); Layer 5 asks the score of the 1 among fourteen 0s (√14 ≈ 3.74).</li>
+      <li><strong>Misconception first.</strong> "The larger raw distance is the more unusual" is cleared by the hook and in Layer 1, before the formula: 27 marks against 5 hours compares two units. A pair follows: a currency conversion against a standard score. It breaks in two places: a currency keeps 0 and has one rate for every price, while a standard score moves 0 to the list's own mean and divides by the list's own standard deviation. The second misconception, that standardising changes the shape, is cleared in Layer 2 by Plate 5.2, where the dots never move and only the ruler does.</li>
+      <li><strong>Principle.</strong> Count a distance in standard deviations of its own list; the sign gives the side; the alternative name z-score; standardising.</li>
+      <li><strong>Statement.</strong> z = (x − x̄) ÷ σ; standard units; mean 0 and standard deviation 1 from lesson 2's rules for adding and multiplying; no unit; the shape kept. sam.js gains <code>zScores</code>, built on lesson 2's <code>deviations</code> and <code>sd</code>.</li>
+      <li><strong>Application.</strong> Three lists on one scale: the fifteen's hours, their marks, and lesson 2's second class (mean 6, standard deviation 1). The same 8 hours scores 0.67 among the fifteen and 2 in the second class. Units cancel (minutes). Two modules invented for the page: 76 with mean 60 and standard deviation 16 scores 1; 62 with mean 50 and standard deviation 8 scores 1.5. A score beyond 2 or 3 is often worth a second look; lesson 11 named in plain text.</li>
+      <li><strong>Specifics.</strong> The hours' standard scores as fractions in a table; they add up to 0; ten lie from −1 to 1. With divisor n − 1 the standard deviation is about 3.105 and every score shrinks by about 1.035 (11 hours: 1.61). The spreadsheet function STANDARDIZE takes the mean and standard deviation it is given.</li>
+      <li><strong>Exploration.</strong> The standard scores as an arrow of length √n whose components add up to 0, the deviation arrow normalised as in Linear Algebra lesson 17 and stretched by √n. One component can be at most √(n − 1) in size: Samuelson's inequality (P. A. Samuelson, "How Deviant Can You Be?", Journal of the American Statistical Association 63, 1968, pages 1522 to 1525, checked), derived on the page from lesson 2's shortcut. Fourteen 0s and one 1 reach √14 ≈ 3.74; two values always score ±1.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the larger raw distance is the more unusual. Q2: a negative standard score means a negative value, or a fraction of the mean. Q3: standard scores keep the list's own mean and standard deviation. Q4: standardising makes a list symmetric. Q5: the standard score depends on the unit. Q6: the squares of the standard scores add up to 1.</li>
+      <li><strong>Challenges.</strong> Seed 5.1 is hard only in its direction: the lesson goes from a mark to a score, and the Seed goes back, undoing the division before the subtraction (80). Branch 5.2 needs each student read in two lists at once, and the search ends at student 8, (5, 56), whose scores are −1/3 and −1/4; the solution ties this to lesson 8, where student 8 lies on the best line, and plants lesson 9's 0.75. Canopy 5.3 crosses into Linear Algebra: the mean product of the two standard scores is the covariance divided by both standard deviations, 36 ÷ 48 = 0.75, which is also a cosine because both arrows have length √15; it is the correlation that lesson 9 names.</li>
+      <li><strong>Plate purposes.</strong> Plate 5.1: two distances in different units become comparable when each is counted in its own list's standard deviations. Plate 5.2: standardising is a new ruler under the same dots, zero at the mean and one unit per standard deviation, so mean 0 and standard deviation 1 follow and the shape stays. Plate 5.3: on one scale every list has the same middle and spread but keeps its shape, and the same value scores differently in different lists.</li>
+      <li><strong>Choices recorded.</strong> Crimson marks the fifteen's values; grey-blue the chosen value, its bracket, the new ruler and the second class; slate the means and number lines; green what is found, the rulers in standard deviations. No plate pairs a student's hours with their mark, so the Branch is not read off a plate, and no plate shows a mark with standard score 1.25. The students and their data are invented, and the page says so where they appear. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 5.1 to 5.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (mean, sd, zScores). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+var fmt = P.fmt;
+/* the fifteen, students 1 to 15 in order of hours (../data/fifteen.csv) */
+var HOURS = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var MARKS = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+/* the second class of lesson 2's Plate 2.2, invented: mean 6, standard deviation 1 */
+var CLASSB = [4, 4.5, 5, 5.5, 5.5, 6, 6, 6, 6, 6.5, 6.5, 6.5, 6.5, 7.5, 8];
+/* each list in order of value, so that the dots of a plot are not tied to students */
+function sorted(xs){ return xs.slice().sort(function(a, b){ return a - b; }); }
+function stackRows(xs, px, r){
+  var order = xs.map(function(x, i){ return i; }).sort(function(a, b){ return xs[a] - xs[b] || a - b; });
+  var placed = [], rows = [];
+  order.forEach(function(i){
+    var k = 0, x = px(xs[i]);
+    while (placed.some(function(q){ return q.k === k && Math.abs(q.x - x) < 2 * r - 0.5; })) k++;
+    placed.push({ k: k, x: x }); rows[i] = k;
+  });
+  return rows;
+}
+function text(c, s, x, y, col, o){
+  o = o || {}; c.save(); c.font = o.font || ('500 12px ' + P.MONO); c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+  c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = C.paper; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y); c.restore();
+}
+function lineAt(c, x0, y0, x1, y1, col, w, dash){
+  c.save(); c.strokeStyle = col; c.lineWidth = w || 1.5; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.restore();
+}
+function disc(c, x, y, r, col, alpha){ c.save(); c.globalAlpha = alpha == null ? 1 : alpha; c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.restore(); }
+function ring(c, x, y, r, col){ c.save(); c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke(); c.restore(); }
+function signed(v, d){ return (v > 0 ? '+' : '') + fmt(v, d); }
+
+/* ========== Plate 5.1: hours against marks ========== */
+(function(){
+  var cv = $('zCv'), st = $('zStatus');
+  var LISTS = [
+    { xs: sorted(HOURS), lo: -0.6, hi: 12.6, ticks: [0, 2, 4, 6, 8, 10, 12], name: 'hours a week', unit: ' hours', start: 13 },
+    { xs: sorted(MARKS), lo: 22, hi: 98, ticks: [30, 40, 50, 60, 70, 80, 90], name: 'mark', unit: ' marks', start: 0 }
+  ];
+  LISTS.forEach(function(L){ L.m = mean(L.xs); L.s = sd(L.xs); L.z = zScores(L.xs); });
+  var sel = [13, 0], row = 0, predicted = false, rulers = false;
+  var p = new P.Plane(cv, { x0: 0, x1: 1, y0: 0, y1: 1 });
+  function geom(){
+    var r = P.clamp(p.W * 0.014, 4, 7), pad = 14;
+    return { r: r, pad: pad, base: [p.H * 0.5 - 68, p.H - 68] };
+  }
+  function px(k, v){ var L = LISTS[k], g = geom(); return g.pad + (v - L.lo) / (L.hi - L.lo) * (p.W - 2 * g.pad); }
+  function dotY(k, i, rows){ var g = geom(); return g.base[k] - g.r - 3 - rows[i] * (2 * g.r + 1.5); }
+  function draw(){
+    p.fit();
+    var c = p.ctx, g = geom();
+    for (var k = 0; k < 2; k++){
+      var L = LISTS[k], b = g.base[k], rows = stackRows(L.xs, function(v){ return px(k, v); }, g.r), xm = px(k, L.m);
+      /* the number line */
+      lineAt(c, px(k, L.lo), b, px(k, L.hi), b, C.ink, 1.5);
+      L.ticks.forEach(function(t){ lineAt(c, px(k, t), b, px(k, t), b + 4, C.ink, 1.5); text(c, String(t), px(k, t), b + 13, C.ink, { font: '500 10.5px ' + P.MONO }); });
+      text(c, L.name, px(k, L.lo), b - 6 * g.r - 14, C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+      /* the mean */
+      lineAt(c, xm, b + 2, xm, b - 6 * g.r - 6, C.res, 2, [5, 4]);
+      text(c, 'mean ' + fmt(L.m), xm + 5, b - 6 * g.r - 12, C.res, { align: 'left', font: '700 11px ' + P.MONO });
+      /* the dots */
+      L.xs.forEach(function(v, i){ disc(c, px(k, v), dotY(k, i, rows), g.r, C.v); });
+      /* the chosen value, its ring and its bracket from the mean */
+      var v = L.xs[sel[k]], xv = px(k, v), yb = b + 25;
+      ring(c, xv, dotY(k, sel[k], rows), g.r + 3.5, C.av);
+      if (k === row && document.activeElement === cv) ring(c, xv, dotY(k, sel[k], rows), g.r + 7, C.av);
+      lineAt(c, xm, yb, xv, yb, C.av, 2.5);
+      lineAt(c, xm, yb - 4, xm, yb + 4, C.av, 2); lineAt(c, xv, yb - 4, xv, yb + 4, C.av, 2);
+      if (Math.abs(v - L.m) > 1e-9) text(c, fmt(Math.abs(v - L.m)) + L.unit, (xm + xv) / 2, yb + 11, C.av, { font: '700 11px ' + P.MONO });
+      /* the ruler in standard deviations, after the prediction */
+      if (rulers){
+        var yr = b + 46;
+        lineAt(c, px(k, L.m - 2.2 * L.s), yr, px(k, L.m + 2.2 * L.s), yr, C.eig, 2.5);
+        for (var j = -2; j <= 2; j++){
+          var xj = px(k, L.m + j * L.s);
+          lineAt(c, xj, yr - 5, xj, yr + 5, C.eig, 2);
+          text(c, j === 0 ? '0' : signed(j, 0), xj, yr + 13, C.eig, { font: '700 10.5px ' + P.MONO });
+        }
+      }
+    }
+    var zh = LISTS[0].z[sel[0]], zm = LISTS[1].z[sel[1]];
+    function ro(k, z){
+      var L = LISTS[k], v = L.xs[sel[k]], d = v - L.m;
+      return fmt(v) + ' (' + (d > 0 ? '+' : '') + fmt(d) + '): ' + (predicted ? 'z ' + fmt(z, 4) : 'predict first');
+    }
+    $('zHo').textContent = ro(0, zh);
+    $('zMa').textContent = ro(1, zm);
+    if (!predicted) $('zWin').textContent = 'predict first';
+    else if (Math.abs(Math.abs(zh) - Math.abs(zm)) < 1e-9) $('zWin').textContent = 'equally unusual';
+    else $('zWin').textContent = (Math.abs(zh) > Math.abs(zm) ? 'the hours, ' : 'the mark, ') + fmt(Math.max(Math.abs(zh), Math.abs(zm)), 4) + ' SD';
+  }
+  function say(m, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = m; }
+  function report(){
+    var k = row, L = LISTS[k], v = L.xs[sel[k]];
+    if (!predicted){ say((k === 0 ? 'Hours: ' : 'Mark: ') + fmt(v) + ', ' + fmt(Math.abs(v - L.m)) + L.unit + ' from the mean of ' + fmt(L.m) + '.'); return; }
+    say((k === 0 ? 'Hours: ' : 'Mark: ') + fmt(v) + ' lies ' + fmt(Math.abs(L.z[sel[k]]), 4) + ' standard deviations ' + (v >= L.m ? 'above' : 'below') + ' the mean of ' + fmt(L.m) + '.');
+  }
+  cv.addEventListener('click', function(e){
+    var r = cv.getBoundingClientRect(), qx = e.clientX - r.left, qy = e.clientY - r.top, best = null, bd = 24, g = geom();
+    for (var k = 0; k < 2; k++){
+      var L = LISTS[k], rows = stackRows(L.xs, function(v){ return px(k, v); }, g.r);
+      L.xs.forEach(function(v, i){ var d = Math.hypot(px(k, v) - qx, dotY(k, i, rows) - qy); if (d < bd){ bd = d; best = [k, i]; } });
+    }
+    if (!best) return;
+    row = best[0]; sel[row] = best[1]; draw(); report();
+  });
+  cv.addEventListener('keydown', function(e){
+    var n = LISTS[row].xs.length;
+    if (e.key === 'ArrowRight'){ e.preventDefault(); sel[row] = Math.min(n - 1, sel[row] + 1); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); sel[row] = Math.max(0, sel[row] - 1); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); row = 0; }
+    else if (e.key === 'ArrowDown'){ e.preventDefault(); row = 1; }
+    else return;
+    draw(); report();
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  $('zRuler').addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above the plate first: which is more unusual?', 'off'); return; }
+    rulers = !rulers; draw(); say(rulers ? 'Each green ruler counts standard deviations from its own mean: 3 hours a step above, 16 marks a step below.' : 'The rulers are hidden.');
+  });
+  $('zBack').addEventListener('click', function(){ sel = [13, 0]; row = 0; draw(); report(); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; rulers = true; draw(); say('11 hours scores +1.6667 and 33 scores −1.6875: counted in standard deviations, the mark is a little further from its mean.', 'on'); }); });
+  P.watch(cv, draw);
+  draw(); say('11 hours is 5 hours from its mean; 33 is 27 marks from its mean. Tap other values to compare.');
+})();
+
+/* ========== Plate 5.2: shift and rescale ========== */
+(function(){
+  var cv = $('rulerCv'), st = $('rStatus'), rb = all('#plate-5-2 [data-rul]');
+  var p = new P.Plane(cv, { x0: -1, x1: 13, y0: 0, y1: 1 });
+  var a = 0, b = 1, YR = 0.7;
+  function geom(){ var u = p.unit(), r = P.clamp(u * 0.2, 3.5, 6.5); return { r: r, base: p.H - 30 }; }
+  function reading(x){ return (x - a) / (b - a); }
+  function draw(){
+    p.fit();
+    var c = p.ctx, g = geom(), yb = g.base, yr = p.Y(YR), rows = stackRows(HOURS, function(h){ return p.X(h); }, g.r);
+    /* the hours' number line */
+    lineAt(c, p.X(0), yb, p.X(12), yb, C.ink, 1.5);
+    for (var t = 0; t <= 12; t += 2){ lineAt(c, p.X(t), yb, p.X(t), yb + 4, C.ink, 1.5); if (t < 12) text(c, String(t), p.X(t), yb + 14, C.ink, { font: '500 10.5px ' + P.MONO }); }
+    text(c, 'hours', p.X(12.9), yb + 14, C.muted, { align: 'right', font: '500 10.5px ' + P.MONO });
+    /* faint lines from each dot up to the ruler, then the dots */
+    HOURS.forEach(function(h){ lineAt(c, p.X(h), yb - g.r, p.X(h), yr, C.v, 1, [2, 4]); });
+    HOURS.forEach(function(h, i){ disc(c, p.X(h), yb - g.r - 2 - rows[i] * (2 * g.r + 1.5), g.r, C.v); });
+    /* the new ruler: a reading k sits at a + k(b - a) */
+    lineAt(c, p.X(-0.8), yr, p.X(12.8), yr, C.av, 2.5);
+    var u = b - a, k0 = Math.ceil((-0.8 - a) / u), k1 = Math.floor((12.8 - a) / u), step = [1, 2, 5, 10].filter(function(q){ return q * u * p.unit() >= 30; })[0] || 10;
+    for (var k = k0; k <= k1; k++){
+      if (k % step) continue;
+      var xk = p.X(a + k * u);
+      lineAt(c, xk, yr - 6, xk, yr + 6, C.av, 2);
+      text(c, k === 0 ? '0' : fmt(k), xk, yr - 15, C.av, { font: '700 11px ' + P.MONO });
+    }
+    /* the readings of the dots, as small crimson ticks on the ruler */
+    HOURS.forEach(function(h){ lineAt(c, p.X(h), yr - 3, p.X(h), yr + 3, C.v, 2); });
+    /* the handles: a ring for 0, a square for 1 */
+    p.dot(a, YR, 8, C.av, { ring: true });
+    p.dot(b, YR, 6.5, C.av, { square: true });
+    text(c, 'new ruler', p.X(-0.8), yr + 20, C.av, { align: 'left', font: '500 10.5px ' + P.MONO });
+    var rd = HOURS.map(reading);
+    $('rRul').textContent = '0 at ' + fmt(a) + ', 1 at ' + fmt(b);
+    $('rMean').textContent = fmt(mean(rd), 3);
+    $('rSd').textContent = fmt(sd(rd), 3);
+    $('rS15').textContent = fmt(reading(11), 3);
+    press(rb, function(bt){ var v = bt.getAttribute('data-rul').split(','); return Number(v[0]) === a && Number(v[1]) === b; });
+  }
+  function say(m, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = m; }
+  function report(){
+    if (a === 6 && b === 9) say('Zero on the mean and one unit per standard deviation: the readings are the standard scores, with mean 0 and SD 1.', 'on');
+    else if (a === 6) say('Zero is on the mean, so the readings have mean 0. One unit is ' + fmt(b - a) + ' hours, so their SD is 3 ÷ ' + fmt(b - a) + ' = ' + fmt(3 / (b - a), 3) + '.');
+    else say('The dots have not moved. Only the ruler under them has: its readings have mean ' + fmt(mean(HOURS.map(reading)), 3) + ' and SD ' + fmt(3 / (b - a), 3) + '.');
+  }
+  function snap(v){ return Math.round(v * 2) / 2; }
+  function set(na, nb){
+    na = snap(na); nb = snap(nb);
+    if (nb - na < 0.5 || na < -0.5 || nb > 12.5) return;
+    a = na; b = nb; draw(); report();
+  }
+  P.draggable(p, function(){ return [{ id: 'a', x: a, y: YR }, { id: 'b', x: b, y: YR }]; }, function(id, x){
+    if (id === 'a') set(x, x + b - a); else set(a, x);
+  });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowRight: 0.5, ArrowUp: 0.5, ArrowLeft: -0.5, ArrowDown: -0.5 }[e.key];
+    if (d){ e.preventDefault(); if (e.shiftKey) set(a, b + d); else set(a + d, b + d); }
+  });
+  rb.forEach(function(bt){ bt.addEventListener('click', function(){ var v = bt.getAttribute('data-rul').split(','); set(Number(v[0]), Number(v[1])); }); });
+  P.watch(cv, draw);
+  draw(); say('The new ruler matches the hours: 0 at 0 hours and 1 at 1 hour. Drag its 0 and its 1.');
+})();
+
+/* ========== Plate 5.3: one scale for every list ========== */
+(function(){
+  var cv = $('oneCv'), st = $('oStatus'), ub = all('#plate-5-3 [data-units]');
+  var ROWS = [
+    { xs: sorted(HOURS), lo: -0.6, hi: 12.6, ticks: [0, 4, 8, 12], name: 'the fifteen: hours', col: 'v', unit: ' hours' },
+    { xs: sorted(MARKS), lo: 22, hi: 98, ticks: [30, 50, 70, 90], name: 'the fifteen: marks', col: 'v', unit: ' marks' },
+    { xs: sorted(CLASSB), lo: -0.6, hi: 12.6, ticks: [0, 4, 8, 12], name: 'second class: hours', col: 'av', unit: ' hours' }
+  ];
+  ROWS.forEach(function(R){ R.z = zScores(R.xs); });
+  var std = false, sel = [0, 10], focusRow = 0;
+  var p = new P.Plane(cv, { x0: 0, x1: 1, y0: 0, y1: 1 });
+  function geom(){ var r = P.clamp(p.W * 0.012, 3.5, 6); return { r: r, pad: 14, base: [p.H * 0.27, p.H * 0.57, p.H * 0.87] }; }
+  function px(k, i){
+    var R = ROWS[k], g = geom(), lo = std ? -3.3 : R.lo, hi = std ? 3.3 : R.hi, v = std ? R.z[i] : R.xs[i];
+    return g.pad + (v - lo) / (hi - lo) * (p.W - 2 * g.pad);
+  }
+  function pv(k, v){ var R = ROWS[k], g = geom(), lo = std ? -3.3 : R.lo, hi = std ? 3.3 : R.hi; return g.pad + (v - lo) / (hi - lo) * (p.W - 2 * g.pad); }
+  function rowsOf(k){ var R = ROWS[k]; return stackRows(R.xs.map(function(x, i){ return px(k, i); }), function(q){ return q; }, geom().r); }
+  function dy(k, i, rows){ var g = geom(); return g.base[k] - g.r - 2 - rows[i] * (2 * g.r + 1.5); }
+  function draw(){
+    p.fit();
+    var c = p.ctx, g = geom();
+    if (std){ for (var j = -3; j <= 3; j++){ lineAt(c, pv(0, j), 8, pv(0, j), g.base[2], C.grid, 1); } }
+    for (var k = 0; k < 3; k++){
+      var R = ROWS[k], b = g.base[k], rows = rowsOf(k), col = C[R.col];
+      lineAt(c, g.pad, b, p.W - g.pad, b, C.ink, 1.5);
+      var ticks = std ? [-3, -2, -1, 0, 1, 2, 3] : R.ticks;
+      ticks.forEach(function(t){ lineAt(c, pv(k, t), b, pv(k, t), b + 4, C.ink, 1.5); text(c, std ? (t > 0 ? '+' + t : String(t).replace('-', '−')) : String(t), pv(k, t), b + 13, C.ink, { font: '500 10px ' + P.MONO }); });
+      var xm = pv(k, std ? 0 : mean(R.xs));
+      lineAt(c, xm, b + 2, xm, b - 5 * g.r - 4, C.res, 1.75, [4, 3]);
+      text(c, R.name, g.pad, b - 5 * g.r - 10, col, { align: 'left', font: '700 10.5px ' + P.MONO });
+      R.xs.forEach(function(v, i){ disc(c, px(k, i), dy(k, i, rows), g.r, col); });
+      if (sel[0] === k) ring(c, px(k, sel[1]), dy(k, sel[1], rows), g.r + 3.5, C.res);
+    }
+    var R0 = ROWS[sel[0]], i0 = sel[1];
+    $('oList').textContent = R0.name;
+    $('oVal').textContent = fmt(R0.xs[i0]) + R0.unit;
+    $('oZ').textContent = fmt(R0.z[i0], 4);
+    press(ub, function(bt){ return (bt.getAttribute('data-units') === 'std') === std; });
+  }
+  function say(m){ st.className = 'status'; st.textContent = m; }
+  function report(){ var R = ROWS[sel[0]], v = R.xs[sel[1]]; say(R.name + ': ' + fmt(v) + R.unit + ' has standard score ' + fmt(R.z[sel[1]], 4) + '.'); }
+  cv.addEventListener('click', function(e){
+    var r = cv.getBoundingClientRect(), qx = e.clientX - r.left, qy = e.clientY - r.top, best = null, bd = 22;
+    for (var k = 0; k < 3; k++){
+      var rows = rowsOf(k);
+      ROWS[k].xs.forEach(function(v, i){ var d = Math.hypot(px(k, i) - qx, dy(k, i, rows) - qy); if (d < bd){ bd = d; best = [k, i]; } });
+    }
+    if (!best) return;
+    sel = best; focusRow = best[0]; draw(); report();
+  });
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ e.preventDefault(); sel = [sel[0], Math.min(14, sel[1] + 1)]; }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); sel = [sel[0], Math.max(0, sel[1] - 1)]; }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); sel = [Math.max(0, sel[0] - 1), sel[1]]; }
+    else if (e.key === 'ArrowDown'){ e.preventDefault(); sel = [Math.min(2, sel[0] + 1), sel[1]]; }
+    else return;
+    draw(); report();
+  });
+  ub.forEach(function(bt){ bt.addEventListener('click', function(){
+    std = bt.getAttribute('data-units') === 'std'; draw();
+    say(std ? 'Standard units: every row has its mean at 0 and one standard deviation per step, and each keeps its own shape.' : 'Raw units: each row on its own number line, hours or marks.');
+  }); });
+  P.watch(cv, draw);
+  draw(); say('Raw units. Tap a dot to read its standard score, then switch to standard units.');
+})();
+});
+</script>
+</body>
+</html>
