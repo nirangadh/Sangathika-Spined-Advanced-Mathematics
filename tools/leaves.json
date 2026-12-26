@@ -194,7 +194,7 @@
    "slug": "linear-algebra",
    "name": "Linear Algebra",
    "group": "The machine",
-   "status": "building",
+   "status": "matured",
    "brief": "A matrix is a machine that moves vectors, and linear algebra is learning to read it.",
    "sentence": "A matrix is a machine that moves vectors. Linear algebra is learning to read that machine: first by what it does to the grid, then by what it reaches and what it crushes, then by the directions it leaves alone.",
    "prereq": [],
