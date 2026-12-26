@@ -358,6 +358,23 @@ function spectral(A){
   return d ? { Q: d.P, D: d.D } : null;
 }
 
+// page 21: svd. The singular value decomposition: every matrix A is U Σ Vᵀ, a turn, a stretch along the axes, then a
+// turn or a mirror. AᵀA is symmetric (page 20), so page 20's spectral gives its perpendicular unit eigenvectors: they
+// are the columns of V, the arrows of the dial that A sends furthest and least far, and V is made a turn. The square
+// roots of the eigenvalues, largest first, are the singular values on the diagonal of Σ (Sigma), the radii of the
+// ellipse A makes from the dial. Each column of U is A times a column of V, divided by its singular value; when a
+// singular value is 0, that column of U is a quarter turn from the first. svd(H).Sigma is about [1.618, 0, 0, 0.618].
+function svd(A){
+  var s = spectral(compose(transpose(A), A)), V = s.Q, l1 = Math.max(s.D[0], 0), l2 = Math.max(s.D[3], 0);
+  if (l2 > l1){ V = matrix(column(V, 2), column(V, 1)); var t = l1; l1 = l2; l2 = t; }
+  if (det(V) < 0) V = matrix(column(V, 1), scale(-1, column(V, 2)));
+  var s1 = Math.sqrt(l1), s2 = Math.sqrt(l2), u1, u2;
+  u1 = s1 > 1e-9 ? scale(1 / s1, apply(A, column(V, 1))) : vec(1, 0);
+  u2 = s2 > 1e-9 * Math.max(1, s1) ? scale(1 / s2, apply(A, column(V, 2))) : vec(-u1[1], u1[0]);
+  if (s2 <= 1e-9 * Math.max(1, s1)) s2 = 0;
+  return { U: matrix(u1, u2), Sigma: [s1, 0, 0, s2], V: V };
+}
+
 // fruit, PageRank: googleMatrix. The Google matrix of a directed graph G with damping factor d, as an
 // array of rows in the order of G.vertices, column = from, so that each column adds up to 1. Column j:
 // with chance d the surfer follows one of vertex j's arrows, each as likely as the others, and with

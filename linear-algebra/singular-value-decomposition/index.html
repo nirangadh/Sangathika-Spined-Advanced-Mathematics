@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Singular value decomposition (SVD), visually | Sangathika</title>
+<meta name="description" content="The singular value decomposition writes every matrix as a rotation, a stretch, then a rotation or a reflection. Drag the dial through a shear and find its axes.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/singular-value-decomposition/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Singular value decomposition (SVD), visually">
+<meta property="og:description" content="The singular value decomposition writes every matrix as a rotation, a stretch, then a rotation or a reflection. Drag the dial through a shear and find its axes.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/singular-value-decomposition/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-singular-value-decomposition.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the SVD: the singular value decomposition lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"SVD: the singular value decomposition","description":"The singular value decomposition writes every matrix as a rotation, a stretch, then a rotation or a reflection. Drag the dial through a shear and find its axes.","url":"https://www.sangathika.com/linear-algebra/singular-value-decomposition/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"singular value decomposition","url":"https://www.sangathika.com/linear-algebra/#term-singular-value-decomposition"},{"@type":"DefinedTerm","name":"singular values","url":"https://www.sangathika.com/linear-algebra/#term-singular-values"},{"@type":"DefinedTerm","name":"singular vectors","url":"https://www.sangathika.com/linear-algebra/#term-singular-vectors"},{"@type":"DefinedTerm","name":"condition number","url":"https://www.sangathika.com/linear-algebra/#term-condition-number"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":21,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://www.sangathika.com/assets/cards/linear-algebra-singular-value-decomposition.png","competencyRequired":[{"@type":"DefinedTerm","name":"determinant"},{"@type":"DefinedTerm","name":"Gram–Schmidt"},{"@type":"DefinedTerm","name":"eigenvectors and eigenvalues"},{"@type":"DefinedTerm","name":"symmetric matrices"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"SVD: the singular value decomposition","item":"https://www.sangathika.com/linear-algebra/singular-value-decomposition/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 21</p>
+    <h1>SVD: the singular value decomposition</h1>
+    <p class="idea">The <strong>singular value decomposition</strong> writes every matrix as a rotation, a stretch, then a rotation or a reflection.</p>
+    <p class="lede">Where does a machine stretch the most, when its eigenvectors cannot tell you? In the plate, the shear <span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span> turns the dial into a grey-blue ellipse. Drag the crimson arrow <span class="vec">x</span> round the dial and watch how far <span class="vec">H</span> sends it. The green line is the one eigenvector of <span class="vec">H</span>, the line of (1, 0). This lesson finds the axes of the ellipse for every machine. The method is called the singular value decomposition, or SVD.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>For the symmetric <span class="vec">S</span>, lesson 20 found the axes of the ellipse along its eigenvectors. Where are the axes of the ellipse of <span class="vec">H</span>?</p><div class="opts"><button class="opt" type="button">Along (1, 0), its eigenvector, and (0, 1), across it</button><button class="opt" type="button">Along the two diagonals, (1, 1) and (1, −1)</button><button class="opt" type="button" data-correct>Along two perpendicular lines that are neither: about 32° and 122° from east</button><button class="opt" type="button">Nowhere: a sheared dial is not an ellipse</button></div><p class="fb" hidden aria-live="polite">The long axis points about 31.7° from east and reaches about 1.618 from the centre; the short axis points about 121.7° from east and reaches about 0.618. The arrows of the dial that land on them start at about 58.3° and 148.3°: they are a right angle apart too, but they are not the axes themselves. A shear does make an ellipse, as lesson 20 showed. Press Show the axes in the plate.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../symmetric-matrices/">lesson 20, symmetric matrices</a>: a symmetric matrix stretches along perpendicular axes, and <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is always symmetric; <a href="../gram-schmidt/">lesson 17, Gram–Schmidt</a>: an orthogonal matrix, a turn or a mirror, keeps every length; <a href="../eigenvectors/">lesson 18, eigenvectors</a>; <a href="../determinant/">lesson 10, the determinant</a>, for area.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses two house words. An <a href="../#term-arrow">arrow</a> is a vector. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every vector. The dial is the circle of radius 1 round the origin, first drawn in <a href="../../modular-arithmetic/modulo-operation/">Modular arithmetic lesson 1</a>: every arrow of length 1 ends on it.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-21-1">
+    <p class="plate-title"><b>Plate 21.1</b> · The shear gives in</p>
+    <canvas id="heroCv" class="plane drag" tabindex="0" aria-label="A square grid with the dial, the circle of radius 1, drawn dashed. A machine moves the dial into a grey-blue ellipse. A crimson arrow x of length 1 can be dragged round the dial, and a grey-blue arrow shows where the machine sends it. Green lines mark the directions the machine only stretches, and after the prediction the axes of the ellipse."></canvas>
+    <div class="row" role="group" aria-label="Choose the machine">
+      <button class="tog" type="button" data-m="H" aria-pressed="true"><span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>0</span><span>1</span></span>, the shear</button>
+      <button class="tog" type="button" data-m="S" aria-pressed="false"><span class="vec">S</span> = <span class="mat"><span>2</span><span>1</span><span>1</span><span>2</span></span></button>
+      <button class="tog" type="button" id="heroAxes" aria-pressed="false" disabled>Show the axes</button>
+    </div>
+    <dl class="ro">
+      <dt><span class="vec">x</span></dt><dd id="heroX"></dd>
+      <dt>Where it goes</dt><dd id="heroAx"></dd>
+      <dt>From the centre</dt><dd id="heroLen"></dd>
+      <dt>Turned by</dt><dd id="heroAng"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 21.1: drag the tip of <span class="vec">x</span> round the dial, or turn it with the arrow keys on the plate. Show the axes opens once you have answered the prediction.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</a></li><li class="built"><a href="../systems-of-linear-equations/" title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</a></li><li class="built"><a href="../inverse-matrix/" title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</a></li><li class="built"><a href="../gaussian-elimination/" title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</a></li><li class="built"><a href="../column-space-and-null-space/" title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</a></li><li class="built"><a href="../projection/" title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</a></li><li class="built"><a href="../least-squares/" title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</a></li><li class="built"><a href="../gram-schmidt/" title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</a></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li class="built"><a href="../diagonalisation/" title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</a></li><li class="built"><a href="../symmetric-matrices/" title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</a></li><li class="built current"><a href="../singular-value-decomposition/" title="Lesson 21: SVD" aria-label="Lesson 21: SVD" aria-current="page">21</a></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 20 and 17</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Lesson 20 asked: what does symmetry buy you that a general matrix does not give?</p><div class="opts"><button class="opt" type="button">An inverse: a symmetric matrix never crushes the plane</button><button class="opt" type="button" data-correct>Real eigenvalues and perpendicular eigenvectors: a stretch along perpendicular axes</button><button class="opt" type="button">Eigenvalues that are never negative</button></div><p class="fb" hidden aria-live="polite">That is the spectral theorem, <span class="vec">A</span> = <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>, in <a href="../symmetric-matrices/#l2">Layer 2 of lesson 20, symmetric matrices</a>. A symmetric matrix can still crush the plane (<span class="mat"><span>1</span><span>1</span><span>1</span><span>1</span></span>) or flip an axis (<span class="mat"><span>1</span><span>2</span><span>2</span><span>1</span></span> has the eigenvalue −1). This lesson asks what is left for a machine that is not symmetric.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p><span class="vec">Q</span> is an orthogonal matrix, a turn or a mirror. It moves an arrow <span class="vec">x</span> of the dial. How far from the centre does <span class="vec">Q</span><span class="vec">x</span> land?</p><div class="opts"><button class="opt" type="button" data-correct>1: on the dial again</button><button class="opt" type="button">It depends on which arrow <span class="vec">x</span> is</button><button class="opt" type="button">The determinant of <span class="vec">Q</span>, 1 or −1</button></div><p class="fb" hidden aria-live="polite">An orthogonal matrix keeps every length, as <a href="../gram-schmidt/#l2">Layer 2 of lesson 17, Gram–Schmidt</a> showed, so it moves the dial onto itself. This lesson uses two of them, one at each end of every machine.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Where a machine stretches most</a></li>
+    <li><a href="#l2"><span>2</span>The singular value decomposition</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: near to crushing</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: every shape of machine</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">The axes of any ellipse: where a machine stretches most</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 20 found the axes of a symmetric machine's ellipse along its eigenvectors. <span class="vec">H</span> is not symmetric, and its one eigenvector, (1, 0), is not an axis. So ask the question directly: which arrow <span class="vec">x</span> of the dial does <span class="vec">H</span> send furthest?</p>
+    <p>The distance squared is <span class="vec">H</span><span class="vec">x</span> · <span class="vec">H</span><span class="vec">x</span>, and lesson 8's transpose moves one <span class="vec">H</span> across the dot: <span class="vec">H</span><span class="vec">x</span> · <span class="vec">H</span><span class="vec">x</span> = <span class="vec">x</span> · <span class="vec">H</span><sup>T</sup><span class="vec">H</span><span class="vec">x</span>, because both sides add up the same products. Here <span class="vec">H</span><sup>T</sup><span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>1</span><span>2</span></span>, which is symmetric, as every <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is (<a href="../symmetric-matrices/#l3">lesson 20, Layer 3</a>). So it has perpendicular unit eigenvectors <span class="vec">v</span><sub>1</sub> and <span class="vec">v</span><sub>2</sub>, and on the dial <span class="vec">x</span> · <span class="vec">H</span><sup>T</sup><span class="vec">H</span><span class="vec">x</span> lies between its two eigenvalues (<a href="../symmetric-matrices/#l5">lesson 20, Layer 5</a>): largest along <span class="vec">v</span><sub>1</sub>, smallest along <span class="vec">v</span><sub>2</sub>.</p>
+    <p>Trace 3 and determinant 1 give the eigenvalues (3 ± √5) ÷ 2, about 2.618 and 0.382 (lesson 19). So the arrow sent furthest is <span class="vec">v</span><sub>1</sub> ≈ (0.53, 0.85), at about 58.3°, and it lands √2.618 ≈ 1.618 from the centre. The arrow sent least far is <span class="vec">v</span><sub>2</sub> ≈ (−0.85, 0.53), at about 148.3°, and it lands √0.382 ≈ 0.618 away. The images are perpendicular too: <span class="vec">H</span><span class="vec">v</span><sub>1</sub> · <span class="vec">H</span><span class="vec">v</span><sub>2</sub> = <span class="vec">v</span><sub>1</sub> · <span class="vec">H</span><sup>T</sup><span class="vec">H</span><span class="vec">v</span><sub>2</sub> = 0.382 (<span class="vec">v</span><sub>1</sub> · <span class="vec">v</span><sub>2</sub>) = 0. Two perpendicular arrows go in, and two perpendicular arrows come out: the axes of the ellipse, at about 31.7° and 121.7°.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: using <span class="vec">H</span><sup>T</sup><span class="vec">H</span> only, how far from the centre does <span class="vec">H</span> send <span class="vec">x</span> = (0, 1)?</summary>
+    <p>About 1.41. <span class="vec">H</span><sup>T</sup><span class="vec">H</span>(0, 1) is its second column, (1, 2), and (0, 1) · (1, 2) = 2, so the distance is √2. Check it directly: <span class="vec">H</span>(0, 1) = (1, 1). That lies between 0.618 and 1.618, as every point of the ellipse does.</p>
+  </details>
+  <div class="sub" style="padding-top:0">
+    <h3>A deck of cards pushed sideways</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A deck of cards</p>
+        <h3>Each card keeps its length</h3>
+        <p>Push the top of a deck of cards sideways. Every card slides along its own line and keeps its length, so the direction along the cards is not stretched at all. The edge of the deck that stood upright now leans and is longer. The longest line across the leaning deck runs neither along the cards nor up the edge.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">The shear <span class="vec">H</span></p>
+        <h3>Its eigenvector is not its axis</h3>
+        <p><span class="vec">H</span> keeps (1, 0) on its own line at length 1: its eigenvector, with eigenvalue 1. It sends (0, 1) to (1, 1), longer and leaning. It sends <span class="vec">v</span><sub>1</sub> ≈ (0.53, 0.85) furthest, to (1.38, 0.85), about 1.618 from the centre.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>It is tempting to think that a machine stretches most along its eigenvector. An eigenvector is a direction the machine does not turn; that says nothing about where it stretches most. For a symmetric machine the two happen to agree. For <span class="vec">H</span> they do not: both its eigenvalues are 1, yet its ellipse reaches 1.618. The comparison breaks at the corners. A deck is a block, and its longest line joins two corners, so it depends on how tall the deck is. The dial has no corners. Its longest image is fixed by the machine alone, through <span class="vec">H</span><sup>T</sup><span class="vec">H</span>.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A machine <span class="vec">A</span> turns the dial into an ellipse. Which arrows of the dial land on the axes of the ellipse?</p><div class="opts"><button class="opt" type="button">The eigenvectors of <span class="vec">A</span></button><button class="opt" type="button" data-correct>The eigenvectors of <span class="vec">A</span><sup>T</sup><span class="vec">A</span></button><button class="opt" type="button">(1, 0) and (0, 1), the grid's own arrows</button></div><p class="fb" hidden aria-live="polite">The distance squared of <span class="vec">A</span><span class="vec">x</span> is <span class="vec">x</span> · <span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">x</span>, largest and smallest along the eigenvectors of the symmetric <span class="vec">A</span><sup>T</sup><span class="vec">A</span>. The eigenvectors of <span class="vec">A</span> do this only when <span class="vec">A</span> is symmetric: <span class="vec">H</span>'s eigenvector (1, 0) lands 1 from the centre, between 0.618 and 1.618.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The quarter turn <span class="vec">R</span> = <span class="mat"><span>0</span><span>−1</span><span>1</span><span>0</span></span> has no real eigenvalue. How far from the centre do the axes of its ellipse reach?</p><div class="opts"><button class="opt" type="button">Nowhere: with no eigenvalue there are no axes</button><button class="opt" type="button" data-correct>1 and 1: its ellipse is the dial itself</button><button class="opt" type="button">0 and 0: it stretches nothing</button></div><p class="fb" hidden aria-live="polite"><span class="vec">R</span><sup>T</sup><span class="vec">R</span> = <span class="vec">I</span>, whose eigenvalues are 1 and 1, so every arrow of the dial lands 1 from the centre. A turn moves the dial onto itself. The axes need the eigenvalues of <span class="vec">R</span><sup>T</sup><span class="vec">R</span>, which are always real, not the eigenvalues of <span class="vec">R</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The singular value decomposition: A = UΣV<sup>T</sup></h2>
+  </div>
+  <div class="prose">
+    <p>Every 2 × 2 machine <span class="vec">A</span> works as <span class="vec">H</span> did. The eigenvectors of <span class="vec">A</span><sup>T</sup><span class="vec">A</span> give two perpendicular arrows of the dial, <span class="vec">v</span><sub>1</sub> and <span class="vec">v</span><sub>2</sub>. They land on two perpendicular arrows, <span class="vec">A</span><span class="vec">v</span><sub>1</sub> = σ<sub>1</sub><span class="vec">u</span><sub>1</sub> and <span class="vec">A</span><span class="vec">v</span><sub>2</sub> = σ<sub>2</sub><span class="vec">u</span><sub>2</sub>, with <span class="vec">u</span><sub>1</sub> and <span class="vec">u</span><sub>2</sub> of length 1. The numbers σ<sub>1</sub> ≥ σ<sub>2</sub> ≥ 0, the square roots of the eigenvalues of <span class="vec">A</span><sup>T</sup><span class="vec">A</span>, are the <strong>singular values</strong> of <span class="vec">A</span>: the radii of its ellipse. The arrows <span class="vec">v</span><sub>1</sub>, <span class="vec">v</span><sub>2</sub> and <span class="vec">u</span><sub>1</sub>, <span class="vec">u</span><sub>2</sub> are its right and left <strong>singular vectors</strong>.</p>
+    <p>Put <span class="vec">v</span><sub>1</sub> and <span class="vec">v</span><sub>2</sub> as the columns of <span class="vec">V</span>, <span class="vec">u</span><sub>1</sub> and <span class="vec">u</span><sub>2</sub> as the columns of <span class="vec">U</span>, and σ<sub>1</sub>, σ<sub>2</sub> on the diagonal of Σ. The two facts say <span class="vec">A</span><span class="vec">V</span> = <span class="vec">U</span>Σ, and since <span class="vec">V</span><sup>T</sup> undoes <span class="vec">V</span> (lesson 17), <span class="vec">A</span> = <span class="vec">U</span>Σ<span class="vec">V</span><sup>T</sup>. This is the singular value decomposition.</p>
+    <p>Read it from right to left. <span class="vec">V</span><sup>T</sup> turns the dial so that <span class="vec">v</span><sub>1</sub> and <span class="vec">v</span><sub>2</sub> lie along the grid. Σ stretches along the grid, by σ<sub>1</sub> and σ<sub>2</sub>. <span class="vec">U</span> turns the result onto the axes of the ellipse. <span class="vec">V</span> can always be chosen as a turn; <span class="vec">U</span> is then a turn, or a mirror when the machine flips the plane. For <span class="vec">H</span>: a turn by −58.3°, a stretch by 1.618 and 0.618, and a turn by 31.7°. The shear that lesson 18 could not diagonalise gives in.</p>
+    <p>No symmetry is needed and no basis of eigenvectors: every matrix has an SVD, of any shape (Layer 5). When a matrix is symmetric with no negative eigenvalue, like <span class="vec">S</span>, its SVD is lesson 20's <span class="vec">Q</span><span class="vec">D</span><span class="vec">Q</span><sup>T</sup>.</p>
+  </div>
+  <div class="plate" id="plate-21-2">
+    <p class="plate-title"><b>Plate 21.2</b> · Turn, stretch, turn</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="stepCv" class="plane" tabindex="0" aria-label="The dial and a small letter F, moved in three steps: a turn, a stretch along the grid, and a turn or a mirror. Green lines mark the singular directions at each step, and a dashed grey-blue outline shows where the whole machine sends the dial."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose a machine, then take the three steps in order. The dashed outline is where the whole machine sends the dial. The arrow keys on the plate move between the steps.</p>
+        <div class="row" role="group" aria-label="Choose the machine">
+          <button class="tog" type="button" data-k="H" aria-pressed="true"><span class="vec">H</span></button>
+          <button class="tog" type="button" data-k="S" aria-pressed="false"><span class="vec">S</span></button>
+          <button class="tog" type="button" data-k="M" aria-pressed="false"><span class="vec">M</span></button>
+          <button class="tog" type="button" data-k="L" aria-pressed="false"><span class="vec">L</span></button>
+          <button class="tog" type="button" data-k="B" aria-pressed="false"><span class="mat"><span>1</span><span>2</span><span>3</span><span>4</span></span></button>
+        </div>
+        <div class="row" role="group" aria-label="Choose the step">
+          <button class="tog" type="button" data-s="0" aria-pressed="true">Start</button>
+          <button class="tog" type="button" data-s="1" aria-pressed="false">1 · <span class="vec">V</span><sup>T</sup></button>
+          <button class="tog" type="button" data-s="2" aria-pressed="false">2 · Σ</button>
+          <button class="tog" type="button" data-s="3" aria-pressed="false">3 · <span class="vec">U</span></button>
+        </div>
+        <dl class="ro">
+          <dt>Machine</dt><dd><span class="mat" id="stA"><span></span><span></span><span></span><span></span></span></dd>
+          <dt><span class="vec">V</span><sup>T</sup></dt><dd><span class="mat" id="stVt"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>Σ</dt><dd><span class="mat" id="stS"><span></span><span></span><span></span><span></span></span></dd>
+          <dt><span class="vec">U</span></dt><dd><span class="mat" id="stU"><span></span><span></span><span></span><span></span></span></dd>
+        </dl>
+        <p class="status" id="stStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: choose <span class="vec">S</span> in Plate 21.2. What are <span class="vec">V</span>, Σ and <span class="vec">U</span>?</summary>
+    <p><span class="vec">V</span> and <span class="vec">U</span> are the same turn, by 45°, and Σ = <span class="mat"><span>3</span><span>0</span><span>0</span><span>1</span></span>. Lesson 20 already found the axes of the ellipse of <span class="vec">S</span> along its eigenvectors, 3 and 1 from the centre. Step 1 turns (1, 1) onto the east axis, step 2 stretches it to 3, and step 3 turns it back. Now choose <span class="vec">H</span>: the two turns differ, and that difference is what a shear does.</p>
+  </details>
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>svd</code>, which returns <code>U</code>, <code>Sigma</code> and <code>V</code>. It calls lesson 20's <code>spectral</code> on <span class="vec">A</span><sup>T</sup><span class="vec">A</span>, built with <code>transpose</code> from lesson 8 and <code>compose</code> from lesson 9.</p>
+<pre><code>var H = matrix(vec(1, 0), vec(1, 1));
+var d = svd(H);
+d.Sigma                          // [1.618, 0, 0, 0.618]: the radii of the ellipse
+column(d.V, 1)                   // [0.526, 0.851]: the arrow of the dial sent furthest
+apply(H, column(d.V, 1))         // [1.376, 0.851]: 1.618 times column(d.U, 1)
+compose(d.U, compose(d.Sigma, transpose(d.V)))   // [1, 1, 0, 1]: H = U Σ Vᵀ, up to rounding
+svd(matrix(vec(2, 1), vec(4, 2))).Sigma          // [5, 0, 0, 0]: lesson 11's L</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>In <span class="vec">A</span><span class="vec">x</span> = <span class="vec">U</span>Σ<span class="vec">V</span><sup>T</sup><span class="vec">x</span>, which part acts on <span class="vec">x</span> first?</p><div class="opts"><button class="opt" type="button"><span class="vec">U</span>, because it is written first</button><button class="opt" type="button">Σ, because the stretch is the machine's real work</button><button class="opt" type="button" data-correct><span class="vec">V</span><sup>T</sup>, the turn that brings <span class="vec">v</span><sub>1</sub> and <span class="vec">v</span><sub>2</sub> onto the grid</button></div><p class="fb" hidden aria-live="polite">A product of machines acts from right to left, as in lesson 9: the one next to <span class="vec">x</span> acts first. <span class="vec">V</span><sup>T</sup> finds the coordinates of <span class="vec">x</span> along <span class="vec">v</span><sub>1</sub> and <span class="vec">v</span><sub>2</sub>, Σ stretches them, and <span class="vec">U</span> builds the result along <span class="vec">u</span><sub>1</sub> and <span class="vec">u</span><sub>2</sub>.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>Lesson 11's <span class="vec">L</span> = <span class="mat"><span>2</span><span>4</span><span>1</span><span>2</span></span> sends the whole plane onto one line. What is its smaller singular value?</p><div class="opts"><button class="opt" type="button">2, the number on its diagonal</button><button class="opt" type="button" data-correct>0</button><button class="opt" type="button">−5: the second stretch is negative</button></div><p class="fb" hidden aria-live="polite"><span class="vec">L</span><sup>T</sup><span class="vec">L</span> = <span class="mat"><span>5</span><span>10</span><span>10</span><span>20</span></span> has the eigenvalues 25 and 0, so the singular values are 5 and 0. The dial is crushed onto a segment from −5 to 5: one axis is stretched to 5 and the other to nothing. A singular value is a length, so it is never negative. The number of singular values that are not 0 is the rank (lesson 14), here 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: how near a machine is to crushing the plane, and why that decides how far to trust an answer; an SVD by hand; and machines of other shapes, which have no eigenvectors at all but still have an SVD. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the fruit</a> is at the end of this lesson, the last of the leaf.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Near to crushing: singular values and the condition number</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">The smallest singular value says how near a machine is to crushing the plane, and how far to trust an answer to Ax = b.</span><span class="mins">about 7 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Measured numbers are never exact. Solve <span class="m">x</span> + 0.9<span class="m">y</span> = 1.9 and 0.9<span class="m">x</span> + <span class="m">y</span> = 1.9: the answer is (1, 1). Now say the right sides were measured as 2.0 and 1.8. The answer becomes (2, 0). The right side moved by about 5%, and the answer moved by 100%. In <a href="../systems-of-linear-equations/#l2">lesson 11's row picture</a> the two lines are nearly parallel, so a small nudge to one slides their crossing a long way.</p>
+    <p>The SVD says how far. The machine <span class="mat"><span>1</span><span>0.9</span><span>0.9</span><span>1</span></span> has the singular values 1.9, along (1, 1), and 0.1, along (1, −1). Undoing it divides each part of the right side by its singular value: the part along <span class="vec">u</span><sub>1</sub> by 1.9 and the part along <span class="vec">u</span><sub>2</sub> by 0.1. The nudge (0.1, −0.1) lies along <span class="vec">u</span><sub>2</sub>, so it is multiplied by 10 and adds (1, −1) to the answer. At worst, a relative error in the right side is multiplied by σ<sub>1</sub> ÷ σ<sub>2</sub>, here 1.9 ÷ 0.1 = 19, which is 100% ÷ 5.26%. This ratio is the <strong>condition number</strong> of the machine. Numerical software can compute it, and some warns when it is large, because then a small error in the data can make the answer far off, however carefully it is computed.</p>
+  </div>
+  <div class="plate" id="plate-21-3">
+    <p class="plate-title"><b>Plate 21.3</b> · Near to crushing</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="nearCv" class="plane drag" tabindex="0" aria-label="A grid with the true answer x as a slate dot and the right side b as a crimson dot. A dashed crimson circle round b holds every nudge of size 0.25; the nudged right side is a crimson ring that can be dragged round it. The slate ellipse round x holds every answer those nudges give, and a slate dot marks the answer for the nudge chosen. Green lines mark the singular directions."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">The machine has singular values 2 and σ<sub>2</sub>. Its answer to <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> is <span class="vec">x</span> = (1,&nbsp;1). Drag the ring <span class="vec">b</span>′ round its circle, a nudge of 0.25, and watch the answer move. The arrow keys on the plate turn the nudge.</p>
+        <div class="ctl">
+          <label for="nearS">Smaller singular value, σ<sub>2</sub>: <output id="nearSOut">1</output></label>
+          <input type="range" id="nearS" min="0.2" max="2" step="0.1" value="1">
+        </div>
+        <dl class="ro">
+          <dt>Machine</dt><dd><span class="mat" id="nearA"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>σ<sub>1</sub> ÷ σ<sub>2</sub></dt><dd id="nearK"></dd>
+          <dt>Nudge to <span class="vec">b</span></dt><dd>0.25</dd>
+          <dt>Move of <span class="vec">x</span></dt><dd id="nearMove"></dd>
+        </dl>
+        <p class="status" id="nearStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 21.3, set σ<sub>2</sub> to 0.2 and drag <span class="vec">b</span>′ round its circle. Which nudge moves the answer furthest, and how far?</summary>
+    <p>The nudge along <span class="vec">u</span><sub>2</sub>, the short axis of the machine's ellipse, drawn as the green line through <span class="vec">b</span>. It moves the answer along <span class="vec">v</span><sub>2</sub>, the green line through <span class="vec">x</span>, by 0.25 ÷ 0.2 = 1.25. A nudge along <span class="vec">u</span><sub>1</sub> moves it only 0.25 ÷ 2 = 0.125. Every nudge of size 0.25 gives an answer on the slate ellipse, whose radii are 0.25 ÷ σ<sub>2</sub> and 0.25 ÷ σ<sub>1</sub>.</p>
+  </details>
+  <div class="prose">
+    <p>The smallest singular value also says how near the machine is to crushing the plane. Take the part σ<sub>2</sub> = 0.1 away from <span class="mat"><span>1</span><span>0.9</span><span>0.9</span><span>1</span></span>: it becomes <span class="mat"><span>0.95</span><span>0.95</span><span>0.95</span><span>0.95</span></span>, which crushes the plane onto a line. The change moves no arrow of the dial further than 0.1, and no smaller change can make the machine crush. This is not a fault of the method: <a href="../gaussian-elimination/#l5">lesson 13's rounding</a> came from a tiny pivot, and a swap fixed it, but a large condition number belongs to the machine, and no swap removes it.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Which machine can multiply a small relative error in <span class="vec">b</span> the most, when you solve <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span>?</p><div class="opts"><button class="opt" type="button">0.1<span class="vec">I</span> = <span class="mat"><span>0.1</span><span>0</span><span>0</span><span>0.1</span></span>, whose determinant is only 0.01</button><button class="opt" type="button" data-correct><span class="mat"><span>1</span><span>0.9</span><span>0.9</span><span>1</span></span>, whose singular values are 1.9 and 0.1</button><button class="opt" type="button">10<span class="vec">I</span>, which stretches the most</button></div><p class="fb" hidden aria-live="polite">The condition number is the largest singular value divided by the smallest. For 0.1<span class="vec">I</span> and 10<span class="vec">I</span> it is 1: every direction is stretched alike, so a relative error stays the same size, however small the determinant. For <span class="mat"><span>1</span><span>0.9</span><span>0.9</span><span>1</span></span> it is 19. What matters is how unequal the stretches are.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">By hand: the SVD of a machine built on the 3-4-5 triangle</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find V, Σ and U for one machine with pencil and paper, and see why U must come from A, not from a second eigenvector hunt.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Take <span class="vec">A</span> = <span class="mat"><span>3</span><span>0</span><span>4</span><span>5</span></span>. Its first column is lesson 1's <span class="vec">v</span> = (3, 4), and its second is (0, 5).</p>
+  </div>
+  <ol class="steps">
+    <li><div>
+      <p><strong><span class="vec">A</span><sup>T</sup><span class="vec">A</span>.</strong> Every column dotted with every column: (3, 4) · (3, 4) = 25, (3, 4) · (0, 5) = 20 and (0, 5) · (0, 5) = 25, so <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="mat"><span>25</span><span>20</span><span>20</span><span>25</span></span>.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: what are the singular values of <span class="vec">A</span>?</summary>
+    <p>About 6.71 and 2.24. <span class="vec">A</span><sup>T</sup><span class="vec">A</span> has trace 50 and determinant 625 − 400 = 225, so λ² − 50λ + 225 = 0 gives λ = 45 and 5. The singular values are √45 ≈ 6.71 and √5 ≈ 2.24.</p>
+  </details>
+  <ol class="steps" start="2">
+    <li><div>
+      <p><strong><span class="vec">V</span>.</strong> <span class="vec">A</span><sup>T</sup><span class="vec">A</span> − 45<span class="vec">I</span> = <span class="mat"><span>−20</span><span>20</span><span>20</span><span>−20</span></span> sends the line of (1, 1) to the origin, so <span class="vec">v</span><sub>1</sub> = (1, 1) ÷ √2. The other is perpendicular (lesson 20): <span class="vec">v</span><sub>2</sub> = (−1, 1) ÷ √2. <span class="vec">V</span> is the turn by 45°.</p>
+    </div></li>
+    <li><div>
+      <p><strong><span class="vec">U</span>.</strong> Each column of <span class="vec">U</span> is <span class="vec">A</span> times a column of <span class="vec">V</span>, divided by its singular value. <span class="vec">A</span><span class="vec">v</span><sub>1</sub> = (3, 9) ÷ √2, and dividing by √45 gives <span class="vec">u</span><sub>1</sub> = (1, 3) ÷ √10 ≈ (0.32, 0.95). Find <span class="vec">u</span><sub>2</sub> the same way, from <span class="vec">v</span><sub>2</sub> and √5.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Why from <span class="vec">A</span>.</strong> The columns of <span class="vec">U</span> are also eigenvectors of <span class="vec">A</span><span class="vec">A</span><sup>T</sup> = <span class="mat"><span>9</span><span>12</span><span>12</span><span>41</span></span>, which has the same eigenvalues, 45 and 5. But an eigenvector can point either way along its line, and only <span class="vec">A</span><span class="vec">v</span> ÷ σ says which way matches <span class="vec">v</span>. Choose the wrong way and <span class="vec">U</span>Σ<span class="vec">V</span><sup>T</sup> is no longer <span class="vec">A</span>.</p>
+    </div></li>
+  </ol>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>For <span class="vec">A</span> = <span class="mat"><span>3</span><span>0</span><span>4</span><span>5</span></span> with <span class="vec">v</span><sub>2</sub> = (−1, 1) ÷ √2 and σ<sub>2</sub> = √5, what is <span class="vec">u</span><sub>2</sub>?</p><div class="opts"><button class="opt" type="button">(3, −1) ÷ √10: an eigenvector of <span class="vec">A</span><span class="vec">A</span><sup>T</sup> for 5</button><button class="opt" type="button" data-correct>(−3, 1) ÷ √10</button><button class="opt" type="button">(−1, 1) ÷ √2, the same as <span class="vec">v</span><sub>2</sub></button></div><p class="fb" hidden aria-live="polite"><span class="vec">A</span><span class="vec">v</span><sub>2</sub> = (−3, 1) ÷ √2, and dividing by √5 gives (−3, 1) ÷ √10 ≈ (−0.95, 0.32). The arrow (3, −1) ÷ √10 is on the same line and is an eigenvector of <span class="vec">A</span><span class="vec">A</span><sup>T</sup> too, but it points the other way, so it would break <span class="vec">A</span><span class="vec">v</span><sub>2</sub> = σ<sub>2</sub><span class="vec">u</span><sub>2</sub>. <span class="vec">u</span><sub>2</sub> equals <span class="vec">v</span><sub>2</sub> only when <span class="vec">A</span> does not turn that direction.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Every shape of machine: a row, a board in space, and rank</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Machines that are not square have no eigenvectors at all, yet they still have a singular value decomposition.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A machine need not be square. The row <span class="vec">A</span> = [3 4] takes an arrow of the plane to one number, 3<span class="m">x</span> + 4<span class="m">y</span>: the dot product with (3, 4) of <a href="../dot-product/#l2">lesson 6</a>. An input and its output now live in different places, a plane and a line, so no arrow can come out as a multiple of itself, and an eigenvector has no meaning. The SVD still works: <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="mat"><span>9</span><span>12</span><span>12</span><span>16</span></span> is 2 × 2 and symmetric, with the eigenvalues 25 and 0.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: where does the row [3 4] send the dial?</summary>
+    <p>Onto the segment from −5 to 5 of the number line. The furthest arrow is <span class="vec">v</span><sub>1</sub> = (0.6, 0.8), sent to 5: the singular value is 5, the length of (3, 4). The arrow <span class="vec">v</span><sub>2</sub> = (−0.8, 0.6) is sent to 0: it spans the null space of the row (lesson 14). The 3-4-5 triangle once more.</p>
+  </details>
+  <div class="prose">
+    <p>The other way round, <a href="../projection/#plate-15-1">lesson 15's board</a> is a machine from the plane into space, with the columns (2, 0, 1) and (0, 1, 0). Its <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="mat"><span>5</span><span>0</span><span>0</span><span>1</span></span>, so the singular values are √5 ≈ 2.24 and 1, with <span class="vec">v</span><sub>1</sub> = (1, 0) and <span class="vec">v</span><sub>2</sub> = (0, 1). The dial becomes an ellipse lying flat on the board, in space, with its axes along <span class="vec">u</span><sub>1</sub> = (2, 0, 1) ÷ √5 and <span class="vec">u</span><sub>2</sub> = (0, 1, 0). For a machine with <span class="m">m</span> rows and <span class="m">n</span> columns, <span class="vec">V</span> is <span class="m">n</span> × <span class="m">n</span>, <span class="vec">U</span> is <span class="m">m</span> × <span class="m">m</span>, and Σ is <span class="m">m</span> × <span class="m">n</span> with the singular values on its diagonal.</p>
+    <p>In every shape, the number of singular values that are not 0 is the rank (lesson 14): 1 for the row and for <span class="vec">L</span>, 2 for the board and for <span class="vec">H</span>. And every machine is a sum of pieces, one for each singular value: <span class="vec">A</span> = σ<sub>1</sub><span class="vec">u</span><sub>1</sub><span class="vec">v</span><sub>1</sub><sup>T</sup> + σ<sub>2</sub><span class="vec">u</span><sub>2</sub><span class="vec">v</span><sub>2</sub><sup>T</sup>. Each piece drops an arrow onto one <span class="vec">v</span>, as <a href="../projection/#l4">lesson 15's projection matrix</a> does, stretches it, and lays it along the matching <span class="vec">u</span>. Lesson 20 wrote a symmetric matrix this way with <span class="vec">u</span> = <span class="vec">v</span>. The image compression fruit, still to be written, keeps only the largest pieces of a picture's matrix.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Every matrix is <span class="vec">U</span>Σ<span class="vec">V</span><sup>T</sup>: a turn, a stretch along perpendicular axes, and a turn or a mirror. The singular values are the radii of the ellipse it makes from the dial, and the shear that lesson 18 could not diagonalise gives in.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-21-1" data-level="seed" data-mode="number" data-answer="2">
+  <div class="chead"><span class="chip seed">Seed</span><h3>A flipped axis</h3></div>
+  <p class="needs">Needs: this lesson (singular values are radii) and lesson 20 (a symmetric matrix stretches along its eigenvectors).</p>
+  <p>The symmetric matrix <span class="mat"><span>1</span><span>−3</span><span>−3</span><span>1</span></span> has the eigenvalues 4, along (1, −1), and −2, along (1, 1). What is its smaller singular value?</p>
+  <form class="commit"><label><span>σ<sub>2</sub></span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A singular value is a radius of the ellipse, so it is never negative.</p></details><details class="hint"><summary>Hint 2</summary><p>The matrix sends (1, 1) ÷ √2 to −2 times itself. How far from the centre is that?</p></details><details class="hint"><summary>Hint 3</summary><p>Or square the matrix: for a symmetric <span class="vec">A</span>, <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="vec">A</span><sup>2</sup>, whose eigenvalues are the squares of 4 and −2.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><strong>2</strong>. The arrow (1, 1) ÷ √2 lands on −2 times itself, 2 from the centre on the other side, so that axis of the ellipse has radius 2; the other has radius 4. <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="vec">A</span><sup>2</sup> = <span class="mat"><span>10</span><span>−6</span><span>−6</span><span>10</span></span> has the eigenvalues 16 and 4, and their square roots are 4 and 2.</p><p>For a symmetric matrix, the singular values are the sizes of the eigenvalues. The sign moves into <span class="vec">U</span>: here <span class="vec">u</span><sub>2</sub> = −<span class="vec">v</span><sub>2</sub>, so <span class="vec">U</span> and <span class="vec">V</span> differ by a flip of one axis, and <span class="vec">U</span> = <span class="vec">V</span> only when no eigenvalue is negative.</p></details>
+</article>
+<article class="challenge" id="challenge-21-2" data-level="branch" data-mode="number" data-answer="2">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Area tells the other radius</h3></div>
+  <p class="needs">Needs: this lesson (the singular values are the radii of the ellipse) and lesson 10 (the determinant stretches every area, and its sign records a flip).</p>
+  <p>A 2 × 2 machine turns the dial into an ellipse whose longest radius is 5. Its determinant is −10. How long is the shortest radius of the ellipse?</p>
+  <form class="commit"><label><span>Shortest radius</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The dial encloses an area of π. What area does the ellipse enclose?</p></details><details class="hint"><summary>Hint 2</summary><p>An ellipse with radii σ<sub>1</sub> and σ<sub>2</sub> encloses π σ<sub>1</sub> σ<sub>2</sub>: it is the dial stretched by σ<sub>1</sub> one way and σ<sub>2</sub> the other.</p></details><details class="hint"><summary>Hint 3</summary><p>Lesson 10: the machine multiplies every area by the size of its determinant, here 10. The minus sign only says that the plane is flipped.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>π × 5 × σ<sub>2</sub> = 10π, so σ<sub>2</sub> = <strong>2</strong>.</p><p>Why the product of the singular values always equals the size of the determinant: in <span class="vec">U</span>Σ<span class="vec">V</span><sup>T</sup>, the turns and mirrors <span class="vec">V</span><sup>T</sup> and <span class="vec">U</span> keep every area, so only Σ changes it, by σ<sub>1</sub>σ<sub>2</sub>. A mirror reverses the sign, so det <span class="vec">A</span> = ±σ<sub>1</sub>σ<sub>2</sub>: here <span class="vec">U</span> is a mirror. For <span class="vec">H</span>, 1.618 × 0.618 = 1, its determinant, which is why a shear keeps area while stretching one way and squeezing another.</p></details>
+</article>
+<article class="challenge" id="challenge-21-3" data-level="canopy" data-mode="number" data-answer="2.667" data-tolerance="0.01">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>A shear with a stretch of 3</h3></div>
+  <p class="needs">Needs: this lesson, lesson 19 (the eigenvalues of a 2 × 2 matrix add up to its trace and multiply to its determinant) and <a href="../diagonalisation/#challenge-19-3">lesson 19's Canopy</a>, for the golden ratio.</p>
+  <p><span class="vec">H</span> is the shear <span class="mat"><span>1</span><span><span class="m">k</span></span><span>0</span><span>1</span></span> with <span class="m">k</span> = 1, and its larger singular value is the golden ratio, about 1.618. For which <span class="m">k</span> greater than 0 is the larger singular value exactly 3? Give two decimal places.</p>
+  <form class="commit"><label><span><span class="m">k</span></span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The singular values squared are the eigenvalues of <span class="mat"><span>1</span><span><span class="m">k</span></span><span>0</span><span>1</span></span><sup>T</sup><span class="mat"><span>1</span><span><span class="m">k</span></span><span>0</span><span>1</span></span> = <span class="mat"><span>1</span><span><span class="m">k</span></span><span><span class="m">k</span></span><span>1 + <span class="m">k</span>²</span></span>.</p></details><details class="hint"><summary>Hint 2</summary><p>By lesson 19, σ<sub>1</sub>² + σ<sub>2</sub>² is the trace, 2 + <span class="m">k</span>², and σ<sub>1</sub>²σ<sub>2</sub>² is the determinant, 1.</p></details><details class="hint"><summary>Hint 3</summary><p>With σ<sub>1</sub> = 3, the second line gives σ<sub>2</sub> = 1 ÷ 3. Put both into the first.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>9 + 1/9 = 2 + <span class="m">k</span>², so <span class="m">k</span>² = 64/9 and <span class="m">k</span> = 8/3 ≈ <strong>2.67</strong>.</p><p>In general, (σ<sub>1</sub> − σ<sub>2</sub>)² = σ<sub>1</sub>² + σ<sub>2</sub>² − 2σ<sub>1</sub>σ<sub>2</sub> = <span class="m">k</span>², so σ<sub>1</sub> − 1/σ<sub>1</sub> = <span class="m">k</span>, that is σ<sub>1</sub>² = <span class="m">k</span>σ<sub>1</sub> + 1. For <span class="m">k</span> = 1 this is σ² = σ + 1, the equation of the golden ratio that lesson 19's Canopy met in lesson 7's trip-counting machine <span class="vec">F</span> = <span class="mat"><span>0</span><span>1</span><span>1</span><span>1</span></span>. That is no accident: <span class="vec">H</span><sup>T</sup><span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>1</span><span>2</span></span> = <span class="vec">F</span><sup>2</sup>, so the singular values of <span class="vec">H</span> are the sizes of the eigenvalues of <span class="vec">F</span>, φ and 1/φ. The shear by 2 gives 1 + √2 ≈ 2.414, the next number of the same family. The Sequences and limits leaf, still to be planned, meets these numbers as the limits of ratios like those of the Fibonacci numbers.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>the PCA and image compression fruit</b></p>
+  <p>This is the last lesson of the leaf. It began with arrows on a grid and ends with every machine read as a turn, a stretch and a turn. Two fruit hang from it. The PCA fruit reads a cloud of data along the axes its SVD finds, as lesson 20's Canopy found the long way of the fifteen students' cloud. The image compression fruit keeps only the largest pieces σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup> of a picture's matrix.</p>
+  <p class="exit">The fifteen students' hours and marks, each measured from its mean, make a machine with fifteen rows and two columns. Which way does its first right singular vector <span class="vec">v</span><sub>1</sub> point?</p>
+  <p class="small">The PCA fruit and the image compression fruit are still to be written.</p>
+  <p>Go back to <a href="../symmetric-matrices/">lesson 20, symmetric matrices</a>, to <a href="../../statistics/covariance-matrix/">Statistics lesson 12, the covariance matrix</a>, or to <a href="../">the Linear algebra leaf</a>, where every lesson is listed.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page closes the leaf. Lesson 18's shear <span class="vec">H</span> had one eigen-direction and could not be diagonalised (lesson 19); lesson 20 found that a symmetric machine's ellipse has its axes along its eigenvectors and left the axes of <span class="vec">H</span>'s ellipse undrawn. This lesson finds them for every machine through the symmetric <span class="vec">A</span><sup>T</sup><span class="vec">A</span>, and writes every matrix as <span class="vec">U</span>Σ<span class="vec">V</span><sup>T</sup>. It lies on the Shape of data route, after lesson 20, and before the PCA and image compression fruit; its warm-up asks lesson 20's exit question and lesson 17's fact that an orthogonal matrix keeps every length.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 21.1 runs <span class="vec">H</span> on the dial and lets the learner drag <span class="vec">x</span> before any term is named. The axes are drawn only after the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks where the axes of <span class="vec">H</span>'s ellipse lie (about 31.7° and 121.7°, neither the eigenvector nor the diagonals). Layer 1 asks how far <span class="vec">H</span> sends (0, 1), from <span class="vec">H</span><sup>T</sup><span class="vec">H</span> alone (√2); Layer 2 asks for <span class="vec">V</span>, Σ and <span class="vec">U</span> of <span class="vec">S</span> (the same turn by 45°, and 3 and 1); Layer 3 asks which nudge moves the answer furthest in Plate 21.3 (along <span class="vec">u</span><sub>2</sub>, by 0.25 ÷ σ<sub>2</sub>); Layer 4 asks for the singular values of <span class="mat"><span>3</span><span>0</span><span>4</span><span>5</span></span> (√45 and √5); Layer 5 asks where the row [3 4] sends the dial (onto the segment from −5 to 5).</li>
+      <li><strong>Misconception first.</strong> "A machine stretches most along its eigenvector", and with it "the singular values are the eigenvalues", is cleared in Layer 1 by a pair: a deck of cards pushed sideways, whose cards keep their length while the longest line across the deck runs another way, against <span class="vec">H</span>, whose eigenvector (1, 0) keeps length 1 while <span class="vec">v</span><sub>1</sub> goes to 1.618. The pair breaks at the corners: a deck's longest line joins two corners and depends on its height, while the dial's longest image depends on the machine alone. Check 1 tests it again. Layer 5 takes up the roadmap's form of the misconception, that the SVD is eigenvectors for machines that are not square: such machines have no eigenvectors at all.</li>
+      <li><strong>Principle.</strong> |<span class="vec">A</span><span class="vec">x</span>|² = <span class="vec">x</span> · <span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">x</span>; <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is symmetric, so by lesson 20 this lies between its eigenvalues on the dial, and its perpendicular eigenvectors are the arrows sent furthest and least far. Their images are perpendicular because <span class="vec">A</span><span class="vec">v</span><sub>1</sub> · <span class="vec">A</span><span class="vec">v</span><sub>2</sub> = λ<sub>2</sub>(<span class="vec">v</span><sub>1</sub> · <span class="vec">v</span><sub>2</sub>) = 0. For <span class="vec">H</span>: <span class="vec">H</span><sup>T</sup><span class="vec">H</span> = <span class="mat"><span>1</span><span>1</span><span>1</span><span>2</span></span>, eigenvalues (3 ± √5) ÷ 2, singular values φ ≈ 1.618 and 1/φ ≈ 0.618, input directions about 58.3° and 148.3°, output axes about 31.7° and 121.7°.</li>
+      <li><strong>Statement.</strong> Singular values, right and left singular vectors, <span class="vec">A</span><span class="vec">V</span> = <span class="vec">U</span>Σ and so <span class="vec">A</span> = <span class="vec">U</span>Σ<span class="vec">V</span><sup>T</sup>, read right to left; <span class="vec">V</span> chosen as a turn, <span class="vec">U</span> a turn or a mirror. sam.js gains <code>svd</code>, built on lesson 20's <code>spectral</code>. Plate 21.2 takes the three steps on <span class="vec">H</span>, <span class="vec">S</span>, the two towns' <span class="vec">M</span>, lesson 11's <span class="vec">L</span> (one singular value 0) and <span class="mat"><span>1</span><span>2</span><span>3</span><span>4</span></span> (determinant −2, so <span class="vec">U</span> is a mirror).</li>
+      <li><strong>Application.</strong> The planned application, image compression, became a fruit of its own, so this layer takes the condition number: <span class="mat"><span>1</span><span>0.9</span><span>0.9</span><span>1</span></span>, singular values 1.9 and 0.1, a 5.26% nudge to the right side moving the answer from (1, 1) to (2, 0), a factor of 19 = σ<sub>1</sub> ÷ σ<sub>2</sub>; and the smallest singular value as the distance to the nearest machine that crushes the plane (measured by how far the change can move an arrow of the dial). Sources: L. N. Trefethen and D. Bau, Numerical Linear Algebra (SIAM, 1997), Lectures 4, 5 and 12; G. H. Golub and C. F. Van Loan, Matrix Computations, 4th edition (2013), section 2.4, where the distance result is the Eckart–Young theorem (C. Eckart and G. Young, 1936).</li>
+      <li><strong>Specifics.</strong> <span class="mat"><span>3</span><span>0</span><span>4</span><span>5</span></span> by hand: <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="mat"><span>25</span><span>20</span><span>20</span><span>25</span></span>, eigenvalues 45 and 5, <span class="vec">V</span> the turn by 45°, <span class="vec">u</span><sub>1</sub> = (1, 3) ÷ √10, and Check 6's <span class="vec">u</span><sub>2</sub> = (−3, 1) ÷ √10. Taking <span class="vec">U</span> from <span class="vec">A</span><span class="vec">A</span><sup>T</sup> alone can pick the wrong sign.</li>
+      <li><strong>Exploration.</strong> The row [3 4] (singular value 5, the 3-4-5 triangle) and lesson 15's board in space (√5 and 1): machines that are not square have no eigenvectors but have an SVD. The rank counts the singular values that are not 0. <span class="vec">A</span> = σ<sub>1</sub><span class="vec">u</span><sub>1</sub><span class="vec">v</span><sub>1</sub><sup>T</sup> + σ<sub>2</sub><span class="vec">u</span><sub>2</sub><span class="vec">v</span><sub>2</sub><sup>T</sup>, which the image compression fruit will cut short.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the axes come from the eigenvectors of <span class="vec">A</span>. Q2: with no real eigenvalue there are no axes. Q3: <span class="vec">U</span> acts first because it is written first. Q4: a singular value can be read off the diagonal, or can be negative. Q5: a small determinant means a machine that is dangerous to solve with. Q6: <span class="vec">U</span> can be taken from <span class="vec">A</span><span class="vec">A</span><sup>T</sup> with either sign, or equals <span class="vec">V</span>.</li>
+      <li><strong>Challenges.</strong> The planned Seed (the singular values of <span class="vec">S</span> and why they equal its eigenvalues) was answered by lesson 20 and by Layer 2, so Seed 21.1 asks it for a symmetric matrix with a negative eigenvalue: it is hard because the learner must see that a radius has no sign (2, not −2). Branch 21.2 is as planned, made checkable: it is hard because the page never relates the singular values to the determinant; the learner must join lesson 10's area to the ellipse's area π σ<sub>1</sub>σ<sub>2</sub> (answer 2), and the solution gives the reason in general. Canopy 21.3 keeps the planned question, why the golden ratio appears for <span class="vec">H</span>, in its solution (<span class="vec">H</span><sup>T</sup><span class="vec">H</span> = <span class="vec">F</span><sup>2</sup>), but asks for a new shear: it is hard because it needs the invention of using both the trace and the determinant of <span class="vec">A</span><sup>T</sup><span class="vec">A</span> (<span class="m">k</span> = 8/3). No plate can build that shear.</li>
+      <li><strong>Plate purposes.</strong> Plate 21.1: the dial becoming an ellipse under <span class="vec">H</span>, whose eigenvector is not an axis, with the axes and the arrows that land on them drawn after the prediction; <span class="vec">S</span> for comparison. Plate 21.2: <span class="vec">A</span> = <span class="vec">U</span>Σ<span class="vec">V</span><sup>T</sup> as three separate moves of the dial and a letter F, which shows the mirror of <span class="mat"><span>1</span><span>2</span><span>3</span><span>4</span></span>. Plate 21.3: a nudge of 0.25 to the right side moving the answer along <span class="vec">v</span><sub>2</sub> by up to 0.25 ÷ σ<sub>2</sub>, with fixed singular directions (<span class="vec">v</span><sub>1</sub> at 30°, <span class="vec">u</span><sub>1</sub> at 60°) and σ<sub>1</sub> = 2.</li>
+      <li><strong>Choices recorded.</strong> The dragged arrow is called <span class="vec">x</span>, so that <span class="vec">u</span> keeps its standard meaning as a left singular vector. The given arrow and the right side are crimson, images and the ellipse grey-blue, answers slate, singular directions green, as special directions. The H1 joins the house title, SVD, to the standard term.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 21.1 to 21.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, add, scale, len, dot, angle, matrix, apply, column,
+   transpose, compose, det, inverse, eigen, svd); drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, clamp = P.clamp;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-9, NB = '\u00a0';
+function pair(x, y, d){ return P.pair(x, y, d).replace(', ', ',' + NB); }
+function pv(q, d){ return pair(q[0], q[1], d); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+function setMat(id, A, d){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k], d === undefined ? 2 : d); }); }
+function unit(t){ return vec(Math.cos(t * Math.PI / 180), Math.sin(t * Math.PI / 180)); }
+function deg(v){ return ((Math.atan2(v[1], v[0]) * 180 / Math.PI) % 360 + 360) % 360; }
+/* the dial: the circle of radius 1, dashed */
+function dial(p, alpha){
+  var c = p.ctx, r = p.unit(); c.save(); c.strokeStyle = C.muted; c.globalAlpha = alpha; c.lineWidth = 1.5; c.setLineDash([4, 4]);
+  c.beginPath(); c.arc(p.X(0), p.Y(0), r, 0, Math.PI * 2); c.stroke(); c.restore();
+}
+/* a closed curve through the images of the dial's points under A, centred at o */
+function curve(p, A, col, o){
+  o = o || {}; var c = p.ctx, n = 144, ox = o.ox || 0, oy = o.oy || 0, r = o.r || 1; c.save(); c.beginPath();
+  for (var k = 0; k <= n; k++){
+    var t = 2 * Math.PI * k / n, q = apply(A, vec(r * Math.cos(t), r * Math.sin(t)));
+    if (k) c.lineTo(p.X(ox + q[0]), p.Y(oy + q[1])); else c.moveTo(p.X(ox + q[0]), p.Y(oy + q[1]));
+  }
+  c.closePath();
+  if (o.dash) c.setLineDash(o.dash);
+  if (o.fill !== false){ c.fillStyle = col; c.globalAlpha = o.fa || 0.14; c.fill(); c.globalAlpha = 1; }
+  c.strokeStyle = col; c.lineWidth = o.w || 2.25; c.stroke(); c.restore();
+}
+function shape(p, pts, fill, stroke, alpha){
+  var c = p.ctx; c.save(); c.beginPath();
+  pts.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+  c.closePath(); c.fillStyle = fill; c.globalAlpha = alpha; c.fill(); c.globalAlpha = 1;
+  c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); c.restore();
+}
+
+/* ========== Plate 21.1: the shear gives in ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -2.2, x1: 2.2, y0: -2.2, y1: 2.2 });
+  var MACH = { H: matrix(vec(1, 0), vec(1, 1)), S: matrix(vec(2, 1), vec(1, 2)) };
+  var EIG = { H: [vec(1, 0)], S: [vec(1, 1), vec(1, -1)] };
+  var VIEW = { H: 2.2, S: 3.4 };
+  var m = 'H', th = 90, show = false, st = $('heroStatus'), mb = all('#plate-21-1 [data-m]'), ab = $('heroAxes');
+  function draw(){
+    var A = MACH[m], x = unit(th), Ax = apply(A, x), d = svd(A), w = VIEW[m];
+    p.r = { x0: -w, x1: w, y0: -w, y1: w };
+    p.fit(); p.grid({ every: 1 });
+    EIG[m].forEach(function(e){ p.fullLine(e[0], e[1], C.eig, { w: 1.5, dash: [3, 5], alpha: 0.7 }); });
+    dial(p, 0.7);
+    curve(p, A, C.av);
+    if (show){
+      [1, 2].forEach(function(k){
+        var v = column(d.V, k), u = scale(d.Sigma[k === 1 ? 0 : 3], column(d.U, k));
+        p.line(-v[0], -v[1], v[0], v[1], C.eig, { w: 2, dash: [7, 5] });
+        p.line(-u[0], -u[1], u[0], u[1], C.eig, { w: 3 });
+        p.dot(u[0], u[1], 4.5, C.eig); p.dot(-u[0], -u[1], 4.5, C.eig);
+        label(p, 'v' + (k === 1 ? '\u2081' : '\u2082'), scale(-1.24, v), C.eig);
+        if (len(u) > EPS){ var nu = scale(0.28 / len(u), vec(-u[1], u[0])); label(p, fmt(d.Sigma[k === 1 ? 0 : 3], 3), add(scale(-(1 + 0.3 / len(u)), u), nu), C.eig); }
+      });
+    }
+    p.arrow(0, 0, Ax[0], Ax[1], C.av, { w: 2.75 });
+    p.arrow(0, 0, x[0], x[1], C.v, { w: 3 });
+    p.dot(x[0], x[1], 6, C.v, { ring: true });
+    label(p, 'x', scale(1.3, x), C.v);
+    if (len(Ax) > 1.25){ var at = add(Ax, scale(0.3 / len(Ax), Ax)); label(p, m + 'x', vec(clamp(at[0], -w + 0.35, w - 0.35), clamp(at[1], -w + 0.3, w - 0.3)), C.av, 0, -12); }
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    var A = MACH[m], x = unit(th), Ax = apply(A, x), g = angle(x, Ax), d = svd(A), r = len(Ax);
+    draw();
+    press(mb, 'data-m', m);
+    ab.setAttribute('aria-pressed', String(show));
+    $('heroX').textContent = pv(x, 2) + ', at ' + th + '\u00b0';
+    $('heroAx').textContent = pv(Ax, 2);
+    $('heroLen').textContent = fmt(r, 3);
+    $('heroAng').textContent = fmt(g, 1) + '\u00b0';
+    st.className = 'status';
+    if (!show){
+      st.textContent = 'Drag x round the dial. Where does ' + m + ' send it furthest, and where least far?';
+      if (m === 'H' && (g < 0.5 || g > 179.5)) st.textContent = 'x lies on the green line, H\u2019s one eigenvector. H does not turn it, and it lands 1 from the centre. Is that the furthest?';
+      return;
+    }
+    var s1 = d.Sigma[0], s2 = d.Sigma[3];
+    if (r > s1 - 0.01){ st.className = 'status on'; st.textContent = 'x is close to v\u2081: ' + m + ' sends it about as far as any arrow of the dial goes, ' + fmt(s1, 3) + ' from the centre.'; }
+    else if (r < s2 + 0.01){ st.className = 'status on'; st.textContent = 'x is close to v\u2082: ' + m + ' sends it about as near as any arrow of the dial comes, ' + fmt(s2, 3) + ' from the centre.'; }
+    else st.textContent = 'Every point of the ellipse lies between ' + fmt(s2, 3) + ' and ' + fmt(s1, 3) + ' from the centre. The dashed green lines are v\u2081 and v\u2082; the solid ones are the axes they land on.';
+  }
+  mb.forEach(function(b){ b.addEventListener('click', function(){ m = b.getAttribute('data-m'); update(); }); });
+  ab.addEventListener('click', function(){ if (ab.disabled) return; show = !show; update(); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ ab.disabled = false; }); });
+  P.draggable(p, function(){ var x = unit(th); return [{ id: 0, x: x[0], y: x[1] }]; }, function(id, a, b){
+    if (Math.hypot(a, b) < 0.15) return;
+    th = ((Math.round(Math.atan2(b, a) * 180 / Math.PI / 5) * 5) % 360 + 360) % 360; update();
+  });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: 5, ArrowUp: 5, ArrowRight: -5, ArrowDown: -5 }[e.key];
+    if (d === undefined) return; e.preventDefault(); th = ((th + d) % 360 + 360) % 360; update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 21.2: turn, stretch, turn ========== */
+(function(){
+  var cv = $('stepCv'), p = new P.Plane(cv, { x0: -2.2, x1: 2.2, y0: -2.2, y1: 2.2 });
+  var MACH = { H: matrix(vec(1, 0), vec(1, 1)), S: matrix(vec(2, 1), vec(1, 2)), M: matrix(vec(0.9, 0.1), vec(0.2, 0.8)), L: matrix(vec(2, 1), vec(4, 2)), B: matrix(vec(1, 3), vec(2, 4)) };
+  var F = [[0, 0], [0.8, 0], [0.8, 2.2], [2.4, 2.2], [2.4, 3], [0.8, 3], [0.8, 4.2], [3, 4.2], [3, 5], [0, 5]].map(function(q){ return scale(0.15, q); });
+  var I = matrix(vec(1, 0), vec(0, 1));
+  var k = 'H', s = 0, st = $('stStatus'), kb = all('#plate-21-2 [data-k]'), sb = all('#plate-21-2 [data-s]');
+  function stage(d){
+    var Vt = transpose(d.V);
+    return [I, Vt, compose(d.Sigma, Vt), compose(d.U, compose(d.Sigma, Vt))][s];
+  }
+  function draw(){
+    var A = MACH[k], d = svd(A), T = stage(d), w = Math.max(2.2, d.Sigma[0] + 0.7);
+    p.r = { x0: -w, x1: w, y0: -w, y1: w };
+    p.fit(); p.grid({ every: w > 3 ? 2 : 1 });
+    var dirs = s === 0 ? [column(d.V, 1), column(d.V, 2)] : s === 3 ? [column(d.U, 1), column(d.U, 2)] : [vec(1, 0), vec(0, 1)];
+    dirs.forEach(function(e){ p.fullLine(e[0], e[1], C.eig, { w: 1.5, dash: [7, 5], alpha: 0.75 }); });
+    dial(p, 0.7);
+    curve(p, A, C.av, { fill: false, dash: [5, 5], w: 1.5 });
+    curve(p, T, C.av);
+    shape(p, F.map(function(q){ return apply(T, q); }), C.av, C.av, 0.35);
+    if (s >= 2){
+      var a = s === 2 ? [vec(d.Sigma[0], 0), vec(0, d.Sigma[3])] : [scale(d.Sigma[0], column(d.U, 1)), scale(d.Sigma[3], column(d.U, 2))];
+      a.forEach(function(q){ if (len(q) > EPS) p.arrow(0, 0, q[0], q[1], C.eig, { w: 2.75 }); });
+    } else {
+      var b = s === 0 ? [column(d.V, 1), column(d.V, 2)] : [vec(1, 0), vec(0, 1)];
+      b.forEach(function(q, i){ p.arrow(0, 0, q[0], q[1], C.eig, { w: 2.75 }); label(p, 'v' + (i ? '\u2082' : '\u2081'), scale(1.35, q), C.eig); });
+    }
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    var A = MACH[k], d = svd(A), mirror = det(d.U) < 0;
+    draw();
+    press(kb, 'data-k', k); press(sb, 'data-s', String(s));
+    setMat('stA', A); setMat('stVt', transpose(d.V)); setMat('stS', d.Sigma); setMat('stU', d.U);
+    var tv = fmt(-deg(column(d.V, 1)) > -180 ? -deg(column(d.V, 1)) : 360 - deg(column(d.V, 1)), 1);
+    var msg = [
+      'The dial, the letter F and the green arrows v\u2081 and v\u2082, the two arrows this machine sends furthest and least far.',
+      'Step 1: V\u1d40 turns by ' + tv + '\u00b0, so v\u2081 and v\u2082 lie along the grid. A turn keeps the dial a dial.',
+      'Step 2: \u03a3 stretches along the grid, by ' + fmt(d.Sigma[0], 3) + ' and ' + fmt(d.Sigma[3], 3) + '.' + (d.Sigma[3] < EPS ? ' A stretch by 0 crushes that axis: the dial becomes a segment.' : ''),
+      'Step 3: U ' + (mirror ? 'is a mirror, so the F comes out flipped: the machine reverses the plane.' : 'turns by ' + fmt(deg(column(d.U, 1)) > 180 ? deg(column(d.U, 1)) - 360 : deg(column(d.U, 1)), 1) + '\u00b0 onto the axes of the ellipse.') + ' The dial now lies on the dashed outline: the whole machine.'
+    ];
+    st.className = s === 3 ? 'status on' : 'status';
+    st.textContent = msg[s];
+  }
+  kb.forEach(function(b){ b.addEventListener('click', function(){ k = b.getAttribute('data-k'); s = 0; update(); }); });
+  sb.forEach(function(b){ b.addEventListener('click', function(){ s = +b.getAttribute('data-s'); update(); }); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (d === undefined) return; e.preventDefault(); s = clamp(s + d, 0, 3); update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 21.3: near to crushing ========== */
+(function(){
+  var cv = $('nearCv'), p = new P.Plane(cv, { x0: -0.7, x1: 3.1, y0: -0.7, y1: 3.1 });
+  var V = matrix(unit(30), unit(120)), U = matrix(unit(60), unit(150)), X = vec(1, 1), R = 0.25;
+  var s2 = 1, phi = 0, st = $('nearStatus'), sl = $('nearS');
+  function A(){ return compose(U, compose([2, 0, 0, s2], transpose(V))); }
+  function state(){
+    var M = A(), b = apply(M, X), n = scale(R, unit(phi)), bb = add(b, n), xx = apply(inverse(M), bb);
+    return { M: M, b: b, bb: bb, xx: xx };
+  }
+  function draw(){
+    var g = state(), Mi = inverse(g.M);
+    p.fit(); p.grid({ every: 1 });
+    p.fullLine(U[0], U[2], C.eig, { ox: g.b[0], oy: g.b[1], w: 1.25, dash: [3, 5], alpha: 0.6 });
+    p.fullLine(U[1], U[3], C.eig, { ox: g.b[0], oy: g.b[1], w: 2, dash: [7, 5] });
+    p.fullLine(V[0], V[2], C.eig, { ox: X[0], oy: X[1], w: 1.25, dash: [3, 5], alpha: 0.6 });
+    p.fullLine(V[1], V[3], C.eig, { ox: X[0], oy: X[1], w: 2, dash: [7, 5] });
+    curve(p, Mi, C.res, { ox: X[0], oy: X[1], r: R, fa: 0.12 });
+    var c = p.ctx; c.save(); c.strokeStyle = C.v; c.lineWidth = 1.5; c.setLineDash([4, 4]);
+    c.beginPath(); c.arc(p.X(g.b[0]), p.Y(g.b[1]), R * p.unit(), 0, Math.PI * 2); c.stroke(); c.restore();
+    p.line(X[0], X[1], g.xx[0], g.xx[1], C.res, { w: 2 });
+    p.dot(X[0], X[1], 5, C.res); p.dot(g.xx[0], g.xx[1], 4.5, C.res);
+    p.dot(g.b[0], g.b[1], 5, C.v);
+    p.dot(g.bb[0], g.bb[1], 7, C.v, { ring: true });
+    label(p, 'x', X, C.res, -14, 12);
+    label(p, 'b', g.b, C.v, -16, -12);
+    label(p, 'u\u2082', add(g.b, scale(0.75, column(U, 2))), C.eig, 0, -10);
+    label(p, 'v\u2082', add(X, scale(-0.55, column(V, 2))), C.eig, 12, 6);
+  }
+  function update(){
+    var g = state(), mv = len(sub(g.xx, X));
+    draw();
+    sl.value = s2; $('nearSOut').textContent = fmt(s2, 1);
+    setMat('nearA', g.M);
+    $('nearK').textContent = fmt(2 / s2, 2);
+    $('nearMove').textContent = fmt(mv, 3) + ', ' + fmt(mv / R, 2) + ' times the nudge';
+    st.className = 'status';
+    var al = Math.abs(dot(unit(phi), column(U, 2)));
+    if (al > 0.999){ st.className = 'status on'; st.textContent = 'The nudge lies along u\u2082: the answer moves along v\u2082, the furthest any nudge of this size can move it, 0.25 \u00f7 ' + fmt(s2, 1) + '.'; }
+    else if (al < 0.045){ st.className = 'status on'; st.textContent = 'The nudge lies along u\u2081: the answer moves along v\u2081, only 0.25 \u00f7 2, the least any nudge of this size can move it.'; }
+    else st.textContent = 'Every nudge of size 0.25 gives an answer on the slate ellipse round x.';
+  }
+  sl.addEventListener('input', function(){ s2 = +sl.value; update(); });
+  P.draggable(p, function(){ var g = state(); return [{ id: 0, x: g.bb[0], y: g.bb[1] }]; }, function(id, a, b){
+    var g = state(), dx = a - g.b[0], dy = b - g.b[1];
+    if (Math.hypot(dx, dy) < 0.02) return;
+    phi = ((Math.round(Math.atan2(dy, dx) * 180 / Math.PI / 5) * 5) % 360 + 360) % 360; update();
+  });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: 5, ArrowUp: 5, ArrowRight: -5, ArrowDown: -5 }[e.key];
+    if (d === undefined) return; e.preventDefault(); phi = ((phi + d) % 360 + 360) % 360; update();
+  });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

@@ -1029,8 +1029,8 @@
      "title": "SVD",
      "standard_term": "singular value decomposition",
      "slug": "singular-value-decomposition",
-     "status": "planned",
-     "brief": "Every matrix is a rotation, a stretch and a rotation.",
+     "status": "built",
+     "brief": "The <b>singular value decomposition</b> writes every matrix as a rotation, a stretch, then a rotation or a reflection.",
      "demos": [
       {
        "k": 1,
@@ -1038,7 +1038,11 @@
       },
       {
        "k": 2,
-       "name": "Compress an image"
+       "name": "Turn, stretch, turn"
+      },
+      {
+       "k": 3,
+       "name": "Near to crushing"
       }
      ],
      "levels": [
@@ -1046,7 +1050,25 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the capstone"
+     "forward": "every matrix as a turn, a stretch and a turn, for the PCA and image compression fruit",
+     "name": "SVD: the singular value decomposition",
+     "seo_title": "Singular value decomposition (SVD), visually",
+     "description": "The singular value decomposition writes every matrix as a rotation, a stretch, then a rotation or a reflection. Drag the dial through a shear and find its axes.",
+     "idea": "The singular value decomposition writes every matrix as a rotation, a stretch, then a rotation or a reflection.",
+     "prerequisites": [
+      10,
+      17,
+      18,
+      20
+     ],
+     "teaches": [
+      "singular value decomposition",
+      "singular values",
+      "singular vectors",
+      "condition number"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-26"
     }
    ],
    "fruit": [
@@ -1608,6 +1630,26 @@
      "term": "spectral theorem",
      "page": 20,
      "def": "Every symmetric matrix can be written A = QDQᵀ, with orthonormal eigenvectors as the columns of Q and its real eigenvalues on the diagonal of D: a stretch along perpendicular axes. Also called orthogonal diagonalisation."
+    },
+    {
+     "term": "singular value decomposition",
+     "page": 21,
+     "def": "Writing any matrix as A = UΣVᵀ: a turn (Vᵀ), a stretch along perpendicular axes (Σ), then a turn or a mirror (U). Also called the SVD."
+    },
+    {
+     "term": "singular values",
+     "page": 21,
+     "def": "The numbers on the diagonal of Σ in the SVD, largest first: the square roots of the eigenvalues of AᵀA, and the radii of the ellipse a 2 × 2 matrix makes from the dial. They are never negative."
+    },
+    {
+     "term": "singular vectors",
+     "page": 21,
+     "def": "The columns of V (right) and of U (left) in the SVD: perpendicular arrows of length 1, with the matrix sending each vᵢ to σᵢ times uᵢ."
+    },
+    {
+     "term": "condition number",
+     "page": 21,
+     "def": "The largest singular value divided by the smallest: the most that solving Ax = b can multiply a small relative error in b."
     }
    ],
    "seo_name": "Linear algebra",
