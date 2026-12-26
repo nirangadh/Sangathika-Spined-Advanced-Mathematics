@@ -1380,8 +1380,46 @@
     },
     {
      "title": "Image compression",
-     "brief": "A picture is a matrix, and keeping only its largest stretches stores it with far fewer numbers.",
-     "needs": "lesson 21"
+     "standard_term": "image compression",
+     "slug": "image-compression",
+     "status": "built",
+     "brief": "<b>Image compression</b> by the singular value decomposition keeps only the largest pieces σuvᵀ of a picture's matrix.",
+     "needs": "lesson 21",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Keep the largest pieces"
+      },
+      {
+       "k": 2,
+       "name": "One piece at a time"
+      },
+      {
+       "k": 3,
+       "name": "What compresses well"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "Image compression with the SVD, visually",
+     "description": "Image compression by the singular value decomposition keeps the largest pieces of a picture's matrix. Slide how many to keep and count the numbers stored.",
+     "idea": "Image compression by the singular value decomposition keeps only the largest pieces σuvᵀ of a picture's matrix.",
+     "prerequisites": [
+      14,
+      20,
+      21
+     ],
+     "teaches": [
+      "image compression",
+      "outer product",
+      "low-rank approximation",
+      "Eckart–Young theorem"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-26"
     }
    ],
    "glossary": [
@@ -1766,6 +1804,30 @@
      "page": 21,
      "fruit": "principal-component-analysis",
      "def": "The share of a dataset's total variance, the trace of its covariance matrix, that one principal component keeps: its eigenvalue divided by the trace. Taught in the PCA fruit, which hangs from lessons 20 and 21."
+    },
+    {
+     "term": "image compression",
+     "page": 21,
+     "fruit": "image-compression",
+     "def": "Storing a picture with fewer numbers than it has dots. With the singular value decomposition: keeping only the largest pieces σuvᵀ of the picture's matrix, each stored as σ, u and v. Taught in the image compression fruit, which hangs from lesson 21."
+    },
+    {
+     "term": "outer product",
+     "page": 21,
+     "fruit": "image-compression",
+     "def": "The table uvᵀ made from a column u and a row vᵀ: the number in row i and column j is uᵢ times vⱼ. Every row is a multiple of vᵀ, so its rank is 1 unless it is all 0s. Taught in the image compression fruit, which hangs from lesson 21."
+    },
+    {
+     "term": "low-rank approximation",
+     "page": 21,
+     "fruit": "image-compression",
+     "def": "A matrix of small rank that is close to a given matrix. The sum of the first k pieces of the singular value decomposition is the closest of rank k. Taught in the image compression fruit, which hangs from lesson 21."
+    },
+    {
+     "term": "Eckart–Young theorem",
+     "page": 21,
+     "fruit": "image-compression",
+     "def": "No matrix of rank k is closer to A than the sum of its k largest pieces σuvᵀ: the sum of the squared misses is the sum of the squares of the singular values left out. Proved by Carl Eckart and Gale Young in 1936. Taught in the image compression fruit, which hangs from lesson 21."
     }
    ],
    "seo_name": "Linear algebra",

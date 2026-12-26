@@ -442,3 +442,55 @@ function principalComponents(cols){
   cols[0].forEach(function(x, i){ var z = apply(Qt, sub(vec(x, cols[1][i]), c)); scores[0].push(z[0]); scores[1].push(z[1]); });
   return { centre: c, Q: Q, D: s.D, scores: scores, kept: tot > 0 ? s.D[0] / tot : 1 };
 }
+
+// fruit, image compression: svdPieces. The singular value decomposition of a matrix of any shape, given as a list
+// of rows, such as a grey picture with one number for each dot. Page 21 found V from the eigenvectors of AᵀA; for a
+// large matrix it is steadier to turn the columns of A themselves, two at a time, by the one rotation that makes
+// the pair perpendicular (Jacobi's method), and to sweep over every pair until all are perpendicular. The turns,
+// collected, are the columns of V. The column lengths are the singular values, largest first, and each column
+// divided by its length is a column of U. Returns { rows, cols, sigma, u, v }, keeping only the singular values that
+// are not 0, so that A is the sum of the pieces sigma[k] u[k] v[k]ᵀ (page 21's Layer 5). Each v is signed so that
+// its numbers add up to 0 or more. svdPieces([[1, 1], [0, 1]]).sigma is about [1.618, 0.618], page 18's shear.
+function svdPieces(A){
+  var m = A.length, n = A[0].length, W = [], V = [], i, j, k, sweep, turned;
+  for (j = 0; j < n; j++){
+    W.push(A.map(function(r){ return r[j]; }));
+    V.push([]); for (k = 0; k < n; k++) V[j].push(j === k ? 1 : 0);
+  }
+  function turnPair(X, p, q, c, s){
+    for (var t = 0; t < X[p].length; t++){ var a = X[p][t], b = X[q][t]; X[p][t] = c * a - s * b; X[q][t] = s * a + c * b; }
+  }
+  for (sweep = 0; sweep < 60; sweep++){
+    turned = false;
+    for (i = 0; i < n - 1; i++) for (j = i + 1; j < n; j++){
+      var a = dot(W[i], W[i]), b = dot(W[j], W[j]), g = dot(W[i], W[j]);
+      if (Math.abs(g) <= 1e-15 * Math.sqrt(a * b) || Math.abs(g) < 1e-300) continue;
+      turned = true;
+      var z = (b - a) / (2 * g), t = (z >= 0 ? 1 : -1) / (Math.abs(z) + Math.sqrt(1 + z * z)), c = 1 / Math.sqrt(1 + t * t);
+      turnPair(W, i, j, c, c * t); turnPair(V, i, j, c, c * t);
+    }
+    if (!turned) break;
+  }
+  var order = W.map(function(w, j){ return { s: Math.sqrt(dot(w, w)), j: j }; }).sort(function(x, y){ return y.s - x.s; });
+  var top = order.length ? order[0].s : 0, out = { rows: m, cols: n, sigma: [], u: [], v: [] };
+  order.forEach(function(o){
+    if (o.s <= 1e-12 * Math.max(top, 1e-300)) return;
+    var u = W[o.j].map(function(x){ return x / o.s; }), v = V[o.j].slice(), sum = v.reduce(function(x, y){ return x + y; }, 0);
+    if (sum < 0){ u = u.map(function(x){ return -x; }); v = v.map(function(x){ return -x; }); }
+    out.sigma.push(o.s); out.u.push(u); out.v.push(v);
+  });
+  return out;
+}
+
+// fruit, image compression: lowRank. The matrix rebuilt from the first k pieces that svdPieces returns, as a list of
+// rows: the number in row i, column j is the sum of sigma u[i] v[j] over those pieces. Its rank is k, and no matrix of
+// rank k is closer to A: the sum of the squared misses is the sum of the squares of the singular values left out
+// (Eckart and Young, 1936). lowRank(svdPieces(A), 4) is the closest picture to A made of 4 pieces.
+function lowRank(P, k){
+  var out = [], i, j, t, K = Math.min(k, P.sigma.length);
+  for (i = 0; i < P.rows; i++){
+    out.push([]);
+    for (j = 0; j < P.cols; j++){ var s = 0; for (t = 0; t < K; t++) s += P.sigma[t] * P.u[t][i] * P.v[t][j]; out[i].push(s + 0); }
+  }
+  return out;
+}
