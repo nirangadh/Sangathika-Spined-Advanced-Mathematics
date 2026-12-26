@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Image compression with the SVD, visually | Sangathika</title>
+<meta name="description" content="Image compression by the singular value decomposition keeps the largest pieces of a picture&#x27;s matrix. Slide how many to keep and count the numbers stored.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/applications/image-compression/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Image compression with the SVD, visually">
+<meta property="og:description" content="Image compression by the singular value decomposition keeps the largest pieces of a picture&#x27;s matrix. Slide how many to keep and count the numbers stored.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/applications/image-compression/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-image-compression.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Image compression fruit">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Image compression","description":"Image compression by the singular value decomposition keeps the largest pieces of a picture's matrix. Slide how many to keep and count the numbers stored.","url":"https://www.sangathika.com/linear-algebra/applications/image-compression/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"image compression","url":"https://www.sangathika.com/linear-algebra/#term-image-compression"},{"@type":"DefinedTerm","name":"outer product","url":"https://www.sangathika.com/linear-algebra/#term-outer-product"},{"@type":"DefinedTerm","name":"low-rank approximation","url":"https://www.sangathika.com/linear-algebra/#term-low-rank-approximation"},{"@type":"DefinedTerm","name":"Eckart–Young theorem","url":"https://www.sangathika.com/linear-algebra/#term-eckart-young-theorem"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://www.sangathika.com/assets/cards/linear-algebra-image-compression.png","competencyRequired":[{"@type":"DefinedTerm","name":"column space and null space"},{"@type":"DefinedTerm","name":"symmetric matrices"},{"@type":"DefinedTerm","name":"singular value decomposition"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Image compression","item":"https://www.sangathika.com/linear-algebra/applications/image-compression/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../../assets/sam.css">
+<link rel="stylesheet" href="../../../assets/lesson.css">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<style>
+.mat.m3{grid-template-columns:repeat(3,auto)}
+.hero-fig canvas#heroCv{aspect-ratio:2/1;max-width:34rem}
+#pieceCv{aspect-ratio:2/1;max-width:40rem;margin:0 auto}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../../assets/site.js" defer></script>
+<script src="../../../assets/lesson.js" defer></script>
+<script src="../../../assets/plane.js" defer></script>
+<script src="../../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · fruit</p>
+    <h1>Image compression</h1>
+    <p class="idea"><strong>Image compression</strong> by the singular value decomposition keeps only the largest pieces σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup> of a picture's matrix.</p>
+    <p class="lede">A grey picture is a table of numbers, one for each dot: 0 is black and 1 is white. The picture in the plate has 32 rows and 32 columns, so 1,024 numbers. Can you store it with fewer? Image compression by the SVD, also called low-rank approximation, writes the picture's matrix as a sum of pieces and keeps only the largest. In the plate, slide how many pieces to keep and compare the rebuilt picture with the original.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The PCA fruit ended with this question. Keep only the 4 largest pieces σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup> of the 32 × 32 picture. How many numbers must you store?</p><div class="opts"><button class="opt" type="button">128, four columns of 32 numbers</button><button class="opt" type="button">256, four columns and four rows of 32 numbers</button><button class="opt" type="button" data-correct>260</button><button class="opt" type="button">1,024, because the picture is still 32 by 32</button></div><p class="fb" hidden aria-live="polite">260. Each piece is one number σ, a column <span class="vec">u</span> of 32 numbers and a row <span class="vec">v</span><sup>T</sup> of 32 numbers: 65 numbers. Four pieces are 4 × 65 = 260, about a quarter of the 1,024 dots. The four columns and four rows are 256 of them; the four σs are the other 4. With 4 pieces the picture is off by about 0.06 a dot, on the scale from 0, black, to 1, white. The plate now shows these numbers for every choice.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../../column-space-and-null-space/">lesson 14, rank</a>; <a href="../../symmetric-matrices/">lesson 20, symmetric matrices</a>; <a href="../../singular-value-decomposition/">lesson 21, the singular value decomposition</a>, whose Layer 5 writes every matrix as a sum of pieces. The <a href="../principal-component-analysis/">PCA fruit</a> uses the same pieces for a cloud of data. This fruit hangs from lesson 21. The pictures are drawn by this page's own code.</p>
+    <p class="onramp"><b>New here?</b> This fruit uses a few house words. A <a href="../../#term-machine">machine</a> is a matrix, read by what it does to arrows. <a href="../../../modular-arithmetic/#term-dial">The dial</a> is one circle marked round its rim; here it is drawn as a picture. A piece is one term σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup> of the <a href="../../#term-singular-value-decomposition">singular value decomposition</a>.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1">
+    <p class="plate-title"><b>Plate 1</b> · Keep the largest pieces</p>
+    <canvas id="heroCv" class="plane" aria-label="Two grey pictures side by side, each 32 dots by 32. On the left, the original: a house with a dark slanting roof, two windows and a door, a round tree, a bright sun in a pale sky, and darker ground. On the right, the same picture rebuilt from the number of pieces chosen with the slider."></canvas>
+    <div class="ctl">
+      <label for="heroK">Pieces kept: <output id="heroKOut">16</output></label>
+      <input type="range" id="heroK" min="1" max="16" step="1" value="16">
+    </div>
+    <div class="row">
+      <button class="tog" type="button" data-k="1" aria-pressed="false">1 piece</button>
+      <button class="tog" type="button" data-k="4" aria-pressed="false">4 pieces</button>
+      <button class="tog" type="button" data-k="8" aria-pressed="false">8 pieces</button>
+      <button class="tog" type="button" data-k="16" aria-pressed="true">All 16</button>
+    </div>
+    <dl class="ro">
+      <dt>Numbers stored</dt><dd id="heroStore"></dd>
+      <dt>Typical miss</dt><dd id="heroMiss"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1: slide, or use the arrow keys, to choose how many of the picture's largest pieces to keep, and compare the rebuilt picture on the right with the original on the left. The house has 16 pieces that are not 0. The readouts open once you have answered the prediction. The picture is drawn by this page's code: no photograph is used.</figcaption>
+  </figure>
+</header>
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 21</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Lesson 11's machine <span class="vec">L</span> = <span class="mat"><span>2</span><span>4</span><span>1</span><span>2</span></span> has singular values 5 and 0. How many pieces σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup> that are not 0 add up to <span class="vec">L</span>?</p><div class="opts"><button class="opt" type="button" data-correct>One: the rank of <span class="vec">L</span> is 1</button><button class="opt" type="button">Two, one for each singular value</button><button class="opt" type="button">Four, one for each number</button></div><p class="fb" hidden aria-live="polite">A piece with σ = 0 is all zeros, so <span class="vec">L</span> is one piece, 5<span class="vec">u</span><sub>1</sub><span class="vec">v</span><sub>1</sub><sup>T</sup>. <a href="../../singular-value-decomposition/#l5">Lesson 21's Layer 5</a> counts the singular values that are not 0, and that count is the rank, 1.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Lesson 21 took the smaller piece away from <span class="mat"><span>1</span><span>0.9</span><span>0.9</span><span>1</span></span>, whose singular values are 1.9 and 0.1. What did it find?</p><div class="opts"><button class="opt" type="button">The identity matrix: without its small piece the machine is exact</button><button class="opt" type="button" data-correct>The nearest machine that crushes the plane, a change that moves no arrow of the dial further than 0.1</button><button class="opt" type="button">A machine 0.1 times as large in every direction</button></div><p class="fb" hidden aria-live="polite">Dropping the piece with σ<sub>2</sub> = 0.1 left <span class="mat"><span>0.95</span><span>0.95</span><span>0.95</span><span>0.95</span></span>, of rank 1, and <a href="../../singular-value-decomposition/#l3">lesson 21's Layer 3</a> found that no smaller change makes the machine crush. This fruit does the same with many pieces: drop the smallest, and the change is as small as it can be.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Fruit layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>A picture is a sum of pieces</a></li>
+    <li><a href="#l2"><span>2</span>Keep the largest</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: what compresses well</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: a plus sign by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: colour, and the formats you use</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">A picture is a sum of pieces: 65 numbers each</h2>
+  </div>
+  <div class="prose">
+    <p>The picture is a matrix <span class="vec">A</span> with 32 rows and 32 columns. <a href="../../singular-value-decomposition/#l5">Lesson 21's Layer 5</a> wrote every matrix as a sum of pieces, one for each singular value, largest first: <span class="vec">A</span> = σ<sub>1</sub><span class="vec">u</span><sub>1</sub><span class="vec">v</span><sub>1</sub><sup>T</sup> + σ<sub>2</sub><span class="vec">u</span><sub>2</sub><span class="vec">v</span><sub>2</sub><sup>T</sup> + ⋯. A 2 × 2 machine has two pieces. A 32 × 32 picture has up to 32. The house has 16 that are not 0, so its rank is 16 (<a href="../../column-space-and-null-space/#l2">lesson 14</a>), and its singular values fall fast: about 22.38, 3.14, 2.31, 1.51, and on down to 0.09.</p>
+    <p>One piece is a table made from two lists. Its dot in row <span class="m">i</span> and column <span class="m">j</span> is σ × <span class="m">u<sub>i</sub></span> × <span class="m">v<sub>j</sub></span>: a number from the column <span class="vec">u</span> times a number from the row <span class="vec">v</span><sup>T</sup>, times σ. The table <span class="vec">u</span><span class="vec">v</span><sup>T</sup> is the <a href="../../#term-outer-product">outer product</a> of <span class="vec">u</span> and <span class="vec">v</span>. Every row of it is a multiple of the same row <span class="vec">v</span><sup>T</sup>, and every column a multiple of <span class="vec">u</span>. So a piece is stored as σ, the 32 numbers of <span class="vec">u</span> and the 32 numbers of <span class="vec">v</span>: 65 numbers instead of 1,024.</p>
+    <p>That answers the PCA fruit's question: <span class="m">k</span> pieces cost 65<span class="m">k</span> numbers. It saves space only while 65<span class="m">k</span> is less than 1,024, so for at most 15 pieces: 15 × 65 = 975, while 16 × 65 = 1,040. The house's 16 pieces rebuild it exactly, but they cost more than its dots. <a href="../../#term-image-compression">Image compression</a> therefore keeps fewer pieces and accepts a picture that is close rather than exact.</p>
+  </div>
+  <div class="eq big" aria-label="k pieces of a 32 by 32 picture cost k times 65 numbers, against 1,024 for the dots.">k pieces cost k × (1 + 32 + 32) = 65k numbers, against 1,024</div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A tartan, or a piece</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">On a loom</p>
+        <h3>A woven tartan</h3>
+        <p>Every thread across has a colour, and every thread up has a colour. Where two threads cross, the cloth shows them together. The whole cloth is set by two lists: the colours across and the colours up.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">The picture</p>
+        <h3>One piece σuvᵀ</h3>
+        <p>Every row has a number in <span class="vec">u</span>, and every column a number in <span class="vec">v</span>. The dot where they cross is their product, times σ. The whole piece is set by two lists and one number.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>In both, a pattern of 1,024 crossings is set by two short lists, so it is made of bands across and bands up. The comparison breaks at the numbers. On cloth, two colours blend and the result stays between them. In a piece, two numbers multiply, and a piece can hold negative numbers, darker than black. A piece is not a picture on its own; only the sum of the pieces is.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 1, keep only 1 piece. Will you see a blurred house?</summary>
+    <p>No. You see bands: every row is the same row <span class="vec">v</span><sub>1</sub><sup>T</sup>, brighter or darker, so the sun, the roof and the tree are smeared along the rows and down the columns. It is the brightness of the sky over the darker ground, with a dark smear where the house stands. A blur would keep the shapes and soften their edges; one piece keeps no shape that is not made of bands.</p>
+  </details>
+
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A grey picture has 20 rows and 30 columns. You keep its 3 largest pieces. How many numbers do you store?</p><div class="opts"><button class="opt" type="button">90, three rows of 30 numbers</button><button class="opt" type="button" data-correct>153</button><button class="opt" type="button">600, because the picture is still 20 by 30</button></div><p class="fb" hidden aria-live="polite">Each piece is σ, a column <span class="vec">u</span> with one number for each of the 20 rows, and a row <span class="vec">v</span><sup>T</sup> with one number for each of the 30 columns: 1 + 20 + 30 = 51 numbers. Three pieces are 3 × 51 = 153, about a quarter of the 600 dots.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>What is true of the rows of one piece σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup> of a picture?</p><div class="opts"><button class="opt" type="button">They are the rows of the picture, a little blurred</button><button class="opt" type="button" data-correct>Each is a multiple of the same row <span class="vec">v</span><sup>T</sup></button><button class="opt" type="button">Each is the picture's brightest row</button></div><p class="fb" hidden aria-live="polite">Row <span class="m">i</span> of the piece is σ<span class="m">u<sub>i</sub></span> times <span class="vec">v</span><sup>T</sup>. So one piece is a pattern of bands, with rank 1, not a blurred copy: a blur would keep the house's shapes, and one piece cannot.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Keep the largest: the closest picture with k pieces</h2>
+  </div>
+  <div class="prose">
+    <p>Cut the sum after <span class="m">k</span> pieces and call the result <span class="vec">A</span><sub><span class="m">k</span></sub>. Its rank is <span class="m">k</span>. Two facts say that this cut is the right one.</p>
+  </div>
+  <div class="eq big" aria-label="A k is the sum of the first k pieces."><span>The statement:</span> <span style="white-space:nowrap"><span class="vec">A</span><sub>k</sub> = σ<sub>1</sub><span class="vec">u</span><sub>1</sub><span class="vec">v</span><sub>1</sub><sup>T</sup> + ⋯</span> <span style="white-space:nowrap">+ σ<sub>k</sub><span class="vec">u</span><sub>k</sub><span class="vec">v</span><sub>k</sub><sup>T</sup></span></div>
+  <div class="eq big" aria-label="The sum of the squared misses of A k is the sum of the squares of the singular values after the first k."><span>squared misses</span> <span style="white-space:nowrap">= σ<sub>k+1</sub><sup>2</sup></span> <span style="white-space:nowrap">+ σ<sub>k+2</sub><sup>2</sup> + ⋯</span></div>
+  <div class="prose">
+    <p><strong>The squares add up.</strong> Square every dot of one piece and add: the total is σ², because <span class="vec">u</span> and <span class="vec">v</span> have length 1. Two different pieces do not overlap: the sum of the products of their dots is σσ′ (<span class="vec">u</span> · <span class="vec">u</span>′)(<span class="vec">v</span> · <span class="vec">v</span>′) = 0, since the <span class="vec">u</span>s are perpendicular. So, as in Pythagoras, the squares of all the dots of <span class="vec">A</span> add up to σ<sub>1</sub>² + σ<sub>2</sub>² + ⋯. The misses of <span class="vec">A</span><sub><span class="m">k</span></sub> are the pieces it left out, so its squared misses add up to the squares of the singular values left out.</p>
+    <p><strong>Nothing closer.</strong> No matrix of rank <span class="m">k</span> has a smaller sum of squared misses than <span class="vec">A</span><sub><span class="m">k</span></sub>: this is the <a href="../../#term-eckart-young-theorem">Eckart–Young theorem</a>. Lesson 21 met its smallest case, a 2 × 2 machine without its smaller piece. Keeping the largest pieces is a <a href="../../#term-low-rank-approximation">low-rank approximation</a>, and the best there is.</p>
+    <p>The plates report the typical miss: the square root of the mean squared miss over the 1,024 dots. For the house, 1 piece leaves squared misses of about 21.42, a typical miss of √(21.42 ÷ 1,024) ≈ 0.145; 4 pieces leave about 0.062, and 8 pieces, half the numbers of the dots, about 0.029.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the squares of the house's 1,024 dots add up to about 522.24. What share of that is σ<sub>1</sub>², the first piece alone?</summary>
+    <p>About 95.9%: σ<sub>1</sub> ≈ 22.38, and 22.38² ≈ 500.82. The first piece carries the overall brightness, a pale sky over darker ground; the sun, the roof, the door and the windows live in the small pieces. That is why a share of squares flatters a picture, and why the plates show the typical miss instead. See the pieces one at a time in Plate 2.</p>
+  </details>
+  <div class="plate" id="plate-2">
+    <p class="plate-title"><b>Plate 2</b> · One piece at a time</p>
+    <canvas id="pieceCv" class="plane" aria-label="On the left, one piece of the house: crimson where its numbers are positive and grey-blue where they are negative, deeper for larger numbers, with its column u as a strip down the left and its row v as a strip along the top. On the right, the grey picture made by adding the pieces from the first up to this one."></canvas>
+    <div class="ctl">
+      <label for="pieceJ">Piece: <output id="pieceJOut">1</output></label>
+      <input type="range" id="pieceJ" min="1" max="8" step="1" value="1">
+    </div>
+    <dl class="ro">
+      <dt>Its σ</dt><dd id="pcS"></dd>
+      <dt>Its share of the squares</dt><dd id="pcShare"></dd>
+      <dt>Typical miss, pieces 1 to this</dt><dd id="pcMiss"></dd>
+    </dl>
+    <p class="status" id="pcStatus" aria-live="polite"></p>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This fruit adds two functions to the leaf's <a href="../../sam.js">sam.js</a>: <code>svdPieces</code>, the singular value decomposition of a matrix of any shape, written as a list of rows, and <code>lowRank</code>, the sum of its first <span class="m">k</span> pieces. Here <code>house</code> is the picture of Plate 1, 32 rows of 32 numbers.</p>
+<pre><code>var P = svdPieces(house);
+P.sigma.length                    // 16: the rank of the house
+P.sigma.slice(0, 3)               // about [22.38, 3.14, 2.31]
+dot(P.u[0], P.u[1])               // 0: the columns u are perpendicular
+var A4 = lowRank(P, 4);           // the closest picture made of 4 pieces
+4 * (1 + 32 + 32)                 // 260 numbers stored
+svdPieces([[1, 1], [0, 1]]).sigma // about [1.618, 0.618]: lesson 18's shear, as lesson 21 found</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>A small picture has singular values 6, 3 and 2. Keep only its first piece. What is the sum of the squared misses over all its dots?</p><div class="opts"><button class="opt" type="button">5, which is 3 + 2</button><button class="opt" type="button" data-correct>13, which is 3² + 2²</button><button class="opt" type="button">25, which is (3 + 2)²</button></div><p class="fb" hidden aria-live="polite">The misses are the two pieces left out, and pieces do not overlap, so their squares add like the sides in Pythagoras: 9 + 4 = 13. The squares of all the dots add up to 36 + 9 + 4 = 49, so the first piece keeps 36 of the 49.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>Could some other picture of rank 1, for example the house's average row repeated in all 32 rows, be closer to the house than its first piece σ<sub>1</sub><span class="vec">u</span><sub>1</sub><span class="vec">v</span><sub>1</sub><sup>T</sup>?</p><div class="opts"><button class="opt" type="button">Yes: the average row is the fairest summary of the picture</button><button class="opt" type="button" data-correct>No: no matrix of rank 1 is closer than the first piece</button><button class="opt" type="button">Yes, if the picture is bright</button></div><p class="fb" hidden aria-live="polite">That is the Eckart–Young theorem with <span class="m">k</span> = 1. The average row repeated is a table of rank 1 too, but its squared misses add up to about 47.43, against about 21.42 for the first piece. The first piece also chooses how bright each row is, through <span class="vec">u</span><sub>1</sub>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this fruit. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: which pictures compress well, a small picture taken apart by hand, and colour and the picture formats you use. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The end of the leaf, and a question for later</a>, are at the end of this page.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">What compresses well, and what does not</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Four pictures, their singular values, and why straight edges are cheap and curves and noise are not.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>How many pieces a picture needs depends on what is in it. The singular values tell you before you look: where they fall fast, a few pieces are enough; where they stay level, every piece dropped costs as much as the next.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3, keep 2 pieces of each picture. Which one comes closest?</summary>
+    <p>The wall of windows, exactly: its rank is 2. The house is off by about 0.106 a dot, the dial by about 0.209 and the static by about 0.267.</p>
+  </details>
+  <div class="plate" id="plate-3">
+    <p class="plate-title"><b>Plate 3</b> · What compresses well</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="compCv" class="plane" aria-label="The chosen grey picture, 32 dots by 32, rebuilt from the number of pieces chosen."></canvas>
+      </div>
+      <div class="side-col">
+        <div class="row" role="group" aria-label="Picture">
+          <button class="tog" type="button" data-pic="house" aria-pressed="true">The house</button>
+          <button class="tog" type="button" data-pic="windows" aria-pressed="false">Windows</button>
+          <button class="tog" type="button" data-pic="dial" aria-pressed="false">The dial</button>
+          <button class="tog" type="button" data-pic="static" aria-pressed="false">Static</button>
+        </div>
+        <div class="ctl">
+          <label for="compK">Pieces kept: <output id="compKOut">2</output></label>
+          <input type="range" id="compK" min="1" max="32" step="1" value="2">
+        </div>
+        <canvas id="barCv" class="strip" aria-label="The picture's 32 singular values as bars, largest first. Kept pieces are green and dropped pieces grey. The first bar is cut off and its value written beside it, because it is far taller than the rest."></canvas>
+        <dl class="ro">
+          <dt>Exact with</dt><dd id="cpRank"></dd>
+          <dt>Numbers stored</dt><dd id="cpStore"></dd>
+          <dt>Typical miss</dt><dd id="cpMiss"></dd>
+        </dl>
+        <p class="status" id="cpStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>Windows.</strong> A wall with a grid of windows has only two kinds of rows: rows of plain wall, and rows that cross windows. Every row is one of two rows, so the rank is at most 2, and 2 pieces, 130 numbers, rebuild it exactly.</p>
+    <p><strong>Straight edges and slanting ones.</strong> An edge that runs along a row or a column, like the walls of the house, is a band, and bands are cheap. A slanting edge, like the roof or the dial's pointer, is a staircase of dots, and a staircase needs a piece for almost every step. Curves are the same: the dial, a ring with a pointer, needs 18 pieces to be exact, and with 8 it is still off by about 0.062 a dot, where the house is off by 0.029.</p>
+    <p><strong>Static.</strong> Dots chosen at random have no pattern. The first piece holds the average brightness; after it the singular values fall slowly and evenly, from about 2.87 to 0.16 over 31 pieces, with no gap. With 8 pieces the static is off by about 0.18 a dot. Pure noise has no pattern for any method to keep.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A 32 × 32 picture has only 3 different rows; each of its 32 rows is one of them. At most how many pieces that are not 0 can it have?</p><div class="opts"><button class="opt" type="button" data-correct>3</button><button class="opt" type="button">32, one for each row</button><button class="opt" type="button">96, three for each row</button></div><p class="fb" hidden aria-live="polite">Every row is one of 3 rows, so the rows span at most 3 dimensions, and the rank is at most 3 (lesson 14). The count of pieces that are not 0 is the rank, so 3 pieces, 195 numbers, rebuild it exactly.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">A plus sign by hand</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">The two pieces of a 3 × 3 picture, found from its rank, its trace and the squares of its dots.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A plus sign of white dots on black, 3 dots by 3: <span class="vec">A</span> = <span class="mat m3"><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span></span>.</p>
+  </div>
+  <ol class="steps">
+    <li><div>
+      <p><strong>The rank.</strong> Rows 1 and 3 are the same, and row 2 is not a multiple of them, so the rank is 2: two pieces.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The singular values.</strong> <span class="vec">A</span> is symmetric, so its singular values are its eigenvalues without their signs (<a href="../../singular-value-decomposition/#l2">lesson 21</a>, after <a href="../../symmetric-matrices/#l2">lesson 20</a>). The two eigenvalues that are not 0 add up to the trace, 1. Their squares add up to the squares of the dots, 5, as Layer 2 showed. So their product is (1 − 5) ÷ 2 = −2, and they are 2 and −1. The singular values are 2 and 1.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The pieces.</strong> <span class="vec">A</span> sends (1, 2, 1) to (2, 4, 2), twice itself, and (1, −1, 1) to (−1, 1, −1), minus itself. With <span class="vec">v</span><sub>1</sub> = (1, 2, 1) ÷ √6, the first piece is 2<span class="vec">v</span><sub>1</sub><span class="vec">v</span><sub>1</sub><sup>T</sup> = ⅓ <span class="mat m3"><span>1</span><span>2</span><span>1</span><span>2</span><span>4</span><span>2</span><span>1</span><span>2</span><span>1</span></span>, a soft glow, brightest in the middle at 4/3. The sign of −1 goes into <span class="vec">u</span><sub>2</sub> = −<span class="vec">v</span><sub>2</sub>, with <span class="vec">v</span><sub>2</sub> = (1, −1, 1) ÷ √3, as lesson 21's Seed found for another symmetric matrix.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The cost.</strong> The first piece alone leaves squared misses of 1² = 1, a typical miss of √(1 ÷ 9) ≈ 0.333, and keeps 4 of the 5. A piece of a 3 × 3 picture costs 1 + 3 + 3 = 7 numbers, against 9 dots: one piece saves 2 numbers, and two pieces cost 14. Small pictures do not compress; the saving grows with the size, because 65 is far less than 1,024.</p>
+    </div></li>
+  </ol>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>The second piece σ<sub>2</sub><span class="vec">u</span><sub>2</sub><span class="vec">v</span><sub>2</sub><sup>T</sup> of the plus sign is what the first piece is missing. What is its middle dot?</p><div class="opts"><button class="opt" type="button">1/3</button><button class="opt" type="button" data-correct>−1/3</button><button class="opt" type="button">0, because the first piece already has the middle</button></div><p class="fb" hidden aria-live="polite">The plus sign's middle dot is 1, and the first piece's is 4/3, so the second piece must add 1 − 4/3 = −1/3. Indeed σ<sub>2</sub><span class="vec">u</span><sub>2</sub><span class="vec">v</span><sub>2</sub><sup>T</sup> = −<span class="vec">v</span><sub>2</sub><span class="vec">v</span><sub>2</sub><sup>T</sup>, and the middle of <span class="vec">v</span><sub>2</sub><span class="vec">v</span><sub>2</sub><sup>T</sup> is (−1 ÷ √3)² = 1/3.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Colour, the formats you use, and where the theorem came from</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Three grey pictures make a colour one; fixed patterns against the SVD's own; the link to PCA.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Colour.</strong> A colour picture on a screen is three grey pictures, one each for red, green and blue light. Each can be cut to its largest pieces on its own, or the three can be set side by side as one matrix with three times as many columns, so that they share their columns <span class="vec">u</span>.</p>
+    <p><strong>The formats you use.</strong> The pieces of the SVD are the best for each picture, by the Eckart–Young theorem, but they are that picture's own, so <span class="vec">u</span> and <span class="vec">v</span> must be stored with it. The JPEG format takes another road. It cuts a picture into blocks of 8 by 8 dots and writes each block in one fixed set of cosine patterns, the same for every picture, so the patterns cost nothing to store; only the amounts are kept, and the small amounts are rounded off. Keeping the largest pieces is the idea both share.</p>
+    <p><strong>PCA, again.</strong> The <a href="../principal-component-analysis/#l4">PCA fruit's Layer 4</a> found the principal components of the fifteen students as the right singular vectors of their data matrix. Read a picture's rows as data, one member for each row: its <span class="vec">v</span>s are their principal directions (the PCA fruit first subtracts the mean row), and keeping the largest pieces is keeping the first few principal component scores of every row.</p>
+    <p>Carl Eckart and Gale Young proved in 1936 that the largest pieces give the closest matrix of a lower rank, in the first volume of the journal Psychometrika, long before pictures were stored as numbers. Low-rank approximation is now used wherever a large table is close to a sum of a few pieces.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A picture is a matrix, and the singular value decomposition writes it as a sum of pieces σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup>, each stored in 1 + m + n numbers. Keeping the largest k is the closest picture of rank k, and its squared misses are the squares of the singular values left out.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1" data-level="seed" data-mode="number" data-answer="15">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The missing dot</h3></div>
+  <p class="needs">Needs: this fruit (Layer 1).</p>
+  <p>A 3 × 3 table of numbers is a single piece σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup>. Its top row is 4, 6, 2 and its first column, read down, is 4, 10, 6. What is its middle number?</p>
+  <form class="commit"><label><span>Middle number</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Every row of a single piece is a multiple of the same row.</p></details><details class="hint"><summary>Hint 2</summary><p>The second row starts with 10, and the top row starts with 4. What multiple of the top row is the second row?</p></details><details class="hint"><summary>Hint 3</summary><p>The second row is 10 ÷ 4 = 2.5 times the top row 4, 6, 2.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Every row is a multiple of the top row, and the first column says which: the second row is 10 ÷ 4 = 2.5 times it, so it reads 10, <strong>15</strong>, 5. The third row is 1.5 times it: 6, 9, 3. The whole table is (2, 5, 3) times the row (2, 3, 1).</p><p>Another way: in a table of rank 1 every 2 × 2 block of four numbers has determinant 0 (<a href="../../determinant/">lesson 10</a>), so 4 × ? − 6 × 10 = 0, and ? = 15.</p></details>
+</article>
+<article class="challenge" id="challenge-2" data-level="branch" data-mode="number" data-answer="202">
+  <div class="chead"><span class="chip branch">Branch</span><h3>A fade with every row different</h3></div>
+  <p class="needs">Needs: this fruit (Layers 1 and 3), <a href="../../column-space-and-null-space/">lesson 14</a>.</p>
+  <p>A grey picture with 40 rows and 60 columns fades evenly from black in one corner to white in the opposite corner: the dot in row <span class="m">i</span> and column <span class="m">j</span> is (<span class="m">i</span> + <span class="m">j</span>) ÷ 98, with <span class="m">i</span> from 0 to 39 and <span class="m">j</span> from 0 to 59. No two of its rows are the same. How many numbers must you store to keep it exactly as pieces σ<span class="vec">u</span><span class="vec">v</span><sup>T</sup>?</p>
+  <form class="commit"><label><span>Numbers stored</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The answer is the number of pieces times the numbers in one piece. The number of pieces is the rank.</p></details><details class="hint"><summary>Hint 2</summary><p>Write the dot as <span class="m">i</span> ÷ 98 + <span class="m">j</span> ÷ 98. The first part is the same along a row; the second is the same down a column.</p></details><details class="hint"><summary>Hint 3</summary><p>Each part is an outer product: a column of <span class="m">i</span> ÷ 98 times a row of 1s, and a column of 1s times a row of <span class="m">j</span> ÷ 98.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The picture is <span class="vec">a</span><span class="vec">1</span><sup>T</sup> + <span class="vec">1</span><span class="vec">b</span><sup>T</sup>, with <span class="vec">a</span> = (0, 1, …, 39) ÷ 98 and <span class="vec">b</span> = (0, 1, …, 59) ÷ 98: two outer products. Every row is a mix of the two rows <span class="vec">1</span><sup>T</sup> and <span class="vec">b</span><sup>T</sup>, and they are not multiples of each other, so the rank is 2. Two pieces cost 2 × (1 + 40 + 60) = <strong>202</strong> numbers, against 2,400 dots.</p><p>Counting different rows, as Layer 3 did for the windows, gives 40 here and misleads. What counts is how many rows are needed to make all the others, and two are enough.</p></details>
+</article>
+<article class="challenge" id="challenge-3" data-level="canopy" data-mode="number" data-answer="2.449" data-tolerance="0.01">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>The look-alike as a picture</h3></div>
+  <p class="needs">Needs: this fruit (Layers 1 and 2), <a href="../../../graphs/vertices-and-edges/">lesson 1 of Graphs</a> (the look-alike), <a href="../../../graphs/adjacency-matrix/">lesson 4 of Graphs</a> and <a href="../../symmetric-matrices/">lesson 20</a>.</p>
+  <p>Graphs lesson 1's look-alike has vertices A to E and six edges: A and B, B and C, C and D, D and A, A and E, C and E. Draw its adjacency matrix, in the order A to E, as a 5 × 5 picture: 1 is white and 0 is black. What is its largest singular value? Commit a decimal to three places.</p>
+  <form class="commit"><label><span>Largest singular value</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write out the rows. How many different rows are there, and so how many pieces?</p></details><details class="hint"><summary>Hint 2</summary><p>The squares of the 25 dots add up to the squares of the singular values. How many dots are 1?</p></details><details class="hint"><summary>Hint 3</summary><p>The matrix is symmetric with trace 0, so its two eigenvalues that are not 0 add up to 0. Their squares add up to 12.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Rows A and C are both (0, 1, 0, 1, 1); rows B, D and E are all (1, 0, 1, 0, 0). Two different rows, not multiples of each other, so the rank is 2. Each edge gives two 1s, so the squares of the dots add up to 12 = σ<sub>1</sub>² + σ<sub>2</sub>². The matrix is symmetric, so its singular values are its eigenvalues without their signs (lesson 20), and those two eigenvalues add up to the trace, 0: they are λ and −λ. So σ<sub>1</sub> = σ<sub>2</sub> = √6 ≈ <strong>2.449</strong>.</p><p>The look-alike is two groups, {A, C} and {B, D, E}, with every edge running between them, and its picture is two pieces of the same size. The house, with the same degree list, needs four pieces, with singular values about 2.481, 2, 1.170 and 0.689: one more way to see that the two graphs differ.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>the end of the leaf, and a question for later</b></p>
+  <p>This fruit closes the <a href="../../">Linear algebra leaf</a>: 21 lessons and six fruit, from arrows on a grid to every matrix read as a turn, a stretch and a turn. It hangs from <a href="../../singular-value-decomposition/#l5">lesson 21's Layer 5</a>, beside <a href="../principal-component-analysis/">the PCA fruit</a>, which keeps the largest pieces of a cloud of data as this fruit keeps those of a picture. The leaf page lists every lesson and fruit with its plates.</p>
+  <p class="exit">The SVD finds new pieces for every picture, so their <span class="vec">u</span> and <span class="vec">v</span> must be stored too. Could one fixed set of patterns, the same for every picture, store most pictures almost as well, with only the amounts to keep?</p>
+  <p class="small">That question belongs to Fourier analysis, which is not yet a leaf of this tree.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>This fruit hangs from lesson 21 and closes the Linear Algebra leaf; it is not counted among the leaf's 21 lessons, and it is not the end of a route. Lesson 21's Layer 5 wrote every matrix as σ<sub>1</sub><span class="vec">u</span><sub>1</sub><span class="vec">v</span><sub>1</sub><sup>T</sup> + σ<sub>2</sub><span class="vec">u</span><sub>2</sub><span class="vec">v</span><sub>2</sub><sup>T</sup>, and its Layer 3 found that dropping the smaller piece of a 2 × 2 machine gives the nearest machine that crushes. The PCA fruit ended by asking how many numbers the largest pieces of a picture cost. This fruit answers it and turns the two facts into a method for any matrix.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1 shows a 32 × 32 grey picture beside the same picture rebuilt from a chosen number of pieces, before the storage count or the closeness result is stated. Its readouts open only after the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks the PCA fruit's exit question for 4 pieces (260 numbers), against 128 and 256 (forgetting the rows or the σs) and 1,024. Layer 1 asks whether one piece is a blurred house (it is bands); Layer 2 asks the first piece's share of the squares (95.9%); Layer 3 asks which picture is closest with 2 pieces.</li>
+      <li><strong>Misconception first.</strong> "Keeping fewer pieces blurs the picture, like a lower resolution" is set up by the pair (a tartan's bands) and cleared by Layer 1's predict and Check 2: one piece is an outer product, a pattern of bands. "A share of the squares measures how good the picture looks" is cleared in Layer 2, where the first piece keeps 95.9% and still looks poor; the plates show the typical miss (root mean squared miss) instead.</li>
+      <li><strong>Statement.</strong> <span class="vec">A</span><sub>k</sub>, the sum of the first k pieces, has squared misses σ<sub>k+1</sub>² + ⋯ (pieces are perpendicular in the sum of products of their dots, so their squares add), and no matrix of rank k is closer in that measure: the Eckart–Young theorem. The closeness result is stated and not proved; lesson 21's Layer 3 is its smallest case. sam.js gains <code>svdPieces</code> (one-sided Jacobi rotations of the columns, the method of M. R. Hestenes, 1958) and <code>lowRank</code>, for matrices of any shape written as lists of rows.</li>
+      <li><strong>Numbers.</strong> The house: 1,024 dots with brightness 0.15 to 1, rank 16, singular values about 22.379, 3.136, 2.312, 1.507, 1.200, 0.956, 0.710, 0.511 and on to 0.093; the squares of the dots add up to 522.2425, of which σ<sub>1</sub>² ≈ 500.82 (95.9%); typical miss 0.145, 0.106, 0.078 and 0.062 for 1 to 4 pieces, 0.029 for 8, 0.009 for 12, 0 for 16. The average row repeated misses by 47.43 in squares, the first piece by 21.42. Break-even for 32 × 32: 15 pieces (975 numbers; 16 cost 1,040). Windows: rank 2, typical miss 0.082 with 1 piece. The dial: rank 18; 0.209 with 2 pieces, 0.062 with 8. Static (seeded): rank 32, singular values 16.30, then 2.87 falling slowly to 0.16; 0.267 with 2 pieces, 0.182 with 8. Every number was computed in numpy and checked against the page's library in Node.</li>
+      <li><strong>Specifics.</strong> The plus sign [0 1 0; 1 1 1; 0 1 0]: rank 2, trace 1, squares 5, so the eigenvalues that are not 0 are 2 and −1 and the singular values 2 and 1; v<sub>1</sub> = (1, 2, 1) ÷ √6, v<sub>2</sub> = (1, −1, 1) ÷ √3, u<sub>2</sub> = −v<sub>2</sub>; the first piece ⅓[1 2 1; 2 4 2; 1 2 1]; the second has middle −1/3. The sum of the squares of a symmetric matrix's entries is the trace of its square, the sum of its eigenvalues squared.</li>
+      <li><strong>Exploration and sources.</strong> C. Eckart and G. Young, "The approximation of one matrix by another of lower rank", Psychometrika 1 (1936), pages 211 to 218; G. H. Golub and C. F. Van Loan, Matrix Computations, 4th edition (2013), section 2.4. JPEG: ITU-T Recommendation T.81 (1992), which codes 8 × 8 blocks with the discrete cosine transform and quantises the coefficients; G. K. Wallace, "The JPEG still picture compression standard", IEEE Transactions on Consumer Electronics 38 (1992). The link to PCA: the right singular vectors of a centred data matrix are its principal directions (the PCA fruit, Layer 4); a picture's rows are not centred here, so its first piece carries the average brightness.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a piece is stored as one column or one row. Q2: one piece is a blurred copy. Q3: the misses add like the singular values, not their squares. Q4: a hand-made summary of rank 1, such as the average row, could be closer. Q5: the number of pieces is the number of rows, not the rank. Q6: the sign of the second piece, which corrects the first.</li>
+      <li><strong>Challenges.</strong> Seed 1 is hard because the learner must use "every row is a multiple of one row" backwards, to fill a gap (15; the solution adds the 2 × 2 determinants of lesson 10). Branch 2 needs a reframe: every row of the fade is different, so counting rows, as Layer 3 did, says 40; writing it as a sum of two outer products shows rank 2 and 2 × 101 = 202 numbers. Canopy 3 crosses into Graphs: the look-alike's adjacency matrix has two kinds of rows (it is K<sub>2,3</sub>), and the squares of its dots (12, twice the edges) with its trace 0 give σ<sub>1</sub> = σ<sub>2</sub> = √6 ≈ 2.449 without computing an SVD; the house has rank 4 and singular values about 2.481, 2, 1.170 and 0.689. None of these sets lesson 21's [1 0.9; 0.9 1] or the PCA fruit's challenge answers again.</li>
+      <li><strong>Plate purposes.</strong> Plate 1: the picture rebuilt from k pieces, with the numbers stored and the typical miss; the house needs few pieces to be recognised and 16 to be exact. Plate 2: each piece is an outer product of its u and v, with positive and negative numbers, and the running sum sharpens the picture piece by piece. Plate 3: the singular values predict how well a picture compresses: a grid of windows has rank 2, slanting edges, curves and noise need many pieces.</li>
+      <li><strong>Choices recorded.</strong> The page is a fruit, so its plates are numbered 1 to 3 without a lesson number and it carries no lesson strip; its eyebrow says fruit. Every picture is drawn by the page's own code from a few rules (no photograph, no image file); the static uses a fixed seed. Pictures are drawn in absolute greys in both themes, with rebuilt dots outside 0 to 1 shown as black or white. In Plate 2, positive numbers are crimson and negative grey-blue; in Plate 3, kept pieces are green. The typical miss is the root mean squared miss over the dots, on the brightness scale 0 to 1.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1 to 3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../../sam.js (svdPieces, lowRank); drawing from PL in assets/plane.js.
+   Every picture is drawn here from a few rules, one number from 0 (black) to 1 (white) for each dot. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, N = 32;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function th(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+
+/* ---------- the pictures ---------- */
+function housePic(i, j){
+  var g = 0.85;                                                              /* pale sky */
+  if ((i - 6) * (i - 6) + (j - 25) * (j - 25) <= 16) g = 1;                  /* the sun */
+  if (i >= 26) g = 0.4;                                                      /* ground */
+  if (i >= 21 && i <= 25 && j >= 25 && j <= 27) g = 0.25;                    /* trunk */
+  if ((i - 17) * (i - 17) + (j - 26) * (j - 26) <= 12.25) g = 0.5;           /* crown */
+  if (i >= 7 && i <= 14 && Math.abs(j - 11) <= i - 7) g = 0.25;              /* roof */
+  if (i >= 15 && i <= 25 && j >= 5 && j <= 17) g = 0.6;                      /* wall */
+  if (i >= 20 && i <= 25 && j >= 10 && j <= 12) g = 0.15;                    /* door */
+  if (i >= 17 && i <= 18 && ((j >= 7 && j <= 8) || (j >= 14 && j <= 15))) g = 0.95; /* windows */
+  return g;
+}
+function windowsPic(i, j){ return (i % 8 >= 2 && i % 8 <= 5 && j % 8 >= 2 && j % 8 <= 5) ? 0.95 : 0.55; }
+function dialPic(i, j){
+  var y = i - 15.5, x = j - 15.5, r = Math.hypot(x, y);
+  if (r >= 11 && r <= 13) return 0.15;
+  if (r <= 10 && x > 0 && Math.abs(x + y) <= 0.8) return 0.15;
+  return 0.9;
+}
+function noise(seed){ var s = seed; return function(){ s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function picture(f){ var out = [], i, j; for (i = 0; i < N; i++){ out.push([]); for (j = 0; j < N; j++) out[i].push(f(i, j)); } return out; }
+var rnd = noise(2026);
+var PICS = { house: picture(housePic), windows: picture(windowsPic), dial: picture(dialPic), 'static': picture(function(){ return rnd(); }) };
+var PIECES = {};
+function piecesOf(name){ if (!PIECES[name]) PIECES[name] = svdPieces(PICS[name]); return PIECES[name]; }
+function typicalMiss(name, k){
+  var Pc = piecesOf(name), s = 0, t;
+  for (t = k; t < Pc.sigma.length; t++) s += Pc.sigma[t] * Pc.sigma[t];
+  return Math.sqrt(s / (N * N));
+}
+/* whole-pixel cell edges, so that neighbouring cells neither overlap nor leave a seam */
+function edge(x, size, n, k){ return Math.round(x + size * k / n); }
+function grey(g){ var v = Math.round(255 * P.clamp(g, 0, 1)); return 'rgb(' + v + ',' + v + ',' + v + ')'; }
+function drawPic(c, A, x, y, size){
+  var n = A.length, i, j;
+  for (i = 0; i < n; i++) for (j = 0; j < n; j++){
+    c.fillStyle = grey(A[i][j]);
+    c.fillRect(edge(x, size, n, j), edge(y, size, n, i), edge(x, size, n, j + 1) - edge(x, size, n, j), edge(y, size, n, i + 1) - edge(y, size, n, i));
+  }
+  c.strokeStyle = C.muted; c.lineWidth = 1; c.strokeRect(x - 0.5, y - 0.5, size + 1, size + 1);
+}
+function label(c, s, x, y){ c.save(); c.fillStyle = C.muted; c.font = '11px ' + P.MONO; c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText(s, x, y); c.restore(); }
+
+/* ========== Plate 1: keep the largest pieces ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: 0, x1: 1, y0: 0, y1: 1 }), st = $('heroStatus'), sl = $('heroK');
+  var kb = all('#plate-1 [data-k]'), k = 16, predicted = false;
+  function draw(){
+    p.fit();
+    var c = p.ctx, gap = Math.max(8, p.W * 0.03), top = 18, s = Math.min((p.W - 3 * gap) / 2, p.H - top - 6), x0 = (p.W - 2 * s - gap) / 2;
+    drawPic(c, PICS.house, x0, top, s);
+    drawPic(c, lowRank(piecesOf('house'), k), x0 + s + gap, top, s);
+    label(c, 'original', x0 + s / 2, top - 3);
+    label(c, k === 1 ? '1 piece' : k + ' pieces', x0 + 1.5 * s + gap, top - 3);
+  }
+  function update(){
+    draw();
+    sl.value = k; $('heroKOut').textContent = k; press(kb, 'data-k', k);
+    st.className = 'status';
+    if (!predicted){
+      $('heroStore').textContent = $('heroMiss').textContent = 'predict first';
+      st.textContent = 'Slide to fewer pieces. When does the house stop looking like a house?';
+      return;
+    }
+    $('heroStore').textContent = th(65 * k) + ' of 1,024';
+    $('heroMiss').textContent = fmt(typicalMiss('house', k), 3);
+    if (k === 16){ st.className = 'status on'; st.textContent = 'All 16 pieces rebuild the house exactly, but 1,040 numbers cost more than its 1,024 dots.'; }
+    else if (k === 1) st.textContent = 'One piece: every row is the same row, brighter or darker.';
+    else st.textContent = k + ' pieces: ' + th(65 * k) + ' numbers, ' + fmt(100 * 65 * k / 1024, 1) + '% of the dots.';
+  }
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  sl.addEventListener('input', function(){ k = +sl.value; update(); });
+  kb.forEach(function(b){ b.addEventListener('click', function(){ k = +b.getAttribute('data-k'); update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 2: one piece at a time ========== */
+(function(){
+  var cv = $('pieceCv'), p = new P.Plane(cv, { x0: 0, x1: 1, y0: 0, y1: 1 }), st = $('pcStatus'), sl = $('pieceJ'), j = 1;
+  var Pc = piecesOf('house'), TOT = Pc.sigma.reduce(function(a, s){ return a + s * s; }, 0);
+  function signed(c, val, big, x, y, w, h){
+    c.fillStyle = C.paper; c.fillRect(x, y, w, h);
+    if (big <= 0) return;
+    c.globalAlpha = Math.min(1, Math.abs(val) / big); c.fillStyle = val >= 0 ? C.v : C.av; c.fillRect(x, y, w, h); c.globalAlpha = 1;
+  }
+  function draw(){
+    p.fit();
+    var c = p.ctx, top = 18, gap = Math.max(10, p.W * 0.04), H = p.H - top - 6, strip = Math.max(6, H / (N + 2)), g = Math.max(3, strip * 0.6), s = H - strip - g;
+    var x0 = (p.W - (strip + g + s) - gap - s) / 2, u = Pc.u[j - 1], v = Pc.v[j - 1], sg = Pc.sigma[j - 1], a, b, big = 0;
+    var mu = Math.max.apply(null, u.map(Math.abs)), mv = Math.max.apply(null, v.map(Math.abs));
+    for (a = 0; a < N; a++) for (b = 0; b < N; b++) big = Math.max(big, Math.abs(sg * u[a] * v[b]));
+    var px = Math.round(x0 + strip + g), py = Math.round(top + strip + g), sx = Math.round(x0), ty = Math.round(top), sw = Math.round(strip);
+    function ex(k){ return edge(px, s, N, k); }
+    function ey(k){ return edge(py, s, N, k); }
+    for (b = 0; b < N; b++) signed(c, v[b], mv, ex(b), ty, ex(b + 1) - ex(b), sw);
+    for (a = 0; a < N; a++) signed(c, u[a], mu, sx, ey(a), sw, ey(a + 1) - ey(a));
+    for (a = 0; a < N; a++) for (b = 0; b < N; b++) signed(c, sg * u[a] * v[b], big, ex(b), ey(a), ex(b + 1) - ex(b), ey(a + 1) - ey(a));
+    c.strokeStyle = C.muted; c.lineWidth = 1; c.strokeRect(px - 0.5, py - 0.5, s + 1, s + 1);
+    label(c, 'piece ' + j, px + s / 2, top - 3);
+    var rx = Math.round(px + s + gap);
+    drawPic(c, lowRank(Pc, j), rx, py, s);
+    label(c, j === 1 ? 'piece 1' : 'pieces 1 to ' + j, rx + s / 2, top - 3);
+  }
+  function update(){
+    draw();
+    sl.value = j; $('pieceJOut').textContent = j;
+    var sg = Pc.sigma[j - 1];
+    $('pcS').textContent = fmt(sg, 2);
+    $('pcShare').textContent = fmt(100 * sg * sg / TOT, 2) + '%';
+    $('pcMiss').textContent = fmt(typicalMiss('house', j), 3);
+    st.className = 'status' + (j === 1 ? ' on' : '');
+    st.textContent = j === 1 ? 'Piece 1 is positive everywhere: the overall brightness, a pale sky over darker ground.'
+      : 'Piece ' + j + ' has positive (crimson) and negative (grey-blue) numbers. On its own it is not a picture; added to the pieces before it, it sharpens edges.';
+  }
+  sl.addEventListener('input', function(){ j = +sl.value; update(); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 3: what compresses well ========== */
+(function(){
+  var cv = $('compCv'), p = new P.Plane(cv, { x0: 0, x1: 1, y0: 0, y1: 1 }), bcv = $('barCv'), bp = new P.Plane(bcv, { x0: 0, x1: 1, y0: 0, y1: 1 });
+  var st = $('cpStatus'), sl = $('compK'), pb = all('#plate-3 [data-pic]'), name = 'house', k = 2;
+  function draw(){
+    p.fit();
+    var pad = 6, s = Math.min(p.W, p.H) - 2 * pad;
+    drawPic(p.ctx, lowRank(piecesOf(name), k), (p.W - s) / 2, (p.H - s) / 2, s);
+    bp.fit();
+    var c = bp.ctx, sg = piecesOf(name).sigma, W = bp.W, H = bp.H, base = H - 14, room = base - 16, w = W / N, t;
+    var scaleTo = sg.length > 1 ? sg[1] : sg[0];
+    c.strokeStyle = C.muted; c.lineWidth = 1; c.beginPath(); c.moveTo(0, base + 0.5); c.lineTo(W, base + 0.5); c.stroke();
+    for (t = 0; t < N; t++){
+      var val = t < sg.length ? sg[t] : 0, h = Math.min(room + 10, room * val / scaleTo);
+      c.fillStyle = t < k ? C.eig : C.muted; c.globalAlpha = t < k ? 1 : 0.45;
+      c.fillRect(t * w + w * 0.15, base - h, w * 0.7, h); c.globalAlpha = 1;
+    }
+    c.fillStyle = C.muted; c.font = '10.5px ' + P.MONO; c.textBaseline = 'top'; c.textAlign = 'left';
+    c.fillText('\u03c3\u2081 = ' + fmt(sg[0], 2) + ', cut off', w * 1.2, 2);
+    c.textBaseline = 'top'; c.fillText('1', w * 0.3, base + 2); c.textAlign = 'right'; c.fillText('32', W - 2, base + 2);
+  }
+  function update(){
+    draw();
+    sl.value = k; $('compKOut').textContent = k; press(pb, 'data-pic', name);
+    var r = piecesOf(name).sigma.length, m = typicalMiss(name, k);
+    $('cpRank').textContent = r + (r === 1 ? ' piece' : ' pieces');
+    $('cpStore').textContent = th(65 * Math.min(k, r)) + (65 * Math.min(k, r) > 1024 ? ', more than the 1,024 dots' : ' of 1,024');
+    $('cpMiss').textContent = fmt(m, 3);
+    st.className = 'status' + (m < 1e-9 ? ' on' : '');
+    st.textContent = m < 1e-9 ? 'Exact: every piece left out is 0.' : 'The grey bars are the pieces left out; their squares add up to the squared misses.';
+  }
+  pb.forEach(function(b){ b.addEventListener('click', function(){ name = b.getAttribute('data-pic'); update(); }); });
+  sl.addEventListener('input', function(){ k = +sl.value; update(); });
+  P.watch(cv, draw); P.watch(bcv, draw); update();
+})();
+});
+</script>
+</body>
+</html>
