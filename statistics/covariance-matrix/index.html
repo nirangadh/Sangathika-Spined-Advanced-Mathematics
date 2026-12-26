@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="statistics">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Covariance matrix: spread in every direction | Sangathika</title>
+<meta name="description" content="The covariance matrix lists every variance and covariance of a dataset, and it is symmetric. Turn an arrow and predict where the cloud spreads most.">
+<link rel="canonical" href="https://www.sangathika.com/statistics/covariance-matrix/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Covariance matrix: spread in every direction">
+<meta property="og:description" content="The covariance matrix lists every variance and covariance of a dataset, and it is symmetric. Turn an arrow and predict where the cloud spreads most.">
+<meta property="og:url" content="https://www.sangathika.com/statistics/covariance-matrix/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/statistics-covariance-matrix.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Every spread at once: the covariance matrix lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Every spread at once: the covariance matrix","description":"The covariance matrix lists every variance and covariance of a dataset, and it is symmetric. Turn an arrow and predict where the cloud spreads most.","url":"https://www.sangathika.com/statistics/covariance-matrix/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"covariance matrix","url":"https://www.sangathika.com/statistics/#term-covariance-matrix"},{"@type":"DefinedTerm","name":"correlation matrix","url":"https://www.sangathika.com/statistics/#term-correlation-matrix"},{"@type":"DefinedTerm","name":"spread along a direction","url":"https://www.sangathika.com/statistics/#term-spread-along-a-direction"}],"isPartOf":{"@type":"Course","name":"Statistics and data","url":"https://www.sangathika.com/statistics/"},"position":12,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://www.sangathika.com/assets/cards/statistics-covariance-matrix.png","competencyRequired":[{"@type":"DefinedTerm","name":"standard scores"},{"@type":"DefinedTerm","name":"covariance"},{"@type":"DefinedTerm","name":"correlation"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Statistics and data","item":"https://www.sangathika.com/statistics/"},{"@type":"ListItem","position":3,"name":"Every spread at once: the covariance matrix","item":"https://www.sangathika.com/statistics/covariance-matrix/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 12.1 to 12.3: shadows on a turning arrow, the matrix built entry by entry, along and across */
+.hero-fig canvas#spreadCv{max-width:30rem;aspect-ratio:1/1}
+.hero-fig canvas#waveCv{max-width:30rem;aspect-ratio:3/1}
+#acrossCv{aspect-ratio:1/1;max-width:30rem}
+@media (max-width:600px){.hero-fig canvas#waveCv{aspect-ratio:2/1}}
+.cm{font-size:1.15rem;padding:.2em .55em}
+.cm button{font:inherit;font-family:var(--f-mono);font-size:.95rem;min-width:3.6em;padding:.3em .45em;margin:.12em 0;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer}
+.cm button[aria-pressed="true"]{border-color:var(--steel);background:var(--surface);font-weight:600}
+#prodTbl td,#prodTbl th{padding:.28rem .7rem .28rem 0}
+#prodTbl td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#prodTbl tfoot td{font-weight:600}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Statistics</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Statistics and data · lesson 12</p>
+    <h1>Every spread at once: the covariance matrix</h1>
+    <p class="idea">The <strong>covariance matrix</strong> lists every variance and covariance of a dataset, and it is symmetric.</p>
+    <p class="lede">In which direction does the cloud of the fifteen spread furthest? The plate draws the cloud in standard units, as lesson 9 did, with an arrow of length 1 through its centre. Each student casts a shadow on the arrow's line. Turn the arrow and watch the shadows bunch and spread. Then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Turn the arrow all the way round. Along which line are the fifteen's shadows most spread out?</p><div class="opts"><button class="opt" type="button">Along lesson 9's best line, of slope 0.75</button><button class="opt" type="button" data-correct>Along the diagonal, of slope 1</button><button class="opt" type="button">Along the marks' axis, because marks spread more</button><button class="opt" type="button">Every direction spreads the same: both scores have standard deviation 1</button></div><p class="fb" hidden aria-live="polite">Along the diagonal, at 45°. There the shadows have spread 1.75, against 1 along either axis and 1.72 along the best line. In standard units both lists have spread 1, so neither axis wins; the way the cloud leans, its covariance, decides. The best line answers another question: it predicts marks from hours, so it leans towards the hours' axis, as lesson 9's regression to the mean showed. The plate now gives the spread of the shadows, and the chart under it draws the spread for every direction.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../covariance/">lesson 7, leaning together: covariance</a>, for the mean product of two deviations; <a href="../correlation/">lesson 9, together, in standard units: correlation</a>, for the fifteen in standard units and <span class="m">r</span> = 0.75; and <a href="../../linear-algebra/projection/">Linear Algebra lesson 15, projection</a>, for the shadow of a point on a line. <a href="../standard-scores/">Lesson 5's standard scores</a> and <a href="../../linear-algebra/matrix-vector-multiplication/">Linear Algebra lesson 8's transpose</a> are used too. The fifteen are invented students; their data are synthetic and free to reuse under CC0: <a href="../data/fifteen.csv">the fifteen as a data file</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. <a href="../#term-the-fifteen">The fifteen</a> are the leaf's fifteen invented students, and <a href="../#term-the-cloud">the cloud</a> is their scatter plot, one point for each student.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-12-1">
+    <p class="plate-title"><b>Plate 12.1</b> · Spread along any direction</p>
+    <canvas id="spreadCv" class="plane drag" tabindex="0" aria-label="The fifteen in standard units as crimson dots, hours scores across and mark scores up, each axis from minus 2 to 2. A grey-blue arrow of length 1 starts at the centre and can be turned by its tip. Each dot drops a dashed line at a right angle onto the arrow's line, where its shadow sits as a small grey-blue dot. After the prediction, a green bar on the line spans one standard deviation of the shadows either side of the centre."></canvas>
+    <canvas id="waveCv" class="plane" aria-label="A chart of the spread of the shadows against the direction of the arrow, from 0 to 180 degrees. Before the prediction it shows only its axes and a grey-blue mark at the arrow's direction. After it, a green curve gives the spread for every direction, and the mark sits on the curve."></canvas>
+    <div class="row" role="group" aria-label="Directions">
+      <button class="tog" type="button" data-deg="0" aria-pressed="false">Hours' axis</button>
+      <button class="tog" type="button" data-deg="best" aria-pressed="false">Lesson 9's best line</button>
+      <button class="tog" type="button" data-deg="45" aria-pressed="false">Diagonal</button>
+      <button class="tog" type="button" data-deg="90" aria-pressed="false">Marks' axis</button>
+    </div>
+    <dl class="ro">
+      <dt>Direction</dt><dd id="sDir"></dd>
+      <dt>Spread along u</dt><dd id="sVal"></dd>
+      <dt>Most spread</dt><dd id="sMax"></dd>
+    </dl>
+    <p class="status" id="sStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 12.1: each crimson dot is one student, drawn by their two standard scores. Drag the tip of the grey-blue arrow, or use the arrow keys in steps of 5°, or choose a direction. Each student's shadow on the arrow's line is the foot of the dashed drop. After the prediction, the readouts give the spread of the fifteen shadows, the green bar marks one standard deviation of them either side of the centre, and the chart below draws the spread for every direction. The fifteen are invented students; their data are synthetic and free to reuse (CC0).</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../mean-and-median/" title="Lesson 1: The middle" aria-label="Lesson 1: The middle">01</a></li><li class="built"><a href="../standard-deviation/" title="Lesson 2: How far from the middle" aria-label="Lesson 2: How far from the middle">02</a></li><li><span title="Lesson 3: Five numbers and a box" aria-label="Lesson 3: Five numbers and a box">03</span></li><li><span title="Lesson 4: The shape of a list" aria-label="Lesson 4: The shape of a list">04</span></li><li class="built"><a href="../standard-scores/" title="Lesson 5: How unusual" aria-label="Lesson 5: How unusual">05</a></li><li class="built"><a href="../scatter-plots/" title="Lesson 6: The cloud" aria-label="Lesson 6: The cloud">06</a></li><li class="built"><a href="../covariance/" title="Lesson 7: Leaning together" aria-label="Lesson 7: Leaning together">07</a></li><li class="built"><a href="../regression-line/" title="Lesson 8: The best line" aria-label="Lesson 8: The best line">08</a></li><li class="built"><a href="../correlation/" title="Lesson 9: Together, in standard units" aria-label="Lesson 9: Together, in standard units">09</a></li><li><span title="Lesson 10: What the line explains" aria-label="Lesson 10: What the line explains">10</span></li><li><span title="Lesson 11: One point that pulls" aria-label="Lesson 11: One point that pulls">11</span></li><li class="built current"><a href="../covariance-matrix/" title="Lesson 12: Every spread at once" aria-label="Lesson 12: Every spread at once" aria-current="page">12</a></li><li><span title="Lesson 13: A few for the many" aria-label="Lesson 13: A few for the many">13</span></li><li><span title="Lesson 14: How averages wobble" aria-label="Lesson 14: How averages wobble">14</span></li><li><span title="Lesson 15: A range for the truth" aria-label="Lesson 15: A range for the truth">15</span></li><li><span title="Lesson 16: Could it be chance?" aria-label="Lesson 16: Could it be chance?">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 9 and Linear Algebra lesson 17</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Lesson 9 found that the mean product of each student's two standard scores is 0.75, the correlation. What is the mean product of the hours' standard scores with themselves, the mean of their squares?</p><div class="opts"><button class="opt" type="button">0</button><button class="opt" type="button" data-correct>1</button><button class="opt" type="button">9</button><button class="opt" type="button">0.75</button></div><p class="fb" hidden aria-live="polite">1. A list's covariance with itself is its variance (<a href="../covariance/#l2">lesson 7's Layer 2</a>), and standard scores have standard deviation 1 (<a href="../standard-scores/#l2">lesson 5's Layer 2</a>), so variance 1. 9 is the variance of the hours in hours; 0 is the mean of the scores, not of their squares. This lesson puts 1, 0.75 and 1 into one table, as <a href="../correlation/#l1">lesson 9's Layer 1</a> found them.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The arrow <span class="vec">u</span> = (0.8, 0.6) has length 1. How long is the shadow of the point (1, 2) on the line of <span class="vec">u</span>?</p><div class="opts"><button class="opt" type="button" data-correct>2</button><button class="opt" type="button">About 2.24</button><button class="opt" type="button">1.4</button></div><p class="fb" hidden aria-live="polite"><span class="vec">u</span> · (1, 2) = 0.8 + 1.2 = 2. <a href="../../linear-algebra/gram-schmidt/#l1">Linear Algebra lesson 17</a> found that along an arrow of length 1 a coordinate is a dot product, and <a href="../../linear-algebra/projection/#l2">lesson 15</a> that the foot of the shadow is that number times <span class="vec">u</span>. 2.24 is the length of (1, 2) itself, √5; 1.4 adds the numbers of <span class="vec">u</span>. Every shadow on Plate 12.1 is found this way.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Spread along a direction</a></li>
+    <li><a href="#l2"><span>2</span>The covariance matrix</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: units, and more variables</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: along and across</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Spread along a direction: three numbers decide them all</h2>
+  </div>
+  <div class="prose">
+    <p>Lessons 2 and 5 measured how one list spreads. A cloud of pairs can be looked at from any direction. Put the cloud in standard units, centred on (0, 0) as lesson 9 did, and choose an arrow <span class="vec">u</span> = (<span class="m">u</span><sub>1</sub>, <span class="m">u</span><sub>2</sub>) of length 1. A student with scores (<span class="m">z<sub>h</sub></span>, <span class="m">z<sub>m</sub></span>) casts a shadow on the line of <span class="vec">u</span>, and its signed length is the dot product <span class="m">u</span><sub>1</sub><span class="m">z<sub>h</sub></span> + <span class="m">u</span><sub>2</sub><span class="m">z<sub>m</sub></span>. The fifteen shadows have mean 0, because both lists of scores do. The mean of their squares is the <a href="../#term-spread-along-a-direction">spread along</a> <span class="vec">u</span>: the variance of the shadows.</p>
+    <p>Along the hours' axis, <span class="vec">u</span> = (1, 0), the shadows are the hours scores, so the spread is 1. Along the marks' axis it is 1 too. In between, square one shadow: (<span class="m">u</span><sub>1</sub><span class="m">z<sub>h</sub></span> + <span class="m">u</span><sub>2</sub><span class="m">z<sub>m</sub></span>)² = <span class="m">u</span><sub>1</sub>²<span class="m">z<sub>h</sub></span>² + 2<span class="m">u</span><sub>1</sub><span class="m">u</span><sub>2</sub><span class="m">z<sub>h</sub>z<sub>m</sub></span> + <span class="m">u</span><sub>2</sub>²<span class="m">z<sub>m</sub></span>². Take the mean over the fifteen. The mean of <span class="m">z<sub>h</sub></span>² is 1, the mean of <span class="m">z<sub>m</sub></span>² is 1, and the mean of <span class="m">z<sub>h</sub>z<sub>m</sub></span> is <span class="m">r</span> = 0.75. Since <span class="m">u</span><sub>1</sub>² + <span class="m">u</span><sub>2</sub>² = 1, the spread along <span class="vec">u</span> is</p>
+  </div>
+  <div class="eq" aria-label="The spread along u equals u1 squared times 1, plus 2 u1 u2 times 0.75, plus u2 squared times 1, which is 1 plus 1.5 u1 u2.">
+    <span style="white-space:nowrap"><span class="m">u</span><sub>1</sub>² × 1 + 2<span class="m">u</span><sub>1</sub><span class="m">u</span><sub>2</sub> × 0.75 + <span class="m">u</span><sub>2</sub>² × 1</span> <span style="white-space:nowrap">= 1 + 1.5<span class="m">u</span><sub>1</sub><span class="m">u</span><sub>2</sub>.</span>
+  </div>
+  <details class="predict">
+    <summary>Predict first: is any direction less spread than the two axes?</summary>
+    <p>Yes. At 135°, <span class="vec">u</span> = (−0.71, 0.71) and <span class="m">u</span><sub>1</sub><span class="m">u</span><sub>2</sub> = −0.5, so the spread is 1 − 0.75 = 0.25, a quarter of the axes' spread. Turn the arrow on Plate 12.1 to see the shadows bunch up.</p>
+  </details>
+  <div class="prose">
+    <p>The product <span class="m">u</span><sub>1</sub><span class="m">u</span><sub>2</sub> is largest, 0.5, at 45°, where the spread is 1.75, and smallest, −0.5, at 135°, where it is 0.25. So the cloud is long along the diagonal and thin across it. Three numbers decided every direction: the two variances and the covariance.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>The long way of a cloud</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A familiar picture</p>
+        <h3>An egg seen from above</h3>
+        <p>Turn a ruler over an egg on a table, and the egg's shadow on the ruler is longest when the ruler lies along the egg, end to end. That long way is a fact about the egg.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">This lesson</p>
+        <h3>The cloud and its best lines</h3>
+        <p>The fifteen's cloud has a long way too: the diagonal. Lesson 9's best line, of slope 0.75, is not it. That line predicts marks from hours, so it leans towards the hours' axis; the line for hours from marks leans the other way, slope 4/3 in standard units. The long way lies between them and treats both lists alike.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The comparison breaks in one place. An egg's long way does not depend on the ruler's units. The cloud's does: measured in hours and marks, the marks spread far more, 16 against 3, and the long way swings towards the marks' axis. That is why this lesson turns its arrow in standard units, where the two lists count alike. Layer 3 shows how the numbers change with the units.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>In another class, the standard scores of two variables have correlation −0.75. Along the diagonal at 45°, what is the spread of the shadows?</p><div class="opts"><button class="opt" type="button">1.75, as for the fifteen</button><button class="opt" type="button" data-correct>0.25</button><button class="opt" type="button">1: the covariance does not count</button></div><p class="fb" hidden aria-live="polite">With <span class="m">r</span> = −0.75 the spread along <span class="vec">u</span> is 1 + 2<span class="m">u</span><sub>1</sub><span class="m">u</span><sub>2</sub> × (−0.75) = 1 − 1.5<span class="m">u</span><sub>1</sub><span class="m">u</span><sub>2</sub>, and at 45° <span class="m">u</span><sub>1</sub><span class="m">u</span><sub>2</sub> = 0.5, so the spread is 0.25. That cloud leans down, so it is thin along the rising diagonal and long along the falling one. The covariance always counts, in every direction except along the two axes.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>In standard units, the best line for marks from hours has slope 0.75 and the best line for hours from marks has slope 4/3. Along which line is the fifteen's cloud most spread?</p><div class="opts"><button class="opt" type="button">The line of slope 0.75</button><button class="opt" type="button">The line of slope 4/3</button><button class="opt" type="button" data-correct>Neither: the diagonal, of slope 1, which lies between them</button></div><p class="fb" hidden aria-live="polite">Each best line predicts one list from the other and regresses to the mean, so each leans towards the axis it predicts from. The long way of the cloud treats both lists alike: the spread is 1.75 along the diagonal, against 1.72 along either best line.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The covariance matrix: every variance and covariance in one symmetric table</h2>
+  </div>
+  <div class="prose">
+    <p>Write the three numbers in a square table, the variances on the diagonal and the covariance off it. In hours and marks the fifteen give</p>
+  </div>
+  <div class="eq" aria-label="C equals the matrix with rows 9, 36 and 36, 256.">
+    <span style="white-space:nowrap"><span class="vec">C</span> = <span class="mat"><span>9</span><span>36</span><span>36</span><span>256</span></span></span>
+  </div>
+  <div class="prose">
+    <p>This is the <a href="../#term-covariance-matrix">covariance matrix</a> of the fifteen, also called the variance-covariance matrix. The entry in row <span class="m">i</span> and column <span class="m">j</span> is the covariance of variable <span class="m">i</span> with variable <span class="m">j</span>. The diagonal pairs each variable with itself, which <a href="../covariance/#l2">lesson 7</a> showed is its variance: 9 square hours and 256 square marks. In standard scores the same table is the <a href="../#term-correlation-matrix">correlation matrix</a>, <span class="vec">R</span> = <span class="mat"><span>1</span><span>0.75</span><span>0.75</span><span>1</span></span>: each variance is 1 and the covariance is <span class="m">r</span>.</p>
+    <p><strong>Symmetric.</strong> Row 1, column 2 is the covariance of hours with marks; row 2, column 1 is the covariance of marks with hours. Both are the mean of the same fifteen products, since a product does not care which number comes first. So the two entries are equal, the matrix equals its <a href="../../linear-algebra/#term-transpose">transpose</a> (<a href="../../linear-algebra/matrix-vector-multiplication/#l2">Linear Algebra lesson 8</a>), and Linear Algebra calls it <a href="../../linear-algebra/#term-symmetric">symmetric</a>. The same is true with any number of variables.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: on Plate 12.2, which products feed row 2, column 1?</summary>
+    <p>The same fifteen products as row 1, column 2: each student's hours deviation times their mark deviation, 540 in all, so 36. Tap both entries and compare the lists.</p>
+  </details>
+  <div class="plate" id="plate-12-2">
+    <p class="plate-title"><b>Plate 12.2</b> · The matrix of the fifteen</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <p>Tap an entry of the matrix to see the fifteen products whose mean it is. Choose the units.</p>
+        <div class="row" role="group" aria-label="Units">
+          <button class="tog" type="button" data-units="raw" aria-pressed="true">Hours and marks</button>
+          <button class="tog" type="button" data-units="z" aria-pressed="false">Standard scores</button>
+        </div>
+        <div class="eq" style="margin:.25rem 0"><span class="mat cm" role="group" aria-label="The matrix: tap an entry"><button type="button" data-i="0" data-j="0" aria-pressed="false">9</button><button type="button" data-i="0" data-j="1" aria-pressed="true">36</button><button type="button" data-i="1" data-j="0" aria-pressed="false">36</button><button type="button" data-i="1" data-j="1" aria-pressed="false">256</button></span></div>
+        <dl class="ro">
+          <dt>Entry</dt><dd id="mEntry"></dd>
+          <dt>Products</dt><dd id="mPair"></dd>
+          <dt>Mean</dt><dd id="mMean"></dd>
+        </dl>
+        <p class="status" id="mStatus" aria-live="polite"></p>
+      </div>
+      <div class="side-col">
+        <div class="tbl-wrap">
+          <table id="prodTbl">
+            <caption class="small">For each student: the deviation of the entry's row variable, of its column variable, and their product.</caption>
+            <thead><tr><th scope="col">Student</th><th scope="col">Row</th><th scope="col">Column</th><th scope="col">Product</th></tr></thead>
+            <tbody id="prodBody"></tbody>
+            <tfoot><tr><td colspan="3">Sum of products</td><td id="prodSum"></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>Every direction from one matrix.</strong> Layer 1's spread can be read from the matrix in two steps, as <a href="../../linear-algebra/matrix-vector-multiplication/#l2">Linear Algebra lesson 8</a> taught: the matrix times the arrow, then the dot product of the arrow with the result. Written with the transpose, the spread along a unit arrow <span class="vec">u</span> is</p>
+  </div>
+  <div class="eq" aria-label="The spread along u equals u transpose C u, which is u1 squared c11, plus 2 u1 u2 c12, plus u2 squared c22.">
+    <span style="white-space:nowrap"><span class="vec">u</span><sup>T</sup><span class="vec">C</span><span class="vec">u</span></span> <span style="white-space:nowrap">= <span class="m">u</span><sub>1</sub>²<span class="m">c</span><sub>11</sub> + 2<span class="m">u</span><sub>1</sub><span class="m">u</span><sub>2</sub><span class="m">c</span><sub>12</sub> + <span class="m">u</span><sub>2</sub>²<span class="m">c</span><sub>22</sub>.</span>
+  </div>
+  <div class="prose">
+    <p>The covariance counts twice, once from each of its two entries. Along the hours' axis, <span class="vec">u</span> = (1, 0), <span class="vec">C</span><span class="vec">u</span> = (9, 36), its first column, and <span class="vec">u</span> · (9, 36) = 9, the hours' variance. Along the diagonal in standard scores, <span class="vec">u</span> = (0.71, 0.71), so <span class="m">u</span><sub>1</sub>², <span class="m">u</span><sub>1</sub><span class="m">u</span><sub>2</sub> and <span class="m">u</span><sub>2</sub>² are each ½, and <span class="vec">u</span><sup>T</sup><span class="vec">R</span><span class="vec">u</span> = ½ + 2 × ½ × 0.75 + ½ = 1.75, Layer 1's number. One small table answers the question for every direction at once.</p>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. The leaf's library, <a href="../sam.js">sam.js</a>, gains <code>covarianceMatrix</code>, which calls lesson 7's <code>covariance</code> for every pair of columns. Lesson 5's <code>zScores</code> gives the correlation matrix, and lesson 2's <code>sd</code> measures the spread of the shadows directly.</p>
+<pre><code>var hours = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var marks = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+covarianceMatrix([hours, marks])                     // [[9, 36], [36, 256]]
+covarianceMatrix([zScores(hours), zScores(marks)])   // [[1, 0.75], [0.75, 1]], about: the correlation matrix
+var zh = zScores(hours), zm = zScores(marks), u = [Math.SQRT1_2, Math.SQRT1_2];
+var shadows = zh.map(function(z, i){ return u[0] * z + u[1] * zm[i]; });
+sd(shadows) * sd(shadows)                            // 1.75, about: the spread along the diagonal</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>A dataset of three variables has a covariance matrix whose first row is 4, 2, −1. Its second row is ?, 9, 3, and its third row is ?, ?, 16. What are the entries in row 2, column 1 and in row 3, column 2?</p><div class="opts"><button class="opt" type="button" data-correct>2 and 3</button><button class="opt" type="button">−1 and 3</button><button class="opt" type="button">They cannot be known without the data</button></div><p class="fb" hidden aria-live="polite">A covariance matrix is symmetric. Row 2, column 1 equals row 1, column 2, which is 2; row 3, column 2 equals row 2, column 3, which is 3. Row 3, column 1 is −1. Every entry below the diagonal is a copy of one above it, so the matrix holds only six different numbers.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>In standard scores the fifteen's matrix is <span class="vec">R</span> = <span class="mat"><span>1</span><span>0.75</span><span>0.75</span><span>1</span></span>. What is the spread of the shadows along the unit arrow (0.6, 0.8)?</p><div class="opts"><button class="opt" type="button">1, because the arrow has length 1</button><button class="opt" type="button">1.36</button><button class="opt" type="button" data-correct>1.72</button></div><p class="fb" hidden aria-live="polite"><span class="vec">u</span><sup>T</sup><span class="vec">R</span><span class="vec">u</span> = 0.36 × 1 + 2 × 0.48 × 0.75 + 0.64 × 1 = 1 + 0.72 = 1.72. The covariance counts twice, once for each of its two entries; counting it once gives 1.36. A length of 1 makes the two variances add up to 1, but the covariance still adds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: what the units do to each entry, and matrices of three or more variables; the matrix by hand from five sums, and as a product of a matrix with its transpose; and why the long way of a cloud is the line of shortest gaps. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Units, and datasets with more than two variables</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See what a change of units does to each entry, how the correlation matrix comes out of the covariance matrix, and what a matrix of three variables holds.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>A change of units.</strong> <a href="../covariance/#l3">Lesson 7</a> found that measuring time in minutes multiplies the covariance by 60. The whole matrix follows one rule: each entry is multiplied by the unit factor of its row and by that of its column. In minutes the hours' variance is multiplied by 60 × 60, the covariance by 60, and the marks' variance not at all:</p>
+  </div>
+  <div class="eq" aria-label="In minutes and marks, the matrix has rows 32,400, 2,160 and 2,160, 256.">
+    <span style="white-space:nowrap"><span class="mat"><span>32,400</span><span>2,160</span><span>2,160</span><span>256</span></span></span>
+  </div>
+  <details class="predict">
+    <summary>Predict first: with the hours as they were and the marks out of 10, which entries change, and to what?</summary>
+    <p>Every mark deviation is divided by 10. The covariance is divided by 10, to 3.6, and the marks' variance by 10 × 10, to 2.56; the hours' variance stays 9. The matrix is <span class="mat"><span>9</span><span>3.6</span><span>3.6</span><span>2.56</span></span>.</p>
+  </details>
+  <div class="prose">
+    <p><strong>The correlation matrix from the covariance matrix.</strong> Standard scores are the change of units that divides each list by its own standard deviation. So <span class="vec">R</span> comes from <span class="vec">C</span> by dividing every entry by the standard deviations of its row and of its column: 9 ÷ (3 × 3) = 1, 36 ÷ (3 × 16) = 0.75 and 256 ÷ (16 × 16) = 1. Because units change the matrix, they change which direction spreads most too: in minutes, the hours' 32,400 would swamp the rest. Which units to choose is a question for the PCA fruit of the Linear Algebra leaf, still to be written.</p>
+    <p><strong>More variables.</strong> A dataset with <span class="m">k</span> variables has a <span class="m">k</span> × <span class="m">k</span> covariance matrix: <span class="m">k</span> variances on the diagonal, and each covariance written twice, once on each side. An invented class sits three exam papers, with standard deviations 10, 8 and 9 marks. Its covariance matrix might be</p>
+  </div>
+  <div class="eq" aria-label="The three papers' matrix has rows 100, 40, 30; 40, 64, 36; and 30, 36, 81.">
+    <span style="white-space:nowrap"><span class="mat m3"><span>100</span><span>40</span><span>30</span><span>40</span><span>64</span><span>36</span><span>30</span><span>36</span><span>81</span></span></span>
+  </div>
+  <div class="prose">
+    <p>Read it entry by entry. The diagonal gives the three variances, 10², 8² and 9². Papers 1 and 2 have correlation 40 ÷ (10 × 8) = 0.5, papers 1 and 3 have 30 ÷ (10 × 9) ≈ 0.33, and papers 2 and 3 have 36 ÷ (8 × 9) = 0.5. The same rule, <span class="vec">u</span><sup>T</sup><span class="vec">C</span><span class="vec">u</span>, gives the spread along any arrow of length 1 in three dimensions, from these six different numbers.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A dataset has 4 variables. How many different numbers can its covariance matrix hold?</p><div class="opts"><button class="opt" type="button">16, one for each entry</button><button class="opt" type="button" data-correct>10</button><button class="opt" type="button">6, one for each pair of variables</button></div><p class="fb" hidden aria-live="polite">4 variances on the diagonal and 6 covariances, one for each pair of variables (4 × 3 ÷ 2 = 6), make 10. The other 6 entries are copies, by symmetry. 16 counts the copies; 6 forgets the diagonal.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">By hand: the matrix from five sums, and as a product</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Work the matrix from the sums of lessons 2 and 7, write it as a matrix times its own transpose, and see what software divides by.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>From five sums.</strong> <a href="../regression-line/#l4">Lesson 8</a> listed the sums: <span class="m">n</span> = 15, Σ hours = 90, Σ marks = 900, Σ hours² = 675, Σ marks² = 57,840 and Σ hours × mark = 5,940. The shortcuts of lessons 2 and 7 give the sums of squared deviations and of cross products: 675 − 15 × 6² = 135, 57,840 − 15 × 60² = 3,840 and 5,940 − 15 × 6 × 60 = 540. Divide each by 15: 9, 256 and 36, the three numbers of <span class="vec">C</span>.</p>
+    <p><strong>As a product.</strong> Write each student's two deviations as one row of a matrix <span class="vec">X</span> with fifteen rows and two columns; student 1's row is (−4, −7). The first column of <span class="vec">X</span> holds the hours' deviations and the second the marks'. In <span class="vec">X</span><sup>T</sup><span class="vec">X</span> each entry is one column dotted with another, as in <a href="../../linear-algebra/least-squares/#l2">Linear Algebra lesson 16</a>.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: before dividing by 15, what is the top-left entry of <span class="vec">X</span><sup>T</sup><span class="vec">X</span>?</summary>
+    <p>135: the first column dotted with itself, the sum of the squared hours deviations, from <a href="../standard-deviation/#l2">lesson 2</a>.</p>
+  </details>
+  <div class="eq" aria-label="X transpose X equals the matrix with rows 135, 540 and 540, 3,840, and C equals X transpose X divided by 15.">
+    <span style="white-space:nowrap"><span class="vec">X</span><sup>T</sup><span class="vec">X</span> = <span class="mat"><span>135</span><span>540</span><span>540</span><span>3,840</span></span>,</span> <span style="white-space:nowrap"><span class="vec">C</span> = <span class="vec">X</span><sup>T</sup><span class="vec">X</span> ÷ 15.</span>
+  </div>
+  <div class="prose">
+    <p>The symmetry shows here a second time: row 1, column 2 is column 1 dotted with column 2, and a dot product does not care about the order (<a href="../../linear-algebra/dot-product/#l2">Linear Algebra lesson 6</a>).</p>
+    <p><strong>Software.</strong> The numpy library's <code>np.cov(hours, marks)</code> divides by <span class="m">n</span> − 1 unless told otherwise, and gives about <span class="mat"><span>9.64</span><span>38.57</span><span>38.57</span><span>274.29</span></span>: each entry 15/14 times this leaf's. With <code>bias=True</code> it divides by <span class="m">n</span> and gives <span class="mat"><span>9</span><span>36</span><span>36</span><span>256</span></span>. Python's <code>statistics.covariance</code> also divides by <span class="m">n</span> − 1, giving about 38.57. The correlation matrix is the same either way, since the factor cancels, as in <a href="../correlation/#l4">lesson 9's Layer 4</a>.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>With <span class="vec">X</span> holding the fifteen's deviations, what is row 1, column 2 of <span class="vec">X</span><sup>T</sup><span class="vec">X</span>, before dividing by 15?</p><div class="opts"><button class="opt" type="button">36</button><button class="opt" type="button" data-correct>540</button><button class="opt" type="button">5,940</button></div><p class="fb" hidden aria-live="polite">Column 1 dotted with column 2 is the sum of the fifteen products of deviations, 540, lesson 7's total. 36 is that sum after dividing by 15. 5,940 is Σ hours × mark, the sum of the raw products before the means are taken away.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Along and across: the long way is the line of shortest gaps</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Add the spread along an arrow to the spread across it, find the line with the shortest gaps, and meet the directions the matrix only stretches.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Along plus across.</strong> Turn <span class="vec">u</span>, and take with it the arrow <span class="vec">u</span><sub>⊥</sub> of length 1 at a right angle to it. Each student's point is its shadow along <span class="vec">u</span> plus its shadow along <span class="vec">u</span><sub>⊥</sub>: two perpendicular legs. So the two squares add up to the square of the point's distance from the centre, by Pythagoras, as in <a href="../../linear-algebra/gram-schmidt/#l2">Linear Algebra lesson 17</a>. Take the mean over the fifteen. The spread along <span class="vec">u</span> plus the spread across it is the mean squared distance, which is the sum of the two variances, the diagonal of the matrix. <a href="../../linear-algebra/diagonalisation/#l5">Linear Algebra lesson 19</a> calls that sum the <a href="../../linear-algebra/#term-trace">trace</a>. In standard units it is 2, whichever way <span class="vec">u</span> points; in hours and marks it is 265.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: along the diagonal the spread is 1.75. What is the spread across it?</summary>
+    <p>2 − 1.75 = 0.25. The most spread and the least spread directions are at right angles: what one gains, the other loses.</p>
+  </details>
+  <div class="plate" id="plate-12-3">
+    <p class="plate-title"><b>Plate 12.3</b> · Along and across</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="acrossCv" class="plane drag" tabindex="0" aria-label="The fifteen in standard units as crimson dots. A grey-blue arrow of length 1 is turned by its tip, with a slate arrow at a right angle to it. Each dot has a crimson dashed gap at a right angle to the grey-blue arrow's line, and a small grey-blue shadow on that line."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Drag the tip of the grey-blue arrow, or use the arrow keys, or choose a line. The crimson gaps are the shadows across the arrow.</p>
+        <div class="row" role="group" aria-label="Lines">
+          <button class="tog" type="button" data-deg="best" aria-pressed="false">Marks from hours</button>
+          <button class="tog" type="button" data-deg="45" aria-pressed="false">Diagonal</button>
+          <button class="tog" type="button" data-deg="other" aria-pressed="false">Hours from marks</button>
+          <button class="tog" type="button" data-deg="135" aria-pressed="false">Other diagonal</button>
+        </div>
+        <dl class="ro">
+          <dt>Direction</dt><dd id="aDir"></dd>
+          <dt>Along</dt><dd id="aAlong"></dd>
+          <dt>Across</dt><dd id="aAcross"></dd>
+          <dt>Sum</dt><dd id="aSum"></dd>
+        </dl>
+        <p class="status" id="aStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>The line of shortest gaps.</strong> The spread across <span class="vec">u</span> is the mean square of the crimson gaps: each student's distance, at a right angle, from the line along <span class="vec">u</span>. So the direction of most spread is the line through the centre whose perpendicular gaps are smallest. That is the third line of <a href="../regression-line/#plate-8-3">lesson 8's Plate 8.3</a>, which lesson 8 left to this lesson. In standard units it is the diagonal, between the two best lines, which count vertical and horizontal gaps instead.</p>
+    <p><strong>Never negative.</strong> A spread is a mean of squares, so it is never below 0. Along the diagonal it is 1 + <span class="m">r</span> and across it 1 − <span class="m">r</span>. Both at least 0 gives −1 ≤ <span class="m">r</span> ≤ 1: <a href="../correlation/#l2">lesson 9's limits</a>, from a new side. A spread of exactly 0 would put every shadow at 0, and the whole cloud on one line.</p>
+    <p><strong>Where the matrix only stretches.</strong> <span class="vec">R</span> sends the diagonal arrow (1, 1) to (1.75, 1.75): it only stretches it, by the largest spread. It sends (−1, 1) to (−0.25, 0.25), stretched by the smallest. <a href="../../linear-algebra/eigenvectors/">Linear Algebra lesson 18</a> calls such arrows <a href="../../linear-algebra/#term-eigenvector">eigenvectors</a>. Whether the long and thin directions of every symmetric matrix are its eigenvectors, at right angles to each other, is the question of Linear Algebra lesson 20, symmetric matrices, and the PCA fruit builds on the answer. Both are still to be written.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The covariance matrix holds every variance on its diagonal and every covariance on both sides of it, so it is symmetric. The spread of the cloud along any arrow <span class="vec">u</span> of length 1 is <span class="vec">u</span><sup>T</sup><span class="vec">C</span><span class="vec">u</span>; in standard units it is the correlation matrix, and the fifteen spread most along the diagonal, 1.75, not along either best line.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-12-1" data-level="seed" data-mode="number" data-answer="337">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Hours plus marks</h3></div>
+  <p class="needs">Needs: this lesson (the covariance matrix).</p>
+  <p>Give each student one number: their hours plus their mark. Student 1 gets 2 + 53 = 55. What is the variance of the fifteen totals?</p>
+  <form class="commit"><label><span>The variance</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A total's deviation from the mean total is the hours deviation plus the mark deviation.</p></details><details class="hint"><summary>Hint 2</summary><p>Square a sum of two numbers: three kinds of term appear. Which entries of the matrix are their means?</p></details><details class="hint"><summary>Hint 3</summary><p>The arrow (1, 1) does the adding. It is not of length 1, but the rule uᵀCu still adds up the same terms. How many times does the covariance count?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The totals' deviations are the hours deviations plus the mark deviations. Squaring, (<span class="m">d<sub>h</sub></span> + <span class="m">d<sub>m</sub></span>)² = <span class="m">d<sub>h</sub></span>² + 2<span class="m">d<sub>h</sub>d<sub>m</sub></span> + <span class="m">d<sub>m</sub></span>², and the means of the three terms are 9, 2 × 36 and 256. The variance of the totals is 9 + 72 + 256 = <strong>337</strong>, which is (1, 1)<span class="vec">C</span>(1, 1)<sup>T</sup>: the four entries of <span class="vec">C</span> added up.</p><p>The trap is 9 + 256 = 265, which forgets the covariance. Variances add only when the covariance is 0. Here hours and marks lean together, so their totals spread more than the two parts alone: the standard deviation is √337 ≈ 18.36, not √265 ≈ 16.28.</p></details>
+</article>
+<article class="challenge" id="challenge-12-2" data-level="branch" data-mode="number" data-answer="112" data-tolerance="0.5">
+  <div class="chead"><span class="chip branch">Branch</span><h3>The least spread, with the mark kept</h3></div>
+  <p class="needs">Needs: this lesson and <a href="../regression-line/#l2">lesson 8, the regression line</a> (completing the square).</p>
+  <p>Choose a number <span class="m">a</span>, and give each student the score mark + <span class="m">a</span> × hours. Which <span class="m">a</span> makes the variance of the fifteen scores as small as possible? Commit that smallest variance.</p>
+  <form class="commit"><label><span>The smallest variance</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The score is the combination (<span class="m">a</span>, 1) of hours and marks. Write its variance with the matrix, as a function of <span class="m">a</span>.</p></details><details class="hint"><summary>Hint 2</summary><p>It is 9<span class="m">a</span>² + 2 × 36<span class="m">a</span> + 256. Complete the square, as lesson 8 did with the slope.</p></details><details class="hint"><summary>Hint 3</summary><p>9<span class="m">a</span>² + 72<span class="m">a</span> + 256 = 9(<span class="m">a</span> + 4)² + 112. What is mark − 4 × hours, read with lesson 8's line?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The variance of mark + <span class="m">a</span> × hours is (<span class="m">a</span>, 1)<span class="vec">C</span>(<span class="m">a</span>, 1)<sup>T</sup> = 9<span class="m">a</span>² + 72<span class="m">a</span> + 256 = 9(<span class="m">a</span> + 4)² + 112. It is smallest at <span class="m">a</span> = −4, and the smallest variance is <strong>112</strong>.</p><p>The score mark − 4 × hours is lesson 8's gap from the line 36 + 4 × hours, plus 36, and adding 36 spreads nothing. So 112 is the mean squared gap, and 15 × 112 = 1,680, lesson 8's smallest sum of squared gaps, found here without a single gap. The best line's slope is the weight that leaves the least spread when the mark is kept whole. That is a different question from Layer 1's, which keeps the arrow at length 1 and finds the diagonal: holding the mark's weight at 1 is what makes it a regression.</p></details>
+</article>
+<article class="challenge" id="challenge-12-3" data-level="canopy" data-mode="ordered" data-answer="0, 1, 1">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>One column too many</h3></div>
+  <p class="needs">Needs: this lesson and <a href="../../linear-algebra/column-space-and-null-space/">Linear Algebra lesson 14, column space and null space</a>.</p>
+  <p>Add a third column to the fifteen: the marks each student lost, 100 − mark. The covariance matrix of hours, marks and marks lost is 3 × 3. Find the arrow (<span class="m">a</span>, <span class="m">b</span>, 1), with third number 1, that this matrix sends to the origin. Commit <span class="m">a</span>, <span class="m">b</span> and 1, in order.</p>
+  <form class="commit"><label><span>The arrow (a, b, 1)</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Fill the third row and column first: the variance of the marks lost, and their covariances with the hours and with the marks. Each deviation of the marks lost is a mark deviation with its sign changed.</p></details><details class="hint"><summary>Hint 2</summary><p>The matrix is <span class="mat m3"><span>9</span><span>36</span><span>−36</span><span>36</span><span>256</span><span>−256</span><span>−36</span><span>−256</span><span>256</span></span>. Use its first two rows with the third number 1.</p></details><details class="hint"><summary>Hint 3</summary><p>Or think without algebra: which total of the three columns is the same for every student?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The third column's deviations are the marks' deviations with the sign changed, so its variance is 256, its covariance with the hours is −36 and with the marks −256. Row 1 asks 9<span class="m">a</span> + 36<span class="m">b</span> − 36 = 0, and row 2 asks 36<span class="m">a</span> + 256<span class="m">b</span> − 256 = 0. The first gives <span class="m">a</span> = 4 − 4<span class="m">b</span>, and then the second gives 112<span class="m">b</span> = 112, so <span class="m">b</span> = 1 and <span class="m">a</span> = 0. The arrow is <strong>(0, 1, 1)</strong>, and row 3 checks: −256 + 256 = 0.</p><p>Without algebra: mark + marks lost is 100 for every student, so that total never varies, and its spread, (0, 1, 1)<span class="vec">C</span>(0, 1, 1)<sup>T</sup>, is 0. The matrix crushes space onto a plane: its rank is 2 and its null space is the line through (0, 1, 1), as in lesson 14. A covariance matrix sends to the origin exactly the combinations that never vary, so its null space finds a column that adds nothing new. The PCA fruit of the Linear Algebra leaf, still to be written, drops directions of little spread in the same spirit.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 13, a few for the many</b></p>
+  <p>This lesson gathered the fifteen's two variances and their covariance into one symmetric matrix, which gives the spread along every direction. Linear Algebra lesson 20, symmetric matrices, will read such a matrix as a machine and ask what its symmetry buys. In this leaf, lesson 13, a few for the many: random sampling, stops treating the fifteen as a whole class. Both are still to be written.</p>
+  <p class="exit">The fifteen were a whole class. What changes when fifteen are drawn from many?</p>
+  <p class="small">Go back to <a href="../correlation/">lesson 9, together, in standard units</a>, or to <a href="../">the Statistics and data leaf</a>.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the twelfth lesson of the Statistics and data leaf and the third of its lessons on the Shape of data route, which ends at principal component analysis. It was built after lessons 1, 2 and 5 to 9, and before Linear Algebra lesson 20, so its symmetry is stated from Linear Algebra lesson 8's transpose, and lesson 20 is named in plain text. It gathers lesson 7's covariance and lesson 2's variances into one table and reads the spread of the cloud along any direction from it, using Linear Algebra lessons 8 (the transpose), 15 (a shadow on a line) and 17 (coordinates as dot products). Its warm-up draws on lesson 9 (the mean product of standard scores) and Linear Algebra lesson 17 (a shadow on an arrow of length 1). Every quantity divides by n, as the whole leaf does.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 12.1 lets the learner turn an arrow over the cloud and watch the shadows bunch and spread before any matrix appears. The spread of the shadows, the green bar and the chart open only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks along which line the shadows spread most (the diagonal, 1.75, against the best line's 1.72, the marks' axis and "every direction the same"). Layer 1 asks whether any direction spreads less than the axes (yes: 0.25 at 135°); Layer 2 which products feed row 2, column 1 (the same as row 1, column 2); Layer 3 what marks out of 10 do to the matrix ([9 3.6; 3.6 2.56]); Layer 4 the top-left entry of XᵀX (135); Layer 5 the spread across the diagonal (0.25).</li>
+      <li><strong>Misconception first.</strong> "The direction of most spread is the regression line" is cleared by the hero and in Layer 1 by a pair: an egg's long way, found with a turning ruler, against the cloud and its two best lines. The pair breaks on units: an egg's long way does not depend on the ruler's units, the cloud's does, which is why the hook works in standard units. The second misconception, that the two off-diagonal entries can differ, is cleared in Layer 2 and by Plate 12.2.</li>
+      <li><strong>Principle.</strong> The shadow of a student on a unit arrow u is u₁z<sub>h</sub> + u₂z<sub>m</sub>; the spread along u is the mean of its square, 1 + 1.5u₁u₂ for the fifteen in standard units, from 1.75 at 45° to 0.25 at 135°. Three numbers decide every direction.</li>
+      <li><strong>Statement.</strong> C = [9 36; 36 256]; the correlation matrix R = [1 0.75; 0.75 1]; symmetric because a covariance does not depend on the order (C = Cᵀ, Linear Algebra lesson 8); the spread along a unit arrow is uᵀCu, with the covariance counted twice. Alternative name variance-covariance matrix. sam.js gains <code>covarianceMatrix</code>, built on <code>covariance</code>.</li>
+      <li><strong>Application.</strong> A change of units multiplies each entry by the factors of its row and column (minutes: [32,400 2,160; 2,160 256]); R from C by dividing by the standard deviations of row and column; units change the direction of most spread, a question left to the PCA fruit. A 3 × 3 matrix for three invented exam papers, standard deviations 10, 8 and 9, correlations 0.5, about 0.33 and 0.5 (the matrix was checked to be a possible covariance matrix: its eigenvalues are all positive).</li>
+      <li><strong>Specifics.</strong> C from the five sums of lesson 8 (135, 3,840, 540, each ÷ 15); C = XᵀX ÷ 15 with X the 15 × 2 matrix of deviations, XᵀX = [135 540; 540 3,840]; symmetry again from the dot product. numpy's np.cov divides by n − 1 unless bias=True (run: [[9.643, 38.571], [38.571, 274.286]] and [[9, 36], [36, 256]]); Python's statistics.covariance divides by n − 1 (run: 38.571); np.corrcoef gives R either way.</li>
+      <li><strong>Exploration.</strong> Spread along u plus spread across u is the trace, 2 in standard units and 265 in hours and marks, by Pythagoras on each student's two shadows; so the most spread and least spread directions are perpendicular, and the long way is the line of shortest perpendicular gaps, lesson 8's Plate 8.3's third line. The spreads 1 ± r along the diagonals give lesson 9's limits. R sends (1, 1) to 1.75 (1, 1) and (−1, 1) to 0.25 (−1, 1), named as eigenvectors with Linear Algebra lesson 18; whether this holds for every symmetric matrix is left to Linear Algebra lesson 20 and the PCA fruit, named in plain text. The fifteen's principal directions in hours and marks are not given, because the PCA fruit owns them.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the covariance's sign does not matter, or every direction spreads alike (r = −0.75 gives 0.25 along the rising diagonal). Q2: one of the best lines is the long way. Q3: the entries below the diagonal are unknown or differ. Q4: the covariance counts once, or a unit arrow always gives spread 1 (1.72 along (0.6, 0.8)). Q5: counting the copies or forgetting the diagonal (10 numbers for 4 variables). Q6: confusing XᵀX with C, or with the raw sums (540).</li>
+      <li><strong>Challenges.</strong> Seed 12.1 is hard because the page turns only arrows of length 1: the total hours + mark is the arrow (1, 1), and the covariance must be counted twice (337, not 265). Branch 12.2 needs the reframe that a gap from a line is a combination of hours and marks, and lesson 8's completing the square: the weight a = −4 leaves the least spread, 112, which is lesson 8's 1,680 ÷ 15 and is not the least spread over unit arrows. Canopy 12.3 crosses into Linear Algebra lesson 14: a third column that adds nothing new makes the 3 × 3 covariance matrix crush space, and its null space, the line through (0, 1, 1), is the combination that never varies.</li>
+      <li><strong>Plate purposes.</strong> Plate 12.1: the spread of a cloud depends on the direction it is looked at from, and in standard units the fifteen spread most along the diagonal, not along a best line. Plate 12.2: every entry of the matrix is the mean of fifteen products, and the two off-diagonal entries are means of the same products. Plate 12.3: along plus across is always the trace, so the long way is the line whose perpendicular gaps are shortest.</li>
+      <li><strong>Choices recorded.</strong> Crimson marks the data points and the gaps; grey-blue the turning arrow and the shadows; slate the axes, the centre and the perpendicular arrow; green what is found, the spread for every direction and one standard deviation of the shadows. The arrows turn in steps of 5°, and no plate offers a total of hours and marks, a weighted score or a third column, so no challenge is read off a plate. The students, the classes and the exam papers are invented, and the page says so. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 12.1 to 12.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (deviations, sd, zScores, covariance, correlation, covarianceMatrix). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+var fmt = P.fmt;
+/* the fifteen, students 1 to 15 in order of hours (../data/fifteen.csv) */
+var HOURS = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var MARKS = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+var ZH = zScores(HOURS), ZM = zScores(MARKS);
+var BEST = Math.atan(correlation(HOURS, MARKS)) * 180 / Math.PI;   /* lesson 9's line, about 36.87 degrees */
+var DEGS = { best: BEST, other: 90 - BEST };
+
+function text(c, s, x, y, col, o){
+  o = o || {}; c.save(); c.font = o.font || ('500 12px ' + P.MONO); c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+  c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = C.paper; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y); c.restore();
+}
+function radius(p){ return P.clamp(p.W * 0.013, 4.2, 6.5); }
+function say(st, m, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = m; }
+/* the shadows of the fifteen on the unit arrow at d degrees, and their spread (the mean of their squares) */
+function shadowsAt(d){
+  var t = d * Math.PI / 180, u = [Math.cos(t), Math.sin(t)];
+  var s = ZH.map(function(z, i){ return u[0] * z + u[1] * ZM[i]; });
+  var q = sd(s);
+  return { u: u, s: s, v: q * q };
+}
+function degText(d){ return fmt(d, Math.abs(d - Math.round(d)) < 1e-9 ? 0 : 2) + '°'; }
+function snap(d){ d = Math.round(d / 5) * 5; d = ((d % 180) + 180) % 180; return d; }
+/* a frame for standard units, from -2 to 2 on both axes */
+function zFrame(p){
+  var c = p.ctx, k;
+  c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+  for (k = -2; k <= 2; k++){ c.moveTo(p.X(k), p.Y(-2)); c.lineTo(p.X(k), p.Y(2)); c.moveTo(p.X(-2), p.Y(k)); c.lineTo(p.X(2), p.Y(k)); }
+  c.stroke(); c.restore();
+  p.line(-2, 0, 2, 0, C.res, { dash: [6, 4], alpha: 0.8 }); p.line(0, -2, 0, 2, C.res, { dash: [6, 4], alpha: 0.8 });
+  for (k = -2; k <= 2; k++){
+    if (k !== 0) text(c, fmt(k), p.X(k), p.Y(-2) + 12, C.ink, { font: '500 10.5px ' + P.MONO });
+    if (k > -2 && k !== 0) text(c, fmt(k), p.X(-2) - 6, p.Y(k), C.ink, { align: 'right', font: '500 10.5px ' + P.MONO });
+  }
+  text(c, 'hours score', p.X(2), p.Y(-2) + 26, C.muted, { align: 'right', font: '500 10.5px ' + P.MONO });
+  text(c, 'mark score', p.X(-2) + 4, p.Y(2.22), C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+}
+/* the arrow of length 1, dragged by its tip */
+var ARM = 1;
+
+/* ========== Plate 12.1: spread along any direction ========== */
+(function(){
+  var cv = $('spreadCv'), wv = $('waveCv'), st = $('sStatus'), db = all('#plate-12-1 [data-deg]');
+  var p = new P.Plane(cv, { x0: -2.6, x1: 2.4, y0: -2.62, y1: 2.38 });
+  var w = new P.Plane(wv, { x0: -22, x1: 197, y0: -0.55, y1: 2.15 });
+  var deg = 0, predicted = false, picked = '0';
+  function drawWave(){
+    w.fit();
+    var c = w.ctx, k, x;
+    c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+    for (x = 45; x <= 180; x += 45){ c.moveTo(w.X(x), w.Y(0)); c.lineTo(w.X(x), w.Y(2)); }
+    for (k = 1; k <= 2; k++){ c.moveTo(w.X(0), w.Y(k)); c.lineTo(w.X(180), w.Y(k)); }
+    c.stroke(); c.restore();
+    w.line(0, 0, 180, 0, C.ink, { w: 1.5 }); w.line(0, 0, 0, 2, C.ink, { w: 1.5 });
+    for (x = 0; x <= 180; x += 45) text(c, x + '°', w.X(x), w.Y(0) + 11, C.ink, { font: '500 10.5px ' + P.MONO });
+    for (k = 1; k <= 2; k++) text(c, String(k), w.X(0) - 6, w.Y(k), C.ink, { align: 'right', font: '500 10.5px ' + P.MONO });
+    text(c, 'spread', w.X(0) + 4, w.Y(2.05), C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+    if (predicted){
+      c.save(); c.strokeStyle = C.eig; c.lineWidth = 2.5; c.beginPath();
+      for (x = 0; x <= 180; x += 1){ var v = shadowsAt(x).v; if (x === 0) c.moveTo(w.X(x), w.Y(v)); else c.lineTo(w.X(x), w.Y(v)); }
+      c.stroke(); c.restore();
+      var here = shadowsAt(deg).v;
+      w.line(deg, 0, deg, here, C.av, { dash: [4, 3], w: 1.5 });
+      w.dot(deg, here, 5, C.av);
+    } else {
+      w.line(deg, 0, deg, 2, C.av, { dash: [4, 3], w: 1.5, alpha: 0.8 });
+    }
+  }
+  function draw(){
+    p.fit();
+    var c = p.ctx, r = radius(p), sh = shadowsAt(deg), u = sh.u;
+    zFrame(p);
+    p.fullLine(u[0], u[1], C.av, { w: 1.5, alpha: 0.45 });
+    ZH.forEach(function(z, i){
+      var f = [sh.s[i] * u[0], sh.s[i] * u[1]];
+      p.line(z, ZM[i], f[0], f[1], C.res, { dash: [3, 3], w: 1, alpha: 0.7 });
+    });
+    if (predicted){
+      var q = Math.sqrt(sh.v), o = [-0.09 * u[1], 0.09 * u[0]];
+      p.line(o[0] - q * u[0], o[1] - q * u[1], o[0] + q * u[0], o[1] + q * u[1], C.eig, { w: 4.5, alpha: 0.9 });
+      p.line(-q * u[0], -q * u[1], 2 * o[0] - q * u[0], 2 * o[1] - q * u[1], C.eig, { w: 2 });
+      p.line(q * u[0], q * u[1], 2 * o[0] + q * u[0], 2 * o[1] + q * u[1], C.eig, { w: 2 });
+    }
+    ZH.forEach(function(z, i){ p.dot(sh.s[i] * u[0], sh.s[i] * u[1], 2.8, C.av); });
+    ZH.forEach(function(z, i){ p.dot(z, ZM[i], r, C.v); });
+    p.arrow(0, 0, ARM * u[0], ARM * u[1], C.av, { w: 3 });
+    p.dot(ARM * u[0], ARM * u[1], 8, C.av, { ring: true, fill: 'transparent', lw: 2 });
+    p.text('u', ARM * u[0] + 0.22 * Math.cos((deg + 25) * Math.PI / 180), ARM * u[1] + 0.22 * Math.sin((deg + 25) * Math.PI / 180), C.av, { font: P.VFONT });
+    if (document.activeElement === cv) p.dot(ARM * u[0], ARM * u[1], 12, C.av, { ring: true, fill: 'transparent', lw: 1.25 });
+    $('sDir').textContent = degText(deg) + ', u = ' + P.pair(u[0], u[1]);
+    $('sVal').textContent = predicted ? fmt(sh.v, 3) : 'predict first';
+    $('sMax').textContent = predicted ? '1.75, at 45°' : 'predict first';
+    press(db, 'data-deg', picked);
+    drawWave();
+  }
+  function report(){
+    if (!predicted){ say(st, 'The shadows are the grey-blue dots on the line. Turn the arrow and watch them; then answer the prediction above.'); return; }
+    var v = shadowsAt(deg).v;
+    if (Math.abs(deg - 45) < 1e-6) say(st, 'Along the diagonal the shadows spread most: 1.75.', 'on');
+    else if (Math.abs(deg - 135) < 1e-6) say(st, 'Across the diagonal the shadows bunch most: 0.25.');
+    else say(st, 'Spread along u: ' + fmt(v, 3) + '.');
+  }
+  function setDeg(d, name){ deg = d; picked = name === undefined ? '' : name; draw(); report(); }
+  P.draggable(p, function(){ var t = deg * Math.PI / 180; return [{ id: 0, x: ARM * Math.cos(t), y: ARM * Math.sin(t) }]; },
+    function(id, x, y){ if (Math.hypot(x, y) < 0.15) return; setDeg(snap(Math.atan2(y, x) * 180 / Math.PI)); });
+  cv.addEventListener('keydown', function(e){
+    var k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+    if (!k) return; e.preventDefault(); setDeg(snap(Math.round(deg) + k));
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  db.forEach(function(b){ b.addEventListener('click', function(){ var a = b.getAttribute('data-deg'); setDeg(DEGS[a] !== undefined ? DEGS[a] : Number(a), a); }); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; draw(); say(st, 'The readouts, the green bar and the chart are open. Turn the arrow: the spread peaks at 1.75 along the diagonal.', 'on'); }); });
+  P.watch(cv, draw); P.watch(wv, draw);
+  draw(); report();
+})();
+
+/* ========== Plate 12.2: the matrix of the fifteen ========== */
+(function(){
+  var st = $('mStatus'), ub = all('#plate-12-2 [data-units]'), cells = all('#plate-12-2 .cm button');
+  var DH = deviations(HOURS), DM = deviations(MARKS);
+  var units = 'raw', ci = 0, cj = 1;
+  var NAMES = { raw: ['hours', 'marks'], z: ['hours scores', 'mark scores'] };
+  function cols(){ return units === 'raw' ? [DH, DM] : [ZH, ZM]; }
+  function num(x){ return units === 'raw' ? fmt(x, 2) : fmt(x, 3); }
+  function draw(){
+    var M = covarianceMatrix(units === 'raw' ? [HOURS, MARKS] : [ZH, ZM]), cc = cols(), a = cc[ci], b = cc[cj], total = 0, rows = '';
+    cells.forEach(function(btn){
+      var i = Number(btn.getAttribute('data-i')), j = Number(btn.getAttribute('data-j'));
+      btn.textContent = fmt(M[i][j], 3);
+      btn.setAttribute('aria-pressed', String(i === ci && j === cj));
+      btn.setAttribute('aria-label', 'Row ' + (i + 1) + ', column ' + (j + 1) + ': ' + fmt(M[i][j], 3));
+    });
+    a.forEach(function(x, k){ var pr = x * b[k]; total += pr; rows += '<tr><td>' + (k + 1) + '</td><td>' + num(x) + '</td><td>' + num(b[k]) + '</td><td>' + num(pr) + '</td></tr>'; });
+    $('prodBody').innerHTML = rows;
+    $('prodSum').textContent = num(total);
+    $('mEntry').textContent = 'row ' + (ci + 1) + ', column ' + (cj + 1);
+    $('mPair').textContent = NAMES[units][ci] + ' × ' + NAMES[units][cj];
+    $('mMean').textContent = num(total) + ' ÷ 15 = ' + fmt(total / 15, 3);
+    press(ub, 'data-units', units);
+  }
+  function report(){
+    if (ci !== cj) say(st, 'Its mirror, row ' + (cj + 1) + ', column ' + (ci + 1) + ', multiplies the same two deviations in the other order: the same fifteen products, so the same ' + fmt(covarianceMatrix(units === 'raw' ? [HOURS, MARKS] : [ZH, ZM])[cj][ci], 3) + '.', 'on');
+    else say(st, 'A diagonal entry multiplies each deviation by itself: the variance of the ' + NAMES[units][ci] + '.');
+  }
+  cells.forEach(function(btn){ btn.addEventListener('click', function(){ ci = Number(btn.getAttribute('data-i')); cj = Number(btn.getAttribute('data-j')); draw(); report(); }); });
+  ub.forEach(function(btn){ btn.addEventListener('click', function(){ units = btn.getAttribute('data-units'); draw(); say(st, units === 'raw' ? 'Hours and marks: the covariance matrix, [9 36; 36 256].' : 'Standard scores: the correlation matrix, [1 0.75; 0.75 1].'); }); });
+  draw(); report();
+})();
+
+/* ========== Plate 12.3: along and across ========== */
+(function(){
+  var cv = $('acrossCv'), st = $('aStatus'), db = all('#plate-12-3 [data-deg]');
+  var p = new P.Plane(cv, { x0: -2.6, x1: 2.4, y0: -2.62, y1: 2.38 });
+  var deg = 20, picked = '';
+  function draw(){
+    p.fit();
+    var r = radius(p), sh = shadowsAt(deg), u = sh.u, n = [-u[1], u[0]], cr = shadowsAt(deg + 90);
+    zFrame(p);
+    p.fullLine(u[0], u[1], C.av, { w: 1.5, alpha: 0.5 });
+    ZH.forEach(function(z, i){
+      var f = [sh.s[i] * u[0], sh.s[i] * u[1]];
+      p.line(z, ZM[i], f[0], f[1], C.v, { dash: [4, 3], w: 1.6, alpha: 0.85 });
+      p.dot(f[0], f[1], 2.8, C.av);
+    });
+    ZH.forEach(function(z, i){ p.dot(z, ZM[i], r, C.v); });
+    p.arrow(0, 0, ARM * u[0], ARM * u[1], C.av, { w: 3 });
+    p.arrow(0, 0, ARM * 0.6 * n[0], ARM * 0.6 * n[1], C.res, { w: 2.25 });
+    p.dot(ARM * u[0], ARM * u[1], 8, C.av, { ring: true, fill: 'transparent', lw: 2 });
+    if (document.activeElement === cv) p.dot(ARM * u[0], ARM * u[1], 12, C.av, { ring: true, fill: 'transparent', lw: 1.25 });
+    $('aDir').textContent = degText(deg);
+    $('aAlong').textContent = fmt(sh.v, 3);
+    $('aAcross').textContent = fmt(cr.v, 3);
+    $('aSum').textContent = fmt(sh.v + cr.v, 3);
+    press(db, 'data-deg', picked);
+  }
+  function report(){
+    var a = shadowsAt(deg).v, b = shadowsAt(deg + 90).v;
+    if (Math.abs(deg - 45) < 1e-6) say(st, 'The diagonal: most spread along, 1.75, and the shortest gaps across, 0.25.', 'on');
+    else say(st, 'Along ' + fmt(a, 3) + ' plus across ' + fmt(b, 3) + ' makes ' + fmt(a + b, 3) + ', the sum of the two variances.');
+  }
+  function setDeg(d, name){ deg = d; picked = name === undefined ? '' : name; draw(); report(); }
+  P.draggable(p, function(){ var t = deg * Math.PI / 180; return [{ id: 0, x: ARM * Math.cos(t), y: ARM * Math.sin(t) }]; },
+    function(id, x, y){ if (Math.hypot(x, y) < 0.15) return; setDeg(snap(Math.atan2(y, x) * 180 / Math.PI)); });
+  cv.addEventListener('keydown', function(e){
+    var k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+    if (!k) return; e.preventDefault(); setDeg(snap(Math.round(deg) + k));
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  db.forEach(function(b){ b.addEventListener('click', function(){ var a = b.getAttribute('data-deg'); setDeg(DEGS[a] !== undefined ? DEGS[a] : Number(a), a); }); });
+  P.watch(cv, draw);
+  draw(); report();
+})();
+});
+</script>
+</body>
+</html>

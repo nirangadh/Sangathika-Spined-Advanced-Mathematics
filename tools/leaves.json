@@ -4169,7 +4169,8 @@
      "title": "Every spread at once",
      "standard_term": "covariance matrix",
      "slug": "covariance-matrix",
-     "status": "planned",
+     "status": "built",
+     "name": "Every spread at once: the covariance matrix",
      "brief": "The <b>covariance matrix</b> lists every variance and covariance of a dataset, and it is symmetric.",
      "demos": [
       {
@@ -4182,7 +4183,7 @@
       },
       {
        "k": 3,
-       "name": "In standard scores"
+       "name": "Along and across"
       }
      ],
      "levels": [
@@ -4190,7 +4191,22 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the symmetric matrix that PCA reads"
+     "forward": "the symmetric matrix that PCA reads",
+     "seo_title": "Covariance matrix: spread in every direction",
+     "description": "The covariance matrix lists every variance and covariance of a dataset, and it is symmetric. Turn an arrow and predict where the cloud spreads most.",
+     "idea": "The covariance matrix lists every variance and covariance of a dataset, and it is symmetric.",
+     "prerequisites": [
+      5,
+      7,
+      9
+     ],
+     "teaches": [
+      "covariance matrix",
+      "correlation matrix",
+      "spread along a direction"
+     ],
+     "card": "#spreadCv",
+     "published": "2026-12-26"
     },
     {
      "number": 13,
@@ -4460,6 +4476,21 @@
      "term": "confounding variable",
      "page": 9,
      "def": "A third variable that moves two others, so that they lean together without either causing the other. A correlation alone cannot rule one out."
+    },
+    {
+     "term": "covariance matrix",
+     "page": 12,
+     "def": "A square table of every variance and covariance of a dataset: row i, column j holds the covariance of variable i with variable j, so the variances sit on the diagonal. It is symmetric. Also called the variance-covariance matrix."
+    },
+    {
+     "term": "correlation matrix",
+     "page": 12,
+     "def": "The covariance matrix of the standard scores: 1s on the diagonal and the correlation of each pair of variables off it. For the fifteen it is [1 0.75; 0.75 1]."
+    },
+    {
+     "term": "spread along a direction",
+     "page": 12,
+     "def": "The variance of a cloud's shadows on the line of an arrow u of length 1: the mean of the squared shadows, measured from the mean point. It equals uᵀCu, where C is the covariance matrix."
     }
    ],
    "teacher": "Three parts. Part I, one list of numbers (lessons 1 to 5), finds the middle of a dataset with the mean and the median, its spread with the standard deviation, its quartiles and box plot, its shape in a histogram, and each value's standard score. Part II, two lists side by side (lessons 6 to 12), draws pairs as a scatter plot, measures how the cloud leans with the covariance, fits the regression line by least squares, reads the correlation and the coefficient of determination, watches one point pull the line, and gathers every variance and covariance into a symmetric matrix, where the leaf meets Linear algebra. Part III, from a few to many (lessons 13 to 16), takes random samples and asks how much their means wobble, how wide a confidence interval must be, and how often chance alone could explain a pattern. One dataset runs through the leaf: the fifteen, the weekly study hours and module marks of fifteen invented students, published as CC0 data in this leaf's data folder. Variances and covariances divide by the number of values, n, throughout; the n − 1 of sample statistics is named where it matters and never used in a computed value."

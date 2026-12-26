@@ -99,3 +99,15 @@ function correlation(xs, ys){
   if (sx < 1e-12 || sy < 1e-12) return null;
   return covariance(xs, ys) / (sx * sy);
 }
+
+// page 12: covarianceMatrix. Every variance and covariance of a dataset at once. Give it the dataset's
+// columns, one array for each variable, all of the same length. The entry in row i and column j is the
+// covariance of column i with column j, so the variances sit on the diagonal. Returned as an array of
+// rows. It is symmetric: row i, column j equals row j, column i, because a product of two deviations does
+// not care which comes first. For the fifteen, covarianceMatrix([hours, marks]) is [[9, 36], [36, 256]];
+// with both lists in standard scores it is [[1, 0.75], [0.75, 1]], the correlation matrix.
+function covarianceMatrix(cols){
+  return cols.map(function(a){
+    return cols.map(function(b){ return covariance(a, b); });
+  });
+}
