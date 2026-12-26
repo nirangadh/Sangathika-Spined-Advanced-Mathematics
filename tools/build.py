@@ -24,7 +24,7 @@ LICENCE_URL = SITE["licence"]
 PERSON_ID = ORIGIN + "/about/#author"
 WEBSITE_ID = ORIGIN + "/#website"
 LEAVES = {l["slug"]: l for l in DATA["leaves"]}
-HATCHED = {"hatched", "building", "complete"}
+HATCHED = {"hatched", "building", "matured"}  # matured: every lesson and fruit built, and a regression audit passed
 
 HEADER = """<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
      Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
@@ -305,7 +305,7 @@ GROUPS = ["The machine", "Roots", "Discrete trunk", "Chance and data", "Change a
 
 def next_leaf():
     for slug in DATA["order"]:
-        if LEAVES[slug]["status"] not in ("building", "complete"):
+        if LEAVES[slug]["status"] not in ("building", "matured"):
             return slug
     return None
 

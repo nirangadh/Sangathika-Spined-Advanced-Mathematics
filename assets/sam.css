@@ -165,7 +165,7 @@ figure.tree figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
 .card.coming:hover{opacity:1}
 .chip{display:inline-block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .5rem;border-radius:999px;border:1px solid var(--rule);color:var(--muted);background:var(--paper)}
 .chip.building{border-color:var(--steel);color:var(--steel)}
-.chip.complete{border-color:var(--eig);color:var(--eig)}
+.chip.matured{border-color:var(--eig);color:var(--eig)}
 .chip.hatched{border-color:var(--crimson);color:var(--crimson)}
 .chip.built{border-color:var(--eig);color:var(--eig)}
 .chip.seed{border-color:var(--eig);color:var(--eig)}
