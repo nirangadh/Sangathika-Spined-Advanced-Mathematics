@@ -1075,7 +1075,7 @@
      "published": "2026-12-22"
     },
     {
-     "title": "Regression",
+     "title": "Linear regression",
      "standard_term": "linear regression",
      "slug": "linear-regression",
      "status": "built",
@@ -1190,6 +1190,11 @@
      "title": "PCA",
      "brief": "The covariance matrix of the fifteen is symmetric, and its eigenvectors point along the data.",
      "needs": "lessons 20 and 21; Statistics lesson 12"
+    },
+    {
+     "title": "Image compression",
+     "brief": "A picture is a matrix, and keeping only its largest stretches stores it with far fewer numbers.",
+     "needs": "lesson 21"
     }
    ],
    "glossary": [
