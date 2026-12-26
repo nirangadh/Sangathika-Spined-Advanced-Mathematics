@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Gram–Schmidt and orthonormal bases, visually | Sangathika</title>
+<meta name="description" content="The Gram–Schmidt process turns any basis into perpendicular vectors of length 1. Straighten a basis step by step and predict the next arrow.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/gram-schmidt/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Gram–Schmidt and orthonormal bases, visually">
+<meta property="og:description" content="The Gram–Schmidt process turns any basis into perpendicular vectors of length 1. Straighten a basis step by step and predict the next arrow.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/gram-schmidt/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-gram-schmidt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Orthonormal bases and Gram–Schmidt lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Orthonormal bases and Gram–Schmidt","description":"The Gram–Schmidt process turns any basis into perpendicular vectors of length 1. Straighten a basis step by step and predict the next arrow.","url":"https://www.sangathika.com/linear-algebra/gram-schmidt/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"orthonormal","url":"https://www.sangathika.com/linear-algebra/#term-orthonormal"},{"@type":"DefinedTerm","name":"Gram–Schmidt process","url":"https://www.sangathika.com/linear-algebra/#term-gram-schmidt-process"},{"@type":"DefinedTerm","name":"orthogonal matrix","url":"https://www.sangathika.com/linear-algebra/#term-orthogonal-matrix"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":17,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://www.sangathika.com/assets/cards/linear-algebra-gram-schmidt.png","competencyRequired":[{"@type":"DefinedTerm","name":"basis and coordinates"},{"@type":"DefinedTerm","name":"dot product"},{"@type":"DefinedTerm","name":"inverse matrix"},{"@type":"DefinedTerm","name":"projection"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Orthonormal bases and Gram–Schmidt","item":"https://www.sangathika.com/linear-algebra/gram-schmidt/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 17</p>
+    <h1>Orthonormal bases and <span style="white-space:nowrap">Gram–Schmidt</span></h1>
+    <p class="idea">The <strong>Gram–Schmidt</strong> process turns any basis into perpendicular vectors of length 1, so coordinates become dot products.</p>
+    <p class="lede">Can two arrows that lean on each other be swapped for two that meet at a right angle, each 1 long, without leaving the plane they span? In the plate, <span class="vec">v</span> = (3, 4) is crimson and <span class="vec">w</span> = (−1,&nbsp;1) is grey-blue. Press Next step. First <span class="vec">v</span> is shrunk to length 1. Then <span class="vec">w</span> loses its shadow on the line of <span class="vec">v</span>, and what is left is shrunk to length 1 too. Drag the tip of <span class="vec">w</span> and step again.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>With <span class="vec">w</span> = (−1, 1), the first green arrow is <span class="vec">q</span><sub>1</sub> = (0.6, 0.8). Before the last steps open: where does the second green arrow, <span class="vec">q</span><sub>2</sub>, land?</p><div class="opts"><button class="opt" type="button">(−0.71, 0.71): <span class="vec">w</span> shrunk to length 1</button><button class="opt" type="button">(−1.12, 0.84): <span class="vec">w</span> with its shadow taken off</button><button class="opt" type="button" data-correct>(−0.8, 0.6)</button><button class="opt" type="button">(0.8, −0.6)</button></div><p class="fb" hidden aria-live="polite">(−0.8, 0.6). The shadow of <span class="vec">w</span> on the line of <span class="vec">v</span> is <span class="vec">w</span> · <span class="vec">q</span><sub>1</sub> = −0.6 + 0.8 = 0.2 copies of <span class="vec">q</span><sub>1</sub>, which is (0.12, 0.16). Taking it off leaves (−1.12, 0.84), which is perpendicular to <span class="vec">q</span><sub>1</sub> and 1.4 long; divided by 1.4 it is (−0.8, 0.6). <span class="vec">w</span> shrunk alone still leans on <span class="vec">q</span><sub>1</sub>, at 81.87° and not 90°. (−1.12, 0.84) is perpendicular but 1.4 long. (0.8, −0.6) is perpendicular and 1 long, but on the other side of the line of <span class="vec">v</span> from <span class="vec">w</span>. Step on in the plate.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../basis-and-coordinates/">lesson 5, basis and coordinates</a>: every vector has one recipe in a basis; <a href="../dot-product/">lesson 6, dot product</a>: one number for how much two arrows point the same way, 0 when they are perpendicular; <a href="../projection/">lesson 15, projection</a>: the foot of a drop onto a line, and its perpendicular error; <a href="../inverse-matrix/">lesson 12, the inverse matrix</a>, for Layer 2.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. An <a href="../#term-arrow">arrow</a> is a vector. A <a href="../#term-recipe">recipe</a> is the amounts of some vectors that add up to another: in a basis, its coordinates. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every vector.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-17-1">
+    <p class="plate-title"><b>Plate 17.1</b> · Straighten a basis</p>
+    <canvas id="heroCv" class="plane drag" tabindex="0" aria-label="A square grid with the circle of radius 1 drawn faintly round the origin. A crimson arrow v points to (3, 4) and a grey-blue arrow w can be dragged by its tip. Step by step, v is shrunk to a green arrow of length 1, w loses its slate shadow on the line of v, and the slate arrow that is left is shrunk to a second green arrow of length 1, at a right angle to the first."></canvas>
+    <div class="row">
+      <button class="btn primary" type="button" id="heroNext">Next step</button>
+      <button class="btn" type="button" id="heroReset">Start again</button>
+    </div>
+    <div class="row" role="group" aria-label="Choose w">
+      <button class="tog" type="button" data-w="-1,1" aria-pressed="true"><span class="vec">w</span> = (−1, 1)</button>
+      <button class="tog" type="button" data-w="4,2" aria-pressed="false"><span class="vec">w</span> = (4, 2)</button>
+      <button class="tog" type="button" data-w="1.5,2" aria-pressed="false"><span class="vec">w</span> on the line of <span class="vec">v</span></button>
+    </div>
+    <dl class="ro">
+      <dt>Step</dt><dd id="heroStep"></dd>
+      <dt><span class="vec">w</span></dt><dd id="heroW"></dd>
+      <dt><span class="vec">q</span><sub>1</sub></dt><dd id="heroQ1"></dd>
+      <dt>Shadow</dt><dd id="heroSh"></dd>
+      <dt>Left over</dt><dd id="heroR"></dd>
+      <dt><span class="vec">q</span><sub>2</sub></dt><dd id="heroQ2"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 17.1: press Next step, drag the tip of <span class="vec">w</span>, or move it with the arrow keys on the plate. The steps after the first open once you have answered the prediction. The faint circle holds every arrow of length 1.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</a></li><li class="built"><a href="../systems-of-linear-equations/" title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</a></li><li class="built"><a href="../inverse-matrix/" title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</a></li><li class="built"><a href="../gaussian-elimination/" title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</a></li><li class="built"><a href="../column-space-and-null-space/" title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</a></li><li class="built"><a href="../projection/" title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</a></li><li class="built"><a href="../least-squares/" title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares">16</a></li><li class="built current"><a href="../gram-schmidt/" title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-current="page">17</a></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li class="built"><a href="../diagonalisation/" title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</a></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 15 and 16</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Lesson 15 dropped a point onto the line of <span class="vec">a</span> with the amount <span class="vec">a</span> · <span class="vec">b</span> ÷ <span class="vec">a</span> · <span class="vec">a</span>. Where is the foot of <span class="vec">w</span> = (−1, 1) on the line of <span class="vec">v</span> = (3, 4)?</p><div class="opts"><button class="opt" type="button">(0.6, 0.8): <span class="vec">v</span> shrunk to length 1</button><button class="opt" type="button" data-correct>(0.12, 0.16)</button><button class="opt" type="button">(3, 4): <span class="vec">v</span> · <span class="vec">w</span> = 1, so one whole <span class="vec">v</span></button></div><p class="fb" hidden aria-live="polite"><span class="vec">v</span> · <span class="vec">w</span> = −3 + 4 = 1 and <span class="vec">v</span> · <span class="vec">v</span> = 25, so the foot is 1/25 of (3, 4), which is (0.12, 0.16), as in <a href="../projection/#l2">Layer 2 of lesson 15, projection</a>. The amount divides by <span class="vec">v</span> · <span class="vec">v</span>, not by the length. The drop from <span class="vec">w</span> to the foot, (−1.12, 0.84), is perpendicular to <span class="vec">v</span>: the hook's second step takes exactly this shadow off.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Lesson 16 asked: in lesson 11's language, what is least squares doing?</p><div class="opts"><button class="opt" type="button">Solving <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> exactly, by trying every <span class="vec">x</span></button><button class="opt" type="button" data-correct>Solving <span class="vec">A</span><span class="vec">x</span> = <span class="vec">p</span>, where <span class="vec">p</span> is the projection of <span class="vec">b</span> onto the column space</button><button class="opt" type="button">Finding which <span class="vec">b</span> the machine sends to <span class="vec">x</span></button></div><p class="fb" hidden aria-live="polite"><span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> has no answer when <span class="vec">b</span> lies off what the columns reach. Least squares swaps <span class="vec">b</span> for its projection <span class="vec">p</span>, the closest output, and <span class="vec">A</span><span class="vec">x</span> = <span class="vec">p</span> always has an answer, as in <a href="../least-squares/#l2">Layer 2 of lesson 16, least squares</a>. Layer 3 of this lesson fits the fifteen again, with perpendicular columns.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Straighten, then read</a></li>
+    <li><a href="#l2"><span>2</span>Orthonormal bases and the transpose</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: the fifteen, one column at a time</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: three arrows in space</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: turns, mirrors and the 7</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Straighten, then read: why perpendicular arrows of length 1 make coordinates easy</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 5 found the coordinates of an arrow in a basis: the amounts of the one recipe that lands on it. In the basis <span class="vec">v</span> = (3, 4) and <span class="vec">w</span> = (−1, 1), the arrow <span class="vec">u</span> = (2, 5) has coordinates (1, 1), because <span class="vec">u</span> = <span class="vec">v</span> + <span class="vec">w</span>. Finding them took lesson 3's elimination, and every recipe divided by 7. The hook's green arrows, <span class="vec">q</span><sub>1</sub> = (0.6, 0.8) and <span class="vec">q</span><sub>2</sub> = (−0.8, 0.6), turn the same plane into a grid of squares 1 unit wide. In that grid each coordinate of <span class="vec">u</span> is one dot product: <span class="vec">q</span><sub>1</sub> · <span class="vec">u</span> = 1.2 + 4 = 5.2 and <span class="vec">q</span><sub>2</sub> · <span class="vec">u</span> = −1.6 + 3 = 1.4. So <span class="vec">u</span> = 5.2<span class="vec">q</span><sub>1</sub> + 1.4<span class="vec">q</span><sub>2</sub>, with no equations to solve.</p>
+    <p>Why does a dot product give the amount? Write <span class="vec">u</span> = <span class="m">c</span><sub>1</sub><span class="vec">q</span><sub>1</sub> + <span class="m">c</span><sub>2</sub><span class="vec">q</span><sub>2</sub> and take the dot product of both sides with <span class="vec">q</span><sub>1</sub>. The dot product spreads over sums (lesson 6). <span class="vec">q</span><sub>1</sub> · <span class="vec">q</span><sub>1</sub> = 1, because <span class="vec">q</span><sub>1</sub> is 1 long, and <span class="vec">q</span><sub>2</sub> · <span class="vec">q</span><sub>1</sub> = 0, because the two are perpendicular. Everything drops out except <span class="m">c</span><sub>1</sub>. The same with <span class="vec">q</span><sub>2</sub> leaves <span class="m">c</span><sub>2</sub>. <a href="../dot-product/#l4">Layer 4 of lesson 6</a> found this for lesson 5's tilted grid of (1, 1) and (1, −1), where each dot product still had to be divided by 2, because those arrows are √2 long. Arrows of length 1 need no division.</p>
+    <p>The hook made <span class="vec">q</span><sub>1</sub> and <span class="vec">q</span><sub>2</sub> from <span class="vec">v</span> and <span class="vec">w</span> in three steps. Step 1 divides <span class="vec">v</span> by its length, 5. Step 2 takes from <span class="vec">w</span> its shadow on the line of <span class="vec">q</span><sub>1</sub>, lesson 15's foot: (<span class="vec">w</span> · <span class="vec">q</span><sub>1</sub>)<span class="vec">q</span><sub>1</sub> = 0.2<span class="vec">q</span><sub>1</sub> = (0.12, 0.16). What is left, (−1.12, 0.84), is the error of that drop, so it is perpendicular to <span class="vec">q</span><sub>1</sub>. Step 3 divides it by its length, 1.4. Each new arrow is a recipe of <span class="vec">v</span> and <span class="vec">w</span>, and <span class="vec">v</span> and <span class="vec">w</span> are recipes of the new arrows, so the two pairs span the same plane.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 17.1, pick <span class="vec">w</span> = (4, 2), lesson 6's arrow. Where does <span class="vec">q</span><sub>2</sub> land now?</summary>
+    <p>(0.8, −0.6). The shadow of (4, 2) on the line of <span class="vec">q</span><sub>1</sub> is 4<span class="vec">q</span><sub>1</sub> = (2.4, 3.2), the foot lesson 6 found. What is left, (1.6, −1.2), is 2 long, so <span class="vec">q</span><sub>2</sub> = (0.8, −0.6). It is perpendicular to <span class="vec">q</span><sub>1</sub> again, on the other side this time, because (4, 2) lies on the other side of the line of <span class="vec">v</span>. Pick <span class="vec">w</span> on the line of <span class="vec">v</span> and nothing is left at step 2: there is no second direction to find.</p>
+  </details>
+  <div class="plate" id="plate-17-2">
+    <p class="plate-title"><b>Plate 17.2</b> · Two grids, one point</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="gridCv" class="plane drag" tabindex="0" aria-label="A grid drawn from two basis arrows, either v and w, which lean on each other, or the green q1 and q2, which meet at a right angle and are 1 long. A crimson arrow x can be dragged; dashed steps show its recipe in the chosen grid."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Drag the tip of the crimson arrow <span class="vec">x</span>, or move it with the arrow keys. Switch the grid and compare its coordinates.</p>
+        <div class="row" role="group" aria-label="Choose the grid">
+          <button class="tog" type="button" data-g="vw" aria-pressed="true">Grid of <span class="vec">v</span> and <span class="vec">w</span></button>
+          <button class="tog" type="button" data-g="q" aria-pressed="false">Grid of <span class="vec">q</span><sub>1</sub> and <span class="vec">q</span><sub>2</sub></button>
+        </div>
+        <dl class="ro">
+          <dt><span class="vec">x</span></dt><dd id="gridX"></dd>
+          <dt>Coordinates</dt><dd id="gridC"></dd>
+          <dt>Found by</dt><dd id="gridHow"></dd>
+          <dt>Pythagoras</dt><dd id="gridP"></dd>
+          <dt>Length of <span class="vec">x</span></dt><dd id="gridL"></dd>
+        </dl>
+        <p class="status" id="gridStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="sub" style="padding-top:0">
+    <h3>Two maps of one town</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A town</p>
+        <h3>Two maps</h3>
+        <p>One map of a town draws its squares along the slanting streets, with blocks of two lengths. Another is squared to east and north, 1 km a square. Both give every house one pair of numbers. On the squared map, the distance between two houses is Pythagoras on the differences of their numbers. On the slanting map it is not.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A plane</p>
+        <h3>Two bases</h3>
+        <p><span class="vec">u</span> = (2, 5) has coordinates (1, 1) in <span class="vec">v</span> and <span class="vec">w</span>, and (5.2, 1.4) in <span class="vec">q</span><sub>1</sub> and <span class="vec">q</span><sub>2</sub>. Both pairs are true. Pythagoras on the second pair gives 5.2² + 1.4² = 27.04 + 1.96 = 29, which is <span class="vec">u</span> · <span class="vec">u</span>. On the first pair it gives 2, which is not.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>It is tempting to think that any basis is as good as any other, since each gives every arrow exactly one recipe. They differ in what their numbers can do. In a basis of perpendicular arrows of length 1, each coordinate is one dot product, and lengths can be read from the coordinates by Pythagoras, as from east and north. <a href="../basis-and-coordinates/#l3">Layer 3 of lesson 5</a> warned that Pythagoras on coordinates needs exactly such a basis.</p>
+      <p>The comparison breaks in one place. A town cannot rebuild its streets at right angles. A basis can be straightened in a few steps, and the plane it spans does not move.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p><span class="vec">q</span><sub>1</sub> = (0.6, 0.8) and <span class="vec">q</span><sub>2</sub> = (−0.8, 0.6) are perpendicular and 1 long. What are the coordinates of (5, 0) in this basis?</p><div class="opts"><button class="opt" type="button">(5, 0): the same numbers in every basis</button><button class="opt" type="button" data-correct>(3, −4)</button><button class="opt" type="button">(3, 4): two dot products, signs left off</button></div><p class="fb" hidden aria-live="polite"><span class="vec">q</span><sub>1</sub> · (5, 0) = 3 and <span class="vec">q</span><sub>2</sub> · (5, 0) = −4, so (5, 0) = 3<span class="vec">q</span><sub>1</sub> − 4<span class="vec">q</span><sub>2</sub> = (1.8 + 3.2, 2.4 − 2.4). Coordinates belong to the arrow and the basis together (lesson 5), and a dot product can be negative: (5, 0) lies on the far side of the line of <span class="vec">q</span><sub>1</sub> from <span class="vec">q</span><sub>2</sub>. Check: 3² + 4² = 25 = 5².</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Straighten <span class="vec">a</span> = (2, 0), then <span class="vec">b</span> = (1, 3), by the hook's three steps. What is the second arrow?</p><div class="opts"><button class="opt" type="button">(0.32, 0.95): <span class="vec">b</span> shrunk to length 1</button><button class="opt" type="button">(0, 3): <span class="vec">b</span> with its shadow taken off</button><button class="opt" type="button" data-correct>(0, 1)</button></div><p class="fb" hidden aria-live="polite">Step 1 gives (1, 0). The shadow of <span class="vec">b</span> on that line is 1 copy of (1, 0), so (0, 3) is left, and step 3 shrinks it to (0, 1). Shrinking <span class="vec">b</span> alone keeps its lean: (0.32, 0.95) is about 71.57° from (1, 0), not 90°. The leftover (0, 3) is perpendicular but 3 long. Both steps are needed: take off the shadow, then shrink.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Orthonormal bases, the Gram–Schmidt process, and why the transpose undoes the matrix</h2>
+  </div>
+  <div class="prose">
+    <p>Vectors are <strong>orthonormal</strong> when each is 1 long and every two of them are perpendicular: <span class="vec">q</span><sub>1</sub> · <span class="vec">q</span><sub>1</sub> = 1, <span class="vec">q</span><sub>2</sub> · <span class="vec">q</span><sub>2</sub> = 1 and <span class="vec">q</span><sub>1</sub> · <span class="vec">q</span><sub>2</sub> = 0. An orthonormal basis gives every vector <span class="vec">x</span> the coordinates <span class="vec">q</span><sub>1</sub> · <span class="vec">x</span>, <span class="vec">q</span><sub>2</sub> · <span class="vec">x</span>, and so on, and its length by Pythagoras on them: |<span class="vec">x</span>|² is the sum of their squares.</p>
+    <p>The <strong>Gram–Schmidt process</strong> makes an orthonormal basis from any basis, one vector at a time, in order. Divide the first vector by its length. From each later vector <span class="vec">a</span>, take away its shadow on every arrow already made, <span class="vec">r</span> = <span class="vec">a</span> − (<span class="vec">a</span> · <span class="vec">q</span><sub>1</sub>)<span class="vec">q</span><sub>1</sub> − (<span class="vec">a</span> · <span class="vec">q</span><sub>2</sub>)<span class="vec">q</span><sub>2</sub> − ..., and divide what is left by its length. Each shadow taken off makes <span class="vec">r</span> perpendicular to one more arrow, and because the arrows already made are perpendicular to one another, no shadow undoes another. The process works in space, and for columns of fifteen numbers. If some <span class="vec">r</span> is the zero vector, that vector was a recipe of the ones before it (lesson 4) and brings no new direction. The process carries the names of Jørgen Gram and Erhard Schmidt, and it is also called Gram–Schmidt orthogonalisation.</p>
+    <p>Put the orthonormal arrows side by side as the columns of a matrix <span class="vec">Q</span>. Lesson 8 read a matrix row by row, and the rows of <span class="vec">Q</span><sup>T</sup> are <span class="vec">q</span><sub>1</sub> and <span class="vec">q</span><sub>2</sub>, so <span class="vec">Q</span><sup>T</sup><span class="vec">x</span> = (<span class="vec">q</span><sub>1</sub> · <span class="vec">x</span>, <span class="vec">q</span><sub>2</sub> · <span class="vec">x</span>): the coordinates. <span class="vec">Q</span> times the coordinates builds <span class="vec">x</span> back, <span class="m">c</span><sub>1</sub><span class="vec">q</span><sub>1</sub> + <span class="m">c</span><sub>2</sub><span class="vec">q</span><sub>2</sub>. So <span class="vec">Q</span><sup>T</sup> undoes <span class="vec">Q</span>: <span class="vec">Q</span><sup>T</sup><span class="vec">Q</span> = <span class="vec">I</span>, and <span class="vec">Q</span>⁻¹ = <span class="vec">Q</span><sup>T</sup>, with nothing to divide by. Each entry of <span class="vec">Q</span><sup>T</sup><span class="vec">Q</span> is a column dotted with a column: 1 on the main diagonal and 0 off it. A square matrix whose columns are orthonormal is called an <strong>orthogonal matrix</strong>; the name says orthogonal, though its columns are orthonormal.</p>
+    <p>An orthogonal matrix keeps every length. <span class="vec">Q</span><span class="vec">c</span> is <span class="m">c</span><sub>1</sub><span class="vec">q</span><sub>1</sub> + <span class="m">c</span><sub>2</sub><span class="vec">q</span><sub>2</sub>, two perpendicular legs <span class="m">c</span><sub>1</sub> and <span class="m">c</span><sub>2</sub> long, so by Pythagoras it is exactly as long as <span class="vec">c</span>. The hook's <span class="vec">Q</span> = <span class="mat"><span>0.6</span><span>−0.8</span><span>0.8</span><span>0.6</span></span> is lesson 9's 3-4-5 machine divided by 5: a turn by 53.13° with no stretch. Its transpose, <span class="mat"><span>0.6</span><span>0.8</span><span>−0.8</span><span>0.6</span></span>, is the turn back, as <a href="../inverse-matrix/#l1">lesson 12</a> noticed. Every turn (a rotation) has orthonormal columns, so the inverse of every turn is its transpose.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: where does <span class="vec">Q</span><sup>T</sup> send <span class="vec">v</span> = (3, 4)?</summary>
+    <p>(5, 0). <span class="vec">q</span><sub>1</sub> · <span class="vec">v</span> = 1.8 + 3.2 = 5 and <span class="vec">q</span><sub>2</sub> · <span class="vec">v</span> = −2.4 + 2.4 = 0. In the green grid <span class="vec">v</span> is 5 steps along <span class="vec">q</span><sub>1</sub> and none along <span class="vec">q</span><sub>2</sub>, because <span class="vec">q</span><sub>1</sub> was made from <span class="vec">v</span>. <span class="vec">Q</span><sup>T</sup> turns <span class="vec">v</span> back onto the east axis, and it stays 5 long.</p>
+  </details>
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>normalise</code>, which shrinks an arrow to length 1, and <code>gramSchmidt</code>, which straightens a list of arrows in order. <code>transpose</code> comes from lesson 8 and <code>compose</code> from lesson 9.</p>
+<pre><code>gramSchmidt([vec(3, 4), vec(-1, 1)])    // [[0.6, 0.8], [-0.8, 0.6]], up to rounding in the last digit
+var Q = matrix(vec(0.6, 0.8), vec(-0.8, 0.6));
+apply(transpose(Q), vec(2, 5))          // [5.2, 1.4]: the coordinates of u, two dot products
+compose(transpose(Q), Q)                // [1, 0, 0, 1]: the transpose undoes Q
+gramSchmidt([vec(3, 4), vec(-1.5, -2)]) // null: (-1.5, -2) lies on the line of v</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The columns of <span class="vec">A</span> = <span class="mat"><span>3</span><span>−4</span><span>4</span><span>3</span></span> are perpendicular, and each is 5 long. Which matrix undoes <span class="vec">A</span>?</p><div class="opts"><button class="opt" type="button"><span class="vec">A</span><sup>T</sup>: perpendicular columns are enough</button><button class="opt" type="button"><span class="vec">A</span><sup>T</sup> ÷ 5</button><button class="opt" type="button" data-correct><span class="vec">A</span><sup>T</sup> ÷ 25</button></div><p class="fb" hidden aria-live="polite"><span class="vec">A</span><sup>T</sup><span class="vec">A</span> holds the columns dotted with each other: 25 on the diagonal and 0 off it, so <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = 25<span class="vec">I</span> and <span class="vec">A</span>⁻¹ = <span class="vec">A</span><sup>T</sup> ÷ 25 = <span class="mat"><span>0.12</span><span>0.16</span><span>−0.16</span><span>0.12</span></span>, the answer of lesson 12's Seed. <span class="vec">A</span><sup>T</sup> alone turns back but stretches by 5 a second time; <span class="vec">A</span><sup>T</sup> ÷ 5 leaves 5<span class="vec">I</span>. The transpose is the inverse only when the columns are 1 long as well as perpendicular.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p><span class="vec">Q</span> is an orthogonal matrix and <span class="vec">x</span> = (5, 12). How long is <span class="vec">Q</span><span class="vec">x</span>?</p><div class="opts"><button class="opt" type="button">1, as long as the columns of <span class="vec">Q</span></button><button class="opt" type="button" data-correct>13</button><button class="opt" type="button">It depends on which orthogonal matrix <span class="vec">Q</span> is</button></div><p class="fb" hidden aria-live="polite"><span class="vec">Q</span><span class="vec">x</span> = 5<span class="vec">q</span><sub>1</sub> + 12<span class="vec">q</span><sub>2</sub>: two perpendicular legs, 5 and 12 long, so 13 by Pythagoras, the length of <span class="vec">x</span> itself. Every orthogonal matrix keeps the length of every vector, not only of its columns, whichever turn or mirror it is.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: the fifteen students fitted again with straightened columns, one shadow at a time; the process by hand on three arrows in space; and every orthogonal matrix of the plane, with lesson 3's 7 read as a base times a height. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Two challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Fitting with straightened columns: the fifteen, one shadow at a time</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Orthonormal columns turn a least-squares fit into separate shadows, and each new column takes away one square.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><a href="../least-squares/">Lesson 16, least squares</a>, fitted the fifteen students' marks <span class="vec">b</span> with two columns, fifteen 1s and the fifteen hours, by solving the normal equations. Its Branch measured the hours from their mean. That was step 2 of the Gram–Schmidt process: the shadow of the hours on the 1s is (hours · 1s ÷ 1s · 1s) copies of the 1s, and 90 ÷ 15 = 6, the mean, in every place. Now finish the steps. The 1s are √15 long, so <span class="vec">q</span><sub>1</sub> is the 1s divided by √15. The hours measured from 6 are √135 long, since their squares add up to 135, so <span class="vec">q</span><sub>2</sub> is (hours − 6) ÷ √135. (The data are synthetic and CC0: <a href="../../statistics/data/fifteen.csv">fifteen.csv</a>.)</p>
+    <p>With these columns the fit is two shadows, with no equations to solve: <span class="vec">b</span> · <span class="vec">q</span><sub>1</sub> = 900 ÷ √15 ≈ 232.4 and <span class="vec">b</span> · <span class="vec">q</span><sub>2</sub> = 540 ÷ √135 ≈ 46.5. The predictions are 232.4<span class="vec">q</span><sub>1</sub> + 46.5<span class="vec">q</span><sub>2</sub>, which is the line 36 + 4 × hours of lesson 16. Pythagoras now splits the marks one column at a time. <a href="../least-squares/#l5">Layer 5 of lesson 16</a> found |<span class="vec">b</span>|² = 57,840 = 56,160 + 1,680. With orthonormal columns the 56,160 splits too: 232.4² + 46.5² = 54,000 + 2,160, one square for each column. The 1s alone leave 57,840 − 54,000 = 3,840. The hours take away 2,160 more, which leaves 1,680.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the regression fruit added a third column, hours². Straighten it against <span class="vec">q</span><sub>1</sub> and <span class="vec">q</span><sub>2</sub> and shrink it to <span class="vec">q</span><sub>3</sub>; then <span class="vec">b</span> · <span class="vec">q</span><sub>3</sub> ≈ −5.46. What does the fit with all three columns leave?</summary>
+    <p>About 1,650.2: 1,680 − 5.46², and 5.46² ≈ 29.8. That is the fruit's curve. A new orthonormal column takes away the square of one dot product, so it can lower what is left and never raise it, which <a href="../applications/linear-regression/#l2">Layer 2 of the linear regression fruit</a> found by elimination. The sign of −5.46 does not matter: it only says the curve bends down.</p>
+  </details>
+  <div class="prose">
+    <p>Adding <span class="vec">q</span><sub>3</sub> leaves the first two amounts as they were, 232.4 and 46.5: in an orthonormal basis each amount depends on its own column alone. In the fruit, adding hours² moved the line's 36 and 4 to about 28.32 and 6.875, because hours² is not perpendicular to the 1s and the hours. Careful software also straightens the columns before it fits, though usually with mirrors rather than shadows, and never forms <span class="vec">A</span><sup>T</sup><span class="vec">A</span>, which lesson 16 warned can magnify rounding errors. Layer 5 names the result: the QR decomposition.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A fit with the orthonormal columns <span class="vec">q</span><sub>1</sub> and <span class="vec">q</span><sub>2</sub> has the amounts 232.4 and 46.5. A third orthonormal column <span class="vec">q</span><sub>3</sub> is added. What happens to the first two amounts?</p><div class="opts"><button class="opt" type="button">Both change, as the line's 36 and 4 did in the regression fruit</button><button class="opt" type="button">The second changes, because <span class="vec">q</span><sub>3</sub> was straightened against it</button><button class="opt" type="button" data-correct>Neither changes</button></div><p class="fb" hidden aria-live="polite">Each amount is <span class="vec">b</span> dotted with its own column, so a new column cannot touch the others: 232.4 and 46.5 stay, and <span class="vec">q</span><sub>3</sub> gets its own amount, about −5.46. In the fruit the columns were the 1s, the hours and hours², which lean on one another, so a new column changed every amount.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">By hand: three arrows in space, and the last leftover is a projection's error</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">The process on three arrows of lesson 15's board, whose last leftover is that lesson's error.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>First arrow.</strong> <span class="vec">a</span><sub>1</sub> = (2, 0, 1), up the slope of <a href="../projection/">lesson 15's</a> board, is √5 long: <span class="vec">q</span><sub>1</sub> = (2, 0, 1) ÷ √5.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Second arrow.</strong> <span class="vec">a</span><sub>2</sub> = (2, 1, 1), the column that lesson 15's Layer 4 also used. Its shadow on the line of <span class="vec">q</span><sub>1</sub> is (<span class="vec">a</span><sub>2</sub> · <span class="vec">a</span><sub>1</sub> ÷ <span class="vec">a</span><sub>1</sub> · <span class="vec">a</span><sub>1</sub>)<span class="vec">a</span><sub>1</sub> = (5 ÷ 5)(2, 0, 1): the same as (<span class="vec">a</span><sub>2</sub> · <span class="vec">q</span><sub>1</sub>)<span class="vec">q</span><sub>1</sub>, without the square roots. What is left is (0, 1, 0), already 1 long, so <span class="vec">q</span><sub>2</sub> = (0, 1, 0), the board's other column.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Third arrow.</strong> <span class="vec">b</span> = (1, 2, 3), lesson 15's point above the board. Its shadow on <span class="vec">q</span><sub>1</sub>'s line is (5 ÷ 5)(2, 0, 1), and on <span class="vec">q</span><sub>2</sub>'s line 2<span class="vec">q</span><sub>2</sub> = (0, 2, 0). What is left is (1, 2, 3) − (2, 0, 1) − (0, 2, 0) = (−1, 0, 2), which is √5 long, so <span class="vec">q</span><sub>3</sub> = (−1, 0, 2) ÷ √5.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Check.</strong> <span class="vec">q</span><sub>1</sub> · <span class="vec">q</span><sub>2</sub> = 0, <span class="vec">q</span><sub>1</sub> · <span class="vec">q</span><sub>3</sub> = (−2 + 2) ÷ 5 = 0 and <span class="vec">q</span><sub>2</sub> · <span class="vec">q</span><sub>3</sub> = 0, and each arrow is 1 long.</p>
+    </div></li>
+  </ol>
+  <div class="prose">
+    <p>Step 3 is lesson 15 again. The two shadows add up to (2, 2, 1), the foot of <span class="vec">b</span> on the board, because the board's arrows are now perpendicular (<a href="../projection/#l5">Layer 5 of lesson 15</a>). The leftover, (−1, 0, 2), is the error of that drop, √5 ≈ 2.24 long. Every step of the Gram–Schmidt process is a projection onto the span of the arrows already made, and it keeps only the error.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: add a fourth arrow in space, any one at all. What is left after its three shadows are taken off?</summary>
+    <p>Nothing: the zero vector. <span class="vec">q</span><sub>1</sub>, <span class="vec">q</span><sub>2</sub> and <span class="vec">q</span><sub>3</sub> are an orthonormal basis of space, so every arrow is the sum of its three shadows. Space has dimension 3 (lesson 5), and the process cannot make a fourth perpendicular direction.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Run the process on lesson 4's <span class="vec">a</span> = (1, 2, 0), <span class="vec">b</span> = (0, 1, 3) and <span class="vec">c</span> = (2, 6, 6), in that order. What is left of <span class="vec">c</span> after its two shadows are taken off?</p><div class="opts"><button class="opt" type="button">An arrow of length 1: the process always makes one arrow for each arrow given</button><button class="opt" type="button" data-correct>The zero vector</button><button class="opt" type="button"><span class="vec">c</span> itself: <span class="vec">a</span> and <span class="vec">b</span> are not perpendicular, so nothing comes off</button></div><p class="fb" hidden aria-live="polite"><span class="vec">c</span> = 2<span class="vec">a</span> + 2<span class="vec">b</span>, lesson 4's dependent set with <span class="m">k</span> = 6, so <span class="vec">c</span> lies in the plane of <span class="vec">q</span><sub>1</sub> and <span class="vec">q</span><sub>2</sub> and its two shadows add up to <span class="vec">c</span> itself. Nothing is left to shrink, and the process makes only two arrows: an orthonormal basis of that plane. In code, <code>gramSchmidt</code> returns null. The shadows are taken on <span class="vec">q</span><sub>1</sub> and <span class="vec">q</span><sub>2</sub>, which are perpendicular, not on <span class="vec">a</span> and <span class="vec">b</span>.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Turns, mirrors, and lesson 3's 7 as a base times a height</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Every orthogonal matrix of the plane is a turn or a mirror, and straightening <span class="vec">v</span> and <span class="vec">w</span> splits their 7 into 5 × 1.4.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Which machines of the plane are orthogonal? The first column <span class="vec">q</span><sub>1</sub> is 1 long, so its tip lies on the dial, the circle of radius 1 that <a href="../../modular-arithmetic/modulo-operation/">Modular arithmetic lesson 1</a> first drew: <span class="vec">q</span><sub>1</sub> = (cos θ, sin θ) for some angle θ, as lesson 6 read a shadow. The second column is 1 long and perpendicular to the first, so it is <span class="vec">q</span><sub>1</sub> turned a quarter turn, one way or the other. Anticlockwise gives <span class="mat"><span>cos θ</span><span>−sin θ</span><span>sin θ</span><span>cos θ</span></span>, a turn by θ, with determinant 1. Clockwise gives <span class="mat"><span>cos θ</span><span>sin θ</span><span>sin θ</span><span>−cos θ</span></span>, a mirror in the line at θ ÷ 2, with determinant −1. There is nothing else: every orthogonal matrix of the plane is a turn or a mirror, and lesson 10's area factor is always 1 or −1.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 17.3, set <span class="vec">q</span><sub>1</sub> = (0, 1) and <span class="vec">q</span><sub>2</sub> = (1, 0). Turn or mirror?</summary>
+    <p>A mirror. <span class="vec">q</span><sub>2</sub> is <span class="vec">q</span><sub>1</sub> turned a quarter turn clockwise, so the matrix <span class="mat"><span>0</span><span>1</span><span>1</span><span>0</span></span> swaps the two numbers of every arrow: lesson 7's mirror in the line through (1, 1), at 45°, half of 90°. Its determinant is 0 − 1 = −1, and the F comes out flipped.</p>
+  </details>
+  <div class="plate" id="plate-17-3">
+    <p class="plate-title"><b>Plate 17.3</b> · Every orthonormal pair</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="pairCv" class="plane drag" tabindex="0" aria-label="The circle of radius 1. A green arrow q1 runs from the origin to the circle and can be dragged round it; a second green arrow q2 is a quarter turn from it. A faint letter F and its image under the matrix with columns q1 and q2, in grey-blue, the same size."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Drag the tip of <span class="vec">q</span><sub>1</sub> round the circle, or use the slider. Choose the side of <span class="vec">q</span><sub>2</sub>. The grey-blue F is the faint F moved by <span class="vec">Q</span>.</p>
+        <div class="ctl">
+          <label for="pairT">Direction of <span class="vec">q</span><sub>1</sub>, θ: <output id="pairTOut">0°</output></label>
+          <input type="range" id="pairT" min="0" max="330" step="30" value="30">
+        </div>
+        <div class="row" role="group" aria-label="Choose the side of q2">
+          <button class="tog" type="button" data-s="1" aria-pressed="true"><span class="vec">q</span><sub>2</sub> a quarter turn anticlockwise</button>
+          <button class="tog" type="button" data-s="-1" aria-pressed="false"><span class="vec">q</span><sub>2</sub> a quarter turn clockwise</button>
+        </div>
+        <dl class="ro">
+          <dt><span class="vec">q</span><sub>1</sub>, <span class="vec">q</span><sub>2</sub></dt><dd id="pairQs"></dd>
+          <dt><span class="vec">Q</span></dt><dd><span class="mat" id="pairQ"><span></span><span></span><span></span><span></span></span></dd>
+          <dt>det <span class="vec">Q</span></dt><dd id="pairDet"></dd>
+          <dt><span class="vec">Q</span><sup>T</sup><span class="vec">Q</span></dt><dd><span class="mat" id="pairI"><span></span><span></span><span></span><span></span></span></dd>
+        </dl>
+        <p class="status" id="pairStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Straightening also says something about area. Read <span class="vec">v</span> and <span class="vec">w</span> back in the hook's green grid: <span class="vec">v</span> = 5<span class="vec">q</span><sub>1</sub> and <span class="vec">w</span> = 0.2<span class="vec">q</span><sub>1</sub> + 1.4<span class="vec">q</span><sub>2</sub>. As columns, that is <span class="vec">A</span> = <span class="vec">Q</span><span class="vec">R</span>, with <span class="vec">A</span> = <span class="mat"><span>3</span><span>−1</span><span>4</span><span>1</span></span>, <span class="vec">Q</span> the hook's turn and <span class="vec">R</span> = <span class="mat"><span>5</span><span>0.2</span><span>0</span><span>1.4</span></span>, a staircase like <a href="../gaussian-elimination/#l2">lesson 13's</a>. Its entries are the lengths and the shadow that the steps found. Writing a matrix as <span class="vec">Q</span><span class="vec">R</span> is called the QR decomposition. <span class="vec">Q</span> keeps area, so det <span class="vec">A</span> = det <span class="vec">R</span> = 5 × 1.4 = 7. Lesson 3's 7, which every recipe of <span class="vec">v</span> and <span class="vec">w</span> divides by, is the length of <span class="vec">v</span> times the height of <span class="vec">w</span> above the line of <span class="vec">v</span>, as for any parallelogram. <a href="../dot-product/#challenge-6-3">Lesson 6's Canopy</a> found the same 7 as |<span class="vec">v</span>||<span class="vec">w</span>| sin θ, and indeed 1.4 = √2 × sin 81.87°.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The Gram–Schmidt process turns any basis into an orthonormal one by taking away shadows and shrinking to length 1; in an orthonormal basis every coordinate is a dot product, and the matrix of its columns is undone by its transpose and keeps every length.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed and Branch</b></p>
+    <h2 id="ch-h">Two challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-17-1" data-level="seed" data-mode="ordered" data-answer="0.707, 0.707" data-tolerance="0.01">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The other order</h3></div>
+  <p class="needs">Needs: this lesson (the three steps) and lesson 15 (the foot of a drop onto a line).</p>
+  <p>Run the Gram–Schmidt process on the hook's two arrows in the other order: <span class="vec">w</span> = (−1, 1) first, then <span class="vec">v</span> = (3, 4). Enter the second arrow it makes, as two numbers in order, to two decimal places. Then decide: is this the hook's basis?</p>
+  <form class="commit"><label><span>The second arrow, first number then second</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Step 1 now shrinks <span class="vec">w</span>, which is √2 long.</p></details><details class="hint"><summary>Hint 2</summary><p>The shadow of <span class="vec">v</span> on the line of <span class="vec">w</span> is (<span class="vec">v</span> · <span class="vec">w</span> ÷ <span class="vec">w</span> · <span class="vec">w</span>)<span class="vec">w</span> = ½(−1, 1) = (−0.5, 0.5).</p></details><details class="hint"><summary>Hint 3</summary><p>What is left is (3.5, 3.5). Divide it by its length.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The first arrow is (−1, 1) ÷ √2 ≈ (−0.71, 0.71). Taking the shadow (−0.5, 0.5) from <span class="vec">v</span> leaves (3.5, 3.5), which is 3.5√2 ≈ 4.95 long, so the second arrow is (1, 1) ÷ √2 ≈ <strong>(0.71, 0.71)</strong>. These are lesson 5's tilted arrows (1, −1) and (1, 1), each shrunk to length 1, the first with its sign changed.</p><p>It is not the hook's basis, (0.6, 0.8) and (−0.8, 0.6). The first arrow always keeps its own direction, and the second is whatever is left at a right angle to it, so the order decides the basis. Both are orthonormal bases of the same plane. They differ in kind too: the hook's <span class="vec">Q</span> is a turn, with determinant 1, and <span class="mat"><span>−0.71</span><span>0.71</span><span>0.71</span><span>0.71</span></span> is a mirror, with determinant −1. The process keeps the turning order of the arrows it is given: from <span class="vec">v</span> to <span class="vec">w</span> is anticlockwise (lesson 10's determinant of the columns <span class="vec">v</span>, <span class="vec">w</span> is 7), and from <span class="vec">w</span> to <span class="vec">v</span> clockwise (−7).</p></details>
+</article>
+<article class="challenge" id="challenge-17-2" data-level="branch" data-mode="number" data-answer="5.5">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Lengths decide angles</h3></div>
+  <p class="needs">Needs: this lesson (an orthogonal matrix keeps lengths), lesson 6 (the length of a sum, from Layer 5), and lesson 7 (a machine sends sums to sums).</p>
+  <p>A machine of the plane keeps every length: whatever arrow goes in, the arrow that comes out is just as long. Two arrows <span class="vec">a</span> and <span class="vec">b</span> are 3 and 4 long, and <span class="vec">a</span> + <span class="vec">b</span> is 6 long. What is the dot product of the two arrows that the machine makes from <span class="vec">a</span> and <span class="vec">b</span>?</p>
+  <form class="commit"><label><span>The dot product</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The machine sends <span class="vec">a</span> + <span class="vec">b</span> to <span class="vec">M</span><span class="vec">a</span> + <span class="vec">M</span><span class="vec">b</span> (lesson 7). How long is that?</p></details><details class="hint"><summary>Hint 2</summary><p>Lesson 6's Layer 5: |<span class="vec">a</span> + <span class="vec">b</span>|² = |<span class="vec">a</span>|² + |<span class="vec">b</span>|² + 2<span class="vec">a</span> · <span class="vec">b</span>. Use it once before the machine and once after.</p></details><details class="hint"><summary>Hint 3</summary><p>36 = 9 + 16 + 2<span class="vec">a</span> · <span class="vec">b</span>. The same three lengths hold after the machine.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="vec">M</span><span class="vec">a</span>, <span class="vec">M</span><span class="vec">b</span> and their sum <span class="vec">M</span>(<span class="vec">a</span> + <span class="vec">b</span>) are 3, 4 and 6 long. So 36 = 9 + 16 + 2 <span class="vec">M</span><span class="vec">a</span> · <span class="vec">M</span><span class="vec">b</span>, and the dot product is 11 ÷ 2 = <strong>5.5</strong>, the same as <span class="vec">a</span> · <span class="vec">b</span>. Lengths decide dot products, so a machine that keeps every length keeps every dot product, and with them every angle.</p><p>Now the reframe. The columns of <span class="vec">M</span> are <span class="vec">M</span><span class="vec">i</span> and <span class="vec">M</span><span class="vec">j</span>. They are 1 long, because <span class="vec">i</span> and <span class="vec">j</span> are, and their dot product is <span class="vec">i</span> · <span class="vec">j</span> = 0. So a machine that keeps every length has orthonormal columns: it is an orthogonal matrix, a turn or a mirror (Layer 5). Layer 2 showed the other direction, that an orthogonal matrix keeps every length, so the two descriptions name the same machines.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 18, eigenvectors</b></p>
+  <p>This lesson straightened a basis and read every coordinate as a dot product. <a href="../eigenvectors/">Lesson 18, eigenvectors</a>, finds the directions a machine only stretches; for most machines they lean on each other, as <span class="vec">v</span> and <span class="vec">w</span> do. Lesson 20, symmetric matrices, shows that when a matrix equals its transpose its eigenvectors are perpendicular, so that the machine can be read in an orthonormal basis of its own: the transpose in, a stretch, then <span class="vec">Q</span> out.</p>
+  <p class="exit">Why is the inverse of a rotation just its transpose?</p>
+  <p class="small">Lesson 20 is still to be written.</p>
+  <p><a href="../eigenvectors/">Go on to lesson 18, eigenvectors</a>, or back to <a href="../least-squares/">lesson 16, least squares</a>, whose columns Layer 3 straightened.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page turns three earlier observations into one method: lesson 6's Layer 4 (coordinates in a perpendicular basis are dot products), lesson 15's Layer 5 (shadows on separate columns add up only when the columns are perpendicular) and lesson 16's Branch (measuring the hours from their mean makes two columns perpendicular). It keeps the leaf's <span class="vec">v</span> and <span class="vec">w</span>, whose straightened pair is lesson 9's 3-4-5 machine divided by 5, lesson 12's turn back, lesson 15's board and point, and the fifteen. It lies on the Shape of data route, before lessons 20 and 21; its warm-up draws on lessons 15 and 16, the latest built lessons it stands on.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 17.1 lets the learner drag <span class="vec">w</span> and take the first step before any term is named. The steps that make <span class="vec">q</span><sub>2</sub> stay closed until the hero prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks where <span class="vec">q</span><sub>2</sub> lands ((−0.8, 0.6)). Layer 1 asks it again for <span class="vec">w</span> = (4, 2) ((0.8, −0.6)); Layer 2 asks where <span class="vec">Q</span><sup>T</sup> sends <span class="vec">v</span> ((5, 0)); Layer 3 asks what three straightened columns leave (1,650.2); Layer 4 asks what is left of a fourth arrow in space (nothing); Layer 5 asks whether the pair (0, 1), (1, 0) makes a turn or a mirror (a mirror).</li>
+      <li><strong>Misconception first.</strong> "Any basis is as good as any other" is cleared in Layer 1 by a pair: two maps of one town, one drawn on its slanting streets and one squared to east and north, against two bases of one plane. Both give every point one pair of numbers, but only the squared map and the orthonormal basis allow Pythagoras on the numbers. The pair breaks because a town cannot rebuild its streets, while a basis can be straightened without moving its span. "Shrinking each arrow to length 1 is enough" and "taking off the shadow is enough" are the hero's distractors and Check 2's.</li>
+      <li><strong>Principle.</strong> In an orthonormal basis each coordinate is one dot product, because the dot product spreads over sums; the three steps (shrink, take off the shadow, shrink) keep the span. Plate 17.2 compares the coordinates of one point in the grid of <span class="vec">v</span> and <span class="vec">w</span> and in the straightened grid.</li>
+      <li><strong>Statement.</strong> Orthonormal; the Gram–Schmidt process for any number of vectors, with a zero leftover for a dependent vector; <span class="vec">Q</span><sup>T</sup><span class="vec">x</span> as the coordinates, <span class="vec">Q</span><sup>T</sup><span class="vec">Q</span> = <span class="vec">I</span>, <span class="vec">Q</span>⁻¹ = <span class="vec">Q</span><sup>T</sup>; the orthogonal matrix; length kept by Pythagoras; every turn is one, so its inverse is its transpose. The alternative name Gram–Schmidt orthogonalisation is given once. sam.js gains <code>normalise</code> and <code>gramSchmidt</code>.</li>
+      <li><strong>Application.</strong> The fifteen with the columns 1s ÷ √15 and (hours − 6) ÷ √135: amounts 900 ÷ √15 ≈ 232.4 and 540 ÷ √135 ≈ 46.5; 57,840 = 54,000 + 2,160 + 1,680; hours² straightened against both is about 25.66 long (its squared length is 19,753 ÷ 30), and the marks dotted with it give −140, the regression fruit's dot product of the line's gaps with hours², so <span class="vec">b</span> · <span class="vec">q</span><sub>3</sub> ≈ −5.46 and 1,680 − 29.77 = 1,650.23, the fruit's curve. Lesson 16's Branch answer (the amounts on the 1s and the centred hours) is not restated. Least squares by QR, with Householder reflections, and the danger of forming <span class="vec">A</span><sup>T</sup><span class="vec">A</span>: L. N. Trefethen and D. Bau, <i>Numerical Linear Algebra</i>, SIAM, 1997, Lectures 7, 8, 10 and 11.</li>
+      <li><strong>Specifics.</strong> The process by hand on (2, 0, 1), (2, 1, 1) and (1, 2, 3), lesson 15's board columns and point: <span class="vec">q</span><sub>2</sub> = (0, 1, 0) and the last leftover (−1, 0, 2), lesson 15's error, √5 long.</li>
+      <li><strong>Exploration.</strong> Every orthogonal matrix of the plane is a turn (determinant 1) or a mirror in the line at θ ÷ 2 (determinant −1). <span class="vec">A</span> = <span class="vec">Q</span><span class="vec">R</span> for the columns <span class="vec">v</span> and <span class="vec">w</span>, <span class="vec">R</span> = <span class="mat"><span>5</span><span>0.2</span><span>0</span><span>1.4</span></span>, so det <span class="vec">A</span> = 7 = 5 × 1.4, base times height. The QR decomposition is named, not taught.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: coordinates are the same numbers in every basis, or dot products lose their sign. Q2: shrinking each arrow, or only taking off the shadow, is enough. Q3: perpendicular columns are enough for the transpose to undo a matrix. Q4: an orthogonal matrix keeps only the lengths of its columns. Q5: a new column changes every amount even when the columns are orthonormal. Q6: the process always makes one arrow for each arrow given.</li>
+      <li><strong>Challenges.</strong> Seed 17.1 is hard because it asks for the order the page never runs: from <span class="vec">w</span> first the basis is (−0.71, 0.71), (0.71, 0.71), lesson 5's tilted arrows shrunk, and a mirror rather than a turn; the solution answers the planned question, whether the two orders differ. Branch 17.2 is hard because it needs a reframe the page does not state: lengths decide dot products (lesson 6's |<span class="vec">a</span> + <span class="vec">b</span>|²), so a machine that keeps lengths keeps dot products, 5.5 here; its solution carries the planned question, why such a machine has orthonormal columns.</li>
+      <li><strong>Plate purposes.</strong> Plate 17.1: the Gram–Schmidt process on <span class="vec">v</span> and any second arrow, step by step, with the unit circle. Plate 17.2: one point's coordinates in a leaning grid and in a straightened one, with Pythagoras failing and holding. Plate 17.3: every orthonormal pair of the plane as a turn or a mirror of the letter F of lesson 7, the same size. Plate 17.3 moves <span class="vec">q</span><sub>1</sub> in steps of 30°, so that it never shows the Seed's basis.</li>
+      <li><strong>Choices recorded.</strong> The given arrow <span class="vec">v</span> is crimson, the second arrow grey-blue, shadows and leftovers slate, and the orthonormal arrows green, as special directions. The H1 is the house title, which holds the standard term. The lesson keeps the house word turn beside rotation. Lesson 18's warm-up stays on lessons 11 and 14, the lessons of its own route, so it takes no question from this lesson.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 17.1 to 17.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (vec, add, scale, dot, len, coords, matrix, apply, transpose,
+   compose, det, normalise, gramSchmidt); drawing from PL in assets/plane.js. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, clamp = P.clamp;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+var EPS = 1e-9, NB = '\u00a0', MINUS = '\u2212';
+function pair(x, y, d){ return P.pair(x, y, d).replace(', ', ',' + NB); }
+function pv(q, d){ return pair(q[0], q[1], d); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)); }); }
+function label(p, s, q, col, dx, dy){ p.text(s, q[0], q[1], col, { font: P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+function setMat(id, A){ all('#' + id + ' > span').forEach(function(e, k){ e.textContent = fmt(A[k], 2); }); }
+/* the circle of radius 1, faint */
+function dial(p, alpha){
+  var c = p.ctx, r = p.unit(); c.save(); c.strokeStyle = C.muted; c.globalAlpha = alpha; c.lineWidth = 1.25; c.setLineDash([4, 4]);
+  c.beginPath(); c.arc(p.X(0), p.Y(0), r, 0, Math.PI * 2); c.stroke(); c.restore();
+}
+/* a small right-angle mark at o between the unit directions a and b */
+function corner(p, o, a, b, col){
+  var s = 0.22, A = add(o, scale(s, a)), B = add(add(o, scale(s, a)), scale(s, b)), D = add(o, scale(s, b));
+  p.line(A[0], A[1], B[0], B[1], col, { w: 1.5 }); p.line(B[0], B[1], D[0], D[1], col, { w: 1.5 });
+}
+/* the lines of the grid of a and b, through whole steps of each */
+function tilted(p, a, b, K, col){
+  for (var k = -K; k <= K; k++){
+    p.fullLine(b[0], b[1], col, { w: 1, ox: k * a[0], oy: k * a[1] });
+    p.fullLine(a[0], a[1], col, { w: 1, ox: k * b[0], oy: k * b[1] });
+  }
+}
+var V = vec(3, 4), W0 = vec(-1, 1);
+
+/* ========== Plate 17.1: straighten a basis ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -2, x1: 4.4, y0: -1.2, y1: 5.2 });
+  var w = W0.slice(), step = 0, predicted = false, st = $('heroStatus'), nb = $('heroNext'), wb = all('#plate-17-1 [data-w]');
+  function snap(t, lo, hi){ return clamp(Math.round(t * 2) / 2, lo, hi); }
+  function parts(){
+    var q1 = normalise(V), s = dot(w, q1), foot = scale(s, q1), r = add(w, scale(-1, foot)), L = len(r);
+    return { q1: q1, s: s, foot: foot, r: r, L: L, q2: L > 1e-9 ? scale(1 / L, r) : null };
+  }
+  function draw(){
+    var g = parts(), n1 = vec(-g.q1[1], g.q1[0]), away = scale(dot(w, n1) >= 0 ? -1 : 1, n1);   /* the side of v's line away from w */
+    p.fit(); p.grid({ every: 2 }); dial(p, 0.55);
+    p.fullLine(V[0], V[1], C.muted, { w: 1, alpha: 0.45, dash: [6, 5] });
+    p.arrow(0, 0, V[0], V[1], C.v, { w: 3, alpha: step >= 1 ? 0.35 : 1 }); label(p, 'v', V, C.v, 12, 8);
+    p.arrow(0, 0, w[0], w[1], C.av, { w: 3, alpha: step >= 3 ? 0.4 : 1 });
+    var wl = len(w) > EPS ? add(w, scale(0.32 / len(w), w)) : w; label(p, 'w', wl, C.av);
+    if (step >= 2){
+      p.line(w[0], w[1], g.foot[0], g.foot[1], C.res, { w: 1.5, dash: [5, 4] });
+      if (len(g.foot) > 0.05) p.arrow(0, 0, g.foot[0], g.foot[1], C.res, { w: 2.5, dash: [6, 4] });
+      if (g.q2){
+        p.arrow(0, 0, g.r[0], g.r[1], C.res, { w: 2.75 });
+        label(p, 'r', add(scale(Math.max(1.15, g.L * 0.8), g.q2), scale(-0.28, g.q1)), C.res);
+        corner(p, g.foot, g.q2, scale(g.s >= 0 ? -1 : 1, g.q1), C.res);
+      }
+    }
+    if (step >= 1){ p.arrow(0, 0, g.q1[0], g.q1[1], C.eig, { w: 3.25 }); label(p, 'q\u2081', add(scale(0.55, g.q1), scale(0.3, away)), C.eig); }
+    if (step >= 3 && g.q2){
+      p.arrow(0, 0, g.q2[0], g.q2[1], C.eig, { w: 3.25 }); label(p, 'q\u2082', add(scale(0.5, g.q2), scale(0.3, g.q1)), C.eig);
+      corner(p, vec(0, 0), g.q1, g.q2, C.eig);
+    }
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    var g = parts(), top = predicted ? 3 : 1;
+    if (step > top) step = top;
+    draw();
+    $('heroStep').textContent = step + ' of 3';
+    $('heroW').textContent = pv(w);
+    $('heroQ1').textContent = step >= 1 ? pv(g.q1) + ', v' + NB + '\u00f7' + NB + '5' : 'after step 1';
+    $('heroSh').textContent = step >= 2 ? fmt(g.s, 2) + ' q\u2081' + NB + '=' + NB + pv(g.foot, 2) : (predicted ? 'after step 2' : 'after your prediction');
+    $('heroR').textContent = step >= 2 ? (g.q2 ? pv(g.r, 2) + ', ' + fmt(g.L, 2) + ' long' : 'nothing: ' + pair(0, 0)) : (predicted ? 'after step 2' : 'after your prediction');
+    $('heroQ2').textContent = step >= 3 ? (g.q2 ? pv(g.q2, 2) : 'none') : (predicted ? 'after step 3' : 'after your prediction');
+    nb.disabled = step >= top;
+    press(wb, 'data-w', w[0] + ',' + w[1]);
+    st.className = 'status';
+    if (step === 0) st.textContent = 'v and w lean on each other. Press Next step.';
+    else if (step === 1) st.textContent = predicted ? 'Step 1: v divided by its length, 5, is the green q\u2081. Press Next step.' : 'Step 1: v divided by its length, 5, is the green q\u2081. Answer the prediction to take the next steps.';
+    else if (step === 2){
+      if (!g.q2){ st.className = 'status off'; st.textContent = 'w lies on the line of v, so taking off its shadow leaves nothing: there is no second direction to find.'; }
+      else st.textContent = 'Step 2: the slate shadow of w on the line of q\u2081 is taken off. What is left, r, is perpendicular to q\u2081.';
+    } else {
+      if (!g.q2){ st.className = 'status off'; st.textContent = 'Nothing was left at step 2, so there is no second arrow. Drag w off the line of v.'; }
+      else { st.className = 'status on'; st.textContent = 'Step 3: r divided by its length is the green q\u2082. q\u2081 and q\u2082 are 1 long and at a right angle: q\u2081' + NB + '\u00b7' + NB + 'q\u2082' + NB + '=' + NB + fmt(dot(g.q1, g.q2), 2) + '.'; }
+    }
+  }
+  nb.addEventListener('click', function(){ step++; update(); });
+  $('heroReset').addEventListener('click', function(){ step = 0; update(); });
+  wb.forEach(function(b){ b.addEventListener('click', function(){ var t = b.getAttribute('data-w').split(','); w = vec(+t[0], +t[1]); update(); }); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: w[0], y: w[1] }]; }, function(id, a, b){ w = vec(snap(a, -1.5, 4), snap(b, -1, 5)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!d) return; e.preventDefault(); w = vec(snap(w[0] + d[0], -1.5, 4), snap(w[1] + d[1], -1, 5)); update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 17.2: two grids, one point ========== */
+(function(){
+  var cv = $('gridCv'), p = new P.Plane(cv, { x0: -7, x1: 7, y0: -7, y1: 7 });
+  var QS = gramSchmidt([V, W0]), x = vec(2, 5), g = 'vw', st = $('gridStatus'), gb = all('#plate-17-2 [data-g]');
+  function snap(t){ return clamp(Math.round(t * 2) / 2, -6, 6); }
+  function basis(){ return g === 'vw' ? [V, W0] : QS; }
+  function cs(){ return g === 'vw' ? coords(x, [V, W0]) : [dot(QS[0], x), dot(QS[1], x)]; }
+  function draw(){
+    var B = basis(), c = cs(), m = scale(c[0], B[0]), e = add(m, scale(c[1], B[1])), bc = g === 'vw' ? C.res : C.eig;
+    p.fit();
+    tilted(p, B[0], B[1], g === 'vw' ? 12 : 10, C.tgrid);
+    p.line(-7, 0, 7, 0, C.muted, { w: 1, alpha: 0.35 }); p.line(0, -7, 0, 7, C.muted, { w: 1, alpha: 0.35 });
+    p.line(0, 0, m[0], m[1], C.res, { w: 1.6, dash: [5, 4] }); p.line(m[0], m[1], e[0], e[1], C.res, { w: 1.6, dash: [5, 4] });
+    var names = g === 'vw' ? ['v', 'w'] : ['q\u2081', 'q\u2082'];
+    p.arrow(0, 0, B[0][0], B[0][1], bc, { w: 2.6 }); p.arrow(0, 0, B[1][0], B[1][1], bc, { w: 2.6 });
+    label(p, names[0], B[0], bc, 12, 8); label(p, names[1], B[1], bc, -12, -8);
+    p.arrow(0, 0, x[0], x[1], C.v, { w: 3 }); label(p, 'x', x, C.v, x[0] >= 0 ? 12 : -12, -12);
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var c = cs(), py = Math.sqrt(c[0] * c[0] + c[1] * c[1]), L = len(x), ok = Math.abs(py - L) < 1e-6;
+    $('gridX').textContent = pv(x);
+    $('gridC').textContent = pv(c, 2);
+    $('gridHow').textContent = g === 'vw' ? 'solving equations' : 'dot products';
+    $('gridP').textContent = fmt(py, 2);
+    $('gridL').textContent = fmt(L, 2);
+    press(gb, 'data-g', g);
+    if (L < EPS){ st.className = 'status'; st.textContent = 'x is the zero arrow: its coordinates are (0,' + NB + '0) in every grid.'; return; }
+    st.className = 'status ' + (ok ? 'on' : 'off');
+    st.textContent = ok ? 'Pythagoras on the coordinates gives the length of x.' : 'Pythagoras on these coordinates does not give the length of x: v and w are not perpendicular arrows of length 1.';
+  }
+  gb.forEach(function(b){ b.addEventListener('click', function(){ g = b.getAttribute('data-g'); update(); }); });
+  P.draggable(p, function(){ return [{ id: 0, x: x[0], y: x[1] }]; }, function(id, a, b){ x = vec(snap(a), snap(b)); update(); });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!d) return; e.preventDefault(); x = vec(snap(x[0] + d[0]), snap(x[1] + d[1])); update();
+  });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 17.3: every orthonormal pair ========== */
+(function(){
+  var cv = $('pairCv'), p = new P.Plane(cv, { x0: -3.25, x1: 3.25, y0: -3.25, y1: 3.25 });
+  var F = [[0, 0], [0.8, 0], [0.8, 2.2], [2.4, 2.2], [2.4, 3], [0.8, 3], [0.8, 4.2], [3, 4.2], [3, 5], [0, 5]].map(function(q){ return scale(0.5, q); });
+  var th = 30, side = 1, st = $('pairStatus'), sl = $('pairT'), sb = all('#plate-17-3 [data-s]');
+  function Q(){
+    var r = th * Math.PI / 180, q1 = vec(Math.cos(r), Math.sin(r)), q2 = side > 0 ? vec(-q1[1], q1[0]) : vec(q1[1], -q1[0]);
+    return matrix(q1, q2);
+  }
+  function shape(pts, fill, stroke, alpha){
+    var c = p.ctx; c.save(); c.beginPath();
+    pts.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+    c.closePath(); c.fillStyle = fill; c.globalAlpha = alpha; c.fill(); c.globalAlpha = 1;
+    c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); c.restore();
+  }
+  function draw(){
+    var M = Q(), q1 = column(M, 1), q2 = column(M, 2);
+    p.fit(); p.grid({ every: 1 }); dial(p, 0.8);
+    shape(F, C.rule, C.muted, 0.45);
+    shape(F.map(function(q){ return apply(M, q); }), C.av, C.av, 0.35);
+    p.arrow(0, 0, q1[0], q1[1], C.eig, { w: 3.25 }); label(p, 'q\u2081', scale(1.28, q1), C.eig, 0, 0);
+    p.arrow(0, 0, q2[0], q2[1], C.eig, { w: 3.25 }); label(p, 'q\u2082', scale(1.28, q2), C.eig, 0, 0);
+    corner(p, vec(0, 0), q1, q2, C.eig);
+    p.dot(q1[0], q1[1], 6, C.eig, { ring: true });
+    p.dot(0, 0, 4, C.ink);
+  }
+  function update(){
+    draw();
+    var M = Q(), d = det(M);
+    sl.value = th; $('pairTOut').textContent = th + '\u00b0';
+    press(sb, 'data-s', String(side));
+    $('pairQs').textContent = pv(column(M, 1), 2) + ', ' + pv(column(M, 2), 2);
+    setMat('pairQ', M); setMat('pairI', compose(transpose(M), M));
+    $('pairDet').textContent = fmt(d, 2);
+    st.className = 'status on';
+    if (side > 0) st.textContent = th === 0 ? 'Q is I: the turn by 0\u00b0 leaves every arrow where it is.' : 'A turn by ' + th + '\u00b0: the F turns and keeps its size.';
+    else st.textContent = 'A mirror in the line at ' + (th / 2) + '\u00b0: the F comes out flipped, the same size.';
+  }
+  sl.addEventListener('input', function(){ th = +sl.value; update(); });
+  sb.forEach(function(b){ b.addEventListener('click', function(){ side = +b.getAttribute('data-s'); update(); }); });
+  P.draggable(p, function(){ var q1 = column(Q(), 1); return [{ id: 0, x: q1[0], y: q1[1] }]; }, function(id, a, b){
+    if (Math.hypot(a, b) < 0.2) return;
+    var t = Math.atan2(b, a) * 180 / Math.PI; th = ((Math.round(t / 30) * 30) % 360 + 360) % 360; update();
+  });
+  cv.addEventListener('keydown', function(e){
+    var d = { ArrowLeft: 30, ArrowUp: 30, ArrowRight: -30, ArrowDown: -30 }[e.key];
+    if (d === undefined) return; e.preventDefault(); th = ((th + d) % 360 + 360) % 360; update();
+  });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

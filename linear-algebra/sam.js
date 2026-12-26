@@ -278,6 +278,31 @@ function normalEquations(cols, b){
   return { AtA: [dot(a, a), dot(a, c), dot(c, a), dot(c, c)], Atb: [dot(a, b), dot(c, b)] };
 }
 
+// page 17: normalise. An arrow shrunk or stretched to length 1, keeping its direction: divide each number by
+// the length, the square root of the arrow's dot with itself. Any number of components. Null for the zero
+// arrow, which has no direction. normalise(vec(3, 4)) is [0.6, 0.8].
+function normalise(v){
+  var L = Math.sqrt(dot(v, v));
+  if (L < 1e-12) return null;
+  return v.map(function(x){ return x / L + 0; });
+}
+
+// page 17: gramSchmidt. Straighten a list of arrows, in order, into orthonormal arrows (perpendicular, each of
+// length 1) that span the same space. From each arrow take away its shadow on every arrow already made (page 15's
+// foot: on a unit arrow q the shadow of a is dot(a, q) copies of q), then shrink what is left to length 1. Null when
+// an arrow depends on the ones before it, because then nothing is left to shrink. Arrows of any number of components.
+// gramSchmidt([vec(3, 4), vec(-1, 1)]) is [[0.6, 0.8], [-0.8, 0.6]], up to rounding in the last digit.
+function gramSchmidt(list){
+  var qs = [];
+  for (var k = 0; k < list.length; k++){
+    var a = list[k], r = a.slice();
+    qs.forEach(function(q){ var s = dot(a, q); r = r.map(function(x, i){ return x - s * q[i]; }); });
+    if (Math.sqrt(dot(r, r)) <= 1e-9 * Math.max(1, Math.sqrt(dot(a, a)))) return null;
+    qs.push(normalise(r));
+  }
+  return qs;
+}
+
 // page 18: eigen. The directions a matrix only stretches, from det(A - λI) = 0.
 // Returns the trace, determinant, discriminant, a kind ('two', 'one', 'scalar', 'complex')
 // and the eigenvalue and unit direction of each eigenvector it finds.

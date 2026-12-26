@@ -851,19 +851,43 @@
      "title": "Orthonormal bases and Gram–Schmidt",
      "standard_term": "Gram–Schmidt",
      "slug": "gram-schmidt",
-     "status": "planned",
-     "brief": "<b>Orthonormal</b> vectors are perpendicular and of length 1, so coordinates become dot products.",
+     "status": "built",
+     "brief": "The <b>Gram–Schmidt</b> process turns any basis into perpendicular vectors of length 1, so coordinates become dot products.",
      "demos": [
       {
        "k": 1,
        "name": "Straighten a basis"
+      },
+      {
+       "k": 2,
+       "name": "Two grids, one point"
+      },
+      {
+       "k": 3,
+       "name": "Every orthonormal pair"
       }
      ],
      "levels": [
       "Seed",
       "Branch"
      ],
-     "forward": "the inverse of a rotation is its transpose"
+     "forward": "the inverse of a rotation is its transpose",
+     "seo_title": "Gram–Schmidt and orthonormal bases, visually",
+     "description": "The Gram–Schmidt process turns any basis into perpendicular vectors of length 1. Straighten a basis step by step and predict the next arrow.",
+     "idea": "The Gram–Schmidt process turns any basis into perpendicular vectors of length 1, so coordinates become dot products.",
+     "prerequisites": [
+      5,
+      6,
+      12,
+      15
+     ],
+     "teaches": [
+      "orthonormal",
+      "Gram–Schmidt process",
+      "orthogonal matrix"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-26"
     },
     {
      "number": 18,
@@ -1510,7 +1534,17 @@
     {
      "term": "orthonormal",
      "page": 17,
-     "def": "Perpendicular arrows of length 1."
+     "def": "Vectors that are each of length 1 and perpendicular to one another. In an orthonormal basis every coordinate of a vector is its dot product with one basis vector."
+    },
+    {
+     "term": "Gram–Schmidt process",
+     "page": 17,
+     "def": "The method that turns a basis into an orthonormal one, in order: from each vector take away its shadow on every vector already made, then divide what is left by its length. Also called Gram–Schmidt orthogonalisation."
+    },
+    {
+     "term": "orthogonal matrix",
+     "page": 17,
+     "def": "A square matrix whose columns are orthonormal. Its inverse is its transpose, and it keeps every length; in the plane it is a turn or a mirror."
     },
     {
      "term": "eigenvector",
