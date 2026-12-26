@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="statistics">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Correlation: how tightly two variables lean | Sangathika</title>
+<meta name="description" content="The correlation is the mean product of two variables&#x27; standard scores, from −1 to 1. Change the units, predict what stays, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/statistics/correlation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Correlation: how tightly two variables lean">
+<meta property="og:description" content="The correlation is the mean product of two variables&#x27; standard scores, from −1 to 1. Change the units, predict what stays, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/statistics/correlation/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/statistics-correlation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Together, in standard units: correlation lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Together, in standard units: correlation","description":"The correlation is the mean product of two variables' standard scores, from −1 to 1. Change the units, predict what stays, then see why.","url":"https://www.sangathika.com/statistics/correlation/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"correlation","url":"https://www.sangathika.com/statistics/#term-correlation"},{"@type":"DefinedTerm","name":"regression to the mean","url":"https://www.sangathika.com/statistics/#term-regression-to-the-mean"},{"@type":"DefinedTerm","name":"confounding variable","url":"https://www.sangathika.com/statistics/#term-confounding-variable"}],"isPartOf":{"@type":"Course","name":"Statistics and data","url":"https://www.sangathika.com/statistics/"},"position":9,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://www.sangathika.com/assets/cards/statistics-correlation.png","competencyRequired":[{"@type":"DefinedTerm","name":"standard deviation"},{"@type":"DefinedTerm","name":"standard scores"},{"@type":"DefinedTerm","name":"covariance"},{"@type":"DefinedTerm","name":"regression line"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Statistics and data","item":"https://www.sangathika.com/statistics/"},{"@type":"ListItem","position":3,"name":"Together, in standard units: correlation","item":"https://www.sangathika.com/statistics/correlation/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 9.1 to 9.3: the cloud in any units or in standard scores, the best line in standard units, five points dragged */
+.hero-fig canvas#rCv{max-width:32rem;aspect-ratio:5/4}
+#regCv{aspect-ratio:1/1;max-width:30rem}
+#fiveCv{aspect-ratio:5/4}
+@media (max-width:600px){.hero-fig canvas#rCv{aspect-ratio:1/1}#fiveCv{aspect-ratio:1/1}}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Statistics</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Statistics and data · lesson 9</p>
+    <h1>Together, in standard units: correlation</h1>
+    <p class="idea">The <strong>correlation</strong> is the mean product of two variables' standard scores, a number from −1 to 1.</p>
+    <p class="lede">How tightly do the fifteen's hours and marks lean together, in one number that does not care about units? The plate draws the cloud. Switch the hours to minutes or the marks to a mark out of 10, and watch the covariance jump while the cloud stays where it is. Then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>In minutes, the covariance of hours and marks is 60 times what it is in hours. Now turn both lists into standard scores first, as in lesson 5, and take the covariance of the scores. How does it compare in minutes with in hours?</p><div class="opts"><button class="opt" type="button">60 times larger, as the covariance is</button><button class="opt" type="button" data-correct>The same in minutes as in hours</button><button class="opt" type="button">60 times smaller</button></div><p class="fb" hidden aria-live="polite">The same. A standard score has no unit: 11 hours and 660 minutes both lie 1.67 standard deviations above their mean. So in minutes every student keeps both scores, and the covariance of the scores cannot change. For the fifteen it is 0.75, in any units. The plate now offers the standard scores view and gives this number.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../standard-scores/">lesson 5, how unusual: standard scores</a>, for counting a value in standard deviations from its mean; <a href="../covariance/">lesson 7, leaning together: covariance</a>, for the mean product of the deviations, 36; and <a href="../regression-line/">lesson 8, the best line: the regression line</a>, for the slope covariance ÷ variance. Lesson 2's standard deviations, 3 hours and 16 marks, are used throughout. The fifteen are invented students; their data are synthetic and free to reuse under CC0: <a href="../data/fifteen.csv">the fifteen as a data file</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. <a href="../#term-the-fifteen">The fifteen</a> are the leaf's fifteen invented students, and <a href="../#term-the-cloud">the cloud</a> is their scatter plot, one point for each student.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-9-1">
+    <p class="plate-title"><b>Plate 9.1</b> · Change the units, keep r</p>
+    <canvas id="rCv" class="plane" tabindex="0" aria-label="The fifteen as crimson dots, hours across and marks up, with a slate dashed cross through the mean point. The axis numbers change with the units chosen, while the dots stay where they are. After the prediction, a second view draws the same cloud in standard scores, from minus 2 to 2 on both axes."></canvas>
+    <div class="row" role="group" aria-label="Time unit">
+      <button class="tog" type="button" data-hu="1" aria-pressed="true">Hours</button>
+      <button class="tog" type="button" data-hu="60" aria-pressed="false">Minutes</button>
+    </div>
+    <div class="row" role="group" aria-label="Mark unit">
+      <button class="tog" type="button" data-mu="1" aria-pressed="true">Out of 100</button>
+      <button class="tog" type="button" data-mu="0.1" aria-pressed="false">Out of 10</button>
+    </div>
+    <div class="row" role="group" aria-label="View">
+      <button class="tog" type="button" data-view="raw" aria-pressed="true">Raw units</button>
+      <button class="tog" type="button" data-view="z" aria-pressed="false">Standard scores</button>
+    </div>
+    <dl class="ro">
+      <dt>Units</dt><dd id="rUnits"></dd>
+      <dt>Covariance</dt><dd id="rCov"></dd>
+      <dt>SDs</dt><dd id="rSd"></dd>
+      <dt>Scores' covariance</dt><dd id="rR"></dd>
+    </dl>
+    <p class="status" id="rStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 9.1: each crimson dot is one student. Choose the units of time and of marks; the numbers on the axes change, the dots do not. Tap a dot, or use the arrow keys, to read that student's values. After the prediction, the standard scores view draws each student by their two standard scores, and the last readout gives the covariance of the scores. The fifteen are invented students; their data are synthetic and free to reuse (CC0).</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../mean-and-median/" title="Lesson 1: The middle" aria-label="Lesson 1: The middle">01</a></li><li class="built"><a href="../standard-deviation/" title="Lesson 2: How far from the middle" aria-label="Lesson 2: How far from the middle">02</a></li><li><span title="Lesson 3: Five numbers and a box" aria-label="Lesson 3: Five numbers and a box">03</span></li><li><span title="Lesson 4: The shape of a list" aria-label="Lesson 4: The shape of a list">04</span></li><li class="built"><a href="../standard-scores/" title="Lesson 5: How unusual" aria-label="Lesson 5: How unusual">05</a></li><li class="built"><a href="../scatter-plots/" title="Lesson 6: The cloud" aria-label="Lesson 6: The cloud">06</a></li><li class="built"><a href="../covariance/" title="Lesson 7: Leaning together" aria-label="Lesson 7: Leaning together">07</a></li><li class="built"><a href="../regression-line/" title="Lesson 8: The best line" aria-label="Lesson 8: The best line">08</a></li><li class="built current"><a href="../correlation/" title="Lesson 9: Together, in standard units" aria-label="Lesson 9: Together, in standard units" aria-current="page">09</a></li><li><span title="Lesson 10: What the line explains" aria-label="Lesson 10: What the line explains">10</span></li><li><span title="Lesson 11: One point that pulls" aria-label="Lesson 11: One point that pulls">11</span></li><li><span title="Lesson 12: Every spread at once" aria-label="Lesson 12: Every spread at once">12</span></li><li><span title="Lesson 13: A few for the many" aria-label="Lesson 13: A few for the many">13</span></li><li><span title="Lesson 14: How averages wobble" aria-label="Lesson 14: How averages wobble">14</span></li><li><span title="Lesson 15: A range for the truth" aria-label="Lesson 15: A range for the truth">15</span></li><li><span title="Lesson 16: Could it be chance?" aria-label="Lesson 16: Could it be chance?">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 5 and 7</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Student 11 studies 8 hours. The hours have mean 6 and standard deviation 3. What is the standard score of 8 hours?</p><div class="opts"><button class="opt" type="button">2</button><button class="opt" type="button" data-correct>About 0.67</button><button class="opt" type="button">About 2.67</button></div><p class="fb" hidden aria-live="polite">(8 − 6) ÷ 3 = 2/3 ≈ 0.67, as in <a href="../standard-scores/#l3">Layer 3 of lesson 5, standard scores</a>. 2 is the distance in hours, before dividing; 2.67 is 8 ÷ 3, which forgets to subtract the mean. This lesson multiplies each student's two standard scores together.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Lesson 7 found the fifteen's covariance 36 with marks out of 100. With marks out of 10 it is 3.6. Does the cloud lean less tightly with marks out of 10?</p><div class="opts"><button class="opt" type="button">Yes, ten times less tightly</button><button class="opt" type="button" data-correct>No: it is the same cloud in another unit</button><button class="opt" type="button">Yes, but only a little</button></div><p class="fb" hidden aria-live="polite">The students and their order are unchanged; only the unit of the marks changed, and every mark deviation shrank by 10. That is why <a href="../covariance/#l1">Layer 1 of lesson 7, covariance</a>, said the size of a covariance cannot tell how tightly a cloud leans. This lesson finds a number that can.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Lean in standard units</a></li>
+    <li><a href="#l2"><span>2</span>The correlation</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: cause, and Galton's heights</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: a cosine, and what r misses</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Measure the lean in standard units: the correlation</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 7 measured how the cloud leans with the covariance, the mean product of each student's two deviations. Its size carries the units: 36 in hours times marks, 2,160 in minutes, 3.6 with marks out of 10. Lesson 5 had already found a way to remove units: count each value in standard deviations of its own list.</p>
+    <p>So do that first. Turn every student's hours into a standard score, (hours − 6) ÷ 3, and every mark into one, (mark − 60) ÷ 16. Multiply each student's two scores, and take the mean of the fifteen products. For the fifteen it is 0.75. In minutes, or with marks out of 10, each score is unchanged, so the mean product is still 0.75. That number is the <a href="../#term-correlation">correlation</a> of hours and marks, written <span class="m">r</span>. It is also called the correlation coefficient, or the Pearson correlation coefficient, after the statistician Karl Pearson.</p>
+    <p>The products read the cloud as lesson 6's corners did. In standard units the mean point is (0, 0). A student above the mean on both, or below on both, gives a positive product; a student above on one and below on the other gives a negative one. The fifteen's positive products win, so <span class="m">r</span> is positive: the cloud rises.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: student 6 studies 4 hours and scores 69. Is their product of standard scores positive or negative?</summary>
+    <p>Negative. 4 hours is below the mean, a score of −2/3, and 69 is above it, a score of 9/16 = 0.5625. The product is −0.375: student 6 pulls <span class="m">r</span> down a little.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>How steep, and how straight</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A familiar picture</p>
+        <h3>A road up a hill</h3>
+        <p>A road has a slope, how steeply it climbs, and a shape, how straight it runs. A steep road can wind, and a gentle road can run dead straight. The two are different questions.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">This lesson</p>
+        <h3>The best line and <span class="m">r</span></h3>
+        <p>Lesson 8's best line rises 4 marks for each hour: that is how steep. The correlation, 0.75, says how closely the cloud keeps to a straight line: that is how straight. A steep line through a loose cloud has a small <span class="m">r</span>.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The comparison breaks in one place. A road's slope and shape never meet, but slope and correlation do: in standard units, where both lists have standard deviation 1, the best line's slope is exactly <span class="m">r</span>. Layer 2 shows why. In the units of the data the slope is 4 and <span class="m">r</span> is 0.75, and the two must not be confused.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>In class A, the best line rises 8 marks an hour and the correlation is 0.3. In class B, it rises 2 marks an hour and the correlation is 0.9. In which class do the points sit closer to a straight line?</p><div class="opts"><button class="opt" type="button">Class A, because its line is steeper</button><button class="opt" type="button" data-correct>Class B</button><button class="opt" type="button">Neither: the two cannot be compared</button></div><p class="fb" hidden aria-live="polite">The correlation measures how closely a cloud keeps to a line; the slope measures how steeply the line climbs. Class B's 0.9 is close to 1, so its points sit close to a line, though the line is gentle. Class A's steep line runs through a loose cloud.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Lesson 7's five invented people have heights and arm spans with covariance 0.0105 square metres. The fifteen have covariance 36 hours times marks. Which cloud keeps closer to a straight line?</p><div class="opts"><button class="opt" type="button">The fifteen, because 36 is far larger</button><button class="opt" type="button" data-correct>The five people: their correlation is about 0.99, against 0.75</button><button class="opt" type="button">They cannot be compared, because the units differ</button></div><p class="fb" hidden aria-live="polite">Two covariances in different units cannot be compared, but two correlations can, because a correlation has no unit. The five heights have standard deviation 0.1 m and the arm spans about 0.106 m, so <span class="m">r</span> = 0.0105 ÷ (0.1 × 0.106) ≈ 0.99. Their cloud is nearly a line; the fifteen's is not.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The correlation: covariance over both standard deviations, from −1 to 1</h2>
+  </div>
+  <div class="prose">
+    <p>Each product of standard scores is the product of the two deviations divided by σ<sub>x</sub> × σ<sub>y</sub>. So the mean product is lesson 7's covariance divided by both standard deviations:</p>
+  </div>
+  <div class="eq big" aria-label="r equals the covariance of x and y, divided by sigma x times sigma y.">
+    <span style="white-space:nowrap"><span class="m">r</span> = cov(<span class="m">x</span>, <span class="m">y</span>) ÷ (σ<sub>x</sub> σ<sub>y</sub>)</span>
+  </div>
+  <div class="prose">
+    <p>For the fifteen, <span class="m">r</span> = 36 ÷ (3 × 16) = 36 ÷ 48 = 0.75. The covariance's unit, hours times marks, is divided by hours and by marks, so nothing is left.</p>
+    <p><strong>Never beyond −1 or 1.</strong> Lesson 5's Check 6 found that the squares of a list's standard scores have mean 1. So the mean of (<span class="m">z<sub>x</sub></span> − <span class="m">z<sub>y</sub></span>)², student by student, is 1 + 1 − 2<span class="m">r</span> = 2 − 2<span class="m">r</span>. A mean of squares is never negative, so <span class="m">r</span> is at most 1, and it equals 1 only when every student has <span class="m">z<sub>x</sub></span> = <span class="m">z<sub>y</sub></span>: every point on one rising line. Adding the scores instead of subtracting them shows that <span class="m">r</span> is at least −1, reached only on one falling line. For the fifteen the mean of (<span class="m">z<sub>x</sub></span> − <span class="m">z<sub>y</sub></span>)² is 2 − 1.5 = 0.5. An <span class="m">r</span> of 0 means the products cancel: no straight lean.</p>
+    <p><strong>The slope in standard units.</strong> Lesson 8's best line has slope covariance ÷ variance and passes through the mean point. In standard units the mean point is (0, 0), the variance of the hours scores is 1, and the covariance of the two scores is <span class="m">r</span>. So the best line is</p>
+  </div>
+  <div class="eq" aria-label="predicted z of the mark equals r times z of the hours.">
+    <span style="white-space:nowrap">predicted <span class="m">z</span><sub>mark</sub> = <span class="m">r</span> × <span class="m">z</span><sub>hours</sub> = 0.75 × <span class="m">z</span><sub>hours</sub>.</span>
+  </div>
+  <details class="predict">
+    <summary>Predict first: student 15 studies 11 hours, a standard score of 1.67. What mark does the best line predict?</summary>
+    <p>80. The predicted score is 0.75 × 5/3 = 1.25, and a score of 1.25 is 60 + 1.25 × 16 = 80, the same as 36 + 4 × 11 from lesson 8. In marks per hour the slope is <span class="m">r</span> × σ<sub>y</sub> ÷ σ<sub>x</sub> = 0.75 × 16 ÷ 3 = 4.</p>
+  </details>
+  <div class="prose">
+    <p><strong>Predictions regress to the mean.</strong> Student 15's hours are 1.67 standard deviations above the mean, but the predicted mark is only 1.25 above. Whenever <span class="m">r</span> lies between −1 and 1, every prediction sits closer to the mean, in standard units, than the value it was made from. This is called <a href="../#term-regression-to-the-mean">regression to the mean</a>, and it is where the regression line got its name. Plate 9.2 draws the cloud in standard units with the line of slope 0.75 and the diagonal of slope 1, where a prediction would be as extreme as its input.</p>
+  </div>
+  <div class="plate" id="plate-9-2">
+    <p class="plate-title"><b>Plate 9.2</b> · Regression to the mean</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="regCv" class="plane" tabindex="0" aria-label="The fifteen in standard units, hours scores across and marks scores up, each axis from minus 2 to 2. A slate dashed diagonal shows where a prediction would be as extreme as its input. The green best line has slope 0.75. A chosen student is ringed in grey-blue, with a grey-blue arrow from their score to the predicted score."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Tap a student, or use the arrow keys, to see the prediction made from their score. Choose which way to predict.</p>
+        <div class="row" role="group" aria-label="Direction">
+          <button class="tog" type="button" data-dir="hm" aria-pressed="true">Marks from hours</button>
+          <button class="tog" type="button" data-dir="mh" aria-pressed="false">Hours from marks</button>
+        </div>
+        <dl class="ro">
+          <dt>Student</dt><dd id="gStu"></dd>
+          <dt>Score used</dt><dd id="gIn"></dd>
+          <dt>Predicted score</dt><dd id="gOut"></dd>
+          <dt>Prediction</dt><dd id="gPred"></dd>
+        </dl>
+        <p class="status" id="gStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. The leaf's library, <a href="../sam.js">sam.js</a>, gains <code>correlation</code>, which divides lesson 7's <code>covariance</code> by both of lesson 2's <code>sd</code>s. The plates call it, and lesson 5's <code>zScores</code> and lesson 8's <code>fitLine</code> show the two readings of the same 0.75.</p>
+<pre><code>var hours = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var marks = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+correlation(hours, marks)                        // 0.75, which is 36 / (3 * 16)
+covariance(zScores(hours), zScores(marks))       // 0.75: the mean product of the standard scores
+fitLine(zScores(hours), zScores(marks))          // { a: 0, b: 0.75 }: in standard units the slope is r
+correlation(hours.map(function(h){ return 60 * h; }), marks)   // 0.75 in minutes too</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>In another class, the covariance of hours and marks is 12, the hours have standard deviation 4 and the marks 5. What is the correlation?</p><div class="opts"><button class="opt" type="button">12</button><button class="opt" type="button">3</button><button class="opt" type="button" data-correct>0.6</button></div><p class="fb" hidden aria-live="polite"><span class="m">r</span> = 12 ÷ (4 × 5) = 0.6. 12 is the covariance itself, which still has units. 3 is 12 ÷ 4, divided by the hours' standard deviation only, so marks are still in it. Divide by both.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A new student's hours are 2 standard deviations above the mean. With <span class="m">r</span> = 0.75, what standard score does the best line predict for their mark?</p><div class="opts"><button class="opt" type="button">2, as extreme as the hours</button><button class="opt" type="button" data-correct>1.5</button><button class="opt" type="button">About 2.67, more extreme</button></div><p class="fb" hidden aria-live="polite">0.75 × 2 = 1.5: the prediction regresses to the mean. Only when <span class="m">r</span> is 1 is the prediction as extreme as the input; 2.67 divides by <span class="m">r</span> instead of multiplying.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: why a correlation is not a cause, and Galton's heights of parents and children; the correlation by hand from five sums; and the correlation as a cosine, with clouds where it misleads. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Reading a correlation: not a cause, and Galton's heights</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See why a strong correlation is not a cause, and why regression to the mean runs both ways.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Not a cause.</strong> <a href="../scatter-plots/#l2">Lesson 6</a> warned that a cloud cannot show that one variable causes the other, and a number for the lean cannot either. Suppose, in an invented class, interest in the subject makes students both study longer and understand more. Then hours and marks rise together even if the extra hours themselves add nothing. Interest here is a <a href="../#term-confounding-variable">confounding variable</a>: a third variable that moves both. A correlation of 0.75 says the two lean together; it does not say which, if either, drives the other.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: student 15 has the top mark, 81. Predict their hours from their mark. Does the prediction regress to the mean too?</summary>
+    <p>Yes. 81 is a marks score of 21 ÷ 16 = 1.3125. The line for hours from marks, in standard units, multiplies by the same <span class="m">r</span>: 0.75 × 1.3125 ≈ 0.98, which is 6 + 3 × 0.98 ≈ 8.95 hours. Student 15 actually studies 11. Choose Hours from marks on Plate 9.2 to see it.</p>
+  </details>
+  <div class="prose">
+    <p><strong>Both ways.</strong> The two students who study most, 11 hours each, score 76 and 81, standard scores 1 and 1.31: both less extreme than their hours, 1.67. And the student with the top mark studies less, in standard units, than that mark. Regression to the mean appears in whichever direction you predict, so it cannot be a force pulling one variable. It is what any correlation below 1 does: the part of a value that the other variable does not share averages out.</p>
+    <p><strong>Galton's heights.</strong> In 1886 Francis Galton compared the heights of adult children with the heights of their parents. Children of unusually tall parents were tall, but on average less unusually tall than their parents, and children of short parents were less short. He called it regression towards mediocrity, meaning towards the average. His word, regression, stayed with the line, which is why lesson 8's line is called the regression line.</p>
+    <p><strong>A trap in everyday reports.</strong> When the students with the lowest marks on one test take extra classes and score higher on the next, part of the rise is regression to the mean. Two tests never correlate perfectly, so the lowest scorers on one tend to score nearer the middle on the next, classes or not. A fair report compares them with similar students who took no extra class.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>In an invented town, the weeks when more umbrellas are sold are the weeks with more road accidents: the correlation is 0.8. What does that show?</p><div class="opts"><button class="opt" type="button">Buying umbrellas causes accidents</button><button class="opt" type="button">Accidents make people buy umbrellas</button><button class="opt" type="button" data-correct>The two rise together; a third variable, such as rain, may move both</button></div><p class="fb" hidden aria-live="polite">A correlation measures how two variables lean together, not why. Rain is a likely confounding variable here: it sells umbrellas and makes roads slippery. To learn a cause needs more than a correlation, such as an experiment or knowledge of how one thing acts on the other.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">By hand: the correlation from five sums</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Work r from the same five sums lesson 8 used, and see what the order of the lists and the other button change.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Lesson 8 found the line from five sums: <span class="m">n</span> = 15, Σ hours = 90, Σ marks = 900, Σ hours² = 675, Σ marks² = 57,840 and Σ hours × mark = 5,940. The correlation needs the same sums. Lessons 2 and 7's shortcuts give the three sums of deviations:</p>
+    <ul>
+      <li>cross products: 5,940 − 15 × 6 × 60 = 5,940 − 5,400 = 540;</li>
+      <li>hours: 675 − 15 × 6² = 135;</li>
+      <li>marks: 57,840 − 15 × 60² = 3,840.</li>
+    </ul>
+    <p>Each of the three would be divided by 15, and the 15s cancel, so</p>
+  </div>
+  <div class="eq" aria-label="r equals 540 divided by the square root of 135 times 3840, which is 540 divided by 720, which is 0.75.">
+    <span style="white-space:nowrap"><span class="m">r</span> = 540 ÷ √(135 × 3,840) = 540 ÷ √518,400 = 540 ÷ 720 = 0.75.</span>
+  </div>
+  <details class="predict">
+    <summary>Predict first: with the calculator button that divides by <span class="m">n</span> − 1, what correlation would you get?</summary>
+    <p>The same, 0.75. The covariance and both variances are all multiplied by 15/14, so the factor cancels in the division. Unlike a standard deviation, a correlation does not depend on the divisor.</p>
+  </details>
+  <div class="prose">
+    <p><strong>Order does not matter.</strong> The formula is the same with <span class="m">x</span> and <span class="m">y</span> swapped, so the correlation of marks with hours is the correlation of hours with marks. The slope is different: lesson 8's line of marks on hours and its line of hours on marks are different lines. In standard units each has slope 0.75 in its own direction, which is why both predictions in Layer 3 regress.</p>
+    <p><strong>Software.</strong> A spreadsheet's CORREL and PEARSON functions both give this number, and so does Python's <code>statistics.correlation</code>; each gives 0.75 for the fifteen.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Swap the two lists: take the marks first and the hours second. What is the correlation of marks with hours?</p><div class="opts"><button class="opt" type="button" data-correct>0.75</button><button class="opt" type="button">About 1.33, which is 1 ÷ 0.75</button><button class="opt" type="button">−0.75</button></div><p class="fb" hidden aria-live="polite">The covariance and the product of the two standard deviations do not depend on the order, so <span class="m">r</span> is 0.75 either way. A slope does depend on which variable is predicted, which is the difference between a correlation and a slope.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">The correlation as a cosine, and the clouds it misreads</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Read r as the cosine of an angle in fifteen dimensions, then drag five points and see what r cannot see.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>A cosine.</strong> <a href="../covariance/#l5">Lesson 7's Layer 5</a> wrote the two deviation lists as arrows with fifteen components, lengths √135 and √3,840, with dot product 540. <a href="../../linear-algebra/dot-product/#l2">Linear Algebra lesson 6</a> says a dot product is the two lengths times the cosine of the angle between the arrows. So the cosine is 540 ÷ (√135 × √3,840) = 540 ÷ 720: the correlation. The angle between the arrows is about 41.41°. A cosine never leaves −1 to 1, which gives Layer 2's limits a second reason. In the arrows of standard scores, each of length √15 (<a href="../standard-scores/#l5">lesson 5's Layer 5</a>), the same angle appears, because shrinking an arrow does not turn it.</p>
+    <p><strong>Only straight leans.</strong> <span class="m">r</span> measures how closely a cloud keeps to one straight line. A cloud can follow a curve exactly and still have <span class="m">r</span> = 0, and one far point can lend a shapeless cloud a high <span class="m">r</span>. Plate 9.3 lets you try both.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: five points rise and fall in a symmetric arch, (1, 1), (3, 6), (5, 8), (7, 6) and (9, 1). What is <span class="m">r</span>?</summary>
+    <p>0. Every point left of the middle has a mirror image on the right, so the products of the deviations cancel in pairs. The arch is a perfect pattern, but not a straight one. Press An arch on Plate 9.3.</p>
+  </details>
+  <div class="plate" id="plate-9-3">
+    <p class="plate-title"><b>Plate 9.3</b> · Tied but not straight</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="fiveCv" class="plane drag" tabindex="0" aria-label="Five crimson points on a grid from 0 to 10 in both directions, each dragged by itself, with a slate ring at their mean point and the green best line through them. The correlation of the five is read out beside the plate."></canvas>
+      </div>
+      <div class="side-col">
+        <p>Drag any point, snapped to whole numbers, or choose a set. The readouts give the correlation of the five and of the first four alone.</p>
+        <p class="small">Keyboard: Tab to the plate; Enter chooses the next point and the arrow keys move it.</p>
+        <div class="row" role="group" aria-label="Sets of five points">
+          <button class="tog" type="button" data-set="up" aria-pressed="false">A rising line</button>
+          <button class="tog" type="button" data-set="down" aria-pressed="false">A falling line</button>
+          <button class="tog" type="button" data-set="arch" aria-pressed="false">An arch</button>
+          <button class="tog" type="button" data-set="far" aria-pressed="false">One far point</button>
+        </div>
+        <dl class="ro">
+          <dt>r of the five</dt><dd id="fR"></dd>
+          <dt>r of points 1 to 4</dt><dd id="fR4"></dd>
+          <dt>Best line</dt><dd id="fLine"></dd>
+        </dl>
+        <p class="status" id="fStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>With One far point, four points sit in a small square with no lean at all, <span class="m">r</span> = 0, and the fifth, far away at (9, 9), lifts the correlation of all five to about 0.98. Before trusting an <span class="m">r</span>, draw the cloud. Lesson 11 of this leaf, one point that pulls: outliers and influential points, still to be written, asks what such a point does to the line.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The correlation is the covariance with its units divided away: r = cov ÷ (σ<sub>x</sub> σ<sub>y</sub>), the mean product of the standard scores. It lies from −1 to 1, reaching them only on a straight line; it is the slope of the best line in standard units, so predictions regress to the mean; and it measures a straight lean, never a cause.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-9-1" data-level="seed" data-mode="number" data-answer="-0.75">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Marks lost</h3></div>
+  <p class="needs">Needs: this lesson (the correlation) and lesson 2 (the standard deviation).</p>
+  <p>Instead of each student's mark, record the marks they lost: 100 − mark. What is the correlation of the fifteen's hours with the marks lost?</p>
+  <form class="commit"><label><span>The correlation</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Work out the deviation of a student's marks lost from the mean of the marks lost.</p></details><details class="hint"><summary>Hint 2</summary><p>The mean of the marks lost is 40. A mark 5 above 60 loses 35, which is 5 below 40.</p></details><details class="hint"><summary>Hint 3</summary><p>The standard deviation is a length, never negative. What happens to the covariance?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Every deviation of the marks lost is the deviation of the mark with its sign changed. So the covariance with the hours changes sign, from 36 to −36, while the standard deviation of the marks lost is still 16: squaring removes the sign. The correlation is −36 ÷ (3 × 16) = <strong>−0.75</strong>.</p><p>The cloud is the fifteen's cloud turned upside down: it falls exactly as steeply and as tightly as it rose. The trap is to think a standard deviation can be negative too, which would bring the answer back to 0.75.</p></details>
+</article>
+<article class="challenge" id="challenge-9-2" data-level="branch" data-mode="number" data-answer="0.75">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Predictions against marks</h3></div>
+  <p class="needs">Needs: this lesson, <a href="../covariance/#l3">lesson 7's Layer 3</a> (adding a number) and <a href="../regression-line/">lesson 8, the regression line</a>.</p>
+  <p>For each of the fifteen, lesson 8's line predicts a mark, 36 + 4 × hours. What is the correlation between the fifteen predicted marks and the fifteen actual marks?</p>
+  <form class="commit"><label><span>The correlation</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The predictions are not the marks, so the answer is not 1. How are the predictions made from the hours?</p></details><details class="hint"><summary>Hint 2</summary><p>Multiplying every hour by 4 is a change of unit. Adding 36 to every value moves the mean and changes no deviation.</p></details><details class="hint"><summary>Hint 3</summary><p>Does either step change any student's standard score?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Each prediction is 36 + 4 × hours. Multiplying by 4 multiplies every deviation and the standard deviation by 4; adding 36 changes neither. So every student's predicted mark has the same standard score as their hours, and the correlation of the predictions with the marks is the correlation of the hours with the marks: <strong>0.75</strong>. The predictions have mean 60 and standard deviation 12, against the marks' 16.</p><p>The reframe is to see the predictions as the hours in another unit. A line fitted with one input cannot predict better, in correlation, than the input itself. Lesson 10 of this leaf, what the line explains: coefficient of determination, still to be written, squares this number.</p></details>
+</article>
+<article class="challenge" id="challenge-9-3" data-level="canopy" data-mode="number" data-answer="0.707" data-tolerance="0.005">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Two spins and their total</h3></div>
+  <p class="needs">Needs: this lesson, <a href="../covariance/">lesson 7, covariance</a> (its Branch), and <a href="../../probability/probability-of-an-event/">Probability lesson 1, the probability of an event</a>.</p>
+  <p>Probability lesson 1 spins a dial with six marks, 1 to 6, twice, and draws the 36 equally likely pairs as a grid. Treat the 36 pairs as a dataset of 36 members. For each pair, let <span class="m">x</span> be the first spin and <span class="m">y</span> the total of both spins. What is the correlation of <span class="m">x</span> and <span class="m">y</span>?</p>
+  <form class="commit"><label><span>The correlation</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the total as the first spin plus the second spin. In the grid, the second spin has the same spread as the first and does not lean with it at all.</p></details><details class="hint"><summary>Hint 2</summary><p>Covariance spreads over sums: cov(<span class="m">x</span>, <span class="m">x</span> + <span class="m">w</span>) = cov(<span class="m">x</span>, <span class="m">x</span>) + cov(<span class="m">x</span>, <span class="m">w</span>). What is cov(<span class="m">x</span>, <span class="m">w</span>) over the whole grid?</p></details><details class="hint"><summary>Hint 3</summary><p>Call the variance of one spin <span class="m">v</span>. What is the variance of the total, and what is the correlation in terms of <span class="m">v</span>?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Let <span class="m">w</span> be the second spin, so <span class="m">y</span> = <span class="m">x</span> + <span class="m">w</span>. Over the grid every first spin meets every second spin once, so cov(<span class="m">x</span>, <span class="m">w</span>) = 0. Both spins have the same variance, <span class="m">v</span> = 35/12 ≈ 2.92. Then cov(<span class="m">x</span>, <span class="m">y</span>) = <span class="m">v</span> + 0 = <span class="m">v</span>, and the variance of <span class="m">y</span> is cov(<span class="m">x</span> + <span class="m">w</span>, <span class="m">x</span> + <span class="m">w</span>) = <span class="m">v</span> + 0 + 0 + <span class="m">v</span> = 2<span class="m">v</span>. So <span class="m">r</span> = <span class="m">v</span> ÷ (√<span class="m">v</span> × √(2<span class="m">v</span>)) = 1 ÷ √2 ≈ <strong>0.707</strong>.</p><p>The value of <span class="m">v</span> never mattered: any two spins of the same dial, or two dice, give 1 ÷ √2. The first spin explains half of the total's variance, and the angle between the two arrows of deviations is 45°. Probability lesson 11, still to be written, does the same arithmetic with chances in place of a dataset.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 10, what the line explains</b></p>
+  <p>This lesson took the units out of the covariance and found the correlation, 0.75, which is also the slope of the best line in standard units. Lesson 10 of this leaf, what the line explains: coefficient of determination, asks how much of the marks' spread that line accounts for. Lesson 10 is still to be written.</p>
+  <p class="exit">The line leaves gaps. What share of the spread in marks does it explain?</p>
+  <p class="small">Go back to <a href="../regression-line/">lesson 8, the best line</a>, or to <a href="../">the Statistics and data leaf</a>.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the ninth lesson of the Statistics and data leaf and the second of its lessons on the Shape of data route, which ends at principal component analysis. It was built after lessons 1, 2, 5, 6, 7 and 8. It divides lesson 7's covariance by lesson 2's two standard deviations, which is the mean product of lesson 5's standard scores, and reads the result as lesson 8's slope in standard units. Its warm-up draws on lesson 5 (a standard score) and lesson 7 (a covariance in other units). Every quantity divides by n, as the whole leaf does, and the correlation does not depend on that choice.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 9.1 shows the covariance jumping as the units change while the cloud stays still, before the word correlation appears. The standard scores view and the covariance of the scores open only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks what the covariance of the standard scores does in minutes (nothing: 0.75 either way). Layer 1 asks the sign of student 6's product (negative, −0.375); Layer 2 asks the mark predicted for student 15 (80, by 0.75 × 5/3 = 1.25); Layer 3 asks whether predicting hours from the top mark also regresses (yes, about 8.95 hours against 11); Layer 4 asks what the divisor n − 1 does (nothing); Layer 5 asks r for a symmetric arch (0).</li>
+      <li><strong>Misconception first.</strong> "The correlation measures how steep the line is" is cleared in Layer 1 by a pair: a road's slope and how straight it runs, against the best line's slope, 4, and r, 0.75. The pair breaks where slope and correlation meet: in standard units the slope is r, which Layer 2 derives. The second misconception, that a correlation shows a cause, is cleared in Layer 3 with an invented confounding variable, interest in the subject.</li>
+      <li><strong>Principle.</strong> Standardise both lists, multiply each student's two scores, take the mean; the products read the corners of lesson 6. Alternative names: correlation coefficient, Pearson correlation coefficient, r.</li>
+      <li><strong>Statement.</strong> r = cov ÷ (σ<sub>x</sub> σ<sub>y</sub>) = 36 ÷ 48 = 0.75. The limits −1 and 1 from the mean of (z<sub>x</sub> − z<sub>y</sub>)² = 2 − 2r and of (z<sub>x</sub> + z<sub>y</sub>)² = 2 + 2r, using lesson 5's Check 6; equality only on a line. In standard units the best line is predicted z = r z, which answers lesson 8's exit question; regression to the mean named. sam.js gains <code>correlation</code>, built on <code>covariance</code> and <code>sd</code>.</li>
+      <li><strong>Application.</strong> Correlation and cause, with a confounding variable. Regression to the mean in both directions: the two 11-hour students score 76 and 81 (scores 1 and 1.31, below 1.67); the top mark, 81, predicts about 8.95 hours. Galton's 1886 paper, "Regression towards mediocrity in hereditary stature", Journal of the Anthropological Institute of Great Britain and Ireland 15, pages 246 to 263 (checked against the Galton bibliography at galton.org and the Wellcome Collection's record of the offprint). A caution about extra classes for the lowest scorers.</li>
+      <li><strong>Specifics.</strong> r from the five sums of lesson 8: 540 ÷ √(135 × 3,840) = 540 ÷ 720. The divisor n − 1 cancels. Order does not matter for r, unlike the slope. Spreadsheets' CORREL and PEARSON, and Python's statistics.correlation (run: 0.75).</li>
+      <li><strong>Exploration.</strong> r as the cosine of the angle between the deviation arrows (Linear Algebra lesson 6), about 41.41°, the angle of lesson 7's Canopy. Plate 9.3: an exact arch with r = 0; four points with no lean, r = 0, and one far point at (9, 9) that lifts r to about 0.978. Lesson 11 named in plain text.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a steeper line means a stronger correlation. Q2: covariances in different units can be compared by size (lesson 7's five people, r ≈ 0.989, against the fifteen's 0.75). Q3: dividing by one standard deviation, or not at all. Q4: a prediction is as extreme as its input, or more. Q5: a correlation shows a cause. Q6: swapping the lists changes r, as it changes the slope.</li>
+      <li><strong>Challenges.</strong> Seed 9.1 is hard because of a sign: the covariance with the marks lost changes sign while the standard deviation does not (−0.75). Branch 9.2 needs the predictions seen as the hours in another unit, combining this lesson's units rule with lesson 7's rule for adding a number (0.75, not 1). Canopy 9.3 crosses into Probability: over the 36 pairs the two spins have covariance 0, so cov(x, x + w) is the variance of one spin and the total's variance is twice it, giving 1 ÷ √2 ≈ 0.707 whatever the dial.</li>
+      <li><strong>Plate purposes.</strong> Plate 9.1: a change of unit changes the covariance and the axes but not the cloud, and in standard scores every choice of units draws the same cloud with the same 0.75. Plate 9.2: in standard units the best line has slope r, below the diagonal of slope 1, so every prediction lies closer to the mean, in either direction. Plate 9.3: r measures only a straight lean; a curve can have r = 0 and one far point can make r large.</li>
+      <li><strong>Choices recorded.</strong> Crimson marks the data points; grey-blue the chosen student and their prediction; slate the means, axes and the diagonal; green what is found, the best line. No plate offers the marks lost, and no plate correlates the predictions with the marks, so the Seed and Branch are not read off a plate. The students, the classes, the town and the interest in the subject are invented, and the page says so. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 9.1 to 9.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (covariance, sd, zScores, meanPoint, fitLine, correlation). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+var fmt = P.fmt;
+/* the fifteen, students 1 to 15 in order of hours (../data/fifteen.csv) */
+var HOURS = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var MARKS = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+var ZH = zScores(HOURS), ZM = zScores(MARKS), R = correlation(HOURS, MARKS);
+
+function text(c, s, x, y, col, o){
+  o = o || {}; c.save(); c.font = o.font || ('500 12px ' + P.MONO); c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+  c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = C.paper; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y); c.restore();
+}
+function radius(p){ return P.clamp(p.W * 0.013, 4.2, 6.5); }
+function nearest(p, xs, ys, qx, qy, lim){
+  var best = -1, bd = lim || 22;
+  xs.forEach(function(x, i){ var d = Math.hypot(p.X(x) - qx, p.Y(ys[i]) - qy); if (d < bd){ bd = d; best = i; } });
+  return best;
+}
+function pt(cv, e){ var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+function say(st, m, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = m; }
+/* a frame from x0 to x1 and y0 to y1, ticks every dx and dy, with labels scaled by kx and ky */
+function frame(p, o){
+  var c = p.ctx, x, y;
+  c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+  for (x = o.x0 + o.dx; x <= o.x1 + 1e-9; x += o.dx){ c.moveTo(p.X(x), p.Y(o.y0)); c.lineTo(p.X(x), p.Y(o.y1)); }
+  for (y = o.y0 + o.dy; y <= o.y1 + 1e-9; y += o.dy){ c.moveTo(p.X(o.x0), p.Y(y)); c.lineTo(p.X(o.x1), p.Y(y)); }
+  c.stroke(); c.restore();
+  c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath();
+  c.moveTo(p.X(o.x0), p.Y(o.y1)); c.lineTo(p.X(o.x0), p.Y(o.y0)); c.lineTo(p.X(o.x1), p.Y(o.y0)); c.stroke(); c.restore();
+  for (x = o.x0; x <= o.x1 + 1e-9; x += o.dx) text(c, fmt(x * (o.kx || 1)), p.X(x), p.Y(o.y0) + 11, C.ink, { font: '500 10.5px ' + P.MONO });
+  for (y = o.y0 + o.dy; y <= o.y1 + 1e-9; y += o.dy) text(c, fmt(y * (o.ky || 1)), p.X(o.x0) - 5, p.Y(y), C.ink, { align: 'right', font: '500 10.5px ' + P.MONO });
+  text(c, o.xname, p.X(o.x1), p.Y(o.y0) + 25, C.muted, { align: 'right', font: '500 10.5px ' + P.MONO });
+  text(c, o.yname, p.X(o.x0) + 6, p.Y(o.y1), C.muted, { align: 'left', font: '500 10.5px ' + P.MONO });
+}
+
+/* ========== Plate 9.1: change the units, keep r ========== */
+(function(){
+  var cv = $('rCv'), st = $('rStatus'), hb = all('#plate-9-1 [data-hu]'), mbt = all('#plate-9-1 [data-mu]'), vb = all('#plate-9-1 [data-view]');
+  var RAW = { x0: -2.4, x1: 12.6, y0: -14, y1: 105 }, ZR = { x0: -2.65, x1: 2.45, y0: -2.6, y1: 2.45 };
+  var p = new P.Plane(cv, RAW);
+  var ha = 1, mb = 1, view = 'raw', predicted = false, sel = 14;
+  function scaled(xs, k){ return xs.map(function(x){ return x * k; }); }
+  function draw(){
+    p.r = view === 'z' ? ZR : RAW;
+    p.fit();
+    var c = p.ctx, r = radius(p), xs, ys;
+    if (view === 'z'){
+      var st5 = p.W < 500 ? 1 : 0.5;
+      frame(p, { x0: -2, x1: 2, y0: -2, y1: 2, dx: st5, dy: st5, xname: 'hours score', yname: 'mark score' });
+      p.line(0, -2, 0, 2, C.res, { dash: [6, 4], alpha: 0.8 }); p.line(-2, 0, 2, 0, C.res, { dash: [6, 4], alpha: 0.8 });
+      xs = ZH; ys = ZM;
+    } else {
+      frame(p, { x0: 0, x1: 12, y0: 0, y1: 100, dx: 2, dy: 20, kx: ha, ky: mb, xname: ha === 1 ? 'hours a week' : 'minutes a week', yname: mb === 1 ? 'mark out of 100' : 'mark out of 10' });
+      p.line(6, 0, 6, 100, C.res, { dash: [6, 4], alpha: 0.8 }); p.line(0, 60, 12, 60, C.res, { dash: [6, 4], alpha: 0.8 });
+      xs = HOURS; ys = MARKS;
+    }
+    xs.forEach(function(x, i){ p.dot(x, ys[i], r, C.v); });
+    p.dot(xs[sel], ys[sel], r + 3.5, C.av, { ring: true, fill: 'transparent', lw: 2.5 });
+    if (document.activeElement === cv) p.dot(xs[sel], ys[sel], r + 7, C.av, { ring: true, fill: 'transparent', lw: 1.5 });
+    var hh = scaled(HOURS, ha), mm = scaled(MARKS, mb);
+    $('rUnits').textContent = (ha === 1 ? 'hours' : 'minutes') + ', marks /' + (mb === 1 ? '100' : '10');
+    $('rCov').textContent = fmt(covariance(hh, mm), 3);
+    $('rSd').textContent = fmt(sd(hh), 3) + ' and ' + fmt(sd(mm), 3);
+    $('rR').textContent = predicted ? fmt(covariance(zScores(hh), zScores(mm)), 4) : 'predict first';
+    press(hb, 'data-hu', ha); press(mbt, 'data-mu', mb); press(vb, 'data-view', view);
+  }
+  function stu(i){
+    var s = 'Student ' + (i + 1) + ': ' + fmt(HOURS[i] * ha) + (ha === 1 ? ' hours' : ' minutes') + ', mark ' + fmt(MARKS[i] * mb) + (mb === 1 ? '' : ' out of 10');
+    return predicted ? s + '; standard scores ' + fmt(ZH[i], 3) + ' and ' + fmt(ZM[i], 4) + ', product ' + fmt(ZH[i] * ZM[i], 4) + '.' : s + '.';
+  }
+  cv.addEventListener('click', function(e){
+    var q = pt(cv, e), i = view === 'z' ? nearest(p, ZH, ZM, q.x, q.y) : nearest(p, HOURS, MARKS, q.x, q.y);
+    if (i < 0) return; sel = i; draw(); say(st, stu(i));
+  });
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp'){ e.preventDefault(); sel = Math.min(14, sel + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ e.preventDefault(); sel = Math.max(0, sel - 1); }
+    else return;
+    draw(); say(st, stu(sel));
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  function unitSaid(){
+    var hh = scaled(HOURS, ha), mm = scaled(MARKS, mb);
+    say(st, 'The dots did not move. The covariance is now ' + fmt(covariance(hh, mm), 3) + (predicted ? '; the covariance of the standard scores is still ' + fmt(covariance(zScores(hh), zScores(mm)), 4) + '.' : '.'));
+  }
+  hb.forEach(function(b){ b.addEventListener('click', function(){ ha = Number(b.getAttribute('data-hu')); draw(); unitSaid(); }); });
+  mbt.forEach(function(b){ b.addEventListener('click', function(){ mb = Number(b.getAttribute('data-mu')); draw(); unitSaid(); }); });
+  vb.forEach(function(b){ b.addEventListener('click', function(){
+    var v = b.getAttribute('data-view');
+    if (v === 'z' && !predicted){ say(st, 'Answer the prediction above the plate first: what happens to the covariance of the scores?', 'off'); return; }
+    view = v; draw();
+    say(st, view === 'z' ? 'Standard scores: the same cloud for every choice of units, centred on (0, 0). Its mean product is the correlation, 0.75.' : 'Raw units: the axes carry the units you chose.');
+  }); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; draw(); say(st, 'In any units the standard scores are the same, so their covariance stays 0.75: the correlation.', 'on'); }); });
+  P.watch(cv, draw);
+  draw(); say(st, 'Hours and marks out of 100: covariance 36. Change a unit and watch it.');
+})();
+
+/* ========== Plate 9.2: regression to the mean ========== */
+(function(){
+  var cv = $('regCv'), st = $('gStatus'), db = all('#plate-9-2 [data-dir]');
+  var p = new P.Plane(cv, { x0: -2.55, x1: 2.25, y0: -2.55, y1: 2.25 });
+  var dir = 'hm', sel = 14;
+  function draw(){
+    p.fit();
+    var c = p.ctx, r = radius(p);
+    frame(p, { x0: -2, x1: 2, y0: -2, y1: 2, dx: 1, dy: 1, xname: 'hours score', yname: 'mark score' });
+    p.line(-2, -2, 2, 2, C.res, { dash: [6, 4], w: 1.75 });
+    if (dir === 'hm') p.line(-2, -2 * R, 2, 2 * R, C.eig, { w: 2.75 });
+    else p.line(-2 * R, -2, 2 * R, 2, C.eig, { w: 2.75 });
+    text(c, dir === 'hm' ? 'mark = 0.75 × hours' : 'hours = 0.75 × mark', p.X(1.95), p.Y(-1.55), C.eig, { align: 'right', font: '700 11px ' + P.MONO });
+    text(c, 'dashed: slope 1', p.X(1.95), p.Y(-1.85), C.res, { align: 'right', font: '700 11px ' + P.MONO });
+    ZH.forEach(function(x, i){ p.dot(x, ZM[i], r, C.v); });
+    var zi = dir === 'hm' ? ZH[sel] : ZM[sel], zo = R * zi;
+    if (dir === 'hm'){ p.arrow(ZH[sel], 0, ZH[sel], zo, C.av, { w: 2.25, dash: [5, 3] }); p.dot(ZH[sel], zo, r - 0.5, C.av, { square: true }); }
+    else { p.arrow(0, ZM[sel], zo, ZM[sel], C.av, { w: 2.25, dash: [5, 3] }); p.dot(zo, ZM[sel], r - 0.5, C.av, { square: true }); }
+    p.dot(ZH[sel], ZM[sel], r + 3.5, C.av, { ring: true, fill: 'transparent', lw: 2.5 });
+    if (document.activeElement === cv) p.dot(ZH[sel], ZM[sel], r + 7, C.av, { ring: true, fill: 'transparent', lw: 1.5 });
+    $('gStu').textContent = (sel + 1) + ': ' + fmt(HOURS[sel]) + ' h, mark ' + MARKS[sel];
+    $('gIn').textContent = (dir === 'hm' ? 'hours ' : 'mark ') + fmt(zi, 3);
+    $('gOut').textContent = fmt(zo, 3);
+    $('gPred').textContent = dir === 'hm' ? 'mark ' + fmt(60 + 16 * zo, 2) : fmt(6 + 3 * zo, 2) + ' hours';
+    press(db, 'data-dir', dir);
+  }
+  function report(){
+    var zi = dir === 'hm' ? ZH[sel] : ZM[sel];
+    if (Math.abs(zi) < 1e-9){ say(st, 'This student sits at the mean, so the prediction is the mean too.'); return; }
+    say(st, 'The ' + (dir === 'hm' ? 'hours score' : 'mark score') + ' ' + fmt(zi, 3) + ' predicts ' + fmt(R * zi, 3) + ': closer to 0, the mean.');
+  }
+  cv.addEventListener('click', function(e){ var q = pt(cv, e), i = nearest(p, ZH, ZM, q.x, q.y); if (i >= 0){ sel = i; draw(); report(); } });
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp'){ e.preventDefault(); sel = Math.min(14, sel + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ e.preventDefault(); sel = Math.max(0, sel - 1); }
+    else return;
+    draw(); report();
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  db.forEach(function(b){ b.addEventListener('click', function(){ dir = b.getAttribute('data-dir'); draw(); report(); }); });
+  P.watch(cv, draw);
+  draw(); report();
+})();
+
+/* ========== Plate 9.3: tied but not straight ========== */
+(function(){
+  var cv = $('fiveCv'), st = $('fStatus'), sb = all('#plate-9-3 [data-set]');
+  var SETS = {
+    up: [[1, 1], [3, 3], [5, 5], [7, 7], [9, 9]],
+    down: [[1, 9], [3, 7], [5, 5], [7, 3], [9, 1]],
+    arch: [[1, 1], [3, 6], [5, 8], [7, 6], [9, 1]],
+    far: [[1, 1], [2, 1], [1, 2], [2, 2], [9, 9]]
+  };
+  var pts = [[1, 2], [3, 3], [4, 6], [6, 5], [8, 8]], sel = 4, setName = '';
+  var p = new P.Plane(cv, { x0: -1.4, x1: 10.6, y0: -1.3, y1: 10.5 });
+  function col(k){ return pts.map(function(q){ return q[k]; }); }
+  function draw(){
+    p.fit();
+    var r = radius(p) + 1, xs = col(0), ys = col(1), rr = correlation(xs, ys), m = meanPoint(xs, ys);
+    frame(p, { x0: 0, x1: 10, y0: 0, y1: 10, dx: 2, dy: 2, xname: 'x', yname: 'y' });
+    if (rr !== null){ var L = fitLine(xs, ys); p.line(0, L.a, 10, L.a + 10 * L.b, C.eig, { w: 2.5, alpha: 0.9 }); }
+    p.dot(m[0], m[1], r + 1.5, C.res, { ring: true, lw: 2 });
+    pts.forEach(function(q, i){ p.dot(q[0], q[1], r, C.v); text(p.ctx, String(i + 1), p.X(q[0]) + r + 6, p.Y(q[1]) - r - 4, C.v, { font: '700 11px ' + P.MONO }); });
+    if (document.activeElement === cv) p.dot(pts[sel][0], pts[sel][1], r + 4, C.av, { ring: true, fill: 'transparent', lw: 2 });
+    var r4 = correlation(xs.slice(0, 4), ys.slice(0, 4));
+    $('fR').textContent = rr === null ? 'none: no spread' : fmt(rr, 3);
+    $('fR4').textContent = r4 === null ? 'none: no spread' : fmt(r4, 3);
+    $('fLine').textContent = rr === null ? 'none' : (function(L){ return 'y = ' + fmt(L.a, 2) + (L.b < 0 ? ' − ' : ' + ') + fmt(Math.abs(L.b), 2) + 'x'; })(fitLine(xs, ys));
+    press(sb, 'data-set', setName);
+  }
+  function report(){
+    var rr = correlation(col(0), col(1));
+    if (rr === null) say(st, 'Every point has the same x or the same y, so there is no spread to divide by.');
+    else if (Math.abs(Math.abs(rr) - 1) < 1e-9) say(st, 'r = ' + fmt(rr, 3) + ': every point lies on one straight line.', 'on');
+    else if (Math.abs(rr) < 1e-9) say(st, 'r = 0: the products cancel, whatever pattern the points make.');
+    else say(st, 'r = ' + fmt(rr, 3) + '.');
+  }
+  function move(i, x, y){ pts[i] = [P.clamp(Math.round(x), 0, 10), P.clamp(Math.round(y), 0, 10)]; sel = i; setName = ''; draw(); report(); }
+  P.draggable(p, function(){ return pts.map(function(q, i){ return { id: i, x: q[0], y: q[1] }; }); }, move);
+  cv.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); sel = (sel + 1) % 5; draw(); say(st, 'Point ' + (sel + 1) + ' is chosen.'); return; }
+    var d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (d){ e.preventDefault(); move(sel, pts[sel][0] + d[0], pts[sel][1] + d[1]); }
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  sb.forEach(function(b){ b.addEventListener('click', function(){ setName = b.getAttribute('data-set'); pts = SETS[setName].map(function(q){ return q.slice(); }); draw(); report(); }); });
+  P.watch(cv, draw);
+  draw(); report();
+})();
+});
+</script>
+</body>
+</html>

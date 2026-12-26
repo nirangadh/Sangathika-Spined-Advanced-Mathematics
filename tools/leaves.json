@@ -4069,7 +4069,7 @@
      "title": "Together, in standard units",
      "standard_term": "correlation",
      "slug": "correlation",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>correlation</b> is the mean product of two variables' standard scores, a number from −1 to 1.",
      "demos": [
       {
@@ -4090,7 +4090,23 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "r, and why predictions regress to the mean"
+     "forward": "r, and why predictions regress to the mean",
+     "seo_title": "Correlation: how tightly two variables lean",
+     "description": "The correlation is the mean product of two variables' standard scores, from −1 to 1. Change the units, predict what stays, then see why.",
+     "idea": "The correlation is the mean product of two variables' standard scores, a number from −1 to 1.",
+     "prerequisites": [
+      2,
+      5,
+      7,
+      8
+     ],
+     "teaches": [
+      "correlation",
+      "regression to the mean",
+      "confounding variable"
+     ],
+     "card": "#rCv",
+     "published": "2026-12-26"
     },
     {
      "number": 10,
@@ -4429,6 +4445,21 @@
      "term": "extrapolation",
      "page": 8,
      "def": "Using a line, or any rule fitted to data, beyond the range of the data it was fitted to. Its predictions there assume the trend goes on, and deserve far less trust."
+    },
+    {
+     "term": "correlation",
+     "page": 9,
+     "def": "The mean product of two variables' standard scores, which is their covariance divided by both standard deviations. It has no unit and lies from −1 to 1, reaching them only when every point is on one straight line. 0.75 for the fifteen's hours and marks. Also called the Pearson correlation coefficient, r."
+    },
+    {
+     "term": "regression to the mean",
+     "page": 9,
+     "def": "The way a prediction from a line lies closer to the mean, in standard units, than the value it was made from, whenever the correlation is between −1 and 1. For the fifteen, 11 hours is 1.67 standard deviations above the mean and predicts a mark only 1.25 above."
+    },
+    {
+     "term": "confounding variable",
+     "page": 9,
+     "def": "A third variable that moves two others, so that they lean together without either causing the other. A correlation alone cannot rule one out."
     }
    ],
    "teacher": "Three parts. Part I, one list of numbers (lessons 1 to 5), finds the middle of a dataset with the mean and the median, its spread with the standard deviation, its quartiles and box plot, its shape in a histogram, and each value's standard score. Part II, two lists side by side (lessons 6 to 12), draws pairs as a scatter plot, measures how the cloud leans with the covariance, fits the regression line by least squares, reads the correlation and the coefficient of determination, watches one point pull the line, and gathers every variance and covariance into a symmetric matrix, where the leaf meets Linear algebra. Part III, from a few to many (lessons 13 to 16), takes random samples and asks how much their means wobble, how wide a confidence interval must be, and how often chance alone could explain a pattern. One dataset runs through the leaf: the fifteen, the weekly study hours and module marks of fifteen invented students, published as CC0 data in this leaf's data folder. Variances and covariances divide by the number of values, n, throughout; the n − 1 of sample statistics is named where it matters and never used in a computed value."

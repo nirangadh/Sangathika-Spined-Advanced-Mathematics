@@ -88,3 +88,14 @@ function fitLine(xs, ys){
 function residuals(xs, ys, line){
   return xs.map(function(x, i){ return ys[i] - (line.a + line.b * x); });
 }
+
+// page 09: correlation. How tightly two variables lean together, with the units taken out: the
+// covariance divided by both standard deviations, which is the mean product of the two lists'
+// standard scores. Always from -1 to 1: 1 or -1 only when every point lies on one rising or
+// falling line, 0 when the products cancel. Null when either list has every value equal.
+// correlation([1, 2, 3], [3, 2, 1]) is -1; the fifteen's hours and marks give 36 / (3 * 16) = 0.75.
+function correlation(xs, ys){
+  var sx = sd(xs), sy = sd(ys);
+  if (sx < 1e-12 || sy < 1e-12) return null;
+  return covariance(xs, ys) / (sx * sy);
+}
