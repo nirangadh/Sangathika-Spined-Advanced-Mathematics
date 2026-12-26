@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="linear-algebra">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Least squares: the normal equations, visually | Sangathika</title>
+<meta name="description" content="When Ax = b has no solution, least squares finds the x whose output Ax lies closest to b. Drop three marks onto a plane and predict the best line.">
+<link rel="canonical" href="https://www.sangathika.com/linear-algebra/least-squares/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Least squares: the normal equations, visually">
+<meta property="og:description" content="When Ax = b has no solution, least squares finds the x whose output Ax lies closest to b. Drop three marks onto a plane and predict the best line.">
+<meta property="og:url" content="https://www.sangathika.com/linear-algebra/least-squares/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/linear-algebra-least-squares.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Least squares lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Least squares","description":"When Ax = b has no solution, least squares finds the x whose output Ax lies closest to b. Drop three marks onto a plane and predict the best line.","url":"https://www.sangathika.com/linear-algebra/least-squares/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"least squares","url":"https://www.sangathika.com/linear-algebra/#term-least-squares"},{"@type":"DefinedTerm","name":"normal equations","url":"https://www.sangathika.com/linear-algebra/#term-normal-equations"}],"isPartOf":{"@type":"Course","name":"Linear algebra","url":"https://www.sangathika.com/linear-algebra/"},"position":16,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.sangathika.com/assets/cards/linear-algebra-least-squares.png","competencyRequired":[{"@type":"DefinedTerm","name":"dot product"},{"@type":"DefinedTerm","name":"systems of linear equations"},{"@type":"DefinedTerm","name":"projection"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Linear algebra","item":"https://www.sangathika.com/linear-algebra/"},{"@type":"ListItem","position":3,"name":"Least squares","item":"https://www.sangathika.com/linear-algebra/least-squares/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 16.1 to 16.3: the marks in space, two pictures of one gap, fifteen numbers in one arrow */
+#gapCv{aspect-ratio:5/4}
+#barCv{aspect-ratio:3/2}
+@media (max-width:600px){#gapCv{aspect-ratio:1/1}#barCv{aspect-ratio:4/5}}
+.eq.nowrap{white-space:nowrap}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Linear algebra</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Linear algebra · lesson 16</p>
+    <h1>Least squares</h1>
+    <p class="idea">When <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> has no solution, <strong>least squares</strong> finds the <span class="vec">x</span> whose output <span class="vec">A</span><span class="vec">x</span> lies closest to <span class="vec">b</span>.</p>
+    <p class="lede">What do you do when equations disagree? Three students of the fifteen from the Statistics leaf, students 7, 11 and 14, study 5, 8 and 11 hours a week and score 46, 79 and 76. A line mark = <span class="m">a</span> + <span class="m">s</span> × hours through all three would need <span class="m">a</span> + 5<span class="m">s</span> = 46, <span class="m">a</span> + 8<span class="m">s</span> = 79 and <span class="m">a</span> + 11<span class="m">s</span> = 76, and no <span class="m">a</span> and <span class="m">s</span> do that. In the plate the three marks are one point <span class="vec">b</span> = (46, 79, 76) in space, with one axis for each student. Every line gives a point <span class="vec">A</span><span class="vec">x</span> of a plane: its three predicted marks. Move it with the first two sliders. Which line brings <span class="vec">A</span><span class="vec">x</span> closest to <span class="vec">b</span>?</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Count the straight gap from <span class="vec">b</span> to <span class="vec">A</span><span class="vec">x</span> in space. Which line brings <span class="vec">A</span><span class="vec">x</span> closest to <span class="vec">b</span>?</p><div class="opts"><button class="opt" type="button">mark = 21 + 5 × hours, which passes exactly through students 7 and 14</button><button class="opt" type="button" data-correct>mark = 27 + 5 × hours, which passes through none of the three</button><button class="opt" type="button">mark = 36 + 4 × hours, the regression line of all fifteen, from Statistics lesson 8</button></div><p class="fb" hidden aria-live="polite">The gaps are 18, about 14.70 and about 15.39. The line through students 7 and 14 predicts (46, 61, 76) and leaves the gap (0, 18, 0): two students exactly, and one far off. mark = 27 + 5 × hours predicts (52, 67, 82) and leaves (−6, 12, −6), whose length is √216 ≈ 14.70. That gap meets the plane at a right angle: its dot product with the column of 1s, (1, 1, 1), is −6 + 12 − 6 = 0, and with the hours, (5, 8, 11), it is −30 + 96 − 66 = 0. The line of all fifteen is the best line for all fifteen, not for these three. The plate now draws the closest point and its gap in green.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../projection/">lesson 15, projection</a>: the closest point of a subspace, whose error is perpendicular to every column; <a href="../systems-of-linear-equations/">lesson 11, systems Ax = b</a>: three equations in two unknowns usually have no answer; and <a href="../../statistics/regression-line/">Statistics lesson 8, the best line: the regression line</a>: the line with the smallest sum of squared vertical gaps. The fifteen are invented students; their data are synthetic and free to reuse under CC0: <a href="../../statistics/data/fifteen.csv">the fifteen as a data file</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses three house words. An <a href="../#term-arrow">arrow</a> is a vector drawn from the origin. A <a href="../#term-recipe">recipe</a> is an amount of each arrow, added together. A <a href="../#term-machine">machine</a> is a matrix, read by what it does to every arrow.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-16-1">
+    <p class="plate-title"><b>Plate 16.1</b> · Drop the marks onto the plane</p>
+    <canvas id="heroCv" class="plane" aria-label="A view of space whose three axes are the marks of students 7, 11 and 14, shown by a key in the corner. A grey-blue plane holds every point the lines can predict, with a grid of lines. A crimson point b at (46, 79, 76) floats just off the plane. A grey-blue point Ax moves over the plane with two sliders, and a dashed slate line joins it to b. After the prediction, the closest point of the plane is drawn in green, with the green gap to b and a right-angle mark."></canvas>
+    <div class="ctl">
+      <label for="heroA">Intercept <span class="m">a</span>, the mark at 0 hours: <output id="heroAOut">40</output></label>
+      <input type="range" id="heroA" min="10" max="45" step="1" value="40">
+      <label for="heroS">Slope <span class="m">s</span>, marks per hour: <output id="heroSOut">3</output></label>
+      <input type="range" id="heroS" min="2.5" max="7.5" step="0.5" value="3">
+      <div class="row" role="group" aria-label="Jump to a line">
+        <button class="btn" type="button" id="heroTwo">Through students 7 and 14</button>
+        <button class="btn" type="button" id="heroAll">The line of all fifteen</button>
+        <button class="btn" type="button" id="heroFoot" disabled>The closest point</button>
+      </div>
+      <label for="heroTurn">Turn the view: <output id="heroTurnOut">90</output>°</label>
+      <input type="range" id="heroTurn" min="-180" max="180" step="1" value="90">
+      <label for="heroRaise">Raise the view: <output id="heroRaiseOut">30</output>°</label>
+      <input type="range" id="heroRaise" min="0" max="80" step="1" value="30">
+    </div>
+    <dl class="ro">
+      <dt>Mark =</dt><dd id="heroLine"></dd>
+      <dt><span class="vec">A</span><span class="vec">x</span>, the predictions</dt><dd id="heroAx"></dd>
+      <dt>Gap <span class="vec">b</span> − <span class="vec">A</span><span class="vec">x</span></dt><dd id="heroGap"></dd>
+      <dt>Its length</dt><dd id="heroLen"></dd>
+      <dt>Gap · 1s, gap · hours</dt><dd id="heroDots"></dd>
+    </dl>
+    <p class="status" id="heroStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 16.1: set the intercept and the slope of a line with the first two sliders, and turn the view with the other two. The plane is every recipe <span class="m">a</span>(1, 1, 1) + <span class="m">s</span>(5, 8, 11), drawn for intercepts from 10 to 45 and slopes from 2.5 to 7.5; it runs on through the origin, out of view, and the key in the corner shows the directions of the three axes. The closest point and its gap are drawn in green once you have answered the prediction. The students are invented, and their data are synthetic.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../vectors/" title="Lesson 1: Vectors" aria-label="Lesson 1: Vectors">01</a></li><li class="built"><a href="../linear-combinations/" title="Lesson 2: Adding and scaling vectors" aria-label="Lesson 2: Adding and scaling vectors">02</a></li><li class="built"><a href="../span/" title="Lesson 3: Span" aria-label="Lesson 3: Span">03</a></li><li class="built"><a href="../linear-independence/" title="Lesson 4: Linear independence" aria-label="Lesson 4: Linear independence">04</a></li><li class="built"><a href="../basis-and-coordinates/" title="Lesson 5: Basis and coordinates" aria-label="Lesson 5: Basis and coordinates">05</a></li><li class="built"><a href="../dot-product/" title="Lesson 6: Dot product" aria-label="Lesson 6: Dot product">06</a></li><li class="built"><a href="../linear-transformations/" title="Lesson 7: Matrices as machines" aria-label="Lesson 7: Matrices as machines">07</a></li><li class="built"><a href="../matrix-vector-multiplication/" title="Lesson 8: Matrix times vector" aria-label="Lesson 8: Matrix times vector">08</a></li><li class="built"><a href="../matrix-multiplication/" title="Lesson 9: Composition" aria-label="Lesson 9: Composition">09</a></li><li class="built"><a href="../determinant/" title="Lesson 10: Determinant" aria-label="Lesson 10: Determinant">10</a></li><li class="built"><a href="../systems-of-linear-equations/" title="Lesson 11: Systems Ax = b" aria-label="Lesson 11: Systems Ax = b">11</a></li><li class="built"><a href="../inverse-matrix/" title="Lesson 12: Inverse" aria-label="Lesson 12: Inverse">12</a></li><li><span title="Lesson 13: Elimination" aria-label="Lesson 13: Elimination">13</span></li><li class="built"><a href="../column-space-and-null-space/" title="Lesson 14: Column space, null space, rank" aria-label="Lesson 14: Column space, null space, rank">14</a></li><li class="built"><a href="../projection/" title="Lesson 15: Projection onto a subspace" aria-label="Lesson 15: Projection onto a subspace">15</a></li><li class="built current"><a href="../least-squares/" title="Lesson 16: Least squares" aria-label="Lesson 16: Least squares" aria-current="page">16</a></li><li><span title="Lesson 17: Orthonormal bases and Gram–Schmidt" aria-label="Lesson 17: Orthonormal bases and Gram–Schmidt">17</span></li><li class="built"><a href="../eigenvectors/" title="Lesson 18: Eigenvectors" aria-label="Lesson 18: Eigenvectors">18</a></li><li class="built"><a href="../diagonalisation/" title="Lesson 19: Change of basis and diagonalisation" aria-label="Lesson 19: Change of basis and diagonalisation">19</a></li><li><span title="Lesson 20: Symmetric matrices" aria-label="Lesson 20: Symmetric matrices">20</span></li><li><span title="Lesson 21: SVD" aria-label="Lesson 21: SVD">21</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from Statistics lesson 8 and lesson 15</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>The regression line of the fifteen, mark = 36 + 4 × hours, leaves fifteen residuals that add up to 0. Which other sum is also 0?</p><div class="opts"><button class="opt" type="button" data-correct>Each residual times its student's hours, added up</button><button class="opt" type="button">Each residual times its student's mark, added up</button><button class="opt" type="button">Each residual squared, added up</button></div><p class="fb" hidden aria-live="polite">The residuals times the hours add up to 0, the second check in <a href="../../statistics/regression-line/#l4">Layer 4 of Statistics lesson 8, the best line</a>. Times the marks they add up to 1,680, and squared they also add up to 1,680, the smallest sum of squares. This lesson reads the two sums that are 0 as two right angles.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Lesson 15 ended with a question: why does the error of a projection have to be perpendicular?</p><div class="opts"><button class="opt" type="button">Because the error always points straight down</button><button class="opt" type="button" data-correct>Because then, by Pythagoras, every other point of the subspace is further away</button><button class="opt" type="button">Because a perpendicular error has length 0</button></div><p class="fb" hidden aria-live="polite">With a right angle at the projection <span class="vec">p</span>, any other point <span class="vec">q</span> of the subspace makes a right-angled triangle, and |<span class="vec">b</span> − <span class="vec">q</span>|² = |<span class="vec">e</span>|² + |<span class="vec">p</span> − <span class="vec">q</span>|², as in <a href="../projection/#l1">Layer 1 of lesson 15, projection</a>. Straight down is perpendicular only to level ground, and the error is 0 only when <span class="vec">b</span> already lies in the subspace.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>The best line is a closest point</a></li>
+    <li><a href="#l2"><span>2</span>The normal equations</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: a charge and a price</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: least squares by hand</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: fifteen dimensions</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Why the best line is the closest point of a plane</h2>
+  </div>
+  <div class="prose">
+    <p>Write the three equations as one, <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span>, with the recipe <span class="vec">x</span> = (<span class="m">a</span>, <span class="m">s</span>):</p>
+  </div>
+  <div class="eq" aria-label="A equals the matrix with columns 1, 1, 1 and 5, 8, 11. A times x equals b, which is 46, 79, 76."><span style="white-space:nowrap"><span class="vec">A</span> = <span class="mat"><span>1</span><span>5</span><span>1</span><span>8</span><span>1</span><span>11</span></span></span>&emsp;<span style="white-space:nowrap"><span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> = (46, 79, 76)</span></div>
+  <div class="prose">
+    <p>Lesson 11 found that three equations in two unknowns usually have no answer. In the column picture the two columns, the 1s (1, 1, 1) and the hours (5, 8, 11), are arrows in space; their recipes fill only a plane, and <span class="vec">b</span> lies off it. Least squares asks for the next best thing: the recipe <span class="vec">x̂</span> (say x-hat) whose output <span class="vec">A</span><span class="vec">x̂</span> is closest to <span class="vec">b</span>. Books call <span class="vec">x̂</span> the least-squares solution, and the method ordinary or linear least squares.</p>
+    <p>What does closest mean? The gap <span class="vec">b</span> − <span class="vec">A</span><span class="vec">x</span> is an arrow in space, and its three numbers are the three students' gaps: each mark minus the mark the line predicts. For mark = 21 + 5 × hours they are (0, 18, 0). The length of the gap, squared, is its dot product with itself (lesson 6): the three squared gaps added up. So the line whose point <span class="vec">A</span><span class="vec">x</span> is closest to <span class="vec">b</span> is exactly the line with the smallest sum of squared gaps. That sum is what the name counts: the least squares.</p>
+  </div>
+  <div class="sub" style="padding-top:0">
+    <h3>One miss, measured three ways</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A drone</p>
+        <h3>A miss in a room</h3>
+        <p>A drone misses its landing pad by 3 m east, 4 m north and 12 m up. Each part is measured straight along its own direction, yet together they make one straight miss, √(3² + 4² + 12²) = 13 m long.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">The marks</p>
+        <h3>A miss in the space of marks</h3>
+        <p>A line misses three students by three gaps, each measured straight up or down in the cloud. Together they make one arrow in the space of marks, and its length is the root of the squared gaps added up.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>It is tempting to think that least squares cannot be a perpendicular drop, because its gaps are vertical, not at right angles to the line. Both pictures are right. In the cloud there are three gaps, each vertical. In the space of marks there is one gap, and the best line makes it perpendicular to the whole plane of recipes, as lesson 15 found for any closest point.</p>
+      <p>The comparison breaks in one place. The drone's three directions are directions of a room, while the space of marks has one direction for each student. Three students fit in a room. Fifteen need fifteen directions, so Layer 2 works there with numbers instead of a picture.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 16.2, the line mark = 27 + 5 × hours leaves the gaps −6, 12 and −6. What do the gaps add up to, and what do the gaps times the hours add up to?</summary>
+    <p>Both are 0: −6 + 12 − 6 = 0, and 5 × (−6) + 8 × 12 + 11 × (−6) = −30 + 96 − 66 = 0. They are the gap's dot products with the two columns, (1, 1, 1) and (5, 8, 11). Two right angles: this line's point is the closest point of the plane, and no line leaves a smaller sum of squares than 216.</p>
+  </details>
+  <div class="plate" id="plate-16-2">
+    <p class="plate-title"><b>Plate 16.2</b> · Two pictures of one gap</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="gapCv" class="plane drag" tabindex="0" aria-label="Hours a week across, from 0 to 12, and marks up, from 0 to 100. Three crimson points are students 7, 11 and 14. A grey-blue line runs through two round handles at 2 and 12 hours, which can be dragged up and down. A dashed crimson gap joins each student to the line, labelled with its size."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Drag a round handle up or down, or choose one with the left and right arrow keys and move it with the up and down keys. The readouts list the three gaps as one arrow.</p>
+        <div class="row" role="group" aria-label="Choose a line">
+          <button class="btn" type="button" id="gapTwo">Through students 7 and 14</button>
+          <button class="btn" type="button" id="gapBest">The least-squares line</button>
+          <button class="btn" type="button" id="gapFlat">Flat at 60</button>
+        </div>
+        <dl class="ro">
+          <dt>Mark =</dt><dd id="gapLine"></dd>
+          <dt>Gaps</dt><dd id="gapE"></dd>
+          <dt>Squares added</dt><dd id="gapSq"></dd>
+          <dt>Gap · 1s</dt><dd id="gapOne"></dd>
+          <dt>Gap · hours</dt><dd id="gapHrs"></dd>
+        </dl>
+        <p class="status" id="gapStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A line leaves three students the gaps 3, −4 and 12. How long is the gap arrow <span class="vec">b</span> − <span class="vec">A</span><span class="vec">x</span>?</p><div class="opts"><button class="opt" type="button">11, the gaps added up</button><button class="opt" type="button">19, the sizes of the gaps added up</button><button class="opt" type="button" data-correct>13</button></div><p class="fb" hidden aria-live="polite">The length squared is the gap's dot product with itself: 9 + 16 + 144 = 169, so the length is 13, like the drone's miss. Lengths at right angles do not add like numbers, and the sum of squares, 169, is the number least squares makes small.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Plate 16.1 has three axes. What does one point of that space list?</p><div class="opts"><button class="opt" type="button">One student's hours, mark and number, as a cloud drawn in 3D</button><button class="opt" type="button" data-correct>Three marks, one for each of students 7, 11 and 14</button><button class="opt" type="button">An intercept, a slope and a gap</button></div><p class="fb" hidden aria-live="polite">Each axis is one student's mark, so a point lists three marks: <span class="vec">b</span> lists the marks they scored, and <span class="vec">A</span><span class="vec">x</span> the marks a line predicts. The cloud of Statistics lesson 6 has one point for each student; this space has one axis for each student, and the whole cloud's marks are one point.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Least squares: the normal equations</h2>
+  </div>
+  <div class="prose">
+    <p>Lesson 15 found the projection of <span class="vec">b</span> onto the column space of <span class="vec">A</span> from one condition, that the error is perpendicular to every column: <span class="vec">A</span><sup>T</sup>(<span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span>) = 0. Multiplied out, it reads</p>
+  </div>
+  <div class="eq nowrap" aria-label="A transpose A x-hat equals A transpose b."><span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">x̂</span> = <span class="vec">A</span><sup>T</sup><span class="vec">b</span></div>
+  <div class="prose">
+    <p>These are the <strong>normal equations</strong>; normal is an old word for perpendicular. When the columns of <span class="vec">A</span> are independent (lesson 4), <span class="vec">A</span><sup>T</sup><span class="vec">A</span> can be undone (lesson 12) and the normal equations have exactly one answer, <span class="vec">x̂</span>. That is <strong>least squares</strong>: <span class="vec">A</span><span class="vec">x̂</span> is the projection of <span class="vec">b</span>, and |<span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span>|², the sum of squared gaps, is as small as it can be.</p>
+    <p>Read them row by row. Row 1 of <span class="vec">A</span><sup>T</sup> is the column of 1s, so the first equation says that the gaps add up to 0. Row 2 is the hours, so the second says that the gaps times the hours add up to 0. These are the two checks of <a href="../../statistics/regression-line/#l4">Layer 4 of Statistics lesson 8, the best line</a>, read as two right angles.</p>
+    <p>For the three students, <span class="vec">A</span><sup>T</sup><span class="vec">A</span> holds the dot products of the columns with each other: 1 + 1 + 1 = 3, 5 + 8 + 11 = 24 and 25 + 64 + 121 = 210. <span class="vec">A</span><sup>T</sup><span class="vec">b</span> holds their dot products with <span class="vec">b</span>: 46 + 79 + 76 = 201 and 230 + 632 + 836 = 1,698. So</p>
+  </div>
+  <div class="eq" aria-label="3 a plus 24 s equals 201, and 24 a plus 210 s equals 1,698."><span style="white-space:nowrap">3<span class="m">a</span> + 24<span class="m">s</span> = 201</span>&emsp;<span style="white-space:nowrap">24<span class="m">a</span> + 210<span class="m">s</span> = 1,698</span></div>
+  <div class="prose">
+    <p>Take 8 times the first equation from the second, as lesson 11 did: 18<span class="m">s</span> = 90, so <span class="m">s</span> = 5, and then 3<span class="m">a</span> = 201 − 120, so <span class="m">a</span> = 27. The line is mark = 27 + 5 × hours, the hero's answer.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: for all fifteen students, <span class="vec">A</span> has fifteen rows. How big is <span class="vec">A</span><sup>T</sup><span class="vec">A</span>?</summary>
+    <p>Still 2 by 2. Its entries are the dot products of the two columns with each other, and there are two columns however many students there are. The fifteen students make the dot products longer, not the system bigger.</p>
+  </details>
+  <div class="prose">
+    <p>Now all fifteen. <span class="vec">A</span> has fifteen rows, each a 1 and that student's hours, and <span class="vec">b</span> holds the fifteen marks. <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="mat"><span>15</span><span>90</span><span>90</span><span>675</span></span>: fifteen 1s, the hours added up, and the hours squared and added up. <span class="vec">A</span><sup>T</sup><span class="vec">b</span> = (900, 5,940): the marks added up, and each mark times its hours, added up. Take 6 times the first equation from the second: 135<span class="m">s</span> = 540, so <span class="m">s</span> = 4, and then 15<span class="m">a</span> = 900 − 360, so <span class="m">a</span> = 36.</p>
+    <p>That is mark = 36 + 4 × hours, the regression line of <a href="../../statistics/regression-line/#l2">Statistics lesson 8</a>, found there by completing a square and found here as a projection in fifteen dimensions. <span class="vec">A</span><span class="vec">x̂</span> lists the fifteen predictions, the error lists the fifteen residuals, and |<span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span>|² = 1,680.</p>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>normalEquations</code>, which takes two columns and <span class="vec">b</span> (arrows of any length, one number for each equation) and returns <span class="vec">A</span><sup>T</sup><span class="vec">A</span>, written row by row as lesson 7's matrices are, and <span class="vec">A</span><sup>T</sup><span class="vec">b</span>. Lesson 11's <code>solve</code> then finds <span class="vec">x̂</span>, and lesson 15's <code>project</code> finds the same recipe as a projection.</p>
+<pre><code>var cols = [[1, 1, 1], [5, 8, 11]], b = [46, 79, 76];   // students 7, 11 and 14
+var n = normalEquations(cols, b);
+n.AtA                          // [3, 24, 24, 210]
+n.Atb                          // [201, 1698]
+solve(n.AtA, n.Atb).x          // [27, 5]: mark = 27 + 5 × hours
+project(b, cols).e             // [-6, 12, -6]: the gaps, perpendicular to both columns
+
+// all fifteen (statistics/data/fifteen.csv)
+var hours = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var marks = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+var ones  = hours.map(function(){ return 1; });
+normalEquations([ones, hours], marks)   // { AtA: [15, 90, 90, 675], Atb: [900, 5940] }
+project(marks, [ones, hours]).x         // [36, 4]: Statistics lesson 8's line</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Three students study 2, 4 and 6 hours. A line leaves them the gaps 5, −2 and −3, which add up to 0. Is it the least-squares line?</p><div class="opts"><button class="opt" type="button">Yes: the gaps add up to 0</button><button class="opt" type="button" data-correct>No: the gaps times the hours do not add up to 0</button><button class="opt" type="button">Yes: no gap is larger than 5</button></div><p class="fb" hidden aria-live="polite">2 × 5 + 4 × (−2) + 6 × (−3) = 10 − 8 − 18 = −16. The gap is perpendicular to the column of 1s but not to the hours: one right angle where a plane needs two, as lesson 15's board did. Both normal equations must hold.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>For the fifteen, least squares gives <span class="vec">x̂</span> = (36, 4). What is <span class="vec">A</span><span class="vec">x̂</span>?</p><div class="opts"><button class="opt" type="button"><span class="vec">b</span>, the fifteen marks: least squares solves <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> after all</button><button class="opt" type="button" data-correct>The fifteen marks the line predicts: the point of the column space nearest <span class="vec">b</span></button><button class="opt" type="button">The fifteen residuals</button></div><p class="fb" hidden aria-live="polite"><span class="vec">A</span><span class="vec">x̂</span> is the line's fifteen predictions, 36 + 4 × each student's hours: the projection of <span class="vec">b</span> onto the column space. <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> still has no answer; the residuals are what is left over, <span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: a shop's fixed charge and price fitted to its bills, least squares by hand with a column that repeats another, and the fifteen as one arrow in fifteen dimensions. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Least squares at work: a fixed charge and a price</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Three bills that do not quite agree give one fixed charge and one price, and each column is one term of a model.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A small shop pays a fixed charge for electricity each month, plus a price for each unit it uses. Three months of bills read 100 units for 1,900 rupees, 200 units for 3,000 and 300 units for 3,800. No single charge and price fit all three, because the meter is read on different days. The shop and its bills are invented for this lesson.</p>
+    <p>The columns are the 1s, for the charge <span class="m">c</span>, and the units (100, 200, 300), for the price <span class="m">k</span>; <span class="vec">b</span> is the bills. Then <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="mat"><span>3</span><span>600</span><span>600</span><span>140,000</span></span> and <span class="vec">A</span><sup>T</sup><span class="vec">b</span> = (8,700, 1,930,000).</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: what fixed charge and what price does least squares give?</summary>
+    <p>1,000 rupees and 9.5 rupees a unit. Take 200 times the first equation from the second: 20,000<span class="m">k</span> = 190,000, so <span class="m">k</span> = 9.5, and 3<span class="m">c</span> = 8,700 − 5,700, so <span class="m">c</span> = 1,000. The line predicts 1,950, 2,900 and 3,850, and leaves the gaps −50, 100 and −50: they add up to 0, and so do the gaps times the units, −5,000 + 20,000 − 15,000.</p>
+  </details>
+  <div class="prose">
+    <p>A line is one choice of columns. Each column is one term of a model: the 1s give the part that stays fixed, and the units the part that grows with them. A model with a third column, such as the units squared, has three amounts, and its normal equations are three equations; each new column can only bring the plane of recipes closer to <span class="vec">b</span>. The <a href="../applications/linear-regression/">regression fruit</a> chooses columns this way for the fifteen.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>The shop's fitted line is bill = 1,000 + 9.5 × units. What does it predict for a month of 250 units?</p><div class="opts"><button class="opt" type="button" data-correct>3,375 rupees</button><button class="opt" type="button">3,400 rupees, halfway between the bills for 200 and 300 units</button><button class="opt" type="button">2,375 rupees</button></div><p class="fb" hidden aria-live="polite">1,000 + 9.5 × 250 = 1,000 + 2,375 = 3,375. A prediction is read from the fitted line, not from the bills, which the line does not pass through: halfway between the line's own 2,900 and 3,850 is 3,375 too. 2,375 leaves out the fixed charge.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Least squares by hand, and a column that repeats another</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Four steps by hand, and what happens to the answer when one column is a recipe of the others.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div><p><strong>Columns.</strong> Write one column for each term of the model and one row for each equation; <span class="vec">b</span> holds the right sides.</p></div></li>
+    <li><div><p><strong>Dot products.</strong> <span class="vec">A</span><sup>T</sup><span class="vec">A</span> holds every column dotted with every column, so its top right entry equals its bottom left: it is symmetric, lesson 8's word. <span class="vec">A</span><sup>T</sup><span class="vec">b</span> holds every column dotted with <span class="vec">b</span>.</p></div></li>
+    <li><div><p><strong>Solve.</strong> Two equations in two amounts, by taking a multiple of one from the other (lesson 11) or with the inverse of <span class="vec">A</span><sup>T</sup><span class="vec">A</span> (lesson 12).</p></div></li>
+    <li><div><p><strong>Check.</strong> The gaps <span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span> must be perpendicular to every column. For the three students, (−6, 12, −6) · (1, 1, 1) = 0 and (−6, 12, −6) · (5, 8, 11) = 0.</p></div></li>
+  </ol>
+  <div class="prose">
+    <p>Lesson 4 warned that a column which is a recipe of the other columns leaves some calculations with no single best answer. Here is one. Add to <span class="vec">A</span> a third column, the three students' hours in minutes, (300, 480, 660), which is 60 times the hours.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: with the columns 1s, hours and minutes, is the closest point of the three students still one point?</summary>
+    <p>Yes, (52, 67, 82), as before. The minutes add nothing to the plane of recipes (lesson 4), and the closest point depends only on the plane, as lesson 15's Layer 4 found. What changes is the recipe: 27 + 5 × hours, 27 + minutes ÷ 12 and 27 + 2 × hours + minutes ÷ 20 all predict 52, 67 and 82.</p>
+  </details>
+  <div class="prose">
+    <p>The normal equations show it. <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is now 3 by 3,</p>
+  </div>
+  <div class="eq" aria-label="A transpose A equals the matrix with rows 3, 24, 1,440; 24, 210, 12,600; and 1,440, 12,600, 756,000."><span style="white-space:nowrap"><span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="mat m3"><span>3</span><span>24</span><span>1,440</span><span>24</span><span>210</span><span>12,600</span><span>1,440</span><span>12,600</span><span>756,000</span></span></span></div>
+  <div class="prose">
+    <p>and its third column is 60 times its second. So it crushes space onto a plane (lesson 14) and cannot be undone, and the normal equations have endlessly many answers, every one with the same <span class="vec">A</span><span class="vec">x̂</span>. The closest point is always one point; the recipe is one only when the columns are independent. In practice a column that repeats the others is dropped before fitting.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>For the fifteen, a third column is added to the 1s and the hours: each student's hours in minutes. What do the normal equations give now?</p><div class="opts"><button class="opt" type="button">No answer, because <span class="vec">A</span><sup>T</sup><span class="vec">A</span> cannot be undone</button><button class="opt" type="button">Exactly one answer, a better line, because there are more columns</button><button class="opt" type="button" data-correct>Endlessly many answers, all giving the line mark = 36 + 4 × hours</button></div><p class="fb" hidden aria-live="polite">The minutes are 60 times the hours, so they add nothing to the column space, and the closest point is the same fifteen predictions. The normal equations always have an answer, because the projection always exists; here they have endlessly many, such as (36, 4, 0) and (36, 0, 1/15), because the recipe of a point is no longer unique.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">The fifteen as one arrow in fifteen dimensions</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">The marks, the predictions and the error make a right-angled triangle with fifteen numbers in each side.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Layer 2 found the line of all fifteen with numbers, because no picture holds fifteen directions. Plate 16.3 draws instead the three arrows of that layer, each with fifteen numbers: the marks <span class="vec">b</span>, the predictions <span class="vec">A</span><span class="vec">x̂</span>, and the error <span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span>, one bar for each student.</p>
+    <p>For the least-squares line the error is perpendicular to the column of 1s and to the hours, so it is perpendicular to <span class="vec">A</span><span class="vec">x̂</span> as well, which is a recipe of them. Then <span class="vec">b</span>, <span class="vec">A</span><span class="vec">x̂</span> and the error make a right-angled triangle in fifteen dimensions, and Pythagoras holds:</p>
+  </div>
+  <div class="eq" aria-label="The length of b squared equals the length of A x-hat squared plus the length of the error squared: 57,840 equals 56,160 plus 1,680."><span style="white-space:nowrap">|<span class="vec">b</span>|² = |<span class="vec">A</span><span class="vec">x̂</span>|² + |<span class="vec">b</span> − <span class="vec">A</span><span class="vec">x̂</span>|²</span>&emsp;<span style="white-space:nowrap">57,840 = 56,160 + 1,680</span></div>
+  <details class="predict">
+    <summary>Predict first: does the same sum hold for the hook's line, mark = 27 + 5 × hours, used on all fifteen?</summary>
+    <p>No. Its error is not perpendicular to the columns: its dot product with the 1s is 45 and with the hours 135. Its predictions give 52,110 and its error 1,950, which add up to 54,060, not 57,840. Try it in Plate 16.3.</p>
+  </details>
+  <div class="plate" id="plate-16-3">
+    <p class="plate-title"><b>Plate 16.3</b> · Fifteen numbers in one arrow</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <canvas id="barCv" class="plane" aria-label="Three rows of fifteen bars, one bar for each student, numbered 1 to 15. The top row is the marks b, in crimson. The middle row is the marks a line predicts, in grey-blue. The bottom row is the error, each mark minus its prediction, drawn above or below a middle line."></canvas>
+      </div>
+      <div class="side-col">
+        <p style="margin:0">Choose a line for all fifteen students. The bars show the three arrows, and the readouts give their dot products and squared lengths.</p>
+        <div class="row" role="group" aria-label="Choose a line">
+          <button class="tog" type="button" data-r="36,4" aria-pressed="true">36 + 4 × hours, least squares</button>
+          <button class="tog" type="button" data-r="27,5" aria-pressed="false">27 + 5 × hours, the hook's line</button>
+          <button class="tog" type="button" data-r="21,5" aria-pressed="false">21 + 5 × hours</button>
+        </div>
+        <dl class="ro">
+          <dt>Error · 1s</dt><dd id="barOne"></dd>
+          <dt>Error · hours</dt><dd id="barHrs"></dd>
+          <dt>|<span class="vec">A</span><span class="vec">x</span>|² + |error|²</dt><dd id="barSum"></dd>
+          <dt>|<span class="vec">b</span>|²</dt><dd id="barB"></dd>
+        </dl>
+        <p class="status" id="barStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>One more reading: the cost. However many students there are, <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is 2 by 2, so the whole fit is five sums, (15, 90, 675, 900, 5,940), and two equations. With a million students it is still five sums and two equations. Lesson 15's Layer 5 showed that perpendicular columns turn each amount into a separate shadow. Lesson 17, orthonormal bases, still to be written, makes any columns perpendicular, and careful software works that way, because forming <span class="vec">A</span><sup>T</sup><span class="vec">A</span> can magnify small rounding errors.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">When <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> has no solution, least squares solves the normal equations <span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">x̂</span> = <span class="vec">A</span><sup>T</sup><span class="vec">b</span>: <span class="vec">A</span><span class="vec">x̂</span> is the projection of <span class="vec">b</span> onto the column space, and the gaps, vertical in the cloud, are one perpendicular drop in the space of marks.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-16-1" data-level="seed" data-mode="number" data-answer="8.8">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The line through the origin</h3></div>
+  <p class="needs">Needs: this lesson (the normal equations), and lesson 15 (projection onto a line).</p>
+  <p>Fit the line mark = <span class="m">s</span> × hours to all fifteen students: one column, the fifteen hours, and no column of 1s, so the line must pass through (0, 0). Which slope <span class="m">s</span> does least squares give?</p>
+  <form class="commit"><label><span>The slope, in marks per hour</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>With one column <span class="vec">h</span>, <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is one number, <span class="vec">h</span> · <span class="vec">h</span>, and <span class="vec">A</span><sup>T</sup><span class="vec">b</span> is one number, <span class="vec">h</span> · <span class="vec">b</span>.</p></details><details class="hint"><summary>Hint 2</summary><p>Both numbers already appear in Layer 2, inside <span class="vec">A</span><sup>T</sup><span class="vec">A</span> and <span class="vec">A</span><sup>T</sup><span class="vec">b</span> for the fifteen.</p></details><details class="hint"><summary>Hint 3</summary><p>The one normal equation is (<span class="vec">h</span> · <span class="vec">h</span>) <span class="m">s</span> = <span class="vec">h</span> · <span class="vec">b</span>.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>With one column the normal equation is one number: 675<span class="m">s</span> = 5,940, from the hours squared and added up and each mark times its hours, added up. So <span class="m">s</span> = 5,940 ÷ 675 = <strong>8.8</strong>, lesson 15's line formula (<span class="vec">a</span> · <span class="vec">b</span>) ÷ (<span class="vec">a</span> · <span class="vec">a</span>) with 15 numbers in each arrow.</p><p>The line is much steeper than 4 marks an hour, because it must start at (0, 0) and still reach marks near 60 at 6 hours. Its error is perpendicular to the hours but not to the 1s, so its gaps no longer add up to 0: they add up to 900 − 8.8 × 90 = 108. Leaving out a column always leaves a sum of squares at least as large; the <a href="../applications/linear-regression/">regression fruit</a> compares such models.</p></details>
+</article>
+<article class="challenge" id="challenge-16-2" data-level="branch" data-mode="ordered" data-answer="60, 4">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Measure the hours from 6</h3></div>
+  <p class="needs">Needs: this lesson (the normal equations), lesson 15 (Layer 5: perpendicular columns), and Statistics lessons 2 and 7 (the sums 135 and 540).</p>
+  <p>Keep the column of 1s, but replace the column of hours by each student's hours minus 6, the mean: (−4, −3, −3, −2.5, …, 5, 5). Fit the fifteen marks by least squares with these two columns. Enter the recipe, the amount of the 1s then the amount of the new column.</p>
+  <form class="commit"><label><span>The recipe, two numbers in order</span><input name="a" type="text" inputmode="text" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Find the dot product of the new column with the column of 1s.</p></details><details class="hint"><summary>Hint 2</summary><p>It is 0, so <span class="vec">A</span><sup>T</sup><span class="vec">A</span> has 0 off its diagonal, and each normal equation holds one amount, as in lesson 15's Layer 5.</p></details><details class="hint"><summary>Hint 3</summary><p>The new column dotted with itself is 135, from Statistics lesson 2. Dotted with the marks, it is the 540 of Statistics lesson 7, because the new column dotted with a column of 60s is 0.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Call the new column <span class="vec">d</span>. The hours add up to 90, so <span class="vec">d</span> adds up to 90 − 15 × 6 = 0: it is perpendicular to the 1s. So <span class="vec">A</span><sup>T</sup><span class="vec">A</span> = <span class="mat"><span>15</span><span>0</span><span>0</span><span>135</span></span>, and each amount is a separate shadow: 900 ÷ 15 = 60 for the 1s, and <span class="vec">d</span> · <span class="vec">b</span> ÷ <span class="vec">d</span> · <span class="vec">d</span> = 540 ÷ 135 = 4 for <span class="vec">d</span>. The recipe is <strong>(60, 4)</strong>.</p><p>It is the same line: 60 + 4 × (hours − 6) = 36 + 4 × hours. Only the recipe changed, because the columns changed, as in lesson 15's Layer 4; the plane of recipes is the same. Measuring the hours from their mean makes the two columns perpendicular, which is why Statistics lesson 8 could put the line through the mean point first and find the slope afterwards. Lesson 17 turns this one step into a method, Gram–Schmidt, for any columns.</p></details>
+</article>
+<article class="challenge" id="challenge-16-3" data-level="canopy" data-mode="number" data-answer="3.2" data-tolerance="0.01">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>One amount at a time</h3></div>
+  <p class="needs">Needs: this lesson, and <a href="../../statistics/mean-and-median/#l5">Layer 5 of Statistics lesson 1, the middle</a> (the best single guess); the Differentiation leaf, still to be written, gives a second route.</p>
+  <p>Here is another way towards the best line for the fifteen: improve one amount at a time. Start with the slope 3. First find the intercept that gives the smallest sum of squared gaps for that slope. Then hold that intercept and find the slope that gives the smallest sum of squared gaps. What slope do you reach?</p>
+  <form class="commit"><label><span>The slope after one round</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>With the slope held at 3, each student's mark minus 3 × hours is one number, and the intercept is one guess for all fifteen of them.</p></details><details class="hint"><summary>Hint 2</summary><p>The squared misses of one guess are smallest at the mean, so the intercept is the mean of mark minus 3 × hours: 60 − 3 × 6.</p></details><details class="hint"><summary>Hint 3</summary><p>With the intercept held, the slope is a problem with one column, the hours, and the target each mark minus the intercept, as in the Seed.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>With the slope 3, the best intercept is the mean of mark − 3 × hours, (900 − 270) ÷ 15 = 42. With the intercept 42, the best slope comes from one column: (<span class="vec">h</span> · (<span class="vec">b</span> − 42)) ÷ (<span class="vec">h</span> · <span class="vec">h</span>) = (5,940 − 42 × 90) ÷ 675 = 2,160 ÷ 675 = <strong>3.2</strong>.</p><p>Go round again and the slopes run 3.36, 3.488, and on towards 4. Each round closes the gap to 4 by a fifth: 1, then 0.8, then 0.64. The factor 0.8 is (90 × 90) ÷ (15 × 675), the square of the cosine of the angle between the column of 1s and the hours, which is about 26.57° in fifteen dimensions. Columns far from perpendicular make slow rounds; perpendicular columns, as in the Branch, finish in one.</p><p>With derivatives the same two steps read differently. The sum of squared gaps changes with the intercept at the rate −2 × (the gaps added up), and with the slope at −2 × (the gaps times the hours, added up). Setting both rates to 0 gives exactly the two normal equations. Walking downhill on that sum, step after step, is the gradient descent fruit of the Differentiation leaf, still to be written.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 17, orthonormal bases</b></p>
+  <p>This lesson read the best line as the projection of the marks onto the plane of two columns, and wrote the condition as the normal equations, <span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">x̂</span> = <span class="vec">A</span><sup>T</sup><span class="vec">b</span>. The <a href="../applications/linear-regression/">regression fruit</a> chooses other columns for the fifteen and compares the models they make. Lesson 17, orthonormal bases and Gram–Schmidt, makes any columns perpendicular, so that the normal equations fall apart into separate shadows.</p>
+  <p class="exit">In lesson 11's language, what is least squares doing?</p>
+  <p class="small">Lesson 17 is still to be written.</p>
+  <p>Go on to <a href="../applications/linear-regression/">the regression fruit</a>, or <a href="../">back to the Linear algebra leaf</a>, where every lesson is listed.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page comes after Statistics lesson 8, which taught the least-squares line by completing a square, and after lesson 15, which found the closest point of a subspace. It joins them: the best line is the projection of the marks onto the column space of a matrix with a column of 1s and a column of hours. It starts with three of the fifteen, so that the space of marks is a space a learner can turn, and then does all fifteen with numbers. The warm-up draws on Statistics lesson 8 (the residuals times the hours add up to 0) and lesson 15 (its exit question). The lesson hands the regression fruit the normal equations and the reading of each column as one term of a model, and hands lesson 17 the observation that perpendicular columns make each amount a shadow.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 16.1 lets the learner move the point of a line over the plane before any term is defined. The gap, its length and its dot products with the columns stay hidden until the hero prediction is committed, so the prediction is made from the picture.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which of three lines comes closest: the line through two of the students exactly (the gap 18), the least-squares line (about 14.70), or the fifteen's regression line (about 15.39), which is best for the fifteen but not for these three. Layer 1 asks what the gaps and the gaps times the hours add up to; Layer 2 asks how big <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is for fifteen rows; Layer 3 asks for the shop's charge and price; Layer 4 asks whether a repeated column changes the closest point; Layer 5 asks whether Pythagoras holds for a line that is not the least-squares line.</li>
+      <li><strong>Misconception first.</strong> "Least squares cannot be a perpendicular drop, because its gaps are vertical" (the misconception that Statistics lesson 8 left standing on purpose) is cleared in Layer 1 by a pair: a drone that misses its pad by 3 m, 4 m and 12 m along three directions, one straight miss of 13 m, against three students' vertical gaps, one arrow in the space of marks. The pair breaks because the drone's directions belong to a room, while the space of marks has one direction for each student, which leads to fifteen dimensions in Layer 2.</li>
+      <li><strong>Principle.</strong> The gap <span class="vec">b</span> − <span class="vec">A</span><span class="vec">x</span> lists the students' gaps, and its squared length is their sum of squares, so the smallest sum of squares is the closest point, the projection of lesson 15.</li>
+      <li><strong>Statement.</strong> The normal equations <span class="vec">A</span><sup>T</sup><span class="vec">A</span><span class="vec">x̂</span> = <span class="vec">A</span><sup>T</sup><span class="vec">b</span>, named here (lesson 15 derived them without the name); one answer when the columns are independent; row by row, the two checks of Statistics lesson 8; solved for the three students, (27, 5), and for the fifteen, (36, 4). sam.js gains <code>normalEquations</code>.</li>
+      <li><strong>Application.</strong> An invented shop's three electricity bills give a fixed charge of 1,000 rupees and a price of 9.5 rupees a unit; each column is one term of a model, and the regression fruit chooses columns.</li>
+      <li><strong>Specifics.</strong> Four steps by hand; <span class="vec">A</span><sup>T</sup><span class="vec">A</span> is symmetric; a column of minutes beside the hours keeps the closest point (52, 67, 82) and leaves endlessly many recipes, because <span class="vec">A</span><sup>T</sup><span class="vec">A</span> crushes space. This pays lesson 4's promise that dependent columns leave least squares without a single answer.</li>
+      <li><strong>Exploration.</strong> The marks, predictions and error of the fifteen as three arrows with fifteen numbers: Pythagoras, 57,840 = 56,160 + 1,680, holds only for the least-squares line. The cost argument (five sums and two equations for any number of students) and a pointer to lesson 17.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the gap arrow's length is the gaps added up. Q2: the space of Plate 16.1 is the cloud drawn in 3D. Q3: gaps that add up to 0 are enough. Q4: least squares solves <span class="vec">A</span><span class="vec">x</span> = <span class="vec">b</span> after all. Q5: a prediction is read from the data, not from the fitted line. Q6: a repeated column leaves no answer, or a better one.</li>
+      <li><strong>Challenges.</strong> Seed 16.1 is hard only in its route: one column turns the normal equations into lesson 15's division, and both numbers are already on the page; its answer, 8.8, is not. Branch 16.2 is hard because it needs a reframe the page does not state: measuring the hours from their mean makes the columns perpendicular, so the normal equations split into two shadows (lesson 15's Layer 5); it is the first step of Gram–Schmidt and explains why Statistics lesson 8 went through the mean point first. Canopy 16.3 is hard because it invents a method: one amount at a time, with Statistics lesson 1's best single guess for the intercept and the Seed's one-column fit for the slope; its solution finds the rate 0.8, the squared cosine of the angle between the columns, and reaches the normal equations again through derivatives, a seed for the gradient descent fruit. No layer or plate works any of them, and no plate offers the line through the origin or the hours measured from 6.</li>
+      <li><strong>Plate purposes.</strong> Plate 16.1: the three marks are one point off a plane of predictions, and the least-squares line is the foot of a perpendicular drop. Plate 16.2: the same line in the cloud, where the three vertical gaps are the three numbers of one arrow, and both dot products are 0 only for the least-squares line. Plate 16.3: the fifteen as three arrows of fifteen numbers, where Pythagoras holds only for the least-squares line.</li>
+      <li><strong>Choices recorded.</strong> Students 7, 11 and 14 were chosen by a search of all 455 sets of three for whole intercepts and slopes; their hours, 5, 8 and 11, are evenly spaced, and their line, 27 + 5 × hours, leaves the gaps −6, 12 and −6. The marks <span class="vec">b</span> and the students are crimson; the plane, the line and the predictions grey-blue; the gap slate until it is the closest one, then green. The fifteen are synthetic and CC0, as the Statistics leaf publishes them. The shop's bills are invented. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 16.1 to 16.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (dot, project, normalEquations, solve); drawing from PL in assets/plane.js.
+   Plate 16.1 projects space onto the canvas as lesson 15's Plate 15.1 does, and fits its view to the canvas. */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, fmt = P.fmt, clamp = P.clamp;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function triple(q){ return '(' + q.map(function(n){ return fmt(n); }).join(',\u00a0') + ')'; }
+function size(u){ return Math.sqrt(dot(u, u)); }
+function mix(s, u, t, w){ return u.map(function(x, i){ return s * x + t * w[i]; }); }
+function minus(u, w){ return u.map(function(x, i){ return x - w[i]; }); }
+function thousands(n){ var s = fmt(n, 2); return Math.abs(n) >= 1000 ? s.replace(/^(−?)(\d+)(\d{3})/, '$1$2,$3') : s; }
+function lineText(a, s){ return 'mark = ' + fmt(a) + (s < 0 ? ' − ' : ' + ') + fmt(Math.abs(s)) + ' × hours'; }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)); }); }
+/* the three students of the hook, 7, 11 and 14, and the fifteen (../../statistics/data/fifteen.csv) */
+var ONE3 = [1, 1, 1], H3 = [5, 8, 11], B3 = [46, 79, 76];
+var HOURS = [2, 3, 3, 3.5, 3.5, 4, 5, 5, 5.5, 6, 8, 9.5, 10, 11, 11];
+var MARKS = [53, 33, 38, 39, 62, 69, 46, 56, 47, 78, 79, 68, 75, 76, 81];
+var ONES = HOURS.map(function(){ return 1; });
+var FIT3 = project(B3, [ONE3, H3]);
+
+/* ========== Plate 16.1: drop the marks onto the plane ========== */
+(function(){
+  var cv = $('heroCv'), p = new P.Plane(cv, { x0: -1, x1: 1, y0: -1, y1: 1 });
+  var a = 40, s = 3, th = +$('heroTurn').value, ph = +$('heroRaise').value, predicted = false;
+  var sA = $('heroA'), sS = $('heroS'), turn = $('heroTurn'), raise = $('heroRaise'), st = $('heroStatus');
+  var A0 = 10, A1 = 45, S0 = 2.5, S1 = 7.5, FOOT = FIT3.p, U1 = ONE3.map(function(x){ return x / Math.sqrt(3); });
+  function proj(q){
+    var t = th * Math.PI / 180, f = ph * Math.PI / 180;
+    var Rt = [-Math.sin(t), Math.cos(t), 0], Up = [-Math.sin(f) * Math.cos(t), -Math.sin(f) * Math.sin(t), Math.cos(f)];
+    return [dot(q, Rt), dot(q, Up)];
+  }
+  /* fit the view to the drawn part of the plane and b, with equal units across and up */
+  function fitView(){
+    var pts = [B3, mix(A0, ONE3, S0, H3), mix(A1, ONE3, S0, H3), mix(A0, ONE3, S1, H3), mix(A1, ONE3, S1, H3)].map(proj);
+    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    pts.forEach(function(q){ x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
+    var u = Math.max((x1 - x0) / p.W, (y1 - y0) / (p.H * 0.82)) * 1.12, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    p.r = { x0: cx - p.W * u / 2, x1: cx + p.W * u / 2, y0: cy - p.H * u * 0.42, y1: cy + p.H * u * 0.58 };
+  }
+  function seg(q0, q1, col, o){ var u = proj(q0), w = proj(q1); p.line(u[0], u[1], w[0], w[1], col, o); }
+  function at(q, txt, col, dx, dy, font){ var u = proj(q); p.text(txt, u[0], u[1], col, { font: font || P.VFONT, dx: dx || 0, dy: dy || 0 }); }
+  /* the key: the directions of the three axes, drawn from a fixed corner of the canvas */
+  function key(){
+    var c = p.ctx, ox = 50, oy = p.H - 36, L = 28;
+    c.save(); c.globalAlpha = 0.85;
+    [[[1, 0, 0], '7'], [[0, 1, 0], '11'], [[0, 0, 1], '14']].forEach(function(ax){
+      var d = proj(ax[0]), ex = ox + d[0] * L, ey = oy - d[1] * L;
+      c.strokeStyle = C.muted; c.lineWidth = 1.5; c.beginPath(); c.moveTo(ox, oy); c.lineTo(ex, ey); c.stroke();
+      c.font = '10.5px ' + P.MONO; c.fillStyle = C.muted; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(ax[1], ox + d[0] * (L + 10), oy - d[1] * (L + 10));
+    });
+    c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText('axes: students', 8, oy - 44);
+    c.restore();
+  }
+  function draw(){
+    p.fit(); fitView();
+    var c = p.ctx, k;
+    key();
+    /* the plane: recipes a(1, 1, 1) + s(5, 8, 11), intercepts 10 to 45 and slopes 2.5 to 7.5 */
+    var corners = [[A0, S0], [A1, S0], [A1, S1], [A0, S1]].map(function(r){ return proj(mix(r[0], ONE3, r[1], H3)); });
+    c.save(); c.fillStyle = C.av; c.globalAlpha = 0.16; c.beginPath();
+    corners.forEach(function(q, i){ if (i) c.lineTo(p.X(q[0]), p.Y(q[1])); else c.moveTo(p.X(q[0]), p.Y(q[1])); });
+    c.closePath(); c.fill(); c.restore();
+    for (k = A0; k <= A1; k += 5) seg(mix(k, ONE3, S0, H3), mix(k, ONE3, S1, H3), C.steel, { w: 1, alpha: 0.45 });
+    [S0, 3, 4, 5, 6, 7, S1].forEach(function(m){ seg(mix(A0, ONE3, m, H3), mix(A1, ONE3, m, H3), C.steel, { w: 1, alpha: 0.45 }); });
+    /* Ax for the chosen line, and its gap to b */
+    var q = mix(a, ONE3, s, H3), atFoot = predicted && size(minus(q, FOOT)) < 1e-9;
+    if (!atFoot) seg(B3, q, C.res, { w: 2, dash: [6, 4] });
+    p.dot(proj(q)[0], proj(q)[1], 5.5, C.av);
+    if (!atFoot) at(q, 'Ax', C.av, 18, 12);
+    /* after the prediction: the closest point, its gap and a right-angle mark */
+    if (predicted){
+      seg(B3, FOOT, C.eig, { w: 3 });
+      var e = FIT3.e, L = size(e), K = 3;
+      var c1 = FOOT.map(function(x, i){ return x + K * e[i] / L; }), c2 = c1.map(function(x, i){ return x + K * U1[i]; }), c3 = FOOT.map(function(x, i){ return x + K * U1[i]; });
+      seg(c1, c2, C.eig, { w: 1.5 }); seg(c2, c3, C.eig, { w: 1.5 });
+      var f = proj(FOOT); p.dot(f[0], f[1], 5, C.eig); at(FOOT, 'Ax\u0302', C.eig, -22, 14);
+    }
+    var bb = proj(B3); p.dot(bb[0], bb[1], 6, C.v); at(B3, 'b', C.v, 12, -12);
+  }
+  function update(){
+    a = Math.round(a); s = Math.round(s * 2) / 2;
+    sA.value = a; sS.value = s; turn.value = Math.round(th); raise.value = Math.round(ph);
+    $('heroAOut').textContent = fmt(a); $('heroSOut').textContent = fmt(s);
+    $('heroTurnOut').textContent = fmt(Math.round(th)); $('heroRaiseOut').textContent = String(Math.round(ph));
+    draw();
+    var q = mix(a, ONE3, s, H3), g = minus(B3, q);
+    $('heroLine').textContent = lineText(a, s).replace('mark = ', '');
+    $('heroAx').textContent = triple(q);
+    $('heroGap').textContent = predicted ? triple(g) : 'answer the prediction first';
+    $('heroLen').textContent = predicted ? fmt(size(g)) : 'answer the prediction first';
+    $('heroDots').textContent = predicted ? fmt(dot(g, ONE3)) + ' and ' + fmt(dot(g, H3)) : 'answer the prediction first';
+    $('heroFoot').disabled = !predicted;
+    var atFoot = Math.abs(a - 27) < 1e-9 && Math.abs(s - 5) < 1e-9;
+    st.className = 'status' + (predicted && atFoot ? ' on' : '');
+    if (!predicted) st.textContent = 'Move Ax with the first two sliders and judge the dashed gap to b by eye, then answer the prediction.';
+    else if (atFoot) st.textContent = 'The closest point, (52,\u00a067,\u00a082). The gap (\u22126,\u00a012,\u00a0\u22126) is perpendicular to both columns, so every other line leaves a longer gap.';
+    else st.textContent = 'The gap is ' + fmt(size(g)) + ' long. It meets the plane at a right angle only when both dot products are 0.';
+  }
+  sA.addEventListener('input', function(){ a = +sA.value; update(); });
+  sS.addEventListener('input', function(){ s = +sS.value; update(); });
+  turn.addEventListener('input', function(){ th = +turn.value; update(); });
+  raise.addEventListener('input', function(){ ph = +raise.value; update(); });
+  $('heroTwo').addEventListener('click', function(){ a = 21; s = 5; update(); });
+  $('heroAll').addEventListener('click', function(){ a = 36; s = 4; update(); });
+  $('heroFoot').addEventListener('click', function(){ a = FIT3.x[0]; s = FIT3.x[1]; update(); });
+  all('.hero-q .opt').forEach(function(o){ o.addEventListener('click', function(){ predicted = true; update(); }); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 16.2: two pictures of one gap ========== */
+(function(){
+  var cv = $('gapCv'), st = $('gapStatus'), p = new P.Plane(cv, { x0: -1.8, x1: 12.8, y0: -13, y1: 105 });
+  var XS = [2, 12], y = [60, 60], sel = 0;
+  function text(s0, x, yy, col, o){
+    o = o || {}; var c = p.ctx; c.save(); c.font = o.font || ('500 10.5px ' + P.MONO); c.textAlign = o.align || 'center'; c.textBaseline = 'middle';
+    c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = C.paper; c.strokeText(s0, x, yy); c.fillStyle = col; c.fillText(s0, x, yy); c.restore();
+  }
+  function line(){ var b = (y[1] - y[0]) / 10; return { a: y[0] - 2 * b, s: b }; }
+  function frame(){
+    var c = p.ctx, h, m;
+    c.save(); c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+    for (h = 2; h <= 12; h += 2){ c.moveTo(p.X(h), p.Y(0)); c.lineTo(p.X(h), p.Y(100)); }
+    for (m = 20; m <= 100; m += 20){ c.moveTo(p.X(0), p.Y(m)); c.lineTo(p.X(12), p.Y(m)); }
+    c.stroke(); c.restore();
+    c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath();
+    c.moveTo(p.X(0), p.Y(100)); c.lineTo(p.X(0), p.Y(0)); c.lineTo(p.X(12), p.Y(0)); c.stroke(); c.restore();
+    for (h = 0; h <= 12; h += 2) text(fmt(h), p.X(h), p.Y(0) + 11, C.ink);
+    for (m = 20; m <= 100; m += 20) text(fmt(m), p.X(0) - 5, p.Y(m), C.ink, { align: 'right' });
+    text('hours a week', p.X(12), p.Y(0) + 25, C.muted, { align: 'right' });
+    text('mark', p.X(0) + 6, p.Y(100), C.muted, { align: 'left' });
+  }
+  function draw(){
+    p.fit(); frame();
+    var c = p.ctx, L = line(), r = P.clamp(p.unit() * 0.2, 4.5, 6.5);
+    c.save(); c.beginPath(); c.rect(p.X(0), p.Y(100), p.X(12) - p.X(0), p.Y(0) - p.Y(100)); c.clip();
+    p.line(-1, L.a - L.s, 13, L.a + 13 * L.s, C.av, { w: 2.75 });
+    c.restore();
+    H3.forEach(function(h, i){
+      var m = B3[i], f = L.a + L.s * h, g = m - f;
+      p.line(h, m, h, f, C.v, { dash: [4, 3], w: 1.75 });
+      if (Math.abs(g) > 1e-9) p.text((g > 0 ? '+' : '') + fmt(g), h, (m + f) / 2, C.v, { font: '600 12px ' + P.MONO, dx: -22 });
+    });
+    H3.forEach(function(h, i){ p.dot(h, B3[i], r, C.v); });
+    XS.forEach(function(x, k){
+      p.dot(x, y[k], r + 3.5, C.av, { ring: true, lw: 3 });
+      if (document.activeElement === cv && k === sel) p.dot(x, y[k], r + 8, C.av, { ring: true, fill: 'transparent', lw: 1.5 });
+    });
+  }
+  function update(){
+    draw();
+    var L = line(), e = H3.map(function(h, i){ return B3[i] - L.a - L.s * h; }), d1 = dot(e, ONE3), d2 = dot(e, H3), sq = dot(e, e);
+    $('gapLine').textContent = lineText(L.a, L.s).replace('mark = ', '');
+    $('gapE').textContent = triple(e);
+    $('gapSq').textContent = thousands(sq);
+    $('gapOne').textContent = fmt(d1); $('gapHrs').textContent = fmt(d2);
+    var best = Math.abs(d1) < 1e-9 && Math.abs(d2) < 1e-9;
+    st.className = 'status' + (best ? ' on' : '');
+    if (best) st.textContent = 'Both dot products are 0: the gap arrow is perpendicular to both columns, and 216 is the smallest sum of squares any line leaves.';
+    else if (Math.abs(d1) < 1e-9) st.textContent = 'The gaps add up to 0, but the gaps times the hours do not: one right angle of the two.';
+    else st.textContent = 'The squares add up to ' + thousands(sq) + '. Bring both dot products to 0.';
+  }
+  function set(k, v){ y[k] = clamp(Math.round(v), 0, 100); sel = k; update(); }
+  P.draggable(p, function(){ return XS.map(function(x, k){ return { id: k, x: x, y: y[k] }; }); }, function(id, x, yy){ set(id, yy); });
+  cv.addEventListener('keydown', function(e){
+    var big = e.shiftKey ? 5 : 1;
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); sel = 0; draw(); }
+    else if (e.key === 'ArrowRight'){ e.preventDefault(); sel = 1; draw(); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); set(sel, y[sel] + big); }
+    else if (e.key === 'ArrowDown'){ e.preventDefault(); set(sel, y[sel] - big); }
+  });
+  cv.addEventListener('focus', draw); cv.addEventListener('blur', draw);
+  $('gapTwo').addEventListener('click', function(){ y = [31, 81]; update(); });
+  $('gapBest').addEventListener('click', function(){ y = [FIT3.x[0] + 2 * FIT3.x[1], FIT3.x[0] + 12 * FIT3.x[1]]; update(); });
+  $('gapFlat').addEventListener('click', function(){ y = [60, 60]; update(); });
+  P.watch(cv, draw); update();
+})();
+
+/* ========== Plate 16.3: fifteen numbers in one arrow ========== */
+(function(){
+  var cv = $('barCv'), st = $('barStatus'), p = new P.Plane(cv, { x0: 0.2, x1: 15.8, y0: -0.3, y1: 3.45 });
+  var rb = all('#plate-16-3 [data-r]'), rec = [36, 4];
+  /* three rows of bars: each row's base line, its height for the largest value, and its name above it */
+  var ROWS = [{ base: 2.3, top: 0.8, hi: 100, name: 'marks b' }, { base: 1.15, top: 0.8, hi: 100, name: 'predictions Ax' }, { base: 0.42, top: 0.36, hi: 30, name: 'error b \u2212 Ax' }];
+  function draw(){
+    p.fit();
+    var c = p.ctx, pred = HOURS.map(function(h){ return rec[0] + rec[1] * h; }), e = minus(MARKS, pred), w = 0.32;
+    var cols = [C.v, C.av, C.res], vals = [MARKS, pred, e];
+    ROWS.forEach(function(r, k){
+      var per = r.top / r.hi;
+      p.line(0.5, r.base, 15.5, r.base, C.muted, { w: 1, alpha: 0.6 });
+      vals[k].forEach(function(v, i){
+        var x = i + 1, top = r.base + v * per;
+        c.save(); c.fillStyle = cols[k]; c.globalAlpha = 0.8;
+        c.fillRect(p.X(x - w), Math.min(p.Y(r.base), p.Y(top)), p.X(x + w) - p.X(x - w), Math.abs(p.Y(top) - p.Y(r.base))); c.restore();
+      });
+      p.text(r.name, 0.55, r.base + r.top + 0.12, C.ink, { font: '500 10.5px ' + P.MONO, align: 'left' });
+    });
+    for (var i = 1; i <= 15; i++) p.text(String(i), i, -0.15, C.muted, { font: '500 9.5px ' + P.MONO });
+  }
+  function update(){
+    draw();
+    var pred = HOURS.map(function(h){ return rec[0] + rec[1] * h; }), e = minus(MARKS, pred);
+    var d1 = dot(e, ONES), d2 = dot(e, HOURS), pp = dot(pred, pred), ee = dot(e, e), bb = dot(MARKS, MARKS);
+    press(rb, 'data-r', rec.join(','));
+    $('barOne').textContent = thousands(d1); $('barHrs').textContent = thousands(d2);
+    $('barSum').textContent = thousands(pp) + ' + ' + thousands(ee) + ' = ' + thousands(pp + ee);
+    $('barB').textContent = thousands(bb);
+    var right = Math.abs(d1) < 1e-9 && Math.abs(d2) < 1e-9;
+    st.className = 'status' + (right ? ' on' : '');
+    st.textContent = right ? 'The error is perpendicular to both columns, so Pythagoras holds in fifteen dimensions.' : 'The error is not perpendicular to the columns, and the two squares do not add up to |b|\u00b2.';
+  }
+  rb.forEach(function(bt){ bt.addEventListener('click', function(){ rec = bt.getAttribute('data-r').split(',').map(Number); update(); }); });
+  P.watch(cv, draw); update();
+})();
+});
+</script>
+</body>
+</html>

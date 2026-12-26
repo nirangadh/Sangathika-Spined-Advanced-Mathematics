@@ -783,12 +783,20 @@
      "title": "Least squares",
      "standard_term": "least squares",
      "slug": "least-squares",
-     "status": "planned",
-     "brief": "When no exact answer exists, <b>least squares</b> finds the nearest one.",
+     "status": "built",
+     "brief": "When Ax = b has no solution, <b>least squares</b> finds the x whose output Ax lies closest to b.",
      "demos": [
       {
        "k": 1,
        "name": "Drop the marks onto the plane"
+      },
+      {
+       "k": 2,
+       "name": "Two pictures of one gap"
+      },
+      {
+       "k": 3,
+       "name": "Fifteen numbers in one arrow"
       }
      ],
      "levels": [
@@ -796,7 +804,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the normal equations, for the regression fruit"
+     "forward": "the normal equations, one column for each term, for the regression fruit",
+     "seo_title": "Least squares: the normal equations, visually",
+     "description": "When Ax = b has no solution, least squares finds the x whose output Ax lies closest to b. Drop three marks onto a plane and predict the best line.",
+     "idea": "When Ax = b has no solution, least squares finds the x whose output Ax lies closest to b.",
+     "prerequisites": [
+      6,
+      11,
+      15
+     ],
+     "teaches": [
+      "least squares",
+      "normal equations"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-25"
     },
     {
      "number": 17,
@@ -1054,8 +1076,55 @@
     },
     {
      "title": "Regression",
+     "standard_term": "linear regression",
+     "slug": "linear-regression",
+     "status": "built",
      "brief": "<b>Linear regression</b> fits a model by least squares, with one column of the design matrix for each term.",
-     "needs": "lesson 16; Statistics lessons 1, 2, 6, 7 and 8"
+     "needs": "lesson 16; Statistics lessons 1, 2, 6, 7 and 8",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Choose the columns"
+      },
+      {
+       "k": 2,
+       "name": "The normal equations, column by column"
+      },
+      {
+       "k": 3,
+       "name": "More columns, new students"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "Linear regression: the design matrix, visually",
+     "description": "Linear regression fits a model by least squares, with one column of the design matrix for each term. Choose the columns and predict the fit.",
+     "idea": "Linear regression fits a model by least squares, with one column of the design matrix for each term.",
+     "prerequisites": [
+      11,
+      15,
+      16
+     ],
+     "cross_prerequisites": {
+      "statistics": [
+       1,
+       2,
+       6,
+       7,
+       8
+      ]
+     },
+     "teaches": [
+      "linear regression",
+      "design matrix",
+      "overfitting",
+      "leave-one-out"
+     ],
+     "card": "#heroCv",
+     "published": "2026-12-25"
     },
     {
      "title": "PageRank",
@@ -1346,7 +1415,36 @@
     {
      "term": "least squares",
      "page": 16,
-     "def": "The nearest reachable answer when no exact one exists."
+     "def": "The method that answers Ax = b when it has no solution: it finds the x whose output Ax is closest to b, the projection of b onto the column space, which makes the sum of squared gaps smallest."
+    },
+    {
+     "term": "normal equations",
+     "page": 16,
+     "def": "AᵀAx = Aᵀb: the equations that say the error b − Ax is perpendicular to every column of A. Their answer is the least-squares solution."
+    },
+    {
+     "term": "linear regression",
+     "page": 16,
+     "fruit": "linear-regression",
+     "def": "Fitting a model by least squares when its prediction is a sum of amounts times columns, one column of the design matrix for each term. The columns may be curved, such as hours squared; the model is linear in its amounts. Taught in the regression fruit, which hangs from lesson 16."
+    },
+    {
+     "term": "design matrix",
+     "page": 16,
+     "fruit": "linear-regression",
+     "def": "The matrix X of a regression: one row for each member of the data and one column for each term of the model, such as a column of 1s, a column of hours and a column of hours squared. Taught in the regression fruit, which hangs from lesson 16."
+    },
+    {
+     "term": "overfitting",
+     "page": 16,
+     "fruit": "linear-regression",
+     "def": "Fitting the data you have more closely than the pattern deserves, with extra columns that follow single points. An overfitted model predicts new data worse. Taught in the regression fruit, which hangs from lesson 16."
+    },
+    {
+     "term": "leave-one-out",
+     "page": 16,
+     "fruit": "linear-regression",
+     "def": "A test of a model: leave out one member of the data, fit the model to the rest, predict the one left out, and add the squared misses over every member in turn. One kind of cross-validation. Taught in the regression fruit, which hangs from lesson 16."
     },
     {
      "term": "orthonormal",
