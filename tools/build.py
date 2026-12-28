@@ -479,18 +479,35 @@ def fruit_table(leaf):
 </section>"""
 
 def glossary(leaf):
+    """The leaf's words, grouped by the lesson that introduces them, in lesson order, then by fruit (a term with a
+    "fruit" field). Each group is headed by a link to its lesson or fruit once that is built."""
     terms = leaf.get("glossary", [])
     if not terms:
         return '<p class="small">Every new word from this leaf appears here, with one sentence and the lesson that introduces it.</p>'
-    def where(t):
-        """The lesson that introduces a term, or "fruit" for a term that a fruit teaches (its "fruit" field)."""
-        return "fruit" if t.get("fruit") else f'lesson {t["page"]:02d}'
     def kept(t):
         """Anchors a term had before, kept working on the same entry (its "old_anchors" field)."""
         return "".join(f'<span id="term-{a}"></span>' for a in t.get("old_anchors", []))
-    return '<dl class="glossary">' + "".join(
-        f'<dt id="term-{term_slug(t["term"])}">{kept(t)}{esc(t["term"])} <span class="small mono">{where(t)}</span></dt><dd>{t["def"]}</dd>'
-        for t in terms) + "</dl>"
+    def whole(d):
+        """A short bracket such as (n + 1) never breaks across two lines."""
+        return re.sub(r"\([^()<>]{1,9}\)", lambda m: re.sub(r" ([+−×÷=]) ", "\u00a0\\1\u00a0", m.group()), d)
+    def group(label, title, href, words):
+        name = f'<a href="{href}">{esc(title)}</a>' if href else esc(title)
+        entries = "\n".join(f'<div><dt id="term-{term_slug(t["term"])}">{kept(t)}{esc(t["term"])}</dt><dd>{whole(t["def"])}</dd></div>' for t in words)
+        return f'<section class="words">\n<div class="from"><p class="mono">{label}</p><h3>{name}</h3></div>\n<dl>\n{entries}\n</dl>\n</section>'
+    groups, placed = [], 0
+    for p in leaf.get("pages", []):
+        words = [t for t in terms if not t.get("fruit") and t["page"] == p["number"]]
+        if words:
+            groups.append(group(f'Lesson {p["number"]}', p["title"], f'{p["slug"]}/' if p.get("status") == "built" else "", words))
+            placed += len(words)
+    for f in leaf.get("fruit", []):
+        words = [t for t in terms if t.get("fruit") and t["fruit"] == f.get("slug")]
+        if words:
+            groups.append(group("Fruit", f["title"], f'applications/{f["slug"]}/' if f.get("status") == "built" else "", words))
+            placed += len(words)
+    if placed != len(terms):
+        raise SystemExit(f"{leaf['slug']}: a glossary term names a lesson or fruit that does not exist")
+    return '<div class="glossary">\n' + "\n".join(groups) + "\n</div>"
 
 def use_in_course(leaf):
     if not is_indexed(leaf):
