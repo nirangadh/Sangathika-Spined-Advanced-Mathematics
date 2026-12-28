@@ -4028,7 +4028,7 @@
      "title": "Turning it round",
      "standard_term": "Bayes' theorem",
      "slug": "bayes-theorem",
-     "status": "planned",
+     "status": "built",
      "brief": "<b>Bayes' theorem</b> finds the chance of a cause given the evidence from the chance of evidence given the cause.",
      "demos": [
       {
@@ -4041,7 +4041,7 @@
       },
       {
        "k": 3,
-       "name": "Test twice"
+       "name": "One spin at a time"
       }
      ],
      "levels": [
@@ -4049,7 +4049,25 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the chance of a cause turned round from the chance of the evidence"
+     "forward": "the chance of a cause turned round from the chance of the evidence",
+     "seo_title": "Bayes' theorem, explained by counting people",
+     "description": "Bayes' theorem finds the chance of a cause given the evidence from the chance of evidence given the cause. Predict a test result, then count people.",
+     "idea": "Bayes' theorem finds the chance of a cause given the evidence from the chance of evidence given the cause.",
+     "prerequisites": [
+      3,
+      4,
+      7
+     ],
+     "teaches": [
+      "Bayes' theorem",
+      "prior",
+      "posterior",
+      "base-rate neglect",
+      "odds",
+      "conditional independence"
+     ],
+     "card": "#thousandSvg",
+     "published": "2026-12-28"
     },
     {
      "number": 9,
@@ -4454,6 +4472,36 @@
      "term": "gambler's fallacy",
      "page": 7,
      "def": "The mistaken belief that a run of one result makes a different result due, as if independent tries had to even themselves out. After five crimson on a fair two-slice spinner, crimson still has chance 1/2."
+    },
+    {
+     "term": "Bayes' theorem",
+     "page": 8,
+     "def": "The rule that turns a conditional probability round: P(C | E) = P(E | C) × P(C) ÷ P(E), where P(E) comes from the law of total probability. It finds the chance of a cause given the evidence. Also called Bayes' rule."
+    },
+    {
+     "term": "prior",
+     "page": 8,
+     "def": "The chance of a cause before the evidence is seen, P(C). For the invented condition of lesson 8, 1 in 1,000."
+    },
+    {
+     "term": "posterior",
+     "page": 8,
+     "def": "The chance of a cause after the evidence is seen, P(C | E), found with Bayes' theorem. It can serve as the prior for the next piece of evidence."
+    },
+    {
+     "term": "base-rate neglect",
+     "page": 8,
+     "def": "The mistake of leaving out how common a cause is when judging it from the evidence, for example reading P(positive | condition) as if it were P(condition | positive)."
+    },
+    {
+     "term": "odds",
+     "page": 8,
+     "def": "The chance that something happens divided by the chance that it does not, said as a to b. Odds of 3 to 1 are a chance of 3/4."
+    },
+    {
+     "term": "conditional independence",
+     "page": 8,
+     "def": "Two events are conditionally independent given a third thing when they are independent once that thing is known: two spins of one spinner, given the spinner. They need not be independent when it is not known."
     }
    ]
   },

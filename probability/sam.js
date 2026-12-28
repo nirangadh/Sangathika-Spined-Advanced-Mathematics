@@ -129,3 +129,17 @@ function isIndependent(space, a, b){
   });
   return both * space.length === na * nb;
 }
+
+// page 08: bayes. Bayes' theorem for a cause and its evidence. prior is the chance of the
+// cause before the evidence, P(C); hit is the chance of the evidence when the cause is
+// there, P(E | C); falseHit is the chance of the evidence when it is not, P(E | not C).
+// The answer is the chance of the cause given the evidence, P(C | E): the road into the
+// evidence through the cause, divided by every road into the evidence, lesson 4's law of
+// total probability. If the evidence can never happen, there is no answer, so it returns NaN.
+// An invented condition that 1 person in 1,000 has, and a test that is positive for 99% of
+// people with it and 1% of people without it: bayes(0.001, 0.99, 0.01) is 99/1,098 ≈ 0.090.
+function bayes(prior, hit, falseHit){
+  var road = prior * hit, every = road + (1 - prior) * falseHit;
+  if (every === 0) return NaN;
+  return road / every;
+}
