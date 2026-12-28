@@ -3986,7 +3986,7 @@
      "title": "No influence",
      "standard_term": "independent events",
      "slug": "independent-events",
-     "status": "planned",
+     "status": "built",
      "brief": "<b>Independent events</b> leave each other's chances unchanged: knowing that one happened tells you nothing about the other.",
      "demos": [
       {
@@ -3999,7 +3999,7 @@
       },
       {
        "k": 3,
-       "name": "Pairs that agree"
+       "name": "One spinner, two spins"
       }
      ],
      "levels": [
@@ -4007,7 +4007,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "independence as chances that multiply"
+     "forward": "independence as chances that multiply",
+     "seo_title": "Independent events: when chances multiply",
+     "description": "Independent events leave each other's chances unchanged: knowing that one happened tells you nothing about the other. Predict a spin after a run, then see why.",
+     "idea": "Independent events leave each other's chances unchanged: knowing that one happened tells you nothing about the other.",
+     "prerequisites": [
+      1,
+      2,
+      3
+     ],
+     "teaches": [
+      "independent events",
+      "gambler's fallacy"
+     ],
+     "card": "#streakSvg",
+     "published": "2026-12-28"
     },
     {
      "number": 8,
@@ -4430,6 +4444,16 @@
      "term": "stochastic matrix",
      "page": 5,
      "def": "A matrix of chances, each from 0 to 1, whose columns each add up to 1 (in the other common convention, whose rows do). Every transition matrix is one."
+    },
+    {
+     "term": "independent events",
+     "page": 7,
+     "def": "Two events are independent when knowing that one happened leaves the other's chance unchanged, so the chance of both is the product of their chances: P(A and B) = P(A) × P(B). Separate spins of a dial are independent."
+    },
+    {
+     "term": "gambler's fallacy",
+     "page": 7,
+     "def": "The mistaken belief that a run of one result makes a different result due, as if independent tries had to even themselves out. After five crimson on a fair two-slice spinner, crimson still has chance 1/2."
     }
    ]
   },
