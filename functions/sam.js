@@ -36,3 +36,22 @@ function rangeOf(f, inputs){
   }
   return outs.sort(function(a, b){ return a - b; });
 }
+
+// page 03: graphPoints. The points (x, f(x)) of the graph of f at n + 1 equally spaced
+// inputs from a to b, both ends included: the dots you would plot by hand. An input the
+// machine cannot take, where JavaScript gives NaN or an infinity, has no point above it
+// and is left out, as rangeOf leaves it out.
+// graphPoints(x => x * x, -2, 2, 4) is [[-2, 4], [-1, 1], [0, 0], [1, 1], [2, 4]].
+// graphPoints(x => 1 / x, -2, 2, 4) is [[-2, -0.5], [-1, -1], [1, 1], [2, 0.5]]: no point above 0.
+function graphPoints(f, a, b, n){
+  var pts = [];
+  for (var i = 0; i <= n; i++){
+    var x = a + (b - a) * i / n;
+    if (x === 0) x = 0;
+    var y = f(x);
+    if (typeof y !== 'number' || !isFinite(y)) continue;
+    if (y === 0) y = 0;
+    pts.push([x, y]);
+  }
+  return pts;
+}

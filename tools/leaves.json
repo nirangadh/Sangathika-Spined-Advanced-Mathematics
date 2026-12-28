@@ -1969,7 +1969,7 @@
      "title": "Drawing the machine",
      "standard_term": "graph of a function",
      "slug": "graph-of-a-function",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>graph of a function</b> is every point (x, f(x)), one point above each input.",
      "demos": [
       {
@@ -1990,7 +1990,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the graph as every point (x, f(x)), and the vertical line test"
+     "forward": "the graph as every point (x, f(x)), and the vertical line test",
+     "name": "Drawing the machine: the graph of a function",
+     "seo_title": "Graph of a function and the vertical line test",
+     "description": "The graph of a function is every point (x, f(x)), one point above each input. Drag a vertical line, predict which curves pass, then see why.",
+     "idea": "The graph of a function is every point (x, f(x)), one point above each input.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "graph of a function",
+      "vertical line test"
+     ],
+     "card": "#hookCv",
+     "published": "2026-12-28"
     },
     {
      "number": 4,
@@ -2414,6 +2428,21 @@
      "term": "interval",
      "page": 2,
      "def": "A stretch of the number line with no gaps, written with its two ends: a square bracket includes an end and a round bracket leaves it out, so [0, 4] includes 0 and (0, 4] does not."
+    },
+    {
+     "term": "graph of a function",
+     "page": 3,
+     "def": "The set of all points (<i>x</i>, <i>f</i>(<i>x</i>)) on a grid, one for each input in the domain: input across, output up. The word graph also names dots joined by lines, in the Graphs leaf."
+    },
+    {
+     "term": "vertical line test",
+     "page": 3,
+     "def": "A curve is the graph of a function of <i>x</i> exactly when no vertical line meets it more than once, since a vertical line stands at one input."
+    },
+    {
+     "term": "plot",
+     "page": 3,
+     "def": "To mark the point (<i>x</i>, <i>f</i>(<i>x</i>)) of one run on a grid. A graph drawn this way is also called a plot."
     }
    ]
   },

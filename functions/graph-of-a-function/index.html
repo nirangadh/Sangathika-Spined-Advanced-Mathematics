@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="functions">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Graph of a function and the vertical line test | Sangathika</title>
+<meta name="description" content="The graph of a function is every point (x, f(x)), one point above each input. Drag a vertical line, predict which curves pass, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/functions/graph-of-a-function/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Graph of a function and the vertical line test">
+<meta property="og:description" content="The graph of a function is every point (x, f(x)), one point above each input. Drag a vertical line, predict which curves pass, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/functions/graph-of-a-function/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/functions-graph-of-a-function.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Drawing the machine: the graph of a function lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Drawing the machine: the graph of a function","description":"The graph of a function is every point (x, f(x)), one point above each input. Drag a vertical line, predict which curves pass, then see why.","url":"https://www.sangathika.com/functions/graph-of-a-function/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"graph of a function","url":"https://www.sangathika.com/functions/#term-graph-of-a-function"},{"@type":"DefinedTerm","name":"vertical line test","url":"https://www.sangathika.com/functions/#term-vertical-line-test"}],"isPartOf":{"@type":"Course","name":"Functions","url":"https://www.sangathika.com/functions/"},"position":3,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://www.sangathika.com/assets/cards/functions-graph-of-a-function.png","competencyRequired":[{"@type":"DefinedTerm","name":"function"},{"@type":"DefinedTerm","name":"domain and range"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Functions","item":"https://www.sangathika.com/functions/"},{"@type":"ListItem","position":3,"name":"Drawing the machine: the graph of a function","item":"https://www.sangathika.com/functions/graph-of-a-function/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* the three planes of this lesson are square canvases on assets/plane.js */
+.plane:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#plotCv,#circCv{max-width:34rem;align-self:center}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Functions</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Functions · lesson 3</p>
+    <h1>Drawing the machine: the graph of a function</h1>
+    <p class="idea">The <strong>graph of a function</strong> is every point (<span class="m">x</span>, <span class="m">f</span>(<span class="m">x</span>)), one point above each input.</p>
+    <p class="lede">Which curves can be the picture of a machine? The plate draws four curves on a grid: a line, a bowl, a circle and a bowl lying on its side. Choose a curve and drag the crimson vertical line across it from left to right. Watch where the line crosses the curve. Then predict which of the four curves are graphs of functions.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>A function gives exactly one output for each input. Which of the four curves can be the graph of a function, with the input <span class="m">x</span> read across and the output read up?</p><div class="opts"><button class="opt" type="button">All four: each is drawn by a rule</button><button class="opt" type="button" data-correct>The line and the bowl</button><button class="opt" type="button">The line, the bowl and the circle</button><button class="opt" type="button">Only the line: a graph must be straight</button></div><p class="fb" hidden aria-live="polite">The line and the bowl. Above each input there is exactly one point of each, so each point gives one output. The vertical line at <span class="m">x</span> = 2 meets the circle twice, at heights of about 3.46 and −3.46, and that would be two outputs for the input 2. The sideways bowl is met twice by every vertical line to the right of −3. A graph does not have to be straight: the bowl curves and is still one output for each input. The plate now marks where the line meets the curve, and Show every input colours the inputs with one output green and those with two crimson.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../domain-and-range/">lesson 2, what goes in, what comes out: domain and range</a>, for the inputs a function accepts and the outputs it gives, and <a href="../what-is-a-function/">lesson 1, the machine: what a function is</a>, for a function as a set of pairs (input, output). A point on a grid is written (<span class="m">x</span>, <span class="m">y</span>): first how far across, then how far up, as in <a href="../../linear-algebra/vectors/">Linear Algebra lesson 1, vectors</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-machine">machine</a> is a function, read by what it does, and a <a href="../#term-run">run</a> feeds one input in and reads its output.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-3-1">
+    <p class="plate-title"><b>Plate 3.1</b> · Which curves are graphs?</p>
+    <canvas id="hookCv" class="plane drag" tabindex="0" aria-label="A grid from −5.5 to 5.5 across and up, with one slate curve on it: a line, a bowl, a circle or a bowl lying on its side. A dashed crimson vertical line stands at the input x, with a round crimson handle near the bottom of the grid. After the prediction, grey-blue dots mark where the vertical line meets the curve."></canvas>
+    <div class="row" role="group" aria-label="Curve">
+      <button class="tog" type="button" data-c="line" aria-pressed="true">Line</button>
+      <button class="tog" type="button" data-c="bowl" aria-pressed="false">Bowl</button>
+      <button class="tog" type="button" data-c="circle" aria-pressed="false">Circle</button>
+      <button class="tog" type="button" data-c="side" aria-pressed="false">Sideways bowl</button>
+    </div>
+    <div class="row" style="margin-top:.5rem">
+      <button class="tog" type="button" id="hookEvery" aria-pressed="false" disabled>Show every input</button>
+    </div>
+    <dl class="ro">
+      <dt>Input</dt><dd id="hkX"></dd>
+      <dt>Outputs</dt><dd id="hkY"></dd>
+      <dt>A function?</dt><dd id="hkV"></dd>
+    </dl>
+    <p class="status" id="hookStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 3.1: choose a curve, then drag the round crimson handle at the bottom of the grid to move the vertical line, or Tab to the grid and use the arrow keys left and right. The line is <span class="m">y</span> = <span class="m">x</span> ÷ 2 + 1, the bowl is <span class="m">y</span> = <span class="m">x</span><sup>2</sup> ÷ 2 − 3, the circle has radius 4 round the origin, and the sideways bowl is the bowl's curve turned onto its side. The input moves from −4 to 4 in steps of 0.1.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../what-is-a-function/" title="Lesson 1: The machine" aria-label="Lesson 1: The machine">01</a></li><li class="built"><a href="../domain-and-range/" title="Lesson 2: What goes in, what comes out" aria-label="Lesson 2: What goes in, what comes out">02</a></li><li class="built current"><a href="../graph-of-a-function/" title="Lesson 3: Drawing the machine" aria-label="Lesson 3: Drawing the machine" aria-current="page">03</a></li><li><span title="Lesson 4: Straight lines" aria-label="Lesson 4: Straight lines">04</span></li><li><span title="Lesson 5: One after another" aria-label="Lesson 5: One after another">05</span></li><li><span title="Lesson 6: No two share" aria-label="Lesson 6: No two share">06</span></li><li><span title="Lesson 7: Running backwards" aria-label="Lesson 7: Running backwards">07</span></li><li><span title="Lesson 8: Moving the graph" aria-label="Lesson 8: Moving the graph">08</span></li><li><span title="Lesson 9: Arches and bowls" aria-label="Lesson 9: Arches and bowls">09</span></li><li><span title="Lesson 10: Pieces and corners" aria-label="Lesson 10: Pieces and corners">10</span></li><li><span title="Lesson 11: Going up, going down" aria-label="Lesson 11: Going up, going down">11</span></li><li><span title="Lesson 12: How fast it changes" aria-label="Lesson 12: How fast it changes">12</span></li><li><span title="Lesson 13: Two inputs" aria-label="Lesson 13: Two inputs">13</span></li><li><span title="Lesson 14: Lines of equal height" aria-label="Lesson 14: Lines of equal height">14</span></li><li><span title="Lesson 15: Round and round" aria-label="Lesson 15: Round and round">15</span></li><li><span title="Lesson 16: Again and again" aria-label="Lesson 16: Again and again">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 2 and 1</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>The machine √<span class="m">x</span> was fed the whole numbers from −4 to 4. Which inputs did it take?</p><div class="opts"><button class="opt" type="button">All nine</button><button class="opt" type="button" data-correct>0, 1, 2, 3 and 4</button><button class="opt" type="button">Only 0, 1 and 4, whose roots are whole</button></div><p class="fb" hidden aria-live="polite">√<span class="m">x</span> takes 0 and every number above it, and jams on a negative input, as in <a href="../domain-and-range/#plate-2-1">Plate 2.1 of lesson 2, feed the machine</a>. The roots of 2 and 3 are not whole, but they are numbers. In this lesson the inputs it takes are the inputs with a point above them.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>A rule is given by the pairs (2, 1), (3, 5) and (2, 4). Is it a function?</p><div class="opts"><button class="opt" type="button">Yes: the inputs 2 and 3 are different</button><button class="opt" type="button" data-correct>No: the input 2 has two outputs, 1 and 4</button><button class="opt" type="button">No: the outputs 1, 5 and 4 are all different</button></div><p class="fb" hidden aria-live="polite">An input may not appear in two pairs with different outputs, and 2 appears with 1 and with 4. So <code>isFunction</code> says false, as in <a href="../what-is-a-function/#l2">Layer 2 of lesson 1, a function as a set of pairs</a>. In this lesson each pair becomes a point, and the two pairs with input 2 become two points, one above the other.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>One point above each input</a></li>
+    <li><a href="#l2"><span>2</span>The graph as a set of points</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: a ball and a bus</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: the circle in two halves</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: where two graphs meet</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Plotting a machine: one point above each input</h2>
+  </div>
+  <div class="prose">
+    <p>Run a machine once and you get a pair: an input <span class="m">x</span> and its output <span class="m">f</span>(<span class="m">x</span>). Read the pair as a point on a grid, <span class="m">x</span> across and <span class="m">f</span>(<span class="m">x</span>) up, and mark it. Do that for every input, and the points together are the <a href="../#term-graph-of-a-function">graph of a function</a>. Marking a point is called plotting it, and a graph is also called a plot. The squaring machine gives the pairs (−2, 4), (−1, 1), (0, 0), (1, 1) and (2, 4), and these are five points of its graph.</p>
+    <p><strong>One point above each input.</strong> A function gives exactly one output for each input in its domain. So above each input there is exactly one point of the graph, at the height of its output. Above an input outside the domain there is no point at all. That is the whole rule, and it gives a test you can do by eye: a curve is the graph of a function of <span class="m">x</span> only if no vertical line meets it more than once. This is the <a href="../#term-vertical-line-test">vertical line test</a>. A vertical line stands at one input, and every point where it meets the curve would be one output for that input.</p>
+    <p><strong>Not every curve is a graph.</strong> In Plate 3.1 the vertical line at <span class="m">x</span> = 2 meets the circle twice. As a graph, the circle would give the input 2 two outputs, about 3.46 and −3.46, so it is not the graph of one function. It is the graph of two, one for each half, as Layer 4 shows. One vertical line that meets a curve twice is enough to fail the test, even if other vertical lines meet it once.</p>
+    <p><strong>Two meanings of one word.</strong> This site uses the word graph in two ways. In the Graphs leaf, a graph is dots joined by lines, as in <a href="../../graphs/vertices-and-edges/">Graphs lesson 1, dots and lines: vertices and edges</a>. In this leaf, the graph of a function is the set of its points on a grid. The page always says which it means, and Canopy 3.3 below uses both.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A curve on a grid, and the graph of a function</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A drawing</p>
+        <h3>Any curve</h3>
+        <p>A pen can draw a curve that turns back, loops or stands straight up. Two points of the curve may sit one above the other.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A function</p>
+        <h3>Its graph</h3>
+        <p>A graph is made input by input, one point above each. No two of its points sit one above the other, because no input has two outputs.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both are drawn on the same grid, and many curves are both. The comparison breaks at a curve that turns back on itself, such as the circle or the sideways bowl. A pen draws it without trouble, but no machine has it as its graph, because some input would need two outputs.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3.2, choose <span class="m">x</span><sup>2</sup> and plot the whole numbers from −4 to 4. If you join the dots with straight lines, do you get the true graph?</summary>
+    <p>No. Between two whole numbers the machine still gives an output, and it does not lie on the straight line. The input 0.5 gives 0.25, but the straight line from (0, 0) to (1, 1) passes through 0.5 at that input. Choose Every input: the true graph bends below every straight piece. Plotted dots are a sample of the graph, not the whole of it.</p>
+  </details>
+  <div class="plate" id="plate-3-2">
+    <p class="plate-title"><b>Plate 3.2</b> · Plot the machine</p>
+    <canvas id="plotCv" class="plane" aria-label="A grid with the inputs from −4 to 4 across and the outputs up. Plotted points of the chosen machine are slate dots. The newest point has a dashed crimson line up from its input and a dashed grey-blue line across to its output. With Every input chosen, the whole graph is drawn as a slate curve. With Shadows on, the inputs that have a point are marked crimson on the input axis and the outputs given are marked grey-blue on the output axis."></canvas>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-r="sq" aria-pressed="true">x²</button>
+      <button class="tog" type="button" data-r="recip" aria-pressed="false">1 ÷ x</button>
+      <button class="tog" type="button" data-r="root" aria-pressed="false">√x</button>
+      <button class="tog" type="button" data-r="rnd" aria-pressed="false">Round it</button>
+    </div>
+    <div class="row" role="group" aria-label="Inputs" style="margin-top:.5rem">
+      <button class="tog" type="button" data-s="1" aria-pressed="true">Whole numbers</button>
+      <button class="tog" type="button" data-s="0.5" aria-pressed="false">Halves too</button>
+      <button class="tog" type="button" data-s="0" aria-pressed="false">Every input</button>
+    </div>
+    <div class="row" style="margin-top:.5rem">
+      <button class="btn" type="button" id="plotNext">Next input</button>
+      <button class="btn" type="button" id="plotAll">Plot them all</button>
+      <button class="btn" type="button" id="plotClear">Start again</button>
+      <button class="tog" type="button" id="plotShadow" aria-pressed="false">Shadows</button>
+    </div>
+    <dl class="ro">
+      <dt>Last input</dt><dd id="plX"></dd>
+      <dt>Its point</dt><dd id="plP"></dd>
+      <dt>Plotted</dt><dd id="plN"></dd>
+    </dl>
+    <p class="status" id="plotStatus" aria-live="polite"></p>
+    <p class="small">Next input feeds the machine the next input from −4 upwards and plots its point. An input the machine cannot take gets a crimson cross on the input axis and no point. Every input draws the whole graph from −4 to 4. Round it rounds a half up, so 2.5 goes to 3 and −2.5 to −2. The machine <span class="m">x</span><sup>2</sup> is drawn with the output axis squeezed, so that 16 fits.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>The vertical line at <span class="m">x</span> = 1 meets a curve at the points (1, 2) and (1, 6). Can the curve be the graph of a function of <span class="m">x</span>?</p><div class="opts"><button class="opt" type="button">Yes, if every other vertical line meets it once</button><button class="opt" type="button" data-correct>No: the input 1 would have two outputs, 2 and 6</button><button class="opt" type="button">Yes: the two points have different heights</button></div><p class="fb" hidden aria-live="polite">Each point of a graph is a pair (input, output), so the two points say that the input 1 gives 2 and also 6. A function gives each input exactly one output, so one vertical line that meets a curve twice is enough to rule it out, however the curve behaves elsewhere.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The vertical line at <span class="m">x</span> = 7 does not meet the graph of a function <span class="m">f</span> at all. What does that tell you?</p><div class="opts"><button class="opt" type="button">That <span class="m">f</span> is not a function</button><button class="opt" type="button">That <span class="m">f</span>(7) = 0</button><button class="opt" type="button" data-correct>That 7 is outside the domain of <span class="m">f</span></button></div><p class="fb" hidden aria-live="polite">The test forbids two meetings, not none. A graph has a point above each input in the domain and nothing above any other number, so a vertical line that misses the graph stands at an input the function does not take. If <span class="m">f</span>(7) were 0, the line would meet the graph at (7, 0), on the axis.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The graph as a set of points, and what you can read from it</h2>
+  </div>
+  <div class="prose">
+    <p>The <strong>graph of a function</strong> <span class="m">f</span> is the set of all points (<span class="m">x</span>, <span class="m">f</span>(<span class="m">x</span>)), one for each input <span class="m">x</span> in the domain of <span class="m">f</span>. It is lesson 1's set of pairs, drawn: each pair (input, output) is one point. A point (<span class="m">a</span>, <span class="m">b</span>) lies on the graph exactly when <span class="m">f</span>(<span class="m">a</span>) = <span class="m">b</span>.</p>
+  </div>
+  <ol class="steps">
+    <li><div><p><strong>Reading an output.</strong> To find <span class="m">f</span>(<span class="m">a</span>), start at <span class="m">a</span> on the input axis, go straight up or down to the graph, then straight across to the output axis. The height you reach is <span class="m">f</span>(<span class="m">a</span>).</p></div></li>
+    <li><div><p><strong>The domain is the graph's shadow on the input axis.</strong> Shine a light straight down on the graph: the inputs that catch a shadow are the inputs with a point above them, the domain of <a href="../domain-and-range/">lesson 2</a>.</p></div></li>
+    <li><div><p><strong>The range is its shadow on the output axis.</strong> Shine the light from the side instead: the heights that catch a shadow are the outputs actually given, the range.</p></div></li>
+  </ol>
+  <div class="prose">
+    <p>Lesson 2 drew the domain and the range on two separate number lines, in <a href="../domain-and-range/#plate-2-2">Plate 2.2, two number lines</a>, with an arrow from each input down to its output. The graph stands the output line up on its end, at right angles to the input line, and replaces each arrow by one point. Turn on Shadows in Plate 3.2 to see both shadows at once.</p>
+    <p>A graph need not be one unbroken curve. The graph of 1 ÷ <span class="m">x</span> has two pieces, because the input 0 is outside its domain and has no point above it. The graph of round it is a staircase: flat pieces with jumps between them. Each is still one point above each input it takes.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3.2, choose √<span class="m">x</span>, then Every input, and turn on Shadows. Where does the shadow on the input axis begin, and how high does the shadow on the output axis reach?</summary>
+    <p>The shadow on the input axis begins at 0 and runs to 4, the end of the plate: √<span class="m">x</span> has no point above a negative input. The shadow on the output axis runs from 0 up to 2, because √4 = 2. On these inputs the domain is [0, 4] and the range is [0, 2], read straight off the graph.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. <code>graphPoints</code>, the third function in this leaf's library, <a href="../sam.js">sam.js</a>, takes a machine, two ends <span class="m">a</span> and <span class="m">b</span> and a number <span class="m">n</span>. It runs the machine on <span class="m">n</span> + 1 inputs spread evenly from <span class="m">a</span> to <span class="m">b</span> and returns the points (<span class="m">x</span>, <span class="m">f</span>(<span class="m">x</span>)) to plot. An input outside the domain has no point, so it is left out, as <code>rangeOf</code> leaves it out. Plate 3.2 calls it for every point it plots.</p>
+<pre><code>graphPoints(x =&gt; x * x, -2, 2, 4)       // [[-2, 4], [-1, 1], [0, 0], [1, 1], [2, 4]]
+graphPoints(x =&gt; 1 / x, -2, 2, 4)       // [[-2, -0.5], [-1, -1], [1, 1], [2, 0.5]]: no point above 0
+graphPoints(x =&gt; 2 * x + 1, 0, 1, 2)    // [[0, 1], [0.5, 2], [1, 3]]</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The point (2, 5) lies on the graph of a function <span class="m">f</span>. Which is true?</p><div class="opts"><button class="opt" type="button" data-correct><span class="m">f</span>(2) = 5</button><button class="opt" type="button"><span class="m">f</span>(5) = 2</button><button class="opt" type="button"><span class="m">f</span> = 5 ÷ 2</button></div><p class="fb" hidden aria-live="polite">A point of the graph is (input, output): first across, then up. So (2, 5) says that the input 2 gives the output 5, <span class="m">f</span>(2) = 5. Reading it the other way round would put the output first. And <span class="m">f</span> is a whole machine, not one number, as lesson 1 found when <span class="m">f</span>(3) = 7 was the pair (3, 7).</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The graph of 1 ÷ <span class="m">x</span> comes in two pieces, with a gap at <span class="m">x</span> = 0. Is it the graph of a function?</p><div class="opts"><button class="opt" type="button">No: the graph of a function must be one unbroken curve</button><button class="opt" type="button" data-correct>Yes: there is one point above each input it takes, and 0 is not one of them</button><button class="opt" type="button">Yes, but only the right-hand piece</button></div><p class="fb" hidden aria-live="polite">The vertical line test asks for at most one point above each input, and 1 ÷ <span class="m">x</span> passes it everywhere. The gap is at 0 because 0 is outside the domain: 1 ÷ 0 jams the machine. A graph may come in pieces, as the staircase of round it does too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: graphs of a ball's height and a bus trip against time, which are not pictures of a path; the circle of radius 5 as the graphs of two functions, and reading a graph backwards; and where two graphs meet. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Graphs against time: a ball and a bus</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Read a ball's height and a bus trip as graphs against time, and see why a graph is not the path of the thing it describes.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>A ball thrown straight up.</strong> A ball leaves your hand straight up at 20 metres a second. Taking gravity as 10 metres a second each second (it is about 9.8), its height after <span class="m">t</span> seconds is <span class="m">h</span>(<span class="m">t</span>) = 20<span class="m">t</span> − 5<span class="m">t</span><sup>2</sup> metres. After 1 second it is 15 metres up, after 2 seconds 20 metres, after 3 seconds 15 metres again, and after 4 seconds it is back at your hand. The graph of <span class="m">h</span>, time across and height up, is an arch. The ball itself never moved sideways: it went straight up and straight down one vertical line. The arch is a picture of the machine, time in and height out, not of the ball's path.</p>
+    <p><strong>A bus trip.</strong> The graph of a bus's distance from the start against time rises while the bus moves and goes flat while it waits at a stand. Flat does not mean that the bus drove along a flat road. It means that time went on and the distance did not change. A steeper piece means more distance in each minute, a faster bus.</p>
+    <p><strong>Why no vertical line meets it twice.</strong> At one moment, a bus is at one distance from the start. So the graph of distance against time passes the vertical line test: it never goes straight up, and it never turns back towards earlier times. A graph that did would say that the bus was in two places at once.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the bus drives 4 km in 10 minutes, waits 5 minutes at a stand, then drives 6 km more in 15 minutes. How many minutes of its graph are flat, and what is the height of the flat piece?</summary>
+    <p>5 minutes, from minute 10 to minute 15, at a height of 4 km: the distance stays at 4 km while the bus waits. The graph then climbs again, from 4 km at minute 15 to 10 km at minute 30.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>The graph of a ball's height against time is an arch. What path did the ball follow?</p><div class="opts"><button class="opt" type="button">An arch, the same shape as the graph</button><button class="opt" type="button" data-correct>It depends on the throw: this graph only says how high the ball was at each moment</button><button class="opt" type="button">A straight line, because the graph is a function</button></div><p class="fb" hidden aria-live="polite">The graph records two numbers, the time and the height. It says nothing about where the ball was sideways. A ball thrown straight up has an arch for its graph and a vertical line for its path; a ball thrown across a field has an arch for both, and only the second arch is a path.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">The circle of radius 5 as two functions, and reading a graph backwards</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Cut the circle of radius 5 into two halves, each the graph of a function, and see why a graph is read from input to output.</span><span class="mins">about 7 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>The circle in two halves.</strong> The point (3, 4) is 5 from the origin, by Pythagoras: 3<sup>2</sup> + 4<sup>2</sup> = 25 = 5<sup>2</sup>. It is the 3-4-5 triangle of <a href="../../linear-algebra/vectors/">Linear Algebra lesson 1, vectors</a>, where the arrow (3, 4) has length 5. Every point (<span class="m">x</span>, <span class="m">y</span>) at distance 5 from the origin satisfies <span class="m">x</span><sup>2</sup> + <span class="m">y</span><sup>2</sup> = 25, and together they make the circle of radius 5. Solve for <span class="m">y</span> and you find two answers, a positive root and a negative one. So the circle is the graph of two functions:</p>
+  </div>
+  <div class="eq" aria-label="The top half is f of x equals the square root of 25 minus x squared. The bottom half is g of x equals minus the square root of 25 minus x squared.">
+    <span style="white-space:nowrap">top: <span class="m">f</span>(<span class="m">x</span>) = √(25 − <span class="m">x</span><sup>2</sup>),</span> <span style="white-space:nowrap">bottom: <span class="m">g</span>(<span class="m">x</span>) = −√(25 − <span class="m">x</span><sup>2</sup>).</span>
+  </div>
+  <div class="prose">
+    <p>Each half passes the vertical line test on its own, because a square root gives one output, the one that is 0 or above, as <a href="../domain-and-range/#l1">Layer 1 of lesson 2</a> said. Both halves have the domain [−5, 5]: for an input beyond 5 or below −5, 25 − <span class="m">x</span><sup>2</sup> is negative and the root jams. The range of the top half is [0, 5] and of the bottom half [−5, 0]. The point (3, 4) lies on the top half, since <span class="m">f</span>(3) = √16 = 4.</p>
+    <p><strong>Reading a graph backwards.</strong> A graph is read from input to output: one input, up to the graph, across to one output. Read the other way, from an output across to the graph and down, it can give two inputs or none. On the graph of <span class="m">x</span><sup>2</sup>, the horizontal line at height 9 meets the graph at (3, 9) and (−3, 9), and the horizontal line at height −1 does not meet it at all. That is no fault of the function: two inputs may share an output, as lesson 1 found. Lesson 6 of this leaf, one-to-one functions, asks when reading backwards does give one answer.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3.3, choose Top half and drag the vertical line from −6 to 6. How many times does it meet the top half, for an input inside the domain, and for one outside?</summary>
+    <p>Once for every input from −5 to 5, and never for an input outside that interval. The whole circle is met twice by every vertical line strictly between −5 and 5, once at each end, and never outside. The top half alone passes the test; so does the bottom half.</p>
+  </details>
+  <div class="plate" id="plate-3-3">
+    <p class="plate-title"><b>Plate 3.3</b> · The circle in two halves</p>
+    <canvas id="circCv" class="plane drag" tabindex="0" aria-label="The circle of radius 5 round the origin, with axes marked at −5 and 5. The chosen half is drawn grey-blue and the rest of the circle faint. The point (3, 4) is marked green. A dashed crimson vertical line stands at the input, with a round crimson handle below the circle, and grey-blue dots mark where it meets the chosen part."></canvas>
+    <div class="row" role="group" aria-label="Part of the circle">
+      <button class="tog" type="button" data-h="whole" aria-pressed="true">Whole circle</button>
+      <button class="tog" type="button" data-h="top" aria-pressed="false">Top half</button>
+      <button class="tog" type="button" data-h="bottom" aria-pressed="false">Bottom half</button>
+    </div>
+    <dl class="ro">
+      <dt>Input</dt><dd id="ccX"></dd>
+      <dt>Meets</dt><dd id="ccM"></dd>
+      <dt>A function?</dt><dd id="ccV"></dd>
+    </dl>
+    <p class="status" id="circStatus" aria-live="polite"></p>
+    <p class="small">Drag the round crimson handle below the circle, or Tab to the plate and use the arrow keys left and right. The input moves from −6 to 6 in steps of 0.1.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>On the graph of <span class="m">x</span><sup>2</sup>, the horizontal line at height 9 meets the graph twice. What does that tell you?</p><div class="opts"><button class="opt" type="button">That <span class="m">x</span><sup>2</sup> is not a function</button><button class="opt" type="button" data-correct>That two inputs, 3 and −3, share the output 9</button><button class="opt" type="button">That the input 9 has two outputs</button></div><p class="fb" hidden aria-live="polite">A horizontal line stands at one output, so its two meetings are two inputs with that output: 3 and −3, which both give 9. Sharing an output is allowed. Only a vertical line tests whether a curve is a graph of a function, because only a vertical line stands at one input. The input 9 gives 81, one output.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Where two graphs meet</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Draw two graphs on one grid and read off the inputs where the two machines agree.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Two machines on one grid.</strong> Draw the graphs of <span class="m">f</span>(<span class="m">x</span>) = <span class="m">x</span><sup>2</sup> and <span class="m">g</span>(<span class="m">x</span>) = <span class="m">x</span> + 2 on the same grid. Where they cross, the two points above one input are the same point, so the two machines give the same output: <span class="m">f</span>(<span class="m">x</span>) = <span class="m">g</span>(<span class="m">x</span>). They cross at (−1, 1) and at (2, 4). Check: (−1)<sup>2</sup> = 1 = −1 + 2, and 2<sup>2</sup> = 4 = 2 + 2. So the inputs that solve <span class="m">x</span><sup>2</sup> = <span class="m">x</span> + 2 are −1 and 2, read off the picture.</p>
+    <p><strong>By eye, then by check.</strong> A crossing read from a drawing is a guess, good to the width of the pen. Put the guess back into both machines to be sure, as above. When both graphs are straight lines, the crossing is the solution of two equations at once: the row picture of <a href="../../linear-algebra/systems-of-linear-equations/">Linear Algebra lesson 11, systems of linear equations</a>. Lesson 4 of this leaf, linear functions, sets two such lines against each other.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: how many times do the graphs of <span class="m">x</span><sup>2</sup> and <span class="m">x</span> − 1 meet?</summary>
+    <p>Never. The line <span class="m">x</span> − 1 passes below the bowl everywhere: at 0 it gives −1 against 0, at 1 it gives 0 against 1, and at 0.5 it gives −0.5 against 0.25. So <span class="m">x</span><sup>2</sup> = <span class="m">x</span> − 1 has no solution among the numbers on the number line. Lesson 9 of this leaf, quadratic functions, says how to tell without drawing.</p>
+  </details>
+  <p class="oneline">The graph of a function is the set of its points (<span class="m">x</span>, <span class="m">f</span>(<span class="m">x</span>)), one above each input in the domain. A curve is the graph of a function exactly when no vertical line meets it twice. The graph's shadow on the input axis is the domain and its shadow on the output axis is the range.</p>
+    </div>
+  </details>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-3-1" data-level="seed" data-mode="number" data-answer="3">
+  <div class="chead"><span class="chip seed">Seed</span><h3>How many can stay?</h3></div>
+  <p class="needs">Needs: this lesson (one point above each input, Layer 1).</p>
+  <p>Here are five points: (1, 2), (2, 3), (1, 4), (3, 3) and (2, 5). You want as many of them as possible to lie on the graph of one function. At most how many can?</p>
+  <form class="commit"><label><span>The most points</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Which of the points sit one above the other, on the same vertical line?</p></details><details class="hint"><summary>Hint 2</summary><p>A graph holds at most one point above each input. Group the points by their first number.</p></details><details class="hint"><summary>Hint 3</summary><p>How many different inputs do the five points have?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Group the points by input. Above 1 sit (1, 2) and (1, 4); above 2 sit (2, 3) and (2, 5); above 3 sits (3, 3) alone. A graph can keep at most one point above each input, so it keeps one from each group: <strong>3 points</strong>, for example (1, 2), (2, 5) and (3, 3). Four is impossible, since two of any four points would share an input. Sharing an output is fine: (2, 3) and (3, 3) can both stay.</p><p>The reframe is to count inputs, not points: the most points one graph can hold is the number of different inputs among them.</p></details>
+</article>
+<article class="challenge" id="challenge-3-2" data-level="branch" data-mode="number" data-answer="7">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Whole points on the top half</h3></div>
+  <p class="needs">Needs: this lesson (the circle of radius 5 as two functions, Layer 4), and the domain of lesson 2.</p>
+  <p>The top half of the circle of radius 5 round the origin is the graph of <span class="m">f</span>(<span class="m">x</span>) = √(25 − <span class="m">x</span><sup>2</sup>). Layer 4 names one point on it with whole-number coordinates, (3, 4). How many points with whole-number coordinates does the top half pass through in all? Count the points where it meets the input axis too.</p>
+  <form class="commit"><label><span>The number of points</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Which whole-number inputs are in the domain of <span class="m">f</span>?</p></details><details class="hint"><summary>Hint 2</summary><p>The domain is [−5, 5], so try the 11 whole numbers from −5 to 5. For each, is 25 − <span class="m">x</span><sup>2</sup> a perfect square?</p></details><details class="hint"><summary>Hint 3</summary><p>The input −3 gives the same output as 3, because (−3)<sup>2</sup> = 3<sup>2</sup>. Do not forget the negative inputs, 0 and the two ends.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>A point with whole-number coordinates needs a whole-number input in the domain [−5, 5] and a whole-number output. For the inputs 0, ±1, ±2, ±3, ±4 and ±5, the number under the root is 25, 24, 21, 16, 9 and 0. Only 25, 16, 9 and 0 are perfect squares, giving the outputs 5, 4, 3 and 0. The points are (0, 5), (3, 4), (−3, 4), (4, 3), (−4, 3), (5, 0) and (−5, 0): <strong>7 points</strong>. A search of every whole-number point from −5 to 5 confirms the count.</p><p>The reframe is to let the graph's domain limit the search to 11 inputs, then let the mirror do half the work: the top half is the same on both sides of the output axis. The whole circle passes through 12 such points, because the bottom half adds the five below the axis but shares (5, 0) and (−5, 0).</p></details>
+</article>
+<article class="challenge" id="challenge-3-3" data-level="canopy" data-mode="number" data-answer="6">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>The last digit of a cube, as a graph of dots</h3></div>
+  <p class="needs">Needs: this lesson, and <a href="../../graphs/vertices-and-edges/">Graphs lesson 1, vertices and edges</a> and <a href="../../graphs/directed-graphs/">Graphs lesson 2, directed graphs</a>, with Modular arithmetic <a href="../../modular-arithmetic/modulo-operation/">lesson 1, the modulo operation</a> and <a href="../../modular-arithmetic/modular-multiplication/">lesson 4, modular multiplication</a>.</p>
+  <p>This challenge uses the other meaning of graph. Draw ten dots, the marks 0 to 9 of the dial of 10. From each dot <span class="m">x</span>, draw one arrow to the last digit of <span class="m">x</span><sup>3</sup>, which is <span class="m">x</span><sup>3</sup> mod 10: from 2 an arrow goes to 8, because 2<sup>3</sup> = 8, and from 3 to 7, because 27 ends in 7. Every dot has out-degree 1, which is exactly what makes the arrows a function. An arrow from a dot to itself is a loop. How many loops does the drawing have?</p>
+  <form class="commit"><label><span>The number of loops</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A loop at <span class="m">x</span> means that the machine sends <span class="m">x</span> to itself: the last digit of <span class="m">x</span><sup>3</sup> is <span class="m">x</span>.</p></details><details class="hint"><summary>Hint 2</summary><p>Only the last digit of <span class="m">x</span> matters for the last digit of <span class="m">x</span><sup>3</sup>, so cube each of 0 to 9 and keep the last digit.</p></details><details class="hint"><summary>Hint 3</summary><p>9<sup>3</sup> = 729 and 4<sup>3</sup> = 64. Which other digits come back to themselves?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The cubes of 0 to 9 are 0, 1, 8, 27, 64, 125, 216, 343, 512 and 729, whose last digits are 0, 1, 8, 7, 4, 5, 6, 3, 2 and 9. The digits that return to themselves are 0, 1, 4, 5, 6 and 9: <strong>6 loops</strong>. The other four dots are joined in two pairs of arrows, 2 to 8 and back, and 3 to 7 and back. A listing of all ten digits confirms it.</p><p>Read the drawing as a graph of dots: every dot has out-degree 1 because the machine is a function, and here every dot also has in-degree 1, so no two inputs share an output and every digit is the last digit of some cube. Read it as the graph of a function on a grid, with the digits 0 to 9 across and up, and a loop is a point on the diagonal line <span class="m">y</span> = <span class="m">x</span>: an input that the machine leaves where it is. Lesson 16 of this leaf, fixed-point iteration, is about such points.</p><p>The invention is to see one machine three ways at once: as arithmetic on the dial, as arrows between dots, and as points on a grid.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 4, straight lines</b></p>
+  <p>This lesson drew every input and its output in one picture: the graph, one point above each input, with the domain and the range as its two shadows. Lesson 4 of this leaf, straight lines: linear functions, is the next to be written. It studies the machines whose graphs are straight, and what their steepness says.</p>
+  <p class="exit">A taxi charges a fixed fee and the same amount for each kilometre. What shape is the graph of its fare?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the third lesson of the Functions leaf. Lesson 1 defined a function as a set of pairs with one output for each input; lesson 2 named the domain and the range and drew them on two separate number lines. This lesson stands the output line on its end and draws each pair as a point, so that one picture holds every input and its output. Its warm-up draws on lesson 2's Plate 2.1 and lesson 1's Layer 2. The hook answers lesson 2's exit question.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 3.1 lets the learner drag a vertical line across four curves before the vertical line test is named. Where the line meets the curve, the outputs and the verdict open only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which of the four curves are graphs of functions. Layer 1 asks whether joining plotted dots gives the true graph (Plate 3.2); Layer 2 asks for the two shadows of √<span class="m">x</span>; Layer 3 asks for the flat piece of a bus trip; Layer 4 asks how often a vertical line meets the top half of the circle (Plate 3.3); Layer 5 asks how often <span class="m">x</span><sup>2</sup> and <span class="m">x</span> − 1 meet.</li>
+      <li><strong>Misconception first.</strong> “Every curve is the graph of some function” is cleared by the hook and in Layer 1, before the statement, with a pair: a curve a pen can draw against a graph made input by input. The pair breaks at a curve that turns back on itself. “A graph is a picture of a path” is cleared in Layer 3 by the ball thrown straight up.</li>
+      <li><strong>Principle.</strong> Plotting (<span class="m">x</span>, <span class="m">f</span>(<span class="m">x</span>)); one point above each input and none above an input outside the domain; the vertical line test; the two meanings of the word graph on this site, with Graphs lesson 1 linked. The alternative names plot and vertical line test are given in the layer's first two paragraphs.</li>
+      <li><strong>Statement.</strong> The graph as the set of points (<span class="m">x</span>, <span class="m">f</span>(<span class="m">x</span>)) for <span class="m">x</span> in the domain; (<span class="m">a</span>, <span class="m">b</span>) on the graph exactly when <span class="m">f</span>(<span class="m">a</span>) = <span class="m">b</span>; reading an output; the domain and the range as the graph's shadows on the two axes, linking lesson 2's Plate 2.2; graphs in pieces. sam.js gains <code>graphPoints</code>, which leaves out inputs outside the domain.</li>
+      <li><strong>Application.</strong> A ball thrown straight up, h(t) = 20t − 5t² with gravity taken as 10 metres a second each second (stated on the page as an approximation of about 9.8); a bus trip whose waiting time is a flat piece; why a distance–time graph passes the vertical line test.</li>
+      <li><strong>Specifics.</strong> The circle of radius 5 as two functions, ±√(25 − x²), each with domain [−5, 5], with (3, 4) on the top half, linking the 3-4-5 triangle of Linear Algebra lesson 1; reading a graph backwards, a seed for lesson 6.</li>
+      <li><strong>Exploration.</strong> Where the graphs of x² and x + 2 meet, at (−1, 1) and (2, 4); a crossing by eye checked by putting it back; two lines meeting as the row picture of Linear Algebra lesson 11; x² and x − 1 never meet, a seed for lesson 9. The two lines of lesson 4's hook are left to lesson 4.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a vertical line may meet a function's graph twice. Q2: a vertical line that misses the graph means the curve is not a function. Q3: (2, 5) on the graph means f(5) = 2. Q4: a graph must be one unbroken curve. Q5: the graph is the path. Q6: a graph can be read from output to input as easily as from input to output.</li>
+      <li><strong>Challenges.</strong> Seed 3.1 is hard because the learner must count inputs rather than points, and see that sharing an output is allowed. Branch 3.2 is hard because it needs the domain to bound the search, a test for perfect squares, and care with the negative inputs, 0 and the ends; Layer 4 names only (3, 4), and Plate 3.3 draws no grid and gives no outputs, so the points cannot be read off it. Canopy 3.3 is hard because it crosses into Graphs and Modular arithmetic and asks the learner to see one machine as arithmetic, as arrows between dots and as points on a grid, where a loop is a point on y = x.</li>
+      <li><strong>Plate purposes.</strong> Plate 3.1: a vertical line dragged across four curves, so that the vertical line test is felt before it is named; Show every input colours each input green for one output or crimson for two. Plate 3.2: a graph built point by point from a machine, then drawn for every input, with the domain and the range as shadows on the axes; 1 ÷ x and round it show graphs in pieces. Plate 3.3: the circle of radius 5 cut into two halves, each met once by every vertical line inside [−5, 5].</li>
+      <li><strong>Choices recorded.</strong> The input, the vertical line and the input-axis shadow are crimson; outputs, meeting points and the output-axis shadow grey-blue; the curves and axes slate; what is found (inputs with one output, the point (3, 4)) green, as the leaf's roadmap sets. The hook's circle has radius 4 so that its readouts give no point of the circle of radius 5 that Branch 3.2 counts. Every number on the page was computed by script; the Seed's 3, the Branch's 7 and the Canopy's 6 loops were confirmed by listing every case.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 3.1 to 3.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (graphPoints). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function f1(n){ return P.fmt(n, 1); }
+function f2(n){ return P.fmt(n, 2); }
+var LFONT = '600 13px ' + P.MONO;
+/* a vertical line at x and a round handle at (x, hy) */
+function testLine(pl, x, hy){
+  pl.line(x, pl.r.y0, x, pl.r.y1, C.v, { w: 2.5, dash: [7, 6] });
+  pl.dot(x, hy, 11, C.v, { ring: true, fill: C.v, lw: 3 });
+  pl.dot(x, hy, 4, C.paper);
+}
+/* keyboard on a canvas: the arrow keys left and right call step(-1) or step(1) */
+function keys(cv, step){
+  cv.addEventListener('keydown', function(e){
+    var d = (e.key === 'ArrowLeft' || e.key === 'ArrowDown') ? -1 : (e.key === 'ArrowRight' || e.key === 'ArrowUp') ? 1 : 0;
+    if (d){ e.preventDefault(); step(d); }
+  });
+}
+function strokePath(pl, pts, col, w, o){
+  o = o || {};
+  var c = pl.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (o.alpha != null) c.globalAlpha = o.alpha;
+  if (o.dash) c.setLineDash(o.dash);
+  c.beginPath();
+  var pen = false;
+  pts.forEach(function(p){
+    if (!p){ pen = false; return; }
+    if (!pen){ c.moveTo(pl.X(p[0]), pl.Y(p[1])); pen = true; } else c.lineTo(pl.X(p[0]), pl.Y(p[1]));
+  });
+  c.stroke(); c.restore();
+}
+
+/* ========== Plate 3.1: which curves are graphs? ========== */
+(function(){
+  var cv = $('hookCv'), pl = new P.Plane(cv, { x0: -5.5, x1: 5.5, y0: -5.5, y1: 5.5 });
+  var st = $('hookStatus'), cb = all('#plate-3-1 [data-c]'), ev = $('hookEvery');
+  var curve = 'line', x = 2, predicted = false, every = false, HY = -4.9;
+  function root(v){ return Math.sqrt(Math.max(0, v)); }
+  var K = {
+    line:   { name: 'the line', outs: function(t){ return [t / 2 + 1]; } },
+    bowl:   { name: 'the bowl', outs: function(t){ return [t * t / 2 - 3]; } },
+    circle: { name: 'the circle', outs: function(t){ var a = Math.abs(t); return a < 4 - 1e-9 ? [root(16 - t * t), -root(16 - t * t)] : a < 4 + 1e-9 ? [0] : []; } },
+    side:   { name: 'the sideways bowl', outs: function(t){ return t > -3 + 1e-9 ? [root(2 * (t + 3)), -root(2 * (t + 3))] : t > -3 - 1e-9 ? [0] : []; } }
+  };
+  var PASS = { line: true, bowl: true, circle: false, side: false };
+  function drawCurve(){
+    var pts = [], i, t;
+    if (curve === 'line' || curve === 'bowl'){
+      for (i = 0; i <= 400; i++){ t = -5.5 + i * 11 / 400; pts.push([t, K[curve].outs(t)[0]]); }
+    } else if (curve === 'circle'){
+      for (i = 0; i <= 400; i++){ t = i * 2 * Math.PI / 400; pts.push([4 * Math.cos(t), 4 * Math.sin(t)]); }
+    } else {
+      for (i = 0; i <= 400; i++){ t = -5.5 + i * 11 / 400; pts.push([t * t / 2 - 3, t]); }
+    }
+    strokePath(pl, pts, C.res, 3);
+  }
+  function band(){
+    /* the inputs from -4 to 4, coloured by how many outputs each has */
+    var runs = [], i, a, n;
+    for (i = 0; i < 160; i++){
+      a = -4 + i * 0.05; n = Math.min(2, K[curve].outs(a + 0.025).length);
+      if (runs.length && runs[runs.length - 1].n === n) runs[runs.length - 1].b = a + 0.05;
+      else runs.push({ n: n, a: a, b: a + 0.05 });
+    }
+    runs.forEach(function(r){
+      if (r.n === 1) pl.line(r.a, 0, r.b, 0, C.eig, { w: 7 });
+      else if (r.n === 2) pl.line(r.a, 0, r.b, 0, C.v, { w: 7, alpha: 0.75 });
+    });
+    [-4, -3, 4].forEach(function(t){ if (K[curve].outs(t).length === 1 && K[curve].outs(t - 0.01).length !== 1) pl.dot(t, 0, 5, C.eig); });
+  }
+  function draw(){
+    pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    drawCurve();
+    if (predicted && every) band();
+    testLine(pl, x, HY);
+    var outs = K[curve].outs(x);
+    if (predicted) outs.forEach(function(y){ pl.dot(x, y, 7, C.av, { ring: true, fill: C.av, lw: 2 }); });
+    $('hkX').textContent = f1(x);
+    if (!predicted){ $('hkY').textContent = 'predict first'; $('hkV').textContent = 'predict first'; }
+    else {
+      $('hkY').textContent = outs.length === 0 ? 'none: ' + f1(x) + ' is outside the domain' : outs.length === 1 ? f2(outs[0]) : f2(outs[0]) + ' and ' + f2(outs[1]);
+      $('hkV').textContent = PASS[curve] ? 'yes: no vertical line meets it twice' : 'no: some vertical lines meet it twice';
+    }
+    press(cb, function(b){ return b.getAttribute('data-c') === curve; });
+    ev.disabled = !predicted;
+    ev.setAttribute('aria-pressed', String(every && predicted));
+    st.className = 'status';
+    if (!predicted){ st.textContent = 'Drag the vertical line across ' + K[curve].name + ', then answer the prediction above. The meeting points and the verdict open after it.'; return; }
+    if (outs.length === 0){ st.textContent = 'The vertical line at ' + f1(x) + ' misses ' + K[curve].name + ': no point above this input, so ' + f1(x) + ' is outside its domain.'; }
+    else if (outs.length === 1){ st.textContent = 'The vertical line at ' + f1(x) + ' meets ' + K[curve].name + ' once: one output for this input.'; if (PASS[curve]) st.className = 'status on'; }
+    else { st.className = 'status off'; st.textContent = 'The vertical line at ' + f1(x) + ' meets ' + K[curve].name + ' twice: one input, two outputs. One such line is enough: ' + K[curve].name + ' is not the graph of a function.'; }
+  }
+  function setX(v){ x = Math.round(P.clamp(v, -4, 4) * 10) / 10; if (x === 0) x = 0; draw(); }
+  P.draggable(pl, function(){ return [{ id: 'h', x: x, y: HY }]; }, function(id, px){ setX(px); });
+  keys(cv, function(d){ setX(x + d * 0.1); });
+  cb.forEach(function(b){ b.addEventListener('click', function(){ curve = b.getAttribute('data-c'); draw(); }); });
+  ev.addEventListener('click', function(){ if (!predicted) return; every = !every; draw(); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ if (predicted) return; predicted = true; draw(); }); });
+  P.watch(cv, draw);
+  draw();
+})();
+
+/* ========== Plate 3.2: plot the machine ========== */
+(function(){
+  var cv = $('plotCv'), st = $('plotStatus'), rb = all('#plate-3-2 [data-r]'), sb = all('#plate-3-2 [data-s]');
+  var R = {
+    sq:    { f: function(t){ return t * t; }, box: { x0: -4.8, x1: 4.8, y0: -2, y1: 17.2 }, every: 2, name: 'x\u00b2' },
+    recip: { f: function(t){ return 1 / t; }, box: { x0: -4.8, x1: 4.8, y0: -4.8, y1: 4.8 }, every: 2, name: '1 \u00f7 x' },
+    root:  { f: Math.sqrt, box: { x0: -4.8, x1: 4.8, y0: -2.4, y1: 2.4 }, every: 1, name: '\u221ax' },
+    rnd:   { f: Math.round, box: { x0: -4.8, x1: 4.8, y0: -4.8, y1: 4.8 }, every: 2, name: 'round it' }
+  };
+  var rule = 'sq', step = 1, k = 0, shadow = false, pl = new P.Plane(cv, R.sq.box);
+  function inputs(){ var xs = []; for (var i = 0; -4 + i * step <= 4 + 1e-9; i++) xs.push(-4 + i * step); return xs; }
+  function curvePts(){
+    /* every input from -4 to 4, broken where the machine jams or jumps */
+    var pts = graphPoints(R[rule].f, -4, 4, 800), out = [], prev = null;
+    pts.forEach(function(p){
+      if (prev && (p[0] - prev[0] > 0.011 || Math.abs(p[1] - prev[1]) > 0.5)) out.push(null);
+      out.push(p); prev = p;
+    });
+    return out;
+  }
+  function draw(){
+    var g = R[rule], f = g.f;
+    pl.r = g.box; pl.fit(); pl.grid({ every: g.every, names: ['x', 'y'] });
+    var c = pl.ctx;
+    if (step === 0){
+      var cp = curvePts();
+      if (shadow){
+        cp.forEach(function(p){ if (p){ pl.dot(p[0], 0, 2.6, C.v); if (p[1] > g.box.y0 && p[1] < g.box.y1) pl.dot(0, p[1], 2.6, C.av); } });
+        if (rule === 'recip'){ pl.dot(0, 0, 6, C.paper); pl.dot(0, 0, 5, C.v, { ring: true, fill: C.paper, lw: 2 }); }
+      }
+      strokePath(pl, cp, C.res, 3);
+      $('plX').textContent = 'every input from \u22124 to 4';
+      $('plP').textContent = '\u2014';
+      $('plN').textContent = 'the whole graph';
+      st.className = 'status';
+      st.textContent = rule === 'recip' ? 'Every input: two pieces, with no point above 0, which jams the machine.' : rule === 'rnd' ? 'Every input: a staircase of flat pieces with a jump at each half.' : rule === 'root' ? 'Every input: no point above a negative input; the graph starts at (0, 0).' : 'Every input: the curve bends between the whole numbers.';
+      return;
+    }
+    var xs = inputs().slice(0, k), last = xs.length ? xs[xs.length - 1] : null;
+    var pts = last === null ? [] : graphPoints(f, -4, 4, Math.round(8 / step)).filter(function(p){ return p[0] <= last + 1e-9; });
+    var have = {}; pts.forEach(function(p){ have[p[0].toFixed(3)] = true; });
+    if (shadow) pts.forEach(function(p){ pl.dot(p[0], 0, 5, C.v); if (p[1] > g.box.y0 && p[1] < g.box.y1) pl.dot(0, p[1], 5, C.av); });
+    xs.forEach(function(t){
+      if (!have[t.toFixed(3)]){
+        var px = pl.X(t), py = pl.Y(0); c.save(); c.strokeStyle = C.v; c.lineWidth = 2.5; c.lineCap = 'round'; c.beginPath();
+        c.moveTo(px - 5, py - 5); c.lineTo(px + 5, py + 5); c.moveTo(px + 5, py - 5); c.lineTo(px - 5, py + 5); c.stroke(); c.restore();
+      }
+    });
+    var lp = last !== null && have[last.toFixed(3)] ? pts[pts.length - 1] : null;
+    if (lp){
+      pl.line(lp[0], 0, lp[0], lp[1], C.v, { w: 2, dash: [5, 5] });
+      pl.line(lp[0], lp[1], 0, lp[1], C.av, { w: 2, dash: [5, 5] });
+    }
+    pts.forEach(function(p){ pl.dot(p[0], p[1], 5, C.res); });
+    if (lp){ pl.dot(lp[0], lp[1], 8, C.res, { ring: true, fill: C.surface, lw: 3 }); pl.dot(lp[0], lp[1], 3.5, C.res); }
+    $('plX').textContent = last === null ? 'none yet' : f1(last);
+    $('plP').textContent = last === null ? '\u2014' : lp ? P.pair(lp[0], lp[1], 2) : 'none: the machine jams';
+    $('plN').textContent = pts.length + ' point' + (pts.length === 1 ? '' : 's') + ', ' + k + ' of ' + inputs().length + ' inputs fed';
+    st.className = 'status';
+    if (last === null) st.textContent = 'Press Next input to feed the machine ' + g.name + ' its first input, \u22124.';
+    else if (!lp){ st.className = 'status off'; st.textContent = 'The input ' + f1(last) + ' jams the machine ' + g.name + ': no point above it.'; }
+    else st.textContent = 'Fed ' + f1(last) + ', the machine gives ' + f2(lp[1]) + (Math.abs(lp[1] * 100 - Math.round(lp[1] * 100)) > 1e-9 ? ', to 2 decimal places' : '') + ': the point ' + P.pair(lp[0], lp[1], 2) + '.' + (k === inputs().length ? ' Every input is fed.' : '');
+  }
+  function sync(){
+    press(rb, function(b){ return b.getAttribute('data-r') === rule; });
+    press(sb, function(b){ return Number(b.getAttribute('data-s')) === step; });
+    $('plotNext').disabled = step === 0 || k >= inputs().length;
+    $('plotShadow').setAttribute('aria-pressed', String(shadow));
+    draw();
+  }
+  rb.forEach(function(b){ b.addEventListener('click', function(){ rule = b.getAttribute('data-r'); k = 0; sync(); }); });
+  sb.forEach(function(b){ b.addEventListener('click', function(){ step = Number(b.getAttribute('data-s')); k = 0; sync(); }); });
+  $('plotNext').addEventListener('click', function(){ if (step !== 0 && k < inputs().length) k++; sync(); });
+  $('plotAll').addEventListener('click', function(){ if (step !== 0) k = inputs().length; sync(); });
+  $('plotClear').addEventListener('click', function(){ k = 0; sync(); });
+  $('plotShadow').addEventListener('click', function(){ shadow = !shadow; sync(); });
+  P.watch(cv, draw);
+  sync();
+})();
+
+/* ========== Plate 3.3: the circle in two halves ========== */
+(function(){
+  var cv = $('circCv'), pl = new P.Plane(cv, { x0: -6.6, x1: 6.6, y0: -6.6, y1: 6.6 });
+  var st = $('circStatus'), hb = all('#plate-3-3 [data-h]');
+  var part = 'whole', x = 1, HY = -6;
+  function root(v){ return Math.sqrt(Math.max(0, v)); }
+  function axes(){
+    var c = pl.ctx; c.save(); c.strokeStyle = C.muted; c.globalAlpha = 0.7; c.lineWidth = 1.25; c.beginPath();
+    c.moveTo(0, pl.Y(0)); c.lineTo(pl.W, pl.Y(0)); c.moveTo(pl.X(0), 0); c.lineTo(pl.X(0), pl.H); c.stroke();
+    c.globalAlpha = 1; c.lineWidth = 1.5; c.beginPath();
+    [-5, 5].forEach(function(t){ c.moveTo(pl.X(t), pl.Y(0) - 5); c.lineTo(pl.X(t), pl.Y(0) + 5); c.moveTo(pl.X(0) - 5, pl.Y(t)); c.lineTo(pl.X(0) + 5, pl.Y(t)); });
+    c.stroke();
+    c.fillStyle = C.muted; c.font = '10.5px ' + P.MONO; c.textAlign = 'center'; c.textBaseline = 'top';
+    [-5, 5].forEach(function(t){ c.fillText(P.fmt(t), pl.X(t), pl.Y(0) + 7); });
+    c.textAlign = 'right'; c.textBaseline = 'middle';
+    [-5, 5].forEach(function(t){ c.fillText(P.fmt(t), pl.X(0) - 7, pl.Y(t)); });
+    c.font = '11px ' + P.MONO; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText('x', pl.W - 6, pl.Y(0) - 4);
+    c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText('y', pl.X(0) + 6, 6);
+    c.restore();
+  }
+  function half(sign){ var pts = []; for (var i = 0; i <= 300; i++){ var t = -5 + i * 10 / 300; pts.push([t, sign * root(25 - t * t)]); } return pts; }
+  function meets(){
+    var a = Math.abs(x), y = root(25 - x * x);
+    if (a > 5 + 1e-9) return [];
+    if (a > 5 - 1e-9) return [0];
+    return part === 'whole' ? [y, -y] : part === 'top' ? [y] : [-y];
+  }
+  function draw(){
+    pl.fit(); axes();
+    var top = half(1), bot = half(-1);
+    var topOn = part !== 'bottom', botOn = part !== 'top';
+    strokePath(pl, top, topOn ? C.av : C.res, topOn ? 3.5 : 1.5, topOn ? {} : { alpha: 0.45, dash: [4, 5] });
+    strokePath(pl, bot, botOn ? C.av : C.res, botOn ? 3.5 : 1.5, botOn ? {} : { alpha: 0.45, dash: [4, 5] });
+    if (topOn){ pl.dot(3, 4, 6.5, C.eig); pl.text('(3, 4)', 3, 4, C.eig, { font: LFONT, dx: 26, dy: -12 }); }
+    testLine(pl, x, HY);
+    var m = meets();
+    m.forEach(function(y){ pl.dot(x, y, 7, C.av, { ring: true, fill: C.surface, lw: 3 }); });
+    var n = m.length, ok = part !== 'whole';
+    $('ccX').textContent = f1(x);
+    $('ccM').textContent = n === 0 ? 'none: outside the domain [\u22125, 5]' : n === 1 ? '1 point' : '2 points';
+    $('ccV').textContent = ok ? 'yes: every vertical line meets it at most once' : 'no: lines inside (\u22125, 5) meet it twice';
+    press(hb, function(b){ return b.getAttribute('data-h') === part; });
+    var nm = part === 'whole' ? 'the whole circle' : part === 'top' ? 'the top half' : 'the bottom half';
+    st.className = 'status';
+    if (n === 0) st.textContent = 'The vertical line at ' + f1(x) + ' misses ' + nm + ': 25 \u2212 x\u00b2 is negative, so the root jams.';
+    else if (n === 1){ st.textContent = 'The vertical line at ' + f1(x) + ' meets ' + nm + ' once.'; if (ok) st.className = 'status on'; }
+    else { st.className = 'status off'; st.textContent = 'The vertical line at ' + f1(x) + ' meets the whole circle twice: one input, two outputs. Choose a half.'; }
+  }
+  function setX(v){ x = Math.round(P.clamp(v, -6, 6) * 10) / 10; if (x === 0) x = 0; draw(); }
+  P.draggable(pl, function(){ return [{ id: 'h', x: x, y: HY }]; }, function(id, px){ setX(px); });
+  keys(cv, function(d){ setX(x + d * 0.1); });
+  hb.forEach(function(b){ b.addEventListener('click', function(){ part = b.getAttribute('data-h'); draw(); }); });
+  P.watch(cv, draw);
+  draw();
+})();
+});
+</script>
+</body>
+</html>
