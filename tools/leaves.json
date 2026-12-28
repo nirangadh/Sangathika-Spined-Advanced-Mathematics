@@ -2327,6 +2327,13 @@
      ],
      "forward": "running a machine again and again, and where it settles"
     }
+   ],
+   "fruit": [
+    {
+     "title": "Easing curves",
+     "brief": "An easing function bends time, so that a moving thing speeds up and slows down smoothly.",
+     "needs": "lessons 5, 7, 8 and 10"
+    }
    ]
   },
   {
