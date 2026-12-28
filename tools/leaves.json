@@ -2011,7 +2011,7 @@
      "title": "Straight lines",
      "standard_term": "linear functions",
      "slug": "linear-functions",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>linear function</b> f(x) = mx + c adds the same amount m to its output for each step.",
      "demos": [
       {
@@ -2032,7 +2032,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "slope and intercept, and the two meanings of the word linear"
+     "forward": "slope and intercept, and the two meanings of the word linear",
+     "seo_title": "Linear functions: slope and intercept, visually",
+     "description": "A linear function f(x) = mx + c adds the same amount m to its output for each step. Drag two taxi fares, predict where they meet, then see why.",
+     "idea": "A linear function f(x) = mx + c adds the same amount m to its output for each step.",
+     "prerequisites": [
+      2,
+      3
+     ],
+     "teaches": [
+      "linear function",
+      "slope",
+      "intercept"
+     ],
+     "card": "#hookCv",
+     "published": "2026-12-28"
     },
     {
      "number": 5,
@@ -2443,6 +2457,26 @@
      "term": "plot",
      "page": 3,
      "def": "To mark the point (<i>x</i>, <i>f</i>(<i>x</i>)) of one run on a grid. A graph drawn this way is also called a plot."
+    },
+    {
+     "term": "linear function",
+     "page": 4,
+     "def": "A function <i>f</i>(<i>x</i>) = <i>mx</i> + <i>c</i>, which adds the same amount <i>m</i> to its output for each step of 1 in its input, so its graph is a straight line. Linear algebra keeps the word for <i>c</i> = 0."
+    },
+    {
+     "term": "slope",
+     "page": 4,
+     "def": "The amount a linear function adds to its output for each step of 1 in its input: on its graph, the rise divided by the run between any two points. Also called the gradient."
+    },
+    {
+     "term": "intercept",
+     "page": 4,
+     "def": "The output of a function for the input 0, <i>f</i>(0): the height at which its graph crosses the output axis. In <i>mx</i> + <i>c</i> it is <i>c</i>."
+    },
+    {
+     "term": "affine function",
+     "page": 4,
+     "def": "In the language of linear algebra, a function <i>mx</i> + <i>c</i> whose constant <i>c</i> is not 0: a linear machine followed by a slide. This leaf calls it a linear function."
     }
    ]
   },

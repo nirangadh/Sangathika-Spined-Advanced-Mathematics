@@ -55,3 +55,21 @@ function graphPoints(f, a, b, n){
   }
   return pts;
 }
+
+// page 04: lineThrough. The linear function whose graph passes through the two points
+// p = [x1, y1] and q = [x2, y2], returned as [m, c] for the line y = mx + c. The slope m
+// is the rise over the run, (y2 - y1) / (x2 - x1), with both differences taken in the same
+// order; the intercept c is then y1 - m x1, the output for the input 0. Two points one above
+// the other fix a vertical line, which is not the graph of a function: it has no slope,
+// and the answer is null.
+// lineThrough([0, 100], [5, 400]) is [60, 100]: 60 for each step of 1, and 100 at the input 0.
+// lineThrough([1, 3], [3, 9]) is [3, 0]: the line passes through the origin.
+// lineThrough([2, 5], [2, 9]) is null: a vertical line.
+function lineThrough(p, q){
+  if (p[0] === q[0]) return null;
+  var m = (q[1] - p[1]) / (q[0] - p[0]);
+  var c = p[1] - m * p[0];
+  if (m === 0) m = 0;
+  if (c === 0) c = 0;
+  return [m, c];
+}
