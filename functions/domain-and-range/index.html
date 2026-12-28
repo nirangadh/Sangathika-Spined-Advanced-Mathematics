@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="functions">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Domain and range of a function, visually | Sangathika</title>
+<meta name="description" content="The domain and range of a function are the inputs it accepts and the outputs it gives. Feed a machine, predict which inputs jam it, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/functions/domain-and-range/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Domain and range of a function, visually">
+<meta property="og:description" content="The domain and range of a function are the inputs it accepts and the outputs it gives. Feed a machine, predict which inputs jam it, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/functions/domain-and-range/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/functions-domain-and-range.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the What goes in, what comes out: domain and range lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"What goes in, what comes out: domain and range","description":"The domain and range of a function are the inputs it accepts and the outputs it gives. Feed a machine, predict which inputs jam it, then see why.","url":"https://www.sangathika.com/functions/domain-and-range/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"domain","url":"https://www.sangathika.com/functions/#term-domain"},{"@type":"DefinedTerm","name":"range","url":"https://www.sangathika.com/functions/#term-range"},{"@type":"DefinedTerm","name":"codomain","url":"https://www.sangathika.com/functions/#term-codomain"},{"@type":"DefinedTerm","name":"interval","url":"https://www.sangathika.com/functions/#term-interval"}],"isPartOf":{"@type":"Course","name":"Functions","url":"https://www.sangathika.com/functions/"},"position":2,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://www.sangathika.com/assets/cards/functions-domain-and-range.png","competencyRequired":[{"@type":"DefinedTerm","name":"function"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Functions","item":"https://www.sangathika.com/functions/"},{"@type":"ListItem","position":3,"name":"What goes in, what comes out: domain and range","item":"https://www.sangathika.com/functions/domain-and-range/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* the number-line plates: plain SVG, scaled to their box */
+.fsvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#hookSvg{max-width:30rem;align-self:center;aspect-ratio:360/280}
+#linesSvg{aspect-ratio:360/250}
+#domSvg{aspect-ratio:360/230}
+.fsvg .hit{cursor:grab;outline:none}
+.fsvg .hit .ring{opacity:0}
+.fsvg .hit:focus-visible .ring{opacity:1}
+/* the table of three functions in Layer 2 */
+.dr td:first-child{font-family:var(--f-display);font-size:1.05rem;white-space:nowrap}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Functions</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Functions · lesson 2</p>
+    <h1>What goes in, what comes out: domain and range</h1>
+    <p class="idea">The <strong>domain and range</strong> of a function are the inputs it accepts and the outputs it gives.</p>
+    <p class="lede">Which inputs will a machine take, and which outputs can it give? In the plate, drag the crimson dot along the number line to feed the machine 1 ÷ <span class="m">x</span> each whole number from −4 to 4. One of them jams it: the machine has no output to give. Then switch to the machine √<span class="m">x</span>, the square root, and predict which inputs it can take before it runs.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The machine √<span class="m">x</span> gives the square root: the number 0 or above whose square is the input. Which of the inputs −4, −3, −2, −1, 0, 1, 2, 3 and 4 can it take?</p><div class="opts"><button class="opt" type="button" data-correct>0, 1, 2, 3 and 4</button><button class="opt" type="button">1, 2, 3 and 4, but not 0</button><button class="opt" type="button">Only 0, 1 and 4, whose roots are whole</button><button class="opt" type="button">All nine: √(−4) is −2</button></div><p class="fb" hidden aria-live="polite">0, 1, 2, 3 and 4. √0 = 0, √1 = 1 and √4 = 2. The roots of 2 and 3 are not whole, about 1.41 and 1.73, but they are numbers, so the machine takes 2 and 3. A negative input jams it: −2 squared is 4, not −4, and every number squared is 0 or above. In the plate, √<span class="m">x</span> has now been fed all nine inputs.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../what-is-a-function/">lesson 1, the machine: what a function is</a>, where a function gives exactly one output for each input, and that output is written <span class="m">f</span>(<span class="m">x</span>). Square roots and division are used as a calculator uses them.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-machine">machine</a> is a function, read by what it does, and a <a href="../#term-run">run</a> feeds one input in and reads its output.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-2-1">
+    <p class="plate-title"><b>Plate 2.1</b> · Feed the machine</p>
+    <svg class="fsvg drag" id="hookSvg" viewBox="0 0 360 280" role="group" aria-labelledby="hookTitle"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="hookTitle">A number line of inputs from −4 to 4 at the top, with a crimson dot on one input. An arrow runs from the dot down into a machine, and from the machine down to its output, or to an empty tray when the machine jams.</title></svg>
+    <div class="ctl">
+      <label for="feedIn">Input <output id="feedOut">3</output></label>
+      <input type="range" id="feedIn" min="-4" max="4" step="1" value="3">
+    </div>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-m="recip" aria-pressed="true">1 ÷ x</button>
+      <button class="tog" type="button" data-m="root" aria-pressed="false">√x</button>
+    </div>
+    <div class="row" role="group" aria-label="Feed" style="margin-top:.5rem">
+      <button class="tog" type="button" id="oneLeft">One left</button>
+      <button class="tog" type="button" id="oneRight">One right</button>
+      <button class="tog" type="button" id="feedAll">Feed all nine</button>
+    </div>
+    <dl class="ro">
+      <dt>Output</dt><dd id="outVal"></dd>
+      <dt>Takes</dt><dd id="takesVal"></dd>
+      <dt>Jams on</dt><dd id="jamsVal"></dd>
+    </dl>
+    <p class="status" id="hookStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 2.1: drag the crimson dot, or use the slider or the buttons, to feed one input at a time. A green dot under the line marks an input the machine took; a crimson cross marks one that jammed it. The machine 1 ÷ <span class="m">x</span> runs at once; √<span class="m">x</span> runs after the prediction. Keyboard: Tab to the dot and use the arrow keys.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../what-is-a-function/" title="Lesson 1: The machine" aria-label="Lesson 1: The machine">01</a></li><li class="built current"><a href="../domain-and-range/" title="Lesson 2: What goes in, what comes out" aria-label="Lesson 2: What goes in, what comes out" aria-current="page">02</a></li><li><span title="Lesson 3: Drawing the machine" aria-label="Lesson 3: Drawing the machine">03</span></li><li><span title="Lesson 4: Straight lines" aria-label="Lesson 4: Straight lines">04</span></li><li><span title="Lesson 5: One after another" aria-label="Lesson 5: One after another">05</span></li><li><span title="Lesson 6: No two share" aria-label="Lesson 6: No two share">06</span></li><li><span title="Lesson 7: Running backwards" aria-label="Lesson 7: Running backwards">07</span></li><li><span title="Lesson 8: Moving the graph" aria-label="Lesson 8: Moving the graph">08</span></li><li><span title="Lesson 9: Arches and bowls" aria-label="Lesson 9: Arches and bowls">09</span></li><li><span title="Lesson 10: Pieces and corners" aria-label="Lesson 10: Pieces and corners">10</span></li><li><span title="Lesson 11: Going up, going down" aria-label="Lesson 11: Going up, going down">11</span></li><li><span title="Lesson 12: How fast it changes" aria-label="Lesson 12: How fast it changes">12</span></li><li><span title="Lesson 13: Two inputs" aria-label="Lesson 13: Two inputs">13</span></li><li><span title="Lesson 14: Lines of equal height" aria-label="Lesson 14: Lines of equal height">14</span></li><li><span title="Lesson 15: Round and round" aria-label="Lesson 15: Round and round">15</span></li><li><span title="Lesson 16: Again and again" aria-label="Lesson 16: Again and again">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 1</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>An arrow diagram has the inputs −2, −1, 1 and 2. It draws arrows for the pairs (−2, 4), (−1, 1) and (1, 1), and none from 2. No input has two arrows. Is it a function of all four inputs?</p><div class="opts"><button class="opt" type="button">Yes: no input has two outputs</button><button class="opt" type="button" data-correct>No: the input 2 has no output</button><button class="opt" type="button">No: −1 and 1 share the output 1</button></div><p class="fb" hidden aria-live="polite">A function of all four inputs needs exactly one arrow leaving each of them, and 2 has none. The pairs that are drawn break no rule, so <code>isFunction</code> says true for them, as in <a href="../what-is-a-function/#plate-1-2">Plate 1.2 of lesson 1, arrows from inputs to outputs</a>. Sharing the output 1 is allowed. Which inputs a function must answer is the question of this lesson.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The rule “round to the nearest 10” is fed every whole number from 0 to 100. How many different outputs does it give?</p><div class="opts"><button class="opt" type="button">101, one for each input</button><button class="opt" type="button">10</button><button class="opt" type="button" data-correct>11</button></div><p class="fb" hidden aria-live="polite">The outputs are 0, 10, 20 and so on up to 100: 11 of them, as in <a href="../what-is-a-function/#l4">Layer 4 of lesson 1, rules with no formula</a>. 101 inputs share 11 outputs. Fed every number instead, the same rule is a different function, because it takes different inputs. This lesson names the inputs and the outputs.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>What a machine takes and gives</a></li>
+    <li><a href="#l2"><span>2</span>Domain, codomain and range</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: passwords, sensors and code</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: the range from the ends</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: chains, and a missing output</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">What a machine accepts, and what it gives back</h2>
+  </div>
+  <div class="prose">
+    <p>Some machines cannot take every input. The set of inputs a function accepts is its <a href="../#term-domain">domain</a>, and the set of outputs it actually gives is its <a href="../#term-range">range</a>. Some books call the range the image. A third set, the codomain, holds every output the function is allowed to give; Layer 2 keeps it apart from the range. In Plate 2.1, the domain of 1 ÷ <span class="m">x</span> leaves out 0, and the domain of √<span class="m">x</span> leaves out every negative number.</p>
+    <p><strong>Inputs a rule cannot take.</strong> Two rules jam on inputs that a calculator also refuses. Division by 0: 1 ÷ 0 would have to be a number that gives 1 when it is multiplied by 0, and every number multiplied by 0 gives 0. The square root of a negative number: √<span class="m">x</span> is the number 0 or above whose square is <span class="m">x</span>, and no number squared is negative. <a href="../what-is-a-function/#plate-1-1">Machine 3 of lesson 1</a> gave both roots of 9, 3 and −3, and was not a function. The square root gives only the one that is 0 or above, so √<span class="m">x</span> is a function.</p>
+    <p><strong>The situation can narrow the domain.</strong> The rule <span class="m">s</span> ↦ <span class="m">s</span><sup>2</sup> works for every number. Used for the area of a square tile with sides <span class="m">s</span> metres long, it takes only numbers above 0, because a side cannot be negative or 0 metres long. The same formula, used for another job, has a smaller domain. A function is its rule together with its domain, as <a href="../what-is-a-function/#l4">Layer 4 of lesson 1</a> found when one rule was fed two different sets of inputs.</p>
+    <p><strong>The range is only what comes out.</strong> Fed the whole numbers from −4 to 4, √<span class="m">x</span> accepts 0 to 4 and gives 0, 1, about 1.41, about 1.73 and 2. It never gives −1, and from these inputs it never gives 3. The range is not every number an output could be. It is the set of outputs the machine really gives, over its whole domain.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: feed √<span class="m">x</span> every number from 0 to 4, not only the whole ones. Which outputs come out?</summary>
+    <p>Every number from 0 to 2. √0 = 0 and √4 = 2, and as the input grows from 0 to 4 the output grows from 0 to 2 with no gap: 1.5, for example, is √2.25. Nothing above 2 comes out, and nothing below 0.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A scoreboard, and a range</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A sports ground</p>
+        <h3>The scoreboard</h3>
+        <p>Its three digits can show any score from 0 to 999. In one season, the home side's scores were all between 112 and 287.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A function</p>
+        <h3>The machine <span class="m">x</span><sup>2</sup></h3>
+        <p>Its outputs are numbers, and a number line holds every number. Fed every number, it gives only 0 and the numbers above 0.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>In both, what could be shown is more than what is shown. The scoreboard's 0 to 999 is like the codomain, and the season's scores are like the range. The comparison breaks in one place. A season's scores depend on the games that happened, and next season's will be different. A function's range is fixed by its rule and its domain: nothing will ever make <span class="m">x</span><sup>2</sup> give −1.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>The machine √<span class="m">x</span> jams when it is fed −4. Does that stop √<span class="m">x</span> being a function?</p><div class="opts"><button class="opt" type="button">Yes: a function must take every number</button><button class="opt" type="button" data-correct>No: −4 is simply outside its domain</button><button class="opt" type="button">Yes: −4 has two outputs, 2 and −2</button></div><p class="fb" hidden aria-live="polite">A function gives exactly one output for each input in its domain. It does not have to take every number. √<span class="m">x</span> takes 0 and every number above 0, and gives one output for each, so it is a function; −4 is simply not one of its inputs. And −4 has no square root at all: 2 and −2 are the square roots of 4.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>A machine gives the cost in rupees of <span class="m">n</span> bus tickets at 60 rupees each: 60<span class="m">n</span>. Which inputs belong in its domain?</p><div class="opts"><button class="opt" type="button">Every number, because 60<span class="m">n</span> can be worked out for any <span class="m">n</span></button><button class="opt" type="button" data-correct>The whole numbers 0, 1, 2, 3 and so on</button><button class="opt" type="button">Every number above 0, such as 2.5</button></div><p class="fb" hidden aria-live="polite">The formula 60<span class="m">n</span> works for every number, but the situation decides the domain. Nobody buys 2.5 tickets or −3 tickets, so the inputs are the whole numbers from 0 up. The formula alone does not decide the domain; the job the function does can narrow it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Domain, codomain and range, and how to write them</h2>
+  </div>
+  <div class="prose">
+    <p>Every function comes with three sets.</p>
+  </div>
+  <ol class="steps">
+    <li><div><p>The <strong>domain</strong> is the set of inputs the function accepts. It answers every one of them, with exactly one output.</p></div></li>
+    <li><div><p>The <a href="../#term-codomain">codomain</a> is a set chosen when the function is written down, which every output must belong to. For most functions in this leaf it is every number on the number line, the set that mathematicians call the real numbers.</p></div></li>
+    <li><div><p>The <strong>range</strong> is the set of outputs the function actually gives, as its input runs through the whole domain. Every output lies in the codomain, so the range sits inside the codomain. It may fill the codomain, or only part of it.</p></div></li>
+  </ol>
+  <div class="prose">
+    <p>For <span class="m">f</span>(<span class="m">x</span>) = <span class="m">x</span><sup>2</sup>, fed every number and with every number as its codomain, the domain and the codomain are both every number. The range is only 0 and the numbers above 0, because a square is never negative, and every number from 0 up is the square of its own square root.</p>
+    <p><strong>Writing a stretch of the line.</strong> A stretch of the number line with no gaps is an <a href="../#term-interval">interval</a>, written with its two ends. A square bracket includes its end and a round bracket leaves it out: [0, 4] is every number from 0 to 4, both ends included, and (0, 4] is the same stretch without 0. The symbol ∞, read infinity, is not a number. It says that the stretch goes on without end, so it always takes a round bracket.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="dr">
+      <thead><tr><th>Function</th><th>Domain</th><th>Range</th></tr></thead>
+      <tbody>
+        <tr><td><span class="m">x</span><sup>2</sup></td><td>every number</td><td>[0, ∞)</td></tr>
+        <tr><td>√<span class="m">x</span></td><td>[0, ∞)</td><td>[0, ∞)</td></tr>
+        <tr><td>2<span class="m">x</span> + 1</td><td>every number</td><td>every number</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>With every number as the codomain of all three, only 2<span class="m">x</span> + 1 fills its codomain. A range need not be an interval at all: it can be a few separate numbers, as Plate 2.2 shows.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 2.2, choose Round it and press Every input. The inputs fill the whole stretch from −4 to 4. Do the outputs fill a stretch of the output line too?</summary>
+    <p>No. Rounding to the nearest whole number gives only whole numbers, so its range on these inputs is nine separate points, −4 to 4, however many inputs you feed. Every input of the stretch lands on one of the nine.</p>
+  </details>
+  <div class="plate" id="plate-2-2">
+    <p class="plate-title"><b>Plate 2.2</b> · Two number lines</p>
+    <svg class="fsvg" id="linesSvg" viewBox="0 0 360 250" role="img" aria-labelledby="linesTitle"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="linesTitle">Two number lines, one above the other. The inputs from −4 to 4 lie on the upper line, and arrows run from each input down to its output on the lower line, where the outputs that are given are marked in green.</title></svg>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-g="sq" aria-pressed="true">x²</button>
+      <button class="tog" type="button" data-g="lin" aria-pressed="false">2x + 1</button>
+      <button class="tog" type="button" data-g="root" aria-pressed="false">√x</button>
+      <button class="tog" type="button" data-g="rnd" aria-pressed="false">Round it</button>
+    </div>
+    <div class="row" role="group" aria-label="Inputs" style="margin-top:.5rem">
+      <button class="tog" type="button" data-s="1" aria-pressed="true">Whole numbers</button>
+      <button class="tog" type="button" data-s="0.5" aria-pressed="false">Halves too</button>
+      <button class="tog" type="button" data-s="0" aria-pressed="false">Every input</button>
+    </div>
+    <dl class="ro">
+      <dt>Accepted</dt><dd id="lnDom"></dd>
+      <dt>Range</dt><dd id="lnRange"></dd>
+    </dl>
+    <p class="status" id="lnStatus" aria-live="polite"></p>
+    <p class="small">The upper line holds the inputs from −4 to 4, in crimson. The whole lower line is the codomain; the outputs actually given, the range, are marked in green on it. An input the machine refuses is marked with a crimson cross. Round it rounds a half up, so 2.5 goes to 3 and −2.5 to −2.</p>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. <code>rangeOf</code>, the second function in this leaf's library, <a href="../sam.js">sam.js</a>, takes a machine and a list of inputs, runs the machine on each, and returns the different outputs, smallest first: the range on those inputs. An input the machine cannot take is skipped, because JavaScript then gives NaN, short for not a number, or an infinity instead of an output. Plate 2.2 calls it on the inputs it feeds.</p>
+<pre><code>rangeOf(x =&gt; x * x, [-2, -1, 0, 1, 2])   // [0, 1, 4]: 1 and 4 are each given twice
+rangeOf(Math.sqrt, [-4, 0, 1, 4])        // [0, 1, 2]: -4 is outside the domain
+rangeOf(x =&gt; 1 / x, [-2, -1, 0, 1, 2])   // [-1, -0.5, 0.5, 1]: 0 is skipped</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The function <span class="m">x</span><sup>2</sup> is fed every number, and its codomain is every number. What is its range?</p><div class="opts"><button class="opt" type="button">Every number, the same as its codomain</button><button class="opt" type="button" data-correct>[0, ∞): 0 and every number above it</button><button class="opt" type="button">(0, ∞): the numbers above 0, without 0</button></div><p class="fb" hidden aria-live="polite">The range is the outputs actually given, not every number in the codomain. A square is never negative, so no negative number is given. 0 is given, by the input 0, so the bracket at 0 is square, and every number above 0 is the square of its square root. The range is [0, ∞), only part of the codomain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Three of the six check questions sit above, at the end of those two layers. The fourth sits in Layer 3, the fifth in Layer 4 and the sixth in Layer 5.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: domains and ranges in a password checker, a sensor and a program; finding a range from the ends of an interval, and when the ends are not enough; and chains of machines, with an output that never comes out. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Domains and ranges in passwords, sensors and code</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Meet a domain of words, a sensor whose “range” is a codomain, and what a program does when a machine jams.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Inputs that are not numbers.</strong> A password checker takes a string of characters and answers accept or reject. Its domain is the strings it can be given, for example every string of up to 64 characters. Its range is the set {accept, reject}: two outputs, shared by a huge number of inputs. Neither set holds numbers, and both are still a domain and a range.</p>
+    <p><strong>A sensor's range is a codomain.</strong> The data sheet of a temperature sensor might say that its range is −40 to 125 degrees. In this lesson's words that is a codomain: the readings the sensor is able to give. Fixed inside a fridge for a day, the function from times of day to readings has a far smaller range, perhaps 2 to 6 degrees. The everyday word range often means the codomain. Mathematics keeps the two apart, because the range depends on the inputs and the codomain does not.</p>
+    <p><strong>When a program's machine jams.</strong> JavaScript does not stop when a machine is fed an input outside its domain. <code>Math.sqrt(-4)</code> gives NaN, short for not a number, and <code>1 / 0</code> gives Infinity. Both are signals that the input was outside the domain, which is why <code>rangeOf</code> skips them. Other languages stop the program instead. In Python, the square root of −4 stops with an error whose message uses this lesson's word: math domain error.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: a function in a program takes a student number and returns that student's mark. It is fed a number that belongs to no student. What should it do?</summary>
+    <p>It should refuse the input, because the number is outside its domain, and say so: return a clear “no such student”, or stop with an error. Returning a made-up mark, such as 0, would pretend that the input was in the domain, and a 0 is a real mark that some student might have.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A sound meter can show any reading from 30 to 130 decibels. In one quiet library for a week, its readings all lie between 35 and 52. As a function from times to readings, which is the range?</p><div class="opts"><button class="opt" type="button">30 to 130, the readings the meter can show</button><button class="opt" type="button" data-correct>The readings it actually gave, all between 35 and 52</button><button class="opt" type="button">Every number, since sound can be any loudness</button></div><p class="fb" hidden aria-live="polite">The range is the set of outputs actually given over the domain, here the times of that week, so it lies between 35 and 52. The 30 to 130 printed on the meter is what it can show: a codomain, though the meter's own box may call it a range. The range sits inside that codomain.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">The range from the ends of an interval, and when the ends are not enough</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find the range of a straight line from its two ends, and see a curve whose lowest output is not at an end.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A function can be given a smaller domain on purpose: <span class="m">f</span>(<span class="m">x</span>) = 2<span class="m">x</span> + 1 on [−1, 3] takes only the numbers from −1 to 3. Its outputs at the ends are</p>
+  </div>
+  <div class="eq" aria-label="f of minus 1 equals minus 1, and f of 3 equals 7, so the range is the interval from minus 1 to 7.">
+    <span style="white-space:nowrap"><span class="m">f</span>(−1) = −1,</span> <span style="white-space:nowrap"><span class="m">f</span>(3) = 7,</span> <span style="white-space:nowrap">range [−1, 7].</span>
+  </div>
+  <div class="prose">
+    <p><strong>A straight line: the ends are enough.</strong> As the input moves from −1 to 3, the output of 2<span class="m">x</span> + 1 climbs steadily from −1 to 7, never turning back and never skipping a number. So the range is everything between the ends' outputs, [−1, 7].</p>
+    <p><strong>A curve can turn round.</strong> Take <span class="m">x</span><sup>2</sup> on [−3, 1]. The ends give 9 and 1, but the input 0 lies inside the domain and gives 0, lower than either end. Between −3 and 0 the output falls, and between 0 and 1 it rises again. The range is [0, 9], not [1, 9]. To find the range of a curve, look for where it turns as well as at its ends. <span class="m">x</span><sup>2</sup> turns at 0; lesson 9 of this leaf, quadratic functions, finds where any curve of that kind turns.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 2.3, choose <span class="m">x</span><sup>2</sup> and drag the domain to [−3, 1]. Will the lowest output sit at one of the ends?</summary>
+    <p>No. The lowest output is 0, at the input 0 in the middle of the domain. The plate marks it in green. The ends give 9 and 1, and the range is [0, 9].</p>
+  </details>
+  <div class="plate" id="plate-2-3">
+    <p class="plate-title"><b>Plate 2.3</b> · Change the domain</p>
+    <svg class="fsvg drag" id="domSvg" viewBox="0 0 360 230" role="group" aria-labelledby="domTitle"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="domTitle">An input line from −4 to 4 with two crimson handles that mark the ends of the domain, and an output line below it where the range is shaded green and the outputs of the two ends are marked.</title></svg>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-h="lin" aria-pressed="true">2x + 1</button>
+      <button class="tog" type="button" data-h="sq" aria-pressed="false">x²</button>
+      <button class="tog" type="button" data-h="root" aria-pressed="false">√x</button>
+    </div>
+    <dl class="ro">
+      <dt>Domain</dt><dd id="dmDom"></dd>
+      <dt>Ends give</dt><dd id="dmEnds"></dd>
+      <dt>Range</dt><dd id="dmRange"></dd>
+    </dl>
+    <p class="status" id="dmStatus" aria-live="polite"></p>
+    <p class="small">Drag either crimson handle along the input line; each moves in steps of a half. Keyboard: Tab to a handle and use the arrow keys.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>The function <span class="m">x</span><sup>2</sup> is given the domain [−1, 2]. What is its range?</p><div class="opts"><button class="opt" type="button">[1, 4], from the outputs of the two ends</button><button class="opt" type="button" data-correct>[0, 4]</button><button class="opt" type="button">[−1, 4]</button></div><p class="fb" hidden aria-live="polite">The ends give 1 and 4, but the input 0 lies inside [−1, 2] and gives 0, so the lowest output is 0. The highest is 4, at the end 2. The range is [0, 4]. A negative output never comes from <span class="m">x</span><sup>2</sup>, so −1 cannot be in the range.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Chains of machines, and an output that never comes</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See how one machine's range decides what the next must accept, and find the one output that 1 ÷ x never gives.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>One machine feeding another.</strong> When the outputs of one machine are fed into a second, the second must accept every one of them. Take the machine <span class="m">x</span><sup>2</sup> + 1, and feed its output to 1 ÷ <span class="m">x</span>. The chain sends <span class="m">x</span> to 1 ÷ (<span class="m">x</span><sup>2</sup> + 1). The first machine's range is [1, ∞): it never gives 0, so the second machine never jams, and the chain accepts every number. The range of the first machine decides which inputs the second must accept. Lesson 5 of this leaf, function composition, chains machines in general.</p>
+    <p><strong>An output that never comes.</strong> 1 ÷ <span class="m">x</span> takes every number except 0. Large inputs give small outputs: 1 ÷ 1,000 = 0.001, and 1 ÷ 1,000,000 = 0.000001. But however large the input, the output is never 0, because a number multiplied by 0 gives 0, never 1. So the range of 1 ÷ <span class="m">x</span> is every number except 0, the same set as its domain.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: which input gives the chain 1 ÷ (<span class="m">x</span><sup>2</sup> + 1) its largest output, and what is that output?</summary>
+    <p>The input 0, with output 1 ÷ 1 = 1. Every other input makes <span class="m">x</span><sup>2</sup> + 1 larger than 1, and so the output smaller than 1, but still above 0. The chain's range is (0, 1]: 1 is given, and 0 never is.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Can the machine 1 ÷ <span class="m">x</span> ever give the output 0?</p><div class="opts"><button class="opt" type="button">Yes, for a large enough input</button><button class="opt" type="button">Yes, for the input 0</button><button class="opt" type="button" data-correct>No: 1 ÷ <span class="m">x</span> = 0 would mean 1 = 0 × <span class="m">x</span>, which is 0</button></div><p class="fb" hidden aria-live="polite">If 1 ÷ <span class="m">x</span> were 0, multiplying back would give 1 = 0 × <span class="m">x</span>, and 0 × <span class="m">x</span> is 0 for every <span class="m">x</span>. Large inputs give outputs close to 0, such as 0.000001, but never 0 itself. The input 0 is outside the domain: it jams the machine.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">The domain of a function is the set of inputs it accepts; its range is the set of outputs it actually gives; its codomain is the set its outputs are allowed to land in, and the range sits inside it. A rule can refuse inputs, and so can the situation it is used in. An interval with no gaps is written with brackets, square to include an end and round to leave it out.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-2-1" data-level="seed" data-mode="number" data-answer="3">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Under the root</h3></div>
+  <p class="needs">Needs: this lesson (inputs a rule cannot take, Layer 1).</p>
+  <p>The machine <span class="m">x</span> ↦ √(<span class="m">x</span> − 3) takes away 3, then takes the square root. What is the smallest input it accepts?</p>
+  <form class="commit"><label><span>The smallest input</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Which numbers can the square root accept?</p></details><details class="hint"><summary>Hint 2</summary><p>The square root accepts 0 and the numbers above 0. So <span class="m">x</span> − 3 must be 0 or above.</p></details><details class="hint"><summary>Hint 3</summary><p>Which <span class="m">x</span> makes <span class="m">x</span> − 3 exactly 0?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The square root accepts only 0 and the numbers above 0, and what it is fed here is <span class="m">x</span> − 3. So <span class="m">x</span> − 3 must be 0 or above, which means <span class="m">x</span> must be 3 or above. The domain is [3, ∞), and the smallest input is <strong>3</strong>, whose output is √0 = 0. The input 2 jams the machine: 2 − 3 = −1, and −1 has no square root.</p><p>The reframe is to look at what lies under the root, not at <span class="m">x</span> itself: √<span class="m">x</span> starts at 0, and √(<span class="m">x</span> − 3) starts where <span class="m">x</span> − 3 is 0.</p></details>
+</article>
+<article class="challenge" id="challenge-2-2" data-level="branch" data-mode="number" data-answer="6">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Whole shares</h3></div>
+  <p class="needs">Needs: this lesson (a domain chosen for the job, Layer 1, and the range, Layer 2).</p>
+  <p>The machine <span class="m">x</span> ↦ 12 ÷ <span class="m">x</span> is given the domain of whole numbers from 1 to 12. For how many of these 12 inputs is the output a whole number?</p>
+  <form class="commit"><label><span>The number of inputs</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Try the input 5. Is 12 ÷ 5 a whole number?</p></details><details class="hint"><summary>Hint 2</summary><p>12 ÷ <span class="m">x</span> is a whole number exactly when <span class="m">x</span> goes into 12 with nothing left over.</p></details><details class="hint"><summary>Hint 3</summary><p>List the numbers from 1 to 12 that go into 12 exactly.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>12 ÷ <span class="m">x</span> is whole exactly when <span class="m">x</span> divides 12 with nothing left over. From 1 to 12 those inputs are 1, 2, 3, 4, 6 and 12: <strong>6 inputs</strong>. Their outputs are 12, 6, 4, 3, 2 and 1, the same six numbers in the reverse order, because each one pairs with another to make 12. The other six inputs give outputs that are not whole, such as 12 ÷ 5 = 2.4 and 12 ÷ 7 ≈ 1.71.</p><p>The reframe is to read “a whole output” as “a divisor of 12”. The range of the machine on this domain has 12 different outputs, and only 6 of them are whole.</p></details>
+</article>
+<article class="challenge" id="challenge-2-3" data-level="canopy" data-mode="number" data-answer="6">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Squares on the dial of 11</h3></div>
+  <p class="needs">Needs: this lesson, and Modular arithmetic <a href="../../modular-arithmetic/modulo-operation/">lesson 1, the modulo operation</a>, and <a href="../../modular-arithmetic/modular-multiplication/">lesson 4, modular multiplication</a>.</p>
+  <p>On the dial of 11 marks, 0 to 10, the machine <span class="m">x</span> ↦ <span class="m">x</span><sup>2</sup> squares a mark and wraps the result round the dial: 4<sup>2</sup> = 16, which lands on mark 5. Its domain is all 11 marks, and so is its codomain. How many marks are in its range?</p>
+  <form class="commit"><label><span>The number of marks in the range</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Square each mark from 0 to 10 and wrap each square round the dial of 11.</p></details><details class="hint"><summary>Hint 2</summary><p>The marks 1 and 10 give the same square, and so do 2 and 9. Which other pairs do?</p></details><details class="hint"><summary>Hint 3</summary><p>On this dial, 11 − <span class="m">x</span> lands where −<span class="m">x</span> would, and (−<span class="m">x</span>)<sup>2</sup> = <span class="m">x</span><sup>2</sup>. So the marks 1 to 10 come in pairs that share a square.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The squares of the marks 0 to 10, wrapped round the dial of 11, are 0, 1, 4, 9, 5, 3, 3, 5, 9, 4 and 1. The different marks among them are 0, 1, 3, 4, 5 and 9: <strong>6 marks</strong>. The marks 2, 6, 7, 8 and 10 are never squares on this dial.</p><p>The reason is a pairing. The marks <span class="m">x</span> and 11 − <span class="m">x</span> give the same square, because 11 − <span class="m">x</span> lands where −<span class="m">x</span> would. So the ten marks from 1 to 10 make 5 pairs, each pair sharing one square, and 0 has a square of its own: 5 + 1 = 6. The range fills only part of a codomain of 11 marks. A listing of every mark confirms the count.</p><p>The invention is to stop squaring and start pairing: seeing 10 as −1, as Modular arithmetic lesson 2 does, tells you how many squares there can be before you compute one.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 3, drawing the machine</b></p>
+  <p>This lesson named the three sets of a function: the domain, the inputs it accepts; the codomain, where its outputs may land; and the range, the outputs it actually gives. Plate 2.2 drew them on two number lines. Lesson 3 of this leaf, drawing the machine: the graph of a function, is the next to be written. It puts every input and its output into one picture.</p>
+  <p class="exit">How can one picture show every input and its output at once?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the second lesson of the Functions leaf. Lesson 1 defined a function as a rule with one output for each input, and twice left open which inputs a function must answer (an input with no arrow in Plate 1.2, and the same rule fed two sets of inputs in Layer 4). This lesson names that set, the domain, and the set of outputs actually given, the range, and separates the range from the codomain, because the everyday word range often means the codomain. Its warm-up draws on lesson 1's Plate 1.2 and its Layer 4. The hook continues lesson 1's exit question: 1 ÷ <span class="m">x</span> is fed the inputs −4 to 4 and jams only at 0.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 2.1 lets the learner feed 1 ÷ <span class="m">x</span> and see it jam before the words domain and range appear. √<span class="m">x</span> runs only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which of −4 to 4 the square root takes. Layer 1 asks which outputs √<span class="m">x</span> gives on [0, 4]; Layer 2 asks whether rounding fills a stretch of the output line (Plate 2.2); Layer 3 asks what a program should do with an input outside its domain; Layer 4 asks whether the lowest output of <span class="m">x</span><sup>2</sup> on [−3, 1] sits at an end (Plate 2.3); Layer 5 asks for the largest output of 1 ÷ (<span class="m">x</span><sup>2</sup> + 1).</li>
+      <li><strong>Misconception first.</strong> “The range is every number the output could be” is cleared in Layer 1, before the statement, by a pair: a scoreboard that can show 0 to 999 against the machine <span class="m">x</span><sup>2</sup>, whose outputs are numbers but never negative. The pair breaks because a season's scores depend on the games played, while a function's range is fixed by its rule and domain. “The formula alone decides the domain” is cleared in the same layer by the tile's side.</li>
+      <li><strong>Principle.</strong> Inputs a rule cannot take (division by 0, the square root of a negative number); the square root as the one root that is 0 or above, against lesson 1's machine 3; the situation narrowing the domain; the range as the outputs actually given. The alternative names image and codomain are given in the layer's first paragraph.</li>
+      <li><strong>Statement.</strong> Domain, codomain and range; the range inside the codomain; the range of <span class="m">x</span><sup>2</sup> as [0, ∞); interval notation with square and round brackets and ∞; the real numbers named once. sam.js gains <code>rangeOf</code>, which skips inputs that give NaN or an infinity.</li>
+      <li><strong>Application.</strong> A password checker, whose domain and range are not numbers; a sensor's data-sheet range read as a codomain; NaN and Infinity in JavaScript and the math domain error in Python (checked by running both). The sensor and the meter in Check 4 are invented examples.</li>
+      <li><strong>Specifics.</strong> The range of 2<span class="m">x</span> + 1 on [−1, 3] is [−1, 7], from the ends; the range of <span class="m">x</span><sup>2</sup> on [−3, 1] is [0, 9], because the curve turns at 0 inside the domain, a seed for lesson 9.</li>
+      <li><strong>Exploration.</strong> The chain 1 ÷ (<span class="m">x</span><sup>2</sup> + 1), whose first machine's range [1, ∞) keeps the second from jamming, a seed for lesson 5; the range of 1 ÷ <span class="m">x</span> is every number except 0.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a function must accept every number. Q2: the formula alone decides the domain. Q3: the range is every number in the codomain. Q4: the codomain is the range. Q5: the range of <span class="m">x</span><sup>2</sup> on [−1, 2] is [1, 4]. Q6: 1 ÷ <span class="m">x</span> can give 0.</li>
+      <li><strong>Challenges.</strong> Seed 2.1 is hard because the learner must look at what is under the root rather than at <span class="m">x</span>, and the page only ever roots <span class="m">x</span> itself. Branch 2.2 is hard because a whole output has to be read as a divisor, and the domain is chosen for the job rather than set by the formula. Canopy 2.3 is hard because it crosses into Modular arithmetic and rewards pairing each mark with its negative before computing; the range of 6 marks inside a codomain of 11 is the lesson's idea on a finite set.</li>
+      <li><strong>Plate purposes.</strong> Plate 2.1: two machines fed −4 to 4, with each input marked as taken or jammed, so that a domain is seen as the inputs that give an output. Plate 2.2: two number lines, the inputs above and the whole codomain below, with the range marked; rounding shows a range of separate points from an unbroken stretch of inputs. Plate 2.3: an interval domain dragged by its ends, with the range shaded and the ends' outputs marked, so that the ends are seen to be enough for a straight line and not for <span class="m">x</span><sup>2</sup> across 0.</li>
+      <li><strong>Choices recorded.</strong> Inputs are crimson, outputs grey-blue, the machines and the lines slate, and what is found (a taken input, the range, the turning point) green, as the leaf's roadmap sets. A jam is drawn as a dashed crimson box or a crimson cross. The plates are plain SVG number lines, not a coordinate plane: the graph of a function is lesson 3's idea, so this lesson draws inputs and outputs on two separate lines. Round it rounds halves up, as lesson 1's machine 2 does. Every number on the page was computed by script, and the Branch's 6 inputs and the Canopy's 6 marks were confirmed by listing every case.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 2.1 to 2.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (rangeOf). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+/* a number for people: a true minus sign, at most 2 decimal places */
+function show(n){
+  if (Math.abs(n) < 0.005) return '0';
+  var s = Math.abs(n).toLocaleString('en-GB', { maximumFractionDigits: 2 });
+  return (n < 0 ? '\u2212' : '') + s;
+}
+function exact(n){ return Math.abs(n * 100 - Math.round(n * 100)) < 1e-9; }
+function words(xs){ return xs.length === 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]; }
+var SERIF = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+function head(g, x1, y1, x2, y2, col, s){
+  var a = Math.atan2(y2 - y1, x2 - x1);
+  var p = [[x2, y2], [x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45)], [x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45)]];
+  mk('polygon', { points: p.map(function(q){ return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '), style: 'fill:' + col }, g);
+}
+function arrowLine(g, x1, y1, x2, y2, col, w, dash, s){
+  s = s || 9;
+  var a = Math.atan2(y2 - y1, x2 - x1);
+  mk('line', { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: (x2 - s * 0.8 * Math.cos(a)).toFixed(1), y2: (y2 - s * 0.8 * Math.sin(a)).toFixed(1),
+    style: 'stroke:' + col + ';stroke-width:' + w + ';stroke-linecap:round' + (dash ? ';stroke-dasharray:6 5' : '') }, g);
+  head(g, x1, y1, x2, y2, col, s);
+}
+function cross(g, x, y, r, col){
+  mk('path', { d: 'M' + (x - r) + ' ' + (y - r) + 'L' + (x + r) + ' ' + (y + r) + 'M' + (x + r) + ' ' + (y - r) + 'L' + (x - r) + ' ' + (y + r), style: 'stroke:' + col + ';stroke-width:2.5;stroke-linecap:round' }, g);
+}
+/* a number line from lo to hi across x = 30 to 330, with labelled ticks */
+function numberLine(g, y, lo, hi, labels, minor, col, labelY){
+  var sx = function(v){ return 30 + 300 * (v - lo) / (hi - lo); };
+  mk('line', { x1: 22, y1: y, x2: 338, y2: y, style: 'stroke:' + col + ';stroke-width:2.5;stroke-linecap:round' }, g);
+  for (var v = Math.ceil(lo / minor) * minor; v <= hi + 1e-9; v += minor){
+    var big = labels.some(function(l){ return Math.abs(l - v) < 1e-9; });
+    mk('line', { x1: sx(v), y1: y - (big ? 6 : 3), x2: sx(v), y2: y + (big ? 6 : 3), style: 'stroke:' + col + ';stroke-width:' + (big ? 2 : 1.5) }, g);
+  }
+  labels.forEach(function(l){
+    mk('text', { x: sx(l), y: labelY, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:14px;fill:var(--ink)' }, g, show(l));
+  });
+  return sx;
+}
+/* the input at an svg x on a line from -4.4 to 4.4 */
+function unX(px){ return -4.4 + (px - 30) * 8.8 / 300; }
+/* the svg coordinates of a pointer event */
+function toSvg(svg, e){
+  var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
+}
+/* a handle dragged along a line: only a touch that starts on the handle moves it, so a swipe scrolls the page */
+function slideHandle(svg, handle, onX, onKey){
+  var on = false;
+  handle.addEventListener('pointerdown', function(e){ on = true; try { handle.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); handle.focus({ preventScroll: true }); });
+  handle.addEventListener('pointermove', function(e){ if (on) onX(toSvg(svg, e).x); });
+  handle.addEventListener('pointerup', function(){ on = false; });
+  handle.addEventListener('pointercancel', function(){ on = false; });
+  handle.addEventListener('touchstart', function(e){ e.preventDefault(); }, { passive: false });
+  handle.addEventListener('keydown', function(e){
+    var d = (e.key === 'ArrowLeft' || e.key === 'ArrowDown') ? -1 : (e.key === 'ArrowRight' || e.key === 'ArrowUp') ? 1 : 0;
+    if (d){ e.preventDefault(); onKey(d); }
+  });
+}
+
+/* ========== Plate 2.1: feed the machine ========== */
+(function(){
+  var svg = $('hookSvg'), slider = $('feedIn'), st = $('hookStatus'), mb = all('#plate-2-1 [data-m]');
+  var LY = 52, predicted = false, machine = 'recip', v = 3;
+  var M = { recip: { rule: '1 \u00f7 x', f: function(x){ return 1 / x; } }, root: { rule: '\u221ax', f: Math.sqrt } };
+  var tried = { recip: {}, root: {} };
+  var gS = mk('g', {}, svg);
+  mk('text', { x: 8, y: 14, style: MONO + ';font-size:11px;letter-spacing:.08em;fill:var(--muted)' }, gS, 'INPUTS');
+  var X = numberLine(gS, LY, -4.4, 4.4, [-4, -3, -2, -1, 0, 1, 2, 3, 4], 1, 'var(--res)', LY - 22);
+  mk('text', { x: 8, y: 244, style: MONO + ';font-size:11px;letter-spacing:.08em;fill:var(--muted)' }, gS, 'OUTPUT');
+  var gD = mk('g', {}, svg);
+  var hd = mk('g', { 'class': 'hit', tabindex: 0, role: 'slider', 'aria-label': 'Input', 'aria-valuemin': -4, 'aria-valuemax': 4 }, svg);
+  mk('circle', { 'class': 'ring', r: 21, style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3' }, hd);
+  mk('circle', { r: 22, style: 'fill:transparent' }, hd);
+  mk('circle', { r: 11, style: 'fill:var(--v);stroke:var(--paper);stroke-width:2.5' }, hd);
+  function gated(){ return machine === 'root' && !predicted; }
+  function run(x){ if (machine === 'root' && !predicted) return; tried[machine][x] = isFinite(M[machine].f(x)) ? 'ok' : 'jam'; }
+  function listOf(kind){
+    var xs = Object.keys(tried[machine]).filter(function(k){ return tried[machine][k] === kind; }).map(Number).sort(function(a, b){ return a - b; });
+    return xs.length ? words(xs.map(show)) : 'none yet';
+  }
+  function tray(x, y, w, h, col, dashed, text, size){
+    mk('rect', { x: x, y: y, width: w, height: h, rx: 8, style: 'fill:var(--paper);stroke:' + col + ';stroke-width:2.5' + (dashed ? ';stroke-dasharray:6 5' : '') }, gD);
+    mk('text', { x: x + w / 2, y: y + h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:' + size + 'px;fill:var(--ink)' }, gD, text);
+  }
+  function draw(){
+    clear(gD);
+    var y = M[machine].f(v), jam = !isFinite(y), wait = gated();
+    Object.keys(tried[machine]).forEach(function(k){
+      var xk = X(Number(k));
+      if (tried[machine][k] === 'ok') mk('circle', { cx: xk, cy: LY + 24, r: 5.5, style: 'fill:var(--eig)' }, gD);
+      else cross(gD, xk, LY + 24, 5.5, 'var(--v)');
+    });
+    arrowLine(gD, X(v), LY + 14, 180, 112, 'var(--v)', 2.5);
+    var bad = jam && !wait;
+    mk('rect', { x: 90, y: 114, width: 180, height: 68, rx: 10, style: 'fill:var(--surface);stroke:' + (bad ? 'var(--v)' : 'var(--res)') + ';stroke-width:2.5' + (bad ? ';stroke-dasharray:7 5' : '') }, gD);
+    mk('text', { x: 180, y: 132, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: MONO + ';font-size:11px;letter-spacing:.08em;fill:var(--muted)' }, gD, bad ? 'JAMMED' : 'MACHINE');
+    mk('text', { x: 180, y: 160, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:24px;font-style:italic;fill:var(--ink)' }, gD, M[machine].rule);
+    if (wait){ arrowLine(gD, 180, 184, 180, 214, 'var(--av)', 2.5); tray(120, 216, 120, 46, 'var(--av)', true, '?', 22); }
+    else if (jam){ tray(120, 216, 120, 46, 'var(--v)', true, 'no output', 17); }
+    else { arrowLine(gD, 180, 184, 180, 214, 'var(--av)', 2.5); tray(120, 216, 120, 46, 'var(--av)', false, show(y), 22); }
+    hd.setAttribute('transform', 'translate(' + X(v).toFixed(1) + ' ' + LY + ')');
+    hd.setAttribute('aria-valuenow', v);
+    hd.setAttribute('aria-valuetext', show(v));
+    slider.value = String(v);
+    $('feedOut').textContent = show(v);
+    $('outVal').textContent = wait ? 'predict first' : jam ? 'none: the machine jams' : show(y) + (exact(y) ? '' : ', to 2 decimal places');
+    $('takesVal').textContent = wait ? 'predict first' : listOf('ok');
+    $('jamsVal').textContent = wait ? 'predict first' : listOf('jam');
+    press(mb, function(b){ return b.getAttribute('data-m') === machine; });
+    var n = Object.keys(tried[machine]).length;
+    st.className = 'status';
+    if (wait) st.textContent = 'The machine \u221ax runs after the prediction above. The machine 1 \u00f7 x runs now.';
+    else if (machine === 'recip'){
+      if (jam){ st.className = 'status off'; st.textContent = '1 \u00f7 0 jams the machine: no number multiplied by 0 gives 1. The input 0 is outside the domain of 1 \u00f7 x.'; }
+      else st.textContent = 'Fed ' + show(v) + ', the machine 1 \u00f7 x gives ' + show(y) + '.' + (n === 9 ? ' It takes every input from \u22124 to 4 except 0.' : ' ' + (9 - n) + ' of the 9 inputs are still to try.');
+    } else {
+      if (jam){ st.className = 'status off'; st.textContent = '\u221a(' + show(v) + ') jams the machine: no number squared is negative. Every negative input is outside the domain of \u221ax.'; }
+      else st.textContent = 'Fed ' + show(v) + ', \u221ax gives ' + show(y) + (exact(y) ? '' : ', to 2 decimal places') + '.' + (n === 9 ? ' It takes 0, 1, 2, 3 and 4, and jams on every negative input.' : '');
+      if (n === 9 && !jam) st.className = 'status on';
+    }
+  }
+  function feed(x){ v = P.clamp(Math.round(x), -4, 4); run(v); draw(); }
+  slider.addEventListener('input', function(){ feed(Number(slider.value)); });
+  slideHandle(svg, hd, function(px){ var nv = P.clamp(Math.round(unX(px)), -4, 4); if (nv !== v) feed(nv); }, function(d){ feed(v + d); });
+  $('oneLeft').addEventListener('click', function(){ feed(v - 1); });
+  $('oneRight').addEventListener('click', function(){ feed(v + 1); });
+  $('feedAll').addEventListener('click', function(){ for (var k = -4; k <= 4; k++) run(k); draw(); });
+  mb.forEach(function(b){ b.addEventListener('click', function(){ machine = b.getAttribute('data-m'); run(v); draw(); }); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){
+    if (predicted) return;
+    predicted = true; machine = 'root';
+    for (var k = -4; k <= 4; k++) run(k);
+    draw();
+  }); });
+  run(v); draw();
+})();
+
+/* the machines of Plates 2.2 and 2.3, each with its own scale on the output line */
+var G = {
+  sq:   { f: function(x){ return x * x; }, lo: -2, hi: 17, labels: [0, 4, 8, 12, 16], minor: 2, name: 'x\u00b2' },
+  lin:  { f: function(x){ return 2 * x + 1; }, lo: -8.5, hi: 10, labels: [-8, -4, 0, 4, 8], minor: 2, name: '2x + 1' },
+  root: { f: Math.sqrt, lo: -1, hi: 2.6, labels: [-1, 0, 1, 2], minor: 0.5, name: '\u221ax' },
+  rnd:  { f: Math.round, lo: -5, hi: 5, labels: [-4, -2, 0, 2, 4], minor: 1, name: 'round it' }
+};
+
+/* ========== Plate 2.2: two number lines ========== */
+(function(){
+  var svg = $('linesSvg'), st = $('lnStatus'), gb = all('#plate-2-2 [data-g]'), sb = all('#plate-2-2 [data-s]');
+  var gname = 'sq', step = 1, IY = 48, OY = 196;
+  var gI = mk('g', {}, svg), gO = mk('g', {}, svg), gA = mk('g', {}, svg);
+  mk('text', { x: 8, y: 14, style: MONO + ';font-size:11px;letter-spacing:.08em;fill:var(--muted)' }, gI, 'INPUTS');
+  var XI = numberLine(gI, IY, -4.4, 4.4, [-4, -3, -2, -1, 0, 1, 2, 3, 4], 1, 'var(--v)', IY - 22);
+  function paint(){
+    var g = G[gname], every = step === 0, inc = every ? 0.25 : step, xs = [];
+    for (var k = 0; -4 + k * inc <= 4 + 1e-9; k++) xs.push(-4 + k * inc);
+    clear(gO); clear(gA);
+    mk('text', { x: 8, y: 244, style: MONO + ';font-size:11px;letter-spacing:.08em;fill:var(--muted)' }, gO, 'OUTPUTS');
+    var XO = numberLine(gO, OY, g.lo, g.hi, g.labels, g.minor, 'var(--av)', OY + 22);
+    var ok = xs.filter(function(x){ return isFinite(g.f(x)); }), outs = rangeOf(g.f, xs);
+    if (every){
+      var a0 = ok[0], a1 = ok[ok.length - 1];
+      mk('rect', { x: XI(a0) - 3, y: IY - 7, width: XI(a1) - XI(a0) + 6, height: 14, rx: 7, style: 'fill:var(--fill);stroke:var(--v);stroke-width:1.5' }, gA);
+      if (gname === 'rnd') outs.forEach(function(y){ mk('circle', { cx: XO(y), cy: OY, r: 6, style: 'fill:var(--eig)' }, gA); });
+      else mk('rect', { x: XO(outs[0]) - 3, y: OY - 7, width: XO(outs[outs.length - 1]) - XO(outs[0]) + 6, height: 14, rx: 7, style: 'fill:var(--eig-soft);stroke:var(--eig);stroke-width:2' }, gA);
+    }
+    xs.forEach(function(x){
+      var y = g.f(x);
+      if (!isFinite(y)){ cross(gA, XI(x), IY + 18, 4.5, 'var(--v)'); return; }
+      mk('line', { x1: XI(x).toFixed(1), y1: IY + 8, x2: XO(y).toFixed(1), y2: OY - 8, style: 'stroke:var(--res);stroke-opacity:' + (every ? 0.55 : 0.9) + ';stroke-width:' + (every ? 1 : step === 1 ? 2 : 1.4) }, gA);
+    });
+    if (!every){
+      outs.forEach(function(y){ mk('circle', { cx: XO(y), cy: OY, r: 5, style: 'fill:var(--eig);stroke:var(--paper);stroke-width:1.5' }, gA); });
+      ok.forEach(function(x){ mk('circle', { cx: XI(x), cy: IY, r: 4, style: 'fill:var(--v)' }, gA); });
+    }
+    press(gb, function(b){ return b.getAttribute('data-g') === gname; });
+    press(sb, function(b){ return Number(b.getAttribute('data-s')) === step; });
+    var whole = outs.every(exact);
+    if (every){
+      $('lnDom').textContent = gname === 'root' ? 'every number from 0 to 4, [0, 4]' : 'every number from \u22124 to 4, [\u22124, 4]';
+      $('lnRange').textContent = gname === 'rnd' ? 'the nine whole numbers \u22124 to 4' : '[' + show(outs[0]) + ', ' + show(outs[outs.length - 1]) + '], with no gap';
+    } else {
+      $('lnDom').textContent = ok.length + ' of the ' + xs.length + ' inputs fed';
+      $('lnRange').textContent = (outs.length <= 9 ? outs.map(show).join(', ') + (whole ? '' : ', to 2 decimal places') : outs.length + ' different numbers from ' + show(outs[0]) + ' to ' + show(outs[outs.length - 1])) + ': ' + outs.length + ' output' + (outs.length === 1 ? '' : 's');
+    }
+    st.className = 'status';
+    if (every){
+      st.className = 'status on';
+      st.textContent = {
+        sq: 'Every input is accepted, and the outputs fill [0, 16] and nothing below 0. The codomain is the whole lower line; the range is only the green part.',
+        lin: 'Every input is accepted, and the outputs fill [\u22127, 9] with no gap. On every number, 2x + 1 would fill the whole lower line.',
+        root: 'Only the inputs from 0 to 4 are accepted, so the domain here is [0, 4]. The outputs fill [0, 2].',
+        rnd: 'The inputs fill the whole stretch from \u22124 to 4, but the outputs are only the nine whole numbers \u22124 to 4. A range need not be an interval.'
+      }[gname];
+    } else {
+      st.textContent = xs.length + ' inputs fed' + (ok.length < xs.length ? ', ' + (xs.length - ok.length) + ' of them refused' : '') + '. rangeOf finds ' + outs.length + ' different output' + (outs.length === 1 ? '' : 's') + (outs.length < ok.length ? ': some inputs share an output.' : ', one for each input.');
+    }
+  }
+  gb.forEach(function(b){ b.addEventListener('click', function(){ gname = b.getAttribute('data-g'); paint(); }); });
+  sb.forEach(function(b){ b.addEventListener('click', function(){ step = Number(b.getAttribute('data-s')); paint(); }); });
+  paint();
+})();
+
+/* ========== Plate 2.3: change the domain ========== */
+(function(){
+  var svg = $('domSvg'), st = $('dmStatus'), hb = all('#plate-2-3 [data-h]');
+  var gname = 'lin', a = -1, b = 3, IY = 54, OY = 176, refused = false;
+  var gI = mk('g', {}, svg), gO = mk('g', {}, svg), gA = mk('g', {}, svg);
+  mk('text', { x: 8, y: 14, style: MONO + ';font-size:11px;letter-spacing:.08em;fill:var(--muted)' }, gI, 'INPUTS');
+  var XI = numberLine(gI, IY, -4.4, 4.4, [-4, -3, -2, -1, 0, 1, 2, 3, 4], 0.5, 'var(--res)', IY - 22);
+  function handle(label){
+    var h = mk('g', { 'class': 'hit', tabindex: 0, role: 'slider', 'aria-label': label, 'aria-valuemin': -4, 'aria-valuemax': 4 }, svg);
+    mk('circle', { 'class': 'ring', r: 19, style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3' }, h);
+    mk('circle', { r: 20, style: 'fill:transparent' }, h);
+    mk('rect', { x: -6, y: -14, width: 12, height: 28, rx: 4, style: 'fill:var(--v);stroke:var(--paper);stroke-width:2' }, h);
+    return h;
+  }
+  var hA = handle('Left end of the domain'), hB = handle('Right end of the domain');
+  function lowest(){ return G[gname] === G.root ? 0 : -4; }
+  function setA(x){ var lo = lowest(); refused = gname === 'root' && x < 0; a = P.clamp(Math.round(x * 2) / 2, lo, b - 0.5); paint(); }
+  function setB(x){ refused = false; b = P.clamp(Math.round(x * 2) / 2, a + 0.5, 4); paint(); }
+  function interval(lo, hi){ return '[' + show(lo) + ', ' + show(hi) + ']'; }
+  function paint(){
+    var g = G[gname], fa = g.f(a), fb = g.f(b);
+    var lo = Math.min(fa, fb), hi = Math.max(fa, fb), turn = gname === 'sq' && a < 0 && b > 0;
+    if (turn) lo = 0;
+    clear(gO); clear(gA);
+    mk('text', { x: 8, y: 222, style: MONO + ';font-size:11px;letter-spacing:.08em;fill:var(--muted)' }, gO, 'OUTPUTS');
+    var XO = numberLine(gO, OY, g.lo, g.hi, g.labels, g.minor, 'var(--av)', OY + 22);
+    mk('rect', { x: XI(a), y: IY - 7, width: XI(b) - XI(a), height: 14, style: 'fill:var(--fill);stroke:var(--v);stroke-width:1.5' }, gA);
+    mk('rect', { x: XO(lo) - 3, y: OY - 7, width: XO(hi) - XO(lo) + 6, height: 14, rx: 7, style: 'fill:var(--eig-soft);stroke:var(--eig);stroke-width:2' }, gA);
+    arrowLine(gA, XI(a), IY + 16, XO(fa), OY - 9, 'var(--av)', 2, true, 8);
+    arrowLine(gA, XI(b), IY + 16, XO(fb), OY - 9, 'var(--av)', 2, true, 8);
+    var aLeft = XO(fa) <= XO(fb);
+    mk('text', { x: XO(fa) + (aLeft ? -7 : 7), y: OY - 16, 'text-anchor': aLeft ? 'end' : 'start', style: SERIF + ';font-size:14px;font-style:italic;fill:var(--av)' }, gA, 'f(a)');
+    mk('text', { x: XO(fb) + (aLeft ? 7 : -7), y: OY - 16, 'text-anchor': aLeft ? 'start' : 'end', style: SERIF + ';font-size:14px;font-style:italic;fill:var(--av)' }, gA, 'f(b)');
+    if (turn){
+      mk('circle', { cx: XI(0), cy: IY, r: 5.5, style: 'fill:var(--eig)' }, gA);
+      arrowLine(gA, XI(0), IY + 10, XO(0), OY - 9, 'var(--eig)', 2.5, false, 8);
+    }
+    mk('text', { x: XI(a) - 9, y: IY + 28, 'text-anchor': 'end', style: SERIF + ';font-size:15px;font-style:italic;fill:var(--v)' }, gA, 'a');
+    mk('text', { x: XI(b) + 9, y: IY + 28, 'text-anchor': 'start', style: SERIF + ';font-size:15px;font-style:italic;fill:var(--v)' }, gA, 'b');
+    hA.setAttribute('transform', 'translate(' + XI(a).toFixed(1) + ' ' + IY + ')');
+    hB.setAttribute('transform', 'translate(' + XI(b).toFixed(1) + ' ' + IY + ')');
+    hA.setAttribute('aria-valuenow', a); hA.setAttribute('aria-valuetext', show(a));
+    hB.setAttribute('aria-valuenow', b); hB.setAttribute('aria-valuetext', show(b));
+    press(hb, function(x){ return x.getAttribute('data-h') === gname; });
+    var approx = !(exact(fa) && exact(fb));
+    $('dmDom').textContent = interval(a, b);
+    $('dmEnds').textContent = 'f(' + show(a) + ') = ' + show(fa) + ' and f(' + show(b) + ') = ' + show(fb) + (approx ? ', to 2 decimal places' : '');
+    $('dmRange').textContent = interval(lo, hi);
+    st.className = 'status';
+    if (refused){ st.className = 'status off'; st.textContent = '\u221ax does not accept negative inputs, so the domain cannot reach below 0.'; }
+    else if (gname === 'lin') st.textContent = 'A straight line: the outputs climb steadily from f(a) to f(b), so the ends give the range.';
+    else if (gname === 'root') st.textContent = 'The square root only rises, so the ends give the range.';
+    else if (turn){ st.className = 'status on'; st.textContent = 'The lowest output is 0, at the input 0 inside the domain, marked in green. The ends give ' + show(fa) + ' and ' + show(fb) + ', but the range is ' + interval(0, hi) + ': the ends alone miss the bottom.'; }
+    else st.textContent = 'This domain does not reach across 0, so x\u00b2 only ' + (b <= 0 ? 'falls' : 'rises') + ' along it, and the ends give the range.';
+  }
+  slideHandle(svg, hA, function(px){ setA(unX(px)); }, function(d){ setA(a + d / 2); });
+  slideHandle(svg, hB, function(px){ setB(unX(px)); }, function(d){ setB(b + d / 2); });
+  hb.forEach(function(x){ x.addEventListener('click', function(){
+    gname = x.getAttribute('data-h'); refused = false;
+    if (gname === 'root' && a < 0){ a = 0; if (b < 0.5) b = 0.5; }
+    paint();
+  }); });
+  paint();
+})();
+});
+</script>
+</body>
+</html>

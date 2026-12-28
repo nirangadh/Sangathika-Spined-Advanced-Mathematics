@@ -1927,7 +1927,7 @@
      "title": "What goes in, what comes out",
      "standard_term": "domain and range",
      "slug": "domain-and-range",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>domain and range</b> of a function are the inputs it accepts and the outputs it gives.",
      "demos": [
       {
@@ -1936,7 +1936,7 @@
       },
       {
        "k": 2,
-       "name": "Shadows on the axes"
+       "name": "Two number lines"
       },
       {
        "k": 3,
@@ -1948,7 +1948,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the inputs a machine accepts and the outputs it actually gives"
+     "forward": "the inputs a machine accepts and the outputs it actually gives",
+     "seo_title": "Domain and range of a function, visually",
+     "description": "The domain and range of a function are the inputs it accepts and the outputs it gives. Feed a machine, predict which inputs jam it, then see why.",
+     "idea": "The domain and range of a function are the inputs it accepts and the outputs it gives.",
+     "prerequisites": [
+      1
+     ],
+     "teaches": [
+      "domain",
+      "range",
+      "codomain",
+      "interval"
+     ],
+     "card": "#hookSvg",
+     "published": "2026-12-28"
     },
     {
      "number": 3,
@@ -2380,6 +2394,26 @@
      "term": "arrow diagram",
      "page": 1,
      "def": "A picture of a function: its inputs and outputs as dots, with an arrow from each input to its output. It shows a function when exactly one arrow leaves each input."
+    },
+    {
+     "term": "domain",
+     "page": 2,
+     "def": "The set of inputs a function accepts. The rule can narrow it (1 ÷ <i>x</i> refuses 0, and √<i>x</i> refuses negative numbers), and so can the job the function does."
+    },
+    {
+     "term": "range",
+     "page": 2,
+     "def": "The set of outputs a function actually gives, as its input runs through the whole domain. It sits inside the codomain. Also called the image."
+    },
+    {
+     "term": "codomain",
+     "page": 2,
+     "def": "A set chosen when a function is written down, which every output must belong to. The range sits inside it and may fill only part of it."
+    },
+    {
+     "term": "interval",
+     "page": 2,
+     "def": "A stretch of the number line with no gaps, written with its two ends: a square bracket includes an end and a round bracket leaves it out, so [0, 4] includes 0 and (0, 4] does not."
     }
    ]
   },
