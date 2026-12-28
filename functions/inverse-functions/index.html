@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="functions">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Inverse functions: undoing a function, visually | Sangathika</title>
+<meta name="description" content="An inverse function runs a one-to-one function backwards, sending each output to its input. Mirror a graph in y = x, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/functions/inverse-functions/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Inverse functions: undoing a function, visually">
+<meta property="og:description" content="An inverse function runs a one-to-one function backwards, sending each output to its input. Mirror a graph in y = x, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/functions/inverse-functions/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/functions-inverse-functions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Running backwards: inverse functions lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Running backwards: inverse functions","description":"An inverse function runs a one-to-one function backwards, sending each output to its input. Mirror a graph in y = x, predict, then see why.","url":"https://www.sangathika.com/functions/inverse-functions/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"inverse function","url":"https://www.sangathika.com/functions/#term-inverse-function"},{"@type":"DefinedTerm","name":"undo","url":"https://www.sangathika.com/functions/#term-undo"},{"@type":"DefinedTerm","name":"identity function","url":"https://www.sangathika.com/functions/#term-identity-function"},{"@type":"DefinedTerm","name":"self-inverse function","url":"https://www.sangathika.com/functions/#term-self-inverse-function"}],"isPartOf":{"@type":"Course","name":"Functions","url":"https://www.sangathika.com/functions/"},"position":7,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-29","dateModified":"2026-12-28","image":"https://www.sangathika.com/assets/cards/functions-inverse-functions.png","competencyRequired":[{"@type":"DefinedTerm","name":"domain and range"},{"@type":"DefinedTerm","name":"graph of a function"},{"@type":"DefinedTerm","name":"function composition"},{"@type":"DefinedTerm","name":"one-to-one functions"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Functions","item":"https://www.sangathika.com/functions/"},{"@type":"ListItem","position":3,"name":"Running backwards: inverse functions","item":"https://www.sangathika.com/functions/inverse-functions/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plate 7.2 is a plain SVG chain; Plates 7.1 and 7.3 are square canvases on assets/plane.js */
+.fsvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#undoSvg{max-width:32rem;align-self:center;aspect-ratio:360/196}
+.plane:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#halfCv{max-width:34rem;align-self:center}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Functions</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Functions · lesson 7</p>
+    <h1>Running backwards: inverse functions</h1>
+    <p class="idea">An <strong>inverse function</strong> runs a one-to-one function backwards, sending each output to its input.</p>
+    <p class="lede">How do you run a machine backwards, from what came out to what went in? The plate draws the graph of the machine 2<span class="m">x</span> + 3, and a dashed line, <span class="m">y</span> = <span class="m">x</span>, from corner to corner. Drag the crimson point along the graph. Then predict where its mirror image in the dashed line lands.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The point (1, 5) lies on the graph of 2<span class="m">x</span> + 3, because 2 × 1 + 3 = 5. Where is its mirror image in the line <span class="m">y</span> = <span class="m">x</span>?</p><div class="opts"><button class="opt" type="button">(1, −5)</button><button class="opt" type="button" data-correct>(5, 1)</button><button class="opt" type="button">(−1, 5)</button><button class="opt" type="button">(−5, −1)</button></div><p class="fb" hidden aria-live="polite">(5, 1). A mirror in the line <span class="m">y</span> = <span class="m">x</span> swaps the two numbers of a point, so the input 1 and the output 5 change places. Every point of the graph becomes a point (output, input), and together the mirror points draw a machine that sends 5 back to 1: the machine that runs 2<span class="m">x</span> + 3 backwards. A mirror in the input axis would give (1, −5), and a mirror in the output axis (−1, 5). In the plate, the mirror point now shows.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../one-to-one-functions/">lesson 6, no two share: one-to-one functions</a>, for the machines that can be undone; <a href="../function-composition/">lesson 5, one after another: function composition</a>, for chains; and <a href="../graph-of-a-function/">lesson 3, drawing the machine: the graph of a function</a>, for graphs. Layer 2 also uses <a href="../domain-and-range/">lesson 2, domain and range</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-machine">machine</a> is a function, read by what it does, and a <a href="../#term-run">run</a> feeds one input in and reads its output. A <a href="../#term-chain">chain</a> is one machine after another, and an <a href="../#term-undo">undo</a> runs a machine backwards.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-7-1">
+    <p class="plate-title"><b>Plate 7.1</b> · Mirror in the diagonal</p>
+    <canvas id="hookCv" class="plane drag" tabindex="0" aria-label="A square grid from −6.2 to 6.2 across and up. The slate graph of the chosen machine, and a dashed slate line through the origin at 45 degrees, labelled y = x. A round crimson handle sits on the graph. After the prediction, its mirror image in the dashed line shows as a grey-blue dot, joined to it by a dashed line, and the mirror points visited stay as small grey-blue dots."></canvas>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-m="lin" aria-pressed="true">2<span class="m">x</span> + 3</button>
+      <button class="tog" type="button" data-m="cube" aria-pressed="false"><span class="m">x</span><sup>3</sup></button>
+      <button class="tog" type="button" data-m="sq" aria-pressed="false"><span class="m">x</span><sup>2</sup></button>
+    </div>
+    <div class="row" role="group" aria-label="Plate controls">
+      <button class="tog" type="button" id="mirAll" aria-pressed="false" disabled>Draw the whole mirror</button>
+      <button class="tog" type="button" id="mirClear" disabled>Clear the dots</button>
+    </div>
+    <dl class="ro">
+      <dt>Point</dt><dd id="hkP"></dd>
+      <dt>Mirror</dt><dd id="hkM"></dd>
+      <dt>Undo</dt><dd id="hkU"></dd>
+    </dl>
+    <p class="status" id="hookStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 7.1: drag the round crimson handle along the graph of the chosen machine, or Tab to the plate and use the arrow keys, in steps of 0.1, or of 1 with Shift. The dashed slate line is <span class="m">y</span> = <span class="m">x</span>. After the prediction the grey-blue mirror point shows, each mirror point you visit stays as a small dot, and Draw the whole mirror draws the mirror of the whole graph.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../what-is-a-function/" title="Lesson 1: The machine" aria-label="Lesson 1: The machine">01</a></li><li class="built"><a href="../domain-and-range/" title="Lesson 2: What goes in, what comes out" aria-label="Lesson 2: What goes in, what comes out">02</a></li><li class="built"><a href="../graph-of-a-function/" title="Lesson 3: Drawing the machine" aria-label="Lesson 3: Drawing the machine">03</a></li><li class="built"><a href="../linear-functions/" title="Lesson 4: Straight lines" aria-label="Lesson 4: Straight lines">04</a></li><li class="built"><a href="../function-composition/" title="Lesson 5: One after another" aria-label="Lesson 5: One after another">05</a></li><li class="built"><a href="../one-to-one-functions/" title="Lesson 6: No two share" aria-label="Lesson 6: No two share">06</a></li><li class="built current"><a href="../inverse-functions/" title="Lesson 7: Running backwards" aria-label="Lesson 7: Running backwards" aria-current="page">07</a></li><li><span title="Lesson 8: Moving the graph" aria-label="Lesson 8: Moving the graph">08</span></li><li><span title="Lesson 9: Arches and bowls" aria-label="Lesson 9: Arches and bowls">09</span></li><li><span title="Lesson 10: Pieces and corners" aria-label="Lesson 10: Pieces and corners">10</span></li><li><span title="Lesson 11: Going up, going down" aria-label="Lesson 11: Going up, going down">11</span></li><li><span title="Lesson 12: How fast it changes" aria-label="Lesson 12: How fast it changes">12</span></li><li><span title="Lesson 13: Two inputs" aria-label="Lesson 13: Two inputs">13</span></li><li><span title="Lesson 14: Lines of equal height" aria-label="Lesson 14: Lines of equal height">14</span></li><li><span title="Lesson 15: Round and round" aria-label="Lesson 15: Round and round">15</span></li><li><span title="Lesson 16: Again and again" aria-label="Lesson 16: Again and again">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 6 and Linear Algebra lesson 12</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Which of these machines, on every number it accepts, lets each output name the one input that gave it?</p><div class="opts"><button class="opt" type="button">Square it</button><button class="opt" type="button">Round to the nearest 10</button><button class="opt" type="button" data-correct>Cube it</button></div><p class="fb" hidden aria-live="polite">Cube it is one-to-one, as <a href="../one-to-one-functions/#l2">Layer 2 of lesson 6</a> showed: if <span class="m">a</span><sup>3</sup> = <span class="m">b</span><sup>3</sup>, then <span class="m">a</span> = <span class="m">b</span>. So each of its outputs leads back to exactly one input. Square it sends 3 and −3 both to 9, and rounding sends every number from 45 to 54 to 50, so their outputs cannot say which input came in.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>In Linear Algebra lesson 12, the shear <span class="vec">H</span> slides every point east by its height: (<span class="m">x</span>, <span class="m">y</span>) goes to (<span class="m">x</span> + <span class="m">y</span>, <span class="m">y</span>). Which machine puts every point back?</p><div class="opts"><button class="opt" type="button" data-correct>Slide every point west by its height: (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span> − <span class="m">y</span>, <span class="m">y</span>)</button><button class="opt" type="button">Slide every point east by its height once more</button><button class="opt" type="button">Slide every point north by its distance east</button></div><p class="fb" hidden aria-live="polite">Sliding west by the same height undoes the slide: (<span class="m">x</span> + <span class="m">y</span>, <span class="m">y</span>) goes to (<span class="m">x</span> + <span class="m">y</span> − <span class="m">y</span>, <span class="m">y</span>) = (<span class="m">x</span>, <span class="m">y</span>). <a href="../../linear-algebra/inverse-matrix/#l1">Layer 1 of Linear Algebra lesson 12, the inverse matrix</a>, called it <span class="vec">H</span>⁻¹. Sliding east again moves each point twice as far. This lesson does the same for machines of one number.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Undo the last step first</a></li>
+    <li><a href="#l2"><span>2</span>The inverse: input and output swap</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: undoing at work</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: square roots and chains</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: halving, and machines that undo themselves</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Undo the last step first, and each output goes back to its input</h2>
+  </div>
+  <div class="prose">
+    <p>The machine <span class="m">f</span>(<span class="m">x</span>) = 2<span class="m">x</span> + 3 doubles its input, then adds 3. Fed 1, it gives 5. To get from 5 back to 1, run the steps backwards: take 3 away, which leaves 2, then halve, which leaves 1. The machine that does this for every output is the <strong>inverse function</strong> of <span class="m">f</span>, written <span class="m">f</span>⁻¹ and read “<span class="m">f</span> inverse”. This leaf calls it the <a href="../#term-undo">undo</a>. For this machine, <span class="m">f</span>⁻¹(<span class="m">x</span>) = (<span class="m">x</span> − 3) ÷ 2. Finding it is also called inverting the function.</p>
+    <p>Run a machine, then its undo, and every input comes back unchanged:</p>
+  </div>
+  <div class="eq" aria-label="f inverse of f of x equals x."><span style="white-space:nowrap"><span class="m">f</span>⁻¹(<span class="m">f</span>(<span class="m">x</span>)) = <span class="m">x</span></span></div>
+  <div class="prose">
+    <p>For the input 1: <span class="m">f</span>(1) = 5, and <span class="m">f</span>⁻¹(5) = (5 − 3) ÷ 2 = 1.</p>
+    <p><strong>This is new: the small −1 is not a power.</strong> In 3⁻¹ it means one over 3. In <span class="m">f</span>⁻¹ it does not. <span class="m">f</span>⁻¹(5) is the input that gives 5, which is 1, while 1 ÷ <span class="m">f</span>(5) = 1 ÷ 13. <a href="../../linear-algebra/inverse-matrix/#l2">Layer 2 of Linear Algebra lesson 12</a> cleared the same slip for matrices: an inverse matrix is not one over each entry.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Directions home, and an undo</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Directions</p>
+        <h3>Back the way you came</h3>
+        <p>To reach a friend's house, turn left at the temple, then right at the bus stand. To come home, turn left at the bus stand first, then right at the temple.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A function</p>
+        <h3>Undo the last step first</h3>
+        <p>2<span class="m">x</span> + 3 doubles, then adds 3. Its undo takes 3 away first, then halves. Each step is turned round, and the order is turned round too.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both undo the last step first. Halve first and take 3 after, and 5 goes to 2.5 − 3 = −0.5, not 1: undoing in the same order does not work. The comparison breaks at choice. Walking home, you may take any road you like, as long as you arrive. An undo has no choice. Each output of a one-to-one machine came from exactly one input, so there is exactly one place to send it back to.</p>
+      <p>That is why <a href="../one-to-one-functions/">lesson 6</a> came first. If two inputs share an output, as 3 and −3 share 9 under <span class="m">x</span><sup>2</sup>, an undo would have to send 9 back to both, and no function gives one input two outputs. A machine that is not one-to-one has no undo.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: undo 2<span class="m">x</span> + 3 in the same order, halving and then taking 3. Feed it <span class="m">f</span>(4) = 11. What comes back?</summary>
+    <p>2.5, not 4. Halving 11 gives 5.5, and taking 3 gives 2.5. Halving first halves the 3 that was added last, so this wrong undo always comes back 1.5 short. In Plate 7.2, press Undo in the same order and move the input.</p>
+  </details>
+  <div class="plate" id="plate-7-2">
+    <p class="plate-title"><b>Plate 7.2</b> · Undo step by step</p>
+    <svg class="fsvg" id="undoSvg" viewBox="0 0 360 196" role="img" aria-labelledby="undoTitle"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="undoTitle">Two rows of trays and boxes. The top row runs an input through two steps of a chain to its output. The bottom row feeds that output through the two undo steps. The last tray turns green when the input comes back, and dashed crimson when it does not.</title></svg>
+    <div class="row" role="group" aria-label="Chain">
+      <button class="tog" type="button" data-c="lin" aria-pressed="true">Double, then add 3</button>
+      <button class="tog" type="button" data-c="cube" aria-pressed="false">Add 1, then cube it</button>
+    </div>
+    <div class="ctl">
+      <label for="ust">Input <output id="ustOut">4</output></label>
+      <input type="range" id="ust" min="-5" max="5" step="1" value="4">
+    </div>
+    <div class="row" style="margin-top:.5rem">
+      <button class="tog" type="button" id="sameOrder" aria-pressed="false">Undo in the same order</button>
+    </div>
+    <dl class="ro">
+      <dt>Run</dt><dd id="usRun"></dd>
+      <dt>Undo</dt><dd id="usUndo"></dd>
+      <dt>Back?</dt><dd id="usBack"></dd>
+    </dl>
+    <p class="status" id="undoStatus" aria-live="polite"></p>
+    <p class="small">Choose a chain and an input from −5 to 5 with the slider. The top row runs the chain; the bottom row feeds its output to the undo, the last step undone first. Undo in the same order undoes the first step first instead.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>The machine <span class="m">f</span>(<span class="m">x</span>) = <span class="m">x</span> + 4 adds 4. What is <span class="m">f</span>⁻¹(10)?</p><div class="opts"><button class="opt" type="button" data-correct>6</button><button class="opt" type="button">1 ÷ 14, one over <span class="m">f</span>(10)</button><button class="opt" type="button">14, which is <span class="m">f</span>(10)</button></div><p class="fb" hidden aria-live="polite"><span class="m">f</span>⁻¹(10) is the input that <span class="m">f</span> sends to 10. The undo takes 4 away: 10 − 4 = 6, and <span class="m">f</span>(6) = 10. The −1 is not a power, so <span class="m">f</span>⁻¹(10) is not 1 ÷ <span class="m">f</span>(10). And 14 runs the machine forwards, not backwards.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The machine <span class="m">f</span> multiplies by 5, then adds 1. Which machine undoes it?</p><div class="opts"><button class="opt" type="button">Divide by 5, then take 1</button><button class="opt" type="button" data-correct>Take 1, then divide by 5</button><button class="opt" type="button">Divide by 5, then add 1</button></div><p class="fb" hidden aria-live="polite">Undo the last step first. <span class="m">f</span> sends 3 to 5 × 3 + 1 = 16. Taking 1 gives 15, and dividing by 5 gives 3: back to the start. Dividing first gives 16 ÷ 5 − 1 = 2.2, because it divides the 1 that was added last. Adding 1 does not undo adding 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Inverse functions: f⁻¹(y) = x exactly when f(x) = y</h2>
+  </div>
+  <div class="prose">
+    <p>Let <span class="m">f</span> be a one-to-one function. Its inverse function <span class="m">f</span>⁻¹ sends each output of <span class="m">f</span> back to the input that gave it:</p>
+  </div>
+  <div class="eq" aria-label="f inverse of y equals x exactly when f of x equals y."><span style="white-space:nowrap"><span class="m">f</span>⁻¹(<span class="m">y</span>) = <span class="m">x</span> exactly when <span class="m">f</span>(<span class="m">x</span>) = <span class="m">y</span></span></div>
+  <div class="prose">
+    <p>An inverse exists exactly when <span class="m">f</span> is one-to-one, for the reason Layer 1 gave. Inputs and outputs swap places: the domain of <span class="m">f</span>⁻¹ is the range of <span class="m">f</span>, and its range is the domain of <span class="m">f</span>, as <a href="../domain-and-range/#l2">lesson 2</a> named them. Running <span class="m">f</span> and then <span class="m">f</span>⁻¹ changes nothing, and so does running <span class="m">f</span>⁻¹ and then <span class="m">f</span>. Each chain is the <strong><a href="../#term-identity-function">identity function</a></strong>, the machine that gives back its input. To find the inverse from a rule, take three steps.</p>
+  </div>
+  <ol class="steps">
+    <li><div><p><strong>Write</strong> <span class="m">y</span> = <span class="m">f</span>(<span class="m">x</span>). For 2<span class="m">x</span> + 3, that is <span class="m">y</span> = 2<span class="m">x</span> + 3.</p></div></li>
+    <li><div><p><strong>Solve for <span class="m">x</span>.</strong> Take 3 from both sides, <span class="m">y</span> − 3 = 2<span class="m">x</span>, then halve: <span class="m">x</span> = (<span class="m">y</span> − 3) ÷ 2.</p></div></li>
+    <li><div><p><strong>Read off the rule.</strong> <span class="m">f</span>⁻¹(<span class="m">y</span>) = (<span class="m">y</span> − 3) ÷ 2. Call the input <span class="m">x</span> again if you like, <span class="m">f</span>⁻¹(<span class="m">x</span>) = (<span class="m">x</span> − 3) ÷ 2, and check one pair: <span class="m">f</span>(1) = 5 and <span class="m">f</span>⁻¹(5) = 1.</p></div></li>
+  </ol>
+  <div class="prose">
+    <p><strong>The graph is a mirror image.</strong> A point (<span class="m">a</span>, <span class="m">b</span>) lies on the graph of <span class="m">f</span> exactly when <span class="m">f</span>(<span class="m">a</span>) = <span class="m">b</span>, which is exactly when <span class="m">f</span>⁻¹(<span class="m">b</span>) = <span class="m">a</span>. So (<span class="m">b</span>, <span class="m">a</span>) lies on the graph of <span class="m">f</span>⁻¹. Swapping the two numbers of every point mirrors the graph in the line <span class="m">y</span> = <span class="m">x</span>, as Plate 7.1 drew. A graph that fails <a href="../one-to-one-functions/#l1">the horizontal line test of lesson 6</a> has a mirror that fails <a href="../graph-of-a-function/#l1">the vertical line test of lesson 3</a>, so its mirror is not the graph of a function.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 7.1, choose <span class="m">x</span><sup>2</sup> and draw the whole mirror. Is the mirror the graph of a function?</summary>
+    <p>No. The mirror is a bowl on its side, the curve that <a href="../graph-of-a-function/">lesson 3's</a> hook ruled out. The vertical line at 4 meets it at (4, 2) and at (4, −2), because 2 and −2 both give 4. So <span class="m">x</span><sup>2</sup> on every number has no inverse. Layer 4 finds one on half of its inputs.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. <code>invert</code>, the seventh function in this leaf's library, <a href="../sam.js">sam.js</a>, builds the undo of a machine on the inputs from <code>lo</code> to <code>hi</code>, where the machine keeps rising or keeps falling. It does not solve for <span class="m">x</span>. It finds the input by halving, as a computer does when no rule for the undo is known, and Layer 5 shows how. An output that the machine does not give there comes back as <code>NaN</code>, so the domain of the undo is the range of the machine. Plate 7.3 calls it.</p>
+<pre><code>var f = x => 2 * x + 3;
+var undo = invert(f, -10, 10);
+undo(7)                         // 2, since f(2) = 7
+undo(f(4))                      // 4: the input comes back
+invert(x => x * x, 0, 3)(2)     // 1.414213562373095, the square root of 2
+invert(x => x * x, 0, 3)(16)    // NaN: on 0 to 3, x * x never gives 16</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The machine “last digit” sends every whole number to its last digit, so 7 and 17 both give 7. Does it have an inverse?</p><div class="opts"><button class="opt" type="button">Yes: every function has one, even if no rule is known</button><button class="opt" type="button" data-correct>No: 7 and 17 share the output 7, and nothing can send 7 back to both</button><button class="opt" type="button">Yes: put the digit back in front of the number</button></div><p class="fb" hidden aria-live="polite">An inverse must send each output back to the one input that gave it. The output 7 came from 7, 17, 27 and more, so there is no one input to send it to. Only one-to-one functions have inverses, and “last digit” shares its outputs among many inputs.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The graph of a one-to-one function <span class="m">f</span> passes through (2, 7). Which point must lie on the graph of <span class="m">f</span>⁻¹?</p><div class="opts"><button class="opt" type="button">(2, −7), its mirror in the input axis</button><button class="opt" type="button" data-correct>(7, 2)</button><button class="opt" type="button">(2, 1/7)</button></div><p class="fb" hidden aria-live="polite"><span class="m">f</span>(2) = 7, so <span class="m">f</span>⁻¹(7) = 2, and (7, 2) is on the graph of <span class="m">f</span>⁻¹: the two numbers swap, which mirrors the point in the line <span class="m">y</span> = <span class="m">x</span>. The mirror in the input axis changes only the sign of the output. And 1/7 treats the −1 as a power.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: undoing at work, from temperatures to ciphers and matrices; the square root as an undo, and the undo of a chain; and finding an input by halving, with machines that undo themselves. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Undoing at work: temperatures, ciphers and matrices</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Turn Fahrenheit back into Celsius, undo two ciphers on the alphabet dial, meet the same idea for arrows, and see the logarithm named as an undo.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Temperatures.</strong> <a href="../linear-functions/#l3">Layer 3 of lesson 4</a> built the rule that turns degrees Celsius into degrees Fahrenheit: multiply by 1.8, then add 32. Its undo takes 32 away first, then divides by 1.8: <span class="m">C</span> = (<span class="m">F</span> − 32) ÷ 1.8. A forecast of 86 °F is (86 − 32) ÷ 1.8 = 30 °C.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: a body temperature of 98.6 °F is how many degrees Celsius?</summary>
+    <p>37. Take 32 away: 66.6. Divide by 1.8: 37. Check forwards: 1.8 × 37 + 32 = 98.6.</p>
+  </details>
+  <div class="prose">
+    <p><strong>Ciphers on the dial.</strong> On the alphabet dial, A = 0 to Z = 25, there are no fractions and no negative numbers, yet ciphers still have undos. A shift by 3 is undone by a shift by 23, which lands where a shift back by 3 lands, as <a href="../../modular-arithmetic/modular-addition/#l2">Modular arithmetic lesson 3, modular addition</a>, found. Times 3 is undone by times 9, because 3 × 9 = 27 lands on 1, as <a href="../../modular-arithmetic/modular-inverse/#l1">lesson 7 of that leaf, the modular inverse</a>, found. Each undo is the inverse function of its cipher, and each exists because the cipher only shuffles the 26 letters: no two letters share an output.</p>
+    <p><strong>Machines whose inputs are arrows.</strong> <a href="../../linear-algebra/inverse-matrix/">Linear Algebra lesson 12, the inverse matrix</a>, is this lesson for matrix machines. Its <span class="vec">A</span>⁻¹ sends every arrow back, so that <span class="vec">A</span>⁻¹<span class="vec">A</span> = <span class="vec">I</span>, the matrix of the identity function. It exists exactly when no two arrows share an output, which is when the determinant is not 0.</p>
+    <p><strong>An undo with a name of its own.</strong> Doubling 5 times turns 1 into 32. The machine that answers “how many doublings turned 1 into 32?” is the logarithm, the undo of repeated multiplication. It belongs to the Exponentials and logarithms leaf, still to be written.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A weather app turns each Celsius reading <span class="m">C</span> into 1.8<span class="m">C</span> + 32, then turns that back with (<span class="m">F</span> − 32) ÷ 1.8. For which readings does the round trip give back the reading it started with?</p><div class="opts"><button class="opt" type="button">Only 0, where nothing is multiplied</button><button class="opt" type="button">Only readings above freezing</button><button class="opt" type="button" data-correct>Every reading</button></div><p class="fb" hidden aria-live="polite">(1.8<span class="m">C</span> + 32 − 32) ÷ 1.8 = 1.8<span class="m">C</span> ÷ 1.8 = <span class="m">C</span>, whatever <span class="m">C</span> is: −10 goes to 14 °F and back to −10. An undo gives back every input in the machine's domain, not some of them: <span class="m">f</span>⁻¹(<span class="m">f</span>(<span class="m">x</span>)) = <span class="m">x</span> for every <span class="m">x</span>.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">The square root as an undo, and the undo of a chain</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See the square root as the undo of x² on half of its inputs, and undo a chain of two machines in reverse order.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>The square root.</strong> <span class="m">x</span><sup>2</sup> has no inverse on every number. <a href="../one-to-one-functions/#l5">Layer 5 of lesson 6</a> cut its domain to the numbers of 0 or more, where it is one-to-one. There its inverse is the square root: √(<span class="m">x</span><sup>2</sup>) = <span class="m">x</span> and (√<span class="m">x</span>)<sup>2</sup> = <span class="m">x</span> for every <span class="m">x</span> of 0 or more. The domain and range swap. On the inputs from 0 to 3, <span class="m">x</span><sup>2</sup> gives the outputs from 0 to 9, so its inverse, √<span class="m">x</span>, takes the inputs from 0 to 9 and gives the outputs from 0 to 3.</p>
+    <p><strong>The undo of a chain.</strong> <a href="../function-composition/">Lesson 5</a> chained machines. The chain <span class="m">h</span>(<span class="m">x</span>) = (<span class="m">x</span> + 1)<sup>3</sup> adds 1, then cubes. Its undo runs the two undos in reverse order: first the cube root, then take 1. In symbols, if <span class="m">h</span> = <span class="m">f</span> ∘ <span class="m">g</span>, then <span class="m">h</span>⁻¹ = <span class="m">g</span>⁻¹ ∘ <span class="m">f</span>⁻¹: the machine that ran first is undone last. Fed 4, <span class="m">h</span> gives 5<sup>3</sup> = 125. The cube root of 125 is 5, and taking 1 gives 4 again.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: (<span class="m">x</span> + 1)<sup>3</sup> sends 4 to 125. Which brings 125 back to 4: the cube root and then take 1, or take 1 and then the cube root?</summary>
+    <p>The cube root, then take 1: 125 gives 5, then 4. Taking 1 first gives the cube root of 124, about 4.99: close, but wrong. In Plate 7.2, choose Add 1, then cube it, and press Undo in the same order.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>On the inputs from 0 to 3, <span class="m">x</span><sup>2</sup> gives the outputs from 0 to 9. What is the domain of its inverse, √<span class="m">x</span>?</p><div class="opts"><button class="opt" type="button">The numbers from 0 to 3, the same as <span class="m">x</span><sup>2</sup></button><button class="opt" type="button" data-correct>The numbers from 0 to 9</button><button class="opt" type="button">Every number</button></div><p class="fb" hidden aria-live="polite">The inverse takes the outputs of <span class="m">x</span><sup>2</sup> as its inputs, so its domain is the range of <span class="m">x</span><sup>2</sup>, 0 to 9, and its range is 0 to 3. An inverse swaps the domain and the range; it does not keep the domain.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Finding the input by halving, and machines that undo themselves</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Run x³ + x backwards with no rule for its undo, by halving an interval, and meet machines that are their own undo.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>No rule, still an undo.</strong> <span class="m">x</span><sup>3</sup> + <span class="m">x</span> keeps rising, so it is one-to-one and has an inverse. But solving <span class="m">y</span> = <span class="m">x</span><sup>3</sup> + <span class="m">x</span> for <span class="m">x</span> takes a formula far beyond this leaf. A computer finds the input another way. Say the output wanted is 3, and the input lies between −1.5 and 1.5, where the machine gives −4.875 and 4.875. Try the middle, 0. It gives 0, too small, so the input lies in the right half, from 0 to 1.5. Try that middle, 0.75. It gives about 1.17, still too small, so the input lies from 0.75 to 1.5. Each try halves the interval that holds the input. This is the bisection method, and it is how <code>invert</code> works.</p>
+    <p>It needs a machine that keeps rising, or keeps falling, on the interval, so that “too small” always means “go right”, or always means “go left”. Lesson 11 of this leaf, going up, going down, still to be written, names such machines.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the interval from −1.5 to 1.5 is 3 wide. After how many halvings is it narrower than 0.01?</summary>
+    <p>9. Each halving divides the width by 2. After 8 it is 3 ÷ 256, about 0.0117; after 9 it is 3 ÷ 512, about 0.0059. Ten more halvings divide it by 1,024, so every ten halvings give about three more decimal places.</p>
+  </details>
+  <div class="plate" id="plate-7-3">
+    <p class="plate-title"><b>Plate 7.3</b> · Find the input by halving</p>
+    <canvas id="halfCv" class="plane" aria-label="A grid with the slate graph of the chosen machine and a dashed grey-blue horizontal line at the output wanted. A crimson bar on the input axis marks the interval that holds the input, with a crimson dot at its middle and a dashed line up to the graph. When the interval is narrower than 0.01, a green dot marks the input found."></canvas>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-h="cub" aria-pressed="true"><span class="m">x</span><sup>3</sup> + <span class="m">x</span></button>
+      <button class="tog" type="button" data-h="sq" aria-pressed="false"><span class="m">x</span><sup>2</sup></button>
+    </div>
+    <div class="ctl">
+      <label for="hvT">Output wanted <output id="hvTOut">3</output></label>
+      <input type="range" id="hvT" min="-4.5" max="4.5" step="0.5" value="3">
+    </div>
+    <div class="row" role="group" aria-label="Plate controls" style="margin-top:.5rem">
+      <button class="tog" type="button" id="hvOnce">Halve once</button>
+      <button class="tog" type="button" id="hvEnd">Halve until narrower than 0.01</button>
+      <button class="tog" type="button" id="hvReset">Start again</button>
+    </div>
+    <dl class="ro">
+      <dt>Interval</dt><dd id="hvI"></dd>
+      <dt>Halvings</dt><dd id="hvN"></dd>
+      <dt>Input</dt><dd id="hvX"></dd>
+    </dl>
+    <p class="status" id="halfStatus" aria-live="polite"></p>
+    <p class="small">Choose a machine and the output wanted, then halve. <span class="m">x</span><sup>3</sup> + <span class="m">x</span> starts on the inputs from −1.5 to 1.5, with outputs from −4.5 to 4.5 in steps of 0.5; <span class="m">x</span><sup>2</sup> starts on the inputs from 0 to 3, with outputs from 0.5 to 9. When the interval is narrower than 0.01, the plate shows the input that <code>invert</code> finds.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Machines that undo themselves.</strong> 10 − <span class="m">x</span> sends 3 to 7, and 7 back to 3. Run it twice and every input returns, since 10 − (10 − <span class="m">x</span>) = <span class="m">x</span>: it is its own inverse. So is 1 ÷ <span class="m">x</span>, since 1 ÷ (1 ÷ <span class="m">x</span>) = <span class="m">x</span> for every <span class="m">x</span> but 0. Such a machine is a <strong><a href="../#term-self-inverse-function">self-inverse function</a></strong>, also called an involution. Its graph is its own mirror image in the line <span class="m">y</span> = <span class="m">x</span>.</p>
+  </div>
+  <p class="oneline">An inverse function sends each output of a one-to-one function back to its input: <span class="m">f</span>⁻¹(<span class="m">y</span>) = <span class="m">x</span> exactly when <span class="m">f</span>(<span class="m">x</span>) = <span class="m">y</span>. It undoes the last step first, swaps the domain and the range, and mirrors the graph in <span class="m">y</span> = <span class="m">x</span>. Where no rule is known, halving finds the input.</p>
+    </div>
+  </details>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-7-1" data-level="seed" data-mode="number" data-answer="8">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Back from 9</h3></div>
+  <p class="needs">Needs: this lesson (the undo, Layer 1).</p>
+  <p>The machine <span class="m">f</span> doubles its input, then takes 7 away. What is <span class="m">f</span>⁻¹(9), the input that <span class="m">f</span> sends to 9?</p>
+  <form class="commit"><label><span>The input that gives 9</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The undo runs the steps of <span class="m">f</span> backwards. Which step of <span class="m">f</span> came last?</p></details><details class="hint"><summary>Hint 2</summary><p>Undo the last step first: add 7 to 9.</p></details><details class="hint"><summary>Hint 3</summary><p>Then undo the doubling.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The undo adds 7, then halves: (9 + 7) ÷ 2 = <strong>8</strong>. Check: 2 × 8 − 7 = 9.</p><p>The usual slip halves first and adds 7 after, 9 ÷ 2 + 7 = 11.5, and <span class="m">f</span> sends 11.5 to 16, not 9. The reframe is that <span class="m">f</span>⁻¹(9) is one question, “which input gives 9?”, so solving 2<span class="m">x</span> − 7 = 9 answers it too, and solving does the two undo steps in the right order by itself.</p></details>
+</article>
+<article class="challenge" id="challenge-7-2" data-level="branch" data-mode="number" data-answer="6.5" data-tolerance="0.01">
+  <div class="chead"><span class="chip branch">Branch</span><h3>An output that never comes</h3></div>
+  <p class="needs">Needs: this lesson (finding the inverse from a rule, Layer 2) and <a href="../domain-and-range/">lesson 2, domain and range</a>.</p>
+  <p>The machine <span class="m">f</span>(<span class="m">x</span>) = (2<span class="m">x</span> + 1) ÷ (<span class="m">x</span> − 3) takes every input except 3. Which input does it send to 4? Commit it as a decimal.</p>
+  <form class="commit"><label><span>The input that gives 4</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write 4 = (2<span class="m">x</span> + 1) ÷ (<span class="m">x</span> − 3), and clear the fraction.</p></details><details class="hint"><summary>Hint 2</summary><p>Multiply both sides by <span class="m">x</span> − 3: 4<span class="m">x</span> − 12 = 2<span class="m">x</span> + 1.</p></details><details class="hint"><summary>Hint 3</summary><p>Gather the <span class="m">x</span> terms on one side and the numbers on the other.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>4(<span class="m">x</span> − 3) = 2<span class="m">x</span> + 1 gives 4<span class="m">x</span> − 12 = 2<span class="m">x</span> + 1, so 2<span class="m">x</span> = 13 and <span class="m">x</span> = <strong>6.5</strong>. Check: (2 × 6.5 + 1) ÷ (6.5 − 3) = 14 ÷ 3.5 = 4.</p><p>The reframe is to keep the output as a letter. With <span class="m">y</span> in place of 4, the same steps give <span class="m">y</span>(<span class="m">x</span> − 3) = 2<span class="m">x</span> + 1, so <span class="m">yx</span> − 2<span class="m">x</span> = 3<span class="m">y</span> + 1, and the whole inverse is <span class="m">f</span>⁻¹(<span class="m">y</span>) = (3<span class="m">y</span> + 1) ÷ (<span class="m">y</span> − 2); fed 4, it gives 13 ÷ 2 = 6.5. It jams at <span class="m">y</span> = 2, and for a reason: (2<span class="m">x</span> + 1) ÷ (<span class="m">x</span> − 3) = 2 would need 2<span class="m">x</span> + 1 = 2<span class="m">x</span> − 6, which is never true, so 2 is never an output of <span class="m">f</span>. The range of <span class="m">f</span> leaves out 2, so the domain of <span class="m">f</span>⁻¹ leaves out 2, just as the domain of <span class="m">f</span> leaves out 3 and <span class="m">f</span>⁻¹ never gives 3.</p></details>
+</article>
+<article class="challenge" id="challenge-7-3" data-level="canopy" data-mode="number" data-answer="10.5" data-tolerance="0.05">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Backwards is not the other prediction</h3></div>
+  <p class="needs">Needs: this lesson (the inverse, Layer 2), <a href="../../statistics/regression-line/">Statistics lesson 8, the regression line</a>, and <a href="../../statistics/correlation/">lesson 9, correlation</a>.</p>
+  <p>The fifteen are the weekly study hours and module marks of fifteen invented students, from <a href="../../statistics/mean-and-median/">Statistics lesson 1</a> (synthetic data, CC0). Statistics lesson 8 found their best line for predicting a mark from hours: mark = 36 + 4 × hours. That line is one-to-one, so it can be run backwards, from a mark of 92 to some number of hours. But it was built to predict marks from hours. The best line for predicting hours from marks is another line. How many hours does that line predict for a mark of 92?</p>
+  <form class="commit"><label><span>Hours, from the best line for hours from marks</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Use Statistics lesson 8's rule with the two roles swapped: the slope is the covariance divided by the variance of the variable you predict from, and the line passes through the mean point.</p></details><details class="hint"><summary>Hint 2</summary><p>The fifteen's covariance is 36 and the variance of their marks is 256, so the slope is 36 ÷ 256 hours for each mark. The mean point is 60 marks and 6 hours.</p></details><details class="hint"><summary>Hint 3</summary><p>A mark of 92 is 32 marks above the mean of 60.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>hours = 6 + (36 ÷ 256) × (92 − 60) = 6 + 0.140625 × 32 = 6 + 4.5 = <strong>10.5</strong> hours. The marks line run backwards gives (92 − 36) ÷ 4 = 14 hours instead, more than any of the fifteen studies.</p><p>The two answers differ because the two lines answer different questions. The marks line run backwards says which hours would give a predicted mark of 92. The hours line says how many hours students with a mark of 92 tend to study. In standard units the difference is clear. A mark of 92 is 2 standard deviations above the mean, since 92 = 60 + 2 × 16, and the hours line predicts hours 0.75 × 2 = 1.5 standard deviations above theirs: 6 + 1.5 × 3 = 10.5. That is <a href="../../statistics/correlation/#l2">regression to the mean, from Statistics lesson 9</a>. Running the marks line backwards needs hours 2 ÷ 0.75, about 2.67 standard deviations above the mean: 6 + 8 = 14. The two lines agree only when the correlation is 1 or −1, when every point lies on one line.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 8, moving the graph</b></p>
+  <p>This lesson ran one-to-one machines backwards: the inverse function undoes the last step first, swaps the domain and the range, and mirrors the graph in the line <span class="m">y</span> = <span class="m">x</span>. Lesson 8 of this leaf, moving the graph: transformations of functions, is the next to be written. It shifts, stretches and reflects a graph by changing the input or the output.</p>
+  <p class="exit">How do the graphs of <span class="m">f</span>(<span class="m">x</span> − 2) and <span class="m">f</span>(<span class="m">x</span>) + 2 differ from the graph of <span class="m">f</span>?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the seventh lesson of the Functions leaf, the third of its part on chaining and undoing. Lesson 6 named the machines in which no two inputs share an output and ended by asking which machine undoes 2<span class="m">x</span> + 3. This lesson builds that undo, the inverse function, and shows that only one-to-one machines have one. Its warm-up draws on lesson 6 (which machine lets each output name its input) and on Linear Algebra lesson 12's Layer 1 (the shear undone by a slide the other way), the meeting point of the two leaves: Linear Algebra lesson 12 is this lesson for machines whose inputs are arrows, and the two pages link each other.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 7.1 has the learner drag a point along the graph of 2<span class="m">x</span> + 3 beside the line <span class="m">y</span> = <span class="m">x</span> before the inverse is named; the mirror point, the dots it leaves and the whole mirror open only after the prediction. The same plate offers <span class="m">x</span><sup>3</sup>, whose mirror is the graph of the cube root, and <span class="m">x</span><sup>2</sup>, whose mirror is a bowl on its side.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks where (1, 5) lands in the mirror; Layer 1 asks what the wrong undo of 2<span class="m">x</span> + 3 gives for 11 (Plate 7.2); Layer 2 asks whether the mirror of <span class="m">x</span><sup>2</sup> is a graph of a function (Plate 7.1); Layer 3 asks 98.6 °F in Celsius; Layer 4 asks which order brings 125 back to 4; Layer 5 asks how many halvings make 3 narrower than 0.01 (Plate 7.3).</li>
+      <li><strong>Misconception first.</strong> “<span class="m">f</span>⁻¹ is one over <span class="m">f</span>” is cleared on the core path before the formula, with Linear Algebra lesson 12's matching slip for matrices linked, and tested by Check 1. “Undo the steps in the same order” is cleared in Layer 1 with a pair, directions to a friend's house against an undo, which breaks at choice (the way home may take any road, while an undo has exactly one place to send each output), and tested by Check 2 and Plate 7.2.</li>
+      <li><strong>Principle.</strong> The undo runs the steps backwards, the last step first; <span class="m">f</span>⁻¹(<span class="m">f</span>(<span class="m">x</span>)) = <span class="m">x</span>; the names inverse function, <span class="m">f</span>⁻¹, undo and inverting; the −1 is not a power; only a one-to-one machine has an undo, linking lesson 6.</li>
+      <li><strong>Statement.</strong> <span class="m">f</span>⁻¹(<span class="m">y</span>) = <span class="m">x</span> exactly when <span class="m">f</span>(<span class="m">x</span>) = <span class="m">y</span>; an inverse exists exactly when <span class="m">f</span> is one-to-one; the domain and range swap, linking lesson 2; both chains are the identity function; three steps to find the rule; the graph mirrored in <span class="m">y</span> = <span class="m">x</span>, and the horizontal line test of lesson 6 becoming the vertical line test of lesson 3. sam.js gains <code>invert</code>, which finds the input by halving rather than by solving, and gives <code>NaN</code> outside the range.</li>
+      <li><strong>Application.</strong> Fahrenheit back to Celsius (lesson 4's rule, from NIST SP 811's exact conversion); a shift undone by a shift (Modular arithmetic lesson 3) and times 3 undone by times 9 (Modular arithmetic lesson 7) on the alphabet dial; Linear Algebra lesson 12's inverse matrix as the same idea for arrows; the logarithm named in plain text as the undo of repeated multiplication.</li>
+      <li><strong>Specifics.</strong> The square root as the inverse of <span class="m">x</span><sup>2</sup> on the numbers of 0 or more, built on lesson 6's Layer 5, which cut the domain, with the domain and range swapped; the undo of a chain, <span class="m">h</span>⁻¹ = <span class="m">g</span>⁻¹ ∘ <span class="m">f</span>⁻¹, with the leaf's own example (<span class="m">x</span> + 1)<sup>3</sup>, not Linear Algebra lesson 12's socks and shoes.</li>
+      <li><strong>Exploration.</strong> Finding the input of <span class="m">x</span><sup>3</sup> + <span class="m">x</span> by halving, the bisection method, with the count of halvings; why it needs a machine that keeps rising or falling (lesson 11 named in plain text); self-inverse functions, 10 − <span class="m">x</span> and 1 ÷ <span class="m">x</span>, whose graphs are their own mirror images.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: <span class="m">f</span>⁻¹ = 1 ÷ <span class="m">f</span>. Q2: undo in the same order. Q3: every function has an inverse. Q4: the inverse's graph is the mirror in the input axis. Q5: <span class="m">f</span>⁻¹(<span class="m">f</span>(<span class="m">x</span>)) = <span class="m">x</span> only for some <span class="m">x</span>. Q6: the inverse has the same domain.</li>
+      <li><strong>Challenges.</strong> Seed 7.1 is hard because the natural slip undoes in the same order and gives 11.5; the learner must undo the last step first, or notice that solving 2<span class="m">x</span> − 7 = 9 does it for them. Branch 7.2 is hard because the unknown sits in a fraction: the learner must clear it, and the solution keeps the output as a letter to find the whole inverse, (3<span class="m">y</span> + 1) ÷ (<span class="m">y</span> − 2), and shows why 2 is never an output, so that the domain of the inverse leaves it out. Canopy 7.3 is hard because it crosses into Statistics: the inverse of the regression line, 14 hours, is not the prediction of hours from marks, 10.5 hours, and the learner must find the second line from Statistics lesson 8's rule with the roles swapped; the solution reads the difference as regression to the mean (Statistics lesson 9). Statistics lesson 9 predicts hours only for the fifteen's own marks, never for 92.</li>
+      <li><strong>Plate purposes.</strong> Plate 7.1: a point dragged along the graph of a machine beside the line <span class="m">y</span> = <span class="m">x</span>, whose mirror point swaps input and output and, over many points, draws the graph of the undo, or for <span class="m">x</span><sup>2</sup> a curve that is not a graph of a function. Plate 7.2: one input run through a chain of two steps and back through the undo, which returns the input only when the last step is undone first; the wrong order is always 1.5 short for 2<span class="m">x</span> + 3 and near but wrong for (<span class="m">x</span> + 1)<sup>3</sup>. Plate 7.3: an interval halved until it is narrower than 0.01, with the input <code>invert</code> finds, for <span class="m">x</span><sup>3</sup> + <span class="m">x</span> and <span class="m">x</span><sup>2</sup>.</li>
+      <li><strong>Choices recorded.</strong> Inputs and the point being moved are crimson; outputs, the mirror and the output wanted grey-blue; graphs, machines and the line <span class="m">y</span> = <span class="m">x</span> slate; what is found (the input back, the input by halving) green, as the leaf's roadmap sets. No plate shows 2<span class="m">x</span> − 7, (2<span class="m">x</span> + 1) ÷ (<span class="m">x</span> − 3) or the fifteen, so no plate gives a challenge away. Every number on the page was computed by script, and the In code results were run against the library.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 7.1 to 7.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (graphPoints, after, isOneToOne, invert). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+/* a number for people: a true minus sign, at most 2 decimals, and an approximately sign when rounded */
+function num(x){
+  var r = Math.round(x * 100) / 100, s = P.fmt(x, 2);
+  if (s === '0' && x !== 0 && Math.abs(x) < 0.005) return '\u2248 0';
+  return (Math.abs(x - r) > 1e-9 ? '\u2248 ' : '') + s;
+}
+function pt(a, b){ return '(' + num(a) + ', ' + num(b) + ')'; }
+var SERIF = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+function keys(cv, step){
+  cv.addEventListener('keydown', function(e){
+    var d = (e.key === 'ArrowLeft' || e.key === 'ArrowDown') ? -1 : (e.key === 'ArrowRight' || e.key === 'ArrowUp') ? 1 : 0;
+    if (d){ e.preventDefault(); step(d, e.shiftKey); }
+  });
+}
+function strokePath(pl, pts, col, w, o){
+  o = o || {};
+  var c = pl.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (o.dash) c.setLineDash(o.dash);
+  c.beginPath();
+  var pen = false;
+  pts.forEach(function(p){
+    if (!p){ pen = false; return; }
+    if (!pen){ c.moveTo(pl.X(p[0]), pl.Y(p[1])); pen = true; } else c.lineTo(pl.X(p[0]), pl.Y(p[1]));
+  });
+  c.stroke(); c.restore();
+}
+/* the points of a graph from a to b that lie inside the plate (with a margin) */
+function inside(pl, p){ var r = pl.r, m = (r.x1 - r.x0) * 0.2; return p[0] >= r.x0 - m && p[0] <= r.x1 + m && p[1] >= r.y0 - m && p[1] <= r.y1 + m; }
+function curve(pl, f, a, b, swap){
+  var out = [];
+  graphPoints(f, a, b, 900).forEach(function(p){
+    var q = swap ? [p[1], p[0]] : p;
+    if (inside(pl, q)) out.push(q); else if (out.length && out[out.length - 1]) out.push(null);
+  });
+  return out;
+}
+
+/* ========== Plate 7.1: mirror in the diagonal ========== */
+(function(){
+  var cv = $('hookCv'), pl = new P.Plane(cv, { x0: -6.2, x1: 6.2, y0: -6.2, y1: 6.2 });
+  var st = $('hookStatus'), mb = all('#plate-7-1 [data-m]'), allBtn = $('mirAll'), clr = $('mirClear');
+  var M = {
+    lin:  { name: '2x + 3', f: function(x){ return 2 * x + 3; }, lo: -4.5, hi: 1.5, start: 0, undo: '(x \u2212 3) \u00f7 2' },
+    cube: { name: 'x\u00b3', f: function(x){ return x * x * x; }, lo: -1.8, hi: 1.8, start: 1, undo: 'the cube root of x' },
+    sq:   { name: 'x\u00b2', f: function(x){ return x * x; }, lo: -2.4, hi: 2.4, start: 2, undo: 'none on every number' }
+  };
+  var key = 'lin', x = 0, predicted = false, whole = false, trail = [];
+  function grid(m){ var xs = []; for (var i = Math.round(m.lo * 10); i <= Math.round(m.hi * 10); i++) xs.push(i / 10); return xs; }
+  function draw(){
+    var m = M[key], y = m.f(x);
+    pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    pl.line(-6.2, -6.2, 6.2, 6.2, C.res, { w: 1.75, dash: [8, 6], alpha: 0.85 });
+    pl.text('y = x', 4.9, 4.2, C.muted, { font: 'italic 13px ' + P.SERIF });
+    strokePath(pl, curve(pl, m.f, -6.2, 6.2), C.res, 3);
+    if (predicted){
+      if (whole) strokePath(pl, curve(pl, m.f, -6.2, 6.2, true), C.av, 3);
+      trail.forEach(function(t){ var v = m.f(t); pl.dot(v, t, 3.5, C.av); });
+      pl.line(x, y, y, x, C.av, { w: 1.75, dash: [5, 5] });
+      if (key === 'sq' && x !== 0) pl.dot(y, -x, 6, C.av, { ring: true, fill: C.surface, lw: 2.5 });
+      pl.dot(y, x, 7, C.av, { ring: true, fill: C.av, lw: 2 });
+    }
+    pl.dot(x, y, 11, C.v, { ring: true, fill: C.v, lw: 3 });
+    pl.dot(x, y, 4, C.paper);
+    press(mb, function(b){ return b.getAttribute('data-m') === key; });
+    allBtn.setAttribute('aria-pressed', String(whole));
+    allBtn.disabled = !predicted; clr.disabled = !predicted;
+    $('hkP').textContent = pt(x, y);
+    var one = isOneToOne(m.f, grid(m));
+    if (!predicted){
+      $('hkM').textContent = 'predict first'; $('hkU').textContent = 'predict first';
+      st.className = 'status';
+      st.textContent = 'The crimson point is ' + pt(x, y) + ' on the graph of ' + m.name + ': the input ' + num(x) + ' gives the output ' + num(y) + '. Where is its mirror image in the dashed line y = x? Answer the prediction above to see it.';
+      return;
+    }
+    $('hkM').textContent = pt(y, x);
+    $('hkU').textContent = m.undo;
+    if (one){
+      st.className = 'status on';
+      st.textContent = 'The mirror of ' + pt(x, y) + ' is ' + pt(y, x) + ': the input and the output swap places, so the undo of ' + m.name + ' sends ' + num(y) + ' back to ' + num(x) + '.' +
+        (whole ? ' The grey-blue graph is the mirror of the whole graph: the graph of the undo, ' + m.undo + '.' : ' Keep dragging: the grey-blue dots trace the graph of the undo.');
+    } else {
+      st.className = 'status off';
+      if (x === 0) st.textContent = 'The point (0, 0) is its own mirror. Move the crimson point away from 0 and watch what happens above one input of the mirror.';
+      else st.textContent = 'The mirror of ' + pt(x, y) + ' is ' + pt(y, x) + '. But ' + pt(-x, y) + ' is on the graph too, and its mirror, the ringed dot, is ' + pt(y, -x) + ': two points above the input ' + num(y) + '. The mirror is not the graph of a function, so ' + m.name + ' has no undo on every number.';
+    }
+  }
+  function remember(){ if (predicted && trail.indexOf(x) < 0) trail.push(x); }
+  function setX(v){ var m = M[key]; x = Math.round(P.clamp(v, m.lo, m.hi) * 10) / 10; if (x === 0) x = 0; remember(); draw(); }
+  P.draggable(pl, function(){ return [{ id: 'p', x: x, y: M[key].f(x) }]; }, function(id, px){ setX(px); });
+  keys(cv, function(d, shift){ setX(x + d * (shift ? 1 : 0.1)); });
+  mb.forEach(function(b){ b.addEventListener('click', function(){ key = b.getAttribute('data-m'); x = M[key].start; trail = []; whole = false; remember(); draw(); }); });
+  allBtn.addEventListener('click', function(){ whole = !whole; draw(); });
+  clr.addEventListener('click', function(){ trail = []; remember(); draw(); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ if (predicted) return; predicted = true; remember(); draw(); }); });
+  P.watch(cv, draw);
+  draw();
+})();
+
+/* ========== Plate 7.2: undo step by step ========== */
+(function(){
+  var svg = $('undoSvg'), g = mk('g', {}, svg), sl = $('ust'), st = $('undoStatus'), cb = all('#plate-7-2 [data-c]'), so = $('sameOrder');
+  function half(x){ return x / 2; }
+  var CH = {
+    lin:  { steps: [['\u00d7 2', function(x){ return 2 * x; }], ['+ 3', function(x){ return x + 3; }]],
+            undos: [['\u00f7 2', half], ['\u2212 3', function(x){ return x - 3; }]] },
+    cube: { steps: [['+ 1', function(x){ return x + 1; }], ['cube', function(x){ return x * x * x; }]],
+            undos: [['\u2212 1', function(x){ return x - 1; }], ['\u221b', Math.cbrt]] }
+  };
+  var key = 'lin', same = false;
+  function tray(x, y, col, o, text){
+    o = o || {};
+    mk('rect', { x: x, y: y, width: 52, height: 42, rx: 8, style: 'fill:var(--paper);stroke:' + col + ';stroke-width:' + (o.w || 2.5) + (o.dash ? ';stroke-dasharray:6 5' : '') }, g);
+    mk('text', { x: x + 26, y: y + 21, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:' + (text.length > 5 ? 13 : 16) + 'px;fill:var(--ink)' }, g, text);
+  }
+  function box(x, y, cap, rule){
+    mk('rect', { x: x, y: y - 4, width: 62, height: 50, rx: 10, style: 'fill:var(--surface);stroke:var(--res);stroke-width:2.5' }, g);
+    mk('text', { x: x + 31, y: y + 7, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: MONO + ';font-size:9.5px;letter-spacing:.06em;fill:var(--muted)' }, g, cap);
+    mk('text', { x: x + 31, y: y + 27, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:18px;fill:var(--ink)' }, g, rule);
+  }
+  function arrow(x1, y, x2, col){
+    mk('line', { x1: x1, y1: y, x2: x2 - 6, y2: y, style: 'stroke:' + col + ';stroke-width:2.5;stroke-linecap:round' }, g);
+    mk('polygon', { points: x2 + ',' + y + ' ' + (x2 - 8) + ',' + (y - 5) + ' ' + (x2 - 8) + ',' + (y + 5), style: 'fill:' + col }, g);
+  }
+  function label(x, y, t, anchor){ mk('text', { x: x, y: y, 'text-anchor': anchor || 'start', 'dominant-baseline': 'central', style: MONO + ';font-size:10px;letter-spacing:.07em;fill:var(--muted)' }, g, t); }
+  function draw(){
+    clear(g);
+    var c = CH[key], x = Number(sl.value);
+    var run = after(c.steps[1][1], c.steps[0][1]);
+    var u = same ? [c.undos[0], c.undos[1]] : [c.undos[1], c.undos[0]];
+    var undo = after(u[1][1], u[0][1]);
+    var mid = c.steps[0][1](x), out = run(x), umid = u[0][1](out), back = undo(out);
+    var ok = Math.abs(back - x) < 1e-9;
+    label(12, 10, 'RUN');
+    tray(12, 22, 'var(--v)', {}, num(x)); arrow(64, 43, 78, 'var(--res)');
+    box(78, 22, 'STEP 1', c.steps[0][0]); arrow(140, 43, 154, 'var(--res)');
+    tray(154, 22, 'var(--muted)', {}, num(mid)); arrow(206, 43, 220, 'var(--res)');
+    box(220, 22, 'STEP 2', c.steps[1][0]); arrow(282, 43, 296, 'var(--av)');
+    tray(296, 22, 'var(--av)', {}, num(out));
+    label(12, 92, same ? 'UNDO, SAME ORDER' : 'UNDO, LAST STEP FIRST');
+    tray(12, 104, 'var(--av)', {}, num(out)); arrow(64, 125, 78, 'var(--res)');
+    box(78, 104, same ? 'UNDO 1' : 'UNDO 2', u[0][0]); arrow(140, 125, 154, 'var(--res)');
+    tray(154, 104, 'var(--muted)', {}, num(umid)); arrow(206, 125, 220, 'var(--res)');
+    box(220, 104, same ? 'UNDO 2' : 'UNDO 1', u[1][0]); arrow(282, 125, 296, ok ? 'var(--eig)' : 'var(--v)');
+    tray(296, 104, ok ? 'var(--eig)' : 'var(--v)', { w: ok ? 4 : 2.5, dash: !ok }, num(back));
+    label(348, 172, ok ? 'BACK TO THE INPUT' : 'NOT THE INPUT', 'end');
+    press(cb, function(b){ return b.getAttribute('data-c') === key; });
+    so.setAttribute('aria-pressed', String(same));
+    $('ustOut').textContent = num(x);
+    $('usRun').textContent = num(x) + ' \u2192 ' + num(mid) + ' \u2192 ' + num(out);
+    $('usUndo').textContent = num(out) + ' \u2192 ' + num(umid) + ' \u2192 ' + num(back);
+    $('usBack').textContent = ok ? 'yes' : 'no: ' + num(back) + ', not ' + num(x);
+    st.className = 'status ' + (ok ? 'on' : 'off');
+    if (ok) st.textContent = 'The undo takes off the last step first, then the first: ' + num(out) + ' goes back to ' + num(x) + '.';
+    else if (key === 'lin') st.textContent = 'In the same order, ' + num(out) + ' comes back as ' + num(back) + ', not ' + num(x) + '. Halving first halves the 3 that was added last, so every input comes back 1.5 short.';
+    else st.textContent = 'In the same order, ' + num(out) + ' comes back as ' + num(back) + ', not ' + num(x) + '. Taking 1 before the cube root takes it from the wrong number.';
+  }
+  cb.forEach(function(b){ b.addEventListener('click', function(){ key = b.getAttribute('data-c'); draw(); }); });
+  so.addEventListener('click', function(){ same = !same; draw(); });
+  sl.addEventListener('input', draw);
+  draw();
+})();
+
+/* ========== Plate 7.3: find the input by halving ========== */
+(function(){
+  var cv = $('halfCv'), st = $('halfStatus'), hb = all('#plate-7-3 [data-h]'), sl = $('hvT');
+  var K = {
+    cub: { name: 'x\u00b3 + x', f: function(x){ return x * x * x + x; }, lo: -1.5, hi: 1.5, box: { x0: -2.3, x1: 2.3, y0: -5.6, y1: 5.6 }, tmin: -4.5, tmax: 4.5, t: 3 },
+    sq:  { name: 'x\u00b2', f: function(x){ return x * x; }, lo: 0, hi: 3, box: { x0: -0.7, x1: 3.7, y0: -1.1, y1: 10 }, tmin: 0.5, tmax: 9, t: 2 }
+  };
+  var key = 'cub', t = 3, a, b, n, last = '', pl = new P.Plane(cv, K.cub.box);
+  function f4(v){ return P.fmt(v, 4); }
+  function done(){ return b - a < 0.01; }
+  function reset(){ var k = K[key]; a = k.lo; b = k.hi; n = 0; last = ''; }
+  function halve(){
+    if (done()) return;
+    var k = K[key], m = (a + b) / 2, v = k.f(m), below = v < t;
+    n += 1;
+    if (v === t){ last = 'Halving ' + n + ': the middle, ' + f4(m) + ', gives exactly ' + num(t) + '.'; a = m; b = m; return; }
+    last = 'Halving ' + n + ': the middle of ' + f4(a) + ' to ' + f4(b) + ' is ' + f4(m) + ', which gives ' + (Math.abs(v * 1e4 - Math.round(v * 1e4)) > 1e-6 ? '\u2248 ' : '') + f4(v) + ', ' + (below ? 'below' : 'above') + ' ' + num(t) + ', so the input lies to its ' + (below ? 'right' : 'left') + '.';
+    if (below) a = m; else b = m;
+  }
+  function draw(){
+    var k = K[key];
+    pl.r = k.box; pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    strokePath(pl, curve(pl, k.f, k.lo, k.hi), C.res, 3);
+    pl.line(pl.r.x0, t, pl.r.x1, t, C.av, { w: 2, dash: [7, 6] });
+    pl.line(a, 0, b, 0, C.v, { w: 7, alpha: 0.85 });
+    if (done()){
+      var r = invert(k.f, k.lo, k.hi)(t);
+      pl.line(r, t, r, 0, C.eig, { w: 2, dash: [5, 5] });
+      pl.dot(r, t, 7, C.eig);
+      pl.dot(r, 0, 6, C.eig, { ring: true, fill: C.surface, lw: 3 });
+    } else {
+      var m = (a + b) / 2;
+      pl.line(m, 0, m, k.f(m), C.v, { w: 2, dash: [5, 5] });
+      pl.dot(m, 0, 5.5, C.v);
+      pl.dot(m, k.f(m), 5.5, C.res, { ring: true, fill: C.surface, lw: 2.5 });
+    }
+    press(hb, function(btn){ return btn.getAttribute('data-h') === key; });
+    $('hvTOut').textContent = num(t);
+    $('hvI').textContent = 'from ' + f4(a) + ' to ' + f4(b) + ', width ' + (b - a === 0 ? '0' : P.fmt(b - a, 4) === '0' ? '\u2248 0' : P.fmt(b - a, 4));
+    $('hvN').textContent = String(n);
+    $('hvX').textContent = done() ? '\u2248 ' + f4(invert(k.f, k.lo, k.hi)(t)) + ', from invert' : 'not yet: halve again';
+    $('hvOnce').disabled = done(); $('hvEnd').disabled = done();
+    st.className = 'status' + (done() ? ' on' : '');
+    if (done()) st.textContent = (last ? last + ' ' : '') + 'After ' + n + ' halvings the interval is narrower than 0.01, and the input is about ' + f4(invert(k.f, k.lo, k.hi)(t)) + '.';
+    else st.textContent = last || 'The input that gives ' + num(t) + ' lies somewhere from ' + f4(a) + ' to ' + f4(b) + ', where ' + k.name + ' keeps rising. Halve the interval.';
+  }
+  function setMachine(h){ key = h; var k = K[h]; sl.min = String(k.tmin); sl.max = String(k.tmax); t = k.t; sl.value = String(t); reset(); draw(); }
+  hb.forEach(function(btn){ btn.addEventListener('click', function(){ setMachine(btn.getAttribute('data-h')); }); });
+  sl.addEventListener('input', function(){ t = Number(sl.value); reset(); draw(); });
+  $('hvOnce').addEventListener('click', function(){ halve(); draw(); });
+  $('hvEnd').addEventListener('click', function(){ var guard = 0; while (!done() && guard++ < 60) halve(); draw(); });
+  $('hvReset').addEventListener('click', function(){ reset(); draw(); });
+  P.watch(cv, draw);
+  setMachine('cub');
+})();
+});
+</script>
+</body>
+</html>

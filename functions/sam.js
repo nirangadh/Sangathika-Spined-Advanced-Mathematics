@@ -105,3 +105,30 @@ function isOneToOne(f, inputs){
   }
   return true;
 }
+
+// page 07: invert. The undo of f on the inputs from lo to hi, for an f that keeps rising
+// or keeps falling there: a new machine that takes an output y and finds the input x with
+// f(x) = y. It finds it as a computer does when no rule for the undo is known, by halving:
+// the input lies between lo and hi; try the middle, keep the half on whose ends f(x) - y
+// changes sign, and repeat until the half cannot be cut again. An output that f does not
+// give on [lo, hi] gives NaN, so the undo's domain is the range of f there.
+// invert(x => 2 * x + 3, -10, 10)(7) is 2: the undo of 2x + 3 is (x - 3) / 2.
+// invert(x => x * x * x + x, -2, 2)(10) is 2, a machine with no simple rule for its undo.
+// invert(x => x * x, 0, 3)(2) is 1.414213562373095, the square root of 2.
+// invert(x => x * x, 0, 3)(16) is NaN: on 0 to 3, x * x gives nothing above 9.
+function invert(f, lo, hi){
+  return function(y){
+    var a = lo, b = hi, fa = f(a) - y, fb = f(b) - y;
+    if (fa === 0) return a;
+    if (fb === 0) return b;
+    if (!(fa * fb < 0)) return NaN;
+    for (var i = 0; i < 200; i++){
+      var m = (a + b) / 2;
+      if (m === a || m === b) break;
+      var fm = f(m) - y;
+      if (fm === 0) return m;
+      if ((fm < 0) === (fa < 0)){ a = m; fa = fm; } else { b = m; }
+    }
+    return Math.abs(fa) <= Math.abs(f(b) - y) ? a : b;
+  };
+}

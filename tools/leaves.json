@@ -2141,7 +2141,7 @@
      "title": "Running backwards",
      "standard_term": "inverse functions",
      "slug": "inverse-functions",
-     "status": "planned",
+     "status": "built",
      "brief": "An <b>inverse function</b> runs a one-to-one function backwards, sending each output to its input.",
      "demos": [
       {
@@ -2162,7 +2162,24 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the undo of a machine and its mirror graph"
+     "forward": "the undo of a machine and its mirror graph",
+     "seo_title": "Inverse functions: undoing a function, visually",
+     "description": "An inverse function runs a one-to-one function backwards, sending each output to its input. Mirror a graph in y = x, predict, then see why.",
+     "idea": "An inverse function runs a one-to-one function backwards, sending each output to its input.",
+     "prerequisites": [
+      2,
+      3,
+      5,
+      6
+     ],
+     "teaches": [
+      "inverse function",
+      "undo",
+      "identity function",
+      "self-inverse function"
+     ],
+     "card": "#hookCv",
+     "published": "2026-12-29"
     },
     {
      "number": 8,
@@ -2544,6 +2561,26 @@
      "term": "bijection",
      "page": 6,
      "def": "A function that is both one-to-one and onto, so that every allowed output comes from exactly one input. Also called a bijective function."
+    },
+    {
+     "term": "inverse function",
+     "page": 7,
+     "def": "The function that runs a one-to-one function <i>f</i> backwards, sending each output to the input that gave it: <i>f</i>⁻¹(<i>y</i>) = <i>x</i> exactly when <i>f</i>(<i>x</i>) = <i>y</i>. Written <i>f</i>⁻¹ and read “<i>f</i> inverse”; the −1 is not a power. Its graph is the graph of <i>f</i> mirrored in the line <i>y</i> = <i>x</i>."
+    },
+    {
+     "term": "undo",
+     "page": 7,
+     "def": "This leaf's word for an inverse function: the machine that runs another backwards, undoing its last step first, so that every input comes back unchanged."
+    },
+    {
+     "term": "identity function",
+     "page": 7,
+     "def": "The function that gives back its input unchanged: <i>x</i> goes to <i>x</i>. A machine followed by its undo, in either order, is the identity function."
+    },
+    {
+     "term": "self-inverse function",
+     "page": 7,
+     "def": "A function that is its own inverse, so that running it twice gives back every input, such as 10 − <i>x</i> and 1 ÷ <i>x</i>. Also called an involution. Its graph is its own mirror image in the line <i>y</i> = <i>x</i>."
     }
    ]
   },
