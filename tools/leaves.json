@@ -1858,7 +1858,7 @@
    "slug": "functions",
    "name": "Functions",
    "group": "Roots",
-   "status": "hatched",
+   "status": "building",
    "target": 16,
    "brief": "A function is a machine: one input goes in, one output comes out.",
    "sentence": "A function is a machine that takes an input and returns one output; composition chains machines and an inverse runs one backwards.",
@@ -1883,8 +1883,9 @@
      "number": 1,
      "title": "The machine",
      "standard_term": "function",
+     "name": "The machine: what a function is",
      "slug": "what-is-a-function",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>function</b> takes each input to exactly one output, by a fixed rule.",
      "demos": [
       {
@@ -1905,7 +1906,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "a function as a machine with one output for each input, and the notation f(x)"
+     "forward": "a function as a machine with one output for each input, and the notation f(x)",
+     "seo_title": "What is a function? Input and output, visually",
+     "description": "A function takes each input to exactly one output, by a fixed rule. Feed a number to three machines, predict which are functions, then see why.",
+     "idea": "A function takes each input to exactly one output, by a fixed rule.",
+     "prerequisites": [],
+     "teaches": [
+      "function",
+      "input",
+      "output",
+      "machine",
+      "run",
+      "arrow diagram"
+     ],
+     "card": "#hookSvg",
+     "published": "2026-12-28"
     },
     {
      "number": 2,
@@ -2333,6 +2348,38 @@
      "title": "Easing curves",
      "brief": "An easing function bends time, so that a moving thing speeds up and slows down smoothly.",
      "needs": "lessons 5, 7, 8 and 10"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "function",
+     "page": 1,
+     "def": "A rule that takes each input to exactly one output. Two inputs may share an output, but one input never has two. Also called a map or a mapping."
+    },
+    {
+     "term": "input",
+     "page": 1,
+     "def": "What a function is fed: the <i>x</i> in <i>f</i>(<i>x</i>)."
+    },
+    {
+     "term": "output",
+     "page": 1,
+     "def": "What a function gives back for an input: <i>f</i>(<i>x</i>) is the output for the input <i>x</i>, read “f of x”."
+    },
+    {
+     "term": "machine",
+     "page": 1,
+     "def": "The house word for a function, read by what it does: one input goes in, one output comes out. A matrix in Linear algebra is a machine whose inputs and outputs are arrows (Linear algebra, lesson 7)."
+    },
+    {
+     "term": "run",
+     "page": 1,
+     "def": "The house word for feeding one input into a machine and reading its output."
+    },
+    {
+     "term": "arrow diagram",
+     "page": 1,
+     "def": "A picture of a function: its inputs and outputs as dots, with an arrow from each input to its output. It shows a function when exactly one arrow leaves each input."
     }
    ]
   },

@@ -5,6 +5,7 @@
  "differentiation": "6d55d0d91caabe5f719f6bcd7743b37aa0833ffc2adda7583d498509a47d3fc2",
  "exponentials-logarithms": "431d403b5f77429ef2078d8afb7795643f218517f629647cb1a04640e23cd867",
  "functions": "13def433b9fa1c16e58583525d027caab408788a49093cbbca0b5be32bae9d5f",
+ "functions-what-is-a-function": "343b0376860fe520b35f0ae4d1d8c7793e3595c55ccbcdb398624a0767f0cee7",
  "graphs": "0643f22fb81292d9277603b4434324923a5d1a5503692c9b7301d1e45cc06855",
  "graphs-adjacency-matrix": "25b3f8cb8ccec934e38f4db11eb8bf5f2b95a3f93751c843701e5e6ba2d5ee1a",
  "graphs-connected-graphs": "015e4c940c8e769461ab4b0750cd7a3768ec3e59e609fdedc54ec00de52f9ffb",
@@ -67,6 +68,6 @@
  "statistics-scatter-plots": "10db170f6ae39074b43ac2d2f658510c86b46ac26195bea21ea92ef4cdd27225",
  "statistics-standard-deviation": "06af538968713b298c68d4b9d3667466a725c579f3b4e1d9cf00c769a2ad1ae2",
  "statistics-standard-scores": "f0176c1546e1db294ac95578dcaa8968a8916a2767f5a904159eaac569dd7b87",
- "tree": "41ddf554d10cf75807ad3e8394df195c2a4ed26864fa5a3191421e0691155a3b",
+ "tree": "463f37931546d4b313e901a99fc367b04ac7d43af70aacd690a0aadeec74523b",
  "trigonometry": "85c23ce59337600a9dc1f35935231db0342862f6e7bce2d914b5746a9068442c"
 }
