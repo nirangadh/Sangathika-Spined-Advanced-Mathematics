@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://www.sangathika.com/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/about/</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://www.sangathika.com/linear-algebra/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.sangathika.com/linear-algebra/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/vectors/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/linear-combinations/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/span/</loc><lastmod>2026-12-26</lastmod></url>
@@ -30,7 +30,7 @@
 <url><loc>https://www.sangathika.com/linear-algebra/applications/pagerank/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/applications/principal-component-analysis/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/applications/image-compression/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://www.sangathika.com/modular-arithmetic/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://www.sangathika.com/modular-arithmetic/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/modular-arithmetic/modulo-operation/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://www.sangathika.com/modular-arithmetic/congruence-modulo-n/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://www.sangathika.com/modular-arithmetic/modular-addition/</loc><lastmod>2026-12-22</lastmod></url>
@@ -52,12 +52,12 @@
 <url><loc>https://www.sangathika.com/probability/independent-events/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/probability/bayes-theorem/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/probability/applications/naive-bayes-spam-filter/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://www.sangathika.com/graphs/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://www.sangathika.com/graphs/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/graphs/vertices-and-edges/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/graphs/directed-graphs/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/graphs/connected-graphs/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/graphs/adjacency-matrix/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://www.sangathika.com/statistics/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.sangathika.com/statistics/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/statistics/mean-and-median/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/statistics/standard-deviation/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/statistics/standard-scores/</loc><lastmod>2026-12-26</lastmod></url>
