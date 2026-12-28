@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="probability">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Naive Bayes spam filter, built word by word | Sangathika</title>
+<meta name="description" content="A naive Bayes spam filter turns an email&#x27;s words into its chance of spam by multiplying each word&#x27;s evidence. Train one on invented emails, then predict.">
+<link rel="canonical" href="https://www.sangathika.com/probability/applications/naive-bayes-spam-filter/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Naive Bayes spam filter, built word by word">
+<meta property="og:description" content="A naive Bayes spam filter turns an email&#x27;s words into its chance of spam by multiplying each word&#x27;s evidence. Train one on invented emails, then predict.">
+<meta property="og:url" content="https://www.sangathika.com/probability/applications/naive-bayes-spam-filter/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/probability-naive-bayes-spam-filter.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Spam filtering with Bayes: the naive Bayes spam filter fruit">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Spam filtering with Bayes: the naive Bayes spam filter","description":"A naive Bayes spam filter turns an email's words into its chance of spam by multiplying each word's evidence. Train one on invented emails, then predict.","url":"https://www.sangathika.com/probability/applications/naive-bayes-spam-filter/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"naive Bayes spam filter","url":"https://www.sangathika.com/probability/#term-naive-bayes-spam-filter"},{"@type":"DefinedTerm","name":"training data","url":"https://www.sangathika.com/probability/#term-training-data"},{"@type":"DefinedTerm","name":"add-one smoothing","url":"https://www.sangathika.com/probability/#term-add-one-smoothing"},{"@type":"DefinedTerm","name":"threshold","url":"https://www.sangathika.com/probability/#term-threshold"},{"@type":"DefinedTerm","name":"false positive","url":"https://www.sangathika.com/probability/#term-false-positive"},{"@type":"DefinedTerm","name":"bag of words","url":"https://www.sangathika.com/probability/#term-bag-of-words"}],"isPartOf":{"@type":"Course","name":"Probability","url":"https://www.sangathika.com/probability/"},"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://www.sangathika.com/assets/cards/probability-naive-bayes-spam-filter.png","competencyRequired":[{"@type":"DefinedTerm","name":"law of total probability"},{"@type":"DefinedTerm","name":"independent events"},{"@type":"DefinedTerm","name":"Bayes' theorem"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Probability","item":"https://www.sangathika.com/probability/"},{"@type":"ListItem","position":3,"name":"Spam filtering with Bayes: the naive Bayes spam filter","item":"https://www.sangathika.com/probability/applications/naive-bayes-spam-filter/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../../assets/sam.css">
+<link rel="stylesheet" href="../../../assets/lesson.css">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<style>
+/* Plates 1 to 3 in SVG */
+.psvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+#wordsSvg{max-width:440px;margin:0 auto}
+#trainSvg{max-width:520px;margin:0 auto}
+#foldSvg{max-width:560px;margin:0 auto}
+#foldSvg .handle{cursor:grab;outline:none}
+#foldSvg .handle:focus-visible circle{stroke:var(--ink);stroke-width:3}
+/* the invented emails, set small so that two columns fit a phone */
+.lesson table.mail{font-size:.86rem}
+.lesson table.mail td,.lesson table.mail th{padding:.35rem .5rem .35rem 0}
+.lesson table.mail td.n{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.routes a{white-space:nowrap}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../../assets/site.js" defer></script>
+<script src="../../../assets/lesson.js" defer></script>
+<script src="../../../assets/plane.js" defer></script>
+<script src="../../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../../">Probability</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Probability · fruit</p>
+    <h1>Spam filtering with Bayes: the naive Bayes spam filter</h1>
+    <p class="idea">A <strong>naive Bayes spam filter</strong> turns an email's words into its chance of spam by multiplying each word's evidence.</p>
+    <p class="lede">Can a machine tell spam from a real email by its words alone? Twenty invented emails have been sorted by hand: 10 are spam and 10 are not. A new email arrives: "Click to claim your prize". The filter in the plate knows two words, prize and click, and how often each turned up in the two piles. Tap one word to see what it says on its own, then predict what the two say together.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Half the sorted emails are spam. Each word alone gives the new email a chance of spam of 0.8. The filter treats the two words as independent once the kind of email is known. With both words, what chance of spam does it give?</p><div class="opts"><button class="opt" type="button">0.8: the second word adds nothing new</button><button class="opt" type="button">0.64: 0.8 × 0.8</button><button class="opt" type="button" data-correct>About 0.94</button><button class="opt" type="button">1: two spam words make it certain</button></div><p class="fb" hidden aria-live="polite">About 0.94, which is 16/17. Before any word, spam and not spam are equally likely: odds of 1 to 1. Prize is in 4 of the 10 spam emails and 1 of the 10 others, so it is 4 times as likely in spam, and it multiplies the odds by 4. Click is in 8 of 10 and 2 of 10, again 4 times as likely, so the odds become 16 to 1, a chance of 16/17 ≈ 0.941. Two pieces of evidence that point the same way make the filter surer, not less sure: multiplying the two chances of spam, 0.8 × 0.8, would make the second spam word lower the chance. The plate can now turn on both words.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../../bayes-theorem/">lesson 8, turning it round: Bayes' theorem</a>, with its odds and its evidence that arrives one piece at a time (<a href="../../bayes-theorem/#l5">Layer 5</a>); <a href="../../independent-events/">lesson 7, no influence: independent events</a>; and <a href="../../law-of-total-probability/">lesson 4, every road in: the law of total probability</a>, which adds the roads into the evidence.</p>
+    <p class="onramp"><b>New here?</b> This fruit uses the house words of its leaf. A <a href="../../#term-share">share</a> is a probability read as a part of a whole, and <a href="../../#term-room">the room</a> is the set of outcomes still possible once something is known. Every email on this page is invented and short.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1">
+    <p class="plate-title"><b>Plate 1</b> · Two words, one email</p>
+    <svg class="psvg" id="wordsSvg" viewBox="0 0 360 284" role="img" aria-labelledby="wordsTitle" style="aspect-ratio:360/284"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="wordsTitle">An invented email reading Click to claim your prize. Below it, for the words prize and click, bars show the share of 10 sorted spam emails and of 10 other emails that contain each word. At the bottom, a bar shows the filter's chance that the new email is spam.</title></svg>
+    <div class="row" role="group" aria-label="Words the filter reads">
+      <button class="tog" type="button" data-w="0" aria-pressed="false">prize</button>
+      <button class="tog" type="button" data-w="1" aria-pressed="false">click</button>
+      <button class="tog" type="button" id="wordsClear">Clear</button>
+    </div>
+    <dl class="ro">
+      <dt>Words read</dt><dd id="roRead"></dd>
+      <dt>Odds of spam</dt><dd id="roOdds1"></dd>
+      <dt>P(spam | words)</dt><dd id="roP1"></dd>
+    </dl>
+    <p class="status" id="wordsStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1: the twenty sorted emails and the new one are invented. Tap prize or click to let the filter read that word of the new email; the bars show how often the word turned up in the spam pile and in the other pile, and the bottom bar shows the filter's chance of spam. Both words together open once the prediction is answered. Keyboard: every control is a button.</figcaption>
+  </figure>
+</header>
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 8 and 7</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Before any evidence, the odds of a cause are 1 to 4. The evidence is 8 times as likely when the cause is there as when it is not. What is the chance of the cause after the evidence?</p><div class="opts"><button class="opt" type="button" data-correct>2/3</button><button class="opt" type="button">8/9: the evidence is 8 times as likely</button><button class="opt" type="button">1/5: the chance before the evidence</button></div><p class="fb" hidden aria-live="polite">The evidence multiplies the odds by 8: 1 to 4 becomes 8 to 4, which is 2 to 1, a chance of 2/3. This is how <a href="../../bayes-theorem/#l5">lesson 8's Layer 5</a> read each spin of the hidden spinner. The 8/9 forgets the prior; the 1/5 forgets the evidence. This fruit does the same thing once for every word.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Two independent events have chances 0.4 and 0.8. What is the chance that both happen?</p><div class="opts"><button class="opt" type="button">1.2: add them</button><button class="opt" type="button" data-correct>0.32</button><button class="opt" type="button">0.4: the smaller chance</button></div><p class="fb" hidden aria-live="polite">For independent events the chances multiply: 0.4 × 0.8 = 0.32, the product rule of <a href="../../independent-events/#l2">lesson 7's Layer 2</a>. The sum, 1.2, is not even a chance. Layer 5 of this fruit meets 0.32 again, as what the filter assumes, and sets it against what the sorted emails show.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Fruit layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Words as evidence</a></li>
+    <li><a href="#l2"><span>2</span>The naive Bayes filter</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: a word never seen</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: two ways to be wrong</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: what naive costs</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Each word is a piece of evidence, read with Bayes' theorem</h2>
+  </div>
+  <div class="prose">
+    <p>A spam filter has to answer one question for every email: what is the chance that it is spam? The cause is the kind of email, spam or not, and the evidence is the words in it. <a href="../../bayes-theorem/">Lesson 8</a> turned a chance of evidence given a cause into a chance of the cause given the evidence. A filter that does this for words is called a naive Bayes spam filter, or a naive Bayes classifier, and the method is often called Bayesian spam filtering. An email that is not spam is sometimes called ham.</p>
+    <p>The filter learns from emails that people have already sorted, its <a href="../../#term-training-data">training data</a>. For each word it counts how often the word turns up in the spam pile and how often in the other pile. In the twenty invented emails of Plate 1, prize is in 4 of the 10 spam emails and in 1 of the 10 others. So prize is 4 times as likely in spam: as in lesson 8's Layer 5, it multiplies the odds of spam by 4.</p>
+    <p>With two words, the filter multiplies twice. That step treats the words like two tests taken on the same person, as lesson 8's Branch did: once you know the kind of email, knowing that it holds prize is taken to say nothing about whether it holds click. The words are assumed to be <a href="../../#term-conditional-independence">independent given the kind of email</a>. That assumption is why the method is called <a href="../../#term-naive-bayes-spam-filter">naive</a>: real emails do not obey it, because words come in phrases such as "claim your prize". Layer 5 says what it costs.</p>
+    <p>The answer to lesson 8's last question is therefore yes, if you accept the assumption. Each word moves the odds by its own factor, a word common in spam pushes them up, and a word common in real email pushes them down.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 1, turn on click alone, then prize alone. Do they move the chance of spam by the same amount?</summary>
+    <p>Yes. Click is in 8 of 10 spam emails and prize in only 4 of 10, but what matters is how much more often each turns up in spam than in the other pile: 8 against 2 and 4 against 1, 4 times each. So each alone gives 4 to 1, a chance of 0.8. A word that is common everywhere tells the filter little.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Two witnesses, and two words</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Everyday</p>
+        <h3>Two witnesses agree</h3>
+        <p>A witness says she saw a red car leave. A second witness, who stood across the road, says the same. A detective who trusted the first is now surer, not less sure.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Probability</p>
+        <h3>Two words agree</h3>
+        <p>Prize makes spam 4 times as likely. Click, read separately, says the same. The filter, which trusted the first word, is now surer: 16 to 1, not 4 to 1, and never less.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>In both, two pieces of evidence that point the same way add up, so the second must raise the chance, never lower it. The comparison breaks at the assumption. The detective can ask whether the witnesses talked to each other before they spoke, and count them as one if they did. The naive filter never asks: it treats every word as a separate witness, even when two words always come together.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Half of a filter's training emails are spam. Two words each give an email a chance of spam of 0.9 when read alone. An email holds both. What chance does the naive filter give?</p><div class="opts"><button class="opt" type="button">0.81: 0.9 × 0.9</button><button class="opt" type="button">0.9: the same evidence twice</button><button class="opt" type="button" data-correct>About 0.988</button></div><p class="fb" hidden aria-live="polite">A chance of 0.9 from odds of 1 to 1 means the word multiplies the odds by 9. Two such words give 81 to 1, a chance of 81/82 ≈ 0.988. Multiplying the chances of spam, 0.81, would make a second spam word lower the chance. The naive filter treats the two words as separate evidence, so it does not stay at 0.9; whether that is right is the question of Layer 5.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>What does the naive filter assume about the words prize and click?</p><div class="opts"><button class="opt" type="button">That they are independent across all emails, spam and not spam together</button><button class="opt" type="button" data-correct>That once you know an email is spam (or is not), knowing it holds prize tells you nothing about whether it holds click</button><button class="opt" type="button">That each word is as likely in spam as in other email</button></div><p class="fb" hidden aria-live="polite">The assumption is independence given the kind of email, the conditional independence of <a href="../../bayes-theorem/#l5">lesson 8's Layer 5</a>. Across all emails the two words are not independent: seeing prize makes spam more likely, and so makes click more likely too, just as two spins of a hidden spinner were not independent until the spinner was known. A word that is equally likely in both piles would carry no evidence at all.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The naive Bayes filter: the prior times one factor for each word</h2>
+  </div>
+  <div class="prose">
+    <p>Write S for spam. Each word w of the email that is on the filter's list gives a factor, how much more likely the word is in spam than in other email. The odds of spam after reading the words are the odds before, times one factor for each word:</p>
+  </div>
+  <div class="eq" aria-label="The odds of spam given the words equal the prior odds of spam, times, for each word, P of w given S divided by P of w given not S.">
+    <span style="white-space:nowrap">odds(S | words)</span> = <span style="white-space:nowrap">odds(S)</span> × <span style="white-space:nowrap">P(w₁ | S) ÷ P(w₁ | not S)</span> × <span style="white-space:nowrap">P(w₂ | S) ÷ P(w₂ | not S)</span> × ...
+  </div>
+  <div class="prose">
+    <p>Each chance on the right is a share of the training data: P(prize | S) is the share of the training spam emails that contain prize, 4/10. The odds turn back into a chance as lesson 8 did: odds of 16 to 1 are a chance of 16/17. Written as one chance, it is lesson 8's theorem with a product in each road, the road through spam divided by both roads:</p>
+  </div>
+  <div class="eq" aria-label="P of S given the words equals P of S times the product of the chances of the words given S, divided by that same road plus P of not S times the product of the chances of the words given not S.">
+    <span style="white-space:nowrap">P(S | words)</span> = <span style="white-space:nowrap">P(S) × P(w₁ | S) × P(w₂ | S) × ...</span> ÷ <span style="white-space:nowrap">(the same road + P(not S) × P(w₁ | not S) × P(w₂ | not S) × ...).</span>
+  </div>
+  <div class="prose">
+    <p>The products are allowed only because the words are taken as independent given the kind of email, the <a href="../../independent-events/#l2">product rule of lesson 7</a> used inside each room. The bottom line is <a href="../../law-of-total-probability/">lesson 4's law of total probability</a>: the words can arrive by the road through spam or by the road through real email. For the hook: 1/2 × 0.4 × 0.8 = 0.16 through spam, 1/2 × 0.1 × 0.2 = 0.01 through the rest, so 0.16 ÷ 0.17 = 16/17 ≈ 0.941.</p>
+    <p>The table holds the whole training data, all twenty invented emails, with the five words on the filter's list in bold. Plate 2 counts them for you.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="mail">
+      <caption class="small" style="text-align:left;caption-side:top;padding-bottom:.3rem">The training data: twenty invented emails, sorted by hand. The words on the filter's list are in bold.</caption>
+      <thead><tr><th>Spam</th><th>Not spam</th></tr></thead>
+      <tbody>
+        <tr><td><b>Click</b> now to claim a <b>free</b> <b>prize</b></td><td>The <b>meeting</b> moved to Tuesday</td></tr>
+        <tr><td>You are a winner, <b>click</b> now</td><td>Lecture <b>notes</b> for week 3</td></tr>
+        <tr><td><b>Free</b> <b>prize</b> inside: <b>click</b> here</td><td><b>Notes</b> from the <b>meeting</b></td></tr>
+        <tr><td><b>Click</b> for a <b>free</b> gift</td><td><b>Free</b> tea at the <b>meeting</b></td></tr>
+        <tr><td>Claim your <b>prize</b> today: <b>click</b></td><td><b>Click</b> the link to join the <b>meeting</b></td></tr>
+        <tr><td><b>Free</b> entry, <b>click</b> to win</td><td>The quiz <b>prize</b> is a book</td></tr>
+        <tr><td><b>Meeting</b> new friends is <b>free</b></td><td>Your <b>notes</b> are <b>free</b> to copy</td></tr>
+        <tr><td>Last chance: <b>click</b> below</td><td><b>Click</b> to see the photos</td></tr>
+        <tr><td>Your <b>prize</b> is waiting, <b>click</b></td><td><b>Meeting</b> <b>notes</b> attached</td></tr>
+        <tr><td>Get rich fast, it is <b>free</b></td><td>Are you <b>free</b> for lunch on Friday?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 2, add meeting to the hook's email, so that it holds prize, click and meeting. Does the chance of spam rise, stay or fall, and to about what?</summary>
+    <p>It falls, to about 0.76. Meeting is in 1 of the 10 spam emails and 5 of the 10 others, so it is 5 times as likely in real email: it divides the odds by 5. The odds go from 16 to 1 to 16 to 5, a chance of 16/21 ≈ 0.762.</p>
+  </details>
+  <div class="plate" id="plate-2">
+    <p class="plate-title"><b>Plate 2</b> · Train the filter</p>
+    <svg class="psvg" id="trainSvg" viewBox="0 0 360 296" role="img" aria-labelledby="trainTitle" style="aspect-ratio:360/296"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="trainTitle">Five words, prize, click, free, meeting and notes, each with two bars: the share of the 10 training spam emails that contain it, in crimson, and the share of the 10 other emails, in slate, with the factor it multiplies the odds by. The words in the new email are lit. At the bottom, a bar shows the filter's chance of spam.</title></svg>
+    <p>Choose the words of a new email. Each lit word multiplies the odds of spam by its factor, and the bottom bar shows the chance.</p>
+    <div class="row" role="group" aria-label="Words in the new email">
+      <span class="small">The email holds:</span>
+      <button class="tog" type="button" data-t="0" aria-pressed="true">prize</button>
+      <button class="tog" type="button" data-t="1" aria-pressed="true">click</button>
+      <button class="tog" type="button" data-t="2" aria-pressed="false">free</button>
+      <button class="tog" type="button" data-t="3" aria-pressed="false">meeting</button>
+      <button class="tog" type="button" data-t="4" aria-pressed="false">notes</button>
+    </div>
+    <div class="row" role="group" aria-label="How the filter counts">
+      <button class="tog" type="button" id="addOne" aria-pressed="false">Add one to every count</button>
+      <button class="tog" type="button" id="trainClear">No words</button>
+    </div>
+    <dl class="ro">
+      <dt>Shares</dt><dd id="roShares"></dd>
+      <dt>Odds of spam</dt><dd id="roOdds2"></dd>
+      <dt>P(spam | words)</dt><dd id="roP2"></dd>
+    </dl>
+    <p class="status" id="trainStatus" aria-live="polite"></p>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This fruit adds two functions to the leaf's library, <a href="../../sam.js">sam.js</a>. <code>naiveBayes</code> takes the prior, the chances of the words given spam and the chances of the same words given not spam, multiplies each road and returns the chance of spam. It gives the same answer as lesson 8's <code>bayes</code> used once for each word, in either order. Plate 2 calls it for every choice; <code>smoothed</code> belongs to Layer 3.</p>
+<pre><code>naiveBayes(0.5, [0.4, 0.8], [0.1, 0.2])  // 0.9411764705882353 = 16/17: prize and click
+bayes(bayes(0.5, 0.4, 0.1), 0.8, 0.2)     // 0.9411764705882353: one word at a time
+naiveBayes(0.5, [0.8, 0.1], [0.2, 0.5])   // 0.4444444444444445 = 4/9: click and meeting
+naiveBayes(0.5, [], [])                   // 0.5: no words, so the prior</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>In the training data, click is in 8 of the 10 spam emails and 2 of the 10 others; meeting is in 1 of 10 and 5 of 10. Half the training emails are spam. A new email holds click and meeting. What chance of spam does the filter give?</p><div class="opts"><button class="opt" type="button">0.8: meeting is a real-email word, so leave it out</button><button class="opt" type="button">About 0.48: the average of 0.8 and 1/6</button><button class="opt" type="button" data-correct>4/9 ≈ 0.444</button></div><p class="fb" hidden aria-live="polite">Click multiplies the odds by 8/2 = 4, and meeting by 1/5, so 1 to 1 becomes 4 to 5, a chance of 4/9 ≈ 0.444. A word that is common in real email is evidence too, and it pulls the odds down. Averaging the two chances is not a rule of probability: the factors multiply.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The filter uses P(click | spam) = 0.8. Where does that number come from?</p><div class="opts"><button class="opt" type="button" data-correct>8 of the 10 training spam emails contain click</button><button class="opt" type="button">8 of the 10 training emails that contain click are spam</button><button class="opt" type="button">Click makes up 80% of the words in spam</button></div><p class="fb" hidden aria-live="polite">The room is the spam pile: of its 10 emails, 8 contain click. The second option turns the chance round: of the 10 training emails with click, 8 are spam, which is P(spam | click), the thing Bayes' theorem finds. The filter counts emails that contain a word, not how often the word is said.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this fruit. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: a word that never turned up in one pile, and the small added count that repairs it; the two ways a filter can be wrong, and why losing a real email is the worse one; and what the naive assumption costs. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The end of the route, and what comes next</a>, is at the end of this fruit.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">A word never seen in spam, and add-one smoothing</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See how one word that never turned up in spam can silence every other word, and how a small added count repairs it.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <details class="predict">
+    <summary>Predict first: in Plate 2, with the counts as they are, make the email hold prize, click and notes. What chance of spam does the filter give?</summary>
+    <p>Exactly 0. Notes is in none of the 10 training spam emails, so P(notes | spam) = 0, and the road through spam is multiplied by 0. Two strong spam words count for nothing.</p>
+  </details>
+  <div class="prose">
+    <p><strong>A zero silences the rest.</strong> Notes turned up in 0 of the 10 spam emails, so the filter has learnt P(notes | spam) = 0. Any email that holds notes then gets a chance of spam of exactly 0, whatever else it says. A spammer who adds the word notes to "Free prize: click here" walks straight past the filter. The filter is not saying that spam with notes is rare; it is saying that it is impossible, from ten emails.</p>
+    <p><strong>The repair: add one.</strong> Before turning counts into shares, add 1 to every count, and 2 to every total, one for the emails that hold the word and one for those that do not. Notes in spam becomes (0 + 1) ÷ (10 + 2) = 1/12 instead of 0, and notes in the other pile (4 + 1) ÷ 12 = 5/12. This is called <a href="../../#term-add-one-smoothing">add-one smoothing</a>, or Laplace smoothing. Turn on Add one to every count in Plate 2: prize, click and notes now give odds of 2.5 × 3 × 1/5 = 1.5, a chance of 0.6. Notes still pulls the chance down, from about 0.88 to 0.6, but it no longer decides alone.</p>
+    <p>The added count changes every share a little. Prize, 4 of 10 spam and 1 of 10 others, becomes 5/12 and 2/12, a factor of 2.5 instead of 4: with so few training emails, the filter should not be too sure of any one word. With thousands of training emails, the added 1 hardly moves a share.</p>
+    <p><strong>A word never seen at all.</strong> A word that is in no training email, such as voucher here, gets (0 + 1) ÷ 12 in both piles, a factor of 1. It leaves the odds as they were, which is the honest answer: the filter has no evidence about it.</p>
+    <p><strong>Long emails.</strong> An email of a few hundred words multiplies a few hundred small numbers, and the product can fall below the smallest number a computer stores. Real filters therefore add the logarithms of the factors instead of multiplying the factors; the logarithm belongs to the Exponentials and logarithms leaf, still to be written.</p>
+    <p>Filters of this kind were described for junk email in 1998 by Mehran Sahami, Susan Dumais, David Heckerman and Eric Horvitz, and an essay by Paul Graham in 2002, "A Plan for Spam", did much to make them common in email programs.</p>
+  </div>
+  <div class="incode">
+    <p><code>smoothed(count, n)</code> is the share with one added to the count and two to the total.</p>
+<pre><code>smoothed(0, 10)                           // 0.08333333333333333 = 1/12: notes in spam
+smoothed(4, 10)                           // 0.4166666666666667 = 5/12: notes in the rest
+naiveBayes(0.5, [0.4, 0.8, 0], [0.1, 0.2, 0.4])
+                                          // 0: prize, click and notes, counts as they are
+naiveBayes(0.5, [smoothed(4, 10), smoothed(8, 10), smoothed(0, 10)],
+                [smoothed(1, 10), smoothed(2, 10), smoothed(4, 10)])
+                                          // 0.6: the same email, one added to every count</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Without the added count, the filter has learnt P(notes | spam) = 0. A new email holds notes and four other words that are common in spam. What chance of spam does it give?</p><div class="opts"><button class="opt" type="button">A high chance: four spam words outweigh one</button><button class="opt" type="button">1/2: the words disagree, so the filter cannot tell</button><button class="opt" type="button" data-correct>Exactly 0</button></div><p class="fb" hidden aria-live="polite">The road through spam is multiplied by P(notes | spam) = 0, so it is 0 whatever the other factors are, and the chance of spam is 0. One unlucky count overrules all the other evidence. Adding one to every count turns the 0 into 1/12, so notes counts as strong evidence against spam, but not as proof.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Two ways to be wrong: a real email lost, or spam let through</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Test the filter on twelve new invented emails, and choose how sure it must be before it hides an email.</span><span class="mins">about 8 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A chance is not yet a decision. The filter must also choose: move the email to the spam folder, or leave it in the inbox. The plain rule is a <a href="../../#term-threshold">threshold</a>: move it when the chance of spam is more than some number t.</p>
+    <p>Any threshold can be wrong in two ways. A real email moved to the spam folder is a <a href="../../#term-false-positive">false positive</a>: the filter said spam, and it was not. A spam email left in the inbox is a false negative. The two mistakes do not cost the same. A spam email in the inbox costs a few seconds and a delete. A real email lost in the spam folder, a job offer or a message from a friend, may never be read at all. So a filter should not move an email as soon as spam is a little more likely than not; it should wait until it is quite sure.</p>
+    <p>The filter is tested on emails it has not seen in training, as below: twelve new invented emails, with the chance that the filter of Layer 3, one added to every count, gives each.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="mail">
+      <caption class="small" style="text-align:left;caption-side:top;padding-bottom:.3rem">Twelve new invented emails for testing, with the filter's chance of spam (prior 1/2, one added to every count).</caption>
+      <thead><tr><th>No.</th><th>Email</th><th>Kind</th><th>Chance</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td><b>Free</b> <b>prize</b>: <b>click</b> to claim it</td><td>spam</td><td class="n">0.929</td></tr>
+        <tr><td class="n">2</td><td><b>Click</b> here to win a <b>prize</b></td><td>spam</td><td class="n">0.882</td></tr>
+        <tr><td class="n">3</td><td><b>Click</b> for <b>free</b> money</td><td>spam</td><td class="n">0.840</td></tr>
+        <tr><td class="n">4</td><td>A <b>free</b> gift is waiting</td><td>spam</td><td class="n">0.636</td></tr>
+        <tr><td class="n">5</td><td><b>Prize</b> <b>notes</b>: <b>click</b> to read them</td><td>spam</td><td class="n">0.600</td></tr>
+        <tr><td class="n">6</td><td><b>Free</b> <b>meeting</b> with a famous star</td><td>spam</td><td class="n">0.368</td></tr>
+        <tr><td class="n">7</td><td><b>Meeting</b> <b>notes</b> for Monday</td><td>not spam</td><td class="n">0.063</td></tr>
+        <tr><td class="n">8</td><td>Are the <b>notes</b> <b>free</b> to share?</td><td>not spam</td><td class="n">0.259</td></tr>
+        <tr><td class="n">9</td><td><b>Click</b> below to book a <b>meeting</b></td><td>not spam</td><td class="n">0.500</td></tr>
+        <tr><td class="n">10</td><td>Club <b>prize</b>: <b>click</b> to vote</td><td>not spam</td><td class="n">0.882</td></tr>
+        <tr><td class="n">11</td><td><b>Free</b> pizza at the <b>meeting</b></td><td>not spam</td><td class="n">0.368</td></tr>
+        <tr><td class="n">12</td><td>Your <b>prize</b> for the quiz</td><td>not spam</td><td class="n">0.714</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 3, the threshold starts at 0.5. If you raise it to 0.9, how many real emails are lost, and how many spam emails are let through?</summary>
+    <p>No real email is lost, but 5 of the 6 spam emails are let through: only email 1, at 0.929, is above 0.9. At 0.5, 2 real emails are lost (10 and 12) and 1 spam email is let through (6). Raising the threshold trades one mistake for the other.</p>
+  </details>
+  <div class="plate" id="plate-3">
+    <p class="plate-title"><b>Plate 3</b> · Two ways to be wrong</p>
+    <svg class="psvg drag" id="foldSvg" viewBox="0 0 360 218" role="group" aria-labelledby="foldTitle" style="aspect-ratio:360/218"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="foldTitle">Twelve numbered test emails placed along a line of the filter's chance of spam, from 0 to 1: six spam emails in crimson in the upper lane, six real emails in slate in the lower lane. A grey-blue threshold line with a handle splits the line; emails to its right go to the spam folder. Mistakes are ringed.</title></svg>
+    <p>Drag the handle, use its arrow keys, or choose a threshold. Emails to the right of the line go to the spam folder; a ringed email is a mistake.</p>
+    <div class="row" role="group" aria-label="Threshold">
+      <button class="tog" type="button" data-th="0.5" aria-pressed="true">0.5</button>
+      <button class="tog" type="button" data-th="0.75" aria-pressed="false">0.75</button>
+      <button class="tog" type="button" data-th="0.9" aria-pressed="false">0.9</button>
+    </div>
+    <dl class="ro">
+      <dt>Threshold</dt><dd id="roTh"></dd>
+      <dt>Real emails lost</dt><dd id="roLost"></dd>
+      <dt>Spam let through</dt><dd id="roThrough"></dd>
+    </dl>
+    <p class="status" id="foldStatus" aria-live="polite"></p>
+  </div>
+  <div class="prose">
+    <p>No threshold makes both mistakes 0 here. Emails 2 and 10 hold the same listed words, prize and click, so the filter gives them the same chance, 0.882, and any threshold either catches both or misses both: the filter sees only the words on its list. Email 6, spam that sounds like a real meeting, is let through at every threshold above 0.368. What a filter cannot change by choosing a threshold, it can change only by reading more words or learning from more emails.</p>
+    <p>Where the threshold should sit depends on how much worse a lost real email is than a spam email let through, which the Branch challenge works out. It also depends on the prior: the 1/2 here is the share of spam in the training data, and an inbox that gets more spam, or less, should start from its own share, as lesson 8's base rate taught.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>A filter moves an email to the spam folder when its chance of spam is more than t. What happens when t is raised from 0.5 to 0.95?</p><div class="opts"><button class="opt" type="button" data-correct>Fewer real emails are lost, and more spam is let through</button><button class="opt" type="button">Both mistakes become rarer, because the filter is stricter</button><button class="opt" type="button">More real emails are lost, because more emails are judged</button></div><p class="fb" hidden aria-live="polite">A higher threshold moves fewer emails, so fewer real emails land in the spam folder, but more spam stays in the inbox. The threshold only moves the line; it cannot make the chances themselves better. Because a lost real email costs more, filters choose a high threshold and accept some spam in the inbox.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">What the naive assumption costs, and why the filter still works</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Set what the filter assumes against what the training emails show, and see what a bag of words leaves out.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <details class="predict">
+    <summary>Predict first: the filter assumes that, among spam emails, prize and click are independent, so that 0.4 × 0.8 = 0.32 of spam emails hold both. How many of the 10 training spam emails really hold both?</summary>
+    <p>4 of 10, that is 0.4, not 0.32. Every spam email with prize also says click, because spam writes "claim your prize: click". In spam, the two words are not independent.</p>
+  </details>
+  <div class="prose">
+    <p><strong>Words that travel together are counted twice.</strong> Suppose the list also held the word gift, and gift turned up in exactly the training emails that hold free, as in "free gift". Free is twice as likely in spam (6 of 10 against 3 of 10), so it multiplies the odds by 2. Gift says nothing new, yet the naive filter multiplies by 2 again: odds of 4 to 1, a chance of 0.8, when the emails themselves, counted directly, give 6 spam to 3 others, 2/3. The filter is too sure. The more often words come in phrases, the further its chances drift towards 0 and 1.</p>
+    <p><strong>A bag of words.</strong> The filter also ignores the order of the words: "click to claim your prize" and "prize your claim to click" look the same to it. This way of reading text, as a set of words with no order, is called a <a href="../../#term-bag-of-words">bag of words</a>. A model that reads words in order and lets each word depend on the one before is a Markov chain, the idea of <a href="../../markov-chains/">lesson 5</a>, with words as its states.</p>
+    <p><strong>Why it still works.</strong> Its chances are too extreme, but a filter only has to put each email on the right side of the threshold. Spam words tend to be counted twice in spam and real-email words twice in real email, so the order of the emails from least to most likely spam is often right even when the chances are not. Naive Bayes filters are cheap to train, need only counts, and learn again from every email a person marks as spam, which is why they were the first filters to work well at scale.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A naive Bayes spam filter is lesson 8's Bayes' theorem applied once for every word: the odds of spam are the prior odds times, for each word, its share in the spam pile over its share in the other pile. The products rest on one assumption, that words are independent given the kind of email, which real emails break. Adding one to every count stops a single unseen word from deciding alone, and a high threshold keeps the costlier mistake, a lost real email, rare.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1" data-level="seed" data-mode="number" data-answer="0.667" data-tolerance="0.005">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Another inbox, another prior</h3></div>
+  <p class="needs">Needs: this fruit (Layer 2), and the prior of <a href="../../bayes-theorem/#l2">lesson 8</a>.</p>
+  <p>A second inbox uses the same word shares as the training data of Layer 2, counted as they are, with nothing added: click is in 8 of 10 spam emails and 2 of 10 others, free in 6 of 10 and 3 of 10. But in this inbox only 1 email in 5 is spam. A new email holds click and free, and no other word on the list. What chance of spam should the filter give it? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The words have not changed, but the prior has. What are the odds of spam before any word, when 1 email in 5 is spam?</p></details><details class="hint"><summary>Hint 2</summary><p>The prior odds are 1 to 4. Click multiplies them by 8/2 and free by 6/3.</p></details><details class="hint"><summary>Hint 3</summary><p>Odds of a to b are a chance of a ÷ (a + b).</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The prior odds are 1 to 4. Click multiplies them by 4 and free by 2, so the odds become 8 to 4, which is 2 to 1, a chance of 2/3 ≈ <strong>0.667</strong>. As one chance: 0.2 × 0.8 × 0.6 = 0.096 through spam, 0.8 × 0.2 × 0.3 = 0.048 through the rest, and 0.096 ÷ 0.144 = 2/3.</p><p>The reframe is that the prior is not the training data's 1/2. With the prior 1/2 the same email gets 8/9 ≈ 0.889; in an inbox where spam is rarer, the same words leave more doubt, the base rate of lesson 8.</p></details>
+</article>
+<article class="challenge" id="challenge-2" data-level="branch" data-mode="number" data-answer="0.952" data-tolerance="0.0015">
+  <div class="chead"><span class="chip branch">Branch</span><h3>How sure before hiding an email</h3></div>
+  <p class="needs">Needs: this fruit (Layer 4).</p>
+  <p>Losing a real email in the spam folder is 20 times as bad as letting one spam email into the inbox. The filter gives an email a chance p of being spam, and it must choose: move the email to the spam folder, or leave it. Above what value of p does moving it give the smaller expected harm, counted over many emails with that same chance? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The threshold, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Picture 100 emails, each with chance p of spam. How many are spam, and how many are real?</p></details><details class="hint"><summary>Hint 2</summary><p>Move all 100: the harm is 20 for each real email, 20 × 100(1 − p). Leave all 100: the harm is 1 for each spam, 100p.</p></details><details class="hint"><summary>Hint 3</summary><p>Moving is better when 100p is more than 20 × 100(1 − p). Solve for the p where they are equal.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Of 100 emails with chance p, about 100p are spam and 100(1 − p) are real. Moving them all costs 20 for each real email, 2,000(1 − p); leaving them all costs 1 for each spam, 100p. Moving costs less when 100p &gt; 2,000(1 − p), that is when p &gt; 20/21 ≈ <strong>0.952</strong>. In odds: move when the odds of spam are more than 20 to 1.</p><p>The reframe is that a threshold is a comparison of two harms, each weighted by its chance, not a statement about spam alone. A common slip is 0.95, from 19 in 20; the even point is where the odds, not the chance, equal the ratio of the harms. With equal harms the rule gives back 1/2. Weighing each harm by its chance is the expected value of lesson 10 of this leaf, still to be written.</p></details>
+</article>
+<article class="challenge" id="challenge-3" data-level="canopy" data-mode="number" data-answer="6" data-tolerance="0.5">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>A filter as a dot product</h3></div>
+  <p class="needs">Needs: this fruit (Layer 2), the odds of <a href="../../bayes-theorem/#l5">lesson 8's Layer 5</a>, and <a href="../../../linear-algebra/dot-product/">Linear Algebra lesson 6, the dot product</a>.</p>
+  <p>Another filter knows five words, A, B, C, D and E, which multiply the odds of spam by 8, 4, 2, 1/2 and 1/4. Before any word, the odds of spam are 1 to 8. An email can hold any set of the five words, so there are 32 possible emails. Write each email as a list of five numbers, 1 for a word it holds and 0 for one it does not. For how many of the 32 emails is the filter's chance of spam more than 1/2?</p>
+  <form class="commit"><label><span>How many emails</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Every factor is 2 multiplied by itself some number of times, or divided. Count each word in doublings of the odds: A is 3 doublings, B 2, C 1, D −1 and E −2. The prior, 1 to 8, is −3.</p></details><details class="hint"><summary>Hint 2</summary><p>An email's doublings are the dot product of its list of 0s and 1s with (3, 2, 1, −1, −2). A chance above 1/2 means odds above 1 to 1, so the doublings in all, prior included, must be more than 0.</p></details><details class="hint"><summary>Hint 3</summary><p>You need a dot product of more than 3. Without A, the most you can reach is 2 + 1 = 3. With A, count the sets of B, C, D and E whose doublings add to more than 0.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Write the email as x, a list of five 0s and 1s, and w = (3, 2, 1, −1, −2) for the doublings. The odds of spam are 2 multiplied by itself (x · w − 3) times, so the chance is more than 1/2 exactly when x · w &gt; 3. Without A, x · w is at most 3, so none qualifies. With A, the other four words must add more than 0: B (2), C (1), B and C (3), B and D (1), B, C and D (2), and B, C and E (1). That is <strong>6</strong> emails. (A with B and E, or with C and D, gives exactly 3, odds of 1 to 1, a chance of exactly 1/2, which is not more than 1/2.)</p><p>The reframe is that multiplying factors becomes adding counts of doublings, so the filter's decision is a dot product compared with a number, the reading of <a href="../../../linear-algebra/dot-product/">Linear Algebra lesson 6</a>. Counting doublings is a logarithm to base 2, from the Exponentials and logarithms leaf, still to be written; with any factors, real filters add the logarithms the same way. A rule of the form x · w &gt; c cuts the space of emails with a flat boundary, so a naive Bayes filter is called a linear classifier.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="What comes next">
+  <p class="eyebrow">Next · <b>the end of the Spam or not route, and the lessons it opens</b></p>
+  <p>This fruit ends the Spam or not route: from the share of equally likely outcomes to a filter that reads the words of an email and gives the chance that it is spam. It used Bayes' theorem once for every word, assumed the words independent given the kind of email, repaired a word never seen with one added count, and chose a threshold that keeps a real email from being lost. The next lesson of this leaf is lesson 9, numbers from chance: random variables, which gives a number to every outcome; lesson 6, either or both: the addition rule, also waits. Both are still to be written.</p>
+  <p class="exit">Pick one of the twenty training emails at random and count the words on the filter's list that it holds. Which count is most likely, and how likely is it?</p>
+  <p class="small routes">The lessons the Spam or not route added, in the order they were built. Probability: <a href="../../independent-events/">7, independent events</a>; <a href="../../bayes-theorem/">8, Bayes' theorem</a>. The route also stands on lessons 1 to 4 of this leaf, <a href="../../probability-of-an-event/">the probability of an event</a>, <a href="../../probability-distributions/">probability distributions</a>, <a href="../../conditional-probability/">conditional probability</a> and <a href="../../law-of-total-probability/">the law of total probability</a>, which the Ranking route, ending in the <a href="../../../linear-algebra/applications/pagerank/">PageRank fruit</a>, built first.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>This fruit hangs from lesson 8 and ends Route 5, the Spam or not route; it is the first fruit outside Linear Algebra and is not counted among the leaf's 18 lessons. It needs lessons 4, 7 and 8: the law of total probability for the bottom line, independence for the product rule, and Bayes' theorem with its odds and conditional independence. Its claim is that a spam filter is Bayes' theorem read once per word, with one assumption, independence given the kind of email, that makes the products allowed and the method naive. It answers lesson 8's exit question (yes, under that assumption) and does not repeat lesson 8's challenges (0.923, 0.9075, 0.1) or its checks' numbers. Every email on the page, in training and in testing, is invented and short; none names a real person, company, brand, address or link.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1 lets the learner turn on one word of an invented email at a time and read its bars and the chance, before the filter or its assumption is named. Both words together open only after the prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks the chance with both words (16/17 ≈ 0.941). Layer 1 asks whether prize and click move the chance by the same amount (Plate 1); Layer 2 asks what adding meeting does (Plate 2: 16/21 ≈ 0.762); Layer 3 asks what notes does with the counts as they are (Plate 2: 0); Layer 4 asks the two mistakes at threshold 0.9 (Plate 3: 0 lost, 5 let through); Layer 5 asks how many spam emails hold both prize and click (4 of 10, against the assumed 0.32).</li>
+      <li><strong>Misconception first.</strong> Multiplying the chances of spam, 0.8 × 0.8 = 0.64, as if a second spam word lowered the chance, is cleared in the hero and in Layer 1 with a pair: two witnesses who agree against two words that agree. The pair breaks at the assumption: a detective can ask whether the witnesses talked; the naive filter never asks whether two words travel together.</li>
+      <li><strong>Principle.</strong> The kind of email as the cause and its words as the evidence; training data; each word a factor on the odds, as in lesson 8's Layer 5; independence given the kind of email, the naive assumption, named; naive Bayes classifier, Bayesian spam filtering and ham named once.</li>
+      <li><strong>Statement.</strong> The odds form, prior odds times one factor per word, and the same as one chance, lesson 8's theorem with a product in each road and lesson 4's law in the bottom line; the twenty training emails as a static table. sam.js gains <code>naiveBayes(prior, hits, falseHits)</code>, and the In code block checks it against lesson 8's <code>bayes</code> used twice.</li>
+      <li><strong>Application.</strong> The zero problem (notes in none of the 10 spam emails silences prize and click: 0) and add-one, or Laplace, smoothing ((count + 1) ÷ (n + 2): the same email gets 0.6); a word never seen gets factor 1; long emails need logarithms, named in plain text. sam.js gains <code>smoothed(count, n)</code>. History: Sahami, Dumais, Heckerman and Horvitz, "A Bayesian approach to filtering junk e-mail", AAAI Workshop on Learning for Text Categorization (1998), checked against the AAAI workshop record and Microsoft Research's publication page; Paul Graham, "A Plan for Spam" (August 2002), checked against the essay on paulgraham.com.</li>
+      <li><strong>Specifics.</strong> A threshold; false positives (a real email lost) and false negatives (spam let through); a lost real email is the costlier mistake, so a filter waits until it is quite sure; twelve invented test emails, with the filter of Layer 3: at 0.5, 2 real emails lost (10 and 12) and 1 spam let through (6); at 0.75, 1 and 3; at 0.9, 0 and 5. Emails 2 and 10 share their listed words, so no threshold separates them. The threshold's dependence on the cost ratio is left to the Branch.</li>
+      <li><strong>Exploration.</strong> What naive costs: prize and click are together in 4 of 10 spam emails, against the assumed 0.32; a twin word (gift always with free) is counted twice, 0.8 against 2/3; a bag of words ignores order, with lesson 5's Markov chain named as a model that reads words in order; the chances are too extreme while the ordering of emails is often right, the point made by P. Domingos and M. Pazzani, "On the optimality of the simple Bayesian classifier under zero-one loss", Machine Learning 29 (1997), stated here without proof.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: multiplying the chances of spam (0.81), or the second word adding nothing (81/82 ≈ 0.988). Q2: independence across all emails read for independence given the kind. Q3: a real-email word left out, or chances averaged (4/9). Q4: P(click | spam) read as P(spam | click), or as a share of words. Q5: four spam words outweigh a zero (it is exactly 0). Q6: a higher threshold makes both mistakes rarer (it trades one for the other).</li>
+      <li><strong>Challenges.</strong> Seed 1 is hard because the prior is not the training data's 1/2: odds 1 to 4 times 4 times 2 give 2/3 ≈ 0.667, against 8/9 with the prior 1/2; Plate 2 cannot set a prior, so it does not give the answer away. Branch 2 is hard because it needs a reframe the page leaves out, a threshold as a comparison of two harms weighted by their chances: 20/21 ≈ 0.952, and its tolerance, 0.0015, refuses 0.95. Canopy 3 is hard because it crosses into Linear Algebra: factors that are powers of 2 become doublings, the decision becomes a dot product with (3, 2, 1, −1, −2) compared with 3, and the count of the 32 emails, 6, was confirmed by trying every one; the solution names the logarithm in plain text and the linear classifier.</li>
+      <li><strong>Plate purposes.</strong> Plate 1: two words that point the same way multiply the odds, so the filter grows surer. Plate 2: each word's factor is its share in the spam pile over its share in the other; one zero silences every word until one is added to every count. Plate 3: a threshold trades lost real emails for spam let through, and some emails the filter cannot separate at all.</li>
+      <li><strong>Choices recorded.</strong> The page is a fruit, so its plates are numbered 1 to 3 without a lesson number and it carries no lesson strip; its eyebrow says fruit. Crimson marks spam, the kind being counted; slate marks real email; grey-blue marks the words read and the threshold; moss marks the filter's chance, the answer found. The filter reads only the listed words an email holds, which is Bayes' theorem with that evidence alone; a filter that also counts the missing words, as lesson 8 counted a negative result, is a variant left out. The prior is 1/2, the share of spam in the training data. No plate draws random numbers, so no caption or check depends on luck. Every number on the page was computed by script with exact fractions, and every count of the training and test emails was checked against the tables.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1 to 3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../../sam.js (naiveBayes, smoothed). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function d3(v){ return v.toFixed(3); }
+/* a fraction in lowest terms, for readouts */
+function gcdOf(a, b){ while (b){ var r = a % b; a = b; b = r; } return a; }
+function lowest(a, b){ var g = gcdOf(a, b) || 1; return (a / g) + '/' + (b / g); }
+/* odds as a to b in whole numbers, from two whole roads */
+function oddsText(a, b){ if (b === 0) return a === 0 ? 'none' : 'certain'; if (a === 0) return '0 to 1'; var g = gcdOf(a, b); return (a / g).toLocaleString('en-GB') + ' to ' + (b / g).toLocaleString('en-GB'); }
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+var SANS = 'font-family:"Open Sans",system-ui,sans-serif';
+/* the chance bar shared by Plates 1 and 2 */
+function chanceBar(svg, y){
+  mk('text', { x: 8, y: y - 8, style: MONO + ';font-size:11px;fill:var(--muted)' }, svg, 'the filter\u2019s chance of spam');
+  mk('rect', { x: 8, y: y, width: 344, height: 20, rx: 3, style: 'fill:none;stroke:var(--av);stroke-width:2' }, svg);
+  var fill = mk('rect', { x: 9, y: y + 1, width: 0, height: 18, style: 'fill:var(--eig)' }, svg);
+  mk('line', { x1: 180, y1: y - 3, x2: 180, y2: y + 23, style: 'stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3' }, svg);
+  [[0, '0', 'start'], [0.5, '1/2', 'middle'], [1, '1', 'end']].forEach(function(t){
+    mk('text', { x: 8 + 344 * t[0], y: y + 36, 'text-anchor': t[2], style: FONT + ';font-size:13px;fill:var(--muted)' }, svg, t[1]);
+  });
+  var label = mk('text', { x: 180, y: y + 56, 'text-anchor': 'middle', style: FONT + ';font-size:16px;font-weight:700;fill:var(--eig)' }, svg, '');
+  return { set: function(p, text){ fill.setAttribute('width', isNaN(p) ? 0 : 342 * p); label.textContent = text; } };
+}
+
+/* ========== Plate 1: two words, one email ========== */
+(function(){
+  var svg = $('wordsSvg'), st = $('wordsStatus'), btns = all('#plate-1 [data-w]');
+  var WORDS = [{ w: 'prize', s: 4, h: 1 }, { w: 'click', s: 8, h: 2 }], N = 10;
+  var on = [false, false], predicted = false;
+  mk('rect', { x: 8, y: 8, width: 344, height: 56, rx: 6, style: 'fill:var(--surface);stroke:var(--rule);stroke-width:1.5' }, svg);
+  mk('text', { x: 18, y: 26, style: MONO + ';font-size:11px;fill:var(--muted)' }, svg, 'a new email, invented');
+  var line = mk('text', { x: 18, y: 52, style: FONT + ';font-size:19px;fill:var(--ink)' }, svg);
+  var tClick = mk('tspan', {}, line, 'Click');
+  mk('tspan', {}, line, ' to claim your ');
+  var tPrize = mk('tspan', {}, line, 'prize');
+  var spans = [tPrize, tClick];
+  var rows = WORDS.map(function(o, i){
+    var y = 88 + i * 62, g = mk('g', {}, svg);
+    mk('text', { x: 8, y: y + 18, style: FONT + ';font-size:16px;font-weight:700;fill:var(--ink)' }, g, o.w);
+    mk('rect', { x: 70, y: y, width: 150 * o.s / N, height: 14, style: 'fill:var(--v)' }, g);
+    mk('text', { x: 76 + 150 * o.s / N, y: y + 12, style: SANS + ';font-size:12px;fill:var(--ink)' }, g, o.s + ' of 10 spam');
+    mk('rect', { x: 70, y: y + 20, width: 150 * o.h / N, height: 14, style: 'fill:var(--res)' }, g);
+    mk('text', { x: 76 + 150 * o.h / N, y: y + 32, style: SANS + ';font-size:12px;fill:var(--ink)' }, g, o.h + ' of 10 not spam');
+    mk('text', { x: 352, y: y + 24, 'text-anchor': 'end', style: FONT + ';font-size:17px;font-weight:700;fill:var(--av)' }, g, '\u00d7 ' + (o.s / o.h));
+    return g;
+  });
+  var bar = chanceBar(svg, 224);
+  function paint(){
+    var hits = [], falses = [], a = 1, b = 1, names = [];
+    WORDS.forEach(function(o, i){
+      rows[i].setAttribute('opacity', on[i] ? 1 : 0.4);
+      spans[i].setAttribute('style', on[i] ? 'fill:var(--av);font-weight:700;text-decoration:underline' : 'fill:var(--ink)');
+      if (on[i]){ hits.push(o.s / N); falses.push(o.h / N); a *= o.s; b *= o.h; names.push(o.w); }
+      btns[i].setAttribute('aria-pressed', String(on[i]));
+    });
+    var p = naiveBayes(0.5, hits, falses);
+    $('roRead').textContent = names.length ? names.join(' and ') : 'none yet';
+    $('roOdds1').textContent = oddsText(a, b);
+    $('roP1').textContent = names.length ? lowest(a, a + b) + ' \u2248 ' + d3(p) : '1/2, the prior';
+    bar.set(p, names.length ? 'P(spam | ' + names.join(', ') + ') \u2248 ' + d3(p) : 'Tap a word: so far, the prior 1/2');
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  btns.forEach(function(btn, i){ btn.addEventListener('click', function(){
+    if (!on[i] && on[1 - i] && !predicted){ say('Answer the prediction above the plate first: with both words, what chance does the filter give? Until then, one word at a time.', 'off'); return; }
+    on[i] = !on[i]; paint();
+    if (on[0] && on[1]) say('Both words: the odds of 1 to 1 are multiplied by 4 twice, to 16 to 1.', 'on');
+    else if (on[i]) say('The filter reads ' + WORDS[i].w + ' alone: it is ' + (WORDS[i].s / WORDS[i].h) + ' times as likely in spam, so the odds go from 1 to 1 to ' + (WORDS[i].s / WORDS[i].h) + ' to 1.');
+    else say('The filter no longer reads ' + WORDS[i].w + '.');
+  }); });
+  $('wordsClear').addEventListener('click', function(){ on = [false, false]; paint(); say('No words read: the chance is the prior, 1/2.'); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){
+    if (predicted) return;
+    predicted = true;
+    say('Now turn on both words.', 'on');
+  }); });
+  paint(); say('Tap prize or click, or answer the prediction.');
+})();
+
+/* ========== Plate 2: train the filter ========== */
+(function(){
+  var svg = $('trainSvg'), st = $('trainStatus'), btns = all('#plate-2 [data-t]');
+  var WORDS = [{ w: 'prize', s: 4, h: 1 }, { w: 'click', s: 8, h: 2 }, { w: 'free', s: 6, h: 3 }, { w: 'meeting', s: 1, h: 5 }, { w: 'notes', s: 0, h: 4 }], N = 10;
+  var on = [true, true, false, false, false], plus = false;
+  mk('rect', { x: 8, y: 6, width: 10, height: 10, style: 'fill:var(--v);stroke:var(--ink);stroke-width:1' }, svg);
+  mk('text', { x: 22, y: 15, style: SANS + ';font-size:12px;fill:var(--ink)' }, svg, 'share of spam');
+  mk('rect', { x: 120, y: 6, width: 10, height: 10, style: 'fill:var(--res);stroke:var(--ink);stroke-width:1' }, svg);
+  mk('text', { x: 134, y: 15, style: SANS + ';font-size:12px;fill:var(--ink)' }, svg, 'share of the rest');
+  mk('text', { x: 352, y: 15, 'text-anchor': 'end', style: SANS + ';font-size:12px;fill:var(--muted)' }, svg, 'factor');
+  var rows = WORDS.map(function(o, i){
+    var y = 28 + i * 38, g = mk('g', {}, svg);
+    var name = mk('text', { x: 8, y: y + 17, style: FONT + ';font-size:15px;fill:var(--ink)' }, g, o.w);
+    var bs = mk('rect', { x: 78, y: y, width: 0, height: 12, style: 'fill:var(--v)' }, g);
+    var ts = mk('text', { x: 0, y: y + 11, style: SANS + ';font-size:11.5px;fill:var(--ink)' }, g, '');
+    var bh = mk('rect', { x: 78, y: y + 16, width: 0, height: 12, style: 'fill:var(--res)' }, g);
+    var th = mk('text', { x: 0, y: y + 27, style: SANS + ';font-size:11.5px;fill:var(--ink)' }, g, '');
+    var f = mk('text', { x: 352, y: y + 20, 'text-anchor': 'end', style: FONT + ';font-size:16px;font-weight:700;fill:var(--av)' }, g, '');
+    return { g: g, name: name, bs: bs, ts: ts, bh: bh, th: th, f: f };
+  });
+  var bar = chanceBar(svg, 236);
+  function frac(n, d){ return n + '/' + d; }
+  function factorText(a, b){ if (b === 0) return a ? '\u00d7 \u221e' : '\u00d7 ?'; var r = a / b; var g = gcdOf(a, b); return '\u00d7 ' + (Number.isInteger(r) ? String(r) : (a / g) + '/' + (b / g)); }
+  function paint(){
+    var hits = [], falses = [], a = 1, b = 1, used = [], shares = [];
+    var tot = plus ? N + 2 : N;
+    WORDS.forEach(function(o, i){
+      var cs = o.s + (plus ? 1 : 0), ch = o.h + (plus ? 1 : 0), r = rows[i];
+      r.bs.setAttribute('width', 140 * cs / tot); r.bh.setAttribute('width', 140 * ch / tot);
+      r.ts.setAttribute('x', 84 + 140 * cs / tot); r.ts.textContent = frac(cs, tot);
+      r.th.setAttribute('x', 84 + 140 * ch / tot); r.th.textContent = frac(ch, tot);
+      r.f.textContent = factorText(cs, ch);
+      r.g.setAttribute('opacity', on[i] ? 1 : 0.4);
+      r.name.setAttribute('style', FONT + ';font-size:15px;fill:' + (on[i] ? 'var(--av);font-weight:700' : 'var(--ink)'));
+      btns[i].setAttribute('aria-pressed', String(on[i]));
+      if (on[i]){
+        hits.push(plus ? smoothed(o.s, N) : o.s / N); falses.push(plus ? smoothed(o.h, N) : o.h / N);
+        a *= cs; b *= ch; used.push(o.w); shares.push(o.w + ' ' + frac(cs, tot) + ' and ' + frac(ch, tot));
+      }
+    });
+    $('addOne').setAttribute('aria-pressed', String(plus));
+    var p = naiveBayes(0.5, hits, falses);
+    $('roShares').textContent = shares.length ? shares.join('; ') : 'no word read';
+    $('roOdds2').textContent = oddsText(a, b);
+    $('roP2').textContent = used.length ? (a === 0 ? '0, exactly' : lowest(a, a + b) + ' \u2248 ' + d3(p)) : '1/2, the prior';
+    bar.set(p, used.length ? 'P(spam | the words) \u2248 ' + d3(p) : 'No words: the prior, 1/2');
+    st.className = 'status' + (a === 0 && used.length ? ' off' : '');
+    if (!used.length) st.textContent = 'No words read: the chance is the prior, 1/2.';
+    else if (a === 0) st.textContent = 'Notes is in none of the training spam emails, so the road through spam is multiplied by 0, and every other word is silenced.';
+    else st.textContent = (plus ? 'One added to every count. ' : 'Counts as they are. ') + 'The odds of spam start at 1 to 1 and are multiplied by the factor of each lit word.';
+  }
+  btns.forEach(function(btn, i){ btn.addEventListener('click', function(){ on[i] = !on[i]; paint(); }); });
+  $('addOne').addEventListener('click', function(){ plus = !plus; paint(); });
+  $('trainClear').addEventListener('click', function(){ on = [false, false, false, false, false]; paint(); });
+  paint();
+})();
+
+/* ========== Plate 3: two ways to be wrong ========== */
+(function(){
+  var svg = $('foldSvg'), st = $('foldStatus'), tb = all('#plate-3 [data-th]');
+  /* the twelve test emails: kind (1 spam) and the filter's chance, from naiveBayes with add-one shares */
+  var R = { prize: [4, 1], click: [8, 2], free: [6, 3], meeting: [1, 5], notes: [0, 4] };
+  var TESTS = [[1, 'free prize click'], [1, 'click prize'], [1, 'click free'], [1, 'free'], [1, 'prize click notes'], [1, 'free meeting'],
+               [0, 'meeting notes'], [0, 'notes free'], [0, 'click meeting'], [0, 'prize click'], [0, 'free meeting'], [0, 'prize']];
+  var mails = TESTS.map(function(t, i){
+    var ws = t[1].split(' ');
+    var p = naiveBayes(0.5, ws.map(function(w){ return smoothed(R[w][0], 10); }), ws.map(function(w){ return smoothed(R[w][1], 10); }));
+    return { n: i + 1, spam: t[0] === 1, p: p };
+  });
+  var X0 = 20, X1 = 340, LANE = { 1: 62, 0: 126 }, AXIS = 160, HY = 198;
+  function xOf(p){ return X0 + (X1 - X0) * p; }
+  var folder = mk('rect', { x: 0, y: 24, width: 0, height: AXIS - 24, style: 'fill:var(--av);opacity:0.12' }, svg);
+  mk('text', { x: X0, y: 34, style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'spam emails');
+  mk('text', { x: X0, y: 98, style: MONO + ';font-size:12px;fill:var(--muted)' }, svg, 'real emails');
+  var folderT = mk('text', { x: X1, y: 15, 'text-anchor': 'end', style: MONO + ';font-size:12px;fill:var(--av)' }, svg, 'spam folder \u2192');
+  mk('line', { x1: X0, y1: AXIS, x2: X1, y2: AXIS, style: 'stroke:var(--res);stroke-width:1.5' }, svg);
+  [[0, '0'], [0.25, '0.25'], [0.5, '0.5'], [0.75, '0.75'], [1, '1']].forEach(function(t){
+    mk('line', { x1: xOf(t[0]), y1: AXIS - 4, x2: xOf(t[0]), y2: AXIS + 4, style: 'stroke:var(--res);stroke-width:1.5' }, svg);
+    mk('text', { x: xOf(t[0]), y: AXIS + 18, 'text-anchor': 'middle', style: FONT + ';font-size:14px;fill:var(--muted)' }, svg, t[1]);
+  });
+  [1, 0].forEach(function(kind){
+    mails.filter(function(m){ return (m.spam ? 1 : 0) === kind; }).sort(function(a, b){ return a.p - b.p; }).forEach(function(m, j){
+      var cx = xOf(m.p), cy = LANE[kind] + (j % 2 ? -12 : 12);
+      m.ring = mk('circle', { cx: cx, cy: cy, r: 14, style: 'fill:none;stroke:var(--av);stroke-width:2.5;display:none' }, svg);
+      mk('circle', { cx: cx, cy: cy, r: 10, style: 'fill:' + (m.spam ? 'var(--v)' : 'var(--res)') + ';stroke:var(--ink);stroke-width:1' }, svg);
+      mk('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', style: SANS + ';font-size:11px;font-weight:700;fill:var(--paper);pointer-events:none' }, svg, String(m.n));
+    });
+  });
+  var tline = mk('line', { x1: 0, y1: 24, x2: 0, y2: HY - 10, style: 'stroke:var(--av);stroke-width:2.5' }, svg);
+  var handle = mk('g', { class: 'handle', tabindex: '0', role: 'slider', 'aria-label': 'Threshold', 'aria-valuemin': '0.05', 'aria-valuemax': '0.99' }, svg);
+  var knob = mk('circle', { cx: 0, cy: HY, r: 12, style: 'fill:var(--surface);stroke:var(--av);stroke-width:2.5' }, handle);
+  var t = 0.5;
+  function paint(){
+    var x = xOf(t), lost = [], through = [];
+    folder.setAttribute('x', x); folder.setAttribute('width', X1 + 20 - x);
+    tline.setAttribute('x1', x); tline.setAttribute('x2', x); knob.setAttribute('cx', x);
+    handle.setAttribute('aria-valuenow', t.toFixed(2)); handle.setAttribute('aria-valuetext', 'move to spam above ' + t.toFixed(2));
+    mails.forEach(function(m){
+      var moved = m.p > t, wrong = moved !== m.spam;
+      m.ring.style.display = wrong ? '' : 'none';
+      if (wrong) (m.spam ? through : lost).push(m.n);
+    });
+    $('roTh').textContent = 'more than ' + t.toFixed(2);
+    $('roLost').textContent = lost.length ? lost.length + ' (email ' + lost.join(', ') + ')' : '0';
+    $('roThrough').textContent = through.length ? through.length + ' (email ' + through.join(', ') + ')' : '0';
+    tb.forEach(function(b){ b.setAttribute('aria-pressed', String(Math.abs(Number(b.getAttribute('data-th')) - t) < 1e-9)); });
+    st.className = 'status';
+    st.textContent = 'Emails with a chance of spam more than ' + t.toFixed(2) + ' go to the spam folder: ' + lost.length + ' real ' + (lost.length === 1 ? 'email is' : 'emails are') + ' lost and ' + through.length + ' spam ' + (through.length === 1 ? 'email is' : 'emails are') + ' let through.';
+  }
+  function setT(v){ v = Math.round(Math.min(0.99, Math.max(0.05, v)) * 100) / 100; if (v === t) return; t = v; paint(); }
+  tb.forEach(function(b){ b.addEventListener('click', function(){ t = Number(b.getAttribute('data-th')); paint(); }); });
+  function toSvg(e){ var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: xOf(t), y: HY }; }
+  var active = false, queued = null;
+  handle.addEventListener('pointerdown', function(e){ active = true; try { svg.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); handle.focus({ preventScroll: true }); });
+  svg.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var q = toSvg(e);
+    if (queued === null) requestAnimationFrame(function(){ setT(queued); queued = null; });
+    queued = (q.x - X0) / (X1 - X0);
+  });
+  svg.addEventListener('pointerup', function(){ active = false; });
+  svg.addEventListener('pointercancel', function(){ active = false; });
+  handle.addEventListener('touchstart', function(e){ e.preventDefault(); }, { passive: false });
+  handle.addEventListener('keydown', function(e){
+    var d = { ArrowRight: 0.01, ArrowUp: 0.01, ArrowLeft: -0.01, ArrowDown: -0.01 }[e.key];
+    if (d){ e.preventDefault(); setT(t + d); }
+  });
+  paint();
+})();
+});
+</script>
+</body>
+</html>

@@ -187,6 +187,26 @@
      12
     ]
    }
+  },
+  {
+   "name": "Spam or not",
+   "leaf": "probability",
+   "fruit": "naive-bayes-spam-filter",
+   "to": "a spam filter that turns the words of an email into the chance that it is spam",
+   "stands_on": {
+    "probability": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "lessons": {
+    "probability": [
+     7,
+     8
+    ]
+   }
   }
  ],
  "leaves": [
@@ -4353,8 +4373,49 @@
    "fruit": [
     {
      "title": "Spam filtering with Bayes",
-     "brief": "A spam filter turns the words of an email into the chance that it is spam.",
-     "needs": "lessons 4, 7 and 8"
+     "standard_term": "naive Bayes spam filter",
+     "slug": "naive-bayes-spam-filter",
+     "status": "built",
+     "name": "Spam filtering with Bayes: the naive Bayes spam filter",
+     "brief": "A <b>naive Bayes spam filter</b> turns an email's words into its chance of spam by multiplying each word's evidence.",
+     "needs": "lessons 4, 7 and 8",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Two words, one email"
+      },
+      {
+       "k": 2,
+       "name": "Train the filter"
+      },
+      {
+       "k": 3,
+       "name": "Two ways to be wrong"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "Naive Bayes spam filter, built word by word",
+     "description": "A naive Bayes spam filter turns an email's words into its chance of spam by multiplying each word's evidence. Train one on invented emails, then predict.",
+     "idea": "A naive Bayes spam filter turns an email's words into its chance of spam by multiplying each word's evidence.",
+     "prerequisites": [
+      4,
+      7,
+      8
+     ],
+     "teaches": [
+      "naive Bayes spam filter",
+      "training data",
+      "add-one smoothing",
+      "threshold",
+      "false positive",
+      "bag of words"
+     ],
+     "card": "#wordsSvg",
+     "published": "2026-12-28"
     }
    ],
    "glossary": [
@@ -4502,6 +4563,42 @@
      "term": "conditional independence",
      "page": 8,
      "def": "Two events are conditionally independent given a third thing when they are independent once that thing is known: two spins of one spinner, given the spinner. They need not be independent when it is not known."
+    },
+    {
+     "term": "naive Bayes spam filter",
+     "page": 8,
+     "def": "A filter that finds the chance an email is spam with Bayes' theorem, multiplying one factor for each word. It is called naive because it treats the words as independent given the kind of email, which real emails are not. Taught in the spam filtering fruit, which hangs from lesson 8.",
+     "fruit": "naive-bayes-spam-filter"
+    },
+    {
+     "term": "training data",
+     "page": 8,
+     "def": "Examples already sorted by hand, from which a filter learns: here, invented emails marked spam or not spam, whose counts give each word's share in each pile. Taught in the spam filtering fruit, which hangs from lesson 8.",
+     "fruit": "naive-bayes-spam-filter"
+    },
+    {
+     "term": "add-one smoothing",
+     "page": 8,
+     "def": "Adding 1 to every count, and 2 to every total, before turning counts into shares, so that a word seen in none of the training emails of one kind gets a small chance instead of 0. Also called Laplace smoothing. Taught in the spam filtering fruit, which hangs from lesson 8.",
+     "fruit": "naive-bayes-spam-filter"
+    },
+    {
+     "term": "threshold",
+     "page": 8,
+     "def": "The number a chance must pass before a decision is taken: a filter moves an email to the spam folder when its chance of spam is more than the threshold. Taught in the spam filtering fruit, which hangs from lesson 8.",
+     "fruit": "naive-bayes-spam-filter"
+    },
+    {
+     "term": "false positive",
+     "page": 8,
+     "def": "A wrong alarm: here, a real email that a filter moves to the spam folder. A spam email left in the inbox is a false negative. Taught in the spam filtering fruit, which hangs from lesson 8.",
+     "fruit": "naive-bayes-spam-filter"
+    },
+    {
+     "term": "bag of words",
+     "page": 8,
+     "def": "A way of reading text as the set of words it holds, with their order thrown away. Taught in the spam filtering fruit, which hangs from lesson 8.",
+     "fruit": "naive-bayes-spam-filter"
     }
    ]
   },
