@@ -2053,7 +2053,7 @@
      "title": "One after another",
      "standard_term": "function composition",
      "slug": "function-composition",
-     "status": "planned",
+     "status": "built",
      "brief": "<b>Function composition</b> feeds the output of one function into the next, and the order matters.",
      "demos": [
       {
@@ -2074,7 +2074,22 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "one machine after another, read from right to left"
+     "forward": "one machine after another, read from right to left",
+     "seo_title": "Function composition: f(g(x)), visually",
+     "description": "Function composition feeds the output of one function into the next, and the order matters. Chain two discounts, predict, then see why.",
+     "idea": "Function composition feeds the output of one function into the next, and the order matters.",
+     "prerequisites": [
+      1,
+      2,
+      4
+     ],
+     "teaches": [
+      "function composition",
+      "composite function",
+      "chain"
+     ],
+     "card": "#hookSvg",
+     "published": "2026-12-28"
     },
     {
      "number": 6,
@@ -2477,6 +2492,21 @@
      "term": "affine function",
      "page": 4,
      "def": "In the language of linear algebra, a function <i>mx</i> + <i>c</i> whose constant <i>c</i> is not 0: a linear machine followed by a slide. This leaf calls it a linear function."
+    },
+    {
+     "term": "function composition",
+     "page": 5,
+     "def": "Running one function on the output of another. The composition <i>f</i> ∘ <i>g</i>, read “<i>f</i> after <i>g</i>”, sends <i>x</i> to <i>f</i>(<i>g</i>(<i>x</i>)), so <i>g</i> runs first."
+    },
+    {
+     "term": "composite function",
+     "page": 5,
+     "def": "The function made by composition, such as <i>f</i> ∘ <i>g</i>. Its domain is every input that <i>g</i> accepts and whose output <i>f</i> accepts."
+    },
+    {
+     "term": "chain",
+     "page": 5,
+     "def": "This leaf's word for function composition: one machine after another, the output of the first fed in as the input of the second."
     }
    ]
   },

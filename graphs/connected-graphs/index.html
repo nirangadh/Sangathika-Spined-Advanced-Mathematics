@@ -678,8 +678,8 @@ function graphOf(names, edges, directed){ return { vertices: names.slice(), edge
           G.edges.push([first, v]);
           msg = 'Built a road between ' + first + ' and ' + v + '.';
         }
-        var after = components(G).length;
-        msg += after === before ? ' The number of islands is still ' + after + '.' : ' The islands went from ' + before + ' to ' + after + '.';
+        var now = components(G).length;
+        msg += now === before ? ' The number of islands is still ' + now + '.' : ' The islands went from ' + before + ' to ' + now + '.';
         first = null;
       }
       paint();

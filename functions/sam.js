@@ -73,3 +73,15 @@ function lineThrough(p, q){
   if (c === 0) c = 0;
   return [m, c];
 }
+
+// page 05: after. The chain of two machines, f after g: the function that runs g first
+// and feeds its output to f, written f ∘ g and read "f after g". The machine written
+// first runs last, because the input stands on the right: (f ∘ g)(x) = f(g(x)).
+// after makes a new machine and runs nothing by itself. A middle number that f cannot
+// take gives NaN or an infinity, as rangeOf and graphPoints expect, with one catch to
+// check by hand: 1 / (1 / 0) is 0 in JavaScript, so a jam in the middle can be hidden.
+// after(x => x * x, x => x - 1)(4) is 9: 4 - 1 = 3, then 3 squared.
+// after(x => x - 1, x => x * x)(4) is 15: 4 squared is 16, then 16 - 1.
+function after(f, g){
+  return function(x){ return f(g(x)); };
+}
