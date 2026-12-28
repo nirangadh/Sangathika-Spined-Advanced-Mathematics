@@ -1858,7 +1858,7 @@
    "slug": "functions",
    "name": "Functions",
    "group": "Roots",
-   "status": "hatched",
+   "status": "building",
    "target": 16,
    "brief": "A function is a machine: one input goes in, one output comes out.",
    "sentence": "A function is a machine that takes an input and returns one output; composition chains machines and an inverse runs one backwards.",
@@ -1883,8 +1883,9 @@
      "number": 1,
      "title": "The machine",
      "standard_term": "function",
+     "name": "The machine: what a function is",
      "slug": "what-is-a-function",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>function</b> takes each input to exactly one output, by a fixed rule.",
      "demos": [
       {
@@ -1905,14 +1906,28 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "a function as a machine with one output for each input, and the notation f(x)"
+     "forward": "a function as a machine with one output for each input, and the notation f(x)",
+     "seo_title": "What is a function? Input and output, visually",
+     "description": "A function takes each input to exactly one output, by a fixed rule. Feed a number to three machines, predict which are functions, then see why.",
+     "idea": "A function takes each input to exactly one output, by a fixed rule.",
+     "prerequisites": [],
+     "teaches": [
+      "function",
+      "input",
+      "output",
+      "machine",
+      "run",
+      "arrow diagram"
+     ],
+     "card": "#hookSvg",
+     "published": "2026-12-28"
     },
     {
      "number": 2,
      "title": "What goes in, what comes out",
      "standard_term": "domain and range",
      "slug": "domain-and-range",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>domain and range</b> of a function are the inputs it accepts and the outputs it gives.",
      "demos": [
       {
@@ -1921,7 +1936,7 @@
       },
       {
        "k": 2,
-       "name": "Shadows on the axes"
+       "name": "Two number lines"
       },
       {
        "k": 3,
@@ -1933,14 +1948,28 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the inputs a machine accepts and the outputs it actually gives"
+     "forward": "the inputs a machine accepts and the outputs it actually gives",
+     "seo_title": "Domain and range of a function, visually",
+     "description": "The domain and range of a function are the inputs it accepts and the outputs it gives. Feed a machine, predict which inputs jam it, then see why.",
+     "idea": "The domain and range of a function are the inputs it accepts and the outputs it gives.",
+     "prerequisites": [
+      1
+     ],
+     "teaches": [
+      "domain",
+      "range",
+      "codomain",
+      "interval"
+     ],
+     "card": "#hookSvg",
+     "published": "2026-12-28"
     },
     {
      "number": 3,
      "title": "Drawing the machine",
      "standard_term": "graph of a function",
      "slug": "graph-of-a-function",
-     "status": "planned",
+     "status": "built",
      "brief": "The <b>graph of a function</b> is every point (x, f(x)), one point above each input.",
      "demos": [
       {
@@ -1961,14 +1990,28 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the graph as every point (x, f(x)), and the vertical line test"
+     "forward": "the graph as every point (x, f(x)), and the vertical line test",
+     "name": "Drawing the machine: the graph of a function",
+     "seo_title": "Graph of a function and the vertical line test",
+     "description": "The graph of a function is every point (x, f(x)), one point above each input. Drag a vertical line, predict which curves pass, then see why.",
+     "idea": "The graph of a function is every point (x, f(x)), one point above each input.",
+     "prerequisites": [
+      1,
+      2
+     ],
+     "teaches": [
+      "graph of a function",
+      "vertical line test"
+     ],
+     "card": "#hookCv",
+     "published": "2026-12-28"
     },
     {
      "number": 4,
      "title": "Straight lines",
      "standard_term": "linear functions",
      "slug": "linear-functions",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>linear function</b> f(x) = mx + c adds the same amount m to its output for each step.",
      "demos": [
       {
@@ -1989,7 +2032,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "slope and intercept, and the two meanings of the word linear"
+     "forward": "slope and intercept, and the two meanings of the word linear",
+     "seo_title": "Linear functions: slope and intercept, visually",
+     "description": "A linear function f(x) = mx + c adds the same amount m to its output for each step. Drag two taxi fares, predict where they meet, then see why.",
+     "idea": "A linear function f(x) = mx + c adds the same amount m to its output for each step.",
+     "prerequisites": [
+      2,
+      3
+     ],
+     "teaches": [
+      "linear function",
+      "slope",
+      "intercept"
+     ],
+     "card": "#hookCv",
+     "published": "2026-12-28"
     },
     {
      "number": 5,
@@ -2326,6 +2383,100 @@
       "Canopy"
      ],
      "forward": "running a machine again and again, and where it settles"
+    }
+   ],
+   "fruit": [
+    {
+     "title": "Easing curves",
+     "brief": "An easing function bends time, so that a moving thing speeds up and slows down smoothly.",
+     "needs": "lessons 5, 7, 8 and 10"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "function",
+     "page": 1,
+     "def": "A rule that takes each input to exactly one output. Two inputs may share an output, but one input never has two. Also called a map or a mapping."
+    },
+    {
+     "term": "input",
+     "page": 1,
+     "def": "What a function is fed: the <i>x</i> in <i>f</i>(<i>x</i>)."
+    },
+    {
+     "term": "output",
+     "page": 1,
+     "def": "What a function gives back for an input: <i>f</i>(<i>x</i>) is the output for the input <i>x</i>, read “f of x”."
+    },
+    {
+     "term": "machine",
+     "page": 1,
+     "def": "The house word for a function, read by what it does: one input goes in, one output comes out. A matrix in Linear algebra is a machine whose inputs and outputs are arrows (Linear algebra, lesson 7)."
+    },
+    {
+     "term": "run",
+     "page": 1,
+     "def": "The house word for feeding one input into a machine and reading its output."
+    },
+    {
+     "term": "arrow diagram",
+     "page": 1,
+     "def": "A picture of a function: its inputs and outputs as dots, with an arrow from each input to its output. It shows a function when exactly one arrow leaves each input."
+    },
+    {
+     "term": "domain",
+     "page": 2,
+     "def": "The set of inputs a function accepts. The rule can narrow it (1 ÷ <i>x</i> refuses 0, and √<i>x</i> refuses negative numbers), and so can the job the function does."
+    },
+    {
+     "term": "range",
+     "page": 2,
+     "def": "The set of outputs a function actually gives, as its input runs through the whole domain. It sits inside the codomain. Also called the image."
+    },
+    {
+     "term": "codomain",
+     "page": 2,
+     "def": "A set chosen when a function is written down, which every output must belong to. The range sits inside it and may fill only part of it."
+    },
+    {
+     "term": "interval",
+     "page": 2,
+     "def": "A stretch of the number line with no gaps, written with its two ends: a square bracket includes an end and a round bracket leaves it out, so [0, 4] includes 0 and (0, 4] does not."
+    },
+    {
+     "term": "graph of a function",
+     "page": 3,
+     "def": "The set of all points (<i>x</i>, <i>f</i>(<i>x</i>)) on a grid, one for each input in the domain: input across, output up. The word graph also names dots joined by lines, in the Graphs leaf."
+    },
+    {
+     "term": "vertical line test",
+     "page": 3,
+     "def": "A curve is the graph of a function of <i>x</i> exactly when no vertical line meets it more than once, since a vertical line stands at one input."
+    },
+    {
+     "term": "plot",
+     "page": 3,
+     "def": "To mark the point (<i>x</i>, <i>f</i>(<i>x</i>)) of one run on a grid. A graph drawn this way is also called a plot."
+    },
+    {
+     "term": "linear function",
+     "page": 4,
+     "def": "A function <i>f</i>(<i>x</i>) = <i>mx</i> + <i>c</i>, which adds the same amount <i>m</i> to its output for each step of 1 in its input, so its graph is a straight line. Linear algebra keeps the word for <i>c</i> = 0."
+    },
+    {
+     "term": "slope",
+     "page": 4,
+     "def": "The amount a linear function adds to its output for each step of 1 in its input: on its graph, the rise divided by the run between any two points. Also called the gradient."
+    },
+    {
+     "term": "intercept",
+     "page": 4,
+     "def": "The output of a function for the input 0, <i>f</i>(0): the height at which its graph crosses the output axis. In <i>mx</i> + <i>c</i> it is <i>c</i>."
+    },
+    {
+     "term": "affine function",
+     "page": 4,
+     "def": "In the language of linear algebra, a function <i>mx</i> + <i>c</i> whose constant <i>c</i> is not 0: a linear machine followed by a slide. This leaf calls it a linear function."
     }
    ]
   },

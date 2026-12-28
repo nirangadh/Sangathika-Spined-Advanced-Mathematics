@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="functions">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Linear functions: slope and intercept, visually | Sangathika</title>
+<meta name="description" content="A linear function f(x) = mx + c adds the same amount m to its output for each step. Drag two taxi fares, predict where they meet, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/functions/linear-functions/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Linear functions: slope and intercept, visually">
+<meta property="og:description" content="A linear function f(x) = mx + c adds the same amount m to its output for each step. Drag two taxi fares, predict where they meet, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/functions/linear-functions/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/functions-linear-functions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Straight lines: linear functions lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Straight lines: linear functions","description":"A linear function f(x) = mx + c adds the same amount m to its output for each step. Drag two taxi fares, predict where they meet, then see why.","url":"https://www.sangathika.com/functions/linear-functions/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"linear function","url":"https://www.sangathika.com/functions/#term-linear-function"},{"@type":"DefinedTerm","name":"slope","url":"https://www.sangathika.com/functions/#term-slope"},{"@type":"DefinedTerm","name":"intercept","url":"https://www.sangathika.com/functions/#term-intercept"}],"isPartOf":{"@type":"Course","name":"Functions","url":"https://www.sangathika.com/functions/"},"position":4,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://www.sangathika.com/assets/cards/functions-linear-functions.png","competencyRequired":[{"@type":"DefinedTerm","name":"domain and range"},{"@type":"DefinedTerm","name":"graph of a function"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Functions","item":"https://www.sangathika.com/functions/"},{"@type":"ListItem","position":3,"name":"Straight lines: linear functions","item":"https://www.sangathika.com/functions/linear-functions/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* the three planes of this lesson are square canvases on assets/plane.js */
+.plane:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#riseCv,#meetCv{max-width:34rem;align-self:center}
+.lesson .slide-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.lesson .slide-row label{font-size:.9rem;color:var(--muted);min-width:9.5rem}
+.lesson .slide-row label output{color:var(--ink);font-family:var(--f-mono)}
+.lesson .slide-row input[type=range]{flex:1 1 10rem;width:auto}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Functions</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Functions · lesson 4</p>
+    <h1>Straight lines: linear functions</h1>
+    <p class="idea">A <strong>linear function</strong> <span class="m">f</span>(<span class="m">x</span>) = <span class="m">mx</span> + <span class="m">c</span> adds the same amount <span class="m">m</span> to its output for each step.</p>
+    <p class="lede">Two taxis charge in two different ways. At what distance do they cost the same? Both fares in the plate are invented. Taxi A charges 100 rupees, then 60 rupees for each kilometre. Taxi B charges 250 rupees, then 40 rupees for each kilometre. Drag the crimson handle along the distance axis, one kilometre at a time, and watch the two fares. Then predict the distance where they are equal.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>Taxi A charges 100 rupees plus 60 for each kilometre, and taxi B 250 rupees plus 40 for each kilometre. At what distance do the two fares cost the same?</p><div class="opts"><button class="opt" type="button">At 5 km</button><button class="opt" type="button" data-correct>At 7.5 km</button><button class="opt" type="button">At 8 km</button><button class="opt" type="button">Never: taxi B always costs more</button></div><p class="fb" hidden aria-live="polite">At 7.5 km, where each fare is 550 rupees. Taxi B starts 150 rupees higher, but taxi A gains on it by 20 rupees with every kilometre, 60 against 40. So the gap closes after 150 ÷ 20 = 7.5 km. At 7 km taxi A is still 10 rupees cheaper, 520 against 530, and at 8 km it is 10 rupees dearer, 580 against 570. For 10 km taxi B is cheaper: 650 rupees against 700. The plate now draws both fares for every distance, two straight lines that cross at (7.5, 550), and the distance moves in steps of 0.1 km.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../graph-of-a-function/">lesson 3, drawing the machine: the graph of a function</a>, for the graph as one point above each input, and <a href="../domain-and-range/">lesson 2, what goes in, what comes out: domain and range</a>, for the inputs a function accepts. Every fare, price and charge on this page is invented.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-machine">machine</a> is a function, read by what it does, and a <a href="../#term-run">run</a> feeds one input in and reads its output.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-4-1">
+    <p class="plate-title"><b>Plate 4.1</b> · Two taxis</p>
+    <canvas id="hookCv" class="plane drag" tabindex="0" aria-label="A grid with the distance from 0 to 12 km across and the fare from 0 to 900 rupees up. A dashed crimson vertical line stands at the chosen distance, with a round crimson handle below the distance axis. A grey-blue round dot marks taxi A's fare and a slate square marks taxi B's fare at that distance, and smaller dots mark the distances already visited. After the prediction, both fares are drawn for every distance as two straight lines, and their meeting point is marked green."></canvas>
+    <div class="ctl">
+      <label for="hookIn">Distance <output id="hookOut">2</output> km</label>
+      <input type="range" id="hookIn" min="0" max="12" step="1" value="2">
+    </div>
+    <dl class="ro">
+      <dt>Taxi A</dt><dd id="hkA"></dd>
+      <dt>Taxi B</dt><dd id="hkB"></dd>
+      <dt>Cheaper</dt><dd id="hkC"></dd>
+    </dl>
+    <p class="status" id="hookStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 4.1: drag the round crimson handle below the distance axis, use the slider, or Tab to the grid and use the arrow keys left and right. Taxi A's fare is a grey-blue dot and taxi B's a slate square. Before the prediction the distance moves in whole kilometres from 0 to 12; after it, in steps of 0.1 km.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../what-is-a-function/" title="Lesson 1: The machine" aria-label="Lesson 1: The machine">01</a></li><li class="built"><a href="../domain-and-range/" title="Lesson 2: What goes in, what comes out" aria-label="Lesson 2: What goes in, what comes out">02</a></li><li class="built"><a href="../graph-of-a-function/" title="Lesson 3: Drawing the machine" aria-label="Lesson 3: Drawing the machine">03</a></li><li class="built current"><a href="../linear-functions/" title="Lesson 4: Straight lines" aria-label="Lesson 4: Straight lines" aria-current="page">04</a></li><li><span title="Lesson 5: One after another" aria-label="Lesson 5: One after another">05</span></li><li><span title="Lesson 6: No two share" aria-label="Lesson 6: No two share">06</span></li><li><span title="Lesson 7: Running backwards" aria-label="Lesson 7: Running backwards">07</span></li><li><span title="Lesson 8: Moving the graph" aria-label="Lesson 8: Moving the graph">08</span></li><li><span title="Lesson 9: Arches and bowls" aria-label="Lesson 9: Arches and bowls">09</span></li><li><span title="Lesson 10: Pieces and corners" aria-label="Lesson 10: Pieces and corners">10</span></li><li><span title="Lesson 11: Going up, going down" aria-label="Lesson 11: Going up, going down">11</span></li><li><span title="Lesson 12: How fast it changes" aria-label="Lesson 12: How fast it changes">12</span></li><li><span title="Lesson 13: Two inputs" aria-label="Lesson 13: Two inputs">13</span></li><li><span title="Lesson 14: Lines of equal height" aria-label="Lesson 14: Lines of equal height">14</span></li><li><span title="Lesson 15: Round and round" aria-label="Lesson 15: Round and round">15</span></li><li><span title="Lesson 16: Again and again" aria-label="Lesson 16: Again and again">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 3 and 2</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>The first curve in Plate 3.1 of lesson 3 was the line <span class="m">y</span> = <span class="m">x</span> ÷ 2 + 1. Which point lies on it?</p><div class="opts"><button class="opt" type="button" data-correct>(2, 2)</button><button class="opt" type="button">(2, 3)</button><button class="opt" type="button">(0, 0)</button></div><p class="fb" hidden aria-live="polite">The input 2 gives 2 ÷ 2 + 1 = 2, so (2, 2) is on the line, as you can see in <a href="../graph-of-a-function/#plate-3-1">Plate 3.1 of lesson 3, which curves are graphs?</a> The line does not pass through the origin: the input 0 gives 0 ÷ 2 + 1 = 1, so it crosses the output axis at (0, 1). In this lesson that height, the output for the input 0, gets a name.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>A taxi's fare is a function of the distance it drives. Which inputs belong in its domain?</p><div class="opts"><button class="opt" type="button">Every number, because the formula accepts any number</button><button class="opt" type="button" data-correct>Distances of 0 km and more, with parts of a kilometre</button><button class="opt" type="button">Whole numbers of kilometres only</button></div><p class="fb" hidden aria-live="polite">The situation narrows the domain, as <a href="../domain-and-range/#l1">Layer 1 of lesson 2</a> found: a distance cannot be negative, and a taxi can stop after 7.5 km. The formula alone would accept −3, but no taxi drives −3 km. In this lesson the distances run from 0 to 12 km.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Equal steps, equal changes</a></li>
+    <li><a href="#l2"><span>2</span>The rule mx + c, and two meanings of linear</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: temperature, marks and the look of a slope</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: where two lines meet</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: the 3-4-5 triangle as a slope</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Equal steps, equal changes: the slope and the intercept</h2>
+  </div>
+  <div class="prose">
+    <p>Taxi A's fare is a machine: a distance <span class="m">d</span> in kilometres goes in, and the fare <span class="m">f</span>(<span class="m">d</span>) = 60<span class="m">d</span> + 100 rupees comes out. Each kilometre adds the same 60 rupees, whether it is the first or the tenth. A function that adds the same amount to its output for each step of 1 in its input is a <a href="../#term-linear-function">linear function</a>, and its graph is a straight line. Every linear function can be written <span class="m">f</span>(<span class="m">x</span>) = <span class="m">mx</span> + <span class="m">c</span>, which books call the slope-intercept form.</p>
+    <p><strong>The slope <span class="m">m</span></strong> is the amount added for each step of 1. On the graph it is the rise over the run: go across by some run, and the line rises by <span class="m">m</span> times the run. Between 2 km and 5 km, taxi A's fare rises from 220 to 400 rupees, a rise of 180 over a run of 3: 180 ÷ 3 = 60 rupees a kilometre. British schools call the slope the gradient. A slope can be negative, when the line falls as you go right, or 0, when it is flat.</p>
+    <p><strong>The intercept <span class="m">c</span></strong> is the output for the input 0: <span class="m">f</span>(0) = <span class="m">c</span>, the height at which the line crosses the output axis. For taxi A it is 100 rupees, the fare before the taxi has moved. It is not where the line crosses the input axis. That is the input whose output is 0, and taxi A never charges 0.</p>
+    <p><strong>Doubling the input does not double the output.</strong> Ten kilometres in taxi A cost 700 rupees, but 5 kilometres cost 400, not 350. The 100 rupees are paid once, however far you go. Only a line through the origin, with <span class="m">c</span> = 0, doubles its output when the input doubles. Layer 2 comes back to this, because the word linear has a second meaning that rests on it.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Steps on a staircase, and steps of a linear function</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A staircase</p>
+        <h3>Equal stairs</h3>
+        <p>Each stair is as high as the last and as deep as the last. Climb 10 stairs and you rise 10 times the height of one.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A function</p>
+        <h3>A linear function</h3>
+        <p>Each step of 1 in the input adds <span class="m">m</span> to the output. Ten steps add 10<span class="m">m</span>, wherever you start.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both grow by equal amounts for equal steps. The comparison breaks between the steps. A staircase rises only at the edge of each stair and is flat across the tread, like the graph of round it in lesson 3. A linear function rises all the way: half a step of input adds half of <span class="m">m</span>. So its graph is one straight line, not a staircase.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 4.2, <span class="m">P</span> is at (−2, −1) and <span class="m">Q</span> at (2, 1), so the slope is 2 ÷ 4 = 0.5. If you drag <span class="m">Q</span> along the same line to (4, 2), does the slope change?</summary>
+    <p>No. The run grows from 4 to 6 and the rise from 2 to 3, and 3 ÷ 6 = 2 ÷ 4 = 0.5. Any two points of one straight line give the same slope: that is what straight means. Turn on Steps of 1 to see the line climb 0.5 for each step across.</p>
+  </details>
+  <div class="plate" id="plate-4-2">
+    <p class="plate-title"><b>Plate 4.2</b> · Rise over run</p>
+    <canvas id="riseCv" class="plane drag" tabindex="0" aria-label="A grid from −5.5 to 5.5 across and up, with two crimson handles P and Q on whole-number points and the slate line through them. A dashed crimson segment runs across from P for the run, and a dashed grey-blue segment runs up or down to Q for the rise. A green dot marks where the line crosses the output axis, the intercept."></canvas>
+    <div class="row">
+      <button class="tog" type="button" id="riseSteps" aria-pressed="false">Steps of 1</button>
+      <button class="tog" type="button" id="riseSqueeze" aria-pressed="false">Squeeze the up axis</button>
+      <button class="btn" type="button" id="riseReset">Start again</button>
+    </div>
+    <dl class="ro">
+      <dt>Run, rise</dt><dd id="rsRR"></dd>
+      <dt>Slope m</dt><dd id="rsM"></dd>
+      <dt>Intercept c</dt><dd id="rsC"></dd>
+      <dt>Rule</dt><dd id="rsF"></dd>
+    </dl>
+    <p class="status" id="riseStatus" aria-live="polite"></p>
+    <p class="small">Drag the crimson handles <span class="m">P</span> and <span class="m">Q</span>; they stay on whole-number points from −5 to 5. With the keyboard, Tab to the grid: the arrow keys move <span class="m">Q</span>, and with Shift held they move <span class="m">P</span>. Squeeze the up axis draws the outputs at half the size, from −11 to 11, without moving a point.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>An invented phone plan charges 300 rupees a month plus 2 rupees for each minute of calls. Written <span class="m">f</span>(<span class="m">x</span>) = <span class="m">mx</span> + <span class="m">c</span> for <span class="m">x</span> minutes, what is the intercept <span class="m">c</span>?</p><div class="opts"><button class="opt" type="button" data-correct>300: the charge for a month with no calls</button><button class="opt" type="button">2: the charge for each minute</button><button class="opt" type="button">−150: where the line crosses the input axis</button></div><p class="fb" hidden aria-live="polite">The intercept is the output for the input 0, <span class="m">f</span>(0) = 300 rupees: the charge before any call is made. The 2 rupees a minute is the slope. The line does cross the input axis at <span class="m">x</span> = −150, where 2 × (−150) + 300 = 0, but that crossing is not the intercept, and −150 minutes of calls cannot happen.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>An invented car park charges 200 rupees however long you stay. Is the charge a linear function of the time, and what is its slope?</p><div class="opts"><button class="opt" type="button">No: a flat line has no slope</button><button class="opt" type="button" data-correct>Yes: its slope is 0 and its intercept 200</button><button class="opt" type="button">Yes: its slope is 200</button></div><p class="fb" hidden aria-live="polite">Each extra hour adds the same amount to the charge, 0 rupees. So it is the linear function <span class="m">f</span>(<span class="m">x</span>) = 0<span class="m">x</span> + 200, whose graph is a flat line at height 200. A flat line has a slope, and it is 0: any run gives a rise of 0. The 200 is the intercept, the charge for no time at all.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The rule mx + c from two points, and the two meanings of linear</h2>
+  </div>
+  <div class="prose">
+    <p>A <strong>linear function</strong> is a function <span class="m">f</span>(<span class="m">x</span>) = <span class="m">mx</span> + <span class="m">c</span>, for two fixed numbers <span class="m">m</span> and <span class="m">c</span>. Its graph is the straight line with slope <span class="m">m</span> that crosses the output axis at (0, <span class="m">c</span>). Two different points fix one line, and the rule follows from them in three steps.</p>
+  </div>
+  <ol class="steps">
+    <li><div><p><strong>The slope from two points.</strong> For the points (<span class="m">x</span><sub>1</sub>, <span class="m">y</span><sub>1</sub>) and (<span class="m">x</span><sub>2</sub>, <span class="m">y</span><sub>2</sub>), the slope is the rise divided by the run: <span class="m">m</span> = (<span class="m">y</span><sub>2</sub> − <span class="m">y</span><sub>1</sub>) ÷ (<span class="m">x</span><sub>2</sub> − <span class="m">x</span><sub>1</sub>). Subtract in the same order above and below.</p></div></li>
+    <li><div><p><strong>The intercept from one point.</strong> The first point gives <span class="m">y</span><sub>1</sub> = <span class="m">mx</span><sub>1</sub> + <span class="m">c</span>, so <span class="m">c</span> = <span class="m">y</span><sub>1</sub> − <span class="m">mx</span><sub>1</sub>.</p></div></li>
+    <li><div><p><strong>Check with the other point.</strong> Put <span class="m">x</span><sub>2</sub> into <span class="m">mx</span> + <span class="m">c</span>: it must give <span class="m">y</span><sub>2</sub>.</p></div></li>
+  </ol>
+  <div class="prose">
+    <p>For taxi A, two fares on its meter are (2, 220) and (5, 400). The slope is (400 − 220) ÷ (5 − 2) = 60, the intercept is 220 − 60 × 2 = 100, and the check gives 60 × 5 + 100 = 400. So <span class="m">f</span>(<span class="m">d</span>) = 60<span class="m">d</span> + 100. Two points with the same input, one above the other, fix a vertical line instead. It has no slope, because its run is 0, and lesson 3's vertical line test says it is not the graph of a function.</p>
+    <p>A straight line is also kind to the range. On an interval of inputs, the outputs of a linear function run from the output at one end to the output at the other, as <a href="../domain-and-range/#l4">Layer 4 of lesson 2</a> found when 2<span class="m">x</span> + 1 on [−1, 3] gave the range [−1, 7].</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Two meanings of the word linear</h3>
+    <div class="prose">
+      <p>This site uses the word linear in two ways, as lesson 3 found for the word graph. In this leaf, and in most school books, a linear function is any <span class="m">mx</span> + <span class="m">c</span>: its graph is a line. Linear Algebra uses the word in a narrower sense. In <a href="../../linear-algebra/linear-transformations/">Linear Algebra lesson 7, matrices as machines: linear transformations</a>, a linear machine keeps the origin where it is, and keeps grid lines parallel and evenly spaced. For a machine of one number, that leaves <span class="m">f</span>(<span class="m">x</span>) = <span class="m">mx</span>, with <span class="m">c</span> = 0: the lines through the origin. These are exactly the linear functions that double their output when the input doubles. A line that misses the origin, <span class="m">mx</span> + <span class="m">c</span> with <span class="m">c</span> not 0, is there called affine: a linear machine followed by a slide by <span class="m">c</span>, as in <a href="../../linear-algebra/applications/homogeneous-coordinates/#l2">the homogeneous coordinates fruit, where a slide becomes a matrix</a>.</p>
+      <p>Neither meaning is wrong, and neither changes the other. Taxi A's fare is linear in this leaf and affine in Linear Algebra. A page that says linear means the meaning of its own leaf.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the line through (1, 3) and (3, 9). Is its intercept above 0, below 0, or exactly 0?</summary>
+    <p>Exactly 0. The slope is (9 − 3) ÷ (3 − 1) = 3, and the intercept is 3 − 3 × 1 = 0. So the line is <span class="m">f</span>(<span class="m">x</span>) = 3<span class="m">x</span>, which passes through the origin: it is linear in both meanings, and doubling the input doubles the output. Set <span class="m">P</span> = (1, 3) and <span class="m">Q</span> = (3, 9) on Plate 4.2 with the up axis squeezed to see it.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. <code>lineThrough</code>, the fourth function in this leaf's library, <a href="../sam.js">sam.js</a>, takes two points and returns the slope and the intercept of the line through them, [<span class="m">m</span>, <span class="m">c</span>]. Two points with the same input give a vertical line, which is not the graph of a function, so the answer is null. Plate 4.2 calls it each time a handle moves.</p>
+<pre><code>lineThrough([0, 100], [5, 400])   // [60, 100]: taxi A, 60 for each km and 100 at 0 km
+lineThrough([1, 3], [3, 9])       // [3, 0]: the line passes through the origin
+lineThrough([2, 5], [2, 9])       // null: a vertical line has no slope</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Take <span class="m">f</span>(<span class="m">x</span>) = 3<span class="m">x</span> + 2 and <span class="m">g</span>(<span class="m">x</span>) = 3<span class="m">x</span>. Double the input from 1 to 2. Which function doubles its output?</p><div class="opts"><button class="opt" type="button">Both: they are both linear functions</button><button class="opt" type="button" data-correct>Only <span class="m">g</span>: <span class="m">f</span> goes from 5 to 8, and <span class="m">g</span> from 3 to 6</button><button class="opt" type="button">Only <span class="m">f</span>, because it has an intercept</button></div><p class="fb" hidden aria-live="polite"><span class="m">f</span>(1) = 5 and <span class="m">f</span>(2) = 8, which is not 10: the 2 is added once, not twice. <span class="m">g</span>(1) = 3 and <span class="m">g</span>(2) = 6. Both are linear functions in this leaf, but only <span class="m">g</span>, with <span class="m">c</span> = 0, is linear in Linear Algebra's sense, and only it doubles its output when the input doubles.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A line passes through (1, 7) and (4, 1). A student works out its slope as (1 − 7) ÷ (1 − 4) = 2. What went wrong?</p><div class="opts"><button class="opt" type="button">Nothing: the slope is 2</button><button class="opt" type="button" data-correct>The order: with both differences taken the same way, (1 − 7) ÷ (4 − 1) = −2</button><button class="opt" type="button">The run and the rise are swapped: the slope is 3 ÷ 6 = 0.5</button></div><p class="fb" hidden aria-live="polite">The top took the second point first and the bottom took the first point first, so one difference has the wrong sign. Taken the same way, the rise is 1 − 7 = −6 over a run of 4 − 1 = 3, so the slope is −2. A quick check: as the input goes from 1 to 4 the output falls from 7 to 1, so the slope must be negative.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: temperature scales and the fifteen students' best line as linear functions, and why the look of a line is not its slope; where two lines meet, and why parallel lines never do; and the 3-4-5 triangle read as a slope. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Linear functions at work: temperature, marks and the look of a slope</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Build the Celsius to Fahrenheit rule from two points, read the fifteen students' best line as a linear function, and see why squeezing an axis changes the look of a line but not its slope.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Celsius to Fahrenheit.</strong> The two temperature scales were first fixed by the same two points of water at sea level: it freezes at 0 °C, which is 32 °F, and boils at 100 °C, which is 212 °F. Two points fix the line: the slope is (212 − 32) ÷ (100 − 0) = 1.8, and the intercept is 32. So the temperature in Fahrenheit is a linear function of the temperature in Celsius, <span class="m">F</span> = 1.8<span class="m">C</span> + 32. A warm day of 20 °C is 68 °F, and 37 °C, about the temperature of a healthy body, is 98.6 °F. The intercept is not 0, so doubling does not double: 10 °C is 50 °F, and 20 °C is 68 °F, not 100 °F.</p>
+    <p><strong>The fifteen students' best line.</strong> <a href="../../statistics/regression-line/">Statistics lesson 8, the regression line</a>, found the straight line that best fits fifteen invented students' weekly study hours and module marks: mark = 36 + 4 × hours. (The fifteen are synthetic data, made up for these lessons and free for anyone to use.) It is a linear function of the hours, with slope 4 and intercept 36. The slope has units: 4 marks for each hour of study, as taxi A's slope was 60 rupees for each kilometre. The intercept, 36, is what the line says for a student who studies 0 hours, an input outside the data, since no student studied fewer than 2 hours. A line drawn through data says little outside the inputs it was drawn from.</p>
+    <p><strong>The look of a slope.</strong> Draw the same line with the up axis squeezed to half its size, and the line looks half as steep. Its slope has not changed. The slope is a number worked out from the outputs and the inputs, 4 marks for each hour, and not from the picture. How steep a line looks depends on the scales chosen for the two axes, which is why a slope is given with its units.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 4.2, set <span class="m">P</span> = (0, −2) and <span class="m">Q</span> = (2, 2), then press Squeeze the up axis. Does the slope readout change?</summary>
+    <p>No. The line looks half as steep, but the readout stays at a rise of 4 over a run of 2, a slope of 2. Squeezing an axis moves where the points are drawn, not the numbers they stand for.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Two students draw mark = 36 + 4 × hours on paper. The first draws 10 marks to each centimetre up the page, the second 20 marks to each centimetre, so the second line looks flatter. Which line has the larger slope?</p><div class="opts"><button class="opt" type="button">The first, because it looks steeper</button><button class="opt" type="button">The second, because each centimetre holds more marks</button><button class="opt" type="button" data-correct>Neither: both have slope 4 marks for each hour</button></div><p class="fb" hidden aria-live="polite">The slope is worked out from the numbers: 4 more marks for each extra hour, whatever the drawing. The two pictures differ only in the scale of the up axis, which changes how steep the line looks. Compare slopes by their numbers and units, never by the angle on the page.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Where two lines meet, and why parallel lines never do</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find where two lines meet by setting their outputs equal, and see that lines with one slope are parallel: they never meet, or they are the same line.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Where two lines meet.</strong> Two lines <span class="m">y</span> = <span class="m">mx</span> + <span class="m">c</span> and <span class="m">y</span> = <span class="m">nx</span> + <span class="m">d</span> meet above the input where their outputs agree: <span class="m">mx</span> + <span class="m">c</span> = <span class="m">nx</span> + <span class="m">d</span>. Gather the inputs on one side and the numbers on the other: (<span class="m">m</span> − <span class="m">n</span>)<span class="m">x</span> = <span class="m">d</span> − <span class="m">c</span>. When the slopes differ, divide: <span class="m">x</span> = (<span class="m">d</span> − <span class="m">c</span>) ÷ (<span class="m">m</span> − <span class="m">n</span>). For the taxis, (250 − 100) ÷ (60 − 40) = 150 ÷ 20 = 7.5 km, the meeting point of Plate 4.1. Read it as a race: the gap between the two outputs starts at <span class="m">d</span> − <span class="m">c</span>, and each step closes it by <span class="m">m</span> − <span class="m">n</span>.</p>
+    <p><strong>Lines with one slope.</strong> When <span class="m">m</span> = <span class="m">n</span>, the gap never closes: the two lines are parallel. If <span class="m">c</span> and <span class="m">d</span> differ, the outputs differ by the same <span class="m">c</span> − <span class="m">d</span> above every input, and the lines never meet. If <span class="m">c</span> = <span class="m">d</span> too, they are one line and meet everywhere. So two different lines meet once, or never if they are parallel.</p>
+    <p><strong>Flat and upright lines.</strong> A flat line, <span class="m">f</span>(<span class="m">x</span>) = <span class="m">c</span>, has slope 0 and is a linear function whose output never changes, like the car park of Check 2. An upright line, all the points with one input <span class="m">x</span> = <span class="m">a</span>, has a run of 0 and no slope at all. It fails lesson 3's vertical line test, so it is not the graph of any function, linear or not.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: Plate 4.3 opens on the lines <span class="m">y</span> = 0.5<span class="m">x</span> + 2 and <span class="m">y</span> = −<span class="m">x</span> + 5. Where do they meet?</summary>
+    <p>At (2, 3). Setting 0.5<span class="m">x</span> + 2 = −<span class="m">x</span> + 5 gives 1.5<span class="m">x</span> = 3, so <span class="m">x</span> = 2, and both rules give 3 there: 0.5 × 2 + 2 = 3 and −2 + 5 = 3. Now give both lines the same slope and watch the meeting point run off the plate, then vanish.</p>
+  </details>
+  <div class="plate" id="plate-4-3">
+    <p class="plate-title"><b>Plate 4.3</b> · Where two lines meet</p>
+    <canvas id="meetCv" class="plane" aria-label="A grid from −8.5 to 8.5 across and up, with a grey-blue line and a slate line set by four sliders. A green dot marks where they meet, when they meet on the grid."></canvas>
+    <div class="slide-row"><label for="mSl">Grey-blue slope <output id="mOut">0.5</output></label><input type="range" id="mSl" min="-3" max="3" step="0.5" value="0.5"></div>
+    <div class="slide-row"><label for="cSl">Its intercept <output id="cOut">2</output></label><input type="range" id="cSl" min="-6" max="6" step="1" value="2"></div>
+    <div class="slide-row"><label for="nSl">Slate slope <output id="nOut">−1</output></label><input type="range" id="nSl" min="-3" max="3" step="0.5" value="-1"></div>
+    <div class="slide-row"><label for="dSl">Its intercept <output id="dOut">5</output></label><input type="range" id="dSl" min="-6" max="6" step="1" value="5"></div>
+    <dl class="ro">
+      <dt>Grey-blue</dt><dd id="mtA"></dd>
+      <dt>Slate</dt><dd id="mtB"></dd>
+      <dt>They meet</dt><dd id="mtP"></dd>
+    </dl>
+    <p class="status" id="meetStatus" aria-live="polite"></p>
+    <p class="small">The slopes move from −3 to 3 in steps of 0.5, and the intercepts from −6 to 6 in whole numbers.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Where do the lines <span class="m">y</span> = 1.5<span class="m">x</span> + 4 and <span class="m">y</span> = 1.5<span class="m">x</span> − 2 meet?</p><div class="opts"><button class="opt" type="button">At <span class="m">x</span> = 0, where the intercepts are</button><button class="opt" type="button">Far away, at a very large input</button><button class="opt" type="button" data-correct>Nowhere: above every input the first is 6 higher</button></div><p class="fb" hidden aria-live="polite">The slopes are equal, so each step adds the same 1.5 to both outputs and the gap of 4 − (−2) = 6 never changes. Parallel lines that are not the same line never meet, however far you go. Setting the rules equal gives 4 = −2, which no input can make true.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">The 3-4-5 triangle as a slope</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Read the arrow (3, 4) as a line through the origin with slope 4/3, linear in both meanings of the word.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>The arrow (3, 4) as a slope.</strong> The arrow (3, 4) of <a href="../../linear-algebra/vectors/">Linear Algebra lesson 1, vectors</a>, runs 3 across and rises 4. The line through the origin and its tip therefore has slope 4 ÷ 3, about 1.33, and intercept 0: <span class="m">f</span>(<span class="m">x</span>) = (4/3)<span class="m">x</span>. It passes through (6, 8), the arrow doubled, and through (−3, −4), the arrow turned round, as scaling does in <a href="../../linear-algebra/linear-combinations/">Linear Algebra lesson 2, adding and scaling vectors</a>. It is linear in both meanings of the word, because it keeps the origin.</p>
+    <p><strong>A slope is a lean.</strong> The slope 4/3 says how far the arrow leans: about 53.13° up from the input axis, which is the bearing 037° of Linear Algebra lesson 1 measured from north instead. The number that turns an angle into its slope is the tangent of the angle, which the Trigonometry leaf, still to be written, will take up.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: does the line through the origin and (3, 4) pass through the point (7.5, 10)?</summary>
+    <p>Yes. The line is <span class="m">f</span>(<span class="m">x</span>) = (4/3)<span class="m">x</span>, and (4/3) × 7.5 = 10. Equivalently, the rise from the origin to (7.5, 10) over its run is 10 ÷ 7.5 = 4/3, the same slope: the point is the arrow (3, 4) scaled by 2.5.</p>
+  </details>
+  <p class="oneline">A linear function <span class="m">f</span>(<span class="m">x</span>) = <span class="m">mx</span> + <span class="m">c</span> adds the slope <span class="m">m</span> for each step of 1 and gives the intercept <span class="m">c</span> at the input 0, so its graph is a straight line. Two points fix it. Linear Algebra keeps the word linear for the lines through the origin, <span class="m">c</span> = 0, and calls the others affine.</p>
+    </div>
+  </details>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-4-1" data-level="seed" data-mode="number" data-answer="-40">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The same temperature</h3></div>
+  <p class="needs">Needs: this lesson (the Celsius to Fahrenheit rule, Layer 3, and where two lines meet, Layer 4).</p>
+  <p>A Celsius thermometer and a Fahrenheit thermometer hang side by side. The Fahrenheit reading is <span class="m">F</span> = 1.8<span class="m">C</span> + 32 when the Celsius reading is <span class="m">C</span>. At one temperature both thermometers show the same number. What is that number?</p>
+  <form class="commit"><label><span>The number</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Showing the same number means <span class="m">F</span> = <span class="m">C</span>. Which two lines are you asking to meet?</p></details><details class="hint"><summary>Hint 2</summary><p>One line is <span class="m">y</span> = 1.8<span class="m">x</span> + 32 and the other is <span class="m">y</span> = <span class="m">x</span>. Set 1.8<span class="m">C</span> + 32 = <span class="m">C</span>.</p></details><details class="hint"><summary>Hint 3</summary><p>Take <span class="m">C</span> from both sides: 0.8<span class="m">C</span> + 32 = 0. Is the answer above or below 0?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Both show the same number when 1.8<span class="m">C</span> + 32 = <span class="m">C</span>, so 0.8<span class="m">C</span> = −32 and <span class="m">C</span> = −40. Check: 1.8 × (−40) + 32 = −72 + 32 = −40. So <strong>−40</strong> is −40 on both scales.</p><p>The reframe is to see a second machine where none was named: the machine that changes nothing, <span class="m">y</span> = <span class="m">x</span>. The question asks where the conversion line meets it, and Layer 4's rule gives (0 − 32) ÷ (1.8 − 1) = −40. Since 1.8 is not 1, the lines are not parallel, so there is exactly one such temperature.</p></details>
+</article>
+<article class="challenge" id="challenge-4-2" data-level="branch" data-mode="ordered" data-answer="4, 17">
+  <div class="chead"><span class="chip branch">Branch</span><h3>One line from two points, one from a slope</h3></div>
+  <p class="needs">Needs: this lesson (the rule from two points, Layer 2, and where two lines meet, Layer 4).</p>
+  <p>The first line passes through the points (2, 11) and (6, 23). The second line crosses the output axis at −3 and has slope 5. Where do the two lines meet? Commit the point as two numbers, the input first.</p>
+  <form class="commit"><label><span>The meeting point</span><input name="a" type="text" inputmode="text" autocomplete="off" placeholder="x, y"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write each line as <span class="m">y</span> = <span class="m">mx</span> + <span class="m">c</span> first. The second is already given by its slope and intercept.</p></details><details class="hint"><summary>Hint 2</summary><p>The first line's slope is (23 − 11) ÷ (6 − 2) = 3. Use the point (2, 11) to find its intercept.</p></details><details class="hint"><summary>Hint 3</summary><p>The lines are <span class="m">y</span> = 3<span class="m">x</span> + 5 and <span class="m">y</span> = 5<span class="m">x</span> − 3. Set the outputs equal.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The first line has slope (23 − 11) ÷ (6 − 2) = 12 ÷ 4 = 3 and intercept 11 − 3 × 2 = 5, so it is <span class="m">y</span> = 3<span class="m">x</span> + 5; the check at (6, 23) gives 18 + 5 = 23. The second is <span class="m">y</span> = 5<span class="m">x</span> − 3. They meet where 3<span class="m">x</span> + 5 = 5<span class="m">x</span> − 3, so 8 = 2<span class="m">x</span> and <span class="m">x</span> = 4. Both rules give 17 there: 3 × 4 + 5 = 17 and 5 × 4 − 3 = 17. The meeting point is <strong>(4, 17)</strong>.</p><p>The reframe is to bring two lines given in different ways to one form, <span class="m">mx</span> + <span class="m">c</span>, before comparing them. The gap between them starts at 5 − (−3) = 8 at the input 0 and closes by 5 − 3 = 2 with each step, so it is gone after 4 steps.</p></details>
+</article>
+<article class="challenge" id="challenge-4-3" data-level="canopy" data-mode="number" data-answer="6.25" data-tolerance="0.01">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>The touching line</h3></div>
+  <p class="needs">Needs: this lesson, <a href="../graph-of-a-function/#l4">Layer 4 of lesson 3, the circle of radius 5 as two functions</a>, and <a href="../../linear-algebra/vectors/">Linear Algebra lesson 1, vectors</a> and <a href="../../linear-algebra/dot-product/">Linear Algebra lesson 6, the dot product</a>.</p>
+  <p>The circle of radius 5 round the origin passes through the point (3, 4). Exactly one straight line touches the circle at (3, 4) and meets it nowhere else. Where does that line cross the output axis? Commit its intercept <span class="m">c</span>, to 2 decimal places.</p>
+  <form class="commit"><label><span>The intercept</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A line that touches a circle at one point meets the radius to that point at a right angle. The radius to (3, 4) is the arrow (3, 4).</p></details><details class="hint"><summary>Hint 2</summary><p>An arrow along the line has dot product 0 with (3, 4), as in Linear Algebra lesson 6. Try the arrow (4, −3): it runs 4 across and falls 3.</p></details><details class="hint"><summary>Hint 3</summary><p>So the slope is −3 ÷ 4 = −0.75. Use the point (3, 4) to find the intercept, as in Layer 2.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The line runs at right angles to the radius (3, 4). The arrow (4, −3) does: 3 × 4 + 4 × (−3) = 0. So the line runs 4 across for each 3 down, and its slope is −0.75. Through (3, 4), its intercept is 4 − (−0.75) × 3 = 4 + 2.25 = <strong>6.25</strong>, and the line is <span class="m">y</span> = −0.75<span class="m">x</span> + 6.25.</p><p>Check that it touches only at (3, 4). A point of the line lies on the circle when <span class="m">x</span><sup>2</sup> + (−0.75<span class="m">x</span> + 6.25)<sup>2</sup> = 25. Multiply out: 1.5625<span class="m">x</span><sup>2</sup> − 9.375<span class="m">x</span> + 39.0625 = 25, and dividing by 1.5625 gives <span class="m">x</span><sup>2</sup> − 6<span class="m">x</span> + 9 = 0, which is (<span class="m">x</span> − 3)<sup>2</sup> = 0. Only the input 3 works. Such a line is called the tangent to the circle at that point.</p><p>The invention is to turn touching into a right angle, and a right angle into a dot product of 0, so that a question about a circle becomes the slope of a line. Near (3, 4) the line and the top half of the circle, √(25 − <span class="m">x</span><sup>2</sup>), are hard to tell apart: the best straight-line copy of a curve near one point is where the Differentiation leaf, still to be written, begins.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 5, one after another</b></p>
+  <p>This lesson studied the machines that add the same amount for each step: their slope, their intercept, and where two of them meet. Lesson 5 of this leaf, one after another: function composition, is the next to be written. It feeds the output of one machine into another, and asks whether the order matters.</p>
+  <p class="exit">A shop takes 10% off a price, then 100 rupees off. Does it matter which it does first?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the fourth lesson of the Functions leaf. Lesson 1 defined a function, lesson 2 its domain and range, and lesson 3 its graph, ending with the question of what shape a taxi fare's graph has. This lesson answers it with two taxis: a function that adds the same amount for each step has a straight graph. Its warm-up draws on lesson 3's Plate 3.1 (the line <span class="m">x</span> ÷ 2 + 1, whose intercept is 1) and lesson 2's Layer 1 (the situation narrows the domain).</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 4.1 lets the learner drag the distance one kilometre at a time and see both fares before slope and intercept are named. The visited distances leave dots, so the two straight lines appear point by point. The full lines and the meeting point open only after the prediction, and the distance then moves in steps of 0.1 km.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks where the taxis cost the same; at whole kilometres the plate shows only that the cheaper taxi changes between 7 and 8 km. Layer 1 asks whether the slope changes when <span class="m">Q</span> moves along the line (Plate 4.2); Layer 2 asks for the intercept of the line through (1, 3) and (3, 9); Layer 3 asks whether squeezing an axis changes the slope; Layer 4 asks where the opening lines of Plate 4.3 meet; Layer 5 asks whether (7.5, 10) lies on the line through the origin and (3, 4).</li>
+      <li><strong>Misconception first.</strong> “A linear function doubles its output when its input doubles” is cleared in Layer 1 by the taxi fare (5 km for 400 rupees, 10 km for 700), before the statement, and tested by Check 3. “The intercept is where the line crosses the input axis” is cleared in Layer 1 and tested by Check 1. The pair, equal stairs against a linear function, breaks between the steps, where a staircase is flat and a line keeps rising.</li>
+      <li><strong>Principle.</strong> Equal steps give equal changes; the slope as rise over run, with the alternative names slope-intercept form and gradient given in the layer's first two paragraphs; the intercept as <span class="m">f</span>(0).</li>
+      <li><strong>Statement.</strong> <span class="m">f</span>(<span class="m">x</span>) = <span class="m">mx</span> + <span class="m">c</span>; the slope from two points, subtracting in one order; the intercept from one point; the check with the other; a vertical line has no slope; the range on an interval set by the two ends, linking lesson 2's Layer 4. The meeting point with Linear Algebra: this leaf uses linear in the school sense, <span class="m">mx</span> + <span class="m">c</span>; Linear Algebra lesson 7 keeps it for maps that fix the origin, which for one number is <span class="m">c</span> = 0, and the homogeneous coordinates fruit calls <span class="m">mx</span> + <span class="m">c</span> affine. Both are named, neither is redefined, and Linear Algebra lesson 7 links back to this lesson. sam.js gains <code>lineThrough</code>.</li>
+      <li><strong>Application.</strong> Celsius to Fahrenheit from the freezing and boiling points of water at sea level, <span class="m">F</span> = 1.8<span class="m">C</span> + 32, checked against NIST Special Publication 811, the Guide for the Use of the International System of Units, Appendix B.9 (t/°C = (t/°F − 32)/1.8); the freezing and boiling points are given as the points that first fixed both scales; Statistics lesson 8's line mark = 36 + 4 × hours as a linear function with units, its intercept an extrapolation; the scale of an axis changes how steep a line looks, not its slope.</li>
+      <li><strong>Specifics.</strong> Two lines meet at <span class="m">x</span> = (<span class="m">d</span> − <span class="m">c</span>) ÷ (<span class="m">m</span> − <span class="m">n</span>), read as a gap that closes by <span class="m">m</span> − <span class="m">n</span> for each step; parallel lines never meet unless they are one line; a flat line has slope 0 and an upright line is no function.</li>
+      <li><strong>Exploration.</strong> The arrow (3, 4) of Linear Algebra lesson 1 as the line (4/3)<span class="m">x</span>, linear in both senses; its lean of about 53.13° from the input axis (bearing 037° from north) and the tangent of an angle, named in plain text for Trigonometry. The perpendicular slope, which the Canopy needs, is not stated anywhere on the page.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the intercept is where the line crosses the input axis. Q2: a horizontal line has no slope. Q3: doubling the input doubles the output for every linear function. Q4: the slope from two points may subtract in mixed orders. Q5: the slope depends on how the axes are drawn. Q6: two different parallel lines meet.</li>
+      <li><strong>Challenges.</strong> Seed 4.1 is hard because the second line, <span class="m">y</span> = <span class="m">x</span>, is not named: the learner must see “the same number” as two lines meeting; Layer 3 converts temperatures but never asks where the scales agree. Branch 4.2 is hard because the two lines are given in different forms, one by two points and one by a slope and an intercept, and both must be brought to <span class="m">mx</span> + <span class="m">c</span> first. Canopy 4.3 is hard because it crosses into Linear Algebra: touching must become a right angle, and a right angle a dot product of 0, before the slope −0.75 and the intercept 6.25 follow; its solution checks by substitution that the line meets the circle only at (3, 4).</li>
+      <li><strong>Plate purposes.</strong> Plate 4.1: two invented taxi fares as two straight lines, built point by point from the distances visited, so that the slope (the amount per kilometre) and the intercept (the fare at 0 km) are seen before they are named, and their meeting point answers the hero prediction. Plate 4.2: rise over run between two dragged points, with the intercept found, a staircase of steps of 1, and a squeezed up axis that changes the look of the line but not its slope. Plate 4.3: two lines on sliders, their meeting point, and parallel lines that never meet.</li>
+      <li><strong>Choices recorded.</strong> The distance, the handles and the run are crimson; taxi A, the rise and the first line of Plate 4.3 grey-blue; taxi B, the line of Plate 4.2 and the second line of Plate 4.3 slate; what is found (the meeting point, the intercept) green, as the leaf's roadmap sets. Plate 4.2's points stay on whole numbers from −5 to 5 and Plate 4.3's slopes move in steps of 0.5 and its intercepts in whole numbers, so that no setting shows the Seed's −40, the Branch's (4, 17) or the Canopy's line. Every number on the page was computed by script, and the In code results were run against the library.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 4.1 to 4.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (lineThrough). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function f1(n){ return P.fmt(n, 1); }
+function f2(n){ return P.fmt(n, 2); }
+function commas(n){ var s = String(Math.round(n)); return s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+var LFONT = '600 13px ' + P.MONO;
+/* keyboard on a canvas: the arrow keys call step(dx, dy, shift) */
+function keys(cv, step){
+  cv.addEventListener('keydown', function(e){
+    var dx = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+    var dy = e.key === 'ArrowDown' ? -1 : e.key === 'ArrowUp' ? 1 : 0;
+    if (dx || dy){ e.preventDefault(); step(dx, dy, e.shiftKey); }
+  });
+}
+/* the rule y = mx + c, written for people */
+function ruleText(m, c, d){
+  var ms = m === 0 ? '' : m === 1 ? 'x' : m === -1 ? '\u2212x' : P.fmt(m, d) + 'x';
+  if (m === 0) return 'y = ' + P.fmt(c, d);
+  if (c === 0) return 'y = ' + ms;
+  return 'y = ' + ms + (c > 0 ? ' + ' : ' \u2212 ') + P.fmt(Math.abs(c), d);
+}
+
+/* ========== Plate 4.1: two taxis ========== */
+(function(){
+  var cv = $('hookCv'), pl = new P.Plane(cv, { x0: -1.5, x1: 12.7, y0: -1.3, y1: 9.3 });
+  var st = $('hookStatus'), sl = $('hookIn');
+  var d = 2, predicted = false, seen = {}, HY = -0.75;
+  function fareA(t){ return 100 + 60 * t; }
+  function fareB(t){ return 250 + 40 * t; }
+  function axes(){
+    var c = pl.ctx, k;
+    c.save(); c.lineWidth = 1; c.strokeStyle = C.grid; c.beginPath();
+    for (k = 0; k <= 12; k++){ var px = Math.round(pl.X(k)) + 0.5; c.moveTo(px, pl.Y(0)); c.lineTo(px, pl.Y(9)); }
+    for (k = 0; k <= 9; k++){ var py = Math.round(pl.Y(k)) + 0.5; c.moveTo(pl.X(0), py); c.lineTo(pl.X(12), py); }
+    c.stroke();
+    c.strokeStyle = C.muted; c.lineWidth = 1.5; c.beginPath();
+    c.moveTo(pl.X(0), pl.Y(0)); c.lineTo(pl.X(12.4), pl.Y(0)); c.moveTo(pl.X(0), pl.Y(0)); c.lineTo(pl.X(0), pl.Y(9.1)); c.stroke();
+    c.fillStyle = C.muted; c.font = '10.5px ' + P.MONO; c.textAlign = 'center'; c.textBaseline = 'top';
+    for (k = 0; k <= 12; k += 2) c.fillText(String(k), pl.X(k), pl.Y(0) + 4);
+    c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (k = 2; k <= 8; k += 2) c.fillText(String(k * 100), pl.X(0) - 4, pl.Y(k));
+    c.font = '11px ' + P.MONO; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText('km', pl.X(12.4), pl.Y(0) - 3);
+    c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText('rupees', pl.X(0) + 5, pl.Y(9.25));
+    c.restore();
+  }
+  function draw(){
+    pl.fit(); axes();
+    var a = fareA(d), b = fareB(d);
+    if (predicted){
+      pl.line(0, fareA(0) / 100, 12, fareA(12) / 100, C.av, { w: 3 });
+      pl.line(0, fareB(0) / 100, 12, fareB(12) / 100, C.res, { w: 3 });
+      pl.text('A', 12, fareA(12) / 100, C.av, { font: LFONT, dx: 4, dy: -12 });
+      pl.text('B', 12, fareB(12) / 100, C.res, { font: LFONT, dx: 4, dy: 12 });
+    } else {
+      Object.keys(seen).forEach(function(k){ var t = Number(k); pl.dot(t, fareA(t) / 100, 3.5, C.av); pl.dot(t, fareB(t) / 100, 3, C.res, { square: true }); });
+    }
+    pl.line(d, 0, d, 9, C.v, { w: 2.5, dash: [7, 6] });
+    pl.dot(d, HY, 11, C.v, { ring: true, fill: C.v, lw: 3 });
+    pl.dot(d, HY, 4, C.paper);
+    pl.dot(d, a / 100, 7, C.av, { ring: true, fill: C.av, lw: 2 });
+    pl.dot(d, b / 100, 6, C.res, { square: true });
+    if (predicted){
+      pl.dot(7.5, 5.5, 6, C.eig);
+      pl.text('(7.5, 550)', 7.5, 5.5, C.eig, { font: LFONT, dx: -44, dy: -14 });
+    } else {
+      pl.text('A', d, a / 100, C.av, { font: LFONT, dx: a >= b ? 0 : 0, dy: a >= b ? -16 : 16 });
+      pl.text('B', d, b / 100, C.res, { font: LFONT, dy: a >= b ? 16 : -16 });
+    }
+    $('hookOut').textContent = f1(d);
+    $('hkA').textContent = commas(a) + ' rupees';
+    $('hkB').textContent = commas(b) + ' rupees';
+    var gap = Math.round(Math.abs(a - b));
+    $('hkC').textContent = gap === 0 ? 'neither: they cost the same' : (a < b ? 'taxi A' : 'taxi B') + ', by ' + gap + ' rupees';
+    st.className = 'status';
+    if (!predicted){ st.textContent = 'At ' + f1(d) + ' km taxi A costs ' + commas(a) + ' rupees and taxi B ' + commas(b) + '. Visit other distances, then answer the prediction above.'; return; }
+    if (gap === 0){ st.className = 'status on'; st.textContent = 'At 7.5 km both taxis cost 550 rupees: the two lines meet. Before it taxi A is cheaper, after it taxi B.'; }
+    else st.textContent = 'At ' + f1(d) + ' km taxi ' + (a < b ? 'A' : 'B') + ' is cheaper by ' + gap + ' rupees. Each kilometre adds 60 rupees to taxi A and 40 to taxi B.';
+  }
+  function setD(v){
+    var s = predicted ? 0.1 : 1;
+    d = Math.round(P.clamp(v, 0, 12) / s) * s; d = Math.round(d * 10) / 10;
+    if (!predicted) seen[d] = true;
+    sl.value = String(d); draw();
+  }
+  P.draggable(pl, function(){ return [{ id: 'h', x: d, y: HY }]; }, function(id, px){ setD(px); });
+  keys(cv, function(dx, dy){ setD(d + (dx || dy) * (predicted ? 0.1 : 1)); });
+  sl.addEventListener('input', function(){ setD(Number(sl.value)); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ if (predicted) return; predicted = true; sl.step = '0.1'; draw(); }); });
+  seen[d] = true;
+  P.watch(cv, draw);
+  draw();
+})();
+
+/* ========== Plate 4.2: rise over run ========== */
+(function(){
+  var cv = $('riseCv'), st = $('riseStatus');
+  var BOX = { x0: -5.5, x1: 5.5, y0: -5.5, y1: 5.5 }, SQ = { x0: -5.5, x1: 5.5, y0: -11, y1: 11 };
+  var pl = new P.Plane(cv, BOX);
+  var p = [-2, -1], q = [2, 1], steps = false, squeeze = false;
+  function snap(v){ return Math.round(P.clamp(v, -5, 5)); }
+  function draw(){
+    pl.r = squeeze ? SQ : BOX; pl.fit(); pl.grid({ every: squeeze ? 4 : 2, names: ['x', 'y'] });
+    var run = q[0] - p[0], rise = q[1] - p[1], lt = lineThrough(p, q);
+    if (lt && !(run === 0 && rise === 0)){
+      var m = lt[0], c = lt[1];
+      pl.line(-6, m * -6 + c, 6, m * 6 + c, C.res, { w: 3 });
+      if (steps && Math.abs(run) <= 10){
+        var dir = run > 0 ? 1 : -1, k;
+        for (k = 0; k < Math.abs(run); k++){
+          var x0 = p[0] + k * dir, y0 = m * x0 + c;
+          pl.line(x0, y0, x0 + dir, y0, C.v, { w: 2 });
+          pl.line(x0 + dir, y0, x0 + dir, y0 + m * dir, C.av, { w: 2 });
+        }
+      } else {
+        pl.line(p[0], p[1], q[0], p[1], C.v, { w: 2.5, dash: [6, 5] });
+        pl.line(q[0], p[1], q[0], q[1], C.av, { w: 2.5, dash: [6, 5] });
+      }
+      pl.dot(0, c, 6.5, C.eig);
+      pl.text('c', 0, c, C.eig, { font: LFONT, dx: -14, dy: -10 });
+    } else if (run === 0 && rise !== 0){
+      pl.line(p[0], -12, p[0], 12, C.res, { w: 3, dash: [8, 6] });
+    }
+    [['P', p], ['Q', q]].forEach(function(h){
+      pl.dot(h[1][0], h[1][1], 11, C.v, { ring: true, fill: C.v, lw: 3 });
+      pl.dot(h[1][0], h[1][1], 4, C.paper);
+      pl.text(h[0], h[1][0], h[1][1], C.v, { font: LFONT, dx: 18, dy: -14 });
+    });
+    $('rsRR').textContent = P.fmt(run) + ', ' + P.fmt(rise);
+    st.className = 'status';
+    if (run === 0 && rise === 0){
+      $('rsM').textContent = '\u2014'; $('rsC').textContent = '\u2014'; $('rsF').textContent = '\u2014';
+      st.textContent = 'P and Q are on the same point. Two different points are needed to fix a line.'; return;
+    }
+    if (!lt){
+      $('rsM').textContent = 'none: the run is 0'; $('rsC').textContent = '\u2014'; $('rsF').textContent = 'x = ' + P.fmt(p[0]);
+      st.className = 'status off'; st.textContent = 'P and Q are one above the other: a vertical line. It has no slope, and it is not the graph of a function.'; return;
+    }
+    var exactM = Math.abs(lt[0] * 100 - Math.round(lt[0] * 100)) < 1e-9, exactC = Math.abs(lt[1] * 100 - Math.round(lt[1] * 100)) < 1e-9;
+    $('rsM').textContent = P.fmt(rise) + ' \u00f7 ' + P.fmt(run) + (exactM ? ' = ' : ' \u2248 ') + f2(lt[0]);
+    $('rsC').textContent = (exactC ? '' : '\u2248 ') + f2(lt[1]);
+    $('rsF').textContent = (exactM && exactC ? '' : '\u2248 ') + ruleText(Number(lt[0].toFixed(2)), Number(lt[1].toFixed(2)), 2);
+    if (lt[0] === 0) st.textContent = 'A flat line: the rise is 0 for any run, so the slope is 0. The output is ' + f2(lt[1]) + ' for every input.';
+    else st.textContent = 'From P to Q the line runs ' + P.fmt(run) + ' and rises ' + P.fmt(rise) + ': ' + (exactM ? '' : 'about ') + f2(lt[0]) + ' for each step of 1. It crosses the output axis at ' + (exactC ? '' : 'about ') + f2(lt[1]) + '.' + (squeeze ? ' The up axis is squeezed: the line looks flatter, and the slope is the same.' : '');
+  }
+  P.draggable(pl, function(){ return [{ id: 'q', x: q[0], y: q[1] }, { id: 'p', x: p[0], y: p[1] }]; }, function(id, x, y){
+    var np = [snap(x), snap(y)]; if (id === 'p') p = np; else q = np; draw();
+  });
+  keys(cv, function(dx, dy, shift){ var h = shift ? p : q; h[0] = snap(h[0] + dx); h[1] = snap(h[1] + dy); draw(); });
+  $('riseSteps').addEventListener('click', function(){ steps = !steps; this.setAttribute('aria-pressed', String(steps)); draw(); });
+  $('riseSqueeze').addEventListener('click', function(){ squeeze = !squeeze; this.setAttribute('aria-pressed', String(squeeze)); draw(); });
+  $('riseReset').addEventListener('click', function(){ p = [-2, -1]; q = [2, 1]; draw(); });
+  P.watch(cv, draw);
+  draw();
+})();
+
+/* ========== Plate 4.3: where two lines meet ========== */
+(function(){
+  var cv = $('meetCv'), pl = new P.Plane(cv, { x0: -8.5, x1: 8.5, y0: -8.5, y1: 8.5 }), st = $('meetStatus');
+  var S = { m: $('mSl'), c: $('cSl'), n: $('nSl'), d: $('dSl') };
+  function val(k){ return Number(S[k].value); }
+  function draw(){
+    var m = val('m'), c = val('c'), n = val('n'), d = val('d');
+    ['m', 'c', 'n', 'd'].forEach(function(k){ $(k + 'Out').textContent = P.fmt(val(k)); });
+    pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    pl.line(-9, m * -9 + c, 9, m * 9 + c, C.av, { w: 3.5 });
+    pl.line(-9, n * -9 + d, 9, n * 9 + d, C.res, { w: 2.5 });
+    $('mtA').textContent = ruleText(m, c, 2);
+    $('mtB').textContent = ruleText(n, d, 2);
+    st.className = 'status';
+    if (m === n){
+      if (c === d){ $('mtP').textContent = 'everywhere: one line'; st.textContent = 'The same slope and the same intercept: the two rules are one line, and they meet above every input.'; }
+      else { $('mtP').textContent = 'never: parallel'; st.className = 'status off'; st.textContent = 'The same slope, ' + P.fmt(m) + ': the lines are parallel. Above every input the grey-blue line is ' + P.fmt(c - d) + ' from the slate one, so they never meet.'; }
+      return;
+    }
+    var x = (d - c) / (m - n), y = m * x + c, on = Math.abs(x) <= 8.5 && Math.abs(y) <= 8.5;
+    if (on){ pl.dot(x, y, 7, C.eig); pl.dot(x, y, 2.5, C.paper); }
+    var exact = Math.abs(x * 100 - Math.round(x * 100)) < 1e-9 && Math.abs(y * 100 - Math.round(y * 100)) < 1e-9;
+    $('mtP').textContent = (exact ? '' : '\u2248 ') + P.pair(x, y, 2) + (on ? '' : ', off the plate');
+    if (on) st.className = 'status on';
+    st.textContent = 'At the input 0 the slate line is ' + (d === c ? 'level with' : P.fmt(Math.abs(d - c)) + (d > c ? ' above' : ' below')) + ' the grey-blue one, and each step of 1 to the right changes that gap by ' + P.fmt(n - m) + '. The gap is 0 at the input ' + (exact ? '' : 'about ') + f2(x) + '.';
+  }
+  Object.keys(S).forEach(function(k){ S[k].addEventListener('input', draw); });
+  P.watch(cv, draw);
+  draw();
+})();
+});
+</script>
+</body>
+</html>

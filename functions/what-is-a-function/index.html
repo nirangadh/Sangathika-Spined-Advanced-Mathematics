@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="functions">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>What is a function? Input and output, visually | Sangathika</title>
+<meta name="description" content="A function takes each input to exactly one output, by a fixed rule. Feed a number to three machines, predict which are functions, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/functions/what-is-a-function/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="What is a function? Input and output, visually">
+<meta property="og:description" content="A function takes each input to exactly one output, by a fixed rule. Feed a number to three machines, predict which are functions, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/functions/what-is-a-function/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/functions-what-is-a-function.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the The machine: what a function is lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The machine: what a function is","description":"A function takes each input to exactly one output, by a fixed rule. Feed a number to three machines, predict which are functions, then see why.","url":"https://www.sangathika.com/functions/what-is-a-function/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"function","url":"https://www.sangathika.com/functions/#term-function"},{"@type":"DefinedTerm","name":"input","url":"https://www.sangathika.com/functions/#term-input"},{"@type":"DefinedTerm","name":"output","url":"https://www.sangathika.com/functions/#term-output"},{"@type":"DefinedTerm","name":"machine","url":"https://www.sangathika.com/functions/#term-machine"},{"@type":"DefinedTerm","name":"run","url":"https://www.sangathika.com/functions/#term-run"},{"@type":"DefinedTerm","name":"arrow diagram","url":"https://www.sangathika.com/functions/#term-arrow-diagram"}],"isPartOf":{"@type":"Course","name":"Functions","url":"https://www.sangathika.com/functions/"},"position":1,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://www.sangathika.com/assets/cards/functions-what-is-a-function.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Functions","item":"https://www.sangathika.com/functions/"},{"@type":"ListItem","position":3,"name":"The machine: what a function is","item":"https://www.sangathika.com/functions/what-is-a-function/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* the machine plates: plain SVG, scaled to their box */
+.fsvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#hookSvg{max-width:30rem;align-self:center;aspect-ratio:360/330}
+#arrowSvg{aspect-ratio:300/250}
+.fsvg .hit{cursor:pointer;outline:none}
+.fsvg .hit .ring{opacity:0}
+.fsvg .hit:focus-visible .ring{opacity:1}
+/* Plate 1.3: every machine as a small arrow diagram */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.5rem;min-height:120px}
+.mgrid figure{margin:0;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:.25rem}
+.mgrid figure.only{border:2px solid var(--eig)}
+.mgrid svg{display:block;width:100%;height:auto;aspect-ratio:100/86}
+/* the input and output table in Layer 2 */
+.io th:first-child,.io td:first-child{color:var(--muted)}
+.io td{font-family:var(--f-display);font-size:1.05rem}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Functions</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Functions · lesson 1</p>
+    <h1>The machine: what a function is</h1>
+    <p class="idea">A <strong>function</strong> takes each input to exactly one output, by a fixed rule.</p>
+    <p class="lede">What makes a rule a function? The plate holds three machines. Each one takes the number you feed in and follows its rule: square it, round it to the nearest 10, or find a number whose square is the input. Move the slider to feed in 9. The first two machines answer at once. Then predict which of the three are functions.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>A function gives exactly one output for each input. Feed 9 into each machine. Which machines are functions?</p><div class="opts"><button class="opt" type="button" data-correct>Machines 1 and 2</button><button class="opt" type="button">Only machine 1: rounding loses the input</button><button class="opt" type="button">All three</button><button class="opt" type="button">None of them</button></div><p class="fb" hidden aria-live="polite">Machines 1 and 2. Squaring sends 9 to 81, and rounding sends 9 to 10: one output each time, whatever the input. Rounding does lose the input, since every number from 5 to 14 rounds to 10, but a function may send many inputs to one output. Machine 3 has two answers for 9, because 3 × 3 = 9 and (−3) × (−3) = 9. One input with two outputs is not a function. In the plate, machine 3 now shows both of its outputs, and the two functions are outlined in green.</p></div>
+    </div>
+    <p class="prereq">Before you start: arithmetic, negative numbers and squares. This is the first lesson of the leaf. The two words it needs from sets, a set and a pair, are taught where they are first used.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1-1">
+    <p class="plate-title"><b>Plate 1.1</b> · Which are machines?</p>
+    <svg class="fsvg" id="hookSvg" viewBox="0 0 360 330" role="img" aria-labelledby="hookTitle"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="hookTitle">Three machines drawn as boxes, one above the other. The same number goes into each from the left, and each box sends its output to the right. Machine 1 squares its input, machine 2 rounds it to the nearest 10, and machine 3 finds a number whose square is the input.</title></svg>
+    <div class="ctl">
+      <label for="feed">Feed in the input <output id="feedOut">9</output></label>
+      <input type="range" id="feed" min="0" max="100" step="1" value="9">
+    </div>
+    <div class="row" role="group" aria-label="Plate controls">
+      <button class="tog" type="button" id="feedLess">One less</button>
+      <button class="tog" type="button" id="feedMore">One more</button>
+      <button class="tog" type="button" id="feedNine">Feed 9</button>
+    </div>
+    <dl class="ro">
+      <dt>Machine 1</dt><dd id="out1"></dd>
+      <dt>Machine 2</dt><dd id="out2"></dd>
+      <dt>Machine 3</dt><dd id="out3"></dd>
+    </dl>
+    <p class="status" id="hookStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1.1: move the slider, or press the buttons, to feed one number into all three machines at once. Machines 1 and 2 answer at once; machine 3 answers after the prediction. Keyboard: Tab to the slider and use the arrow keys.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built current"><a href="../what-is-a-function/" title="Lesson 1: The machine" aria-label="Lesson 1: The machine" aria-current="page">01</a></li><li class="built"><a href="../domain-and-range/" title="Lesson 2: What goes in, what comes out" aria-label="Lesson 2: What goes in, what comes out">02</a></li><li class="built"><a href="../graph-of-a-function/" title="Lesson 3: Drawing the machine" aria-label="Lesson 3: Drawing the machine">03</a></li><li class="built"><a href="../linear-functions/" title="Lesson 4: Straight lines" aria-label="Lesson 4: Straight lines">04</a></li><li><span title="Lesson 5: One after another" aria-label="Lesson 5: One after another">05</span></li><li><span title="Lesson 6: No two share" aria-label="Lesson 6: No two share">06</span></li><li><span title="Lesson 7: Running backwards" aria-label="Lesson 7: Running backwards">07</span></li><li><span title="Lesson 8: Moving the graph" aria-label="Lesson 8: Moving the graph">08</span></li><li><span title="Lesson 9: Arches and bowls" aria-label="Lesson 9: Arches and bowls">09</span></li><li><span title="Lesson 10: Pieces and corners" aria-label="Lesson 10: Pieces and corners">10</span></li><li><span title="Lesson 11: Going up, going down" aria-label="Lesson 11: Going up, going down">11</span></li><li><span title="Lesson 12: How fast it changes" aria-label="Lesson 12: How fast it changes">12</span></li><li><span title="Lesson 13: Two inputs" aria-label="Lesson 13: Two inputs">13</span></li><li><span title="Lesson 14: Lines of equal height" aria-label="Lesson 14: Lines of equal height">14</span></li><li><span title="Lesson 15: Round and round" aria-label="Lesson 15: Round and round">15</span></li><li><span title="Lesson 16: Again and again" aria-label="Lesson 16: Again and again">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>One input, one output</a></li>
+    <li><a href="#l2"><span>2</span>f(x), pairs and arrows</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: programs and tables</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: rules with no formula</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: counting machines</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">What a function does: one input in, one output out</h2>
+  </div>
+  <div class="prose">
+    <p>A <a href="../#term-function">function</a> is a rule that takes an <a href="../#term-input">input</a> and gives back exactly one <a href="../#term-output">output</a>. That is the whole definition, and the rest of this lesson unpacks it. Some books say a map or a mapping for the same thing. This leaf also calls a function a <a href="../#term-machine">machine</a>: a box with a rule inside, where an input goes in at one side and its output comes out at the other. Feeding an input in is a <a href="../#term-run">run</a> of the machine.</p>
+    <p><strong>One output for each input.</strong> Run machine 1 on 9 as often as you like: it gives 81 every time. Machine 3 is different. Fed 9, it has two honest answers, 3 and −3, and nothing in its rule says which one to give. A rule that can give two outputs for one input is not a function, however sensible it sounds.</p>
+    <p><strong>Sharing is allowed.</strong> Machine 1 sends both 3 and −3 to the same output, 9, and machine 2 sends every input from 5 to 14 to 10. That is allowed. The rule is one output for each input, not one input for each output. Many inputs may land on one output; one input may never land on two.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: feed machine 2 the inputs 44 and 45. Do they share an output?</summary>
+    <p>No. 44 rounds to 40, and 45 rounds to 50, because a number halfway between two tens rounds up. The inputs 35 to 44 are the ones that share the output 40. Try it in Plate 1.1 with One less and One more.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A vending machine, and a function</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A shop</p>
+        <h3>The vending machine</h3>
+        <p>Each button gives one snack. Press the same button and you get the same snack, every time. Two buttons may hold the same snack.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A function</p>
+        <h3>Machine 1</h3>
+        <p>Each input gives one output. Feed in 3 and you get 9, every time. Two inputs may give the same output: 3 and −3 both give 9.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both answer each choice with one thing, and both allow sharing. The comparison breaks in one place. A vending machine can run out, jam, or take the coin and give nothing. A function never does: it answers every input it accepts, every time, with the same output. Which inputs a machine accepts is the question of <a href="../domain-and-range/">lesson 2, domain and range</a>.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A rule sends each number to a number 1 away from it, above or below. Fed 5, it may give 4 or 6. Is the rule a function?</p><div class="opts"><button class="opt" type="button">Yes: it always gives a number</button><button class="opt" type="button" data-correct>No: the input 5 has two possible outputs</button><button class="opt" type="button">Yes, because 4 and 6 are both correct</button></div><p class="fb" hidden aria-live="polite">A function gives exactly one output for each input. This rule allows both 4 and 6 for the input 5, and nothing in it chooses between them, so it is not a function. The rule add 1, which always gives 6 for 5, is a function.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The rule "the last digit" sends 13 to 3 and 23 to 3. Can it be a function?</p><div class="opts"><button class="opt" type="button">No: two inputs share the output 3</button><button class="opt" type="button" data-correct>Yes: each input still has exactly one output</button><button class="opt" type="button">Only if 13 and 23 count as one input</button></div><p class="fb" hidden aria-live="polite">Sharing an output is allowed. Each whole number has exactly one last digit, so each input has one output, and that is all a function asks. Many inputs landing on one output is fine; one input landing on two outputs is not.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Writing a function: f(x), pairs and arrow diagrams</h2>
+  </div>
+  <div class="prose">
+    <p>A function is usually given a one-letter name, most often <span class="m">f</span>. Its output for the input <span class="m">x</span> is written <span class="m">f</span>(<span class="m">x</span>) and read “f of <span class="m">x</span>”. The brackets hold the input. They do not mean multiply: <span class="m">f</span> is the name of a machine, not a number. If <span class="m">f</span> squares its input, then</p>
+  </div>
+  <div class="eq big" aria-label="f of x equals x squared, so f of 3 is 9 and f of minus 3 is 9.">
+    <span style="white-space:nowrap"><span class="m">f</span>(<span class="m">x</span>) = <span class="m">x</span><sup>2</sup>,</span> <span style="white-space:nowrap"><span class="m">f</span>(3) = 9,</span> <span style="white-space:nowrap"><span class="m">f</span>(−3) = 9.</span>
+  </div>
+  <div class="prose">
+    <p><span class="m">f</span>(3) = 9 says: the machine <span class="m">f</span>, fed 3, gives 9. The same rule can be written <span class="m">x</span> ↦ <span class="m">x</span><sup>2</sup>, read “<span class="m">x</span> goes to <span class="m">x</span> squared”. The arrow ↦ points from an input to its output.</p>
+    <p><strong>A function as a set of pairs.</strong> Each run of a machine gives a pair: the input first, then its output, written (3, 9). This is an <a href="../../graphs/#term-ordered-pair">ordered pair</a>: the order matters, because (3, 9) says that 3 goes to 9, while (9, 3) would say that 9 goes to 3. A <a href="../../graphs/#term-set">set</a> is a collection with a test for membership, written in braces, as <a href="../../graphs/vertices-and-edges/">Graphs lesson 1, vertices and edges</a>, first used it. Squaring on the four inputs −2, −1, 1 and 2 is the set of pairs</p>
+  </div>
+  <div class="eq" aria-label="The pairs minus 2 and 4, minus 1 and 1, 1 and 1, 2 and 4.">
+    <span style="white-space:nowrap">{(−2, 4), (−1, 1),</span> <span style="white-space:nowrap">(1, 1), (2, 4)}.</span>
+  </div>
+  <div class="prose">
+    <p>So a function is a set of pairs (input, output) in which no input appears twice with different outputs. That is the definition of Layer 1, written as pairs.</p>
+    <p><strong>Three ways to give one function.</strong> A rule (square it), a table of inputs and outputs, and an <a href="../#term-arrow-diagram">arrow diagram</a>, with an arrow from each input to its output. All three give the same pairs. Here is the table:</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="io">
+      <thead><tr><th>Input <span class="m">x</span></th><th>−2</th><th>−1</th><th>1</th><th>2</th></tr></thead>
+      <tbody><tr><td>Output <span class="m">f</span>(<span class="m">x</span>)</td><td>4</td><td>1</td><td>1</td><td>4</td></tr></tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>An arrow diagram makes the test easy to see. A function has exactly one arrow leaving each input. Arrows may meet at an output, and an output may have no arrow at all.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 1.2, press Any output above it. How many arrows leave the input 1, and is the rule a function?</summary>
+    <p>Three arrows leave 1, to 2, 3 and 4, since all three are above 1. One input with three outputs is enough: the rule is not a function. Press Square it for a rule that is, with two pairs of arrows meeting at 1 and at 4.</p>
+  </details>
+  <div class="plate" id="plate-1-2">
+    <p class="plate-title"><b>Plate 1.2</b> · Arrows from inputs to outputs</p>
+    <div class="pgrid">
+      <div class="side-col">
+        <svg class="fsvg drag" id="arrowSvg" viewBox="0 0 300 250" role="group" aria-labelledby="arrowTitle"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="arrowTitle">Four inputs, −2, −1, 1 and 2, in a column on the left, and four outputs, 1, 2, 3 and 4, in a column on the right, with arrows from inputs to outputs.</title></svg>
+      </div>
+      <div class="side-col">
+        <p>Tap an input on the left, then an output on the right, to draw an arrow between them. Do the same again to take the arrow away. You may also drag from an input to an output.</p>
+        <p class="small">Keyboard: Tab to an input and press Enter, then Tab to an output and press Enter.</p>
+        <div class="row" role="group" aria-label="Start from">
+          <button class="tog" type="button" data-a="square" aria-pressed="true">Square it</button>
+          <button class="tog" type="button" data-a="above" aria-pressed="false">Any output above it</button>
+          <button class="tog" type="button" data-a="none" aria-pressed="false">No arrows</button>
+        </div>
+        <dl class="ro">
+          <dt>Pairs</dt><dd id="arPairs"></dd>
+          <dt>Arrows out</dt><dd id="arOut"></dd>
+          <dt>Function?</dt><dd id="arVerdict"></dd>
+        </dl>
+        <p class="status" id="arStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, begins with one function. <code>isFunction</code> takes a list of pairs, each written [input, output], and says whether they describe a function: it answers false as soon as one input appears with two different outputs. Plate 1.2 calls it on the arrows you draw. It checks only the pairs it is given. Whether every input you had in mind has a pair is a separate question, which <a href="../domain-and-range/">lesson 2, domain and range</a>, takes up.</p>
+<pre><code>isFunction([[-2, 4], [-1, 1], [1, 1], [2, 4]])   // true: inputs may share an output
+isFunction([[9, 3], [9, -3]])                    // false: 9 has two outputs
+isFunction([[5, 1], [6, 2], [5, 1]])             // true: one pair, written twice</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>A function <span class="m">g</span> is given by <span class="m">g</span>(<span class="m">x</span>) = <span class="m">x</span> + 5. What does <span class="m">g</span>(2) mean?</p><div class="opts"><button class="opt" type="button"><span class="m">g</span> multiplied by 2</button><button class="opt" type="button" data-correct>The output of <span class="m">g</span> for the input 2, which is 7</button><button class="opt" type="button">The input that gives the output 2</button></div><p class="fb" hidden aria-live="polite">The brackets hold the input: <span class="m">g</span>(2) is what the machine <span class="m">g</span> gives when it is fed 2, and 2 + 5 = 7. <span class="m">g</span> is the name of a machine, not a number, so “<span class="m">g</span> times 2” has no meaning. The input that gives the output 2 is a different question, about running the machine backwards, which lesson 7 asks.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>You read that <span class="m">f</span>(3) = 7. Which sentence says the same thing?</p><div class="opts"><button class="opt" type="button"><span class="m">f</span> = 7 ÷ 3</button><button class="opt" type="button" data-correct>The pair (3, 7) belongs to <span class="m">f</span>: fed 3, it gives 7</button><button class="opt" type="button">The pair (7, 3) belongs to <span class="m">f</span></button></div><p class="fb" hidden aria-live="polite"><span class="m">f</span>(3) = 7 says that the machine <span class="m">f</span> sends the input 3 to the output 7, so (3, 7) is one of its pairs, input first. Dividing 7 by 3 reads <span class="m">f</span>(3) as <span class="m">f</span> times 3, which it is not. The pair (7, 3) would say that 7 goes to 3, which <span class="m">f</span>(3) = 7 does not tell you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: when a function in a program is a function in this sense; rules with no formula, and the same rule on other inputs; and counting every machine from a few inputs to a few outputs. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Functions in programs, in tables, and machines for arrows</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See when a function in a program is a function in this sense, and meet two other kinds of machine.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Functions in a program.</strong> Most programming languages have functions too: named pieces of code that take inputs and return a value. A function in a program is a function in this lesson's sense when it returns the same output whenever it is given the same input, and does nothing else on the way. Programmers call such a function pure. Code that squares a number is pure: given 9, it returns 81 today, tomorrow and on every computer.</p>
+    <p><strong>When a program's function is not one.</strong> Code that returns the hour shown on the computer's clock, or a random whole number from 1 to 6, can give a different output each time it runs on the same input. Such code is useful, but it is not a function in this sense: one input, two outputs. This is also why a test that runs a piece of code twice and expects the same answer can rely on a pure function and not on the others.</p>
+    <p><strong>A lookup table.</strong> A list that gives each student number beside one mark is a function from student numbers to marks, with no formula at all. Computers store many functions this way: as a table to look up, not a rule to work out.</p>
+    <p><strong>Machines whose inputs are arrows.</strong> In <a href="../../linear-algebra/linear-transformations/">Linear Algebra lesson 7, matrices as machines</a>, a machine takes in an arrow and gives one arrow back. That is a function too: its inputs and outputs are arrows instead of numbers, and its rule is a matrix. Those machines are special, because they keep the origin fixed and the grid lines parallel and evenly spaced. But each one still gives exactly one output for each input, which is what makes it a machine in the sense of this lesson.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: a weather app has code that takes a city's name and returns the temperature there now. Fed “Kandy” at 6 in the morning and again at noon, does it give one output?</summary>
+    <p>Not as a rule from names to temperatures: the same input can give two outputs at the two times. It becomes a function once the time is an input too: for each pair (city, time) there is one temperature. Adding the missing input is the usual repair, and lesson 13 of this leaf takes functions of two inputs.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A program's code takes a name and returns “Good morning, ” and the name before noon, and “Good afternoon, ” and the name after noon. As a rule from names to greetings, is it a function?</p><div class="opts"><button class="opt" type="button">Yes: it always returns a greeting</button><button class="opt" type="button" data-correct>No: the same name can give two different greetings</button><button class="opt" type="button">Yes: the program calls it a function</button></div><p class="fb" hidden aria-live="polite">A function in this sense gives one output for each input. Fed the same name before and after noon, this code returns two different greetings, so as a rule from names to greetings it is not a function. Programs use the word function for any named piece of code; the mathematical word asks for more. With the time as a second input, it would be one.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Rules with no formula, and the same rule on other inputs</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Meet functions with no formula, see why many to one is fine and one to many is not, and change a rule's inputs.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <ol class="steps">
+    <li><div>
+      <p><strong>No formula needed.</strong> The rule “the number of letters in a word” sends cat to 3, dog to 3 and seven to 5. There is no formula in <span class="m">x</span>, and it is still a function: each word has one number of letters. A function needs a rule that gives one output for each input. A formula is one way to write that rule, not the only way.</p>
+    </div></li>
+    <li><div>
+      <p><strong>Many to one, never one to many.</strong> Cat and dog share the output 3: many inputs, one output, which is allowed. The reverse rule, “a word with this many letters”, sends 3 to cat, dog, sun and many more: one input, many outputs, which is not a function.</p>
+    </div></li>
+    <li><div>
+      <p><strong>The same rule on other inputs.</strong> “Round to the nearest 10” on the whole numbers from 0 to 100 takes 101 inputs and gives 11 outputs: 0, 10, 20 and so on up to 100. The same rule on every number, 3.7 and −12 included, is a different function, because it takes different inputs. A function is its rule together with the inputs it takes. <a href="../domain-and-range/">Lesson 2, domain and range</a>, gives that set of inputs its name.</p>
+    </div></li>
+  </ol>
+  <details class="predict">
+    <summary>Predict first: is “the first letter of a word” a function from words to letters? And is “a word that starts with this letter” a function from letters to words?</summary>
+    <p>The first is: each word has one first letter, and many words share each letter. The second is not: the letter c gives cat, cup, cold and more, which is one input with many outputs.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>A rule sends each student in a class to the month of their birthday. It has no formula. Is it a function?</p><div class="opts"><button class="opt" type="button">No: a function needs a formula</button><button class="opt" type="button" data-correct>Yes: each student has exactly one birthday month</button><button class="opt" type="button">No: many students share a month</button></div><p class="fb" hidden aria-live="polite">A function needs a rule that gives one output for each input, and every student has exactly one birthday month. No formula is needed, and many students sharing a month is allowed. Turned round, from months to students, the rule would not be a function, because one month can give many students.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">How many machines: every function from a few inputs</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">List every function from one or two inputs to a few outputs, and mark the ones in which no two inputs share.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>A machine with only a few inputs and a few outputs can be listed in full. Take the inputs A and B and the outputs 0 and 1. A machine must send A somewhere and B somewhere, one arrow each, and two machines are different when some input goes to a different output. Plate 1.3 draws every such machine.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: how many different machines send the inputs A and B to the outputs 0 and 1?</summary>
+    <p>4. Both to 0; both to 1; A to 0 and B to 1; A to 1 and B to 0. Press Inputs A and B and Outputs 0 and 1 in Plate 1.3 to see all four.</p>
+  </details>
+  <div class="plate" id="plate-1-3">
+    <p class="plate-title"><b>Plate 1.3</b> · Count the machines</p>
+    <div class="row" role="group" aria-label="Inputs">
+      <button class="tog" type="button" data-ni="1" aria-pressed="true">Input A</button>
+      <button class="tog" type="button" data-ni="2" aria-pressed="false">Inputs A and B</button>
+    </div>
+    <div class="row" role="group" aria-label="Outputs" style="margin-top:.5rem">
+      <button class="tog" type="button" data-no="1" aria-pressed="false">Output 0</button>
+      <button class="tog" type="button" data-no="2" aria-pressed="true">Outputs 0 and 1</button>
+      <button class="tog" type="button" data-no="3" aria-pressed="false">Outputs 0, 1 and 2</button>
+    </div>
+    <div class="row" role="group" aria-label="Mark" style="margin:.5rem 0">
+      <button class="tog" type="button" id="markShare" aria-pressed="false">Mark machines where no two inputs share</button>
+    </div>
+    <div class="mgrid" id="mgrid" role="img" aria-label="Every machine from the chosen inputs to the chosen outputs, each drawn as a small arrow diagram."></div>
+    <dl class="ro" style="margin-top:.6rem">
+      <dt>Machines</dt><dd id="mCount"></dd>
+      <dt>No two share</dt><dd id="mOnly"></dd>
+    </dl>
+    <p class="status" id="mStatus" aria-live="polite"></p>
+  </div>
+  <div class="prose">
+    <p>With one output there is exactly one machine, however many inputs: every input must go to it. Now press Mark machines where no two inputs share. From A and B to 0 and 1, two of the four are marked: A to 0 with B to 1, and A to 1 with B to 0. In those two, each output names the one input that reached it, so the machine could be run backwards. Lesson 6 of this leaf, one-to-one functions, starts from exactly these machines.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">A function, or machine, takes each input to exactly one output by a fixed rule. Two inputs may share an output; one input may never have two. <span class="m">f</span>(<span class="m">x</span>) names the output for the input <span class="m">x</span>, and one function can be given as a rule, a table, a set of pairs or an arrow diagram.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1-1" data-level="seed" data-mode="number" data-answer="7">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The missing output</h3></div>
+  <p class="needs">Needs: this lesson (a function as a set of pairs, Layer 2).</p>
+  <p>The pairs (1, 4), (2, 7), (3, 4) and (2, <span class="m">m</span>) all belong to one function. What is <span class="m">m</span>?</p>
+  <form class="commit"><label><span>The number <span class="m">m</span></span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Which input appears more than once in the list?</p></details><details class="hint"><summary>Hint 2</summary><p>The input 2 appears in (2, 7) and in (2, <span class="m">m</span>).</p></details><details class="hint"><summary>Hint 3</summary><p>A function gives each input exactly one output. What must the output of 2 be?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The input 2 appears twice. A function gives each input exactly one output, and the pair (2, 7) already says that the output for 2 is 7. So (2, <span class="m">m</span>) must be the same pair, and <span class="m">m</span> = <strong>7</strong>. The pairs (1, 4) and (3, 4) share an output, which is allowed and tells you nothing about <span class="m">m</span>.</p><p>The step that matters is the reframe: a repeated input forces its output. The pairs that catch the eye, the two that end in 4, are the ones that do not matter.</p></details>
+</article>
+<article class="challenge" id="challenge-1-2" data-level="branch" data-mode="number" data-answer="64">
+  <div class="chead"><span class="chip branch">Branch</span><h3>How many machines</h3></div>
+  <p class="needs">Needs: this lesson, and Layer 5 (counting machines).</p>
+  <p>How many functions send the three inputs A, B and C to the four outputs 1, 2, 3 and 4? Two functions are different when some input goes to a different output. An output may be used by several inputs, or by none.</p>
+  <form class="commit"><label><span>The number of functions</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>A function here is fixed once you know where A, B and C each go. How many places can A go?</p></details><details class="hint"><summary>Hint 2</summary><p>A can go to any of the 4 outputs. Whatever A does, B can still go to any of the 4, because outputs may be shared.</p></details><details class="hint"><summary>Hint 3</summary><p>Each input makes its own choice of 4, and the choices do not limit each other. Multiply.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Each input chooses its own output, and since outputs may be shared, no choice limits another. A has 4 choices, B has 4 and C has 4, so there are 4 × 4 × 4 = 4<sup>3</sup> = <strong>64 functions</strong>. A count of all 64 by listing them agrees.</p><p>In general, from <span class="m">m</span> inputs to <span class="m">n</span> outputs there are <span class="m">n</span><sup><span class="m">m</span></sup> functions. The base is the number of outputs, because it is the inputs that choose: Plate 1.3, with 2 inputs and 3 outputs, shows 3<sup>2</sup> = 9 machines, not 2<sup>3</sup> = 8. The reframe is to stop drawing machines and count choices, one for each input. Lesson 6 counts only the functions in which no two inputs share an output.</p></details>
+</article>
+<article class="challenge" id="challenge-1-3" data-level="canopy" data-mode="number" data-answer="5">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Halving on the dial</h3></div>
+  <p class="needs">Needs: this lesson, and Modular arithmetic <a href="../../modular-arithmetic/modulo-operation/">lesson 1, the modulo operation</a>, and <a href="../../modular-arithmetic/modular-multiplication/">lesson 4, modular multiplication</a>.</p>
+  <p>On the dial of 7 marks, 0 to 6, doubling wraps round the dial: the double of 4 is 8, which lands on mark 1. Take the rule “halve”, which sends a mark <span class="m">x</span> to the mark whose double is <span class="m">x</span>. Is it a function from the marks of the dial of 7 to the marks? Is it on the dial of 8? Commit the half of 3 on the dial of 7.</p>
+  <form class="commit"><label><span>The half of 3 on the dial of 7</span><input name="a" type="text" inputmode="numeric" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>List the doubles of the marks 0 to 6 on the dial of 7.</p></details><details class="hint"><summary>Hint 2</summary><p>They are 0, 2, 4, 6, 1, 3, 5. Does every mark appear exactly once?</p></details><details class="hint"><summary>Hint 3</summary><p>Which mark, doubled, lands on 3? On the dial of 8, list the doubles of 0 to 7 and look for a mark that appears twice.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>On the dial of 7, doubling sends 0, 1, 2, 3, 4, 5, 6 to 0, 2, 4, 6, 1, 3, 5. Each mark appears exactly once among the doubles: times 2 shuffles the 7 marks, in the words of Modular arithmetic lesson 4. So each mark has exactly one half, and halving is a function. The half of 3 is <strong>5</strong>, since 2 × 5 = 10, which lands on 3.</p><p>On the dial of 8 the rule fails both ways. The doubles of 0 to 7 are 0, 2, 4, 6, 0, 2, 4, 6, because times 2 merges the marks of that dial. So 4 has two halves, 2 and 6, and 3 has none. One input with two outputs is already enough to stop it being a function; an input with no output is the question of <a href="../domain-and-range/">lesson 2, domain and range</a>.</p><p>The invention is to turn the rule round: to decide whether halving is a function, look at doubling, and ask whether every mark is hit exactly once.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 2, what goes in, what comes out</b></p>
+  <p>This lesson defined a function as a machine with exactly one output for each input, wrote that output as <span class="m">f</span>(<span class="m">x</span>), and gave one function as a rule, a table, a set of pairs and an arrow diagram. <a href="../domain-and-range/">Lesson 2 of this leaf, what goes in, what comes out: domain and range</a>, asks which inputs a machine accepts, and which outputs it can give.</p>
+  <p class="exit">The machine <span class="m">x</span> ↦ 1 ÷ <span class="m">x</span>: which input can it not take?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page opens the Functions leaf with its one object, the function, and its one rule: exactly one output for each input. Everything later in the leaf chains, undoes, draws or repeats a function, and a learner who thinks that two inputs may not share an output, or that a function needs a formula, will misread each of those lessons. Three machines fed the same number make the rule visible before it is stated. As the leaf's first lesson it has no warm-up and no on-ramp. The two words it needs from Logic and sets, which is not yet written, are taught where they are used, linking Graphs lesson 1, where a set was first taught on the site, and Graphs lesson 2, where an ordered pair was.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1.1 lets the learner feed numbers in before the words input and output appear. Machine 3 answers only after the prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which machines are functions. Layer 1 asks whether 44 and 45 share an output under rounding; Layer 2 asks how many arrows leave 1 under “any output above it” (Plate 1.2); Layer 3 asks whether a temperature lookup is a function of the city's name; Layer 4 asks about first letters both ways; Layer 5 asks how many machines send A and B to 0 and 1 (Plate 1.3).</li>
+      <li><strong>Misconception first.</strong> “Two inputs may not share an output” is cleared in Layer 1, before the notation, by a pair: a vending machine against a function. Both answer each choice with one thing and allow sharing; the pair breaks because a vending machine can run out or give nothing, while a function answers every input it accepts. “A rule with two outputs is a function if both are correct” is cleared in the same layer by machine 3.</li>
+      <li><strong>Principle.</strong> Input, rule, output; exactly one output for each input; sharing allowed; map and mapping as the other names; the house words machine and run.</li>
+      <li><strong>Statement.</strong> <span class="m">f</span>(<span class="m">x</span>), read “f of x”, with the brackets as the input; <span class="m">x</span> ↦ <span class="m">x</span><sup>2</sup>; a set in braces and an ordered pair, each linked to its first lesson in Graphs; a function as a set of pairs in which no input appears twice with different outputs; a rule, a table and an arrow diagram as three ways to give one function. sam.js begins with <code>isFunction</code>.</li>
+      <li><strong>Application.</strong> Pure functions in programs, and code that reads the clock or a random number, which is not a function of its input; a lookup table; Linear Algebra lesson 7's machine as a function whose inputs are arrows, linked. Nothing on that lesson changes: its machines become one case of this leaf's idea. The temperature example names a Sri Lankan city only as a place; no real service is named.</li>
+      <li><strong>Specifics.</strong> A rule with no formula (the number of letters in a word); many to one against one to many; the same rule on different inputs is a different function, a seed for domain in lesson 2.</li>
+      <li><strong>Exploration.</strong> Every function from one or two inputs to one, two or three outputs, drawn in full (at most 9). The plate never shows three inputs, so it does not show the Branch's count. Marking the functions in which no two inputs share an output plants lesson 6.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a rule that gives two outputs for one input is a function. Q2: two inputs cannot share an output. Q3: <span class="m">f</span>(<span class="m">x</span>) means <span class="m">f</span> times <span class="m">x</span>. Q4: <span class="m">f</span>(3) = 7 means <span class="m">f</span> = 7/3. Q5: a rule that depends on the clock is a function. Q6: a function needs a formula.</li>
+      <li><strong>Challenges.</strong> Seed 1.1 is hard because the eye goes to the two pairs ending in 4, which share an output and do not matter; the step is to see that a repeated input forces its output. Branch 1.2 is hard because the learner must stop drawing and count one free choice per input, and must put the number of outputs in the base, not the number of inputs; Layer 5 lists only two inputs. Canopy 1.3 is hard because it crosses into Modular arithmetic and needs the rule turned round: halving is a function exactly when doubling hits every mark once, which happens on the dial of 7 and fails on the dial of 8.</li>
+      <li><strong>Plate purposes.</strong> Plate 1.1: three rules fed one number, two of which always give one output and one of which gives two; sharing (squaring, rounding) is seen to be harmless. Plate 1.2: the arrow-diagram test, one arrow leaving each input, with the pairs and the verdict from <code>isFunction</code>; an input with no arrow is flagged as lesson 2's question. Plate 1.3: every function on a small set of inputs and outputs, with the ones in which no two inputs share marked, as a seed for lesson 6.</li>
+      <li><strong>Choices recorded.</strong> Inputs are crimson, outputs grey-blue, the machines and arrows slate, and what is found (the two functions of the hook, a diagram that is a function, machines in which no two inputs share) is green, as the leaf's roadmap sets. A rule's trouble (an input with two arrows, or none) is drawn in dashed crimson, at the input. The plates are plain SVG, not a coordinate plane, because no lesson 1 plate draws axes. Machine 2 rounds halves up. Every number on the page was computed by script, and the Branch's 64 and the Canopy's halves were confirmed by listing every case.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1.1 to 1.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (isFunction). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+/* a number for people: a true minus sign, commas above 999 */
+function show(n){
+  var s = Math.abs(n).toLocaleString('en-GB', { maximumFractionDigits: 2 });
+  return (n < 0 ? '\u2212' : '') + s;
+}
+/* a list for people: 3; 3 and 4; 2, 3 and 4 */
+function words(xs){ return xs.length === 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]; }
+var SERIF = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+/* an arrowhead at (x2, y2), pointing along the line from (x1, y1) */
+function head(g, x1, y1, x2, y2, col, size){
+  var a = Math.atan2(y2 - y1, x2 - x1), s = size || 9;
+  var p = [[x2, y2], [x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45)], [x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45)]];
+  mk('polygon', { points: p.map(function(q){ return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '), style: 'fill:' + col }, g);
+}
+function arrowLine(g, x1, y1, x2, y2, col, w, dash){
+  var a = Math.atan2(y2 - y1, x2 - x1), s = 9;
+  mk('line', { x1: x1, y1: y1, x2: (x2 - s * 0.8 * Math.cos(a)).toFixed(1), y2: (y2 - s * 0.8 * Math.sin(a)).toFixed(1),
+    style: 'stroke:' + col + ';stroke-width:' + w + ';stroke-linecap:round' + (dash ? ';stroke-dasharray:6 5' : '') }, g);
+  head(g, x1, y1, x2, y2, col, s);
+}
+
+/* ========== Plate 1.1: which are machines? ========== */
+(function(){
+  var svg = $('hookSvg'), slider = $('feed'), st = $('hookStatus'), predicted = false;
+  var g = mk('g', {}, svg);
+  var ROWS = [55, 165, 275];
+  var RULES = [['square it'], ['round to the', 'nearest 10'], ['a number whose', 'square is the input']];
+  function outputsFor(x){
+    var r = Math.sqrt(x);
+    return [[x * x], [Math.round(x / 10) * 10], r === 0 ? [0] : [r, -r]];
+  }
+  function tray(x, y, w, h, col, dashed, text, size){
+    mk('rect', { x: x, y: y, width: w, height: h, rx: 8, style: 'fill:var(--paper);stroke:' + col + ';stroke-width:2.5' + (dashed ? ';stroke-dasharray:6 5' : '') }, g);
+    mk('text', { x: x + w / 2, y: y + h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:' + size + 'px;fill:var(--ink)' }, g, text);
+  }
+  function draw(){
+    clear(g);
+    var x = Number(slider.value), outs = outputsFor(x);
+    ROWS.forEach(function(yc, k){
+      tray(8, yc - 22, 64, 44, 'var(--v)', false, show(x), 19);
+      arrowLine(g, 74, yc, 98, yc, 'var(--v)', 2.5);
+      var found = predicted && k < 2;
+      mk('rect', { x: 100, y: yc - 40, width: 160, height: 80, rx: 10,
+        style: 'fill:var(--surface);stroke:' + (found ? 'var(--eig)' : 'var(--res)') + ';stroke-width:' + (found ? 4 : 2.5) }, g);
+      mk('text', { x: 180, y: yc - 22, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: MONO + ';font-size:11px;letter-spacing:.08em;fill:var(--muted)' }, g, 'MACHINE ' + (k + 1));
+      var lines = RULES[k];
+      lines.forEach(function(t, i){
+        mk('text', { x: 180, y: yc + (lines.length === 1 ? 6 : -2 + i * 20), 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:16px;fill:var(--ink)' }, g, t);
+      });
+      var o = outs[k];
+      if (k === 2 && !predicted){
+        arrowLine(g, 262, yc, 286, yc, 'var(--av)', 2.5);
+        tray(288, yc - 22, 64, 44, 'var(--av)', true, '?', 19);
+      } else if (o.length === 1){
+        arrowLine(g, 262, yc, 286, yc, 'var(--av)', 2.5);
+        var t = show(o[0]);
+        tray(288, yc - 22, 64, 44, 'var(--av)', false, t, t.length > 5 ? 15 : 19);
+      } else {
+        arrowLine(g, 262, yc - 6, 286, yc - 20, 'var(--av)', 2.5);
+        arrowLine(g, 262, yc + 6, 286, yc + 20, 'var(--av)', 2.5);
+        tray(288, yc - 38, 64, 32, 'var(--av)', false, show(o[0]), 16);
+        tray(288, yc + 6, 64, 32, 'var(--av)', false, show(o[1]), 16);
+      }
+    });
+    $('feedOut').textContent = show(x);
+    $('out1').textContent = show(outs[0][0]);
+    $('out2').textContent = show(outs[1][0]);
+    var exact = Math.round(Math.sqrt(x)) ** 2 === x;
+    if (!predicted) $('out3').textContent = 'predict first';
+    else if (x === 0) $('out3').textContent = '0, one output';
+    else $('out3').textContent = show(outs[2][0]) + ' and ' + show(outs[2][1]) + (exact ? '' : ', to 2 decimal places');
+    st.className = 'status';
+    if (!predicted) st.textContent = 'Machines 1 and 2 have answered. Answer the prediction to see what machine 3 gives.';
+    else if (x === 0){ st.className = 'status on'; st.textContent = 'For 0, machine 3 gives one output, 0. Every other input gives it two, and one input with two outputs is enough: machine 3 is not a function.'; }
+    else st.textContent = 'Machine 3 gives two outputs for ' + show(x) + ', so it is not a function. Machines 1 and 2 give one output for every input: they are functions.';
+  }
+  function feed(v){ slider.value = String(P.clamp(v, 0, 100)); draw(); }
+  slider.addEventListener('input', draw);
+  $('feedLess').addEventListener('click', function(){ feed(Number(slider.value) - 1); });
+  $('feedMore').addEventListener('click', function(){ feed(Number(slider.value) + 1); });
+  $('feedNine').addEventListener('click', function(){ feed(9); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; draw(); }); });
+  draw();
+})();
+
+/* ========== Plate 1.2: arrows from inputs to outputs ========== */
+(function(){
+  var svg = $('arrowSvg'), st = $('arStatus'), ab = all('#plate-1-2 [data-a]');
+  var INS = [-2, -1, 1, 2], OUTS = [1, 2, 3, 4], YS = [50, 105, 160, 215], XI = 60, XO = 240, R = 18;
+  var SETS = { square: [], above: [], none: [] };
+  INS.forEach(function(x){ if (OUTS.indexOf(x * x) >= 0) SETS.square.push([x, x * x]); });
+  INS.forEach(function(x){ OUTS.forEach(function(y){ if (y > x) SETS.above.push([x, y]); }); });
+  var pairs = SETS.square.map(function(p){ return p.slice(); }), chosen = null, msg = '';
+  mk('text', { x: XI, y: 18, 'text-anchor': 'middle', style: MONO + ';font-size:11px;letter-spacing:.08em;fill:var(--muted)' }, svg, 'INPUTS');
+  mk('text', { x: XO, y: 18, 'text-anchor': 'middle', style: MONO + ';font-size:11px;letter-spacing:.08em;fill:var(--muted)' }, svg, 'OUTPUTS');
+  var gA = mk('g', {}, svg), gT = mk('g', {}, svg), gD = mk('g', {}, svg), dots = {};
+  function makeDot(kind, v, x, y){
+    var gg = mk('g', { 'class': 'hit', tabindex: 0, role: 'button', 'aria-label': (kind === 'in' ? 'Input ' : 'Output ') + show(v), 'data-kind': kind, 'data-v': v, transform: 'translate(' + x + ' ' + y + ')' }, gD);
+    mk('circle', { 'class': 'ring', r: R + 6, style: 'fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3' }, gg);
+    mk('circle', { r: R + 8, style: 'fill:transparent' }, gg);
+    var c = mk('circle', { r: R }, gg);
+    var t = mk('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:18px;font-weight:700;pointer-events:none' }, gg, show(v));
+    dots[kind + v] = { c: c, t: t, x: x, y: y };
+  }
+  INS.forEach(function(v, i){ makeDot('in', v, XI, YS[i]); });
+  OUTS.forEach(function(v, i){ makeDot('out', v, XO, YS[i]); });
+  function has(x, y){ return pairs.some(function(p){ return p[0] === x && p[1] === y; }); }
+  function outsOf(x){ return pairs.filter(function(p){ return p[0] === x; }).map(function(p){ return p[1]; }).sort(function(a, b){ return a - b; }); }
+  function toggle(x, y){
+    if (has(x, y)){ pairs = pairs.filter(function(p){ return !(p[0] === x && p[1] === y); }); msg = 'Took away the arrow from ' + show(x) + ' to ' + show(y) + '.'; }
+    else { pairs.push([x, y]); msg = 'Drew an arrow from ' + show(x) + ' to ' + show(y) + '.'; }
+  }
+  function paint(){
+    clear(gA);
+    var ok = isFunction(pairs), lonely = INS.filter(function(x){ return outsOf(x).length === 0; });
+    var good = ok && lonely.length === 0;
+    pairs.forEach(function(p){
+      var a = dots['in' + p[0]], b = dots['out' + p[1]], many = outsOf(p[0]).length > 1;
+      var ang = Math.atan2(b.y - a.y, b.x - a.x);
+      var col = many ? 'var(--v)' : (good ? 'var(--eig)' : 'var(--res)');
+      arrowLine(gA, a.x + (R + 2) * Math.cos(ang), a.y + (R + 2) * Math.sin(ang), b.x - (R + 3) * Math.cos(ang), b.y - (R + 3) * Math.sin(ang), col, 3, many);
+    });
+    INS.forEach(function(x){
+      var d = dots['in' + x], sel = chosen === x, bad = outsOf(x).length !== 1;
+      d.c.setAttribute('style', 'fill:' + (sel ? 'var(--v)' : 'var(--paper)') + ';stroke:var(--v);stroke-width:3' + (bad && !sel ? ';stroke-dasharray:5 4' : ''));
+      d.t.setAttribute('fill', sel ? 'var(--paper)' : 'var(--ink)');
+    });
+    OUTS.forEach(function(y){
+      var d = dots['out' + y];
+      d.c.setAttribute('style', 'fill:var(--paper);stroke:var(--av);stroke-width:3');
+      d.t.setAttribute('fill', 'var(--ink)');
+    });
+    $('arPairs').textContent = pairs.length ? pairs.slice().sort(function(p, q){ return p[0] - q[0] || p[1] - q[1]; }).map(function(p){ return '(' + show(p[0]) + ',\u00a0' + show(p[1]) + ')'; }).join(', ') : 'none: no arrows';
+    $('arOut').textContent = INS.map(function(x){ return show(x) + ':\u00a0' + outsOf(x).length; }).join(', ');
+    var twice = INS.filter(function(x){ return outsOf(x).length > 1; });
+    $('arVerdict').textContent = good ? 'yes' : (!ok ? 'no' : 'not of all four inputs');
+    st.className = good ? 'status on' : (ok ? 'status' : 'status off');
+    if (chosen !== null) st.textContent = 'Input ' + show(chosen) + ' is chosen. Tap an output to draw an arrow to it, or to take that arrow away. Tap ' + show(chosen) + ' again to let go.';
+    else if (good) st.textContent = (msg ? msg + ' ' : '') + 'Exactly one arrow leaves each input: a function. isFunction says true.';
+    else if (!ok){
+      var x = twice[0];
+      st.textContent = (msg ? msg + ' ' : '') + 'Not a function: the input ' + show(x) + ' has ' + outsOf(x).length + ' arrows, to ' + words(outsOf(x).map(show)) + '. isFunction says false.';
+    }
+    else st.textContent = (msg ? msg + ' ' : '') + 'No input has two arrows, so isFunction says true for these pairs. But ' + lonely.map(show).join(', ') + (lonely.length === 1 ? ' has' : ' have') + ' no arrow, so this is not a function of all four inputs. Which inputs a function takes is the question of lesson 2.';
+    press(ab, function(b){
+      var s = SETS[b.getAttribute('data-a')];
+      return s.length === pairs.length && s.every(function(p){ return has(p[0], p[1]); });
+    });
+  }
+  function tapIn(x){ chosen = chosen === x ? null : x; msg = ''; paint(); }
+  function tapOut(y){
+    if (chosen === null){ msg = ''; paint(); st.className = 'status'; st.textContent = 'Tap an input on the left first, then this output.'; return; }
+    toggle(chosen, y); chosen = null; paint();
+  }
+  /* pointer: a tap chooses; a drag from an input that ends on an output draws or removes that arrow.
+     A finger that starts anywhere but a dot scrolls the page (lesson.css, .drag). */
+  var active = null, start = null, moved = false, temp = null;
+  function toSvg(e){
+    var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
+  }
+  svg.addEventListener('pointerdown', function(e){
+    var h = e.target.closest && e.target.closest('[data-kind]');
+    if (!h) return;
+    active = { kind: h.getAttribute('data-kind'), v: Number(h.getAttribute('data-v')) };
+    start = [e.clientX, e.clientY]; moved = false;
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault(); h.focus({ preventScroll: true });
+  });
+  svg.addEventListener('pointermove', function(e){
+    if (!active || active.kind !== 'in') return;
+    if (!moved && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 6) return;
+    moved = true;
+    var q = toSvg(e), a = dots['in' + active.v];
+    clear(gT);
+    mk('line', { x1: a.x, y1: a.y, x2: q.x.toFixed(1), y2: q.y.toFixed(1), style: 'stroke:var(--v);stroke-width:3;stroke-dasharray:5 4;stroke-linecap:round' }, gT);
+  });
+  svg.addEventListener('pointerup', function(e){
+    if (!active) return;
+    var a = active; active = null; clear(gT);
+    if (!moved){ if (a.kind === 'in') tapIn(a.v); else tapOut(a.v); return; }
+    var el = document.elementFromPoint(e.clientX, e.clientY), h = el && el.closest && el.closest('[data-kind="out"]');
+    if (a.kind === 'in' && h){ chosen = null; toggle(a.v, Number(h.getAttribute('data-v'))); }
+    else msg = 'Let go on an output to draw an arrow.';
+    paint();
+  });
+  svg.addEventListener('pointercancel', function(){ active = null; clear(gT); });
+  svg.addEventListener('touchstart', function(e){ if (e.target.closest && e.target.closest('[data-kind]')) e.preventDefault(); }, { passive: false });
+  svg.addEventListener('keydown', function(e){
+    var h = e.target.closest && e.target.closest('[data-kind]');
+    if (!h || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    var v = Number(h.getAttribute('data-v'));
+    if (h.getAttribute('data-kind') === 'in') tapIn(v); else tapOut(v);
+  });
+  ab.forEach(function(b){ b.addEventListener('click', function(){
+    pairs = SETS[b.getAttribute('data-a')].map(function(p){ return p.slice(); }); chosen = null; msg = ''; paint();
+  }); });
+  paint();
+})();
+
+/* ========== Plate 1.3: count the machines ========== */
+(function(){
+  var grid = $('mgrid'), st = $('mStatus'), nb = all('#plate-1-3 [data-ni]'), ob = all('#plate-1-3 [data-no]'), mb = $('markShare');
+  var ni = 1, no = 2, marking = false, IN_NAMES = ['A', 'B'];
+  function machines(){
+    var out = [[]];
+    for (var i = 0; i < ni; i++){
+      var next = [];
+      out.forEach(function(m){ for (var y = 0; y < no; y++) next.push(m.concat([y])); });
+      out = next;
+    }
+    return out;
+  }
+  function small(m){
+    var f = document.createElement('figure'), only = new Set(m).size === m.length;
+    if (marking && only) f.className = 'only';
+    var s = mk('svg', { viewBox: '0 0 100 86', role: 'img', 'aria-label': m.map(function(y, i){ return IN_NAMES[i] + ' to ' + y; }).join(', ') }, f);
+    var yIn = ni === 1 ? [43] : [26, 60], yOut = [[43], [26, 60], [16, 43, 70]][no - 1];
+    var col = marking && only ? 'var(--eig)' : 'var(--res)';
+    m.forEach(function(y, i){ arrowLine(s, 31, yIn[i], 66, yOut[y], col, 2.5); });
+    yIn.forEach(function(y, i){
+      mk('circle', { cx: 20, cy: y, r: 11, style: 'fill:var(--paper);stroke:var(--v);stroke-width:2.5' }, s);
+      mk('text', { x: 20, y: y, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:13px;font-weight:700;fill:var(--ink)' }, s, IN_NAMES[i]);
+    });
+    yOut.forEach(function(y, k){
+      mk('circle', { cx: 80, cy: y, r: 11, style: 'fill:var(--paper);stroke:var(--av);stroke-width:2.5' }, s);
+      mk('text', { x: 80, y: y, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:13px;font-weight:700;fill:var(--ink)' }, s, String(k));
+    });
+    return f;
+  }
+  function paint(){
+    var ms = machines(), only = ms.filter(function(m){ return new Set(m).size === m.length; }).length;
+    grid.innerHTML = '';
+    ms.forEach(function(m){ grid.appendChild(small(m)); });
+    press(nb, function(b){ return Number(b.getAttribute('data-ni')) === ni; });
+    press(ob, function(b){ return Number(b.getAttribute('data-no')) === no; });
+    mb.setAttribute('aria-pressed', String(marking));
+    $('mCount').textContent = String(ms.length);
+    $('mOnly').textContent = marking ? String(only) : 'press Mark';
+    st.className = 'status';
+    st.textContent = ms.length + (ms.length === 1 ? ' machine sends ' : ' machines send ') + (ni === 1 ? 'the input A' : 'the inputs A and B') + ' to ' + (no === 1 ? 'the output 0' : no === 2 ? 'the outputs 0 and 1' : 'the outputs 0, 1 and 2') + '. Each draws exactly one arrow from each input.' + (marking ? ' In ' + only + ' of them no two inputs share an output: they are outlined in green.' : '');
+  }
+  nb.forEach(function(b){ b.addEventListener('click', function(){ ni = Number(b.getAttribute('data-ni')); paint(); }); });
+  ob.forEach(function(b){ b.addEventListener('click', function(){ no = Number(b.getAttribute('data-no')); paint(); }); });
+  mb.addEventListener('click', function(){ marking = !marking; paint(); });
+  paint();
+})();
+});
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@
 <url><loc>https://www.sangathika.com/linear-algebra/linear-independence/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/basis-and-coordinates/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/dot-product/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://www.sangathika.com/linear-algebra/linear-transformations/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.sangathika.com/linear-algebra/linear-transformations/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/matrix-vector-multiplication/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/matrix-multiplication/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/determinant/</loc><lastmod>2026-12-26</lastmod></url>
@@ -39,6 +39,10 @@
 <url><loc>https://www.sangathika.com/modular-arithmetic/extended-euclidean-algorithm/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://www.sangathika.com/modular-arithmetic/modular-inverse/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://www.sangathika.com/functions/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.sangathika.com/functions/what-is-a-function/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.sangathika.com/functions/domain-and-range/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.sangathika.com/functions/graph-of-a-function/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.sangathika.com/functions/linear-functions/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/probability/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/probability/probability-of-an-event/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/probability/probability-distributions/</loc><lastmod>2026-12-28</lastmod></url>
@@ -49,7 +53,7 @@
 <url><loc>https://www.sangathika.com/probability/bayes-theorem/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/probability/applications/naive-bayes-spam-filter/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/graphs/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://www.sangathika.com/graphs/vertices-and-edges/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://www.sangathika.com/graphs/vertices-and-edges/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/graphs/directed-graphs/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/graphs/connected-graphs/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/graphs/adjacency-matrix/</loc><lastmod>2026-12-26</lastmod></url>
