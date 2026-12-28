@@ -85,3 +85,23 @@ function lineThrough(p, q){
 function after(f, g){
   return function(x){ return f(g(x)); };
 }
+
+// page 06: isOneToOne. True when no two different inputs on the list give the same
+// output: then each output names the one input that reached it. One shared output is
+// enough for false. An input the machine cannot take, where JavaScript gives NaN or an
+// infinity, is outside the domain and is skipped, as rangeOf skips it. A list can catch
+// two inputs sharing, but true says nothing about inputs that are not on the list.
+// isOneToOne(x => 2 * x + 3, [-3, -2, -1, 0, 1, 2, 3]) is true: seven outputs, all different.
+// isOneToOne(x => x * x, [-3, -2, -1, 0, 1, 2, 3]) is false: -3 and 3 both give 9.
+// isOneToOne(x => x * x, [0, 1, 2, 3]) is true, on these four inputs only.
+function isOneToOne(f, inputs){
+  var seen = new Map();
+  for (var i = 0; i < inputs.length; i++){
+    var x = inputs[i], y = f(x);
+    if (typeof y !== 'number' || !isFinite(y)) continue;
+    if (y === 0) y = 0;
+    if (seen.has(y) && seen.get(y) !== x) return false;
+    seen.set(y, x);
+  }
+  return true;
+}

@@ -2096,7 +2096,7 @@
      "title": "No two share",
      "standard_term": "one-to-one functions",
      "slug": "one-to-one-functions",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>one-to-one function</b> never sends two different inputs to the same output.",
      "demos": [
       {
@@ -2117,7 +2117,24 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the test for a machine that can be run backwards"
+     "forward": "the test for a machine that can be run backwards",
+     "seo_title": "One-to-one functions: the horizontal line test",
+     "description": "A one-to-one function never sends two different inputs to the same output. Guess a secret input from its output, predict, then see why.",
+     "idea": "A one-to-one function never sends two different inputs to the same output.",
+     "prerequisites": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "teaches": [
+      "one-to-one function",
+      "horizontal line test",
+      "onto function",
+      "bijection"
+     ],
+     "card": "#hookSvg",
+     "published": "2026-12-29"
     },
     {
      "number": 7,
@@ -2507,6 +2524,26 @@
      "term": "chain",
      "page": 5,
      "def": "This leaf's word for function composition: one machine after another, the output of the first fed in as the input of the second."
+    },
+    {
+     "term": "one-to-one function",
+     "page": 6,
+     "def": "A function that never sends two different inputs to the same output: if <i>f</i>(<i>a</i>) = <i>f</i>(<i>b</i>), then <i>a</i> = <i>b</i>. Each output then names the one input that gave it. Also called an injective function."
+    },
+    {
+     "term": "horizontal line test",
+     "page": 6,
+     "def": "A function is one-to-one when no horizontal line meets its graph more than once. A horizontal line at height <i>y</i> meets the graph above every input that gives <i>y</i>."
+    },
+    {
+     "term": "onto function",
+     "page": 6,
+     "def": "A function whose range is its whole codomain: every output it is allowed to give comes from some input. Also called a surjective function."
+    },
+    {
+     "term": "bijection",
+     "page": 6,
+     "def": "A function that is both one-to-one and onto, so that every allowed output comes from exactly one input. Also called a bijective function."
     }
    ]
   },

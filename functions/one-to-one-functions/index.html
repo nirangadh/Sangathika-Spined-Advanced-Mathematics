@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="functions">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>One-to-one functions: the horizontal line test | Sangathika</title>
+<meta name="description" content="A one-to-one function never sends two different inputs to the same output. Guess a secret input from its output, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/functions/one-to-one-functions/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="One-to-one functions: the horizontal line test">
+<meta property="og:description" content="A one-to-one function never sends two different inputs to the same output. Guess a secret input from its output, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/functions/one-to-one-functions/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/functions-one-to-one-functions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the No two share: one-to-one functions lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"No two share: one-to-one functions","description":"A one-to-one function never sends two different inputs to the same output. Guess a secret input from its output, predict, then see why.","url":"https://www.sangathika.com/functions/one-to-one-functions/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"one-to-one function","url":"https://www.sangathika.com/functions/#term-one-to-one-function"},{"@type":"DefinedTerm","name":"horizontal line test","url":"https://www.sangathika.com/functions/#term-horizontal-line-test"},{"@type":"DefinedTerm","name":"onto function","url":"https://www.sangathika.com/functions/#term-onto-function"},{"@type":"DefinedTerm","name":"bijection","url":"https://www.sangathika.com/functions/#term-bijection"}],"isPartOf":{"@type":"Course","name":"Functions","url":"https://www.sangathika.com/functions/"},"position":6,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-29","dateModified":"2026-12-28","image":"https://www.sangathika.com/assets/cards/functions-one-to-one-functions.png","competencyRequired":[{"@type":"DefinedTerm","name":"function"},{"@type":"DefinedTerm","name":"domain and range"},{"@type":"DefinedTerm","name":"graph of a function"},{"@type":"DefinedTerm","name":"function composition"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Functions","item":"https://www.sangathika.com/functions/"},{"@type":"ListItem","position":3,"name":"No two share: one-to-one functions","item":"https://www.sangathika.com/functions/one-to-one-functions/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plate 6.1 is a plain SVG machine; Plates 6.2 and 6.3 are square canvases on assets/plane.js */
+.fsvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#hookSvg{max-width:30rem;align-self:center;aspect-ratio:360/180}
+.plane:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#horizCv,#cutCv{max-width:34rem;align-self:center}
+.lesson .slide-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.lesson .slide-row label{font-size:.9rem;color:var(--muted);min-width:8rem}
+.lesson .slide-row label output{color:var(--ink);font-family:var(--f-mono)}
+.lesson .slide-row input[type=range]{flex:1 1 10rem;width:auto}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Functions</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Functions · lesson 6</p>
+    <h1>No two share: one-to-one functions</h1>
+    <p class="idea">A <strong>one-to-one function</strong> never sends two different inputs to the same output.</p>
+    <p class="lede">Can you always tell which number went into a machine, if you see only what came out? The plate hides a secret input and shows its output. Choose a machine, then move your own guess and see whether it gives the same output. Then predict which machines always let you name the input.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The four machines are 2<span class="m">x</span> + 3, <span class="m">x</span><sup>3</sup>, <span class="m">x</span><sup>2</sup> and “round to the nearest 10”. For which of them can you always name the input from the output?</p><div class="opts"><button class="opt" type="button">Only 2<span class="m">x</span> + 3</button><button class="opt" type="button" data-correct>2<span class="m">x</span> + 3 and <span class="m">x</span><sup>3</sup></button><button class="opt" type="button">2<span class="m">x</span> + 3, <span class="m">x</span><sup>3</sup> and <span class="m">x</span><sup>2</sup></button><button class="opt" type="button">All four: work backwards from any output</button></div><p class="fb" hidden aria-live="polite">2<span class="m">x</span> + 3 and <span class="m">x</span><sup>3</sup>. Each of their outputs comes from one input only: 7 comes only from 2, and −8 only from −2, because a negative number cubed stays negative. <span class="m">x</span><sup>2</sup> sends 3 and −3 both to 9, so the output 9 cannot say which went in. Rounding is worse: every mark from 45 to 54 becomes 50. In the plate, the secret input now shows, with every input that gives the same output.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../what-is-a-function/">lesson 1, the machine: what a function is</a>, for one output for each input; <a href="../graph-of-a-function/">lesson 3, drawing the machine: the graph of a function</a>, for the vertical line test; and <a href="../function-composition/">lesson 5, one after another: function composition</a>, for chains. Layer 4 also uses <a href="../domain-and-range/">lesson 2, domain and range</a>, for the codomain.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-machine">machine</a> is a function, read by what it does, and a <a href="../#term-run">run</a> feeds one input in and reads its output. A <a href="../#term-chain">chain</a> is one machine after another.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-6-1">
+    <p class="plate-title"><b>Plate 6.1</b> · Guess my input</p>
+    <svg class="fsvg" id="hookSvg" viewBox="0 0 360 180" role="img" aria-labelledby="hookTitle"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="hookTitle">Two rows, each running one input through the same machine to an output tray. In the top row the input is a secret, shown as a question mark, and only its output is shown. In the bottom row the input is your guess. When the two outputs agree, the guess's output tray is outlined in green.</title></svg>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-m="lin" aria-pressed="false">2<span class="m">x</span> + 3</button>
+      <button class="tog" type="button" data-m="cube" aria-pressed="false"><span class="m">x</span><sup>3</sup></button>
+      <button class="tog" type="button" data-m="sq" aria-pressed="true"><span class="m">x</span><sup>2</sup></button>
+      <button class="tog" type="button" data-m="rnd" aria-pressed="false">Round to the nearest 10</button>
+    </div>
+    <div class="ctl">
+      <label for="guess">Your guess <output id="guessOut">0</output></label>
+      <input type="range" id="guess" min="-6" max="6" step="1" value="0">
+    </div>
+    <div class="row" role="group" aria-label="Plate controls">
+      <button class="tog" type="button" id="guessLess">One less</button>
+      <button class="tog" type="button" id="guessMore">One more</button>
+      <button class="tog" type="button" id="newSecret">New secret input</button>
+    </div>
+    <dl class="ro">
+      <dt>Secret gives</dt><dd id="hkOut"></dd>
+      <dt>Guess gives</dt><dd id="hkGuess"></dd>
+      <dt>Inputs giving it</dt><dd id="hkAll"></dd>
+    </dl>
+    <p class="status" id="hookStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 6.1: choose a machine, then move your guess with the slider or the buttons. The machines 2<span class="m">x</span> + 3, <span class="m">x</span><sup>3</sup> and <span class="m">x</span><sup>2</sup> take the whole numbers from −6 to 6; rounding takes the whole numbers from 0 to 100, and rounds halves up. New secret input hides another input. The secret and every input that gives its output open after the prediction. Keyboard: Tab to the slider and use the arrow keys.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../what-is-a-function/" title="Lesson 1: The machine" aria-label="Lesson 1: The machine">01</a></li><li class="built"><a href="../domain-and-range/" title="Lesson 2: What goes in, what comes out" aria-label="Lesson 2: What goes in, what comes out">02</a></li><li class="built"><a href="../graph-of-a-function/" title="Lesson 3: Drawing the machine" aria-label="Lesson 3: Drawing the machine">03</a></li><li class="built"><a href="../linear-functions/" title="Lesson 4: Straight lines" aria-label="Lesson 4: Straight lines">04</a></li><li class="built"><a href="../function-composition/" title="Lesson 5: One after another" aria-label="Lesson 5: One after another">05</a></li><li class="built current"><a href="../one-to-one-functions/" title="Lesson 6: No two share" aria-label="Lesson 6: No two share" aria-current="page">06</a></li><li><span title="Lesson 7: Running backwards" aria-label="Lesson 7: Running backwards">07</span></li><li><span title="Lesson 8: Moving the graph" aria-label="Lesson 8: Moving the graph">08</span></li><li><span title="Lesson 9: Arches and bowls" aria-label="Lesson 9: Arches and bowls">09</span></li><li><span title="Lesson 10: Pieces and corners" aria-label="Lesson 10: Pieces and corners">10</span></li><li><span title="Lesson 11: Going up, going down" aria-label="Lesson 11: Going up, going down">11</span></li><li><span title="Lesson 12: How fast it changes" aria-label="Lesson 12: How fast it changes">12</span></li><li><span title="Lesson 13: Two inputs" aria-label="Lesson 13: Two inputs">13</span></li><li><span title="Lesson 14: Lines of equal height" aria-label="Lesson 14: Lines of equal height">14</span></li><li><span title="Lesson 15: Round and round" aria-label="Lesson 15: Round and round">15</span></li><li><span title="Lesson 16: Again and again" aria-label="Lesson 16: Again and again">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 5 and Linear Algebra lesson 12</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Lesson 5 ended with a question. Add 7 is undone by take 7. Which machine undoes square it, for every number?</p><div class="opts"><button class="opt" type="button">The square root: it always gives back the input</button><button class="opt" type="button">Square it again</button><button class="opt" type="button" data-correct>None: 3 and −3 both give 9, and nothing can send 9 back to both</button></div><p class="fb" hidden aria-live="polite">Square it sends 3 and −3 to the same output, 9. A machine that undoes it would have to send 9 back to 3 and to −3, two outputs for one input, which no function does. The square root gives back only 3: <a href="../function-composition/#l5">Layer 5 of lesson 5</a> found that the square root after square it drops the sign. Squaring again turns 9 into 81. This lesson names the machines in which no two inputs share an output.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>In Linear Algebra lesson 12, the squash <span class="vec">P</span> sends (2, 1) and (2, 3) to the same point, (2, 0). Why can no machine undo <span class="vec">P</span>?</p><div class="opts"><button class="opt" type="button">Its numbers are too small to undo</button><button class="opt" type="button" data-correct>An undo would have to send (2, 0) back to two places at once</button><button class="opt" type="button">An undo exists, but nobody has found it</button></div><p class="fb" hidden aria-live="polite">Any machine sends (2, 0) to one place, so it cannot return both (2, 1) and (2, 3). <a href="../../linear-algebra/inverse-matrix/#l1">Layer 1 of Linear Algebra lesson 12, the inverse matrix</a>, put it in one sentence: a machine cannot be undone when two inputs share one output. The square in the first question fails for the same reason, on numbers instead of arrows.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>No two inputs share an output</a></li>
+    <li><a href="#l2"><span>2</span>The test: f(a) = f(b) only when a = b</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: numbers that must name one thing</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: onto, and counting</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: cutting the domain</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">No two inputs share an output, so the output names the input</h2>
+  </div>
+  <div class="prose">
+    <p>Feed 2 into the machine 2<span class="m">x</span> + 3, and 7 comes out. No other input gives 7, so the output 7 names its input: it must have been 2. A machine like this is called <strong>one-to-one</strong>: no two different inputs ever share an output. The standard name is a one-to-one function, and many books call it an injective function. The machine <span class="m">x</span><sup>3</sup> is one-to-one too. The machine <span class="m">x</span><sup>2</sup> is not: 3 and −3 share 9. Rounding to the nearest 10 is far from it: every mark from 45 to 54 becomes 50.</p>
+    <p>When two inputs share an output, the output loses the difference between them. Told only “9”, nobody can say whether 3 or −3 went in. That loss is the whole point of this lesson, and the reason <a href="../../linear-algebra/inverse-matrix/#l1">Linear Algebra lesson 12</a> found that the squash <span class="vec">P</span> cannot be undone.</p>
+    <p><strong>This is new: one-to-one is a second promise, not the first.</strong> Every function makes one promise, as <a href="../what-is-a-function/">lesson 1</a> said: one output for each input. Squaring keeps that promise, and still it is not one-to-one. One-to-one adds a second promise: one input for each output that comes out.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A shoe counter, and a machine</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A shoe counter</p>
+        <h3>One token for each pair of shoes</h3>
+        <p>Outside a temple, each pair of shoes gets a numbered token. No two pairs share a token, so a token names one pair, and the keeper hands back the right shoes.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A function</p>
+        <h3>One input for each output</h3>
+        <p>In a one-to-one machine, no two inputs share an output, so an output names one input. In <span class="m">x</span><sup>2</sup>, 9 could be 3 or −3.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both promises matter at the counter. Each pair of shoes gets one token: that is being a function. No token is given to two pairs: that is being one-to-one. The comparison breaks at what is kept. If two pairs ever shared a token, the keeper could still look at the shoes and sort it out. A machine keeps nothing but its output. Once 3 and −3 have both become 9, the difference is gone for good.</p>
+      <p><strong>The <a href="../#term-horizontal-line-test">horizontal line test</a>.</strong> <a href="../graph-of-a-function/">Lesson 3</a> drew every input and its output as a graph, and its vertical line test asked whether an input has one output. Turn the question on its side. The output <span class="m">y</span> is a horizontal line at height <span class="m">y</span>, and it meets the graph above every input that gives <span class="m">y</span>. So a function is one-to-one when no horizontal line meets its graph more than once. <a href="../graph-of-a-function/#l4">Layer 4 of lesson 3</a> read <span class="m">x</span><sup>2</sup> backwards this way: the line at height 9 meets it twice.</p>
+      <p>Rising or falling does not decide it. <span class="m">x</span><sup>3</sup> keeps rising and passes the test. 1 ÷ <span class="m">x</span> falls on both sides of 0, in two pieces, and passes too. <span class="m">x</span><sup>3</sup> − 3<span class="m">x</span> rises at both ends, but dips in the middle, and fails.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 6.2, choose <span class="m">x</span><sup>3</sup> − 3<span class="m">x</span> and set the horizontal line at height 1. How many inputs give the output 1?</summary>
+    <p>Three: about −1.53, −0.35 and 1.88. The curve rises to 2 at −1, falls to −2 at 1, then rises again, so every height between −2 and 2 is met three times. A curve that rises at both ends can still fail the test in the middle.</p>
+  </details>
+  <div class="plate" id="plate-6-2">
+    <p class="plate-title"><b>Plate 6.2</b> · The horizontal line</p>
+    <canvas id="horizCv" class="plane drag" tabindex="0" aria-label="A grid from −4.6 to 4.6 across and up, with the slate graph of the chosen machine. A dashed grey-blue horizontal line stands at the chosen output, with a round grey-blue handle at the left edge of the grid. Where it meets the graph, dashed crimson lines drop to crimson dots on the input axis."></canvas>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-g="sq" aria-pressed="true"><span class="m">x</span><sup>2</sup></button>
+      <button class="tog" type="button" data-g="cube" aria-pressed="false"><span class="m">x</span><sup>3</sup></button>
+      <button class="tog" type="button" data-g="recip" aria-pressed="false">1 ÷ <span class="m">x</span></button>
+      <button class="tog" type="button" data-g="dip" aria-pressed="false"><span class="m">x</span><sup>3</sup> − 3<span class="m">x</span></button>
+    </div>
+    <div class="row" style="margin-top:.5rem">
+      <button class="tog" type="button" id="horizEvery" aria-pressed="false">Show every output</button>
+    </div>
+    <dl class="ro">
+      <dt>Output</dt><dd id="hzY"></dd>
+      <dt>Inputs</dt><dd id="hzX"></dd>
+      <dt>One-to-one?</dt><dd id="hzV"></dd>
+    </dl>
+    <p class="status" id="horizStatus" aria-live="polite"></p>
+    <p class="small">Drag the round grey-blue handle at the left of the grid to move the horizontal line, or Tab to the plate and use the arrow keys up and down. The output moves from −4 to 4 in steps of 0.1. Show every output marks the output axis green where one input gives that output and crimson where two or more do.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Every function gives each input exactly one output. Is every function one-to-one?</p><div class="opts"><button class="opt" type="button">Yes: one output for each input is what one-to-one means</button><button class="opt" type="button" data-correct>No: one-to-one also asks that no two inputs share an output, and square it fails that</button><button class="opt" type="button">No: a one-to-one function may give an input two outputs</button></div><p class="fb" hidden aria-live="polite">One output for each input is the first promise, which every function keeps. One-to-one is a second promise: no output comes from two inputs. Square it keeps the first and breaks the second, since 3 and −3 both give 9. And no function, one-to-one or not, gives an input two outputs.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Wherever you put a vertical line, it meets the graph of <span class="m">x</span><sup>2</sup> once. What does that show?</p><div class="opts"><button class="opt" type="button">That <span class="m">x</span><sup>2</sup> is one-to-one</button><button class="opt" type="button" data-correct>That <span class="m">x</span><sup>2</sup> is a function; the horizontal line at height 4 meets it twice, so it is not one-to-one</button><button class="opt" type="button">Nothing: line tests work only for straight lines</button></div><p class="fb" hidden aria-live="polite">A vertical line asks whether an input has one output: the test for a function, from lesson 3. A horizontal line asks whether an output has one input: the test for one-to-one. The line at height 4 meets the bowl above −2 and above 2, so 4 comes from two inputs. Both tests work for any curve.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">One-to-one functions: f(a) = f(b) only when a = b</h2>
+  </div>
+  <div class="prose">
+    <p>A function <span class="m">f</span> is one-to-one when two inputs can give the same output only by being the same input. For any inputs <span class="m">a</span> and <span class="m">b</span> in its domain:</p>
+  </div>
+  <div class="eq" aria-label="If f of a equals f of b, then a equals b."><span style="white-space:nowrap">if <span class="m">f</span>(<span class="m">a</span>) = <span class="m">f</span>(<span class="m">b</span>), then <span class="m">a</span> = <span class="m">b</span></span></div>
+  <div class="prose">
+    <p>Said the other way round: different inputs always give different outputs. The statement gives a way to test a machine, in three steps.</p>
+  </div>
+  <ol class="steps">
+    <li><div><p><strong>To show it is one-to-one,</strong> start from <span class="m">f</span>(<span class="m">a</span>) = <span class="m">f</span>(<span class="m">b</span>) and work until you reach <span class="m">a</span> = <span class="m">b</span>.</p></div></li>
+    <li><div><p><strong>To show it is not,</strong> find one pair of different inputs with the same output. One pair is enough.</p></div></li>
+    <li><div><p><strong>On a picture,</strong> use the horizontal line test on a graph, or check that no output appears twice in an arrow diagram or a table of pairs.</p></div></li>
+  </ol>
+  <div class="prose">
+    <p>For 2<span class="m">x</span> + 3: if 2<span class="m">a</span> + 3 = 2<span class="m">b</span> + 3, take 3 from both sides to get 2<span class="m">a</span> = 2<span class="m">b</span>, then halve, and <span class="m">a</span> = <span class="m">b</span>. So 2<span class="m">x</span> + 3 is one-to-one. For <span class="m">x</span><sup>3</sup>: if <span class="m">a</span><sup>3</sup> = <span class="m">b</span><sup>3</sup>, then <span class="m">a</span> = <span class="m">b</span>, because every number has exactly one cube root, negative numbers included. For <span class="m">x</span><sup>2</sup>, the work stops early: <span class="m">a</span><sup>2</sup> = <span class="m">b</span><sup>2</sup> allows <span class="m">a</span> = −<span class="m">b</span>, and the pair 3 and −3 proves that it is not one-to-one.</p>
+    <p>One-to-one depends on the domain as well as the rule. On the whole numbers from 0 to 10, <span class="m">x</span><sup>2</sup> is one-to-one, because no negative number is there to share. Layer 5 cuts domains on purpose.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the machine that sends every input to 7 is a function. Is it one-to-one?</summary>
+    <p>No. Every pair of different inputs shares the output 7, so the output says nothing at all about the input. Its graph is a horizontal line, and the horizontal line at height 7 meets it everywhere.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. <code>isOneToOne</code>, the sixth function in this leaf's library, <a href="../sam.js">sam.js</a>, feeds a machine a list of inputs and answers false as soon as two different inputs give the same output. Inputs the machine cannot take are skipped, as <code>rangeOf</code> skips them. Plate 6.1 calls it for its verdict. A list can catch two inputs sharing, but true says nothing about inputs that are not on the list.</p>
+<pre><code>var square = x => x * x;
+var xs = [-3, -2, -1, 0, 1, 2, 3];
+isOneToOne(x => 2 * x + 3, xs)     // true: seven inputs, seven outputs
+isOneToOne(square, xs)             // false: -3 and 3 both give 9
+isOneToOne(square, [0, 1, 2, 3])   // true, on these four inputs only</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Is 1 ÷ <span class="m">x</span> one-to-one on every input it accepts?</p><div class="opts"><button class="opt" type="button">No: its graph falls on both sides and jumps at 0</button><button class="opt" type="button">No: 2 and −2 share an output, as they do in <span class="m">x</span><sup>2</sup></button><button class="opt" type="button" data-correct>Yes: if 1 ÷ <span class="m">a</span> = 1 ÷ <span class="m">b</span>, then <span class="m">a</span> = <span class="m">b</span></button></div><p class="fb" hidden aria-live="polite">Turn both sides of 1 ÷ <span class="m">a</span> = 1 ÷ <span class="m">b</span> upside down and you have <span class="m">a</span> = <span class="m">b</span>. On the graph, no horizontal line meets either piece twice, and the line at height 0 misses it, since 1 ÷ <span class="m">x</span> never gives 0, as <a href="../domain-and-range/#l5">lesson 2</a> found. A graph need not keep rising to pass, nor be one piece. And 2 and −2 do not share: 2 gives 0.5 and −2 gives −0.5, so the sign survives.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>Someone says <span class="m">x</span><sup>2</sup> is one-to-one, because bigger inputs give bigger outputs: 2 gives 4, and 5 gives 25. Which pair shows that they are wrong?</p><div class="opts"><button class="opt" type="button" data-correct>−5 and 5</button><button class="opt" type="button">2 and 4, since 2<sup>2</sup> = 4</button><button class="opt" type="button">0 and 0</button></div><p class="fb" hidden aria-live="polite">−5 and 5 are different inputs, and both give 25: one such pair is enough. Bigger inputs give bigger outputs only among inputs of 0 or more. The pair 2 and 4 mixes an input with an output, and 0 and 0 are the same input, which may of course share its output with itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: numbers that must name one thing, and a matrix that cannot; onto functions, and counting the one-to-one ones; and cutting a domain until the machine is one-to-one. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Numbers that must name one thing, and a matrix that cannot</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See why a student number must be one-to-one, what a website loses when it stores names in small letters, and why the squash of Linear Algebra lesson 12 fails the test.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>A number that names a student.</strong> A university gives each student a student number. Read it as a machine from students to numbers. It must be one-to-one: if two students shared a number, the number would not say who sat the examination. A list of marks against student numbers works only because each number names one student.</p>
+    <p><strong>Small letters only.</strong> An invented website stores every user name in small letters, so that Ama, AMA and ama all become ama. The machine “turn into small letters” is a function, and it is not one-to-one. The site can still tell whether a name is taken, but told only “ama”, it cannot say how the user typed it.</p>
+    <p><strong>A matrix machine.</strong> <a href="../../linear-algebra/inverse-matrix/#l1">Layer 1 of Linear Algebra lesson 12, the inverse matrix</a>, met the squash <span class="vec">P</span>, which sends (<span class="m">x</span>, <span class="m">y</span>) to (<span class="m">x</span>, 0). It sends (2, 1) and (2, 3) to the same point, (2, 0), so it is not one-to-one, and that lesson showed it cannot be undone. For a matrix machine of the plane, being one-to-one and having an undo stand or fall together: both fail exactly when the determinant is 0, which is when the machine crushes the plane onto a line or a point, as <a href="../../linear-algebra/determinant/">Linear Algebra lesson 10, the determinant</a>, showed.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the squash <span class="vec">P</span> sends (2, 1) and (2, 3) to (2, 0). How many inputs does it send to (2, 0)?</summary>
+    <p>Endlessly many: every point (2, <span class="m">y</span>) of the upright line through (2, 0). A matrix machine that shares one output shares it along a whole line, as lesson 12 of that leaf found. A rounding machine shares too, but only among inputs close to each other.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A teacher rounds every mark to the nearest 10 for a report, with halves rounded up. Two students' reports both say 70. What can you say about their exact marks?</p><div class="opts"><button class="opt" type="button">They are equal: the same report means the same mark</button><button class="opt" type="button" data-correct>Each is from 65 to 74, and they may differ</button><button class="opt" type="button">One is 70, and the other is 75</button></div><p class="fb" hidden aria-live="polite">Every mark from 65 to 74 rounds to 70, so ten marks share that output. Rounding is a function, since each mark gets one rounded value, but it is not one-to-one, so the report cannot give the marks back. 75 rounds up to 80.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Onto functions, bijections, and counting the one-to-one machines</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Meet a second promise about outputs, onto, and the functions that keep both; count the one-to-one machines between two small sets; and see that a chain of one-to-one machines is one-to-one.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Onto.</strong> <a href="../domain-and-range/#l2">Lesson 2</a> told the codomain, every output a function is allowed to give, from the range, the outputs it does give. A function is <strong><a href="../#term-onto-function">onto</a></strong> when its range is its whole codomain: every allowed output comes from some input. The standard word is surjective. Onto and one-to-one are separate promises. Doubling, from the whole numbers to the whole numbers, is one-to-one but not onto, since no odd number comes out. Squaring, from every number to the numbers of 0 or more, is onto but not one-to-one.</p>
+    <p><strong>Both at once.</strong> A function that is one-to-one and onto is a <strong><a href="../#term-bijection">bijection</a></strong>, or bijective function: every allowed output comes from exactly one input. It pairs the inputs with the outputs, one each, like a shoe counter with exactly as many tokens as pairs of shoes.</p>
+    <p><strong>Counting.</strong> From the inputs {A, B, C} to the outputs {1, 2, 3}, there are 3<sup>3</sup> = 27 functions, as <a href="../what-is-a-function/">lesson 1</a> counted machines. The one-to-one ones send A, B and C to 1, 2 and 3 in some order. Write them as the outputs of A, B and C: 123, 132, 213, 231, 312 and 321. That is 6, and each of the six is onto too, so each is a bijection. With fewer outputs than inputs, no machine is one-to-one: three inputs and two outputs force two inputs to share. With more outputs than inputs, no machine is onto. <a href="../what-is-a-function/#plate-1-3">Plate 1.3 of lesson 1</a> outlines the one-to-one machines among those from two inputs to three outputs: 6 of the 9.</p>
+    <p><strong>Chains.</strong> A chain of two one-to-one machines, as in <a href="../function-composition/">lesson 5</a>, is one-to-one. If <span class="m">f</span>(<span class="m">g</span>(<span class="m">a</span>)) = <span class="m">f</span>(<span class="m">g</span>(<span class="m">b</span>)), then <span class="m">g</span>(<span class="m">a</span>) = <span class="m">g</span>(<span class="m">b</span>), because <span class="m">f</span> is one-to-one, and then <span class="m">a</span> = <span class="m">b</span>, because <span class="m">g</span> is. If the first machine shares, the chain shares: square it, then add 1, sends 3 and −3 both to 10.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: of the 27 functions from {A, B, C} to {1, 2, 3}, how many are one-to-one?</summary>
+    <p>6, the six orders of 1, 2 and 3 listed above. The other 21 send at least two of the inputs to one output.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>A machine from {A, B, C} to the outputs {1, 2, 3, 4} sends A to 1, B to 2 and C to 4. Which is true?</p><div class="opts"><button class="opt" type="button">It is one-to-one and onto</button><button class="opt" type="button" data-correct>It is one-to-one, but not onto: nothing goes to 3</button><button class="opt" type="button">It is onto, but not one-to-one</button></div><p class="fb" hidden aria-live="polite">No two inputs share an output, so it is one-to-one. But the output 3 is allowed and never comes out, so it is not onto. With three inputs and four outputs, no machine can be onto. One-to-one says nothing about reaching every output.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Cutting the domain until no two share</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Keep only part of the inputs of x² or x³ − 3x, and find the pieces on which each machine is one-to-one.</span><span class="mins">about 5 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>A smaller domain.</strong> <span class="m">x</span><sup>2</sup> is not one-to-one on every number, but it is on the numbers of 0 and more. There, each output comes from one input, its square root. That is why the square root after square it gave back every input of 0 or more, in <a href="../function-composition/#l5">Layer 5 of lesson 5</a>. The numbers of 0 and less would serve as well, with −√<span class="m">x</span> as the way back. Which half to keep is a choice, and the square root on a calculator makes the choice of 0 and more.</p>
+    <p><strong>Three pieces.</strong> <span class="m">x</span><sup>3</sup> − 3<span class="m">x</span> rises up to −1, falls from −1 to 1, and rises again from 1. On any domain inside one of those three pieces it is one-to-one. A domain that holds −1 or 1 with room on both sides lets two inputs share. Lesson 7 of this leaf, running backwards, still to be written, runs a one-to-one machine backwards.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 6.3, keep the inputs of <span class="m">x</span><sup>2</sup> from −1 to 2. Is it one-to-one there? If not, which end would you move?</summary>
+    <p>No: −1 and 1 both give 1. Move the left end to 0, and every output from 0 to 4 comes from one input only.</p>
+  </details>
+  <div class="plate" id="plate-6-3">
+    <p class="plate-title"><b>Plate 6.3</b> · Cut the domain</p>
+    <canvas id="cutCv" class="plane drag" tabindex="0" aria-label="A grid with the slate graph of the chosen machine, faint outside the chosen domain and bold above it. The domain is a crimson bar on the input axis, with a round crimson handle under each end. Its range is a grey-blue bar on the output axis. When the machine is one-to-one on the domain, the bold part turns green; when it is not, two crimson dots mark two inputs that share an output, joined by a dashed grey-blue line."></canvas>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-k="sq" aria-pressed="true"><span class="m">x</span><sup>2</sup></button>
+      <button class="tog" type="button" data-k="dip" aria-pressed="false"><span class="m">x</span><sup>3</sup> − 3<span class="m">x</span></button>
+    </div>
+    <div class="row" role="group" aria-label="Domains to try" style="margin-top:.5rem">
+      <button class="tog" type="button" data-d="wide">Widest</button>
+      <button class="tog" type="button" data-d="left">Left piece</button>
+      <button class="tog" type="button" data-d="mid">Middle piece</button>
+      <button class="tog" type="button" data-d="right">Right piece</button>
+    </div>
+    <dl class="ro">
+      <dt>Domain</dt><dd id="ctD"></dd>
+      <dt>Range</dt><dd id="ctR"></dd>
+      <dt>One-to-one?</dt><dd id="ctV"></dd>
+    </dl>
+    <p class="status" id="cutStatus" aria-live="polite"></p>
+    <p class="small">Drag the two round crimson handles under the grid to move the ends of the domain, in steps of 0.5. Keyboard: Tab to the plate; the arrow keys move the right end, and with Shift they move the left end. For <span class="m">x</span><sup>2</sup> the ends move from −3 to 3, and for <span class="m">x</span><sup>3</sup> − 3<span class="m">x</span> from −2.5 to 2.5. The buttons set a domain to try; <span class="m">x</span><sup>2</sup> has no middle piece.</p>
+  </div>
+  <p class="oneline">A one-to-one function never sends two different inputs to the same output: if <span class="m">f</span>(<span class="m">a</span>) = <span class="m">f</span>(<span class="m">b</span>), then <span class="m">a</span> = <span class="m">b</span>. On a graph, no horizontal line meets it twice. One shared pair is enough to fail, and a smaller domain can turn a machine one-to-one.</p>
+    </div>
+  </details>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-6-1" data-level="seed" data-mode="number" data-answer="-1">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The other input</h3></div>
+  <p class="needs">Needs: this lesson (two inputs that share an output, Layer 2).</p>
+  <p>The machine <span class="m">f</span>(<span class="m">x</span>) = (<span class="m">x</span> − 2)<sup>2</sup> sends the input 5 to 9. Exactly one other input gives the output 9 too. Which input is it?</p>
+  <form class="commit"><label><span>The other input</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The machine takes 2 first, then squares. Which numbers square to 9?</p></details><details class="hint"><summary>Hint 2</summary><p><span class="m">x</span> − 2 must be 3 or −3. The input 5 gives 3.</p></details><details class="hint"><summary>Hint 3</summary><p>Solve <span class="m">x</span> − 2 = −3.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>(<span class="m">x</span> − 2)<sup>2</sup> = 9 when <span class="m">x</span> − 2 is 3 or −3. The input 5 gives 3; the other is <span class="m">x</span> − 2 = −3, so <span class="m">x</span> = <strong>−1</strong>. Check: −1 − 2 = −3, and (−3)<sup>2</sup> = 9.</p><p>The reframe is a mirror. The graph of (<span class="m">x</span> − 2)<sup>2</sup> is the bowl of <span class="m">x</span><sup>2</sup> moved 2 to the right, so it is symmetric about the input 2, not about 0. 5 is 3 to the right of 2, and its partner is 3 to the left: −1. The usual guess, −5, mirrors about 0 and gives (−7)<sup>2</sup> = 49. Lesson 8 of this leaf, moving the graph, still to be written, says why the bowl moved right.</p></details>
+</article>
+<article class="challenge" id="challenge-6-2" data-level="branch" data-mode="number" data-answer="24">
+  <div class="chead"><span class="chip branch">Branch</span><h3>How many machines share nothing</h3></div>
+  <p class="needs">Needs: this lesson (one-to-one, Layer 1, and counting, Layer 4) and <a href="../what-is-a-function/">lesson 1, what a function is</a>.</p>
+  <p>Lesson 1's Branch counted 64 functions from the inputs {A, B, C} to the outputs {1, 2, 3, 4}. How many of those 64 are one-to-one?</p>
+  <form class="commit"><label><span>The number of one-to-one functions</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Choose the outputs one input at a time, as lesson 1 counted all 64: first A's, then B's, then C's.</p></details><details class="hint"><summary>Hint 2</summary><p>A may go to any of the 4 outputs. B may not go where A went.</p></details><details class="hint"><summary>Hint 3</summary><p>That leaves 3 choices for B, and then C may not go where A or B went.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Choose one input at a time. A has 4 outputs to choose from. B must avoid A's output, which leaves 3. C must avoid both, which leaves 2. So there are 4 × 3 × 2 = <strong>24</strong> one-to-one functions, against 4 × 4 × 4 = 64 functions in all.</p><p>The reframe is that a one-to-one machine uses up an output each time it chooses, so the choices shrink by one. Layer 4 listed the 6 from three inputs to three outputs, 3 × 2 × 1, one for each order of 1, 2 and 3; here every one of the 24 leaves one output unused, so none is onto. Counting such choices in general is the work of the Counting leaf, still to be written.</p></details>
+</article>
+<article class="challenge" id="challenge-6-3" data-level="canopy" data-mode="number" data-answer="3">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>The crushed input</h3></div>
+  <p class="needs">Needs: this lesson (one-to-one, Layer 2), <a href="../../linear-algebra/vectors/">Linear Algebra lesson 1, vectors</a>, <a href="../../linear-algebra/matrix-vector-multiplication/">lesson 8, matrix times vector</a>, and <a href="../../linear-algebra/column-space-and-null-space/">lesson 14, column space and null space</a>.</p>
+  <p>The matrix machine <span class="vec">M</span> has columns (3, 4) and (6, 8), the 3-4-5 arrow and its double: it sends the input (<span class="m">x</span>, <span class="m">y</span>) to <span class="m">x</span>(3, 4) + <span class="m">y</span>(6, 8). It sends (4, 1) to (18, 24). Another input, whose first number is 0, is sent to the same output. Commit its second number.</p>
+  <form class="commit"><label><span>The second number of the other input</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Call the other input (0, <span class="m">y</span>). Where does <span class="vec">M</span> send it?</p></details><details class="hint"><summary>Hint 2</summary><p><span class="vec">M</span> sends (0, <span class="m">y</span>) to <span class="m">y</span>(6, 8) = (6<span class="m">y</span>, 8<span class="m">y</span>). It must be (18, 24).</p></details><details class="hint"><summary>Hint 3</summary><p>Both numbers must agree: 6<span class="m">y</span> = 18 and 8<span class="m">y</span> = 24.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="vec">M</span> sends (0, <span class="m">y</span>) to (6<span class="m">y</span>, 8<span class="m">y</span>), which is (18, 24) when <span class="m">y</span> = <strong>3</strong>. Check: 4(3, 4) + 1(6, 8) = (12 + 6, 16 + 8) = (18, 24), and 3(6, 8) = (18, 24). So (4, 1) and (0, 3) share an output, and <span class="vec">M</span> is not one-to-one.</p><p>The invention is to look at the difference of the two inputs, (4, 1) − (0, 3) = (4, −2). <span class="vec">M</span> sends it to 4(3, 4) − 2(6, 8) = (0, 0): two inputs share an output exactly when their difference goes to the origin, because a matrix machine sends a difference to the difference of the outputs. So a matrix machine is one-to-one exactly when only 0 goes to 0. Here every multiple of (2, −1) goes to 0, the line that <a href="../../linear-algebra/column-space-and-null-space/">Linear Algebra lesson 14</a> calls the null space, and any input shares its output with every input along that line from it. The determinant agrees: 3 × 8 − 6 × 4 = 0.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 7, running backwards</b></p>
+  <p>This lesson named the machines in which no two inputs share an output, so that each output names its input: the one-to-one functions, found by the horizontal line test or by one shared pair. Lesson 7 of this leaf, running backwards: inverse functions, is the next to be written. It builds the machine that sends each output back to its input.</p>
+  <p class="exit">Which machine undoes <span class="m">x</span> ↦ 2<span class="m">x</span> + 3, and how do you find it?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the sixth lesson of the Functions leaf, the second of its part on chaining and undoing. Lesson 5 chained machines and ended by asking which machine undoes square it. This lesson answers that none can on every number, because two inputs share an output, and names the machines in which none do. Its warm-up draws on lesson 5's exit question and on Linear Algebra lesson 12's Layer 1 (the squash <span class="vec">P</span> sends (2, 1) and (2, 3) to (2, 0)), the meeting point of the two leaves, which this lesson turns into a definition.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 6.1 hides an input and shows only its output; the learner moves a guess and sees whether it gives the same output before one-to-one is named. For <span class="m">x</span><sup>2</sup> a guess of −3 matches a secret 3, and for rounding many guesses match. The secret and every input with the same output open only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks for which of four machines the input can always be named; Layer 1 asks how many inputs give 1 under <span class="m">x</span><sup>3</sup> − 3<span class="m">x</span> (Plate 6.2); Layer 2 asks whether a constant machine is one-to-one; Layer 3 asks how many inputs the squash sends to (2, 0); Layer 4 asks how many of the 27 functions from three inputs to three outputs are one-to-one; Layer 5 asks whether <span class="m">x</span><sup>2</sup> is one-to-one from −1 to 2 (Plate 6.3).</li>
+      <li><strong>Misconception first.</strong> “One-to-one means one output for each input” confuses the new promise with the one every function keeps; it is cleared in Layer 1 with a pair, a temple shoe counter against a function, which breaks at what is kept (the keeper still has the shoes, a machine keeps only its output), and tested by Check 1. “Only a graph that keeps rising is one-to-one” is cleared in Layer 1 by <span class="m">x</span><sup>3</sup>, 1 ÷ <span class="m">x</span> and <span class="m">x</span><sup>3</sup> − 3<span class="m">x</span> side by side, and tested by Check 3.</li>
+      <li><strong>Principle.</strong> No two inputs share an output, so the output names the input; the names one-to-one and injective; one-to-one as a second promise after lesson 1's; the horizontal line test as lesson 3's vertical line test turned on its side, linking lesson 3's Layer 4, where <span class="m">x</span><sup>2</sup> was read backwards at 9.</li>
+      <li><strong>Statement.</strong> If <span class="m">f</span>(<span class="m">a</span>) = <span class="m">f</span>(<span class="m">b</span>), then <span class="m">a</span> = <span class="m">b</span>; three steps to test a machine; 2<span class="m">x</span> + 3 and <span class="m">x</span><sup>3</sup> shown one-to-one by algebra, <span class="m">x</span><sup>2</sup> refuted by one pair; one-to-one depends on the domain. sam.js gains <code>isOneToOne</code>, whose comment says that a list of inputs can show sharing but never rule it out.</li>
+      <li><strong>Application.</strong> Student numbers must be one-to-one; an invented website that stores names in small letters is not, and cannot give back how a name was typed; the squash <span class="vec">P</span> of Linear Algebra lesson 12, for which one-to-one and having an undo fail together, exactly when the determinant is 0 (Linear Algebra lesson 10).</li>
+      <li><strong>Specifics.</strong> Onto (surjective) from lesson 2's codomain and range; bijection; doubling on the whole numbers (one-to-one, not onto) and squaring onto the numbers of 0 or more (onto, not one-to-one); the 27 functions from {A, B, C} to {1, 2, 3}, of which the 6 orders are one-to-one and onto; fewer outputs than inputs forces sharing; a chain of one-to-one machines is one-to-one, linking lesson 5. The six are listed, not counted by a product, so that the Branch keeps its reframe.</li>
+      <li><strong>Exploration.</strong> Cutting the domain: <span class="m">x</span><sup>2</sup> on the numbers of 0 or more (linking lesson 5's Layer 5, where the square root after square it gave back exactly those inputs) or of 0 or less; <span class="m">x</span><sup>3</sup> − 3<span class="m">x</span> on its three pieces; lesson 7 named in plain text.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: one-to-one is the same as being a function. Q2: the vertical line tests one-to-one. Q3: 1 ÷ <span class="m">x</span> is not one-to-one, because it falls and breaks. Q4: <span class="m">x</span><sup>2</sup> is one-to-one, because bigger inputs give bigger outputs. Q5: rounding is one-to-one. Q6: every one-to-one function is onto.</li>
+      <li><strong>Challenges.</strong> Seed 6.1 is hard because the mirror is about 2, not 0: the usual wrong answer is −5; the learner must see (<span class="m">x</span> − 2)<sup>2</sup> = 9 as <span class="m">x</span> − 2 = ±3. Branch 6.2 is hard because Layer 4 lists the six one-to-one functions from three inputs to three outputs instead of multiplying, so the learner must invent the shrinking count of choices, 4 × 3 × 2 = 24, and compare it with lesson 1's 64. Canopy 6.3 is hard because it crosses into Linear Algebra: the learner must run a matrix machine on an unknown input and see that two inputs share an output; its solution names the invention, that two inputs share exactly when their difference goes to 0, so that a matrix machine is one-to-one exactly when only 0 goes to 0, and names the null space of Linear Algebra lesson 14. Its machine, the 3-4-5 arrow and its double, differs from Linear Algebra lesson 12's Check 1 and lesson 14's Check 6.</li>
+      <li><strong>Plate purposes.</strong> Plate 6.1: a secret input run through one of four machines beside a guess run through the same machine, so that a matching output that is not the secret shows what sharing loses; the verdict comes from <code>isOneToOne</code> on the machine's inputs. Plate 6.2: a horizontal line dragged across four graphs, two that pass (one rising, one falling in two pieces) and two that fail (a bowl, and a curve that rises at both ends), with the output axis marked by how many inputs give each output. Plate 6.3: a domain cut by its two ends, with its range, showing where <span class="m">x</span><sup>2</sup> and <span class="m">x</span><sup>3</sup> − 3<span class="m">x</span> become one-to-one and, where they do not, two inputs that share an output.</li>
+      <li><strong>Choices recorded.</strong> Inputs, the domain and its handles are crimson; outputs, the horizontal line and the range grey-blue; graphs and machines slate; what is found (a match, a one-to-one piece) green, as the leaf's roadmap sets. No plate shows (<span class="m">x</span> − 2)<sup>2</sup>, three inputs or a matrix, so no plate gives a challenge away. Every number on the page was computed by script, and the In code results were run against the library.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 6.1 to 6.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (isOneToOne, graphPoints). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+/* a number for people: a true minus sign, commas above 999, at most 2 decimals */
+function show(n){
+  var s = Math.abs(n).toLocaleString('en-GB', { maximumFractionDigits: 2 });
+  return (n < 0 && s !== '0' ? '\u2212' : '') + s;
+}
+function f1(n){ return P.fmt(n, 1); }
+function f2(n){ return P.fmt(n, 2); }
+function listAnd(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+var SERIF = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+/* keyboard on a canvas: the arrow keys call step(d, shift) with d = -1 or 1 */
+function keys(cv, step){
+  cv.addEventListener('keydown', function(e){
+    var d = (e.key === 'ArrowLeft' || e.key === 'ArrowDown') ? -1 : (e.key === 'ArrowRight' || e.key === 'ArrowUp') ? 1 : 0;
+    if (d){ e.preventDefault(); step(d, e.shiftKey); }
+  });
+}
+function strokePath(pl, pts, col, w, o){
+  o = o || {};
+  var c = pl.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (o.alpha != null) c.globalAlpha = o.alpha;
+  if (o.dash) c.setLineDash(o.dash);
+  c.beginPath();
+  var pen = false;
+  pts.forEach(function(p){
+    if (!p){ pen = false; return; }
+    if (!pen){ c.moveTo(pl.X(p[0]), pl.Y(p[1])); pen = true; } else c.lineTo(pl.X(p[0]), pl.Y(p[1]));
+  });
+  c.stroke(); c.restore();
+}
+/* the points of a graph from a to b, broken where it leaves the box or jumps */
+function curve(pl, f, a, b){
+  var pts = graphPoints(f, a, b, 900), out = [], prev = null, r = pl.r, span = r.y1 - r.y0;
+  pts.forEach(function(p){
+    var off = p[1] < r.y0 - span || p[1] > r.y1 + span;
+    if (off){ if (prev) out.push(null); prev = null; return; }
+    if (prev && Math.abs(p[1] - prev[1]) > span / 2) out.push(null);
+    out.push(p); prev = p;
+  });
+  return out;
+}
+/* the real inputs x with x^3 - 3x = y, smallest first */
+function dipRoots(y){
+  var r = [];
+  if (Math.abs(y) <= 2){
+    var t = Math.acos(P.clamp(y / 2, -1, 1));
+    for (var k = 0; k < 3; k++) r.push(2 * Math.cos((t + 2 * Math.PI * k) / 3));
+  } else {
+    var s = Math.sqrt(y * y / 4 - 1);
+    r.push(Math.cbrt(y / 2 + s) + Math.cbrt(y / 2 - s));
+  }
+  r.sort(function(a, b){ return a - b; });
+  var u = [];
+  r.forEach(function(x){ if (!u.length || Math.abs(x - u[u.length - 1]) > 1e-7) u.push(Math.abs(x) < 1e-12 ? 0 : x); });
+  return u;
+}
+function dip(x){ return x * x * x - 3 * x; }
+
+/* ========== Plate 6.1: guess my input ========== */
+(function(){
+  var svg = $('hookSvg'), sl = $('guess'), st = $('hookStatus'), mb = all('#plate-6-1 [data-m]');
+  var g = mk('g', {}, svg), predicted = false;
+  function rnd10(x){ return Math.floor(x / 10 + 0.5) * 10; }
+  var M = {
+    lin:  { cap: 'DOUBLE, ADD 3', rule: '2x + 3', f: function(x){ return 2 * x + 3; }, lo: -6, hi: 6, secret: 2, guess: 0 },
+    cube: { cap: 'CUBE IT', rule: 'x\u00b3', f: function(x){ return x * x * x; }, lo: -6, hi: 6, secret: -2, guess: 0 },
+    sq:   { cap: 'SQUARE IT', rule: 'x\u00b2', f: function(x){ return x * x; }, lo: -6, hi: 6, secret: 3, guess: 0 },
+    rnd:  { cap: 'ROUND IT', rule: 'nearest 10', f: rnd10, lo: 0, hi: 100, secret: 47, guess: 50 }
+  };
+  var key = 'sq', secret = M.sq.secret;
+  function inputs(m){ var xs = []; for (var x = m.lo; x <= m.hi; x++) xs.push(x); return xs; }
+  function tray(x, y, w, h, col, o, text, size){
+    o = o || {};
+    mk('rect', { x: x, y: y, width: w, height: h, rx: 8, style: 'fill:var(--paper);stroke:' + col + ';stroke-width:' + (o.w || 2.5) + (o.dash ? ';stroke-dasharray:6 5' : '') }, g);
+    mk('text', { x: x + w / 2, y: y + h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:' + size + 'px;fill:var(--ink)' }, g, text);
+  }
+  function box(x, y, w, h, cap, rule){
+    mk('rect', { x: x, y: y, width: w, height: h, rx: 10, style: 'fill:var(--surface);stroke:var(--res);stroke-width:2.5' }, g);
+    mk('text', { x: x + w / 2, y: y + 13, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: MONO + ';font-size:10.5px;letter-spacing:.06em;fill:var(--muted)' }, g, cap);
+    mk('text', { x: x + w / 2, y: y + h / 2 + 7, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:' + (rule.length > 6 ? 16 : 19) + 'px;font-style:' + (rule.length > 6 && rule.indexOf('x') < 0 ? 'normal' : 'italic') + ';fill:var(--ink)' }, g, rule);
+  }
+  function arrow(x1, y, x2, col){
+    mk('line', { x1: x1, y1: y, x2: x2 - 7, y2: y, style: 'stroke:' + col + ';stroke-width:2.5;stroke-linecap:round' }, g);
+    mk('polygon', { points: x2 + ',' + y + ' ' + (x2 - 9) + ',' + (y - 5) + ' ' + (x2 - 9) + ',' + (y + 5), style: 'fill:' + col }, g);
+  }
+  function label(x, y, t){ mk('text', { x: x, y: y, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: MONO + ';font-size:10.5px;letter-spacing:.08em;fill:var(--muted)' }, g, t); }
+  function draw(){
+    clear(g);
+    var m = M[key], gx = Number(sl.value), out = m.f(secret), gout = m.f(gx), match = gout === out;
+    var same = inputs(m).filter(function(x){ return m.f(x) === out; });
+    label(48, 10, 'SECRET'); label(180, 10, 'MACHINE'); label(312, 10, 'OUTPUT');
+    tray(6, 24, 84, 46, 'var(--v)', { dash: !predicted }, predicted ? show(secret) : '?', 21);
+    arrow(92, 47, 116, 'var(--v)');
+    box(118, 20, 124, 54, m.cap, m.rule);
+    arrow(244, 47, 268, 'var(--av)');
+    tray(270, 24, 84, 46, 'var(--av)', {}, show(out), 21);
+    label(48, 96, 'YOUR GUESS');
+    tray(6, 110, 84, 46, 'var(--v)', {}, show(gx), 21);
+    arrow(92, 133, 116, 'var(--v)');
+    box(118, 106, 124, 54, m.cap, m.rule);
+    arrow(244, 133, 268, 'var(--av)');
+    tray(270, 110, 84, 46, match ? 'var(--eig)' : 'var(--av)', { w: match ? 4 : 2.5 }, show(gout), 21);
+    if (match) label(312, 170, 'SAME OUTPUT');
+    press(mb, function(b){ return b.getAttribute('data-m') === key; });
+    $('guessOut').textContent = show(gx);
+    $('hkOut').textContent = show(out);
+    $('hkGuess').textContent = show(gout) + (match ? ', the same' : '');
+    var one = isOneToOne(m.f, inputs(m));
+    if (!predicted){
+      $('hkAll').textContent = 'predict first';
+      st.className = 'status' + (match ? ' on' : '');
+      st.textContent = match
+        ? 'Your guess, ' + show(gx) + ', gives ' + show(out) + ', the same output as the secret. Was it the secret input? Answer the prediction above to find out.'
+        : 'The secret input gives ' + show(out) + ', and your guess gives ' + show(gout) + '. Move your guess until the outputs agree.';
+      return;
+    }
+    $('hkAll').textContent = same.length <= 4 ? listAnd(same.map(show)) : show(same[0]) + ' to ' + show(same[same.length - 1]) + ', ' + same.length + ' inputs';
+    st.className = 'status' + (one ? ' on' : ' off');
+    if (same.length === 1) st.textContent = 'Only ' + show(secret) + ' gives ' + show(out) + (one ? ': this machine never lets two inputs share an output, so every output names its input.' : ', but other outputs of this machine are shared. Try New secret input.');
+    else st.textContent = same.length + ' inputs give ' + show(out) + ', and the secret was ' + show(secret) + '. The output alone cannot say which of them went in' + (match && gx !== secret ? ': your guess matched and was still wrong.' : '.');
+  }
+  function setMachine(k){ key = k; var m = M[k]; secret = m.secret; sl.min = String(m.lo); sl.max = String(m.hi); sl.value = String(m.guess); draw(); }
+  function feed(v){ var m = M[key]; sl.value = String(P.clamp(v, m.lo, m.hi)); draw(); }
+  mb.forEach(function(b){ b.addEventListener('click', function(){ setMachine(b.getAttribute('data-m')); }); });
+  sl.addEventListener('input', draw);
+  $('guessLess').addEventListener('click', function(){ feed(Number(sl.value) - 1); });
+  $('guessMore').addEventListener('click', function(){ feed(Number(sl.value) + 1); });
+  $('newSecret').addEventListener('click', function(){
+    var m = M[key], s;
+    do { s = m.lo + Math.floor(Math.random() * (m.hi - m.lo + 1)); } while (s === secret);
+    secret = s; draw();
+  });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ if (predicted) return; predicted = true; draw(); }); });
+  setMachine('sq');
+})();
+
+/* ========== Plate 6.2: the horizontal line ========== */
+(function(){
+  var cv = $('horizCv'), pl = new P.Plane(cv, { x0: -4.6, x1: 4.6, y0: -4.6, y1: 4.6 });
+  var st = $('horizStatus'), gb = all('#plate-6-2 [data-g]'), ev = $('horizEvery');
+  var key = 'sq', y = 1, every = false, HX = -4.1;
+  var G = {
+    sq:    { name: 'x\u00b2', f: function(x){ return x * x; }, pass: false,
+             ins: function(t){ return t > 1e-12 ? [-Math.sqrt(t), Math.sqrt(t)] : Math.abs(t) <= 1e-12 ? [0] : []; } },
+    cube:  { name: 'x\u00b3', f: function(x){ return x * x * x; }, pass: true,
+             ins: function(t){ return [Math.cbrt(t)]; } },
+    recip: { name: '1 \u00f7 x', f: function(x){ return 1 / x; }, pass: true,
+             ins: function(t){ return Math.abs(t) < 1e-12 ? [] : [1 / t]; } },
+    dip:   { name: 'x\u00b3 \u2212 3x', f: dip, pass: false, ins: dipRoots }
+  };
+  function band(){
+    var g = G[key], runs = [], i, a, n;
+    for (i = 0; i < 184; i++){
+      a = -4.6 + i * 0.05; n = Math.min(2, g.ins(a + 0.025).length);
+      if (runs.length && runs[runs.length - 1].n === n) runs[runs.length - 1].b = a + 0.05;
+      else runs.push({ n: n, a: a, b: a + 0.05 });
+    }
+    runs.forEach(function(r){
+      if (r.n === 1) pl.line(0, r.a, 0, r.b, C.eig, { w: 7 });
+      else if (r.n === 2) pl.line(0, r.a, 0, r.b, C.v, { w: 7, alpha: 0.75 });
+    });
+  }
+  function draw(){
+    var g = G[key];
+    pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    if (key === 'recip'){ strokePath(pl, curve(pl, g.f, -4.6, -0.05), C.res, 3); strokePath(pl, curve(pl, g.f, 0.05, 4.6), C.res, 3); }
+    else strokePath(pl, curve(pl, g.f, -4.6, 4.6), C.res, 3);
+    if (every) band();
+    var xs = g.ins(y);
+    pl.line(pl.r.x0, y, pl.r.x1, y, C.av, { w: 2.5, dash: [7, 6] });
+    xs.forEach(function(x){
+      if (x < pl.r.x0 || x > pl.r.x1) return;
+      pl.line(x, y, x, 0, C.v, { w: 2, dash: [5, 5] });
+      pl.dot(x, 0, 5.5, C.v);
+      pl.dot(x, y, 6.5, C.av, { ring: true, fill: C.av, lw: 2 });
+    });
+    pl.dot(HX, y, 11, C.av, { ring: true, fill: C.av, lw: 3 });
+    pl.dot(HX, y, 4, C.paper);
+    press(gb, function(b){ return b.getAttribute('data-g') === key; });
+    ev.setAttribute('aria-pressed', String(every));
+    $('hzY').textContent = f1(y);
+    $('hzX').textContent = xs.length === 0 ? 'none' : listAnd(xs.map(function(x){ return (Math.abs(x * 100 - Math.round(x * 100)) > 1e-6 ? '\u2248 ' : '') + f2(x); }));
+    $('hzV').textContent = g.pass ? 'yes: no horizontal line meets it twice' : 'no: some horizontal lines meet it more than once';
+    var far = xs.filter(function(x){ return x < pl.r.x0 || x > pl.r.x1; }).length;
+    st.className = 'status' + (xs.length > 1 ? ' off' : xs.length === 1 && g.pass ? ' on' : '');
+    if (xs.length === 0) st.textContent = 'The line at height ' + f1(y) + ' misses the graph of ' + g.name + ': no input gives ' + f1(y) + '.';
+    else if (xs.length === 1) st.textContent = 'The line at height ' + f1(y) + ' meets the graph of ' + g.name + ' once: one input gives this output' + (far ? ', beyond the edge of the grid.' : '.');
+    else st.textContent = 'The line at height ' + f1(y) + ' meets the graph of ' + g.name + ' ' + (xs.length === 2 ? 'twice' : 'three times') + ': ' + xs.length + ' inputs share this output, so ' + g.name + ' is not one-to-one.';
+  }
+  function setY(v){ y = Math.round(P.clamp(v, -4, 4) * 10) / 10; if (y === 0) y = 0; draw(); }
+  P.draggable(pl, function(){ return [{ id: 'h', x: HX, y: y }]; }, function(id, px, py){ setY(py); });
+  keys(cv, function(d){ setY(y + d * 0.1); });
+  gb.forEach(function(b){ b.addEventListener('click', function(){ key = b.getAttribute('data-g'); draw(); }); });
+  ev.addEventListener('click', function(){ every = !every; draw(); });
+  P.watch(cv, draw);
+  draw();
+})();
+
+/* ========== Plate 6.3: cut the domain ========== */
+(function(){
+  var cv = $('cutCv'), st = $('cutStatus'), kb = all('#plate-6-3 [data-k]'), db = all('#plate-6-3 [data-d]');
+  var K = {
+    sq:  { name: 'x\u00b2', f: function(x){ return x * x; }, box: { x0: -3.4, x1: 3.4, y0: -2.6, y1: 10.2 }, lim: 3,
+           turns: [0], start: [-1, 2],
+           pieces: { wide: [-3, 3], left: [-3, 0], right: [0, 3] } },
+    dip: { name: 'x\u00b3 \u2212 3x', f: dip, box: { x0: -2.9, x1: 2.9, y0: -11, y1: 9.4 }, lim: 2.5,
+           turns: [-1, 1], start: [-2, 1],
+           pieces: { wide: [-2.5, 2.5], left: [-2.5, -1], mid: [-1, 1], right: [1, 2.5] } }
+  };
+  var key = 'sq', a = -1, b = 2, pl = new P.Plane(cv, K.sq.box);
+  function HY(){ return pl.r.y0 + (pl.r.y1 - pl.r.y0) * 0.05; }
+  function oneToOne(){ var k = K[key]; return k.turns.every(function(t){ return !(a < t - 1e-9 && t + 1e-9 < b); }); }
+  function range(){
+    var k = K[key], vals = [k.f(a), k.f(b)];
+    k.turns.forEach(function(t){ if (a < t && t < b) vals.push(k.f(t)); });
+    return [Math.min.apply(null, vals), Math.max.apply(null, vals)];
+  }
+  /* two inputs in [a, b] that share an output, with the output: simple outputs first */
+  function sharedPair(){
+    if (key === 'sq'){ var t = Math.min(-a, b); return [-t, t, t * t]; }
+    var tries = [0, 1, -1, 0.5, -0.5, 1.5, -1.5, 2, -2], i;
+    for (i = -200; i <= 200; i++) tries.push(i / 100);
+    for (i = 0; i < tries.length; i++){
+      var ins = dipRoots(tries[i]).filter(function(x){ return x >= a - 1e-9 && x <= b + 1e-9; });
+      if (ins.length >= 2) return [ins[0], ins[1], tries[i]];
+    }
+    return null;
+  }
+  function num(x){ return (Math.abs(x * 100 - Math.round(x * 100)) > 1e-6 ? '\u2248 ' : '') + f2(x); }
+  function draw(){
+    var k = K[key];
+    pl.r = k.box; pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    if (key === 'dip') [-1, 1].forEach(function(t){ pl.text(f1(t), t, 0, C.muted, { font: '10.5px ' + P.MONO, dy: 10 }); });
+    var one = oneToOne(), rg = range();
+    strokePath(pl, curve(pl, k.f, pl.r.x0, pl.r.x1), C.res, 2.5, { alpha: 0.3 });
+    pl.line(0, rg[0], 0, rg[1], C.av, { w: 7, alpha: 0.85 });
+    pl.line(a, 0, b, 0, C.v, { w: 7, alpha: 0.85 });
+    strokePath(pl, curve(pl, k.f, a, b), one ? C.eig : C.res, 4);
+    var sp = one ? null : sharedPair();
+    if (sp){
+      pl.line(Math.min(0, sp[0]), sp[2], Math.max(0, sp[1]), sp[2], C.av, { w: 2, dash: [6, 5] });
+      [sp[0], sp[1]].forEach(function(x){
+        pl.line(x, sp[2], x, 0, C.v, { w: 2, dash: [5, 5] });
+        pl.dot(x, sp[2], 6.5, C.av, { ring: true, fill: C.av, lw: 2 });
+        pl.dot(x, 0, 6, C.v, { ring: true, fill: C.surface, lw: 3 });
+      });
+    }
+    var hy = HY();
+    [a, b].forEach(function(x){ pl.line(x, hy, x, 0, C.v, { w: 1.5, dash: [3, 4] }); pl.dot(x, hy, 11, C.v, { ring: true, fill: C.v, lw: 3 }); pl.dot(x, hy, 4, C.paper); });
+    press(kb, function(btn){ return btn.getAttribute('data-k') === key; });
+    press(db, function(btn){ var p = k.pieces[btn.getAttribute('data-d')]; return !!p && p[0] === a && p[1] === b; });
+    db.forEach(function(btn){ btn.disabled = !k.pieces[btn.getAttribute('data-d')]; });
+    $('ctD').textContent = 'from ' + f1(a) + ' to ' + f1(b);
+    $('ctR').textContent = 'from ' + num(rg[0]) + ' to ' + num(rg[1]);
+    $('ctV').textContent = one ? 'yes' : sp ? 'no: ' + num(sp[0]) + ' and ' + num(sp[1]) + ' both give ' + num(sp[2]) : 'no';
+    st.className = 'status ' + (one ? 'on' : 'off');
+    if (one) st.textContent = 'On the inputs from ' + f1(a) + ' to ' + f1(b) + ', ' + k.name + (key === 'sq' ? (a >= 0 ? ' keeps rising' : ' keeps falling') : (b <= -1 || a >= 1 ? ' keeps rising' : ' keeps falling')) + ', so no two inputs share an output: it is one-to-one here.';
+    else st.textContent = 'The domain holds ' + listAnd(k.turns.filter(function(t){ return a < t && t < b; }).map(f1)) + ' with room on both sides, where ' + k.name + ' turns, so two inputs share an output. Move an end.';
+  }
+  function setEnds(na, nb){
+    var lim = K[key].lim;
+    na = Math.round(P.clamp(na, -lim, lim) * 2) / 2; nb = Math.round(P.clamp(nb, -lim, lim) * 2) / 2;
+    if (nb - na < 0.5) return;
+    a = na === 0 ? 0 : na; b = nb === 0 ? 0 : nb; draw();
+  }
+  P.draggable(pl, function(){ var hy = HY(); return [{ id: 'a', x: a, y: hy }, { id: 'b', x: b, y: hy }]; },
+    function(id, px){ if (id === 'a') setEnds(px, b); else setEnds(a, px); });
+  keys(cv, function(d, shift){ if (shift) setEnds(a + d * 0.5, b); else setEnds(a, b + d * 0.5); });
+  kb.forEach(function(btn){ btn.addEventListener('click', function(){ key = btn.getAttribute('data-k'); a = K[key].start[0]; b = K[key].start[1]; draw(); }); });
+  db.forEach(function(btn){ btn.addEventListener('click', function(){ var p = K[key].pieces[btn.getAttribute('data-d')]; if (p){ a = p[0]; b = p[1]; draw(); } }); });
+  P.watch(cv, draw);
+  draw();
+})();
+});
+</script>
+</body>
+</html>
