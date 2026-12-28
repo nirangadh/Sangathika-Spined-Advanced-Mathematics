@@ -109,3 +109,23 @@ function chainRun(M, p, n){
   for (var k = 0; k < n; k++) now = chainStep(M, now);
   return now;
 }
+
+// page 07: isIndependent. True when the events a and b are independent, in a sample space
+// of equally likely outcomes: the chance of both is the product of their chances,
+// P(a and b) = P(a) × P(b), so knowing that one happened leaves the other's chance as it was.
+// It compares whole counts, (outcomes in both) × (all outcomes) against (outcomes in a) ×
+// (outcomes in b), so that no rounding can spoil the test.
+// With S = outcomes(dial, dial): isIndependent(S, first spin is 6, total is 7) is true
+// (1/36 = 1/6 × 1/6), and isIndependent(S, first spin is 6, total is 8) is false
+// (1/36, not 1/6 × 5/36). Two events that cannot happen together, each with a chance above
+// 0, are never independent: a double and a total of 7 give false.
+function isIndependent(space, a, b){
+  var na = 0, nb = 0, both = 0;
+  space.forEach(function(o){
+    var x = a(o), y = b(o);
+    if (x) na++;
+    if (y) nb++;
+    if (x && y) both++;
+  });
+  return both * space.length === na * nb;
+}

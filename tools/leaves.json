@@ -1838,7 +1838,7 @@
    "slug": "functions",
    "name": "Functions",
    "group": "Roots",
-   "status": "planned",
+   "status": "hatched",
    "target": 16,
    "brief": "A function is a machine: one input goes in, one output comes out.",
    "sentence": "A function is a machine that takes an input and returns one output; composition chains machines and an inverse runs one backwards.",
@@ -1850,11 +1850,464 @@
     "differentiation"
    ],
    "cast": [
-    "triangle"
+    "triangle",
+    "dial",
+    "towns"
    ],
    "why": "The machine idea of the whole Linear Algebra leaf is born here, one leaf earlier, so composition and inverse become returns.",
    "seo_name": "Functions",
-   "card": "leaf"
+   "card": "leaf",
+   "teacher": "Four parts. Part I, the machine (lessons 1 to 4), defines a function as a rule with one output for each input, with its domain and range, its graph, and the straight-line functions, where the word linear has two meanings. Part II, chaining and undoing (lessons 5 to 8), runs one function after another, asks which functions can be run backwards, finds the inverse, and moves graphs by shifts and stretches. Part III, shapes (lessons 9 to 12), covers quadratic functions, functions in pieces, increasing and decreasing functions and the average rate of change, the step before Differentiation. Part IV, more inputs and more runs (lessons 13 to 16), takes two inputs, draws level curves, and ends with periodic functions and fixed-point iteration. A matrix in Linear algebra is a machine whose inputs are arrows, so composition and the inverse there are one case of the wider idea here. Three objects recur: the 3-4-5 triangle as the length machine that sends (3, 4) to 5, the dial as a machine that repeats, and the two towns' yearly rule for Town A.",
+   "pages": [
+    {
+     "number": 1,
+     "title": "The machine",
+     "standard_term": "function",
+     "slug": "what-is-a-function",
+     "status": "planned",
+     "brief": "A <b>function</b> takes each input to exactly one output, by a fixed rule.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Which are machines?"
+      },
+      {
+       "k": 2,
+       "name": "Arrows from inputs to outputs"
+      },
+      {
+       "k": 3,
+       "name": "Count the machines"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "a function as a machine with one output for each input, and the notation f(x)"
+    },
+    {
+     "number": 2,
+     "title": "What goes in, what comes out",
+     "standard_term": "domain and range",
+     "slug": "domain-and-range",
+     "status": "planned",
+     "brief": "The <b>domain and range</b> of a function are the inputs it accepts and the outputs it gives.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Feed the machine"
+      },
+      {
+       "k": 2,
+       "name": "Shadows on the axes"
+      },
+      {
+       "k": 3,
+       "name": "Change the domain"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the inputs a machine accepts and the outputs it actually gives"
+    },
+    {
+     "number": 3,
+     "title": "Drawing the machine",
+     "standard_term": "graph of a function",
+     "slug": "graph-of-a-function",
+     "status": "planned",
+     "brief": "The <b>graph of a function</b> is every point (x, f(x)), one point above each input.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Which curves are graphs?"
+      },
+      {
+       "k": 2,
+       "name": "Plot the machine"
+      },
+      {
+       "k": 3,
+       "name": "The circle in two halves"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the graph as every point (x, f(x)), and the vertical line test"
+    },
+    {
+     "number": 4,
+     "title": "Straight lines",
+     "standard_term": "linear functions",
+     "slug": "linear-functions",
+     "status": "planned",
+     "brief": "A <b>linear function</b> f(x) = mx + c adds the same amount m to its output for each step.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Two taxis"
+      },
+      {
+       "k": 2,
+       "name": "Rise over run"
+      },
+      {
+       "k": 3,
+       "name": "Where two lines meet"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "slope and intercept, and the two meanings of the word linear"
+    },
+    {
+     "number": 5,
+     "title": "One after another",
+     "standard_term": "function composition",
+     "slug": "function-composition",
+     "status": "planned",
+     "brief": "<b>Function composition</b> feeds the output of one function into the next, and the order matters.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Two discounts"
+      },
+      {
+       "k": 2,
+       "name": "Build a chain"
+      },
+      {
+       "k": 3,
+       "name": "Lines after lines"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "one machine after another, read from right to left"
+    },
+    {
+     "number": 6,
+     "title": "No two share",
+     "standard_term": "one-to-one functions",
+     "slug": "one-to-one-functions",
+     "status": "planned",
+     "brief": "A <b>one-to-one function</b> never sends two different inputs to the same output.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Guess my input"
+      },
+      {
+       "k": 2,
+       "name": "The horizontal line"
+      },
+      {
+       "k": 3,
+       "name": "Cut the domain"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the test for a machine that can be run backwards"
+    },
+    {
+     "number": 7,
+     "title": "Running backwards",
+     "standard_term": "inverse functions",
+     "slug": "inverse-functions",
+     "status": "planned",
+     "brief": "An <b>inverse function</b> runs a one-to-one function backwards, sending each output to its input.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Mirror in the diagonal"
+      },
+      {
+       "k": 2,
+       "name": "Undo step by step"
+      },
+      {
+       "k": 3,
+       "name": "Find the input by halving"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the undo of a machine and its mirror graph"
+    },
+    {
+     "number": 8,
+     "title": "Moving the graph",
+     "standard_term": "transformations of functions",
+     "slug": "transformations-of-functions",
+     "status": "planned",
+     "brief": "<b>Transformations of functions</b> shift, stretch and reflect a graph by changing the input or the output.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Slide the arch"
+      },
+      {
+       "k": 2,
+       "name": "Stretch and squeeze"
+      },
+      {
+       "k": 3,
+       "name": "Which move first?"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "shifts and stretches as chains with straight-line machines"
+    },
+    {
+     "number": 9,
+     "title": "Arches and bowls",
+     "standard_term": "quadratic functions",
+     "slug": "quadratic-functions",
+     "status": "planned",
+     "brief": "A <b>quadratic function</b> f(x) = ax² + bx + c has a U-shaped graph with one turning point.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Fence the garden"
+      },
+      {
+       "k": 2,
+       "name": "Complete the square"
+      },
+      {
+       "k": 3,
+       "name": "Where it meets the axis"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the bowl with one lowest point, found by completing the square"
+    },
+    {
+     "number": 10,
+     "title": "Pieces and corners",
+     "standard_term": "piecewise functions",
+     "slug": "piecewise-functions",
+     "status": "planned",
+     "brief": "A <b>piecewise function</b> uses different rules on different parts of its domain.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Tax bands"
+      },
+      {
+       "k": 2,
+       "name": "Make the pieces meet"
+      },
+      {
+       "k": 3,
+       "name": "Corners and steps"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "machines built from pieces, with corners and steps"
+    },
+    {
+     "number": 11,
+     "title": "Going up, going down",
+     "standard_term": "increasing and decreasing functions",
+     "slug": "increasing-and-decreasing-functions",
+     "status": "planned",
+     "brief": "<b>Increasing and decreasing functions</b> move their output up, or down, whenever the input grows.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Up and down the road"
+      },
+      {
+       "k": 2,
+       "name": "Rising means one-to-one"
+      },
+      {
+       "k": 3,
+       "name": "Turning points"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "rising machines, which can always be undone, and turning points"
+    },
+    {
+     "number": 12,
+     "title": "How fast it changes",
+     "standard_term": "average rate of change",
+     "slug": "average-rate-of-change",
+     "status": "planned",
+     "brief": "The <b>average rate of change</b> of f from a to b is the slope of the chord between them.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "The bus trip"
+      },
+      {
+       "k": 2,
+       "name": "Shrink the chord"
+      },
+      {
+       "k": 3,
+       "name": "Rates in the two towns"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the slope of a chord, the step before the derivative"
+    },
+    {
+     "number": 13,
+     "title": "Two inputs",
+     "standard_term": "functions of two variables",
+     "slug": "functions-of-two-variables",
+     "status": "planned",
+     "brief": "A <b>function of two variables</b> takes a pair of inputs, such as (3, 4), and gives one output.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "The 3-4-5 machine"
+      },
+      {
+       "k": 2,
+       "name": "Slices of a surface"
+      },
+      {
+       "k": 3,
+       "name": "A table of two inputs"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "machines with two inputs, such as (3, 4) to 5"
+    },
+    {
+     "number": 14,
+     "title": "Lines of equal height",
+     "standard_term": "level curves",
+     "slug": "level-curves",
+     "status": "planned",
+     "brief": "A <b>level curve</b> joins all the inputs of a two-variable function that give the same output.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Circles of equal length"
+      },
+      {
+       "k": 2,
+       "name": "Lines of equal score"
+      },
+      {
+       "k": 3,
+       "name": "Contours of a hill"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "contour lines, the map that a walk downhill crosses"
+    },
+    {
+     "number": 15,
+     "title": "Round and round",
+     "standard_term": "periodic functions",
+     "slug": "periodic-functions",
+     "status": "planned",
+     "brief": "A <b>periodic function</b> repeats its outputs after a fixed step, called its period.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "The clock's teeth"
+      },
+      {
+       "k": 2,
+       "name": "Repeat every p"
+      },
+      {
+       "k": 3,
+       "name": "Two lights"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "machines that repeat, ready for sine and cosine"
+    },
+    {
+     "number": 16,
+     "title": "Again and again",
+     "standard_term": "fixed-point iteration",
+     "slug": "fixed-point-iteration",
+     "status": "planned",
+     "brief": "<b>Fixed-point iteration</b> runs a function again and again; where it settles, f(x) = x.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Run it again"
+      },
+      {
+       "k": 2,
+       "name": "The cobweb"
+      },
+      {
+       "k": 3,
+       "name": "Pull in or push away"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "running a machine again and again, and where it settles"
+    }
+   ]
   },
   {
    "slug": "trigonometry",
@@ -3533,7 +3986,7 @@
      "title": "No influence",
      "standard_term": "independent events",
      "slug": "independent-events",
-     "status": "planned",
+     "status": "built",
      "brief": "<b>Independent events</b> leave each other's chances unchanged: knowing that one happened tells you nothing about the other.",
      "demos": [
       {
@@ -3546,7 +3999,7 @@
       },
       {
        "k": 3,
-       "name": "Pairs that agree"
+       "name": "One spinner, two spins"
       }
      ],
      "levels": [
@@ -3554,7 +4007,21 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "independence as chances that multiply"
+     "forward": "independence as chances that multiply",
+     "seo_title": "Independent events: when chances multiply",
+     "description": "Independent events leave each other's chances unchanged: knowing that one happened tells you nothing about the other. Predict a spin after a run, then see why.",
+     "idea": "Independent events leave each other's chances unchanged: knowing that one happened tells you nothing about the other.",
+     "prerequisites": [
+      1,
+      2,
+      3
+     ],
+     "teaches": [
+      "independent events",
+      "gambler's fallacy"
+     ],
+     "card": "#streakSvg",
+     "published": "2026-12-28"
     },
     {
      "number": 8,
@@ -3977,6 +4444,16 @@
      "term": "stochastic matrix",
      "page": 5,
      "def": "A matrix of chances, each from 0 to 1, whose columns each add up to 1 (in the other common convention, whose rows do). Every transition matrix is one."
+    },
+    {
+     "term": "independent events",
+     "page": 7,
+     "def": "Two events are independent when knowing that one happened leaves the other's chance unchanged, so the chance of both is the product of their chances: P(A and B) = P(A) × P(B). Separate spins of a dial are independent."
+    },
+    {
+     "term": "gambler's fallacy",
+     "page": 7,
+     "def": "The mistaken belief that a run of one result makes a different result due, as if independent tries had to even themselves out. After five crimson on a fair two-slice spinner, crimson still has chance 1/2."
     }
    ]
   },

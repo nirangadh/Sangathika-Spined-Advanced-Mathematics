@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.sangathika.com/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.sangathika.com/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/about/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.sangathika.com/linear-algebra/vectors/</loc><lastmod>2026-12-26</lastmod></url>
@@ -38,12 +38,14 @@
 <url><loc>https://www.sangathika.com/modular-arithmetic/euclidean-algorithm/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://www.sangathika.com/modular-arithmetic/extended-euclidean-algorithm/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://www.sangathika.com/modular-arithmetic/modular-inverse/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://www.sangathika.com/probability/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://www.sangathika.com/probability/probability-of-an-event/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://www.sangathika.com/probability/probability-distributions/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://www.sangathika.com/probability/conditional-probability/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://www.sangathika.com/probability/law-of-total-probability/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://www.sangathika.com/probability/markov-chains/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.sangathika.com/functions/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.sangathika.com/probability/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.sangathika.com/probability/probability-of-an-event/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.sangathika.com/probability/probability-distributions/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.sangathika.com/probability/conditional-probability/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.sangathika.com/probability/law-of-total-probability/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.sangathika.com/probability/markov-chains/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.sangathika.com/probability/independent-events/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.sangathika.com/graphs/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.sangathika.com/graphs/vertices-and-edges/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.sangathika.com/graphs/directed-graphs/</loc><lastmod>2026-12-26</lastmod></url>

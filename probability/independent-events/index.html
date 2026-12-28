@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="probability">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Independent events: when chances multiply | Sangathika</title>
+<meta name="description" content="Independent events leave each other&#x27;s chances unchanged: knowing that one happened tells you nothing about the other. Predict a spin after a run, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/probability/independent-events/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Independent events: when chances multiply">
+<meta property="og:description" content="Independent events leave each other&#x27;s chances unchanged: knowing that one happened tells you nothing about the other. Predict a spin after a run, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/probability/independent-events/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/probability-independent-events.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the No influence: independent events lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"No influence: independent events","description":"Independent events leave each other's chances unchanged: knowing that one happened tells you nothing about the other. Predict a spin after a run, then see why.","url":"https://www.sangathika.com/probability/independent-events/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"independent events","url":"https://www.sangathika.com/probability/#term-independent-events"},{"@type":"DefinedTerm","name":"gambler's fallacy","url":"https://www.sangathika.com/probability/#term-gambler-s-fallacy"}],"isPartOf":{"@type":"Course","name":"Probability","url":"https://www.sangathika.com/probability/"},"position":7,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://www.sangathika.com/assets/cards/probability-independent-events.png","competencyRequired":[{"@type":"DefinedTerm","name":"probability of an event"},{"@type":"DefinedTerm","name":"probability distributions"},{"@type":"DefinedTerm","name":"conditional probability"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Probability","item":"https://www.sangathika.com/probability/"},{"@type":"ListItem","position":3,"name":"No influence: independent events","item":"https://www.sangathika.com/probability/independent-events/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 7.1 to 7.3 in SVG */
+.psvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+#streakSvg{max-width:440px;margin:0 auto}
+#gridSvg{max-width:320px;margin:0 auto}
+#twoSvg{max-width:520px;margin:0 auto}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Probability</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Probability · lesson 7</p>
+    <h1>No influence: independent events</h1>
+    <p class="idea"><strong>Independent events</strong> leave each other's chances unchanged: knowing that one happened tells you nothing about the other.</p>
+    <p class="lede">Can a run of results change the next one? The spinner in the plate has two equal slices, crimson and slate, and it has just landed on crimson five times in a row. Press Spin once to spin it yourself, then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The spinner has landed on crimson five times in a row. What is the chance that the next spin lands on crimson?</p><div class="opts"><button class="opt" type="button" data-correct>1/2</button><button class="opt" type="button">Less than 1/2: slate is due</button><button class="opt" type="button">More than 1/2: crimson is on a streak</button><button class="opt" type="button">1/64: six crimson in a row is rare</button></div><p class="fb" hidden aria-live="polite">1/2. The crimson slice still covers half the rim, and nothing in the spinner records where it stopped before, so nothing changes after a run. Six crimson in a row is rare, 1/64, but that is the chance of the whole run, seen before its first spin. Five of those six spins have already happened, and only the last one is still to come. The plate can now spin 6,000 times, find every place where crimson came five times in a row, and count what came next.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../probability-of-an-event/">lesson 1, the share that counts: the probability of an event</a>, with its grid of 36 pairs (<a href="../probability-of-an-event/#plate-1-2">Plate 1.2</a>); <a href="../probability-distributions/">lesson 2, adding up to one: probability distributions</a>, which named mutually exclusive outcomes; and <a href="../conditional-probability/">lesson 3, changing the room: conditional probability</a>, whose <a href="../conditional-probability/#l5">Layer 5</a> first met a condition that changes nothing.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-spin">spin</a> is one random try of a dial, a <a href="../#term-slice">slice</a> is an outcome's share of the rim, a <a href="../#term-share">share</a> is a probability read as a part of a whole, and <a href="../#term-room">the room</a> is the set of outcomes still possible once something is known.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-7-1">
+    <p class="plate-title"><b>Plate 7.1</b> · Five in a row</p>
+    <svg class="psvg" id="streakSvg" viewBox="0 0 360 264" role="img" aria-labelledby="streakTitle" style="aspect-ratio:360/264"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="streakTitle">A spinner with two equal slices, crimson and slate, beside a strip of its last ten spins, five crimson in a row. Below, two bars show the share of crimson and of slate among the spins that came straight after a run of crimson.</title></svg>
+    <div class="row" role="group" aria-label="Spin">
+      <button class="btn" type="button" id="spin1">Spin once</button>
+      <button class="tog" type="button" id="runFixed">6,000 spins: fixed run</button>
+      <button class="tog" type="button" id="runNew">6,000 spins: new run</button>
+    </div>
+    <div class="row" role="group" aria-label="The run of crimson before the spin that is counted">
+      <span class="small">Count the spin after:</span>
+      <button class="tog" type="button" data-n="1" aria-pressed="false">1 crimson</button>
+      <button class="tog" type="button" data-n="3" aria-pressed="false">3 in a row</button>
+      <button class="tog" type="button" data-n="5" aria-pressed="false">5 in a row</button>
+    </div>
+    <dl class="ro">
+      <dt>In a row now</dt><dd id="roNow"></dd>
+      <dt>Places found</dt><dd id="roPlaces"></dd>
+      <dt>Next spin</dt><dd id="roNext"></dd>
+    </dl>
+    <p class="status" id="streakStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 7.1: press Spin once to spin the two-slice spinner; the strip shows the last ten spins, newest on the right. After the prediction, a run of 6,000 spins can be made, and the plate finds every place where crimson came 1, 3 or 5 times in a row and counts whether the very next spin was crimson or slate. The bars show those next spins as shares. Keyboard: every control is a button.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../probability-of-an-event/" title="Lesson 1: The share that counts" aria-label="Lesson 1: The share that counts">01</a></li><li class="built"><a href="../probability-distributions/" title="Lesson 2: Adding up to one" aria-label="Lesson 2: Adding up to one">02</a></li><li class="built"><a href="../conditional-probability/" title="Lesson 3: Changing the room" aria-label="Lesson 3: Changing the room">03</a></li><li class="built"><a href="../law-of-total-probability/" title="Lesson 4: Every road in" aria-label="Lesson 4: Every road in">04</a></li><li class="built"><a href="../markov-chains/" title="Lesson 5: Chance with no memory" aria-label="Lesson 5: Chance with no memory">05</a></li><li><span title="Lesson 6: Either or both" aria-label="Lesson 6: Either or both">06</span></li><li class="built current"><a href="../independent-events/" title="Lesson 7: No influence" aria-label="Lesson 7: No influence" aria-current="page">07</a></li><li><span title="Lesson 8: Turning it round" aria-label="Lesson 8: Turning it round">08</span></li><li><span title="Lesson 9: Numbers from chance" aria-label="Lesson 9: Numbers from chance">09</span></li><li><span title="Lesson 10: The balance point" aria-label="Lesson 10: The balance point">10</span></li><li><span title="Lesson 11: How far from the middle" aria-label="Lesson 11: How far from the middle">11</span></li><li><span title="Lesson 12: Successes in n tries" aria-label="Lesson 12: Successes in n tries">12</span></li><li><span title="Lesson 13: Waiting for the first" aria-label="Lesson 13: Waiting for the first">13</span></li><li><span title="Lesson 14: The long run" aria-label="Lesson 14: The long run">14</span></li><li><span title="Lesson 15: Chance as area" aria-label="Lesson 15: Chance as area">15</span></li><li><span title="Lesson 16: The bell" aria-label="Lesson 16: The bell">16</span></li><li><span title="Lesson 17: Settling down" aria-label="Lesson 17: Settling down">17</span></li><li><span title="Lesson 18: Surprise in bits" aria-label="Lesson 18: Surprise in bits">18</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 2 and 3</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Two spins of the six-mark dial. Given that the first spin is a 6, what is the chance that the total is 7?</p><div class="opts"><button class="opt" type="button" data-correct>1/6</button><button class="opt" type="button">1/36: one pair, (6, 1)</button><button class="opt" type="button">0: a first 6 is too big for 7</button></div><p class="fb" hidden aria-live="polite">The room is the row of six pairs that start with 6, (6, 1) to (6, 6), and one of them totals 7. So the chance is 1/6, the same as the chance of a total of 7 when nothing is known, 6/36. <a href="../conditional-probability/#plate-3-1">Plate 3.1 of lesson 3, conditional probability</a>, shows it with the room First spin 6 and the event Total 7. The 1/36 is the chance of the pair (6, 1) among all 36 pairs, not among the room. This lesson gives such a pair of events its name.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>The weighted spinner: crimson on 1/2 of the rim, grey-blue on 1/3 and moss on 1/6. One spin. What is the chance that it lands on grey-blue or moss?</p><div class="opts"><button class="opt" type="button" data-correct>1/2</button><button class="opt" type="button">2/3: two colours of the three</button><button class="opt" type="button">1/18: 1/3 × 1/6</button></div><p class="fb" hidden aria-live="polite">One spin cannot land on two colours, so grey-blue and moss are mutually exclusive, and their chances add: 1/3 + 1/6 = 1/2, as <a href="../probability-distributions/#plate-2-2">Plate 2.2 of lesson 2, probability distributions</a>, shows with its event toggles. Counting colours gives 2/3, but the colours are not equally likely. Multiplying gives 1/18, which is not the chance of anything in one spin. This lesson says when chances multiply instead.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>A spin has no memory</a></li>
+    <li><a href="#l2"><span>2</span>The product rule, and what it is not</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: chances that multiply</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: testing for independence</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: one spinner, two spins</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">A spin has no memory</h2>
+  </div>
+  <div class="prose">
+    <p>The spinner of Plate 7.1 is the same object before and after a run of crimson. Its crimson slice covers half the rim, and where it stopped last time is not kept anywhere in it. So the chance of crimson on the next spin is 1/2 after five crimson, after five slate, and after no spins at all. In the plate's long runs, the spins that come straight after five crimson in a row land on crimson about half the time, like every other spin.</p>
+    <p>Two events like these are called <a href="../#term-independent-events">independent events</a>: knowing that one happened leaves the other's chance as it was. In the words of <a href="../conditional-probability/">lesson 3</a>, the condition changes nothing: the event fills the same share of the room as it fills of everything. Written with the bar of lesson 3, B is independent of A when</p>
+  </div>
+  <div class="eq" aria-label="P of B given A equals P of B.">
+    <span style="white-space:nowrap">P(B | A) = P(B).</span>
+  </div>
+  <div class="prose">
+    <p>The longer name is statistically independent. On the grid of two spins, the first spin and the second spin are independent. Take the room "the first spin is 6": it is one row of six pairs, (6, 1) to (6, 6), and in that row the second spin takes each mark once. So the chance that the second spin is a 2 is 1/6 inside the room and 1/6 in the whole grid. One spin cannot reach the other.</p>
+    <p>The belief that a run must even itself out, so that slate is due after five crimson, is called the <a href="../#term-gambler-s-fallacy">gambler's fallacy</a>. The chains of <a href="../markov-chains/">lesson 5, Markov chains</a>, remembered only where they were now. A spinner remembers nothing at all.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: after the prediction above the plate, run 6,000 spins in Plate 7.1, and count the spin after 1 crimson, then after 3 in a row, then after 5 in a row. What happens to the share of crimson, and to the number of places found?</summary>
+    <p>The share of crimson stays near 1/2 each time. The number of places falls by about half for each extra crimson the run needs, because a longer run is rarer. A long run is found less often, but what comes after it is no different.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A batter on a streak, and a spinner on a streak</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Cricket</p>
+        <h3>Five fours in a row</h3>
+        <p>A batter hits five fours in a row. The crowd says she is in form. She has seen the bowler's line, her feet are moving well, and the light is good, so the next ball may go the same way.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Probability</p>
+        <h3>Five crimson in a row</h3>
+        <p>The spinner lands on crimson five times in a row. Its slices are the same as before, so the next spin lands on crimson with chance 1/2.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>In both, five results in a row make people ask whether the sixth will follow. The comparison breaks at memory. A batter is a person, and the last few balls can change her, so a streak may carry news about the next ball; only a record of many innings can say how much. A spinner is not changed by its results. Nothing carries the run forward, so the run tells you nothing about the next spin.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A fair coin has landed on tails eight times in a row. What is the chance that the next toss lands on heads?</p><div class="opts"><button class="opt" type="button">More than 1/2: heads is due</button><button class="opt" type="button" data-correct>1/2</button><button class="opt" type="button">Less than 1/2: tails is on a streak</button></div><p class="fb" hidden aria-live="polite">The coin has two equal sides, and it keeps no record of the last eight tosses, so the next toss is heads with chance 1/2. "Heads is due" is the gambler's fallacy: no force pulls the results back into balance. "Tails is on a streak" makes the same mistake the other way round. Each toss is independent of the tosses before it.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>Two spins of the six-mark dial. Which event is independent of "the first spin is 6"?</p><div class="opts"><button class="opt" type="button" data-correct>The second spin is 6</button><button class="opt" type="button">The total is 12</button><button class="opt" type="button">The total is 2</button></div><p class="fb" hidden aria-live="polite">Given a first 6, the second spin is still 6 with chance 1/6, its chance with no condition, so knowing the first spin changes nothing. A total of 12 has chance 1/36 with no condition, but given a first 6 it has chance 1/6: the condition raises it. A total of 2 has chance 1/36, but a first 6 makes it impossible. Both totals depend on the first spin.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">The product rule for independent events, and what independent is not</h2>
+  </div>
+  <div class="prose">
+    <p>The <a href="../#term-multiplication-rule">multiplication rule</a> of lesson 3 holds for any two events: P(A and B) = P(A) × P(B | A). When B is independent of A, P(B | A) is just P(B), and the rule becomes a product of the two plain chances:</p>
+  </div>
+  <div class="eq" aria-label="P of A and B equals P of A times P of B.">
+    <span style="white-space:nowrap">P(A and B) = P(A) × P(B).</span>
+  </div>
+  <div class="prose">
+    <p>This is the usual definition: A and B are independent when the chance of both is the product of their chances. It still works when a chance is 0, where the room of lesson 3 would be empty and the bar could not be used.</p>
+    <p><strong>Separate spins multiply.</strong> The chance of one particular pair of spins is a product: (6, 2) has chance 1/6 × 1/6 = 1/36. That is why the 36 pairs of lesson 1 are equally likely. For many independent events the chances multiply again. Five crimson in a row has chance 1/2 × 1/2 × 1/2 × 1/2 × 1/2 = 1/32, and six in a row has chance 1/64. Five crimson and then slate also has chance 1/64. A run is rare when you look at it before it starts. Once five spins have happened, only the sixth is left, and its chance is 1/2.</p>
+    <p><strong>Independent is not mutually exclusive.</strong> Two events are <a href="../#term-mutually-exclusive">mutually exclusive</a>, as lesson 2 named them, when they cannot both happen; then the chance of one or the other is a sum. Independent events can happen together, and the chance of both is a product. These are different ideas. If A and B each have a chance above 0 and cannot both happen, then knowing that A happened tells you that B did not: that is the strongest influence there is, not none. On the grid, a double and a total of 7 cannot both happen, so P(double and total 7) = 0, while P(double) × P(total 7) = 1/6 × 1/6 = 1/36. They are not independent. Mutually exclusive events can be independent only when one of them has chance 0.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 7.2, choose A as A double and B as Total 7. Are they independent? Then choose B as Second spin even.</summary>
+    <p>A double and a total of 7 are not independent: they cannot both happen, so given a double, a total of 7 has chance 0, against 1/6 with no condition. A double and an even second spin can happen together, at (2, 2), (4, 4) and (6, 6), and they are independent: 3/36 = 1/12 = 1/6 × 1/2.</p>
+  </details>
+  <div class="plate" id="plate-7-2">
+    <p class="plate-title"><b>Plate 7.2</b> · Test for independence</p>
+    <svg class="psvg" id="gridSvg" viewBox="0 0 250 250" role="img" aria-labelledby="gridTitle" style="aspect-ratio:1/1"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="gridTitle">The 36 pairs of two spins as a 6 by 6 grid, rows for the first spin and columns for the second, each cell showing its total. Cells in event A are outlined in grey-blue, cells in event B have a crimson border, and cells in both are filled crimson.</title></svg>
+    <p>Choose an event A and an event B. Cells in A are outlined in grey-blue, cells in B have a crimson border, and cells in both are filled crimson.</p>
+    <div class="row" role="group" aria-label="Event A">
+      <span class="small">A:</span>
+      <button class="tog" type="button" data-a="f6" aria-pressed="true">First spin 6</button>
+      <button class="tog" type="button" data-a="f12" aria-pressed="false">First spin 1 or 2</button>
+      <button class="tog" type="button" data-a="dbl" aria-pressed="false">A double</button>
+    </div>
+    <div class="row" role="group" aria-label="Event B">
+      <span class="small">B:</span>
+      <button class="tog" type="button" data-b="s2" aria-pressed="false">Second spin even</button>
+      <button class="tog" type="button" data-b="t7" aria-pressed="true">Total 7</button>
+      <button class="tog" type="button" data-b="t8" aria-pressed="false">Total 8</button>
+    </div>
+    <dl class="ro">
+      <dt>P(A), P(B)</dt><dd id="roAB"></dd>
+      <dt>P(A and B)</dt><dd id="roBoth"></dd>
+      <dt>P(A) × P(B)</dt><dd id="roProd"></dd>
+      <dt>P(B | A)</dt><dd id="roGiven"></dd>
+    </dl>
+    <p class="status" id="gridStatus" aria-live="polite"></p>
+  </div>
+  <div class="prose">
+    <p>Independence is a fact about the chances, not about whether the events seem connected. A first spin of 6 and a total of 7 share a spin, and yet they are independent. A first spin of 6 and a total of 8 share the same spin, and they are not. Only the product rule decides.</p>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds one function to the leaf's library, <a href="../sam.js">sam.js</a>. <code>isIndependent</code> takes a sample space of equally likely outcomes and two events, and says whether the chance of both is the product of their chances. It compares whole counts, so no rounding can spoil the test. Plate 7.2 calls it for every pair of events.</p>
+<pre><code>var dial = [1, 2, 3, 4, 5, 6];
+var S = outcomes(dial, dial);                          // the 36 pairs
+function first6(o){ return o[0] === 6; }
+function total7(o){ return o[0] + o[1] === 7; }
+function total8(o){ return o[0] + o[1] === 8; }
+function isDouble(o){ return o[0] === o[1]; }
+isIndependent(S, first6, total7)                       // true: 1/36 = 1/6 × 1/6
+isIndependent(S, first6, total8)                       // false: 1/36, but 1/6 × 5/36 = 5/216
+isIndependent(S, isDouble, total7)                     // false: they cannot both happen
+condProb(S, total7, first6)                            // 1/6, the same as prob(S, total7)</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Events A and B are independent, with P(A) = 0.3 and P(B) = 0.5. What is P(A and B)?</p><div class="opts"><button class="opt" type="button">0.8: 0.3 + 0.5</button><button class="opt" type="button" data-correct>0.15</button><button class="opt" type="button">0: independent events cannot both happen</button></div><p class="fb" hidden aria-live="polite">For independent events the chance of both is the product: 0.3 × 0.5 = 0.15. Adding gives the chance of A or B only for events that cannot both happen, and even then it is a different question. Independent events can happen together; it is mutually exclusive events that cannot.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>One spin of the six-mark dial. A is "the mark is 1" and B is "the mark is 2". Each has chance 1/6, and they cannot both happen. Are A and B independent?</p><div class="opts"><button class="opt" type="button" data-correct>No: knowing A happened makes B impossible</button><button class="opt" type="button">Yes: the two marks have nothing to do with each other</button><button class="opt" type="button">Yes: P(A and B) = 0 = P(A) × P(B)</button></div><p class="fb" hidden aria-live="polite">Given that the mark is 1, the chance that it is 2 falls from 1/6 to 0, so A tells you a great deal about B. In numbers, P(A and B) = 0, while P(A) × P(B) = 1/6 × 1/6 = 1/36, which is not 0. A and B are mutually exclusive, and two mutually exclusive events with chances above 0 are never independent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: how rare a double failure of two backups is, and what a shared cause does to it; how to test independence from counts, with the two towns' table; and one spinner spun twice, where each spin leaves the other alone and yet the two are not independent. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Chances that multiply: backups, PINs and a shared cause</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Multiply independent chances to see how rare a double failure is, and see what a shared cause does to it.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <details class="predict">
+    <summary>Predict first: a website runs on two servers, and each is down on 1 day in 100. They fail independently. On what share of days are both down?</summary>
+    <p>On 1 day in 10,000: 1/100 × 1/100. Not 1 in 200, and not 1 in 100. Read on for when that product can be trusted.</p>
+  </details>
+  <div class="prose">
+    <p>If the two servers fail independently, both are down on 1/100 × 1/100 = 1/10,000 of days: about one day in 27 years. A third server, also independent, makes it 1 day in 1,000,000. This is why backups are kept apart, in another building or another city.</p>
+    <p>The same rule sizes a PIN. Each digit of a 4-digit PIN is one spin of a dial of 10 marks, independent of the others, so one guess at random is right with chance 1/10 × 1/10 × 1/10 × 1/10 = 1/10,000, the number <a href="../probability-of-an-event/#l3">lesson 1's Layer 3</a> counted. Each extra digit multiplies the chance by another 1/10.</p>
+    <p><strong>The rule is only as good as the independence.</strong> Suppose both servers stand on one power line, and they go down only when it fails, on 1 day in 100. Each server is still down on 1 day in 100, but they are down on the same days. So both are down on 1 day in 100, a hundred times more often than the product says. Independence is a claim about the world. It is checked with counts, or made true by keeping things apart; it is never assumed because the product comes out small.</p>
+    <p><strong>The chance of at least one.</strong> For independent events, the easy road to "at least one happens" goes through the complement of <a href="../probability-of-an-event/">lesson 1</a>: at least one server is down unless both are up. Both are up with chance 0.99 × 0.99 = 0.9801, so at least one is down with chance 1 − 0.9801 = 0.0199. Adding 0.01 + 0.01 = 0.02 counts the days when both are down twice.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Two machines each break down on 1 day in 10, independently of each other. On what share of days is at least one of them broken down?</p><div class="opts"><button class="opt" type="button">0.2: 0.1 + 0.1</button><button class="opt" type="button" data-correct>0.19</button><button class="opt" type="button">0.01: 0.1 × 0.1</button></div><p class="fb" hidden aria-live="polite">Both work with chance 0.9 × 0.9 = 0.81, because they are independent, so at least one is broken down with chance 1 − 0.81 = 0.19. Adding 0.1 + 0.1 counts the days when both are broken down, 0.01 of days, twice. The 0.01 is the chance that both are broken down, not at least one.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Testing for independence: both ways, complements and a table</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Check independence from counts: turn it round, take a complement, and test the two towns' table.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <details class="predict">
+    <summary>Predict first: in Plate 7.2, "the first spin is 6" and "the total is 7" are independent. Is "the first spin is 6" independent of "the total is not 7"?</summary>
+    <p>Yes. The first spin is 6 and the total is not 7 in five pairs, (6, 2) to (6, 6), so the chance is 5/36, and 1/6 × 5/6 = 5/36 as well. The second rule below says why this always happens.</p>
+  </details>
+  <ol class="steps">
+    <li><div><p><strong>It works both ways.</strong> The rule P(A and B) = P(A) × P(B) reads the same with A and B swapped. So if knowing A leaves B's chance alone, knowing B leaves A's chance alone. Given a total of 7, the first spin is 6 with chance 1/6, its chance with no condition.</p></div></li>
+    <li><div><p><strong>Complements stay independent.</strong> If A and B are independent, so are A and not B: P(A and not B) = P(A) − P(A and B) = P(A) − P(A) × P(B) = P(A) × (1 − P(B)). Knowing that B did not happen tells you no more about A than knowing that it did.</p></div></li>
+    <li><div><p><strong>Sure and impossible events are independent of everything.</strong> An event with chance 1 happens in every try, and one with chance 0 in none, so neither carries any news. For an event C with chance 1, P(A and C) = P(A) = P(A) × 1.</p></div></li>
+    <li><div><p><strong>A table: is moving independent of the town?</strong> In <a href="../conditional-probability/#plate-3-2">lesson 3's table of the two towns</a>, 5,700 of 30,000 people move in one year, so P(moves) = 0.19. In Town A, 300 of 3,000 move: P(moves | Town A) = 0.1. The two differ, so moving is not independent of living in Town A: knowing the town changes the chance, because the two towns lose people at different rates, 10% and 20%. If both towns lost 15% of their people each year, P(moves) would be 0.15 whatever the split, and moving would be independent of the town.</p></div></li>
+  </ol>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Events A and B are independent, with P(A) = 0.4 and P(B) = 0.3. What is the chance that A happens and B does not?</p><div class="opts"><button class="opt" type="button" data-correct>0.28</button><button class="opt" type="button">0.12</button><button class="opt" type="button">0.1: 0.4 − 0.3</button></div><p class="fb" hidden aria-live="polite">A and not B are independent too, and P(not B) = 1 − 0.3 = 0.7, so the chance is 0.4 × 0.7 = 0.28. The 0.12 is 0.4 × 0.3, the chance that A and B both happen. Subtracting the two chances answers no question about A and B together.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">One spinner, two spins: independent inside, not outside</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">A coin picks one spinner, which is spun twice: neither spin can reach the other, yet the two are not independent.</span><span class="mins">about 7 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Plate 7.3 has two spinners. Spinner 1 is crimson on 3/4 of its rim, and spinner 2 on 1/4. A fair coin picks one of them, and that same spinner is spun twice. Like the mix of two spinners in <a href="../law-of-total-probability/#plate-4-2">lesson 4's Plate 4.2</a>, each spin lands on crimson with chance 1/2 × 3/4 + 1/2 × 1/4 = 1/2, by the law of total probability.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the coin has picked a spinner, and its first spin lands on crimson. Is the chance that its second spin lands on crimson 1/2, more than 1/2, or less?</summary>
+    <p>More: 5/8. Neither spin touches the other, but the first crimson is news about which spinner was picked, and the spinner decides the second spin. In Plate 7.3, run the plays with Same spinner for both spins and read the line 2nd given 1st: the chance of a crimson second spin, given a crimson first.</p>
+  </details>
+  <div class="plate" id="plate-7-3">
+    <p class="plate-title"><b>Plate 7.3</b> · One spinner, two spins</p>
+    <svg class="psvg" id="twoSvg" viewBox="0 0 360 214" role="img" aria-labelledby="twoTitle" style="aspect-ratio:360/214"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="twoTitle">A coin in the middle chooses between two spinners: spinner 1 on the left, crimson on three quarters of its rim, and spinner 2 on the right, crimson on a quarter. Below, two squares show the colours of the last play's first and second spins.</title></svg>
+    <div class="row" role="group" aria-label="How the spinner is chosen">
+      <button class="tog" type="button" data-how="same" aria-pressed="true">Same spinner for both spins</button>
+      <button class="tog" type="button" data-how="new" aria-pressed="false">A new toss before each spin</button>
+    </div>
+    <div class="row" role="group" aria-label="Play">
+      <button class="btn" type="button" id="play1">Play once</button>
+      <button class="tog" type="button" id="twoFixed">2,000 plays: fixed run</button>
+      <button class="tog" type="button" id="twoNew">2,000 plays: new run</button>
+    </div>
+    <dl class="ro">
+      <dt>Plays</dt><dd id="roPlays"></dd>
+      <dt>Both crimson</dt><dd id="roTwoBoth"></dd>
+      <dt>2nd given 1st</dt><dd id="roTwoGiven"></dd>
+      <dt>In spinner 1</dt><dd id="roInside"></dd>
+    </dl>
+    <p class="status" id="twoStatus" aria-live="polite"></p>
+  </div>
+  <div class="prose">
+    <p>With the same spinner for both spins, the law of total probability gives the chance of two crimson: 1/2 × 3/4 × 3/4 + 1/2 × 1/4 × 1/4 = 9/32 + 1/32 = 5/16. The product of the two plain chances is 1/2 × 1/2 = 1/4, which is smaller. So the two spins are not independent, and P(second crimson | first crimson) = (5/16) ÷ (1/2) = 5/8. Inside one spinner, though, the product rule holds: spinner 1 gives two crimson with chance 9/16 = 3/4 × 3/4. The spins are independent once you know the spinner, and not independent when you do not.</p>
+    <p>Choose A new toss before each spin, and each spin gets its own coin. Now the first spin says nothing about the second spin's spinner, the chance of two crimson is 1/4, and the spins are independent.</p>
+    <p>So "independent" depends on what is already known. Two events can be independent given a third thing, here the spinner, and not independent without it; the reverse can happen too. This idea is used by lesson 8 of this leaf, Bayes' theorem, and by the leaf's planned fruit on spam filtering, both still to be written. A simple spam filter treats the words of an email as independent once the kind of email, spam or not, is known, although the same words are far from independent across all emails.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Independent events leave each other's chances unchanged: P(B | A) = P(B), or, as a definition, P(A and B) = P(A) × P(B). A spinner has no memory, so separate spins are independent and their chances multiply. Independent is not mutually exclusive: events that cannot both happen tell you the most about each other. Independence is a fact about the chances, and it can change with what is known.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-7-1" data-level="seed" data-mode="number" data-answer="144" data-tolerance="0.5">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The same mark three times</h3></div>
+  <p class="needs">Needs: this lesson (independent spins multiply), and the clock dial of <a href="../../modular-arithmetic/modulo-operation/">Modular arithmetic lesson 1, the modulo operation</a>.</p>
+  <p>The clock dial has 12 marks, 0 to 11. It is spun three times. The chance that all three spins land on the same mark, whichever mark it is, is 1 in N. What is N? Type the whole number N.</p>
+  <form class="commit"><label><span>N, where the chance is 1 in N</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The question does not say which mark. Does the first spin have to land anywhere in particular?</p></details><details class="hint"><summary>Hint 2</summary><p>The first spin can land anywhere. Then the second must match it, and so must the third.</p></details><details class="hint"><summary>Hint 3</summary><p>Each match has chance 1/12, and the spins are independent, so the two matches multiply.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The first spin may land on any mark. The second matches it with chance 1/12, whatever the first was, and the third matches it with chance 1/12, whatever the first two were. The spins are independent, so the chance is 1 × 1/12 × 1/12 = 1/144, and <strong>N = 144</strong>.</p><p>The reframe is that "the same mark" does not name the mark. Three spins all on 0 have chance 1/12 × 1/12 × 1/12 = 1/1,728, and there are 12 marks that could be the shared one: 12 × 1/1,728 = 1/144, the same answer by another road. The count was confirmed by listing all 1,728 triples.</p></details>
+</article>
+<article class="challenge" id="challenge-7-2" data-level="branch" data-mode="number" data-answer="5" data-tolerance="0.01">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Which totals ignore an even start</h3></div>
+  <p class="needs">Needs: this lesson (independence as a condition that changes nothing), <a href="../conditional-probability/">lesson 3, conditional probability</a>, and a reframe this lesson does not state.</p>
+  <p>Two spins of the six-mark dial. Let A be the event "the first spin is even". For each total k from 2 to 12 there is an event "the total is k": eleven events in all. How many of these eleven events are independent of A?</p>
+  <form class="commit"><label><span>How many of the eleven</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>P(A) = 1/2. Use the room of lesson 3: "the total is k" is independent of A when, given the total is k, the first spin is even with chance 1/2.</p></details><details class="hint"><summary>Hint 2</summary><p>For each total, list its pairs and count how many start with an even mark. Total 8: (2, 6), (3, 5), (4, 4), (5, 3), (6, 2), so 3 of 5. Is that a half?</p></details><details class="hint"><summary>Hint 3</summary><p>How many pairs does each total have? Can an odd number of pairs ever be split exactly in half?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The totals 2 to 12 have 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 and 1 pairs. Given the total, the event A has chance 1/2 only when exactly half of the total's pairs start with an even mark. An even total has an odd number of pairs, which cannot split in half, so no even total is independent of A. For an odd total, the two marks of each pair have different parity, one even and one odd, and the pairs come in mirror images, (a, b) and (b, a), exactly one of which starts with the even mark. So exactly half start even. The totals 3, 5, 7, 9 and 11 are independent of A: <strong>5</strong> events.</p><p>The reframe is to test independence room by room, as P(A | total k) = P(A), and then to see why the count of pairs decides it. A total of 7 is independent of the first spin whatever it is, as lesson 3 found, but a total of 3 is independent only of whether the first spin is even. All eleven were confirmed by checking every one of the 36 pairs.</p></details>
+</article>
+<article class="challenge" id="challenge-7-3" data-level="canopy" data-mode="number" data-answer="49" data-tolerance="0.5">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Three events that agree in pairs</h3></div>
+  <p class="needs">Needs: this lesson, and the week dial and adding on a dial from <a href="../../modular-arithmetic/congruence-modulo-n/">Modular arithmetic lesson 2, congruence modulo n</a>, and <a href="../../modular-arithmetic/modular-addition/">lesson 3, modular addition</a>.</p>
+  <p>The week dial has 7 marks, 0 to 6, each equally likely, and it is spun twice. A is "the first spin lands on 0", B is "the second spin lands on 0", and C is "the two marks, added on the dial, land on 0". Show that every two of A, B and C are independent. Then: the chance that A, B and C all happen is 1 in N. What is N? Type the whole number N.</p>
+  <form class="commit"><label><span>N, where the chance is 1 in N</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>There are 49 pairs. For each first spin, how many second spins make the sum land on 0 on the dial? So what is P(C)?</p></details><details class="hint"><summary>Hint 2</summary><p>P(A), P(B) and P(C) are each 1/7. A and C both happen only at the pair (0, 0), so P(A and C) = 1/49 = 1/7 × 1/7. The same holds for B and C, and for A and B.</p></details><details class="hint"><summary>Hint 3</summary><p>If A and B both happen, the marks are 0 and 0. Does C still have any chance of failing?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Each first spin leaves exactly one second spin that brings the sum to 0 on the dial, so 7 of the 49 pairs make C, and P(C) = 1/7, as P(A) and P(B) are. Every two of the events happen together only at the pair (0, 0), with chance 1/49 = 1/7 × 1/7, so every two of them are independent. But all three also happen only at (0, 0): the chance is 1/49, and <strong>N = 49</strong>, not 7 × 7 × 7 = 343.</p><p>Independence in pairs is not independence of all three. Once A and B are known, C is certain: two of the events decide the third. For three events to be independent together, the product rule must hold for every pair and also for all three, P(A and B and C) = P(A) × P(B) × P(C); such events are called mutually independent. Three separate spins pass that test, which is why the Seed's three spins multiply. The same pattern holds on any dial, and on a dial of 2 it is two coins and the event that they match. All 49 pairs were checked.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 8, turning it round</b></p>
+  <p>This lesson found that a spinner has no memory, wrote independence as P(B | A) = P(B) and as the product rule P(A and B) = P(A) × P(B), kept it apart from mutually exclusive events, and saw two spins that are independent once the spinner is known and not before. Lesson 8 of this leaf, turning it round: Bayes' theorem, turns a conditional probability round, from the chance of the evidence given a cause to the chance of the cause given the evidence. Lesson 8 is still to be written.</p>
+  <p class="exit">A test for an invented condition is right 99 times in 100, and it says positive. Is the chance that you have the condition 0.99?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page takes lesson 3's condition that changes nothing, met there in Layer 5 with a first spin of 6 and a total of 7, and gives it a name and a rule. The hook is the gambler's fallacy on a two-slice spinner, because a spinner is the plainest object with no memory. Layer 2 turns lesson 3's multiplication rule into the product rule and separates independent from mutually exclusive, the two ideas learners most often join. Layer 5 shows that independence depends on what is known, the idea that lesson 8 and the spam filtering fruit stand on. Lesson 6, the addition rule, is not built and is not needed: the one "at least one" in Layer 3 goes through the complement of lesson 1.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 7.1 opens on the first five spins of its fixed run, five crimson, and lets the learner spin before the word independent appears. The runs of 6,000 spins and the dashed line at 1/2 open only after the prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks the chance of crimson after five crimson. Layer 1 asks what happens to the share and the number of places as the run grows (Plate 7.1); Layer 2 asks whether a double and a total of 7 are independent (Plate 7.2); Layer 3 asks how often two independent servers are both down; Layer 4 asks whether a first 6 is independent of a total that is not 7; Layer 5 asks the chance of a second crimson from the same spinner (Plate 7.3).</li>
+      <li><strong>Misconception first.</strong> The gambler's fallacy is cleared in Layer 1, straight after the hook, with a pair: a batter's streak against a spinner's streak. Both are five results in a row; the pair breaks at memory, because a person can be changed by the last few balls and a spinner cannot. The pair makes no claim about whether form in sport is real; it says only that a person can change and a record would have to say. The second misconception, that independent means mutually exclusive, is cleared in Layer 2 with a double and a total of 7, and tested by Check 4.</li>
+      <li><strong>Principle.</strong> A spin keeps no record; B is independent of A when P(B | A) = P(B); the first and second spins of the grid are independent. The longer name, statistically independent, and the gambler's fallacy are named in Layer 1.</li>
+      <li><strong>Statement.</strong> P(A and B) = P(A) × P(B) as the definition, which also covers a chance of 0; separate spins multiply, which is why lesson 1's 36 pairs are equally likely; a run of five has chance 1/32 and of six 1/64, the same as five crimson and then slate; independent against mutually exclusive. sam.js gains <code>isIndependent</code>, which compares whole counts.</li>
+      <li><strong>Application.</strong> Two independent servers both down on 1 day in 10,000, about one day in 27 years, and three on 1 day in 1,000,000; a 4-digit PIN as four independent digits, 1/10,000, lesson 1's number; a shared power line that makes both fail on the same 1 day in 100; at least one down, 0.0199, through the complement.</li>
+      <li><strong>Specifics.</strong> Independence works both ways; complements stay independent (5/36 = 1/6 × 5/6); events of chance 0 and 1 are independent of everything; in lesson 3's table, P(moves) = 0.19 against P(moves | Town A) = 0.1, so moving is not independent of the town, and would be if both towns lost 15% a year.</li>
+      <li><strong>Exploration.</strong> A fair coin picks spinner 1 (crimson 3/4) or spinner 2 (crimson 1/4), which is spun twice: each spin is crimson with chance 1/2, both with 5/16, not 1/4, and the second given the first with 5/8; inside one spinner the product rule holds (9/16). With a new toss before each spin, both are crimson with chance 1/4. Independence given the spinner is named in words; conditional independence is left to lesson 8, and the spam filter to the leaf's fruit, both in plain text.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the gambler's fallacy, both ways (a coin after eight tails). Q2: a total and the first spin are always connected (the second spin is independent of the first; totals of 12 and 2 are not). Q3: the chance of both is a sum, or independent events cannot both happen (0.15). Q4: mutually exclusive events are independent (two marks of one spin). Q5: the chance of at least one is a sum (0.19 against 0.2). Q6: P(A and not B) is P(A) × P(B), or P(A) − P(B) (0.28).</li>
+      <li><strong>Challenges.</strong> Seed 7.1 is hard because "the same mark" does not name the mark: the first spin is free, and the answer is 1 in 144, not 1 in 1,728. Branch 7.2 is hard because independence must be tested total by total as a share of a room, and the pattern, only the odd totals, needs the parity of the pairs and their mirror images to explain it; the answer is 5. Canopy 7.3 is hard because it crosses into Modular arithmetic and because every pair of the three events passes the product rule while the three together fail it: two of them decide the third, so the chance is 1 in 49, not 1 in 343. Each answer is a whole number, because the challenge box reads the first number typed; each was confirmed by listing every outcome with exact fractions.</li>
+      <li><strong>Plate purposes.</strong> Plate 7.1: the spin after a run of crimson lands on crimson about half the time, whatever the length of the run; longer runs are only rarer. Plate 7.2: independence is the product rule, tested on the counts of the grid, and events that seem connected can pass it while events that cannot both happen fail it. Plate 7.3: two spins of one spinner chosen at random are independent once the spinner is known, and not independent when it is not.</li>
+      <li><strong>Choices recorded.</strong> In Plate 7.1 the spinner is crimson and slate, as lesson 1's Plate 1.3 drew two slices, and the dashed green line at 1/2 is something found. In Plate 7.2 grey-blue marks A, which acts as the room in P(B | A), and crimson marks B, as the leaf's colour roles say. Plate 7.3 uses two spinners chosen by a coin, as lesson 4's Plate 4.2 did, with crimson on 3/4 and 1/4 of the rim. The runs labelled fixed are the same every time (seeded runs), so a caption or a check never depends on luck; the new runs use the browser's random numbers through <code>sampleFrom</code>, and no sentence on the page quotes the result of any run. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 7.1 to 7.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (outcomes, prob, sampleFrom, condProb, totalProb, isIndependent). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+/* a run that is the same every time: a small seeded generator (mulberry32) */
+function seeded(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+/* a fraction in lowest terms, for readouts */
+function lowest(a, b){ var x = a, y = b; while (y){ var r = x % y; x = y; y = r; } return x ? (a / x) + '/' + (b / x) : '0/1'; }
+function thousands(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function d3(v){ return v.toFixed(3); }
+function arcPath(cx, cy, r, a0, a1){
+  var x0 = cx + r * Math.sin(a0), y0 = cy - r * Math.cos(a0), x1 = cx + r * Math.sin(a1), y1 = cy - r * Math.cos(a1);
+  return 'M' + cx + ' ' + cy + 'L' + x0 + ' ' + y0 + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + x1 + ' ' + y1 + 'Z';
+}
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+var SANS = 'font-family:"Open Sans",system-ui,sans-serif';
+
+/* ========== Plate 7.1: five in a row ========== */
+(function(){
+  var svg = $('streakSvg'), st = $('streakStatus'), nb = all('#plate-7-1 [data-n]');
+  var HALF = [1/2, 1/2], N = 6000, SEED = 261;      /* 0 is crimson, 1 is slate */
+  var hist = [], predicted = false, n = 5, angle = Math.PI / 2;
+  /* the opening: the first five spins of the fixed run, which are all crimson */
+  (function(){ var r = seeded(SEED); for (var i = 0; i < 5; i++) hist.push(sampleFrom(HALF, r)); })();
+  var CX = 70, CY = 64, R = 46;
+  mk('path', { d: arcPath(CX, CY, R, 0, Math.PI), style: 'fill:var(--v);stroke:var(--ink);stroke-width:2' }, svg);
+  mk('path', { d: arcPath(CX, CY, R, Math.PI, 2 * Math.PI - 1e-6), style: 'fill:var(--res);stroke:var(--ink);stroke-width:2' }, svg);
+  var ptr = mk('line', { x1: CX, y1: CY, x2: CX, y2: CY - R + 8, style: 'stroke:var(--ink);stroke-width:4;stroke-linecap:round' }, svg);
+  var tip = mk('circle', { cx: CX, cy: CY - R + 8, r: 5, style: 'fill:var(--paper);stroke:var(--ink);stroke-width:2.5' }, svg);
+  mk('circle', { cx: CX, cy: CY, r: 5, style: 'fill:var(--ink)' }, svg);
+  mk('text', { x: CX, y: CY + R + 18, 'text-anchor': 'middle', style: FONT + ';font-size:13px;fill:var(--muted)' }, svg, 'crimson 1/2, slate 1/2');
+  /* the strip of the last ten spins */
+  var SX = 134, SY = 36, SQ = 20, GAP = 2.2;
+  mk('text', { x: SX, y: 24, style: MONO + ';font-size:11px;fill:var(--muted)' }, svg, 'last 10 spins, newest right');
+  var squares = [];
+  for (var i = 0; i < 10; i++) squares.push(mk('rect', { x: SX + i * (SQ + GAP), y: SY, width: SQ, height: SQ, rx: 3 }, svg));
+  var rowText = mk('text', { x: SX, y: SY + SQ + 24, style: SANS + ';font-size:14px;fill:var(--ink)' }, svg, '');
+  /* the bars: the spin after a run */
+  var BX = 52, BY = 238, BH = 72;
+  var barTitle = mk('text', { x: 20, y: 152, style: MONO + ';font-size:11px;fill:var(--muted)' }, svg, '');
+  [[0, '0'], [0.5, '1/2'], [1, '1']].forEach(function(t){
+    var y = BY - BH * t[0];
+    mk('line', { x1: BX - 4, y1: y, x2: 340, y2: y, style: 'stroke:var(--rule);stroke-width:1' }, svg);
+    mk('text', { x: BX - 8, y: y + 5, 'text-anchor': 'end', style: FONT + ';font-size:14px;fill:var(--muted)' }, svg, t[1]);
+  });
+  var barC = mk('rect', { x: 90, y: BY, width: 80, height: 0, style: 'fill:var(--v);stroke:var(--ink);stroke-width:1.5' }, svg);
+  var barS = mk('rect', { x: 220, y: BY, width: 80, height: 0, style: 'fill:var(--res);stroke:var(--ink);stroke-width:1.5' }, svg);
+  var valC = mk('text', { x: 130, y: BY - 6, 'text-anchor': 'middle', style: FONT + ';font-size:15px;font-weight:700;fill:var(--ink)' }, svg, '');
+  var valS = mk('text', { x: 260, y: BY - 6, 'text-anchor': 'middle', style: FONT + ';font-size:15px;font-weight:700;fill:var(--ink)' }, svg, '');
+  mk('text', { x: 130, y: BY + 18, 'text-anchor': 'middle', style: SANS + ';font-size:13px;fill:var(--ink)' }, svg, 'next crimson');
+  mk('text', { x: 260, y: BY + 18, 'text-anchor': 'middle', style: SANS + ';font-size:13px;fill:var(--ink)' }, svg, 'next slate');
+  var half = mk('line', { x1: 80, y1: BY - BH / 2, x2: 310, y2: BY - BH / 2, style: 'stroke:var(--eig);stroke-width:2.5;stroke-dasharray:6 4;display:none' }, svg);
+  function inRow(){ var k = 0; for (var i = hist.length - 1; i >= 0 && hist[i] === 0; i--) k++; return k; }
+  function tally(len){
+    var places = 0, crimson = 0, run = 0;
+    for (var i = 0; i < hist.length; i++){
+      if (run >= len){ places++; if (hist[i] === 0) crimson++; }
+      run = hist[i] === 0 ? run + 1 : 0;
+    }
+    return { places: places, crimson: crimson };
+  }
+  function paint(){
+    var x2 = CX + (R - 8) * Math.sin(angle), y2 = CY - (R - 8) * Math.cos(angle);
+    ptr.setAttribute('x2', x2); ptr.setAttribute('y2', y2); tip.setAttribute('cx', x2); tip.setAttribute('cy', y2);
+    var last = hist.slice(-10);
+    squares.forEach(function(sq, i){
+      var v = last[i - (10 - last.length)];
+      sq.setAttribute('style', v === undefined ? 'fill:none;stroke:var(--rule);stroke-width:1.5;stroke-dasharray:3 3' : 'fill:' + (v === 0 ? 'var(--v)' : 'var(--res)') + ';stroke:var(--ink);stroke-width:1.5');
+    });
+    var k = inRow();
+    rowText.textContent = k ? 'crimson in a row now: ' + k : 'the last spin was slate';
+    $('roNow').textContent = k ? k + ' crimson' : 'the last spin was slate';
+    barTitle.textContent = 'the spin after ' + (n === 1 ? '1 crimson' : n + ' crimson in a row');
+    half.style.display = predicted ? '' : 'none';
+    if (!predicted){
+      $('roPlaces').textContent = 'predict first'; $('roNext').textContent = 'predict first';
+      [barC, barS].forEach(function(b){ b.setAttribute('y', BY); b.setAttribute('height', 0); });
+      valC.textContent = ''; valS.textContent = '';
+    } else {
+      var t = tally(n);
+      $('roPlaces').textContent = thousands(t.places) + ' in ' + thousands(hist.length) + ' spins';
+      if (t.places){
+        var sc = t.crimson / t.places, ss = 1 - sc;
+        $('roNext').textContent = 'crimson ' + thousands(t.crimson) + ' of ' + thousands(t.places) + ' ≈ ' + d3(sc);
+        barC.setAttribute('y', BY - BH * sc); barC.setAttribute('height', BH * sc);
+        barS.setAttribute('y', BY - BH * ss); barS.setAttribute('height', BH * ss);
+        valC.setAttribute('y', BY - BH * sc - 6); valS.setAttribute('y', BY - BH * ss - 6);
+        valC.textContent = d3(sc); valS.textContent = d3(ss);
+      } else {
+        $('roNext').textContent = 'no place found yet';
+        [barC, barS].forEach(function(b){ b.setAttribute('y', BY); b.setAttribute('height', 0); });
+        valC.textContent = ''; valS.textContent = '';
+      }
+    }
+    press(nb, function(b){ return predicted && Number(b.getAttribute('data-n')) === n; });
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  $('spin1').addEventListener('click', function(){
+    var v = sampleFrom(HALF, Math.random);
+    hist.push(v);
+    angle = (v === 0 ? 0 : Math.PI) + Math.PI * (0.12 + 0.76 * Math.random());
+    paint();
+    say(v === 0 ? 'Crimson.' + (predicted ? '' : ' Spin a few more, then answer the prediction.') : 'Slate.' + (predicted ? '' : ' Spin a few more, then answer the prediction.'));
+  });
+  function run(rand, label){
+    if (!predicted){ say('Answer the prediction above the plate first: after five crimson, what is the chance of crimson?', 'off'); return; }
+    hist = [];
+    for (var i = 0; i < N; i++) hist.push(sampleFrom(HALF, rand));
+    angle = (hist[hist.length - 1] === 0 ? 0.5 : 1.5) * Math.PI;
+    paint();
+    say(label + ' The bars count only the spins that came straight after the run you chose.', 'on');
+  }
+  $('runFixed').addEventListener('click', function(){ run(seeded(SEED), 'The fixed run of 6,000 spins, the same every time; its first five spins are the five crimson the plate opened with.'); });
+  $('runNew').addEventListener('click', function(){ run(Math.random, '6,000 new spins with new random numbers.'); });
+  nb.forEach(function(b){ b.addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above the plate first.', 'off'); return; }
+    n = Number(b.getAttribute('data-n')); paint();
+    say('Counting the spin straight after ' + (n === 1 ? 'each crimson.' : 'each run of ' + n + ' crimson in a row.'));
+  }); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){
+    if (predicted) return;
+    predicted = true; n = 5; paint();
+    say('The dashed green line marks 1/2. Run 6,000 spins and compare the spins that came after five crimson.', 'on');
+  }); });
+  paint(); say('The spinner has landed on crimson five times in a row. Press Spin once, or answer the prediction.');
+})();
+
+/* ========== Plate 7.2: test for independence ========== */
+(function(){
+  var svg = $('gridSvg'), st = $('gridStatus'), ab = all('#plate-7-2 [data-a]'), bb = all('#plate-7-2 [data-b]');
+  var DIAL = [1, 2, 3, 4, 5, 6];
+  var S = outcomes(DIAL, DIAL);
+  var A = {
+    f6: function(o){ return o[0] === 6; },
+    f12: function(o){ return o[0] === 1 || o[0] === 2; },
+    dbl: function(o){ return o[0] === o[1]; }
+  };
+  var B = {
+    s2: function(o){ return o[1] % 2 === 0; },
+    t7: function(o){ return o[0] + o[1] === 7; },
+    t8: function(o){ return o[0] + o[1] === 8; }
+  };
+  var aName = { f6: 'first spin 6', f12: 'first spin 1 or 2', dbl: 'a double' };
+  var bName = { s2: 'second spin even', t7: 'total 7', t8: 'total 8' };
+  var a = 'f6', b = 't7';
+  var G0 = 40, C = 34, cells = [];
+  mk('text', { x: 4, y: 13, style: MONO + ';font-size:10px;fill:var(--muted)' }, svg, 'first ↓  second →');
+  DIAL.forEach(function(m, i){
+    mk('text', { x: G0 + i * C + C / 2, y: G0 - 8, 'text-anchor': 'middle', style: FONT + ';font-size:15px;font-weight:700;fill:var(--muted)' }, svg, String(m));
+    mk('text', { x: G0 - 13, y: G0 + i * C + C / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:15px;font-weight:700;fill:var(--muted)' }, svg, String(m));
+  });
+  S.forEach(function(o){
+    var x = G0 + (o[1] - 1) * C, y = G0 + (o[0] - 1) * C;
+    var r = mk('rect', { x: x + 2.5, y: y + 2.5, width: C - 5, height: C - 5, rx: 3 }, svg);
+    var t = mk('text', { x: x + C / 2, y: y + C / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: FONT + ';font-size:15px' }, svg, String(o[0] + o[1]));
+    cells.push({ r: r, t: t, o: o });
+  });
+  function count(f){ return S.filter(f).length; }
+  function frac36(k){ return k === 0 ? '0' : k === 36 ? '1' : lowest(k, 36); }
+  function paint(){
+    var fa = A[a], fb = B[b];
+    cells.forEach(function(c){
+      var inA = fa(c.o), inB = fb(c.o), fill = 'var(--paper)', stroke = 'var(--res)', sw = 1.2, tc = 'var(--ink)';
+      if (inA && inB){ fill = 'var(--v)'; stroke = 'var(--av)'; sw = 3; tc = 'var(--paper)'; }
+      else if (inA){ stroke = 'var(--av)'; sw = 3; }
+      else if (inB){ stroke = 'var(--v)'; sw = 2.5; }
+      c.r.setAttribute('style', 'fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + sw);
+      c.t.setAttribute('fill', tc);
+    });
+    var na = count(fa), nbb = count(fb), both = count(function(o){ return fa(o) && fb(o); });
+    $('roAB').textContent = frac36(na) + ' and ' + frac36(nbb);
+    $('roBoth').textContent = both === 0 ? '0' : (frac36(both) === both + '/36' ? both + '/36' : both + '/36 = ' + frac36(both));
+    $('roProd').textContent = frac36(na) + ' × ' + frac36(nbb) + ' = ' + lowest(na * nbb, 1296);
+    var given = condProb(S, fb, fa);
+    $('roGiven').textContent = (given === 0 ? '0' : lowest(Math.round(given * na), na)) + ', against P(B) = ' + frac36(nbb);
+    var yes = isIndependent(S, fa, fb);
+    st.className = 'status ' + (yes ? 'on' : 'off');
+    st.textContent = (yes ? 'Independent: ' : 'Not independent: ') + aName[a] + ' and ' + bName[b] + (yes ? '. The chance of both is the product of their chances.' : (both === 0 ? '. They cannot both happen, so each rules the other out.' : '. The chance of both is not the product of their chances.'));
+    press(ab, function(x){ return x.getAttribute('data-a') === a; });
+    press(bb, function(x){ return x.getAttribute('data-b') === b; });
+  }
+  ab.forEach(function(x){ x.addEventListener('click', function(){ a = x.getAttribute('data-a'); paint(); }); });
+  bb.forEach(function(x){ x.addEventListener('click', function(){ b = x.getAttribute('data-b'); paint(); }); });
+  paint();
+})();
+
+/* ========== Plate 7.3: one spinner, two spins ========== */
+(function(){
+  var svg = $('twoSvg'), st = $('twoStatus'), hb = all('#plate-7-3 [data-how]');
+  var CR = [3/4, 1/4], COIN = [1/2, 1/2], PLAYS = 2000, SEED = 2;
+  var how = 'same', t = null, last = null;
+  function blank(){ return { plays: 0, both: 0, first: 0, in1: 0, both1: 0 }; }
+  function spinner(cx, cy, share, name, lab){
+    var g = mk('g', {}, svg);
+    mk('path', { d: arcPath(cx, cy, 44, 0, share * 2 * Math.PI), style: 'fill:var(--v);stroke:var(--ink);stroke-width:2' }, g);
+    mk('path', { d: arcPath(cx, cy, 44, share * 2 * Math.PI, 2 * Math.PI - 1e-6), style: 'fill:var(--res);stroke:var(--ink);stroke-width:2' }, g);
+    mk('circle', { cx: cx, cy: cy, r: 4, style: 'fill:var(--ink)' }, g);
+    mk('text', { x: cx, y: cy + 64, 'text-anchor': 'middle', style: SANS + ';font-size:15px;font-weight:700;fill:var(--ink)' }, svg, name);
+    mk('text', { x: cx, y: cy + 82, 'text-anchor': 'middle', style: FONT + ';font-size:16px;fill:var(--v)' }, svg, lab);
+    return g;
+  }
+  var sp = [spinner(62, 58, 3/4, 'Spinner 1', 'crimson 3/4'), spinner(298, 58, 1/4, 'Spinner 2', 'crimson 1/4')];
+  var CX = 180, CY = 58;
+  var ln = [mk('line', { x1: CX - 18, y1: CY, x2: 108, y2: CY, style: 'stroke:var(--av);stroke-width:2' }, svg),
+            mk('line', { x1: CX + 18, y1: CY, x2: 252, y2: CY, style: 'stroke:var(--av);stroke-width:2' }, svg)];
+  mk('circle', { cx: CX, cy: CY, r: 17, style: 'fill:var(--surface);stroke:var(--ink);stroke-width:2' }, svg);
+  mk('text', { x: CX, y: CY + 5, 'text-anchor': 'middle', style: SANS + ';font-size:12px;fill:var(--ink)' }, svg, 'coin');
+  mk('text', { x: CX, y: CY - 26, 'text-anchor': 'middle', style: FONT + ';font-size:15px;fill:var(--av)' }, svg, '1/2 each');
+  /* the last play: two squares */
+  var Q = 28, QY = 162, qx = [118, 214], sq = [], from = [];
+  ['first', 'second'].forEach(function(w, i){
+    sq.push(mk('rect', { x: qx[i], y: QY, width: Q, height: Q, rx: 4 }, svg));
+    mk('text', { x: qx[i] + Q / 2, y: QY - 8, 'text-anchor': 'middle', style: MONO + ';font-size:11px;fill:var(--muted)' }, svg, w);
+    from.push(mk('text', { x: qx[i] + Q / 2, y: QY + Q + 16, 'text-anchor': 'middle', style: SANS + ';font-size:12px;fill:var(--muted)' }, svg, ''));
+  });
+  function playOnce(rand, tt){
+    var s1 = sampleFrom(COIN, rand), x = sampleFrom([CR[s1], 1 - CR[s1]], rand) === 0;
+    var s2 = how === 'same' ? s1 : sampleFrom(COIN, rand), y = sampleFrom([CR[s2], 1 - CR[s2]], rand) === 0;
+    tt.plays++;
+    if (x) tt.first++;
+    if (x && y) tt.both++;
+    if (how === 'same' && s1 === 0){ tt.in1++; if (x && y) tt.both1++; }
+    return { s: [s1, s2], c: [x, y] };
+  }
+  function exact(){
+    /* the law of total probability over the coin: chance of a crimson first spin and of two crimson */
+    var first = totalProb(COIN, CR);
+    var both = how === 'same' ? totalProb(COIN, [CR[0] * CR[0], CR[1] * CR[1]]) : first * first;
+    return { first: first, both: both };
+  }
+  function paint(){
+    var e = exact();
+    ln.forEach(function(l, i){ var on = last && last.s.indexOf(i) >= 0; l.setAttribute('style', 'stroke:var(--av);stroke-width:' + (on ? 6 : 2)); });
+    sp.forEach(function(g, i){ g.setAttribute('opacity', !last || last.s.indexOf(i) >= 0 ? 1 : 0.35); });
+    sq.forEach(function(r, i){
+      r.setAttribute('style', last ? 'fill:' + (last.c[i] ? 'var(--v)' : 'var(--res)') + ';stroke:var(--ink);stroke-width:1.5' : 'fill:none;stroke:var(--rule);stroke-width:1.5;stroke-dasharray:3 3');
+      from[i].textContent = last ? 'spinner ' + (last.s[i] + 1) : '';
+    });
+    if (!t || !t.plays){
+      $('roPlays').textContent = 'none yet';
+      $('roTwoBoth').textContent = 'play first'; $('roTwoGiven').textContent = 'play first'; $('roInside').textContent = 'play first';
+    } else {
+      $('roPlays').textContent = thousands(t.plays) + (how === 'same' ? ', same spinner' : ', new toss each spin');
+      $('roTwoBoth').textContent = lowest(Math.round(e.both * 16), 16) + ' exactly; 1/2 × 1/2 = 1/4; plays ' + d3(t.both / t.plays);
+      $('roTwoGiven').textContent = lowest(Math.round(e.both / e.first * 8), 8) + ' exactly' + (t.first ? '; plays ' + d3(t.both / t.first) : '');
+      $('roInside').textContent = how === 'same' ? 'both crimson 9/16 = 3/4 × 3/4' + (t.in1 ? '; plays ' + d3(t.both1 / t.in1) : '') : 'each spin has its own toss';
+    }
+    press(hb, function(x){ return x.getAttribute('data-how') === how; });
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  hb.forEach(function(x){ x.addEventListener('click', function(){
+    how = x.getAttribute('data-how'); t = null; last = null; paint();
+    say(how === 'same' ? 'The coin picks one spinner, and that spinner is spun twice.' : 'The coin is tossed again before each spin, so the two spins may use different spinners.');
+  }); });
+  $('play1').addEventListener('click', function(){
+    if (!t) t = blank();
+    last = playOnce(Math.random, t); paint();
+    say('First ' + (last.c[0] ? 'crimson' : 'slate') + ', second ' + (last.c[1] ? 'crimson' : 'slate') + '.');
+  });
+  function run(rand, label){
+    t = blank();
+    for (var i = 0; i < PLAYS; i++) last = playOnce(rand, t);
+    paint(); say(label + ' Compare the shares of the plays with the exact chances.', 'on');
+  }
+  $('twoFixed').addEventListener('click', function(){ run(seeded(SEED), 'The fixed run of 2,000 plays, the same every time for this choice.'); });
+  $('twoNew').addEventListener('click', function(){ run(Math.random, '2,000 plays with new random numbers.'); });
+  paint(); say('Press Play once, or run 2,000 plays.');
+})();
+});
+</script>
+</body>
+</html>
