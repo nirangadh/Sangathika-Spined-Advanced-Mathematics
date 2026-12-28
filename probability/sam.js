@@ -129,3 +129,40 @@ function isIndependent(space, a, b){
   });
   return both * space.length === na * nb;
 }
+
+// page 08: bayes. Bayes' theorem for a cause and its evidence. prior is the chance of the
+// cause before the evidence, P(C); hit is the chance of the evidence when the cause is
+// there, P(E | C); falseHit is the chance of the evidence when it is not, P(E | not C).
+// The answer is the chance of the cause given the evidence, P(C | E): the road into the
+// evidence through the cause, divided by every road into the evidence, lesson 4's law of
+// total probability. If the evidence can never happen, there is no answer, so it returns NaN.
+// An invented condition that 1 person in 1,000 has, and a test that is positive for 99% of
+// people with it and 1% of people without it: bayes(0.001, 0.99, 0.01) is 99/1,098 ≈ 0.090.
+function bayes(prior, hit, falseHit){
+  var road = prior * hit, every = road + (1 - prior) * falseHit;
+  if (every === 0) return NaN;
+  return road / every;
+}
+
+// fruit, spam filter: smoothed. The share of n training emails that contain a word, with
+// one added to the count and two to the total (add-one smoothing), so that a word seen in
+// none of them gets a small chance instead of 0, and a word seen in all of them a chance
+// below 1. smoothed(0, 10) is 1/12 ≈ 0.083, and smoothed(4, 10) is 5/12 ≈ 0.417.
+function smoothed(count, n){
+  return (count + 1) / (n + 2);
+}
+
+// fruit, spam filter: naiveBayes. Bayes' theorem for many pieces of evidence that are
+// independent given the cause. prior is P(C); hits lists P(Eᵢ | C) for each piece of
+// evidence and falseHits lists P(Eᵢ | not C). The chances along each road are multiplied,
+// and the answer is the road through the cause divided by both roads, P(C | every Eᵢ).
+// It is lesson 8's bayes applied once per piece, in any order. With no evidence it returns
+// the prior, and if the evidence can never happen it returns NaN.
+// Two words of an invented email, prize (in 4 of 10 spam emails, 1 of 10 others) and
+// click (8 of 10 and 2 of 10): naiveBayes(0.5, [0.4, 0.8], [0.1, 0.2]) is 16/17 ≈ 0.941.
+function naiveBayes(prior, hits, falseHits){
+  var road = prior, other = 1 - prior;
+  for (var i = 0; i < hits.length; i++){ road *= hits[i]; other *= falseHits[i]; }
+  if (road + other === 0) return NaN;
+  return road / (road + other);
+}

@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="probability">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Bayes&#x27; theorem, explained by counting people | Sangathika</title>
+<meta name="description" content="Bayes&#x27; theorem finds the chance of a cause given the evidence from the chance of evidence given the cause. Predict a test result, then count people.">
+<link rel="canonical" href="https://www.sangathika.com/probability/bayes-theorem/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Bayes&#x27; theorem, explained by counting people">
+<meta property="og:description" content="Bayes&#x27; theorem finds the chance of a cause given the evidence from the chance of evidence given the cause. Predict a test result, then count people.">
+<meta property="og:url" content="https://www.sangathika.com/probability/bayes-theorem/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/probability-bayes-theorem.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Turning it round: Bayes&#x27; theorem lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Turning it round: Bayes' theorem","description":"Bayes' theorem finds the chance of a cause given the evidence from the chance of evidence given the cause. Predict a test result, then count people.","url":"https://www.sangathika.com/probability/bayes-theorem/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"Bayes' theorem","url":"https://www.sangathika.com/probability/#term-bayes-theorem"},{"@type":"DefinedTerm","name":"prior","url":"https://www.sangathika.com/probability/#term-prior"},{"@type":"DefinedTerm","name":"posterior","url":"https://www.sangathika.com/probability/#term-posterior"},{"@type":"DefinedTerm","name":"base-rate neglect","url":"https://www.sangathika.com/probability/#term-base-rate-neglect"},{"@type":"DefinedTerm","name":"odds","url":"https://www.sangathika.com/probability/#term-odds"},{"@type":"DefinedTerm","name":"conditional independence","url":"https://www.sangathika.com/probability/#term-conditional-independence"}],"isPartOf":{"@type":"Course","name":"Probability","url":"https://www.sangathika.com/probability/"},"position":8,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://www.sangathika.com/assets/cards/probability-bayes-theorem.png","competencyRequired":[{"@type":"DefinedTerm","name":"conditional probability"},{"@type":"DefinedTerm","name":"law of total probability"},{"@type":"DefinedTerm","name":"independent events"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Probability","item":"https://www.sangathika.com/probability/"},{"@type":"ListItem","position":3,"name":"Turning it round: Bayes' theorem","item":"https://www.sangathika.com/probability/bayes-theorem/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 8.1 to 8.3 in SVG */
+.psvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+#thousandSvg{max-width:440px;margin:0 auto}
+#countSvg{max-width:520px;margin:0 auto}
+#updateSvg{max-width:520px;margin:0 auto}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Probability</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Probability · lesson 8</p>
+    <h1>Turning it round: Bayes' theorem</h1>
+    <p class="idea"><strong>Bayes' theorem</strong> finds the chance of a cause given the evidence from the chance of evidence given the cause.</p>
+    <p class="lede">If a test is nearly always right, does a positive result mean you nearly surely have what it tests for? The condition and the test in the plate are invented for this lesson. The condition is carried by 1 person in 1,000. The test is positive for 99% of the people who have it, and for 1% of the people who do not. Press Find the next positive to test people at random until one tests positive, then predict.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>A person picked at random tests positive. About what is the chance that they have the invented condition?</p><div class="opts"><button class="opt" type="button">0.99: the test is right 99 times in 100</button><button class="opt" type="button" data-correct>About 0.09</button><button class="opt" type="button">0.5: they have it or they do not</button><button class="opt" type="button">0.001: the test tells you nothing</button></div><p class="fb" hidden aria-live="polite">About 0.09, less than 1 in 10. Count 100,000 people. About 100 of them have the condition, and the test is positive for 99 of those. The other 99,900 do not have it, and the test is positive for 1% of them: 999 people. So 1,098 people test positive, and only 99 of them have the condition: 99/1,098 ≈ 0.090. The 0.99 is the chance of a positive result given the condition, not the chance of the condition given a positive result. The plate can now count all 100,000 people.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../conditional-probability/">lesson 3, changing the room: conditional probability</a>, which showed that P(A | B) and P(B | A) differ; <a href="../law-of-total-probability/">lesson 4, every road in: the law of total probability</a>, which adds the roads into an event; and <a href="../independent-events/">lesson 7, no influence: independent events</a>, used in Layer 5.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-spin">spin</a> is one random try of a dial, a <a href="../#term-slice">slice</a> is an outcome's share of the rim, a <a href="../#term-share">share</a> is a probability read as a part of a whole, and <a href="../#term-room">the room</a> is the set of outcomes still possible once something is known.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-8-1">
+    <p class="plate-title"><b>Plate 8.1</b> · One in a thousand</p>
+    <svg class="psvg" id="thousandSvg" viewBox="0 0 360 296" role="img" aria-labelledby="thousandTitle" style="aspect-ratio:360/296"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="thousandTitle">The room of positives: a grid of small squares, one for each person who tests positive for an invented condition. Crimson squares are people who have the condition, slate squares people who do not. Counted over 100,000 people, 99 of the 1,098 squares are crimson.</title></svg>
+    <div class="row" role="group" aria-label="Test people">
+      <button class="btn" type="button" id="findPos">Find the next positive</button>
+      <button class="tog" type="button" id="countAll">Count 100,000 people</button>
+      <button class="tog" type="button" id="clearPos">Clear</button>
+    </div>
+    <dl class="ro">
+      <dt>People tested</dt><dd id="roTested"></dd>
+      <dt>Positives</dt><dd id="roPos"></dd>
+      <dt>With it</dt><dd id="roWith"></dd>
+    </dl>
+    <p class="status" id="thousandStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 8.1: the condition and the test are invented. Press Find the next positive to test people picked at random until one tests positive; that person joins the room of positives as a square, crimson if they have the condition and slate if they do not. After the prediction, Count 100,000 people fills the room with every positive person among 100,000. Keyboard: every control is a button.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../probability-of-an-event/" title="Lesson 1: The share that counts" aria-label="Lesson 1: The share that counts">01</a></li><li class="built"><a href="../probability-distributions/" title="Lesson 2: Adding up to one" aria-label="Lesson 2: Adding up to one">02</a></li><li class="built"><a href="../conditional-probability/" title="Lesson 3: Changing the room" aria-label="Lesson 3: Changing the room">03</a></li><li class="built"><a href="../law-of-total-probability/" title="Lesson 4: Every road in" aria-label="Lesson 4: Every road in">04</a></li><li class="built"><a href="../markov-chains/" title="Lesson 5: Chance with no memory" aria-label="Lesson 5: Chance with no memory">05</a></li><li><span title="Lesson 6: Either or both" aria-label="Lesson 6: Either or both">06</span></li><li class="built"><a href="../independent-events/" title="Lesson 7: No influence" aria-label="Lesson 7: No influence">07</a></li><li class="built current"><a href="../bayes-theorem/" title="Lesson 8: Turning it round" aria-label="Lesson 8: Turning it round" aria-current="page">08</a></li><li><span title="Lesson 9: Numbers from chance" aria-label="Lesson 9: Numbers from chance">09</span></li><li><span title="Lesson 10: The balance point" aria-label="Lesson 10: The balance point">10</span></li><li><span title="Lesson 11: How far from the middle" aria-label="Lesson 11: How far from the middle">11</span></li><li><span title="Lesson 12: Successes in n tries" aria-label="Lesson 12: Successes in n tries">12</span></li><li><span title="Lesson 13: Waiting for the first" aria-label="Lesson 13: Waiting for the first">13</span></li><li><span title="Lesson 14: The long run" aria-label="Lesson 14: The long run">14</span></li><li><span title="Lesson 15: Chance as area" aria-label="Lesson 15: Chance as area">15</span></li><li><span title="Lesson 16: The bell" aria-label="Lesson 16: The bell">16</span></li><li><span title="Lesson 17: Settling down" aria-label="Lesson 17: Settling down">17</span></li><li><span title="Lesson 18: Surprise in bits" aria-label="Lesson 18: Surprise in bits">18</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 3 and 4</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Two spins of the six-mark dial. Given a total of 4, a double has chance 1/3. Given a double, what is the chance of a total of 4?</p><div class="opts"><button class="opt" type="button" data-correct>1/6</button><button class="opt" type="button">1/3: the same pair of events</button><button class="opt" type="button">1/36</button></div><p class="fb" hidden aria-live="polite">The room is now the six doubles, (1, 1) to (6, 6), and one of them, (2, 2), totals 4: 1/6. Given a total of 4, the room is (1, 3), (2, 2) and (3, 1), and one of three is a double: 1/3. The same pair (2, 2) is shared by two rooms of different sizes, which is why <a href="../conditional-probability/#plate-3-1">lesson 3's Plate 3.1</a> gives two different answers. This lesson turns one into the other.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Machine 1 makes 60% of a factory's parts, and 2% of its parts are faulty. Machine 2 makes 40%, and 5% of its parts are faulty. What share of all parts is faulty?</p><div class="opts"><button class="opt" type="button" data-correct>0.032</button><button class="opt" type="button">0.035: the average of 2% and 5%</button><button class="opt" type="button">0.07: 2% + 5%</button></div><p class="fb" hidden aria-live="polite">Two roads lead to a faulty part: 0.6 × 0.02 = 0.012 through machine 1 and 0.4 × 0.05 = 0.02 through machine 2, so 0.032 in all, by the law of total probability of <a href="../law-of-total-probability/#l3">lesson 4's Layer 3</a>. The plain average forgets that machine 1 makes more parts. Layer 3 of this lesson asks the question the other way round: given a faulty part, which machine made it?</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Count the people</a></li>
+    <li><a href="#l2"><span>2</span>Bayes' theorem, prior and posterior</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: roads turned round</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: what moves the answer</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: one spin at a time</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">Count the people, and the chance turns round</h2>
+  </div>
+  <div class="prose">
+    <p>The test in Plate 8.1 is good: it finds 99 of every 100 people who have the condition, and it wrongly says positive for only 1 person in 100 who does not. Yet a positive result means the condition with chance about 0.09. Both facts are true at once, because they are chances in two different rooms.</p>
+    <p>The 0.99 is P(positive | condition): the room is the people who have the condition. The 0.09 is P(condition | positive): the room is the people who test positive. <a href="../conditional-probability/">Lesson 3</a> showed that these two can be far apart. Here the gap is huge, because the people without the condition are so many. One percent of 99,900 is 999 false alarms, and they crowd the room of positives, where the 99 true positives are fewer than 1 in 10.</p>
+    <p>Turning a chance round in this way is the work of <a href="../#term-bayes-theorem">Bayes' theorem</a>, also called Bayes' rule. The cause is the condition, the evidence is the positive result, and the theorem finds the chance of the cause given the evidence. Counting a large round number of people, as the prediction did, is the safest way to do it by hand. Counts like these are called natural frequencies.</p>
+    <p>Reading P(positive | condition) as if it were P(condition | positive) is the most common mistake with chances. It forgets how rare the condition is to begin with, its base rate, and so it is called <a href="../#term-base-rate-neglect">base-rate neglect</a>.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 8.1, press Find the next positive ten times. About how many of the ten positive people will have the condition, and about how many people must be tested in all?</summary>
+    <p>Most often none, or one: each positive person has the condition with chance about 0.09. To find one positive, about 91 people are tested on average, because about 1 person in 91 tests positive (1,098 of 100,000). So ten positives take about 900 tests. A run of random tests can come out a little different; Count 100,000 people gives the exact counts.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Whiskers on a cat, and a positive test</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Everyday</p>
+        <h3>Every cat has whiskers</h3>
+        <p>Every cat has whiskers. An animal in the dark has whiskers. Is it a cat? Not for certain: dogs, mice and seals have whiskers too. In a barn full of mice, it is most likely a mouse.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Probability</p>
+        <h3>Nearly everyone with it tests positive</h3>
+        <p>Nearly everyone with the condition tests positive. A person tests positive. Do they have it? Not for certain: a few of the many people without it test positive too, and here they outnumber the rest.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>In both, a rule that runs from a cause to a sign is read backwards, from the sign to the cause, and in both the answer depends on how many others carry the sign. The comparison breaks at the answer. Logic can only say that the cat does not follow. Chance gives a number, 0.09, and the number is set by how many people are in each group, which logic never asks.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A school has 1,000 students, and 10 of them play in its band. All 10 band players carry a music case, and so do 40 of the other 990 students. A student carries a music case. What is the chance that they play in the band?</p><div class="opts"><button class="opt" type="button">1: every band player carries one</button><button class="opt" type="button" data-correct>0.2</button><button class="opt" type="button">0.01: 10 of 1,000</button></div><p class="fb" hidden aria-live="polite">The room is the 50 students with a music case, 10 band players and 40 others, so the chance is 10/50 = 0.2. "Every band player carries one" is P(case | band) = 1, the chance turned the wrong way. The 0.01 is the chance before the music case was seen: it ignores the evidence.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The same test as Plate 8.1, but the invented condition is twice as common: 2 people in 1,000 have it. A person tests positive. About what is the chance that they have it?</p><div class="opts"><button class="opt" type="button">About 0.09: the test has not changed</button><button class="opt" type="button" data-correct>About 0.17</button><button class="opt" type="button">0.99</button></div><p class="fb" hidden aria-live="polite">Count 100,000 people: 200 have it and 198 of them test positive; 99,800 do not and 998 of them test positive. So 198 of 1,196 positives have it, about 0.166. The test is the same, but the room of positives holds twice as many true positives and about as many false alarms, so the answer almost doubles. How common the condition is belongs in the answer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Bayes' theorem: from the prior to the posterior</h2>
+  </div>
+  <div class="prose">
+    <p>Write C for the cause and E for the evidence. The <a href="../#term-multiplication-rule">multiplication rule</a> of lesson 3 gives the chance that both happen in two ways, one for each room: P(C and E) = P(C) × P(E | C), and also P(C and E) = P(E) × P(C | E). The two right sides are equal. Divide by P(E):</p>
+  </div>
+  <div class="eq" aria-label="P of C given E equals P of E given C, times P of C, divided by P of E.">
+    <span style="white-space:nowrap">P(C | E) = P(E | C) × P(C) ÷ P(E).</span>
+  </div>
+  <div class="prose">
+    <p>This is Bayes' theorem. P(C) is the <a href="../#term-prior">prior</a>, the chance of the cause before the evidence. P(C | E) is the <a href="../#term-posterior">posterior</a>, its chance after. P(E | C) says how often the cause gives the evidence.</p>
+    <p><strong>The bottom line comes from lesson 4.</strong> The evidence can arrive by two roads, through the cause or without it, and <a href="../law-of-total-probability/">lesson 4's law of total probability</a> adds them: P(E) = P(C) × P(E | C) + P(not C) × P(E | not C). So the posterior is one road into the evidence divided by every road into it. For the test of Plate 8.1:</p>
+  </div>
+  <div class="eq" aria-label="0.001 times 0.99, divided by the sum of 0.001 times 0.99 and 0.999 times 0.01, is 0.00099 divided by 0.01098, about 0.090.">
+    <span style="white-space:nowrap">0.001 × 0.99</span> ÷ <span style="white-space:nowrap">(0.001 × 0.99 + 0.999 × 0.01)</span> = <span style="white-space:nowrap">0.00099 ÷ 0.01098 ≈ 0.090.</span>
+  </div>
+  <div class="prose">
+    <p>Multiply every chance by 100,000 and this is the count of Layer 1: 99 ÷ 1,098. Plate 8.2 draws the count as a tree, one road for each kind of person, and lets you change the prior and the test.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 8.2, keep the test as it is, 99% and 1%, and change the prior from 1 in 1,000 to 1 in 100. What is the chance of the condition given a positive result now?</summary>
+    <p>Exactly 1/2. Of 10,000 people, 100 have it and 99 of them test positive; 9,900 do not and 1% of them, 99, test positive. The room of positives holds 99 true positives and 99 false alarms. The test is the same; only the prior moved.</p>
+  </details>
+  <div class="plate" id="plate-8-2">
+    <p class="plate-title"><b>Plate 8.2</b> · Count the people</p>
+    <svg class="psvg" id="countSvg" viewBox="0 0 360 244" role="img" aria-labelledby="countTitle" style="aspect-ratio:360/244"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="countTitle">A tree of counts. A group of people splits into those with an invented condition and those without it, and each of those splits into people who test positive and people who test negative. Below, a bar shows the room of positives, split into true positives in crimson and false alarms in slate.</title></svg>
+    <p>Choose how common the condition is and how the test behaves. The tree counts people, and the bar shows who is in the room of positives.</p>
+    <div class="row" role="group" aria-label="How common the condition is">
+      <span class="small">Has it:</span>
+      <button class="tog" type="button" data-prior="10" aria-pressed="false">1 in 10</button>
+      <button class="tog" type="button" data-prior="100" aria-pressed="false">1 in 100</button>
+      <button class="tog" type="button" data-prior="1000" aria-pressed="true">1 in 1,000</button>
+      <button class="tog" type="button" data-prior="10000" aria-pressed="false">1 in 10,000</button>
+    </div>
+    <div class="row" role="group" aria-label="Positive for people who have it">
+      <span class="small">Positive if it is there:</span>
+      <button class="tog" type="button" data-hit="990" aria-pressed="true">99%</button>
+      <button class="tog" type="button" data-hit="900" aria-pressed="false">90%</button>
+    </div>
+    <div class="row" role="group" aria-label="Positive for people who do not have it">
+      <span class="small">Positive if it is not:</span>
+      <button class="tog" type="button" data-false="50" aria-pressed="false">5%</button>
+      <button class="tog" type="button" data-false="10" aria-pressed="true">1%</button>
+      <button class="tog" type="button" data-false="1" aria-pressed="false">0.1%</button>
+    </div>
+    <dl class="ro">
+      <dt>Counted</dt><dd id="roCounted"></dd>
+      <dt>Positives</dt><dd id="roRoom"></dd>
+      <dt>P(has it | positive)</dt><dd id="roPost"></dd>
+    </dl>
+    <p class="status" id="countStatus" aria-live="polite"></p>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This lesson adds one function to the leaf's library, <a href="../sam.js">sam.js</a>. <code>bayes</code> takes the prior, the chance of the evidence with the cause and the chance of the evidence without it, and returns the posterior. Plate 8.2 calls it for every choice. On lesson 3's grid it turns a chance round: the chance of a total of 8 given a first 6 becomes the chance of a first 6 given a total of 8.</p>
+<pre><code>bayes(0.001, 0.99, 0.01)                // 0.0901639... = 99/1,098, Plate 8.1
+bayes(0.01, 0.99, 0.01)                 // 0.5, the prior 1 in 100
+var dial = [1, 2, 3, 4, 5, 6];
+var S = outcomes(dial, dial);           // the 36 pairs
+function first6(o){ return o[0] === 6; }
+function total8(o){ return o[0] + o[1] === 8; }
+condProb(S, total8, first6)             // 1/6: a total of 8, given a first 6
+bayes(1/6, 1/6, 2/15)                   // 0.19999999999999998, which is 1/5
+condProb(S, first6, total8)             // 0.2: the same chance, found in the room</code></pre>
+    <p>In the grid, a first 6 has prior 1/6, a total of 8 follows a first 6 with chance 1/6, and it follows the other first spins with chance 4/30 = 2/15. The computer stores 1/5 a little short, as lesson 2's <code>isDistribution</code> warned.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>A cause has prior 0.2. The evidence comes with chance 0.5 when the cause is there, and with chance 0.1 when it is not. The evidence is seen. What is the posterior?</p><div class="opts"><button class="opt" type="button">0.5</button><button class="opt" type="button" data-correct>About 0.556</button><button class="opt" type="button">0.1: 0.2 × 0.5</button></div><p class="fb" hidden aria-live="polite">The road through the cause is 0.2 × 0.5 = 0.1, and the road without it is 0.8 × 0.1 = 0.08. The posterior is 0.1 ÷ (0.1 + 0.08) = 5/9 ≈ 0.556. The 0.5 is P(evidence | cause), the chance the wrong way round. The 0.1 is P(cause and evidence): it still has to be divided by P(evidence), as lesson 3 divided by the size of the room.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>When is P(C | E) equal to P(E | C)?</p><div class="opts"><button class="opt" type="button">Always: they use the same two events</button><button class="opt" type="button" data-correct>When P(C) = P(E)</button><button class="opt" type="button">Only when C and E cannot both happen</button></div><p class="fb" hidden aria-live="polite">Bayes' theorem says P(C | E) = P(E | C) × P(C) ÷ P(E), so the two are equal exactly when P(C) ÷ P(E) is 1, that is, when the two rooms are the same size (and the events can happen together). In Plate 8.1 the room of people with the condition, 100, is far smaller than the room of positives, 1,098, so the two chances are far apart. If C and E cannot both happen, both chances are 0, which is a dull case, not the rule.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: lesson 4's factory and spam turned round; what moves the answer most, from the prior to a negative result; and evidence that comes one piece at a time, where each piece tells you more because the pieces are independent once the cause is known. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to what comes next</a> is at the end of this lesson.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Lesson 4's roads turned round: a faulty part and a spam email</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find which machine made a faulty part, and where spam comes from, by turning lesson 4's roads round.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <details class="predict">
+    <summary>Predict first: in the warm-up's factory, machine 1 makes more parts, but machine 2's parts are faulty more often. A part is faulty. Which machine more likely made it?</summary>
+    <p>Machine 2, with chance 0.625, although it makes only 40% of the parts.</p>
+  </details>
+  <div class="prose">
+    <p><strong>The factory.</strong> Of the faulty parts, the share that comes by the road through machine 2 is 0.02 out of 0.032, so P(machine 2 | faulty) = 0.02 ÷ 0.032 = 0.625. Machine 2 makes fewer parts, but it spoils them two and a half times as often, and that wins. Bayes' theorem points a fault back at the machine most likely to have caused it, which is where an engineer looks first.</p>
+    <p><strong>Spam.</strong> <a href="../law-of-total-probability/#challenge-4-1">Lesson 4's Seed</a> found that 8/75 ≈ 0.107 of emails are spam, when two thirds come from known senders (1% of them spam) and one third from unknown senders (30% spam). If you have not tried that challenge, try it first. Now turn it round. Given that an email is spam, it came from an unknown sender with chance (1/3 × 0.3) ÷ (8/75) = 0.1 ÷ 0.1067 = 15/16 ≈ 0.94. Read the two chances side by side: only 3 in 10 emails from unknown senders are spam, yet 15 in 16 spam emails come from unknown senders. They are the two directions of one fact.</p>
+    <p>A spam filter works in the second direction. It knows how often a sign, such as an unknown sender or a word, turns up in spam and in other email, and it turns that round into the chance that the email in front of it is spam. The leaf's fruit, <a href="../applications/naive-bayes-spam-filter/">the naive Bayes spam filter</a>, builds one.</p>
+    <p>The rule carries the name of Thomas Bayes, an English minister who worked out a form of it. His essay on chance was published in 1763, two years after his death, by his friend Richard Price.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>Two thirds of a town's buses are blue and one third are red. A blue bus is late 10% of the time, and a red bus 40% of the time. A bus is late. What is the chance that it is red?</p><div class="opts"><button class="opt" type="button">0.4: red buses are late 40% of the time</button><button class="opt" type="button">1/3: a third of the buses are red</button><button class="opt" type="button" data-correct>2/3</button></div><p class="fb" hidden aria-live="polite">The road through red is 1/3 × 0.4 = 0.133, and the road through blue is 2/3 × 0.1 = 0.067. So P(red | late) = 0.133 ÷ (0.133 + 0.067) = 0.133 ÷ 0.2 = 2/3. The 0.4 is P(late | red), turned the wrong way. The 1/3 is the prior, the chance before the bus was late.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">What moves the posterior: the prior, the false alarms and a negative result</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See how the prior and the two error rates move the posterior, and what a negative result says.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <details class="predict">
+    <summary>Predict first: in Plate 8.2, with the prior 1 in 1,000, would a test that is positive for every person with the condition, instead of 99%, raise the posterior much?</summary>
+    <p>Hardly: from 0.090 to about 0.091. The false alarms are what crowd the room of positives, so the second step below matters far more.</p>
+  </details>
+  <ol class="steps">
+    <li><div><p><strong>The prior moves the answer most.</strong> With the same test, 99% and 1%, <a href="#plate-8-2">Plate 8.2</a> gives a posterior of about 0.0098 when 1 in 10,000 people has the condition, 0.090 when 1 in 1,000 has it, exactly 0.5 when 1 in 100 has it, and 11/12 ≈ 0.917 when 1 in 10 has it. The same positive result means very different things in different groups of people.</p></div></li>
+    <li><div><p><strong>When the cause is rare, the false alarms decide.</strong> With the prior 1 in 1,000, a test positive for every person with the condition gives 100 ÷ 1,099 ≈ 0.091, hardly more than 0.090. A test with false alarms of 0.1% instead of 1% gives 990 ÷ 1,989 ≈ 0.498, more than five times as much. Among a million people, 999,000 do not have the condition, so even a small share of them is a crowd.</p></div></li>
+    <li><div><p><strong>A negative result turns the room the other way.</strong> Now the room is the people who test negative, and the cause is the 1% of people with the condition whom the test misses. With the prior 1 in 100, count 100,000 people: 1,000 have it and 10 of them test negative; 99,000 do not and 98,010 of them test negative. So P(has it | negative) = 10 ÷ 98,020 ≈ 0.0001, a hundred times less than the prior. A negative result lowers the chance, a positive one raises it, and neither makes it 0 or 1.</p></div></li>
+    <li><div><p><strong>A posterior can be the next prior.</strong> After one positive result the chance is about 0.09. That person is no longer one of the 1,000; they are one of the 1,098 positives, and 0.09 is the right prior for whatever evidence comes next. Layer 5 follows this idea one spin at a time.</p></div></li>
+  </ol>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>The test of Plate 8.1: 1 person in 1,000 has the invented condition, the test is positive for 99% of them and for 1% of the others. A person tests negative. About what is the chance that they have the condition?</p><div class="opts"><button class="opt" type="button" data-correct>About 0.00001: 1 in 98,902</button><button class="opt" type="button">0.01: the test misses 1 in 100 people with it</button><button class="opt" type="button">0.001: a negative result changes nothing</button></div><p class="fb" hidden aria-live="polite">Of 100,000 people, 100 have it and 1 of them tests negative; 99,900 do not and 98,901 of them test negative. So 1 of the 98,902 negatives has the condition, about 0.00001. The 0.01 is P(negative | condition), turned the wrong way. The 0.001 is the prior: a negative result is evidence too, and it lowers the chance.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">One spin at a time: evidence that independent results add up</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Guess a hidden spinner from its spins, one spin at a time, and see why the spins may be multiplied once the spinner is known.</span><span class="mins">about 7 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p>Plate 8.3 brings back the two spinners of <a href="../independent-events/#plate-7-3">lesson 7's Plate 7.3</a>: spinner 1 is crimson on 3/4 of its rim, and spinner 2 on 1/4. A fair coin picks one of them, and you do not see which. The picked spinner is spun again and again, and after each spin you ask: what is the chance that it is spinner 1?</p>
+    <p>Before any spin the prior is 1/2. A crimson spin is three times as likely from spinner 1 as from spinner 2, so Bayes' theorem gives (1/2 × 3/4) ÷ (1/2 × 3/4 + 1/2 × 1/4) = 3/4. A slate spin is three times as likely from spinner 2, and the chance of spinner 1 falls to 1/4.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the hidden spinner lands on crimson twice. What is the chance now that it is spinner 1?</summary>
+    <p>9/10. Take 3/4 as the new prior and turn the second crimson round: (3/4 × 3/4) ÷ (3/4 × 3/4 + 1/4 × 1/4) = (9/16) ÷ (10/16) = 0.9. Run the fixed run in Plate 8.3 to see the chance move spin by spin.</p>
+  </details>
+  <div class="plate" id="plate-8-3">
+    <p class="plate-title"><b>Plate 8.3</b> · One spin at a time</p>
+    <svg class="psvg" id="updateSvg" viewBox="0 0 360 272" role="img" aria-labelledby="updateTitle" style="aspect-ratio:360/272"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="updateTitle">Two spinners at the top, spinner 1 crimson on three quarters of its rim and spinner 2 crimson on a quarter, with a hidden coin between them. Below, a strip of the spins so far and a chart of the chance that the hidden spinner is spinner 1, after each spin.</title></svg>
+    <div class="row" role="group" aria-label="Spin the hidden spinner">
+      <button class="btn" type="button" id="newHidden">New hidden spinner</button>
+      <button class="btn" type="button" id="spinHidden">Spin it</button>
+      <button class="tog" type="button" id="fixedHidden">8 spins: fixed run</button>
+      <button class="tog" type="button" id="showHidden">Show the spinner</button>
+    </div>
+    <dl class="ro">
+      <dt>Spins</dt><dd id="roSpins"></dd>
+      <dt>Odds for spinner 1</dt><dd id="roOdds"></dd>
+      <dt>P(spinner 1)</dt><dd id="roP1"></dd>
+    </dl>
+    <p class="status" id="updateStatus" aria-live="polite"></p>
+  </div>
+  <div class="prose">
+    <p><strong>Odds.</strong> The chart is easier to read as <a href="../#term-odds">odds</a>: the chance of spinner 1 divided by the chance of spinner 2, said as "3 to 1" for a chance of 3/4. Each crimson spin multiplies the odds by 3, and each slate spin divides them by 3. So only the difference matters: four crimson and two slate give odds of 3 × 3 = 9 to 1, a chance of 0.9, the same as two crimson alone. The fixed run starts with a slate, which points the wrong way, and the later spins pull the chance back.</p>
+    <p><strong>Why the spins may be multiplied.</strong> Each step used P(crimson | spinner 1) = 3/4 again, whatever the earlier spins were. That is right because, once the spinner is known, its spins are independent, as lesson 7's Layer 5 found: two crimson from spinner 1 have chance 3/4 × 3/4. Events like these are called <a href="../#term-conditional-independence">conditionally independent</a>: independent given a third thing, here the spinner. That is not the same as independent. Without knowing the spinner, two crimson have chance 5/16, not 1/2 × 1/2 = 1/4, because the first crimson is news about the spinner. Conditional independence is what lets many pieces of evidence be turned round together, one at a time or all at once, with the same answer.</p>
+    <p>It is also an assumption, and it can fail. Two results that share a cause other than the spinner, such as two tests of one sample that could have been spoiled in the same way, are not independent given the person's state. A spam filter makes this assumption about the words of an email, given the kind of email, and the leaf's fruit, <a href="../applications/naive-bayes-spam-filter/#l5">the naive Bayes spam filter</a>, says what that costs.</p>
+  </div>
+    </div>
+  </details>
+  <p class="oneline">Bayes' theorem turns a chance round: P(C | E) = P(E | C) × P(C) ÷ P(E), one road into the evidence over every road into it. The prior P(C) belongs in the answer, so a test that is right 99 times in 100 can still leave a positive result at 0.09. Counting people makes it plain. A posterior is the prior for the next piece of evidence, and results that are independent given the cause multiply.</p>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-8-1" data-level="seed" data-mode="number" data-answer="0.923" data-tolerance="0.005">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Which spinner, with a weighted coin</h3></div>
+  <p class="needs">Needs: this lesson (Bayes' theorem), and the two spinners of <a href="../law-of-total-probability/#plate-4-2">lesson 4's Plate 4.2</a>.</p>
+  <p>Spinner 1 is crimson on half its rim, and spinner 2 is crimson on a sixth. A coin picks spinner 1 with chance 0.8 and spinner 2 with chance 0.2, and the picked spinner is spun once. It lands on crimson. What is the chance that it was spinner 1? Give it as a decimal to three places.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The cause is the spinner and the evidence is crimson. What is the prior chance of spinner 1?</p></details><details class="hint"><summary>Hint 2</summary><p>The road through spinner 1 is 0.8 × 1/2. The road through spinner 2 is 0.2 × 1/6.</p></details><details class="hint"><summary>Hint 3</summary><p>Lesson 4 found that this coin gives crimson with chance 13/30 in all. Divide the road through spinner 1 by it.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The road through spinner 1 is 0.8 × 1/2 = 0.4, and through spinner 2 it is 0.2 × 1/6 ≈ 0.033. Crimson has chance 0.4 + 0.033 = 13/30 ≈ 0.433, as lesson 4's Layer 3 found for this coin. So P(spinner 1 | crimson) = 0.4 ÷ (13/30) = 12/13 ≈ <strong>0.923</strong>.</p><p>The reframe is that the prior is not a half: the coin is weighted. With a fair coin the answer would be (1/4) ÷ (1/3) = 0.75; the weighted coin and the crimson spin both point to spinner 1, and together they make it 12 times as likely as spinner 2.</p></details>
+</article>
+<article class="challenge" id="challenge-8-2" data-level="branch" data-mode="number" data-answer="0.9075" data-tolerance="0.001">
+  <div class="chead"><span class="chip branch">Branch</span><h3>The test taken twice</h3></div>
+  <p class="needs">Needs: this lesson, and independence from <a href="../independent-events/">lesson 7, independent events</a>.</p>
+  <p>The invented test of Plate 8.1: 1 person in 1,000 has the condition, the test is positive for 99% of people with it and for 1% of people without it. A person picked at random is tested twice, and both results are positive. Suppose that, once you know whether the person has the condition, the two results are independent. What is the chance that the person has the condition? Give it as a decimal to three places.</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The evidence is now "two positives". What is its chance for a person with the condition? For a person without it?</p></details><details class="hint"><summary>Hint 2</summary><p>Given the person's state, the results are independent, so the chances multiply: 0.99 × 0.99 with the condition, 0.01 × 0.01 without it.</p></details><details class="hint"><summary>Hint 3</summary><p>Or turn the results round one at a time: after the first positive the chance is 99/1,098. Use that as the prior for the second.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Given the condition, two positives have chance 0.99 × 0.99 = 0.9801; without it, 0.01 × 0.01 = 0.0001. So P(condition | two positives) = 0.001 × 0.9801 ÷ (0.001 × 0.9801 + 0.999 × 0.0001) = 0.0009801 ÷ 0.00108 = 363/400 = <strong>0.9075</strong>. In odds: 1 to 999 before, times 99 for each positive, gives 9,801 to 999. Turning the results round one at a time, with 99/1,098 as the prior for the second, gives the same answer.</p><p>The reframe is that the two results are independent given the person's state, not independent. Across everyone, two positives have chance 0.00108, while one positive has chance 0.01098 and 0.01098 × 0.01098 ≈ 0.00012: the first positive is news about the person, and so about the second result. Even the given independence is an assumption: two tests that could go wrong in the same way, on the same sample, would not meet it.</p></details>
+</article>
+<article class="challenge" id="challenge-8-3" data-level="canopy" data-mode="number" data-answer="0.1" data-tolerance="0.005">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Last year, turned round</h3></div>
+  <p class="needs">Needs: this lesson, <a href="../markov-chains/">lesson 5, Markov chains</a>, and the two towns of <a href="../../linear-algebra/eigenvectors/">Linear Algebra lesson 18, eigenvectors and eigenvalues</a>.</p>
+  <p>The two towns have settled into their long run: two thirds of the 30,000 people live in Town A and one third in Town B. Each year 10% of Town A's people move to Town B, and 20% of Town B's people move to Town A. A person picked at random lives in Town A this year. What is the chance that they lived in Town B last year?</p>
+  <form class="commit"><label><span>The chance, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The cause is where the person lived last year, and the evidence is that they live in Town A now. In the long run, what is the prior for Town B last year?</p></details><details class="hint"><summary>Hint 2</summary><p>The road from Town B into Town A is 1/3 × 0.2. In the long run, what is the chance of Town A this year, the sum of every road into it?</p></details><details class="hint"><summary>Hint 3</summary><p>Count people: how many move from Town B to Town A in a year, out of the 20,000 in Town A?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The road from Town B is 1/3 × 0.2 = 1/15, and Town A this year has chance 2/3, because the split is the long run. So P(Town B last year | Town A now) = (1/15) ÷ (2/3) = <strong>0.1</strong>. In people: 2,000 of the 20,000 in Town A came from Town B.</p><p>The answer is the same as the chance of moving the other way, from Town A to Town B, 0.1, and that is no accident. In the long run, 2,000 people move each way every year, so the flow from Town A to Town B equals the flow back. A chain whose flows balance like this between every two states is called reversible: run backwards in time, it moves with the same chances. Not every chain is reversible; the long run makes the yearly totals balance, but only some chains balance between every pair of states.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="What comes next">
+  <p class="eyebrow">Next · <b>the spam filtering fruit</b></p>
+  <p>This lesson turned a chance round with Bayes' theorem, P(C | E) = P(E | C) × P(C) ÷ P(E), counted people to see why a good test can leave a positive result at 0.09, named the prior and the posterior, and let evidence arrive one piece at a time, multiplying results that are independent given the cause. Next on this route is the leaf's fruit, <a href="../applications/naive-bayes-spam-filter/">the naive Bayes spam filter</a>, which turns the words of an email into the chance that it is spam. The next lesson of the leaf is lesson 9, numbers from chance: random variables, which is still to be written.</p>
+  <p class="exit">An email holds three words that spam often uses. Can a filter treat the three words like three tests taken on the same person, and multiply their chances?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page turns lesson 3's reversal, P(A | B) against P(B | A), into a rule, with lesson 4's law of total probability as its bottom line. The hook is a test for an invented condition, because base-rate neglect is the reversal at its most costly; the condition and the test are invented and labelled so, and the page gives no health advice. Layer 3 turns two of lesson 4's examples round, the factory and the spam Seed, which that Seed's solution promised. Layer 5 takes lesson 7's two spinners and shows evidence arriving one spin at a time, with conditional independence named, the idea that the spam filtering fruit stands on; Layers 3 and 5 and the next section link that fruit.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 8.1 lets the learner test people at random until one is positive, and fills the room of positives one square at a time, before Bayes' theorem is named. Counting all 100,000 people opens only after the prediction is committed.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks the chance of the condition given a positive result. Layer 1 asks how many of ten positives have it and how many tests that takes (Plate 8.1); Layer 2 asks the posterior with the prior 1 in 100 (Plate 8.2); Layer 3 asks which machine made a faulty part; Layer 4 asks whether a perfect hit rate helps much; Layer 5 asks the chance of spinner 1 after two crimson (Plate 8.3).</li>
+      <li><strong>Misconception first.</strong> Base-rate neglect is cleared in Layer 1, straight after the hook, with a pair: whiskers on a cat against a positive test. Both read a rule from cause to sign backwards; the pair breaks at the answer, because logic only says the converse fails, while chance gives a number set by the size of each group. A second misconception, that the posterior is P(cause and evidence) without the division, is tested by Check 3.</li>
+      <li><strong>Principle.</strong> Two chances in two rooms; the room of positives crowded by false alarms; Bayes' theorem and Bayes' rule named; natural frequencies; base-rate neglect.</li>
+      <li><strong>Statement.</strong> P(C | E) = P(E | C) × P(C) ÷ P(E), derived from the multiplication rule written both ways; prior and posterior; P(E) from lesson 4. sam.js gains <code>bayes(prior, hit, falseHit)</code>, and the In code block checks it against <code>condProb</code> on lesson 3's grid (1/5).</li>
+      <li><strong>Application.</strong> Lesson 4's factory turned round (0.625 for machine 2) and lesson 4's spam Seed turned round (15/16 of spam from unknown senders, against 3 in 10 unknown senders' emails being spam). Bayes and Price: Thomas Bayes died in 1761, and Richard Price communicated his essay, "An Essay towards solving a Problem in the Doctrine of Chances", to the Royal Society; it was published in the Philosophical Transactions in 1763. Checked against the MacTutor History of Mathematics archive (St Andrews) and the essay's own publication record.</li>
+      <li><strong>Specifics.</strong> The prior moves the posterior most (0.0098, 0.090, 0.5, 0.917 for 1 in 10,000 to 1 in 10); when the cause is rare the false alarm rate decides (a perfect hit rate gives 0.091, false alarms of 0.1% give 0.498); a negative result (10 of 98,020 at the prior 1 in 100); a posterior as the next prior.</li>
+      <li><strong>Exploration.</strong> Lesson 7's spinners (crimson 3/4 and 1/4), one hidden by a fair coin, updated spin by spin: odds multiplied by 3 for crimson and divided by 3 for slate; conditional independence named and kept apart from independence (5/16 against 1/4); the assumption can fail when two results share another cause. The fixed run (seed 9) picks spinner 1 and opens with a slate, so the chance first falls to 1/4 and ends at 9/10.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: P(case | band) read as P(band | case), and the prior read as the answer (0.2). Q2: the posterior does not depend on how common the condition is (about 0.17 for 2 in 1,000). Q3: the posterior as P(E | C), or as P(C and E) without the division (5/9). Q4: P(C | E) and P(E | C) are always equal (only when P(C) = P(E)). Q5: base-rate neglect on buses (2/3). Q6: a negative result as P(negative | condition), or as no news (1 in 98,902).</li>
+      <li><strong>Challenges.</strong> Seed 8.1 is hard because the prior is a weighted coin, not a half; the answer is 12/13 ≈ 0.923, against 0.75 for a fair coin. Branch 8.2 is hard because it needs conditional independence to multiply the two results given the person's state, which is not independence; the answer is 363/400 = 0.9075, and its tolerance, 0.001, asks for three places. Canopy 8.3 is hard because it crosses into the two towns and turns a Markov chain backwards in time; the answer, 0.1, equals the forward chance of moving from Town A because the long run balances the flows, 2,000 each way, which the solution names a reversible chain. Each was computed with exact fractions.</li>
+      <li><strong>Plate purposes.</strong> Plate 8.1: the room of positives is mostly false alarms when the condition is rare; 99 of 1,098 positives have it. Plate 8.2: the posterior is one road over every road, and it moves with the prior and the false alarm rate more than with the hit rate. Plate 8.3: evidence that is independent given the cause can be turned round one piece at a time, each piece multiplying the odds.</li>
+      <li><strong>Choices recorded.</strong> Crimson marks the cause being counted (people with the condition, spinner 1's slice), grey-blue the room of positives, slate the rest and moss the posterior, as the leaf's colour roles say. Plate 8.2 counts the smallest round number of people, from 1,000 to 10,000,000, that makes every count whole. Plate 8.1's searches for a positive use the browser's random numbers through <code>sampleFrom</code>; its full count is exact, and the fixed run of Plate 8.3 is seeded, so no caption or check depends on luck, and no sentence quotes a random run. Every number on the page was computed by script with exact fractions.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 8.1 to 8.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (sampleFrom, bayes). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function press(btns, test){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(test(b))); }); }
+/* a run that is the same every time: a small seeded generator (mulberry32) */
+function seeded(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+/* a fraction in lowest terms, for readouts */
+function lowest(a, b){ var x = a, y = b; while (y){ var r = x % y; x = y; y = r; } return x ? (a / x) + '/' + (b / x) : '0/1'; }
+function thousands(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function d3(v){ return v.toFixed(3); }
+function arcPath(cx, cy, r, a0, a1){
+  var x0 = cx + r * Math.sin(a0), y0 = cy - r * Math.cos(a0), x1 = cx + r * Math.sin(a1), y1 = cy - r * Math.cos(a1);
+  return 'M' + cx + ' ' + cy + 'L' + x0 + ' ' + y0 + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + x1 + ' ' + y1 + 'Z';
+}
+var FONT = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+var SANS = 'font-family:"Open Sans",system-ui,sans-serif';
+
+/* ========== Plate 8.1: one in a thousand ========== */
+(function(){
+  var svg = $('thousandSvg'), st = $('thousandStatus');
+  var PRIOR = [0.001, 0.999], WITH = [0.99, 0.01], WITHOUT = [0.01, 0.99];
+  var ROOM = 1098, TRUE_POS = 99, COLS = 46, ROWS = 24, STEP = 7.4, X0 = 10, Y0 = 30, SQ = 6;
+  var predicted = false, counted = false, found = [], tested = 0;
+  mk('text', { x: X0, y: 20, style: MONO + ';font-size:11px;fill:var(--muted)' }, svg, 'the room of positives');
+  var frame = mk('rect', { x: X0 - 4, y: Y0 - 4, width: COLS * STEP + 6.6, height: ROWS * STEP + 6.6, rx: 4, style: 'fill:none;stroke:var(--av);stroke-width:2' }, svg);
+  var cells = [];
+  for (var i = 0; i < COLS * ROWS && i < ROOM; i++){
+    cells.push(mk('rect', { x: X0 + (i % COLS) * STEP, y: Y0 + Math.floor(i / COLS) * STEP, width: SQ, height: SQ, rx: 1 }, svg));
+  }
+  var LY = Y0 + ROWS * STEP + 24;
+  mk('rect', { x: X0, y: LY - 10, width: 10, height: 10, style: 'fill:var(--v);stroke:var(--ink);stroke-width:1' }, svg);
+  mk('text', { x: X0 + 16, y: LY, style: SANS + ';font-size:13px;fill:var(--ink)' }, svg, 'has the condition');
+  mk('rect', { x: 186, y: LY - 10, width: 10, height: 10, style: 'fill:var(--res);stroke:var(--ink);stroke-width:1' }, svg);
+  mk('text', { x: 202, y: LY, style: SANS + ';font-size:13px;fill:var(--ink)' }, svg, 'does not');
+  var ask = mk('text', { x: X0 + COLS * STEP / 2, y: Y0 + ROWS * STEP / 2 + 7, 'text-anchor': 'middle', style: FONT + ';font-size:20px;font-weight:700;fill:var(--av)' }, svg, 'Who tests positive?');
+  var answer = mk('text', { x: 180, y: LY + 30, 'text-anchor': 'middle', style: FONT + ';font-size:18px;font-weight:700;fill:var(--eig)' }, svg, '');
+  function paint(){
+    cells.forEach(function(c, i){
+      var v = counted ? (i < TRUE_POS) : found[i];
+      c.setAttribute('style', v === undefined ? 'fill:var(--rule);opacity:0.45' : 'fill:' + (v ? 'var(--v)' : 'var(--res)'));
+    });
+    var w = found.filter(function(v){ return v; }).length;
+    ask.style.display = counted || found.length ? 'none' : '';
+    if (counted){
+      $('roTested').textContent = '100,000 counted';
+      $('roPos').textContent = '1,098';
+      $('roWith').textContent = '99 of 1,098 ≈ ' + d3(99 / 1098);
+      answer.textContent = '99 of 1,098 positives have it: about 0.090';
+    } else {
+      $('roTested').textContent = thousands(tested);
+      $('roPos').textContent = thousands(found.length);
+      $('roWith').textContent = found.length ? w + ' of ' + found.length : 'none found yet';
+      answer.textContent = '';
+    }
+    $('countAll').setAttribute('aria-pressed', String(counted));
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  $('findPos').addEventListener('click', function(){
+    if (counted){ counted = false; found = []; tested = 0; }
+    if (found.length >= ROOM){ say('The grid is full. Press Clear to start again.', 'off'); return; }
+    var k = 0, has, pos;
+    do {
+      has = sampleFrom(PRIOR, Math.random) === 0;
+      pos = sampleFrom(has ? WITH : WITHOUT, Math.random) === 0;
+      k++;
+    } while (!pos && k < 100000);
+    tested += k; found.push(has); paint();
+    say('Tested ' + thousands(k) + (k === 1 ? ' person' : ' people') + ' to find this positive. This person ' + (has ? 'has the condition.' : 'does not have the condition.') + (predicted ? '' : ' Find a few more, then answer the prediction.'), has ? 'on' : '');
+  });
+  $('countAll').addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above the plate first: given a positive test, what is the chance of the condition?', 'off'); return; }
+    counted = true; paint();
+    say('Of 100,000 people, 100 have the condition and 99 of them test positive; 999 of the 99,900 others test positive too.', 'on');
+  });
+  $('clearPos').addEventListener('click', function(){ counted = false; found = []; tested = 0; paint(); say('Cleared. Press Find the next positive.'); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){
+    if (predicted) return;
+    predicted = true;
+    say('Now press Count 100,000 people to fill the room of positives exactly.', 'on');
+  }); });
+  paint(); say('Press Find the next positive, or answer the prediction.');
+})();
+
+/* ========== Plate 8.2: count the people ========== */
+(function(){
+  var svg = $('countSvg'), st = $('countStatus');
+  var pb = all('#plate-8-2 [data-prior]'), hb = all('#plate-8-2 [data-hit]'), fb = all('#plate-8-2 [data-false]');
+  var k = 1000, hit = 990, fal = 10;      /* 1 in k have it; hit and fal in parts per 1,000 */
+  function box(x, y, w, h, stroke){
+    var r = mk('rect', { x: x, y: y, width: w, height: h, rx: 5, style: 'fill:var(--surface);stroke:' + stroke + ';stroke-width:2' }, svg);
+    var t1 = mk('text', { x: x + w / 2, y: y + 16, 'text-anchor': 'middle', style: SANS + ';font-size:12px;fill:var(--muted)' }, svg, '');
+    var t2 = mk('text', { x: x + w / 2, y: y + 34, 'text-anchor': 'middle', style: FONT + ';font-size:16px;font-weight:700;fill:var(--ink)' }, svg, '');
+    return { r: r, a: t1, b: t2 };
+  }
+  function line(x1, y1, x2, y2){ return mk('line', { x1: x1, y1: y1, x2: x2, y2: y2, style: 'stroke:var(--res);stroke-width:1.5' }, svg); }
+  function lab(x, y, anchor){ return mk('text', { x: x, y: y, 'text-anchor': anchor, style: FONT + ';font-size:13px;fill:var(--av)' }, svg, ''); }
+  line(180, 44, 92, 70); line(180, 44, 268, 70);
+  line(92, 112, 46, 138); line(92, 112, 138, 138); line(268, 112, 222, 138); line(268, 112, 314, 138);
+  var root = box(120, 4, 120, 40, 'var(--res)');
+  var hasB = box(44, 70, 96, 42, 'var(--v)'), notB = box(220, 70, 96, 42, 'var(--res)');
+  var leaf = [box(4, 138, 84, 42, 'var(--av)'), box(94, 138, 84, 42, 'var(--rule)'), box(182, 138, 84, 42, 'var(--av)'), box(272, 138, 84, 42, 'var(--rule)')];
+  var lHas = lab(126, 58, 'end'), lNot = lab(234, 58, 'start');
+  var lHit = lab(58, 128, 'end'), lFal = lab(236, 128, 'end');
+  mk('text', { x: 4, y: 200, style: MONO + ';font-size:11px;fill:var(--muted)' }, svg, 'the room of positives');
+  mk('rect', { x: 4, y: 206, width: 352, height: 18, style: 'fill:none;stroke:var(--av);stroke-width:2' }, svg);
+  var barT = mk('rect', { x: 5, y: 207, width: 0, height: 16, style: 'fill:var(--v)' }, svg);
+  var barF = mk('rect', { x: 5, y: 207, width: 0, height: 16, style: 'fill:var(--res)' }, svg);
+  var post = mk('text', { x: 180, y: 240, 'text-anchor': 'middle', style: FONT + ';font-size:15px;font-weight:700;fill:var(--eig)' }, svg, '');
+  function pct(p){ return (p / 10) + '%'; }
+  function paint(){
+    /* the smallest round number of people that makes every count whole */
+    var N = 1000;
+    while (N < 1e8 && !((N / k) * hit % 1000 === 0 && (N - N / k) * fal % 1000 === 0 && N % k === 0)) N *= 10;
+    var has = N / k, not = N - has, tp = has * hit / 1000, fn = has - tp, fp = not * fal / 1000, tn = not - fp;
+    root.a.textContent = 'people'; root.b.textContent = thousands(N);
+    hasB.a.textContent = 'has it'; hasB.b.textContent = thousands(has);
+    notB.a.textContent = 'does not'; notB.b.textContent = thousands(not);
+    [[tp, 'positive'], [fn, 'negative'], [fp, 'positive'], [tn, 'negative']].forEach(function(v, i){ leaf[i].a.textContent = v[1]; leaf[i].b.textContent = thousands(v[0]); });
+    lHas.textContent = '1 in ' + thousands(k); lNot.textContent = 'the rest';
+    lHit.textContent = pct(hit); lFal.textContent = pct(fal);
+    var room = tp + fp, wT = 350 * tp / room;
+    barT.setAttribute('width', Math.max(wT, 1.5)); barF.setAttribute('x', 5 + Math.max(wT, 1.5)); barF.setAttribute('width', 350 - Math.max(wT, 1.5));
+    var p = bayes(1 / k, hit / 1000, fal / 1000);
+    var shown = p < 0.05 ? p.toFixed(4) : d3(p);
+    post.textContent = 'P(has it | positive) ≈ ' + shown;
+    $('roCounted').textContent = thousands(N) + ' people';
+    $('roRoom').textContent = thousands(room) + '; ' + thousands(tp) + ' have it';
+    $('roPost').textContent = lowest(tp, room) + ' ≈ ' + shown;
+    st.className = 'status';
+    st.textContent = 'The prior is 1 in ' + thousands(k) + '. ' + (tp >= fp ? 'True positives outnumber the false alarms.' : 'False alarms outnumber the true positives.');
+    press(pb, function(b){ return Number(b.getAttribute('data-prior')) === k; });
+    press(hb, function(b){ return Number(b.getAttribute('data-hit')) === hit; });
+    press(fb, function(b){ return Number(b.getAttribute('data-false')) === fal; });
+  }
+  pb.forEach(function(b){ b.addEventListener('click', function(){ k = Number(b.getAttribute('data-prior')); paint(); }); });
+  hb.forEach(function(b){ b.addEventListener('click', function(){ hit = Number(b.getAttribute('data-hit')); paint(); }); });
+  fb.forEach(function(b){ b.addEventListener('click', function(){ fal = Number(b.getAttribute('data-false')); paint(); }); });
+  paint();
+})();
+
+/* ========== Plate 8.3: one spin at a time ========== */
+(function(){
+  var svg = $('updateSvg'), st = $('updateStatus');
+  var CR = [3/4, 1/4], MAX = 12, SEED = 9;
+  var which = 0, spins = [], shown = false;
+  function spinner(cx, cy, share, name){
+    var g = mk('g', {}, svg);
+    mk('path', { d: arcPath(cx, cy, 30, 0, share * 2 * Math.PI), style: 'fill:var(--v);stroke:var(--ink);stroke-width:2' }, g);
+    mk('path', { d: arcPath(cx, cy, 30, share * 2 * Math.PI, 2 * Math.PI - 1e-6), style: 'fill:var(--res);stroke:var(--ink);stroke-width:2' }, g);
+    mk('circle', { cx: cx, cy: cy, r: 3.5, style: 'fill:var(--ink)' }, g);
+    mk('text', { x: cx, y: cy + 47, 'text-anchor': 'middle', style: SANS + ';font-size:13px;font-weight:700;fill:var(--ink)' }, g, name);
+    return g;
+  }
+  var sp = [spinner(48, 38, 3/4, 'Spinner 1: 3/4'), spinner(312, 38, 1/4, 'Spinner 2: 1/4')];
+  var coin = mk('circle', { cx: 180, cy: 38, r: 18, style: 'fill:var(--surface);stroke:var(--ink);stroke-width:2' }, svg);
+  var coinT = mk('text', { x: 180, y: 44, 'text-anchor': 'middle', style: FONT + ';font-size:17px;font-weight:700;fill:var(--ink)' }, svg, '?');
+  mk('text', { x: 180, y: 74, 'text-anchor': 'middle', style: SANS + ';font-size:12px;fill:var(--muted)' }, svg, 'hidden spinner');
+  /* the chart: the chance of spinner 1 after each spin */
+  var CX0 = 44, CX1 = 344, CY0 = 250, CY1 = 124, DX = (CX1 - CX0) / MAX;
+  [[0, '0'], [0.5, '1/2'], [1, '1']].forEach(function(t){
+    var y = CY0 - (CY0 - CY1) * t[0];
+    mk('line', { x1: CX0, y1: y, x2: CX1, y2: y, style: 'stroke:var(--rule);stroke-width:1' + (t[0] === 0.5 ? ';stroke-dasharray:4 3' : '') }, svg);
+    mk('text', { x: CX0 - 6, y: y + 4, 'text-anchor': 'end', style: FONT + ';font-size:13px;fill:var(--muted)' }, svg, t[1]);
+  });
+  mk('text', { x: CX0, y: 112, style: MONO + ';font-size:11px;fill:var(--muted)' }, svg, 'P(spinner 1) after each spin');
+  var path = mk('polyline', { points: '', style: 'fill:none;stroke:var(--eig);stroke-width:2.5' }, svg);
+  var dots = [], marks = [];
+  for (var i = 0; i <= MAX; i++){
+    dots.push(mk('circle', { cx: CX0 + i * DX, cy: 0, r: 3.5, style: 'fill:var(--eig);display:none' }, svg));
+    if (i) marks.push(mk('rect', { x: CX0 + i * DX - 7, y: CY0 + 4, width: 14, height: 8, rx: 2, style: 'display:none' }, svg));
+  }
+  function chances(){
+    var p = [1/2];
+    spins.forEach(function(c){ var now = p[p.length - 1]; p.push(c ? bayes(now, CR[0], CR[1]) : bayes(now, 1 - CR[0], 1 - CR[1])); });
+    return p;
+  }
+  function paint(){
+    var p = chances(), pts = [];
+    p.forEach(function(v, i){ var y = CY0 - (CY0 - CY1) * v; pts.push((CX0 + i * DX) + ',' + y); dots[i].setAttribute('cy', y); dots[i].style.display = ''; });
+    for (var j = p.length; j <= MAX; j++) dots[j].style.display = 'none';
+    path.setAttribute('points', pts.join(' '));
+    marks.forEach(function(m, i){ var c = spins[i]; m.setAttribute('style', c === undefined ? 'display:none' : 'fill:' + (c ? 'var(--v)' : 'var(--res)') + ';stroke:var(--ink);stroke-width:1'); });
+    coinT.textContent = shown ? String(which + 1) : '?';
+    sp.forEach(function(g, i){ g.setAttribute('opacity', !shown || i === which ? 1 : 0.35); });
+    var c = spins.filter(function(x){ return x; }).length, s = spins.length - c, d = c - s;
+    $('roSpins').textContent = spins.length ? c + ' of ' + spins.length + ' crimson' : 'none yet';
+    $('roOdds').textContent = d >= 0 ? thousands(Math.pow(3, d)) + ' to 1' : '1 to ' + thousands(Math.pow(3, -d));
+    var last = p[p.length - 1];
+    $('roP1').textContent = (d >= 0 ? lowest(Math.pow(3, d), Math.pow(3, d) + 1) : lowest(1, Math.pow(3, -d) + 1)) + ' ≈ ' + d3(last);
+    $('showHidden').setAttribute('aria-pressed', String(shown));
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  function fresh(rand){ which = sampleFrom([1/2, 1/2], rand); spins = []; shown = false; }
+  $('newHidden').addEventListener('click', function(){ fresh(Math.random); $('fixedHidden').setAttribute('aria-pressed', 'false'); paint(); say('A fair coin has picked a spinner. Press Spin it.'); });
+  $('spinHidden').addEventListener('click', function(){
+    if (spins.length >= MAX){ say('The chart is full. Press New hidden spinner.', 'off'); return; }
+    var c = sampleFrom([CR[which], 1 - CR[which]], Math.random) === 0;
+    spins.push(c); paint();
+    say(c ? 'Crimson: the odds for spinner 1 are multiplied by 3.' : 'Slate: the odds for spinner 1 are divided by 3.');
+  });
+  $('fixedHidden').addEventListener('click', function(){
+    var r = seeded(SEED); fresh(r);
+    for (var i = 0; i < 8; i++) spins.push(sampleFrom([CR[which], 1 - CR[which]], r) === 0);
+    $('fixedHidden').setAttribute('aria-pressed', 'true'); paint();
+    say('The fixed run of 8 spins, the same every time. Read the chart from the left, then press Show the spinner.', 'on');
+  });
+  $('showHidden').addEventListener('click', function(){ shown = !shown; paint(); say(shown ? 'The hidden spinner is spinner ' + (which + 1) + '.' : 'Hidden again.'); });
+  fresh(Math.random); paint(); say('A fair coin has picked a spinner. Press Spin it, or run the fixed run.');
+})();
+});
+</script>
+</body>
+</html>
