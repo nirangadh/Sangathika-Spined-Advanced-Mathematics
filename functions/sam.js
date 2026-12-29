@@ -155,3 +155,20 @@ function shiftGraph(f, h, k){
 function stretchGraph(f, a, b){
   return function(x){ return a * f(x / b); };
 }
+
+// page 10: piecewise. A machine built from pieces, each with its own rule on its own part of
+// the domain. pieces is a list of [upTo, f] pairs in order: an input x is run by the first
+// piece whose upTo is above x, so each piece covers the inputs from the break point before it
+// up to, but not including, its own upTo. A break point therefore belongs to the piece that
+// starts there. The last upTo is usually Infinity; an input above every upTo gives NaN.
+// piecewise([[0, x => -x], [Infinity, x => x]])(-3) is 3: the absolute value, in two pieces.
+// piecewise([[500000, x => 0], [1000000, x => 0.1 * (x - 500000)],
+//            [Infinity, x => 50000 + 0.2 * (x - 1000000)]])(1200000) is 90000.
+function piecewise(pieces){
+  return function(x){
+    for (var i = 0; i < pieces.length; i++){
+      if (x < pieces[i][0]) return pieces[i][1](x);
+    }
+    return NaN;
+  };
+}

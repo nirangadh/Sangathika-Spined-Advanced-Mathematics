@@ -2261,7 +2261,7 @@
      "title": "Pieces and corners",
      "standard_term": "piecewise functions",
      "slug": "piecewise-functions",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>piecewise function</b> uses different rules on different parts of its domain.",
      "demos": [
       {
@@ -2282,7 +2282,26 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "machines built from pieces, with corners and steps"
+     "forward": "machines built from pieces, with corners and steps",
+     "seo_title": "Piecewise functions: absolute value and steps",
+     "description": "A piecewise function uses different rules on different parts of its domain. Slide an income through tax bands, predict, then see why.",
+     "idea": "A piecewise function uses different rules on different parts of its domain.",
+     "prerequisites": [
+      2,
+      3,
+      4,
+      8
+     ],
+     "teaches": [
+      "piecewise function",
+      "break point",
+      "absolute value",
+      "floor function",
+      "step function",
+      "rectified linear unit"
+     ],
+     "card": "#hookCv",
+     "published": "2026-12-29"
     },
     {
      "number": 11,
@@ -2630,6 +2649,36 @@
      "term": "odd function",
      "page": 8,
      "def": "A function with <i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>) for every input, such as <i>x</i>³ and 1 ÷ <i>x</i>, whose graph looks the same after a half turn about the origin."
+    },
+    {
+     "term": "piecewise function",
+     "page": 10,
+     "def": "A function that uses different rules on different parts of its domain, such as a tax with one rule for each band. Every input falls in exactly one piece."
+    },
+    {
+     "term": "break point",
+     "page": 10,
+     "def": "An input where one piece of a piecewise function hands over to the next. It belongs to exactly one of the two pieces, and the rule says which."
+    },
+    {
+     "term": "absolute value",
+     "page": 10,
+     "def": "The distance of a number from 0, written |<i>x</i>|: −<i>x</i> for <i>x</i> below 0 and <i>x</i> otherwise, so |−3| = |3| = 3. Its graph is a V with a corner at 0."
+    },
+    {
+     "term": "floor function",
+     "page": 10,
+     "def": "The function that gives the largest whole number not above its input, written floor(<i>x</i>) or ⌊<i>x</i>⌋: floor(2.7) = 2 and floor(−0.2) = −1. Its graph is a staircase."
+    },
+    {
+     "term": "step function",
+     "page": 10,
+     "def": "A piecewise function whose pieces are all flat, such as a postage table or rounding. Its graph is a staircase, and it is never one-to-one."
+    },
+    {
+     "term": "rectified linear unit",
+     "page": 10,
+     "def": "The function max(0, <i>x</i>), which gives 0 for a negative input and the input itself otherwise: two pieces with a corner at 0. Also called ReLU, and used in many neural networks."
     }
    ]
   },
