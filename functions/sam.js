@@ -132,3 +132,26 @@ function invert(f, lo, hi){
     return Math.abs(fa) <= Math.abs(f(b) - y) ? a : b;
   };
 }
+
+// page 08: shiftGraph. The machine f moved right by h and up by k: the function
+// x -> f(x - h) + k. The output move acts as it looks: k is added to every output, so
+// the graph rises by k. The input move acts in reverse: the new machine at x does what f
+// did at x - h, so every point of the graph appears h further right. A negative h moves
+// it left, and a negative k moves it down.
+// shiftGraph(x => x * x, 2, 1)(2) is 1: the lowest point of the bowl is now above 2.
+// shiftGraph(x => x * x, 2, 1)(0) is 5: (0 - 2) squared, plus 1.
+function shiftGraph(f, h, k){
+  return function(x){ return f(x - h) + k; };
+}
+
+// page 08: stretchGraph. The machine f stretched up by a and sideways by b: the function
+// x -> a f(x / b). Every output is multiplied by a, so the graph is stretched away from the
+// input axis; every point moves b times as far from the output axis. A factor between 0 and
+// 1 squeezes instead, and a factor of -1 reflects: a = -1 turns the graph upside down, and
+// b = -1 flips it left to right. b must not be 0.
+// stretchGraph(x => x * x, 0.5, 1)(4) is 8: half of 16.
+// stretchGraph(x => x * x, 1, 2)(4) is 4: (4 / 2) squared, so the point (2, 4) moved out to (4, 4).
+// stretchGraph(Math.sqrt, 1, -1)(-9) is 3: the square root, flipped, takes the negative inputs.
+function stretchGraph(f, a, b){
+  return function(x){ return a * f(x / b); };
+}

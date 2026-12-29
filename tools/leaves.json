@@ -2186,12 +2186,12 @@
      "title": "Moving the graph",
      "standard_term": "transformations of functions",
      "slug": "transformations-of-functions",
-     "status": "planned",
+     "status": "built",
      "brief": "<b>Transformations of functions</b> shift, stretch and reflect a graph by changing the input or the output.",
      "demos": [
       {
        "k": 1,
-       "name": "Slide the arch"
+       "name": "Slide the bowl"
       },
       {
        "k": 2,
@@ -2207,7 +2207,26 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "shifts and stretches as chains with straight-line machines"
+     "forward": "shifts and stretches as chains with straight-line machines",
+     "seo_title": "Transformations of functions: shift and stretch",
+     "description": "Transformations of functions shift, stretch and reflect a graph by changing the input or the output. Slide a bowl, predict, then see why.",
+     "idea": "Transformations of functions shift, stretch and reflect a graph by changing the input or the output.",
+     "prerequisites": [
+      3,
+      4,
+      5,
+      7
+     ],
+     "teaches": [
+      "transformation of a function",
+      "shift",
+      "stretch",
+      "reflection",
+      "even function",
+      "odd function"
+     ],
+     "card": "#hookCv",
+     "published": "2026-12-29"
     },
     {
      "number": 9,
@@ -2581,6 +2600,36 @@
      "term": "self-inverse function",
      "page": 7,
      "def": "A function that is its own inverse, so that running it twice gives back every input, such as 10 − <i>x</i> and 1 ÷ <i>x</i>. Also called an involution. Its graph is its own mirror image in the line <i>y</i> = <i>x</i>."
+    },
+    {
+     "term": "transformation of a function",
+     "page": 8,
+     "def": "A change to a function's input or output by a straight-line machine, which moves, stretches or reflects its graph. A change to the output acts as it looks; a change to the input acts in reverse. Also called a graph transformation."
+    },
+    {
+     "term": "shift",
+     "page": 8,
+     "def": "A move of a whole graph without turning or bending it: <i>f</i>(<i>x</i>) + <i>k</i> moves it up by <i>k</i>, and <i>f</i>(<i>x</i> − <i>h</i>) moves it right by <i>h</i>. Also called a translation."
+    },
+    {
+     "term": "stretch",
+     "page": 8,
+     "def": "A move that multiplies distances from an axis by one factor: <i>a</i><i>f</i>(<i>x</i>) stretches a graph up by <i>a</i>, and <i>f</i>(<i>x</i> ÷ <i>b</i>) stretches it sideways by <i>b</i>. A factor between 0 and 1 squeezes instead."
+    },
+    {
+     "term": "reflection",
+     "page": 8,
+     "def": "A flip of a graph in an axis: −<i>f</i>(<i>x</i>) turns it upside down, a reflection in the input axis, and <i>f</i>(−<i>x</i>) flips it left to right, a reflection in the output axis."
+    },
+    {
+     "term": "even function",
+     "page": 8,
+     "def": "A function with <i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>) for every input, such as <i>x</i>², whose graph is its own mirror image in the output axis."
+    },
+    {
+     "term": "odd function",
+     "page": 8,
+     "def": "A function with <i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>) for every input, such as <i>x</i>³ and 1 ÷ <i>x</i>, whose graph looks the same after a half turn about the origin."
     }
    ]
   },
