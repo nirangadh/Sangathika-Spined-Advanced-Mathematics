@@ -207,6 +207,29 @@
      8
     ]
    }
+  },
+  {
+   "name": "Smooth motion",
+   "leaf": "functions",
+   "fruit": "easing-functions",
+   "to": "easing curves, which make a moving thing on a screen start and stop smoothly",
+   "stands_on": {
+    "functions": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "lessons": {
+    "functions": [
+     8,
+     10
+    ]
+   }
   }
  ],
  "leaves": [
@@ -2475,8 +2498,49 @@
    "fruit": [
     {
      "title": "Easing curves",
-     "brief": "An easing function bends time, so that a moving thing speeds up and slows down smoothly.",
-     "needs": "lessons 5, 7, 8 and 10"
+     "standard_term": "easing functions",
+     "slug": "easing-functions",
+     "status": "built",
+     "brief": "An <b>easing function</b> bends time, so that a moving thing speeds up and slows down smoothly.",
+     "needs": "lessons 5, 7, 8 and 10",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Ride the lift"
+      },
+      {
+       "k": 2,
+       "name": "From ease-in to ease-out"
+      },
+      {
+       "k": 3,
+       "name": "Shape your own curve"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "Easing functions: ease-in, ease-out, visually",
+     "description": "An easing function bends time, so that a moving thing speeds up and slows down smoothly. Ride two lifts, predict, then shape your own curve.",
+     "idea": "An easing function bends time, so that a moving thing speeds up and slows down smoothly.",
+     "prerequisites": [
+      5,
+      7,
+      8,
+      10
+     ],
+     "teaches": [
+      "easing function",
+      "ease-in",
+      "ease-out",
+      "ease-in-out",
+      "cubic Bézier curve",
+      "overshoot"
+     ],
+     "card": "#liftCv",
+     "published": "2026-12-29"
     }
    ],
    "glossary": [
@@ -2679,6 +2743,42 @@
      "term": "rectified linear unit",
      "page": 10,
      "def": "The function max(0, <i>x</i>), which gives 0 for a negative input and the input itself otherwise: two pieces with a corner at 0. Also called ReLU, and used in many neural networks."
+    },
+    {
+     "term": "easing function",
+     "page": 10,
+     "def": "A function from the share of the time that has passed to the share of a movement done, both from 0 to 1, sending 0 to 0 and 1 to 1. It decides how a movement on a screen speeds up and slows down. Also called a timing function. Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
+    },
+    {
+     "term": "ease-in",
+     "page": 10,
+     "def": "An easing function that starts slowly and ends fast, such as <i>u</i><sup>2</sup>: after half the time it has done a quarter of the movement. Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
+    },
+    {
+     "term": "ease-out",
+     "page": 10,
+     "def": "An easing function that starts fast and ends slowly. The ease-out made from an ease-in <i>e</i> is 1 − <i>e</i>(1 − <i>u</i>), its graph turned half a turn about (0.5, 0.5). Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
+    },
+    {
+     "term": "ease-in-out",
+     "page": 10,
+     "def": "An easing function that starts and ends slowly: an ease-in squeezed into the first half of the time and an ease-out into the second, two pieces that meet at (0.5, 0.5). Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
+    },
+    {
+     "term": "cubic Bézier curve",
+     "page": 10,
+     "def": "A curve from (0, 0) to (1, 1) pulled towards two handles, written cubic-bezier(x1, y1, x2, y2) in the CSS standard. Its time is undone and its progress run, so it is an easing function when x1 and x2 lie from 0 to 1. Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
+    },
+    {
+     "term": "overshoot",
+     "page": 10,
+     "def": "An easing curve whose progress rises past 1 and comes back, so that a moving thing goes past its end and springs back. Its range leaves 0 to 1, and it has no undo. Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
     }
    ]
   },

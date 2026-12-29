@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="functions">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Easing functions: ease-in, ease-out, visually | Sangathika</title>
+<meta name="description" content="An easing function bends time, so that a moving thing speeds up and slows down smoothly. Ride two lifts, predict, then shape your own curve.">
+<link rel="canonical" href="https://www.sangathika.com/functions/applications/easing-functions/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Easing functions: ease-in, ease-out, visually">
+<meta property="og:description" content="An easing function bends time, so that a moving thing speeds up and slows down smoothly. Ride two lifts, predict, then shape your own curve.">
+<meta property="og:url" content="https://www.sangathika.com/functions/applications/easing-functions/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/functions-easing-functions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Easing curves: easing functions fruit">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Easing curves: easing functions","description":"An easing function bends time, so that a moving thing speeds up and slows down smoothly. Ride two lifts, predict, then shape your own curve.","url":"https://www.sangathika.com/functions/applications/easing-functions/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"easing function","url":"https://www.sangathika.com/functions/#term-easing-function"},{"@type":"DefinedTerm","name":"ease-in","url":"https://www.sangathika.com/functions/#term-ease-in"},{"@type":"DefinedTerm","name":"ease-out","url":"https://www.sangathika.com/functions/#term-ease-out"},{"@type":"DefinedTerm","name":"ease-in-out","url":"https://www.sangathika.com/functions/#term-ease-in-out"},{"@type":"DefinedTerm","name":"cubic Bézier curve","url":"https://www.sangathika.com/functions/#term-cubic-bezier-curve"},{"@type":"DefinedTerm","name":"overshoot","url":"https://www.sangathika.com/functions/#term-overshoot"}],"isPartOf":{"@type":"Course","name":"Functions","url":"https://www.sangathika.com/functions/"},"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://www.sangathika.com/assets/cards/functions-easing-functions.png","competencyRequired":[{"@type":"DefinedTerm","name":"function composition"},{"@type":"DefinedTerm","name":"inverse functions"},{"@type":"DefinedTerm","name":"transformations of functions"},{"@type":"DefinedTerm","name":"piecewise functions"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Functions","item":"https://www.sangathika.com/functions/"},{"@type":"ListItem","position":3,"name":"Easing curves: easing functions","item":"https://www.sangathika.com/functions/applications/easing-functions/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../../assets/sam.css">
+<link rel="stylesheet" href="../../../assets/lesson.css">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<style>
+/* Plates 1 to 3 are square canvases on assets/plane.js */
+.plane:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#flipCv,#bezCv{max-width:34rem;align-self:center}
+/* a function written in pieces: a bracket on the left, one row for each piece */
+.pieces{display:grid;gap:.2rem;border-left:2px solid var(--ink);border-radius:.7rem 0 0 .7rem;padding:.15rem 0 .15rem .65rem}
+.pieces .if{display:inline-block;margin-left:.7em;font-size:.82em;color:var(--muted);font-family:var(--f-body)}
+.routes a{white-space:nowrap}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../../assets/site.js" defer></script>
+<script src="../../../assets/lesson.js" defer></script>
+<script src="../../../assets/plane.js" defer></script>
+<script src="../../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../../">Functions</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Functions · fruit</p>
+    <h1>Easing curves: easing functions</h1>
+    <p class="idea">An <strong>easing function</strong> bends time, so that a moving thing speeds up and slows down smoothly.</p>
+    <p class="lede">How do you make a thing on a screen start gently and stop gently? The plate shows two lifts in two shafts. Each climbs from the bottom, 0, to the top, 1, in the same time. The slate lift climbs steadily. The grey-blue lift follows an easing curve, which decides how much of the climb is done after each share of the time. Drag the crimson handle along the time axis, or press Run, and watch the steady lift. Then predict where the eased lift is halfway through the time.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The grey-blue lift follows the ease-in curve <span class="m">e</span>(<span class="m">u</span>) = <span class="m">u</span><sup>2</sup>, where <span class="m">u</span> is the share of the time that has passed. Half the time has passed. How far up is it?</p><div class="opts"><button class="opt" type="button">Halfway, 0.5: it climbs the same distance in the same time</button><button class="opt" type="button" data-correct>A quarter of the way, 0.25</button><button class="opt" type="button">Three quarters, 0.75</button><button class="opt" type="button">About 0.71, the square root of 0.5</button></div><p class="fb" hidden aria-live="polite">A quarter of the way: <span class="m">e</span>(0.5) = 0.5<sup>2</sup> = 0.25. The eased lift starts slowly, so after half the time it has climbed only a quarter of the shaft; it does the other three quarters in the second half. It still starts at 0, ends at 1, and takes the same time as the steady lift. 0.75 is the ease-out of Layer 2, and 0.71 answers the reverse question of Layer 3: when it is halfway up. In the plate, the eased lift, its curve and the other curves now show.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../../function-composition/">lesson 5, one after another: function composition</a>; <a href="../../inverse-functions/">lesson 7, running backwards: inverse functions</a>; <a href="../../transformations-of-functions/">lesson 8, moving the graph: transformations of functions</a>; and <a href="../../piecewise-functions/">lesson 10, pieces and corners: piecewise functions</a>.</p>
+    <p class="onramp"><b>New here?</b> This fruit uses the house words of its leaf. A <a href="../../#term-machine">machine</a> is a function, read by what it does, and a <a href="../../#term-run">run</a> feeds one input in and reads its output. A <a href="../../#term-chain">chain</a> is one machine after another, and an <a href="../../#term-undo">undo</a> runs a machine backwards.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-1">
+    <p class="plate-title"><b>Plate 1</b> · Ride the lift</p>
+    <canvas id="liftCv" class="plane drag" tabindex="0" aria-label="A square from 0 to 1, the share of the time across and the share of the climb up. Two shafts stand to its right: a slate shaft for the steady lift and a grey-blue shaft for the eased lift, each from 0 at the bottom to 1 at the top. A round crimson handle under the time axis sets the time, with a dashed crimson line above it. The steady lift's line rises straight from corner to corner. After the prediction, the eased lift's curve is drawn in grey-blue, and dashed lines join the point on each curve to its lift."></canvas>
+    <div class="ctl">
+      <label for="uS">Share of the time <output id="uOut">0</output></label>
+      <input type="range" id="uS" min="0" max="1" step="0.05" value="0">
+    </div>
+    <div class="row" role="group" aria-label="Easing curve">
+      <button class="tog" type="button" data-c="in" aria-pressed="true">Ease in</button>
+      <button class="tog" type="button" data-c="out" aria-pressed="false">Ease out</button>
+      <button class="tog" type="button" data-c="io" aria-pressed="false">Ease in-out</button>
+    </div>
+    <div class="row">
+      <button class="btn" type="button" id="runBtn">Run</button>
+      <button class="tog" type="button" id="ghostBtn" aria-pressed="false">Every tenth of the time</button>
+    </div>
+    <dl class="ro">
+      <dt>Steady lift</dt><dd id="lfS"></dd>
+      <dt>Eased lift</dt><dd id="lfE"></dd>
+    </dl>
+    <p class="status" id="liftStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 1: drag the round crimson handle, or use the slider, to set the share of the time from 0 to 1 in steps of 0.05; with the plate selected, the arrow keys move it too. Run moves the time from 0 to 1 over two seconds, only when you press it; where the device asks for reduced motion, Run shows the still view instead. Every tenth of the time marks where each lift is after each tenth, as dots in its shaft. The eased lift and the choice of curve open once the prediction is answered.</figcaption>
+  </figure>
+</header>
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 10 and 8</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>The graph of a machine <span class="m">f</span> is turned upside down and also flipped left to right. Which rule draws the new graph?</p><div class="opts"><button class="opt" type="button" data-correct>−<span class="m">f</span>(−<span class="m">x</span>)</button><button class="opt" type="button"><span class="m">f</span>(−<span class="m">x</span>)</button><button class="opt" type="button">−<span class="m">f</span>(<span class="m">x</span>)</button></div><p class="fb" hidden aria-live="polite">−<span class="m">f</span>(−<span class="m">x</span>). A minus sign on the input flips the graph left to right, and a minus sign on the output turns it upside down, as <a href="../../transformations-of-functions/#l2">Layer 2 of lesson 8</a> listed. The other two rules make only one of the moves. Layer 2 of this fruit uses both, with two shifts, to turn an ease-in into an ease-out.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>A machine gives 2<span class="m">x</span><sup>2</sup> for inputs below 0.5 and <span class="m">x</span> for inputs of 0.5 or more. What does it give at 0.5?</p><div class="opts"><button class="opt" type="button" data-correct>0.5, and the first piece also ends at 0.5, so the pieces meet</button><button class="opt" type="button">Both 0.5 and 0.5, one from each piece</button><button class="opt" type="button">0.25, from the first piece</button></div><p class="fb" hidden aria-live="polite">0.5, from the second piece, which owns the break point, as in <a href="../../piecewise-functions/#l1">Layer 1 of lesson 10</a>. Just below 0.5 the first piece comes close to 2 × 0.25 = 0.5, so the two pieces meet and the graph does not jump. The input 0.5 still has one output, not two. 0.25 forgets the 2. Layer 2 of this fruit joins two pieces at 0.5 in the same way.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Fruit layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Bending time</a></li>
+    <li><a href="#l2"><span>2</span>Ease-out and ease-in-out</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: when does it get there?</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: steps and overshoot</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: backwards and in chains</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">An easing function bends time: equal steps of time, unequal steps of distance</h2>
+  </div>
+  <div class="prose">
+    <p>Anything that moves on a screen, a menu that slides out or a panel that fades in, moves from a start to an end in a set time. An <a href="../../#term-easing-function">easing function</a> decides how the movement is shared out over that time. Its input <span class="m">u</span> is the share of the time that has passed, from 0 at the start to 1 at the end. Its output <span class="m">e</span>(<span class="m">u</span>) is the share of the movement done, called the progress, also from 0 to 1. Every easing function sends 0 to 0 and 1 to 1. The CSS standard for web pages calls them easing functions, and once called them timing functions; animators speak of an <a href="../../#term-ease-in">ease-in</a>, which starts slowly, an <a href="../../#term-ease-out">ease-out</a>, which ends slowly, and an <a href="../../#term-ease-in-out">ease-in-out</a>, which does both.</p>
+    <p><strong>Equal steps of time.</strong> Turn on Every tenth of the time in Plate 1. The steady lift climbs 0.1 in every tenth of the time. The ease-in lift, with <span class="m">e</span>(<span class="m">u</span>) = <span class="m">u</span><sup>2</sup>, is at 0, 0.01, 0.04, 0.09 and so on up to 0.81 and 1: its steps are 0.01, 0.03, 0.05, up to 0.19. It creeps, then rushes. The easing curve never changes where the lift starts, where it stops or how long it takes. It changes only when the lift is where, so halfway in time is not halfway up.</p>
+    <p><strong>A machine in a chain.</strong> A real movement from a start <span class="m">a</span> to an end <span class="m">b</span> in <span class="m">T</span> seconds runs three machines, one after another, as in <a href="../../function-composition/#l1">lesson 5</a>: squeeze the time <span class="m">t</span> to a share, <span class="m">u</span> = <span class="m">t</span> ÷ <span class="m">T</span>; ease it, <span class="m">p</span> = <span class="m">e</span>(<span class="m">u</span>); then stretch and shift the progress to a place, <span class="m">a</span> + (<span class="m">b</span> − <span class="m">a</span>)<span class="m">p</span>. The squeeze, the stretch and the shift are moves of <a href="../../transformations-of-functions/#l2">lesson 8</a>. Steady motion uses <span class="m">e</span>(<span class="m">u</span>) = <span class="m">u</span>, the identity function of <a href="../../inverse-functions/#l2">lesson 7</a>.</p>
+    <p><strong>The curve is not the path.</strong> The lift rides a straight shaft, yet its graph is curved. As <a href="../../graph-of-a-function/#l3">lesson 3</a> found for a ball thrown straight up, a graph shows progress against time, not the road the thing travels.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: before the end, is there a moment when the ease-in lift catches up with the steady one?</summary>
+    <p>No. For every share between 0 and 1, <span class="m">u</span><sup>2</sup> is less than <span class="m">u</span>: at 0.9 the steady lift is at 0.9 and the eased lift at 0.81. They are level only at the start and at the end, where every easing function agrees. In Plate 1 the grey-blue curve lies below the slate line all the way.</p>
+  </details>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A lift in a shaft, and a curve on a screen</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">Everyday</p>
+        <h3>A gentle lift</h3>
+        <p>A good lift does not jerk. It starts slowly, runs fast between floors and slows before it stops, so that no one stumbles. Floor to floor, it always takes about the same time.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">Functions</p>
+        <h3>An easing curve</h3>
+        <p>An ease-in-out starts slowly, runs fast in the middle and slows at the end. Start, end and time are fixed; the curve decides only how the climb is shared out.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both share out one climb over one time, and both are gentle at the ends. The comparison breaks at what is allowed. A lift's motion is limited by its motor and by the people inside. An easing curve is drawn by a designer and can do things no lift may: rise past the end and spring back, or move in jumps, as Layer 4 shows.</p>
+    </div>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>A box slides from <span class="m">x</span> = 100 to <span class="m">x</span> = 400 in 2 seconds, eased by <span class="m">e</span>(<span class="m">u</span>) = <span class="m">u</span><sup>2</sup>. Where is it after 1 second?</p><div class="opts"><button class="opt" type="button">250: halfway in time is halfway along</button><button class="opt" type="button" data-correct>175</button><button class="opt" type="button">75</button></div><p class="fb" hidden aria-live="polite">Run the chain: 1 second of 2 is the share <span class="m">u</span> = 0.5; easing gives 0.5<sup>2</sup> = 0.25 of the movement; the movement is 300 long and starts at 100, so the box is at 100 + 300 × 0.25 = 175. 250 is the steady box. 75 is the distance moved, 0.25 × 300, without the shift to the start.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The graph of the ease-in curve <span class="m">u</span><sup>2</sup> bends upwards. What path does the lift take in its shaft?</p><div class="opts"><button class="opt" type="button" data-correct>A straight line up the shaft, slowly at first and then faster</button><button class="opt" type="button">A curved path, the shape of the graph</button><button class="opt" type="button">A straight line, at a steady speed</button></div><p class="fb" hidden aria-live="polite">The lift stays in its straight shaft. The curve is its height against time, so its bend shows a change of speed, not a change of direction. A steady speed is the slate lift, whose graph is the straight line <span class="m">e</span>(<span class="m">u</span>) = <span class="m">u</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Easing functions: ease-out by a half turn, ease-in-out in two pieces</h2>
+  </div>
+  <div class="prose">
+    <p>An easing function is a function <span class="m">e</span> whose domain is the shares of the time from 0 to 1, in the words of <a href="../../domain-and-range/#l2">lesson 2</a>, with <span class="m">e</span>(0) = 0 and <span class="m">e</span>(1) = 1. Most keep rising in between, so the progress never goes back. From one ease-in, two more curves are built with the moves of lesson 8 and the pieces of lesson 10.</p>
+    <p><strong>Ease-out: a half turn.</strong> An ease-out starts fast and ends slowly, which is an ease-in played the other way round. Turn the graph of the ease-in half a turn about the middle of its square, (0.5, 0.5). As moves of lesson 8 that is four steps: flip left to right, <span class="m">e</span>(−<span class="m">u</span>); turn upside down, −<span class="m">e</span>(−<span class="m">u</span>); move right 1, −<span class="m">e</span>(1 − <span class="m">u</span>); move up 1. Plate 2 makes them one at a time.</p>
+  </div>
+  <div class="eq" role="math" aria-label="The ease-out made from e is 1 minus e of 1 minus u.">
+    <span>ease-out(<span class="m">u</span>) = 1 − <span class="m">e</span>(1 − <span class="m">u</span>)</span>
+  </div>
+  <div class="prose">
+    <p>For <span class="m">e</span>(<span class="m">u</span>) = <span class="m">u</span><sup>2</sup> it is 1 − (1 − <span class="m">u</span>)<sup>2</sup>. It still sends 0 to 1 − <span class="m">e</span>(1) = 0 and 1 to 1 − <span class="m">e</span>(0) = 1.</p>
+    <p><strong>Ease-in-out: two pieces.</strong> For the first half of the time, run the ease-in squeezed into half the time and half the distance: 0.5 <span class="m">e</span>(2<span class="m">u</span>). For the second half, run the ease-out squeezed the same way and moved to the middle of the square. With the break point 0.5, as in <a href="../../piecewise-functions/#l2">lesson 10</a>, the ease-in-out made from <span class="m">u</span><sup>2</sup> is:</p>
+  </div>
+  <div class="eq" role="math" aria-label="The ease-in-out made from u squared equals 2 u squared if u is below 0.5, and 1 minus 2 times 1 minus u, squared, if u is 0.5 or more.">
+    <span>ease-in-out(<span class="m">u</span>) =</span>
+    <span class="pieces">
+      <span>2<span class="m">u</span><sup>2</sup> <span class="if">if <span class="m">u</span> &lt; 0.5</span></span>
+      <span>1 − 2(1 − <span class="m">u</span>)<sup>2</sup> <span class="if">if <span class="m">u</span> ≥ 0.5</span></span>
+    </span>
+  </div>
+  <div class="prose">
+    <p>Both pieces give 0.5 at 0.5, so they meet in the middle of the square, and the curve has no corner there: each piece climbs equally steeply at the join, which Differentiation, a leaf still to be written, makes exact. The lift starts gently, rushes through the middle and stops gently.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the ease-out made from <span class="m">u</span><sup>2</sup> runs for half the time. What is its progress?</summary>
+    <p>0.75. It is 1 − (1 − 0.5)<sup>2</sup> = 1 − 0.25: the ease-in's quarter, turned round. The ease-out does three quarters of its climb in the first half of the time. In Plate 1, choose Ease out and set the time to 0.5.</p>
+  </details>
+  <div class="plate" id="plate-2">
+    <p class="plate-title"><b>Plate 2</b> · From ease-in to ease-out</p>
+    <canvas id="flipCv" class="plane" tabindex="0" aria-label="A grid from −1.3 to 1.3 both ways, with the square from (0, 0) to (1, 1) outlined. The curve of the chosen step is grey-blue, the curve of the step before it dashed slate, and the starting ease-in faint. When the ease-out is reached, or the halves are joined, the middle point (0.5, 0.5) is marked green."></canvas>
+    <div class="row" role="group" aria-label="Starting ease-in">
+      <span class="small">Start from:</span>
+      <button class="tog" type="button" data-b="2" aria-pressed="true"><span class="m">u</span><sup>2</sup></button>
+      <button class="tog" type="button" data-b="4" aria-pressed="false"><span class="m">u</span><sup>4</sup></button>
+    </div>
+    <div class="row" role="group" aria-label="Step">
+      <button class="tog" type="button" data-k="0" aria-pressed="true">Ease-in</button>
+      <button class="tog" type="button" data-k="1" aria-pressed="false">1. Flip</button>
+      <button class="tog" type="button" data-k="2" aria-pressed="false">2. Upside down</button>
+      <button class="tog" type="button" data-k="3" aria-pressed="false">3. Right 1</button>
+      <button class="tog" type="button" data-k="4" aria-pressed="false">4. Up 1</button>
+      <button class="tog" type="button" data-k="5" aria-pressed="false">Join the halves</button>
+    </div>
+    <dl class="ro">
+      <dt>Rule</dt><dd id="flR"></dd>
+      <dt>Runs from</dt><dd id="flE"></dd>
+    </dl>
+    <p class="status" id="flipStatus" aria-live="polite"></p>
+    <p class="small">Choose an ease-in to start from, then take the four moves in order. Each move is drawn in grey-blue over the step before it, dashed. Join the halves draws the ease-in-out: the ease-in squeezed into the lower half of the square and the ease-out into the upper half. Every control is a button.</p>
+  </div>
+  <div class="incode">
+    <p>The same idea, as code. This fruit adds three functions to the leaf's library, <a href="../../sam.js">sam.js</a>. <code>easeOut(e)</code> is the half turn, built from lesson 8's <code>stretchGraph</code> and <code>shiftGraph</code>; <code>easeInOut(e)</code> joins two pieces with lesson 10's <code>piecewise</code>. Plates 1 and 2 draw with them; <code>cubicBezier</code> belongs to Layer 3.</p>
+<pre><code>var easeIn = u => u * u;
+easeOut(easeIn)(0.5)       // 0.75
+easeOut(easeIn)(1)         // 1: it still ends at 1
+easeInOut(easeIn)(0.25)    // 0.125: half of 0.5 squared
+easeInOut(easeIn)(0.5)     // 0.5: the pieces meet</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Which rule turns an ease-in <span class="m">e</span> into an ease-out?</p><div class="opts"><button class="opt" type="button"><span class="m">e</span>(1 − <span class="m">u</span>)</button><button class="opt" type="button">1 − <span class="m">e</span>(<span class="m">u</span>)</button><button class="opt" type="button" data-correct>1 − <span class="m">e</span>(1 − <span class="m">u</span>)</button></div><p class="fb" hidden aria-live="polite">1 − <span class="m">e</span>(1 − <span class="m">u</span>), the half turn: it flips the time and the progress together, so it still runs from 0 to 1. <span class="m">e</span>(1 − <span class="m">u</span>) starts at 1 and ends at 0, the lift going back down; 1 − <span class="m">e</span>(<span class="m">u</span>) does the same. Each makes only one of the two flips.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The ease-in-out made from <span class="m">u</span><sup>2</sup> runs for a quarter of the time, <span class="m">u</span> = 0.25. What is its progress?</p><div class="opts"><button class="opt" type="button">0.0625: 0.25 squared</button><button class="opt" type="button" data-correct>0.125</button><button class="opt" type="button">0.25: a quarter of the time, a quarter of the way</button></div><p class="fb" hidden aria-live="polite">0.25 is below the break point 0.5, so the first piece runs: 0.5 × (2 × 0.25)<sup>2</sup> = 0.5 × 0.25 = 0.125, which is 2<span class="m">u</span><sup>2</sup> = 2 × 0.0625. The first piece is the ease-in squeezed into half the time and half the distance, so 0.25 of the time is half of its time. 0.0625 runs the ease-in without the squeeze.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this fruit. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: when an eased thing reaches a given point, found by an undo, and the curves of the CSS standard, which need one; steps and curves that overshoot, which have no undo; and an animation played backwards, and easing curves in chains. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The end of the route, and what comes next</a>, is at the end of this fruit.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">When does it get there? Easing run backwards, and the curves of the CSS standard</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find when an eased thing reaches a point with an undo, and shape the two-handled curves of the CSS standard.</span><span class="mins">about 9 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>The reverse question.</strong> A panel fades in with the ease-in <span class="m">u</span><sup>2</sup>. At what share of the time is it half visible? Now the progress, 0.5, is known and the time is not: the easing function must be run backwards, with the undo of <a href="../../inverse-functions/#l1">lesson 7</a>. The undo of <span class="m">u</span><sup>2</sup> on the shares from 0 to 1 is the square root, so the answer is √0.5 ≈ 0.707: the panel is half visible after about 71% of the time.</p>
+    <p>An undo exists because the curve keeps rising: no two times share a progress, so it is one-to-one, as <a href="../../one-to-one-functions/#l1">lesson 6</a> requires. Lesson 11 of this leaf, going up, going down, still to be written, shows why a machine that keeps rising can always be undone. When the undo has no simple rule, <code>invert</code> finds it by halving, as in <a href="../../inverse-functions/#l5">Layer 5 of lesson 7</a>; halving works for the same reason, because a rising curve crosses each height once.</p>
+    <p><strong>The curves of the CSS standard.</strong> Web pages describe their easing curves with the W3C's CSS Easing Functions standard. Its main form is <code>cubic-bezier(x1, y1, x2, y2)</code>, a <a href="../../#term-cubic-bezier-curve">cubic Bézier curve</a>. The curve runs from (0, 0) to (1, 1) and is pulled towards two handles, P<sub>1</sub> = (x1, y1) and P<sub>2</sub> = (x2, y2), usually without passing through them. It is drawn by a hidden number <span class="m">s</span> that runs from 0 to 1 and moves a point (<span class="m">x</span>(<span class="m">s</span>), <span class="m">y</span>(<span class="m">s</span>)) along the curve. The time is the point's <span class="m">x</span> and the progress its <span class="m">y</span>.</p>
+    <p>So the progress at a time <span class="m">u</span> needs two machines, as a chain: first undo <span class="m">x</span>, to find the <span class="m">s</span> with <span class="m">x</span>(<span class="m">s</span>) = <span class="m">u</span>; then run <span class="m">y</span>. In the words of lesson 5, the easing function is <span class="m">y</span> after the undo of <span class="m">x</span>. This is why the standard requires x1 and x2 to lie from 0 to 1: then <span class="m">x</span>(<span class="m">s</span>) never falls, and the undo exists. The values y1 and y2 are free.</p>
+    <p>The standard names four curves of this form: <code>ease</code> is cubic-bezier(0.25, 0.1, 0.25, 1), <code>ease-in</code> is (0.42, 0, 1, 1), <code>ease-out</code> is (0, 0, 0.58, 1), and <code>ease-in-out</code> is (0.42, 0, 0.58, 1). Layer 2's half turn shows in them. Turning the curve half a turn sends a handle (x, y) to (1 − x, 1 − y) and swaps the two handles, and it turns ease-in's handles, (0.42, 0) and (1, 1), into (0, 0) and (0.58, 1): ease-out. Ease-in-out turns into itself. The standard's ease-in is half done after 0.6575 of the time.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the standard's ease-in is half done after 0.6575 of the time. When is its ease-out half done?</summary>
+    <p>After 0.3425 of the time, which is 1 − 0.6575. The ease-out is the ease-in turned half a turn about (0.5, 0.5), and the point at height 0.5 turns into another point at height 0.5, from time 0.6575 to time 1 − 0.6575. In Plate 3, choose ease-out and read Half done at.</p>
+  </details>
+  <div class="plate" id="plate-3">
+    <p class="plate-title"><b>Plate 3</b> · Shape your own curve</p>
+    <canvas id="bezCv" class="plane drag" tabindex="0" aria-label="A square from 0 to 1, the share of the time across and the progress up, with room above and below for progress from −0.5 to 1.5. A grey-blue curve runs from (0, 0) to (1, 1). Two round crimson handles, P1 and P2, pull it, each joined by a dashed line to the corner it belongs to. A grey-blue lift stands in a shaft on the right. A dashed crimson line marks the chosen time, and the curve's point there is joined to the lift. Where the progress passes 1, the part above 1 is shaded."></canvas>
+    <div class="row" role="group" aria-label="Curves of the standard">
+      <button class="tog" type="button" data-z="linear" aria-pressed="false">linear</button>
+      <button class="tog" type="button" data-z="ease" aria-pressed="true">ease</button>
+      <button class="tog" type="button" data-z="ease-in" aria-pressed="false">ease-in</button>
+      <button class="tog" type="button" data-z="ease-out" aria-pressed="false">ease-out</button>
+      <button class="tog" type="button" data-z="ease-in-out" aria-pressed="false">ease-in-out</button>
+      <button class="tog" type="button" data-z="steps" aria-pressed="false">steps(4)</button>
+    </div>
+    <div class="ctl">
+      <label for="tS">Share of the time <output id="tOut">0.5</output></label>
+      <input type="range" id="tS" min="0" max="1" step="0.05" value="0.5">
+    </div>
+    <div class="row"><button class="btn" type="button" id="runBtn3">Run</button></div>
+    <dl class="ro">
+      <dt>Curve</dt><dd id="bzC"></dd>
+      <dt>Progress</dt><dd id="bzP"></dd>
+      <dt>Half done at</dt><dd id="bzH"></dd>
+      <dt>Highest</dt><dd id="bzM"></dd>
+    </dl>
+    <p class="status" id="bezStatus" aria-live="polite"></p>
+    <p class="small">Choose a curve of the standard, or drag the handles P<sub>1</sub> and P<sub>2</sub> to shape your own; they move in steps of 0.05, across only from 0 to 1, as the standard requires, and up from −0.5 to 1.5. With the plate selected, the arrow keys move P<sub>2</sub>, and with Shift, P<sub>1</sub>. The slider sets the time. Run moves the time from 0 to 1 over two seconds; where the device asks for reduced motion, it marks the lift at every tenth of the time instead.</p>
+  </div>
+  <div class="incode">
+    <p><code>cubicBezier(x1, y1, x2, y2)</code> returns the standard's easing function: it undoes <span class="m">x</span> with lesson 7's <code>invert</code> and chains <span class="m">y</span> after it with lesson 5's <code>after</code>. Plate 3 draws with it, and finds Half done at with <code>invert</code> once more.</p>
+<pre><code>invert(u => u * u, 0, 1)(0.5)            // 0.7071067811865475: half visible
+var easeInCSS = cubicBezier(0.42, 0, 1, 1);
+easeInCSS(0.5)                           // 0.3153568125725393: progress at half the time
+invert(easeInCSS, 0, 1)(0.5)             // 0.6575: half done
+cubicBezier(0.42, 0, 0.58, 1)(0.5)       // 0.5</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A loading bar fills by an easing function <span class="m">e</span> that keeps rising. You want to know at what share of the time it is 80% full. What do you compute?</p><div class="opts"><button class="opt" type="button"><span class="m">e</span>(0.8)</button><button class="opt" type="button" data-correct>The undo of <span class="m">e</span>, run at 0.8</button><button class="opt" type="button">1 ÷ <span class="m">e</span>(0.8)</button></div><p class="fb" hidden aria-live="polite">The progress, 0.8, is known and the time is not, so the machine runs backwards: <span class="m">e</span><sup>−1</sup>(0.8). <span class="m">e</span>(0.8) answers the other question, how full the bar is after 80% of the time. 1 ÷ <span class="m">e</span>(0.8) is the slip that <a href="../../inverse-functions/#l1">lesson 7</a> cleared: the −1 in <span class="m">e</span><sup>−1</sup> is not a power.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Steps and overshoot: easing curves with no undo</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Meet two curves of the standard that are not one-to-one, a staircase and a curve that springs past the end, and see what each loses.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Steps.</strong> The standard also has <code>steps(n)</code>, which moves in <span class="m">n</span> equal jumps. With its usual setting the progress is floor(<span class="m">n</span><span class="m">u</span>) ÷ <span class="m">n</span>, and 1 at the very end: for <code>steps(4)</code>, 0 until a quarter of the time, then 0.25, 0.5 and 0.75, and 1 only at the end. It is a step function of <a href="../../piecewise-functions/#l3">lesson 10</a>, built on the floor, like the hand of a clock that ticks once a second. Every time on one step shares its progress, so it is not one-to-one and has no undo: the bar is half done for the whole step from 0.5 to 0.75 of the time, not at one moment.</p>
+    <p><strong>Overshoot.</strong> The standard lets y1 and y2 leave the range from 0 to 1. With cubic-bezier(0.3, 0, 0.4, 1.4) the progress passes 1 at about 0.62 of the time, rises to about 1.07 at about 0.80, and comes back to 1 at the end: the thing goes past its end and springs back, a lively touch on a screen. The range of this easing function is no longer inside 0 to 1, in the words of <a href="../../domain-and-range/#l1">lesson 2</a>, and two times share each progress between 1 and 1.07, so it has no undo either. Drag P<sub>2</sub> in Plate 3 above 1 to make your own.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: with <code>steps(4)</code>, what is the progress after 0.99 of the time?</summary>
+    <p>0.75. floor(4 × 0.99) = floor(3.96) = 3, and 3 ÷ 4 = 0.75. The last jump, to 1, comes only at the very end. In Plate 3, choose steps(4) and run it.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Which of these easing curves has no undo on the shares of the time from 0 to 1?</p><div class="opts"><button class="opt" type="button"><span class="m">u</span><sup>3</sup></button><button class="opt" type="button" data-correct><code>steps(4)</code></button><button class="opt" type="button">The ease-out 1 − (1 − <span class="m">u</span>)<sup>2</sup></button></div><p class="fb" hidden aria-live="polite"><code>steps(4)</code>: every time from 0.25 up to, but not including, 0.5 gives the progress 0.25, so a progress does not name its time. <span class="m">u</span><sup>3</sup> and the ease-out keep rising, so each progress comes from exactly one time, and their undos are the cube root and 1 − √(1 − <span class="m">p</span>).</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Played backwards, and run in chains</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">See why an ease-in played backwards looks like an ease-out, and what happens when easing curves are chained.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Played backwards.</strong> A menu opens with an ease-in, and closes by playing the same movement backwards. On the way back, after a share <span class="m">u</span> of the closing time, the menu stands where it stood at 1 − <span class="m">u</span> on the way out, so it has done 1 − <span class="m">e</span>(1 − <span class="m">u</span>) of its way back: the ease-out of Layer 2. A movement that starts gently ends gently when it is reversed. To start gently both ways, a designer uses an ease-in-out, which is its own half turn.</p>
+    <p><strong>Chains.</strong> One easing function after another, in the sense of <a href="../../function-composition/#l2">lesson 5</a>, is again an easing function: the inner one sends 0 to 0 and the outer one sends that 0 to 0 again, and the same for 1. If both keep rising, so does the chain, and its undo runs the two undos in the reverse order, as in <a href="../../inverse-functions/#l4">Layer 4 of lesson 7</a>.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: turn an ease-in half a turn to get its ease-out, then turn that ease-out half a turn. What do you get?</summary>
+    <p>The ease-in you began with. Two half turns about the same point make a whole turn: 1 − (1 − <span class="m">e</span>(1 − (1 − <span class="m">u</span>))) = <span class="m">e</span>(<span class="m">u</span>). In code, <code>easeOut(easeOut(e))</code> gives the same outputs as <code>e</code>, up to the last digit of rounding, so the half turn is self-inverse, like the machines of lesson 7's Layer 5.</p>
+  </details>
+  <p class="oneline">An easing function takes the share of the time that has passed to the share of the movement done, from 0 to 1 and back to the same end. It is one machine in a chain that squeezes the time and stretches the progress. An ease-out is an ease-in turned half a turn, 1 − <span class="m">e</span>(1 − <span class="m">u</span>), and an ease-in-out is two squeezed pieces that meet at 0.5. Finding when a point is reached runs the curve backwards, which works only for curves that keep rising.</p>
+    </div>
+  </details>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-1" data-level="seed" data-mode="number" data-answer="0.488" data-tolerance="0.001">
+  <div class="chead"><span class="chip seed">Seed</span><h3>An ease-out from a cube</h3></div>
+  <p class="needs">Needs: this fruit (the half turn, Layer 2).</p>
+  <p>A designer starts from the ease-in <span class="m">e</span>(<span class="m">u</span>) = <span class="m">u</span><sup>3</sup> and turns it into an ease-out. What progress does the ease-out give after a fifth of the time, <span class="m">u</span> = 0.2? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The progress, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the ease-out of <span class="m">e</span> as a rule before putting in any number.</p></details><details class="hint"><summary>Hint 2</summary><p>The ease-out is 1 − <span class="m">e</span>(1 − <span class="m">u</span>), so here it is 1 − (1 − <span class="m">u</span>)<sup>3</sup>.</p></details><details class="hint"><summary>Hint 3</summary><p>1 − 0.2 = 0.8. What is 0.8 cubed?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The ease-out is 1 − (1 − <span class="m">u</span>)<sup>3</sup>. At 0.2 it is 1 − 0.8<sup>3</sup> = 1 − 0.512 = <strong>0.488</strong>: almost half the movement in a fifth of the time.</p><p>The reframe is that the half turn is run as a rule, not drawn: flip the time, run the ease-in, flip the progress. The usual slips are 0.008, the ease-in itself (0.2 cubed), and 0.992, which flips only the progress, 1 − 0.2<sup>3</sup>, so that the curve still starts slowly.</p></details>
+</article>
+<article class="challenge" id="challenge-2" data-level="branch" data-mode="number" data-answer="0.459" data-tolerance="0.001">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Out, then in</h3></div>
+  <p class="needs">Needs: this fruit (Layers 2 and 3), <a href="../../function-composition/">lesson 5, function composition</a>, and <a href="../../inverse-functions/#l4">lesson 7, inverse functions, Layer 4</a>.</p>
+  <p>A designer chains two easing curves: first the ease-out 1 − (1 − <span class="m">u</span>)<sup>2</sup>, then the ease-in <span class="m">u</span><sup>2</sup> run on its output. So the progress is <span class="m">e</span>(<span class="m">u</span>) = (1 − (1 − <span class="m">u</span>)<sup>2</sup>)<sup>2</sup>. At what share of the time is the movement half done? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The share of the time, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>The chain runs the ease-out first and the ease-in last. To run it backwards, which undo comes first?</p></details><details class="hint"><summary>Hint 2</summary><p>Undo the ease-in first: the square root of 0.5 is about 0.7071. That is what the ease-out must give.</p></details><details class="hint"><summary>Hint 3</summary><p>Solve 1 − (1 − <span class="m">u</span>)<sup>2</sup> = 0.7071: (1 − <span class="m">u</span>)<sup>2</sup> = 0.2929.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>Undo the last machine first. The ease-in gives 0.5 from √0.5 ≈ 0.70711. The ease-out gives 0.70711 when (1 − <span class="m">u</span>)<sup>2</sup> = 0.29289, so 1 − <span class="m">u</span> ≈ 0.54120 and <span class="m">u</span> ≈ <strong>0.459</strong>. Check: 1 − 0.5412<sup>2</sup> ≈ 0.7071, and 0.7071<sup>2</sup> ≈ 0.5.</p><p>The reframe is the order of the undos: a chain is undone last machine first, as lesson 7 undid a chain of its own. Undoing in the order the machines ran gives about 0.541, the ease-out's undo of 0.5 followed by a square root, which is the wrong question. The chain starts gently, like an ease-in, yet it is half done a little before half the time, because its inner ease-out has already hurried; <code>invert(after(u => u * u, easeOut(u => u * u)), 0, 1)(0.5)</code> agrees.</p></details>
+</article>
+<article class="challenge" id="challenge-3" data-level="canopy" data-mode="number" data-answer="0.156" data-tolerance="0.001">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>A curve with no hidden time</h3></div>
+  <p class="needs">Needs: this fruit (the cubic Bézier curve, Layer 3), <a href="../../../linear-algebra/linear-combinations/">Linear Algebra lesson 2, linear combinations</a>, and the chances of independent spins, <a href="../../../probability/probability-distributions/">Probability lesson 2</a> and <a href="../../../probability/independent-events/">lesson 7</a>.</p>
+  <p>The point of a cubic Bézier curve at the hidden number <span class="m">s</span> mixes the four points P<sub>0</sub> = (0, 0), P<sub>1</sub>, P<sub>2</sub> and P<sub>3</sub> = (1, 1) with the weights (1 − <span class="m">s</span>)<sup>3</sup>, 3<span class="m">s</span>(1 − <span class="m">s</span>)<sup>2</sup>, 3<span class="m">s</span><sup>2</sup>(1 − <span class="m">s</span>) and <span class="m">s</span><sup>3</sup>. Take cubic-bezier(1/3, 0, 2/3, 1). What progress does it give after a quarter of the time, <span class="m">u</span> = 0.25? Give a decimal to three places.</p>
+  <form class="commit"><label><span>The progress, as a decimal</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Usually the time <span class="m">u</span> must be undone to find <span class="m">s</span>. Work out <span class="m">x</span>(<span class="m">s</span>) for these handles first: you may not need the undo.</p></details><details class="hint"><summary>Hint 2</summary><p>The four weights are the chances of 0, 1, 2 and 3 crimson in three independent spins of a spinner that lands crimson with chance <span class="m">s</span>, so they add to 1. The <span class="m">x</span>-coordinates of the four points are 0, 1/3, 2/3 and 1: the number of crimson divided by 3.</p></details><details class="hint"><summary>Hint 3</summary><p>Here <span class="m">x</span>(<span class="m">s</span>) = <span class="m">s</span>(1 − <span class="m">s</span>)<sup>2</sup> + 2<span class="m">s</span><sup>2</sup>(1 − <span class="m">s</span>) + <span class="m">s</span><sup>3</sup>. Take out one <span class="m">s</span> and look for a square: what is left is the square of the two chances for one spin, added.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The weights add to 1: they are the chances of 0, 1, 2 and 3 crimson in three independent spins with chance <span class="m">s</span> (Probability lessons 2 and 7), so each point of the curve is a linear combination of the four points with weights that add to 1 (Linear Algebra lesson 2). The <span class="m">x</span>-coordinates 0, 1/3, 2/3 and 1 are equally spaced, so <span class="m">x</span>(<span class="m">s</span>) = <span class="m">s</span>(1 − <span class="m">s</span>)<sup>2</sup> + 2<span class="m">s</span><sup>2</sup>(1 − <span class="m">s</span>) + <span class="m">s</span><sup>3</sup> = <span class="m">s</span>((1 − <span class="m">s</span>) + <span class="m">s</span>)<sup>2</sup> = <span class="m">s</span>. The hidden number is the time itself, and no undo is needed. Then <span class="m">y</span>(<span class="m">s</span>) = 3<span class="m">s</span><sup>2</sup>(1 − <span class="m">s</span>) + <span class="m">s</span><sup>3</sup> = 3<span class="m">s</span><sup>2</sup> − 2<span class="m">s</span><sup>3</sup>, and at 0.25 it is 0.1875 − 0.03125 = <strong>0.15625 ≈ 0.156</strong>.</p><p>The reframe is to read the weights as chances, so that equally spaced handles across make the time a plain average and the undo disappear. The curve 3<span class="m">u</span><sup>2</sup> − 2<span class="m">u</span><sup>3</sup> is an ease-in-out in one piece, often called smoothstep, and is its own half turn. The four weights are called the Bernstein polynomials of degree 3. Plate 3's handles move in steps of 0.05, so they never reach 1/3 and 2/3; the nearest settings give about 0.151 and 0.167.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="What comes next">
+  <p class="eyebrow">Next · <b>the end of the Smooth motion route, and the lessons it opens</b></p>
+  <p>This fruit ends the Smooth motion route: from a machine with one output for each input to the curves that make things on a screen start and stop gently. It read an easing function as one machine in a chain, turned an ease-in half a turn with lesson 8's moves, joined two pieces with lesson 10's, and ran a curve backwards with lesson 7's undo. The next lessons of this leaf, lesson 9, arches and bowls: quadratic functions, and lesson 11, going up, going down: increasing and decreasing functions, are still to be written; lesson 12, how fast it changes: the average rate of change, will measure the speeds this fruit could only see.</p>
+  <p class="exit">The steady lift climbs at one speed all the way. In the ease-in-out made from <span class="m">u</span><sup>2</sup>, how fast does the lift climb in the middle of the time, compared with the steady one?</p>
+  <p class="small routes">The lessons the Smooth motion route added, in the order they were built. Functions: <a href="../../transformations-of-functions/">8, transformations of functions</a>; <a href="../../piecewise-functions/">10, piecewise functions</a>. The route also stands on lessons 1 to 7 of this leaf, built before the route began: <a href="../../what-is-a-function/">what a function is</a>, <a href="../../domain-and-range/">domain and range</a>, <a href="../../graph-of-a-function/">the graph of a function</a>, <a href="../../linear-functions/">linear functions</a>, <a href="../../function-composition/">function composition</a>, <a href="../../one-to-one-functions/">one-to-one functions</a> and <a href="../../inverse-functions/">inverse functions</a>.</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>This fruit hangs from lesson 10 and ends Route 6, the Smooth motion route; it is the leaf's first fruit and is not counted among its 16 lessons. It needs lessons 5, 7, 8 and 10: composition for the chain of time, easing and place, and for the curve of the standard; the inverse for the reverse question; shifts, stretches and reflections for the half turn; pieces for the ease-in-out. Lesson 11 is not built, so a curve that keeps rising is said in plain words, with lesson 11 named in plain text. The page names no product. The CSS Easing Functions Level 1 standard of the W3C (Candidate Recommendation Draft, 13 February 2023) is named as a public standard; its definitions of cubic-bezier, of the four keyword curves and of steps were checked against its own text.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 1 lets the learner move the time and run the steady lift before the eased lift or any curve is shown; the eased lift, its curve and the other curves open only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks where the ease-in lift is at half the time (0.25). Layer 1 asks whether it ever catches the steady lift before the end (no; Plate 1). Layer 2 asks the ease-out's progress at half the time (0.75; Plates 1 and 2). Layer 3 asks when the standard's ease-out is half done, given its ease-in (0.3425; Plate 3). Layer 4 asks the progress of steps(4) at 0.99 (0.75; Plate 3). Layer 5 asks what two half turns give (the curve itself).</li>
+      <li><strong>Misconception first.</strong> “Halfway in time is halfway along” is cleared by the hook and Layer 1, and tested by Check 1, whose distractors are the steady place (250) and the distance without the shift to the start (75). “The graph is the path” is cleared in Layer 1, from lesson 3's thrown ball, and tested by Check 2. The pair is a gentle lift against an easing curve; it breaks at what is allowed, since a curve may overshoot or jump.</li>
+      <li><strong>Principle.</strong> The share of the time in, the share of the movement out, 0 to 0 and 1 to 1; equal steps of time give unequal steps of distance (the odd hundredths 1 to 19 for <span class="m">u</span><sup>2</sup>); start, end and duration are fixed; the movement as a chain of a squeeze, the easing and a stretch and shift (lessons 5 and 8), with the identity of lesson 7 for steady motion; the names timing function, ease-in, ease-out and ease-in-out once.</li>
+      <li><strong>Statement.</strong> The domain from 0 to 1 (lesson 2); the ease-out as the half turn 1 − <span class="m">e</span>(1 − <span class="m">u</span>), in four moves of lesson 8; the ease-in-out as two squeezed pieces with the break point 0.5 (lesson 10), 2<span class="m">u</span><sup>2</sup> and 1 − 2(1 − <span class="m">u</span>)<sup>2</sup> for <span class="m">u</span><sup>2</sup>, meeting without a corner, with Differentiation named in plain text for the reason. sam.js gains <code>easeOut</code> (built from <code>stretchGraph</code> and <code>shiftGraph</code>) and <code>easeInOut</code> (built with <code>piecewise</code>).</li>
+      <li><strong>Application.</strong> The reverse question by the undo (√0.5 ≈ 0.707), which exists because the curve keeps rising, with halving by <code>invert</code> where no rule is known; the standard's cubic-bezier as <span class="m">y</span> after the undo of <span class="m">x</span>, the reason for its rule that x1 and x2 lie from 0 to 1; its four keyword curves, and the half turn sending ease-in to ease-out; the standard's ease-in half done at 0.6575 of the time. sam.js gains <code>cubicBezier</code>, built from <code>invert</code> and <code>after</code>.</li>
+      <li><strong>Specifics.</strong> steps(4) as floor(4<span class="m">u</span>) ÷ 4 with 1 at the end, the standard's default jump at the end; cubic-bezier(0.3, 0, 0.4, 1.4) passing 1 at about 0.617 of the time and peaking at 1.0719 (exactly 1.071875, at <span class="m">s</span> = 0.875, a time of about 0.797); neither is one-to-one, so neither has an undo.</li>
+      <li><strong>Exploration.</strong> An animation played backwards follows 1 − <span class="m">e</span>(1 − <span class="m">u</span>), so a reversed ease-in is an ease-out; chains of easing curves are easing curves, undone in the reverse order (lesson 7's Layer 4); the half turn twice gives back the curve.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: halfway in time is halfway along. Q2: the graph is the path. Q3: one flip is enough for an ease-out. Q4: the first piece of an ease-in-out runs the ease-in unsqueezed. Q5: the reverse question is answered by running the curve, or by 1 ÷ <span class="m">e</span>. Q6: every easing curve can be undone.</li>
+      <li><strong>Challenges.</strong> Seed 1 is hard because the half turn must be run as a rule on a curve the page did not turn, <span class="m">u</span><sup>3</sup>: 1 − 0.8<sup>3</sup> = 0.488; no plate draws the ease-out of <span class="m">u</span><sup>3</sup>. Branch 2 is hard because it combines a chain with its undo, and the undos must run in the reverse order: about 0.459 (0.4588); lesson 7 left the undo of a chain out of its challenges, and no plate draws this chain. Canopy 3 is hard because it crosses into Linear Algebra and Probability and needs invention: the Bézier weights read as chances of three spins make <span class="m">x</span>(<span class="m">s</span>) = <span class="m">s</span> for handles at 1/3 and 2/3 across, so the curve is 3<span class="m">u</span><sup>2</sup> − 2<span class="m">u</span><sup>3</sup> and gives 0.15625 at 0.25; Plate 3's handles snap to 0.05, and the nearest settings give 0.151 and 0.167, outside the tolerance. None repeats a challenge of lessons 5, 7, 8 or 10 (answers (4, 28), 12, 6; 8, 6.5, 10.5; (−3, −3), −3, 53.125; 875, 4, 7).</li>
+      <li><strong>Plate purposes.</strong> Plate 1: equal steps of time give unequal steps of distance, seen as two lifts and, as a still view, as dots after every tenth of the time. Plate 2: an ease-in becomes an ease-out by four moves of lesson 8, and two squeezed halves make an ease-in-out. Plate 3: the standard's curves and the learner's own, with the time undone to read when the movement is half done, and the two curves of the standard that cannot be undone.</li>
+      <li><strong>Choices recorded.</strong> The time, its handle and the Bézier handles are crimson; the eased lift and its curve grey-blue; the axes, the steady lift and earlier steps slate; points found, such as the middle of the square and the hook's answer, green, as the leaf's roadmap sets. Motion starts only when the learner presses Run; it moves the time smoothly over two seconds and never flashes, and where the device asks for reduced motion, Run shows the dots after every tenth of the time, which teach the same thing. Plate 2 offers <span class="m">u</span><sup>2</sup> and <span class="m">u</span><sup>4</sup>, not <span class="m">u</span><sup>3</sup>, and shows rules, not values. Every number on the page was computed by script, and the In code results were run against the library.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 1 to 3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../../sam.js (graphPoints, invert, easeOut, easeInOut, cubicBezier, stretchGraph, shiftGraph). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+function num(x, d){ return P.fmt(x, d === undefined ? 2 : d); }
+function keys(cv, step){
+  cv.addEventListener('keydown', function(e){
+    var dx = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+    var dy = e.key === 'ArrowDown' ? -1 : e.key === 'ArrowUp' ? 1 : 0;
+    if (dx || dy){ e.preventDefault(); step(dx, dy, e.shiftKey); }
+  });
+}
+function strokePath(pl, pts, col, w, o){
+  o = o || {};
+  var c = pl.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (o.dash) c.setLineDash(o.dash);
+  if (o.alpha != null) c.globalAlpha = o.alpha;
+  c.beginPath();
+  pts.forEach(function(p, i){ if (i === 0) c.moveTo(pl.X(p[0]), pl.Y(p[1])); else c.lineTo(pl.X(p[0]), pl.Y(p[1])); });
+  c.stroke(); c.restore();
+}
+/* the unit square: axes from 0 to 1, ticks at 0.5 and 1, names */
+function square(pl, names){
+  var c = pl.ctx; c.save();
+  c.strokeStyle = C.grid; c.lineWidth = 1; c.beginPath();
+  for (var k = 1; k <= 10; k++){ var px = Math.round(pl.X(k / 10)) + 0.5, py = Math.round(pl.Y(k / 10)) + 0.5; c.moveTo(px, pl.Y(0)); c.lineTo(px, pl.Y(1)); c.moveTo(pl.X(0), py); c.lineTo(pl.X(1), py); }
+  c.stroke();
+  c.strokeStyle = C.muted; c.lineWidth = 1.5; c.beginPath(); c.moveTo(pl.X(0), pl.Y(0)); c.lineTo(pl.X(1.04), pl.Y(0)); c.moveTo(pl.X(0), pl.Y(0)); c.lineTo(pl.X(0), pl.Y(1.04)); c.stroke();
+  c.fillStyle = C.muted; c.font = '10.5px ' + P.MONO; c.textAlign = 'center'; c.textBaseline = 'top';
+  ['0', '0.5', '1'].forEach(function(s, i){ c.fillText(s, pl.X(i / 2), pl.Y(0) + 4); });
+  c.textAlign = 'right'; c.textBaseline = 'middle';
+  ['0.5', '1'].forEach(function(s, i){ c.fillText(s, pl.X(0) - 4, pl.Y((i + 1) / 2)); });
+  c.font = '11px ' + P.MONO; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText(names[0], pl.X(1.04), pl.Y(0) - 3);
+  c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(names[1], pl.X(0) + 5, pl.Y(1.04));
+  c.restore();
+}
+/* a shaft from 0 to 1 standing at x, with a lift at height p */
+function shaft(pl, x, col){
+  var c = pl.ctx; c.save(); c.strokeStyle = col; c.lineWidth = 2; c.globalAlpha = 0.5;
+  c.strokeRect(pl.X(x) - 9, pl.Y(1), 18, pl.Y(0) - pl.Y(1)); c.restore();
+}
+function cabin(pl, x, p, col){
+  var c = pl.ctx; c.save(); c.fillStyle = col; c.fillRect(pl.X(x) - 7, pl.Y(p) - 7, 14, 14); c.strokeStyle = C.surface; c.lineWidth = 1.5; c.strokeRect(pl.X(x) - 7, pl.Y(p) - 7, 14, 14); c.restore();
+}
+/* Run: the time from 0 to 1 over two seconds, only when asked; reduced motion gets the still view */
+function runner(set, done){
+  var going = false;
+  return function(){
+    if (going) return;
+    if (P.reduceMotion){ done(true); return; }
+    going = true; var t0 = null;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var u = Math.min(1, (ts - t0) / 2000);
+      set(u, true);
+      if (u < 1) requestAnimationFrame(step); else { going = false; done(false); }
+    }
+    requestAnimationFrame(step);
+  };
+}
+var sq = function(u){ return u * u; };
+
+/* ========== Plate 1: ride the lift ========== */
+(function(){
+  var cv = $('liftCv'), pl = new P.Plane(cv, { x0: -0.16, x1: 1.5, y0: -0.3, y1: 1.36 });
+  var st = $('liftStatus'), sl = $('uS'), cb = all('#plate-1 [data-c]'), gb = $('ghostBtn');
+  var CURVES = { 'in': sq, 'out': easeOut(sq), 'io': easeInOut(sq) };
+  var NAMES = { 'in': 'ease-in u\u00b2', 'out': 'ease-out 1 \u2212 (1 \u2212 u)\u00b2', 'io': 'ease-in-out from u\u00b2' };
+  var SX = 1.15, EX = 1.36, HY = -0.14;
+  var u = 0, key = 'in', predicted = false, ghost = false;
+  function draw(){
+    var e = CURVES[key], p = e(u);
+    pl.fit(); square(pl, ['time', 'progress']);
+    shaft(pl, SX, C.res); shaft(pl, EX, C.av);
+    pl.text('steady', SX, 1.1, C.muted, { font: '10.5px ' + P.MONO });
+    pl.text('eased', EX, 1.1, C.muted, { font: '10.5px ' + P.MONO });
+    strokePath(pl, [[0, 0], [1, 1]], C.res, 2.25);
+    if (predicted){
+      strokePath(pl, graphPoints(e, 0, 1, 200), C.av, 3.25);
+      if (key === 'in') pl.dot(0.5, 0.25, 9, C.eig, { ring: true, fill: 'rgba(0,0,0,0)', lw: 2.5 });
+    }
+    if (ghost){
+      for (var k = 0; k <= 10; k++){
+        pl.dot(SX, k / 10, 3, C.res);
+        if (predicted) pl.dot(EX, e(k / 10), 3, C.av);
+      }
+    }
+    pl.line(u, 0, u, Math.max(u, predicted ? p : 0), C.v, { w: 1.75, dash: [5, 5] });
+    pl.line(u, u, SX, u, C.res, { w: 1.25, dash: [3, 4] });
+    pl.dot(u, u, 4.5, C.res);
+    cabin(pl, SX, u, C.res);
+    if (predicted){
+      pl.line(u, p, EX, p, C.av, { w: 1.25, dash: [3, 4] });
+      pl.dot(u, p, 5, C.av);
+      cabin(pl, EX, p, C.av);
+    } else {
+      pl.text('?', EX, 0.5, C.av, { font: '700 18px ' + P.SERIF });
+    }
+    pl.dot(u, HY, 10, C.v, { ring: true, fill: C.v, lw: 3 });
+    pl.dot(u, HY, 3.5, C.paper);
+    sl.value = String(u); $('uOut').textContent = num(u);
+    press(cb, 'data-c', key); gb.setAttribute('aria-pressed', String(ghost));
+    $('lfS').textContent = num(u, 3);
+    $('lfE').textContent = predicted ? num(p, 4) + ', ' + NAMES[key] : 'predict first';
+  }
+  function say(msg, cls){ st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = msg; }
+  function explain(){
+    if (!predicted){ say('After ' + num(u) + ' of the time the steady lift has climbed ' + num(u) + ' of the shaft. Answer the prediction above to see the eased lift.'); return; }
+    var p = CURVES[key](u);
+    var rel = Math.abs(p - u) < 1e-9 ? 'level with' : (p < u ? 'behind' : 'ahead of');
+    say('After ' + num(u) + ' of the time the eased lift is at ' + num(p, 4) + ', ' + rel + ' the steady lift at ' + num(u) + '. Both start at 0 and reach 1 at the end.', 'on');
+  }
+  function set(v, live){ u = live ? P.clamp(v, 0, 1) : Math.round(P.clamp(v, 0, 1) * 20) / 20; draw(); if (!live) explain(); }
+  P.draggable(pl, function(){ return [{ id: 'u', x: u, y: HY }]; }, function(id, px){ set(px); });
+  keys(cv, function(dx, dy){ set(u + (dx || dy) * 0.05); });
+  sl.addEventListener('input', function(){ set(Number(sl.value)); });
+  cb.forEach(function(b){ b.addEventListener('click', function(){
+    if (!predicted){ say('Answer the prediction above first: the other curves open after it.', 'off'); return; }
+    key = b.getAttribute('data-c'); draw(); explain();
+  }); });
+  gb.addEventListener('click', function(){ ghost = !ghost; draw(); });
+  var run = runner(function(v){ set(v, true); }, function(still){
+    if (still){ ghost = true; set(1); say('This device asks for reduced motion, so nothing moves: the dots mark where each lift is after every tenth of the time. Equal steps of time, ' + (predicted ? 'unequal steps for the eased lift.' : 'equal steps for the steady lift.'), predicted ? 'on' : ''); }
+    else { set(1); }
+  });
+  $('runBtn').addEventListener('click', run);
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ if (predicted) return; predicted = true; set(0.5); }); });
+  P.watch(cv, draw);
+  draw(); explain();
+})();
+
+/* ========== Plate 2: from ease-in to ease-out ========== */
+(function(){
+  var cv = $('flipCv'), pl = new P.Plane(cv, { x0: -1.3, x1: 1.3, y0: -1.3, y1: 1.3 });
+  var st = $('flipStatus'), bb = all('#plate-2 [data-b]'), kb = all('#plate-2 [data-k]');
+  var n = 2, k = 0;
+  function stages(){
+    var e = function(u){ return Math.pow(u, n); };
+    var s1 = stretchGraph(e, 1, -1), s2 = stretchGraph(e, -1, -1), s3 = shiftGraph(s2, 1, 0), s4 = easeOut(e);
+    var p = n === 2 ? '\u00b2' : '\u2074';
+    return [
+      { f: e, a: 0, b: 1, r: 'u' + p, from: '(0, 0) to (1, 1)', say: 'The ease-in: it starts slowly and ends fast.' },
+      { f: s1, a: -1, b: 0, r: '(\u2212u)' + p, from: '(\u22121, 1) to (0, 0)', say: 'Flip left to right: a minus sign on the input. The curve now lives left of the up axis.' },
+      { f: s2, a: -1, b: 0, r: '\u2212(\u2212u)' + p, from: '(\u22121, \u22121) to (0, 0)', say: 'Upside down: a minus sign on the output. Together the two flips are a half turn about (0, 0).' },
+      { f: s3, a: 0, b: 1, r: '\u2212(1 \u2212 u)' + p, from: '(0, \u22121) to (1, 0)', say: 'Move right 1: the change to the input acts in reverse, so u becomes u \u2212 1 inside, and \u2212(u \u2212 1) is 1 \u2212 u.' },
+      { f: s4, a: 0, b: 1, r: '1 \u2212 (1 \u2212 u)' + p, from: '(0, 0) to (1, 1)', say: 'Move up 1: the ease-out. It is the ease-in turned half a turn about the green point (0.5, 0.5), the middle of the square: it starts fast and ends slowly.' },
+      { f: easeInOut(e), a: 0, b: 1, r: n === 2 ? '2u\u00b2, then 1 \u2212 2(1 \u2212 u)\u00b2' : '8u\u2074, then 1 \u2212 8(1 \u2212 u)\u2074', from: '(0, 0) to (1, 1), through (0.5, 0.5)', say: 'Join the halves: the ease-in squeezed into the lower half of the square, then the ease-out squeezed into the upper half. The pieces meet at (0.5, 0.5).' }
+    ];
+  }
+  function draw(){
+    var S = stages(), cur = S[k];
+    pl.fit(); pl.grid({ every: 1, names: ['u', ''] });
+    var c = pl.ctx; c.save(); c.strokeStyle = C.muted; c.lineWidth = 1.25; c.setLineDash([2, 4]); c.strokeRect(pl.X(0), pl.Y(1), pl.X(1) - pl.X(0), pl.Y(0) - pl.Y(1)); c.restore();
+    strokePath(pl, graphPoints(S[0].f, 0, 1, 120), C.av, 2, { alpha: 0.25 });
+    if (k > 0 && k < 5) strokePath(pl, graphPoints(S[k - 1].f, S[k - 1].a, S[k - 1].b, 120), C.res, 2, { dash: [6, 5] });
+    if (k === 5){ strokePath(pl, graphPoints(S[4].f, 0, 1, 120), C.res, 1.75, { dash: [6, 5] }); }
+    strokePath(pl, graphPoints(cur.f, cur.a, cur.b, 200), C.av, 3.25);
+    if (k === 4 || k === 5) pl.dot(0.5, 0.5, 5.5, C.eig);
+    press(bb, 'data-b', n); press(kb, 'data-k', k);
+    $('flR').textContent = cur.r;
+    $('flE').textContent = cur.from;
+    st.className = 'status' + (k >= 4 ? ' on' : '');
+    st.textContent = cur.say;
+  }
+  bb.forEach(function(b){ b.addEventListener('click', function(){ n = Number(b.getAttribute('data-b')); draw(); }); });
+  kb.forEach(function(b){ b.addEventListener('click', function(){ k = Number(b.getAttribute('data-k')); draw(); }); });
+  keys(cv, function(dx, dy){ k = Math.max(0, Math.min(5, k + (dx || dy))); draw(); });
+  P.watch(cv, draw);
+  draw();
+})();
+
+/* ========== Plate 3: shape your own curve ========== */
+(function(){
+  var cv = $('bezCv'), pl = new P.Plane(cv, { x0: -0.14, x1: 1.4, y0: -0.62, y1: 1.62 });
+  var st = $('bezStatus'), sl = $('tS'), zb = all('#plate-3 [data-z]');
+  var Z = { 'linear': [0, 0, 1, 1], 'ease': [0.25, 0.1, 0.25, 1], 'ease-in': [0.42, 0, 1, 1], 'ease-out': [0, 0, 0.58, 1], 'ease-in-out': [0.42, 0, 0.58, 1] };
+  var EX = 1.26;
+  var h = Z.ease.slice(), preset = 'ease', u = 0.5, ghost = false, f = cubicBezier.apply(null, h);
+  var stepsF = function(t){ return t >= 1 ? 1 : Math.floor(4 * t) / 4; };
+  function curve(){ return preset === 'steps' ? stepsF : f; }
+  function rebuild(){ f = cubicBezier.apply(null, h); }
+  function scan(e){
+    /* how often the curve crosses 0.5, and its highest progress, from 400 samples */
+    var cross = 0, hi = -Infinity, at = 0, prev = e(0) - 0.5;
+    for (var i = 1; i <= 400; i++){ var t = i / 400, y = e(t); if (y > hi){ hi = y; at = t; } var d = y - 0.5; if ((prev < 0 && d >= 0) || (prev > 0 && d <= 0)) cross++; prev = d; }
+    return { cross: cross, hi: hi, at: at };
+  }
+  function draw(live){
+    var e = curve(), p = e(u), sc = scan(e);
+    pl.fit(); square(pl, ['time', 'progress']);
+    var c = pl.ctx; c.save(); c.strokeStyle = C.grid; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(pl.X(0), pl.Y(1.5)); c.lineTo(pl.X(1), pl.Y(1.5)); c.moveTo(pl.X(0), pl.Y(-0.5)); c.lineTo(pl.X(1), pl.Y(-0.5)); c.stroke(); c.restore();
+    pl.text('1.5', 0, 1.5, C.muted, { font: '10.5px ' + P.MONO, align: 'right', dx: -4 });
+    pl.text('\u22120.5', 0, -0.5, C.muted, { font: '10.5px ' + P.MONO, align: 'right', dx: -4 });
+    shaft(pl, EX, C.av);
+    if (sc.hi > 1 + 1e-9){ c.save(); c.fillStyle = C.v; c.globalAlpha = 0.12; c.fillRect(pl.X(0), pl.Y(sc.hi), pl.X(1) - pl.X(0), pl.Y(1) - pl.Y(sc.hi)); c.restore(); }
+    if (preset === 'steps'){
+      for (var k = 0; k < 4; k++){ strokePath(pl, [[k / 4, k / 4], [(k + 1) / 4, k / 4]], C.av, 3.25); pl.dot(k / 4, k / 4, 4.5, C.av); pl.dot((k + 1) / 4, k / 4, 5, C.av, { ring: true, fill: C.surface, lw: 2.25 }); }
+      pl.dot(1, 1, 4.5, C.av);
+    } else {
+      pl.line(0, 0, h[0], h[1], C.v, { w: 1.5, dash: [4, 4] });
+      pl.line(1, 1, h[2], h[3], C.v, { w: 1.5, dash: [4, 4] });
+      strokePath(pl, graphPoints(f, 0, 1, 240), C.av, 3.25);
+    }
+    if (ghost) for (var j = 0; j <= 10; j++) pl.dot(EX, e(j / 10), 3, C.av);
+    pl.line(u, 0, u, p, C.v, { w: 1.75, dash: [5, 5] });
+    pl.line(u, p, EX, p, C.av, { w: 1.25, dash: [3, 4] });
+    pl.dot(u, p, 5, C.av);
+    cabin(pl, EX, p, C.av);
+    if (preset !== 'steps'){
+      [[h[0], h[1], 'P\u2081'], [h[2], h[3], 'P\u2082']].forEach(function(q){
+        pl.dot(q[0], q[1], 9, C.v, { ring: true, fill: C.v, lw: 3 }); pl.dot(q[0], q[1], 3, C.paper);
+        pl.text(q[2], q[0], q[1], C.v, { font: 'italic 600 14px ' + P.SERIF, dx: 16, dy: -12 });
+      });
+    }
+    press(zb, 'data-z', preset);
+    sl.value = String(Math.round(u * 20) / 20); $('tOut').textContent = num(u);
+    $('bzC').textContent = preset === 'steps' ? 'steps(4)' : 'cubic-bezier(' + h.map(function(v){ return num(v); }).join(', ') + ')';
+    $('bzP').textContent = num(p, 4);
+    var half;
+    if (preset === 'steps') half = 'from 0.5 to 0.75, at no single time';
+    else if (sc.cross === 1) half = num(invert(f, 0, 1)(0.5), 4);
+    else half = 'at more than one time';
+    $('bzH').textContent = half;
+    $('bzM').textContent = sc.hi > 1 + 1e-9 ? num(sc.hi, 3) + ', near time ' + num(sc.at) : '1, at the end';
+    if (live) return;
+    st.className = 'status';
+    if (preset === 'steps') st.textContent = 'steps(4): the progress jumps by 0.25 at each quarter of the time and reaches 1 only at the end. Every time on one step shares its progress, so there is no undo.';
+    else if (sc.hi > 1 + 1e-9) st.textContent = 'The progress rises past 1 to ' + num(sc.hi, 3) + ' and comes back: an overshoot. Times share a progress above 1, so this curve has no undo.';
+    else if (sc.cross > 1) st.textContent = 'This curve goes up and down, so it is half done at more than one time and has no undo.';
+    else st.textContent = 'After ' + num(u) + ' of the time the progress is ' + num(p, 4) + '. The curve is half done at ' + half + ' of the time, found by undoing it with invert.';
+  }
+  function snap(v, a, b){ return Math.round(P.clamp(v, a, b) * 20) / 20; }
+  function setHandle(i, x, y){ h[2 * i] = snap(x, 0, 1); h[2 * i + 1] = snap(y, -0.5, 1.5); preset = 'own'; for (var z in Z){ if (Z[z].join() === h.join()) preset = z; } rebuild(); draw(); }
+  P.draggable(pl, function(){ return preset === 'steps' ? [] : [{ id: 0, x: h[0], y: h[1] }, { id: 1, x: h[2], y: h[3] }]; }, function(id, px, py){ setHandle(id, px, py); });
+  keys(cv, function(dx, dy, shift){ if (preset === 'steps') return; var i = shift ? 0 : 1; setHandle(i, h[2 * i] + dx * 0.05, h[2 * i + 1] + dy * 0.05); });
+  zb.forEach(function(b){ b.addEventListener('click', function(){
+    preset = b.getAttribute('data-z');
+    if (Z[preset]){ h = Z[preset].slice(); rebuild(); }
+    draw();
+  }); });
+  sl.addEventListener('input', function(){ u = Number(sl.value); draw(); });
+  var run = runner(function(v){ u = v; draw(true); }, function(still){
+    if (still){ ghost = true; u = 1; draw(); st.textContent = 'This device asks for reduced motion, so nothing moves: the dots in the shaft mark the progress after every tenth of the time.'; }
+    else { u = 1; draw(); }
+  });
+  $('runBtn3').addEventListener('click', function(){ ghost = false; run(); });
+  P.watch(cv, function(){ draw(); });
+  draw();
+})();
+});
+</script>
+</body>
+</html>

@@ -172,3 +172,41 @@ function piecewise(pieces){
     return NaN;
   };
 }
+
+// fruit, easing curves: easeOut. The ease-out made from an ease-in e: the curve e turned half a turn
+// about the middle of its square, u -> 1 - e(1 - u). It is page 08's two reflections, upside down and
+// left to right, -e(-u), then a shift right 1 and up 1, so it is built from stretchGraph and shiftGraph.
+// Where e starts slowly and ends fast, the new curve starts fast and ends slowly.
+// easeOut(u => u * u)(0.5) is 0.75: the ease-in gives 0.25 there, and 1 - 0.25 = 0.75.
+// easeOut(u => u * u)(0) is 0 and easeOut(u => u * u)(1) is 1: it still starts at 0 and ends at 1.
+function easeOut(e){
+  return shiftGraph(stretchGraph(e, -1, -1), 1, 1);
+}
+
+// fruit, easing curves: easeInOut. Ease in for the first half of the time and ease out for the second,
+// as page 10's two pieces with the break point 0.5. The first piece is e squeezed into half the time
+// and half the distance, 0.5 e(2u); the second is easeOut(e) squeezed the same way and shifted to the
+// middle of the square, 0.5 + 0.5 easeOut(e)(2u - 1). Both pieces give 0.5 at 0.5, so they meet.
+// easeInOut(u => u * u)(0.25) is 0.125: half of (0.5) squared.
+// easeInOut(u => u * u)(0.5) is 0.5, and easeInOut(u => u * u)(0.75) is 0.875.
+function easeInOut(e){
+  return piecewise([
+    [0.5, stretchGraph(e, 0.5, 0.5)],
+    [Infinity, shiftGraph(stretchGraph(easeOut(e), 0.5, 0.5), 0.5, 0.5)]
+  ]);
+}
+
+// fruit, easing curves: cubicBezier. The easing curve of the CSS standard's cubic-bezier(x1, y1, x2, y2),
+// for an input from 0 to 1. A hidden number s runs from 0 to 1 and moves a point (x(s), y(s)) from
+// (0, 0) to (1, 1), pulled towards (x1, y1) and (x2, y2); each coordinate mixes its four numbers with the
+// weights (1 - s)^3, 3s(1 - s)^2, 3s^2(1 - s) and s^3, which add to 1. The time is x(s), so the progress
+// at a time u is found in two steps: undo x by page 07's invert to find the s with x(s) = u, then run y.
+// The standard keeps x1 and x2 from 0 to 1, so x(s) never falls and can be undone; y1 and y2 may lie
+// outside, and then the progress overshoots.
+// cubicBezier(0.42, 0, 0.58, 1)(0.5) is 0.5: the standard's ease-in-out passes through the middle.
+// cubicBezier(0.42, 0, 1, 1)(0.5) is about 0.3154, the standard's ease-in at half the time.
+function cubicBezier(x1, y1, x2, y2){
+  function mix(a, b, s){ var t = 1 - s; return 3 * t * t * s * a + 3 * t * s * s * b + s * s * s; }
+  var undoX = invert(function(s){ return mix(x1, x2, s); }, 0, 1);
+  return after(function(s){ return mix(y1, y2, s); }, undoX);
+}
