@@ -2654,7 +2654,7 @@
    "slug": "counting",
    "name": "Counting",
    "group": "Discrete trunk",
-   "status": "planned",
+   "status": "hatched",
    "target": 12,
    "brief": "Counting is choosing: does order matter, and are repeats allowed?",
    "sentence": "Counting is choosing, and the two questions are whether order matters and whether repeats are allowed.",
@@ -2665,11 +2665,358 @@
     "probability"
    ],
    "cast": [
-    "dial"
+    "dial",
+    "triangle"
    ],
    "why": "Probability cannot start without it; keyspace sizes and the birthday bound are counting arguments with immediate bite for security students.",
    "seo_name": "Counting",
-   "card": "leaf"
+   "card": "leaf",
+   "teacher": "Four parts. Part I, choosing in steps (lessons 1 to 3), multiplies the choices, lines different things up in order, and chooses groups in which order does not matter. Part II, counting with care (lessons 4 and 5), shows when a repeat must happen and corrects for things counted twice. Part III, patterns in the counts (lessons 6 to 9), builds Pascal's triangle, opens brackets with the binomial theorem, and counts choices with repeats and orders of alike things. Part IV, counting cleverly (lessons 10 to 12), counts one collection in two ways, builds big counts from small ones, and counts patterns that a turn makes alike. Every lesson asks the leaf's two questions: does order matter, and are repeats allowed? What the leaf needs from Logic and sets, a set and its size, is taught where it is first used, so that leaf helps but is not required. Two objects recur: the dial, whose marks are the letters of codes and the beads of necklaces, and the grid paths to the tip of the 3-4-5 arrow.",
+   "pages": [
+    {
+     "number": 1,
+     "title": "One choice after another",
+     "standard_term": "multiplication principle",
+     "slug": "multiplication-principle",
+     "status": "planned",
+     "brief": "The <b>multiplication principle</b> says m choices followed by n choices give m × n ways in all.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Dress for the day"
+      },
+      {
+       "k": 2,
+       "name": "Grow a tree of choices"
+      },
+      {
+       "k": 3,
+       "name": "Codes on the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "multiplying choices, and strings of k symbols from n"
+    },
+    {
+     "number": 2,
+     "title": "Lining up",
+     "standard_term": "permutations",
+     "slug": "permutations",
+     "status": "planned",
+     "brief": "A <b>permutation</b> is an order of different things; n things can be lined up in n! ways.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Gold, silver and bronze"
+      },
+      {
+       "k": 2,
+       "name": "Slots that shrink"
+      },
+      {
+       "k": 3,
+       "name": "Seats round the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "arrangements in order with no repeats, and n factorial"
+    },
+    {
+     "number": 3,
+     "title": "Choosing a team",
+     "standard_term": "combinations",
+     "slug": "combinations",
+     "status": "planned",
+     "brief": "A <b>combination</b> is a choice of k things from n in which the order does not matter.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Pick a committee"
+      },
+      {
+       "k": 2,
+       "name": "Lists into piles"
+      },
+      {
+       "k": 3,
+       "name": "Every pair on the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "choosing groups where order does not matter, and counting pairs"
+    },
+    {
+     "number": 4,
+     "title": "More than the boxes",
+     "standard_term": "pigeonhole principle",
+     "slug": "pigeonhole-principle",
+     "status": "planned",
+     "brief": "The <b>pigeonhole principle</b>: put more than n things into n boxes, and some box holds 2 or more.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Thirteen spins"
+      },
+      {
+       "k": 2,
+       "name": "Things and boxes"
+      },
+      {
+       "k": 3,
+       "name": "Too many to shorten"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "repeats that must happen, and the fullest box"
+    },
+    {
+     "number": 5,
+     "title": "Counted twice",
+     "standard_term": "inclusion-exclusion principle",
+     "slug": "inclusion-exclusion-principle",
+     "status": "planned",
+     "brief": "The <b>inclusion-exclusion principle</b> counts things in A or B: add both counts, then take away the overlap.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Twos or fives"
+      },
+      {
+       "k": 2,
+       "name": "Two rings, three rings"
+      },
+      {
+       "k": 3,
+       "name": "No one draws their own name"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "overlaps counted once, and counting what is left out"
+    },
+    {
+     "number": 6,
+     "title": "The triangle of sums",
+     "standard_term": "Pascal's triangle",
+     "slug": "pascals-triangle",
+     "status": "planned",
+     "brief": "<b>Pascal's triangle</b> lists the numbers C(n, k), and each is the sum of the two above it.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Paths to (3, 4)"
+      },
+      {
+       "k": 2,
+       "name": "Build the triangle"
+      },
+      {
+       "k": 3,
+       "name": "Odd and even"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the triangle of C(n, k), and paths on a grid"
+    },
+    {
+     "number": 7,
+     "title": "Opening the brackets",
+     "standard_term": "binomial theorem",
+     "slug": "binomial-theorem",
+     "status": "planned",
+     "brief": "The <b>binomial theorem</b> opens (a + b)ⁿ, and the number in front of each term is C(n, k).",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Cut the cube"
+      },
+      {
+       "k": 2,
+       "name": "One letter from each bracket"
+      },
+      {
+       "k": 3,
+       "name": "Subsets by size"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the powers of a sum, and the 2ⁿ subsets of a set"
+    },
+    {
+     "number": 8,
+     "title": "Repeats allowed",
+     "standard_term": "combinations with repetition",
+     "slug": "combinations-with-repetition",
+     "status": "planned",
+     "brief": "<b>Combinations with repetition</b> count choices of k from n kinds, where repeats are allowed and order does not matter.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Three scoops"
+      },
+      {
+       "k": 2,
+       "name": "Stars and bars"
+      },
+      {
+       "k": 3,
+       "name": "Two spins, order ignored"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the fourth way to choose, and the table of all four"
+    },
+    {
+     "number": 9,
+     "title": "Alike letters",
+     "standard_term": "multinomial coefficients",
+     "slug": "multinomial-coefficients",
+     "status": "planned",
+     "brief": "A <b>multinomial coefficient</b> counts the orders of n things when some of them are alike.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Shuffle BANANA"
+      },
+      {
+       "k": 2,
+       "name": "Places, letter by letter"
+      },
+      {
+       "k": 3,
+       "name": "Spins with set counts"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "orders of alike things, and choosing places in turn"
+    },
+    {
+     "number": 10,
+     "title": "Two ways round",
+     "standard_term": "double counting",
+     "slug": "double-counting",
+     "status": "planned",
+     "brief": "<b>Double counting</b> counts one collection in two ways, so the two answers must be equal.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Two staircases"
+      },
+      {
+       "k": 2,
+       "name": "Rows or columns"
+      },
+      {
+       "k": 3,
+       "name": "A chair for the committee"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "one collection counted two ways, and the equation it gives"
+    },
+    {
+     "number": 11,
+     "title": "From smaller cases",
+     "standard_term": "recurrence relations",
+     "slug": "recurrence-relations",
+     "status": "planned",
+     "brief": "A <b>recurrence relation</b> finds each count from the counts before it, building big cases from small ones.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Tile the strip"
+      },
+      {
+       "k": 2,
+       "name": "Short and long beats"
+      },
+      {
+       "k": 3,
+       "name": "Chords on the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "counts built step by step from smaller cases"
+    },
+    {
+     "number": 12,
+     "title": "The same when turned",
+     "standard_term": "Burnside's lemma",
+     "slug": "burnsides-lemma",
+     "status": "planned",
+     "brief": "<b>Burnside's lemma</b> counts patterns that turns make alike by averaging the patterns each turn leaves unchanged.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Beads on the dial"
+      },
+      {
+       "k": 2,
+       "name": "Turns that change nothing"
+      },
+      {
+       "k": 3,
+       "name": "Turns and flips"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "when two arrangements count as one"
+    }
+   ],
+   "fruit": [
+    {
+     "title": "Brute force and the birthday bound",
+     "brief": "A good key has too many values to try, and the birthday bound says how soon random values repeat.",
+     "needs": "lessons 1, 2 and 3; Probability lesson 1"
+    }
+   ]
   },
   {
    "slug": "modular-arithmetic",
