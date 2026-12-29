@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="functions">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Transformations of functions: shift and stretch | Sangathika</title>
+<meta name="description" content="Transformations of functions shift, stretch and reflect a graph by changing the input or the output. Slide a bowl, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/functions/transformations-of-functions/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Transformations of functions: shift and stretch">
+<meta property="og:description" content="Transformations of functions shift, stretch and reflect a graph by changing the input or the output. Slide a bowl, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/functions/transformations-of-functions/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/functions-transformations-of-functions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Moving the graph: transformations of functions lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Moving the graph: transformations of functions","description":"Transformations of functions shift, stretch and reflect a graph by changing the input or the output. Slide a bowl, predict, then see why.","url":"https://www.sangathika.com/functions/transformations-of-functions/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"transformation of a function","url":"https://www.sangathika.com/functions/#term-transformation-of-a-function"},{"@type":"DefinedTerm","name":"shift","url":"https://www.sangathika.com/functions/#term-shift"},{"@type":"DefinedTerm","name":"stretch","url":"https://www.sangathika.com/functions/#term-stretch"},{"@type":"DefinedTerm","name":"reflection","url":"https://www.sangathika.com/functions/#term-reflection"},{"@type":"DefinedTerm","name":"even function","url":"https://www.sangathika.com/functions/#term-even-function"},{"@type":"DefinedTerm","name":"odd function","url":"https://www.sangathika.com/functions/#term-odd-function"}],"isPartOf":{"@type":"Course","name":"Functions","url":"https://www.sangathika.com/functions/"},"position":8,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://www.sangathika.com/assets/cards/functions-transformations-of-functions.png","competencyRequired":[{"@type":"DefinedTerm","name":"graph of a function"},{"@type":"DefinedTerm","name":"linear functions"},{"@type":"DefinedTerm","name":"function composition"},{"@type":"DefinedTerm","name":"inverse functions"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Functions","item":"https://www.sangathika.com/functions/"},{"@type":"ListItem","position":3,"name":"Moving the graph: transformations of functions","item":"https://www.sangathika.com/functions/transformations-of-functions/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 8.1 to 8.3 are square canvases on assets/plane.js */
+.plane:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#strCv,#ordCv{max-width:34rem;align-self:center}
+.shelf{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;color:var(--muted);min-width:3.2rem}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Functions</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Functions · lesson 8</p>
+    <h1>Moving the graph: transformations of functions</h1>
+    <p class="idea"><strong>Transformations of functions</strong> shift, stretch and reflect a graph by changing the input or the output.</p>
+    <p class="lede">How do you move a graph without working out every point again? The plate draws the bowl <span class="m">y</span> = <span class="m">x</span><sup>2</sup> as a dashed slate curve, and a grey-blue copy whose lowest point sits on a crimson handle. Drag the handle, or use the two sliders, and watch the copy move. Then predict which rule moves the lowest point 2 to the right.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>The bowl <span class="m">y</span> = <span class="m">x</span><sup>2</sup> has its lowest point at (0, 0). Which rule draws the same bowl with its lowest point at (2, 0), 2 to the right?</p><div class="opts"><button class="opt" type="button"><span class="m">y</span> = (<span class="m">x</span> + 2)<sup>2</sup></button><button class="opt" type="button" data-correct><span class="m">y</span> = (<span class="m">x</span> − 2)<sup>2</sup></button><button class="opt" type="button"><span class="m">y</span> = <span class="m">x</span><sup>2</sup> + 2</button><button class="opt" type="button"><span class="m">y</span> = <span class="m">x</span><sup>2</sup> − 2</button></div><p class="fb" hidden aria-live="polite">(<span class="m">x</span> − 2)<sup>2</sup>. A square is never below 0, and (<span class="m">x</span> − 2)<sup>2</sup> is 0 when <span class="m">x</span> = 2, so its lowest point sits above 2. The minus sign moves the bowl right, the opposite of the way it looks. (<span class="m">x</span> + 2)<sup>2</sup> is 0 at −2, so it moves the bowl left; <span class="m">x</span><sup>2</sup> + 2 and <span class="m">x</span><sup>2</sup> − 2 move it up and down. In the plate, the rule now shows beside every position.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../graph-of-a-function/">lesson 3, drawing the machine: the graph of a function</a>, for graphs; <a href="../function-composition/">lesson 5, one after another: function composition</a>, for chains; and <a href="../inverse-functions/">lesson 7, running backwards: inverse functions</a>, for the undo. Layer 2 also uses <a href="../linear-functions/">lesson 4, straight lines: linear functions</a>.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-machine">machine</a> is a function, read by what it does, and a <a href="../#term-run">run</a> feeds one input in and reads its output. A <a href="../#term-chain">chain</a> is one machine after another, and an <a href="../#term-undo">undo</a> runs a machine backwards.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-8-1">
+    <p class="plate-title"><b>Plate 8.1</b> · Slide the bowl</p>
+    <canvas id="hookCv" class="plane drag" tabindex="0" aria-label="A square grid from −6.2 to 6.2 across and from −4.2 to 8.2 up. The bowl y = x squared is drawn as a dashed slate curve. A grey-blue copy of the bowl has its lowest point on a round crimson handle, which moves the copy. After the prediction, the point (1, 1) of the slate bowl and the point it moved to on the copy are marked and joined."></canvas>
+    <div class="ctl">
+      <label for="hS">Right <output id="hOut">0</output></label>
+      <input type="range" id="hS" min="-4" max="4" step="0.5" value="0">
+    </div>
+    <div class="ctl">
+      <label for="kS">Up <output id="kOut">0</output></label>
+      <input type="range" id="kS" min="-4" max="4" step="0.5" value="0">
+    </div>
+    <dl class="ro">
+      <dt>Lowest point</dt><dd id="hkL"></dd>
+      <dt>Rule</dt><dd id="hkR"></dd>
+      <dt>(1, 1) went to</dt><dd id="hkP"></dd>
+    </dl>
+    <p class="status" id="hookStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 8.1: drag the round crimson handle, the lowest point of the grey-blue bowl, or use the sliders, in steps of 0.5 from −4 to 4. Tab to the plate and the arrow keys move it too. The dashed slate bowl is <span class="m">y</span> = <span class="m">x</span><sup>2</sup>. After the prediction the plate shows the rule of the grey-blue bowl and where the point (1, 1) went.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../what-is-a-function/" title="Lesson 1: The machine" aria-label="Lesson 1: The machine">01</a></li><li class="built"><a href="../domain-and-range/" title="Lesson 2: What goes in, what comes out" aria-label="Lesson 2: What goes in, what comes out">02</a></li><li class="built"><a href="../graph-of-a-function/" title="Lesson 3: Drawing the machine" aria-label="Lesson 3: Drawing the machine">03</a></li><li class="built"><a href="../linear-functions/" title="Lesson 4: Straight lines" aria-label="Lesson 4: Straight lines">04</a></li><li class="built"><a href="../function-composition/" title="Lesson 5: One after another" aria-label="Lesson 5: One after another">05</a></li><li class="built"><a href="../one-to-one-functions/" title="Lesson 6: No two share" aria-label="Lesson 6: No two share">06</a></li><li class="built"><a href="../inverse-functions/" title="Lesson 7: Running backwards" aria-label="Lesson 7: Running backwards">07</a></li><li class="built current"><a href="../transformations-of-functions/" title="Lesson 8: Moving the graph" aria-label="Lesson 8: Moving the graph" aria-current="page">08</a></li><li><span title="Lesson 9: Arches and bowls" aria-label="Lesson 9: Arches and bowls">09</span></li><li class="built"><a href="../piecewise-functions/" title="Lesson 10: Pieces and corners" aria-label="Lesson 10: Pieces and corners">10</a></li><li><span title="Lesson 11: Going up, going down" aria-label="Lesson 11: Going up, going down">11</span></li><li><span title="Lesson 12: How fast it changes" aria-label="Lesson 12: How fast it changes">12</span></li><li><span title="Lesson 13: Two inputs" aria-label="Lesson 13: Two inputs">13</span></li><li><span title="Lesson 14: Lines of equal height" aria-label="Lesson 14: Lines of equal height">14</span></li><li><span title="Lesson 15: Round and round" aria-label="Lesson 15: Round and round">15</span></li><li><span title="Lesson 16: Again and again" aria-label="Lesson 16: Again and again">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 7 and 5</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>The machine <span class="m">g</span>(<span class="m">x</span>) = <span class="m">x</span> − 2 takes 2 away. Which machine is its undo?</p><div class="opts"><button class="opt" type="button" data-correct><span class="m">x</span> + 2</button><button class="opt" type="button"><span class="m">x</span> − 2</button><button class="opt" type="button">2 − <span class="m">x</span></button></div><p class="fb" hidden aria-live="polite"><span class="m">x</span> + 2 puts back the 2 that <span class="m">g</span> took: (<span class="m">x</span> − 2) + 2 = <span class="m">x</span>, as <a href="../inverse-functions/#l1">Layer 1 of lesson 7</a> built undos. Taking 2 again moves 4 away, and 2 − <span class="m">x</span> sends 5 to −3, not back to 7. This lesson needs the undo: a move made on the input of a machine shows on its graph as the undo of that move.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Take <span class="m">f</span>(<span class="m">x</span>) = <span class="m">x</span><sup>2</sup> and <span class="m">g</span>(<span class="m">x</span>) = <span class="m">x</span> − 2. What is <span class="m">f</span>(<span class="m">g</span>(5))?</p><div class="opts"><button class="opt" type="button" data-correct>9</button><button class="opt" type="button">23</button><button class="opt" type="button">3</button></div><p class="fb" hidden aria-live="polite"><span class="m">g</span> runs first, as <a href="../function-composition/#l2">Layer 2 of lesson 5</a> read a chain: <span class="m">g</span>(5) = 3, then <span class="m">f</span>(3) = 9. Running <span class="m">f</span> first gives <span class="m">g</span>(<span class="m">f</span>(5)) = 25 − 2 = 23, and 3 stops halfway. So (<span class="m">x</span> − 2)<sup>2</sup> is the chain “square it” after “take 2”: the input is changed before the square sees it.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>Outputs as they look, inputs in reverse</a></li>
+    <li><a href="#l2"><span>2</span>Every move as a chain</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: moving at work</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: which move first</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: moves that change nothing</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">A change to the output acts as it looks; a change to the input acts in reverse</h2>
+  </div>
+  <div class="prose">
+    <p>The grey-blue bowl in Plate 8.1 is the graph of <span class="m">x</span><sup>2</sup>, moved. Moving, stretching and flipping a graph by changing a function's input or its output are the <strong>transformations of functions</strong>, also called graph transformations. There are two places to make a change: after the machine, on its output, or before it, on its input.</p>
+    <p><strong>On the output.</strong> <span class="m">y</span> = <span class="m">x</span><sup>2</sup> + 3 runs <span class="m">x</span><sup>2</sup> and then adds 3 to every output. Each point of the graph rises by 3: (0, 0) goes to (0, 3), and (1, 1) to (1, 4). A change to the output acts as it looks: + 3 moves the graph up 3.</p>
+    <p><strong>On the input.</strong> <span class="m">y</span> = (<span class="m">x</span> − 2)<sup>2</sup> takes 2 from the input before the square sees it. At the input 2 it squares 0, which is what <span class="m">x</span><sup>2</sup> did at 0. At the input 3 it squares 1, which is what <span class="m">x</span><sup>2</sup> did at 1. The new machine does at each input what the old one did at the input 2 smaller, so every point of the graph appears 2 further right: (0, 0) goes to (2, 0), and (1, 1) to (3, 1). A change to the input acts in reverse. <strong>The minus sign moves the graph right, not left.</strong></p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A late bus, and a graph moved right</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A timetable</p>
+        <h3>Every bus 2 hours late</h3>
+        <p>What the old timetable showed at 8, the new one shows at 10. To read the new timetable at 10, look up the old one at 10 − 2 = 8.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A function</p>
+        <h3>Moved 2 to the right</h3>
+        <p><span class="m">f</span>(<span class="m">x</span> − 2) at the input 10 gives what <span class="m">f</span> gave at 8. Everything the graph does, it does 2 later, and later on the input axis is further right.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both read the old rule 2 earlier, so everything happens later. The comparison breaks at the output. A late bus changes when things happen, never what happens. A graph can also change what comes out: <span class="m">f</span>(<span class="m">x</span>) + 3 changes every output and moves the graph up, a move with nothing to do with time.</p>
+      <p><strong>Stretching.</strong> Multiplying follows the same two rules. 2<span class="m">f</span>(<span class="m">x</span>) doubles every output, so the graph is stretched up by 2, away from the input axis, as it looks. <span class="m">f</span>(2<span class="m">x</span>) doubles the input before <span class="m">f</span> sees it, so at the input 1 it gives what <span class="m">f</span> gave at 2. Every point comes halfway in towards the output axis, and the graph is squeezed to half its width. <strong>This is new: <span class="m">f</span>(2<span class="m">x</span>) is half as wide, not twice as wide.</strong> To stretch the graph sideways to twice its width, write <span class="m">f</span>(<span class="m">x</span> ÷ 2).</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the point (1, 1) lies on the graph of <span class="m">x</span><sup>2</sup>. On the graph of (2<span class="m">x</span>)<sup>2</sup>, which input gives the output 1?</summary>
+    <p>0.5, since (2 × 0.5)<sup>2</sup> = 1<sup>2</sup> = 1. The point (1, 1) came halfway in, to (0.5, 1), so the graph is half as wide. In Plate 8.2, choose <span class="m">x</span><sup>2</sup>, press <span class="m">f</span>(2<span class="m">x</span>) and follow the marked point.</p>
+  </details>
+  <div class="plate" id="plate-8-2">
+    <p class="plate-title"><b>Plate 8.2</b> · Stretch and squeeze</p>
+    <canvas id="strCv" class="plane" aria-label="A square grid from −4.2 to 4.2 both ways. The chosen machine is drawn as a dashed slate curve, and its stretched copy as a solid grey-blue curve. The point (1, 1) of the slate curve is a crimson dot, and the point it moved to on the copy is a grey-blue ring, joined to it by a dashed line."></canvas>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-b="sq" aria-pressed="true"><span class="m">x</span><sup>2</sup></button>
+      <button class="tog" type="button" data-b="rt" aria-pressed="false">√<span class="m">x</span></button>
+    </div>
+    <div class="row" role="group" aria-label="Output, times a">
+      <span class="shelf">OUTPUT</span>
+      <button class="tog" type="button" data-a="-1" aria-pressed="false">−<span class="m">f</span>(<span class="m">x</span>)</button>
+      <button class="tog" type="button" data-a="0.5" aria-pressed="false">0.5<span class="m">f</span>(<span class="m">x</span>)</button>
+      <button class="tog" type="button" data-a="1" aria-pressed="true"><span class="m">f</span>(<span class="m">x</span>)</button>
+      <button class="tog" type="button" data-a="2" aria-pressed="false">2<span class="m">f</span>(<span class="m">x</span>)</button>
+    </div>
+    <div class="row" role="group" aria-label="Input, times c">
+      <span class="shelf">INPUT</span>
+      <button class="tog" type="button" data-c="-1" aria-pressed="false"><span class="m">f</span>(−<span class="m">x</span>)</button>
+      <button class="tog" type="button" data-c="0.5" aria-pressed="false"><span class="m">f</span>(0.5<span class="m">x</span>)</button>
+      <button class="tog" type="button" data-c="1" aria-pressed="true"><span class="m">f</span>(<span class="m">x</span>)</button>
+      <button class="tog" type="button" data-c="2" aria-pressed="false"><span class="m">f</span>(2<span class="m">x</span>)</button>
+    </div>
+    <dl class="ro">
+      <dt>Rule</dt><dd id="srR"></dd>
+      <dt>(1, 1) went to</dt><dd id="srP"></dd>
+      <dt>Shape</dt><dd id="srS"></dd>
+    </dl>
+    <p class="status" id="strStatus" aria-live="polite"></p>
+    <p class="small">Choose a machine, then one change to its output and one to its input. The output row multiplies every output; the input row multiplies the input before the machine sees it. The crimson dot is the point (1, 1), which lies on both machines; the grey-blue ring is where it went.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Which rule moves the graph of a function <span class="m">f</span> 5 to the left?</p><div class="opts"><button class="opt" type="button"><span class="m">y</span> = <span class="m">f</span>(<span class="m">x</span> − 5)</button><button class="opt" type="button" data-correct><span class="m">y</span> = <span class="m">f</span>(<span class="m">x</span> + 5)</button><button class="opt" type="button"><span class="m">y</span> = <span class="m">f</span>(<span class="m">x</span>) − 5</button></div><p class="fb" hidden aria-live="polite"><span class="m">f</span>(<span class="m">x</span> + 5) at the input −5 does what <span class="m">f</span> did at 0, so everything happens 5 earlier, which is 5 to the left. A change to the input acts in reverse: <span class="m">f</span>(<span class="m">x</span> − 5) moves the graph 5 to the right, and <span class="m">f</span>(<span class="m">x</span>) − 5, a change to the output, moves it 5 down.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p><a href="../graph-of-a-function/#l3">Lesson 3's ball</a>, thrown straight up at 20 metres a second, is <span class="m">h</span>(<span class="m">t</span>) = 20<span class="m">t</span> − 5<span class="m">t</span><sup>2</sup> metres high after <span class="m">t</span> seconds, and lands after 4 seconds. A film of the throw plays at double speed, so at time <span class="m">t</span> it shows the height <span class="m">h</span>(2<span class="m">t</span>). When does the ball land in the film?</p><div class="opts"><button class="opt" type="button">After 8 seconds: 2<span class="m">t</span> stretches the graph to twice its width</button><button class="opt" type="button" data-correct>After 2 seconds</button><button class="opt" type="button">After 4 seconds: only the heights change</button></div><p class="fb" hidden aria-live="polite">At <span class="m">t</span> = 2 the film shows <span class="m">h</span>(4) = 0, the landing. Doubling the input squeezes the graph to half its width, so the throw lasts half as long. The heights do not change: the film still shows the top at 20 metres, after 1 second instead of 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Transformations of functions: every move is a chain with a straight-line machine</h2>
+  </div>
+  <div class="prose">
+    <p>For a function <span class="m">f</span> and numbers <span class="m">h</span>, <span class="m">k</span>, <span class="m">a</span> and <span class="m">b</span>, with <span class="m">b</span> not 0, the moves are these.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="mv">
+      <thead><tr><th>Rule</th><th>What the graph does</th></tr></thead>
+      <tbody>
+        <tr><td><span class="m">f</span>(<span class="m">x</span>) + <span class="m">k</span></td><td>moves up by <span class="m">k</span></td></tr>
+        <tr><td><span class="m">f</span>(<span class="m">x</span> − <span class="m">h</span>)</td><td>moves right by <span class="m">h</span></td></tr>
+        <tr><td><span class="m">a</span><span class="m">f</span>(<span class="m">x</span>)</td><td>stretches up by <span class="m">a</span>, away from the input axis</td></tr>
+        <tr><td><span class="m">f</span>(<span class="m">x</span> ÷ <span class="m">b</span>)</td><td>stretches sideways by <span class="m">b</span>, away from the output axis</td></tr>
+        <tr><td>−<span class="m">f</span>(<span class="m">x</span>)</td><td>reflects in the input axis: upside down</td></tr>
+        <tr><td><span class="m">f</span>(−<span class="m">x</span>)</td><td>reflects in the output axis: left to right</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>A negative <span class="m">k</span> or <span class="m">h</span> moves the graph down or left, and a factor between 0 and 1 squeezes instead of stretching. A move with no turning or bending is a <strong><a href="../#term-shift">shift</a></strong>, also called a translation; multiplying by a factor is a <strong><a href="../#term-stretch">stretch</a></strong>; flipping is a <strong><a href="../#term-reflection">reflection</a></strong>.</p>
+    <p><strong>Each move is a chain.</strong> In the words of <a href="../function-composition/#l2">lesson 5</a>, <span class="m">f</span>(<span class="m">x</span>) + <span class="m">k</span> is “add <span class="m">k</span>” after <span class="m">f</span>, and <span class="m">f</span>(<span class="m">x</span> − <span class="m">h</span>) is <span class="m">f</span> after “take <span class="m">h</span>”. Each extra machine is a straight line, from <a href="../linear-functions/">lesson 4</a>. A machine after <span class="m">f</span> changes the outputs, so it acts as it looks.</p>
+    <p><strong>Why the input acts in reverse.</strong> A machine before <span class="m">f</span> moves each point by its undo, from <a href="../inverse-functions/#l2">lesson 7</a>. The point (<span class="m">p</span>, <span class="m">q</span>) lies on the graph of <span class="m">f</span> because <span class="m">f</span>(<span class="m">p</span>) = <span class="m">q</span>. To hand <span class="m">f</span> the input <span class="m">p</span> through “take <span class="m">h</span>”, the new machine must be fed the undo of “take <span class="m">h</span>” at <span class="m">p</span>, which is <span class="m">p</span> + <span class="m">h</span>. So the point moves to (<span class="m">p</span> + <span class="m">h</span>, <span class="m">q</span>), to the right. For <span class="m">f</span>(<span class="m">x</span> ÷ <span class="m">b</span>), the undo of “divide by <span class="m">b</span>” is “multiply by <span class="m">b</span>”, so the point moves to (<span class="m">bp</span>, <span class="m">q</span>), <span class="m">b</span> times as far from the output axis.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: the graph of √<span class="m">x</span> starts at (0, 0) and runs to the right. Which way does the graph of √(−<span class="m">x</span>) run?</summary>
+    <p>To the left. √(−<span class="m">x</span>) takes the inputs of 0 and below, since −<span class="m">x</span> must not be negative: fed −9, it gives √9 = 3. The point (9, 3) moved to (−9, 3), a reflection in the output axis. In Plate 8.2, choose √<span class="m">x</span> and press <span class="m">f</span>(−<span class="m">x</span>).</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains two functions. <code>shiftGraph(f, h, k)</code> makes the machine <span class="m">f</span>(<span class="m">x</span> − <span class="m">h</span>) + <span class="m">k</span>, and <code>stretchGraph(f, a, b)</code> makes <span class="m">a</span><span class="m">f</span>(<span class="m">x</span> ÷ <span class="m">b</span>), with −1 for a reflection. Each runs nothing by itself: it returns a new machine. Plate 8.1 calls the first, Plate 8.2 the second, and Plate 8.3 both.</p>
+<pre><code>var sq = x => x * x;
+var moved = shiftGraph(sq, 2, 1);      // (x − 2)² + 1
+moved(2)                               // 1: the lowest output, now above 2
+moved(0)                               // 5
+stretchGraph(sq, 0.5, 1)(4)            // 8: half of 16
+stretchGraph(sq, 1, 2)(4)              // 4: (4 ÷ 2)², so (2, 4) moved out to (4, 4)
+stretchGraph(Math.sqrt, 1, -1)(-9)     // 3: √(−x) takes the negative inputs</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The graph of <span class="m">f</span> passes through (2, 5). Which point lies on the graph of <span class="m">y</span> = −<span class="m">f</span>(<span class="m">x</span>)?</p><div class="opts"><button class="opt" type="button">(−2, 5), its mirror in the output axis</button><button class="opt" type="button" data-correct>(2, −5)</button><button class="opt" type="button">(−2, −5)</button></div><p class="fb" hidden aria-live="polite">−<span class="m">f</span>(<span class="m">x</span>) changes the sign of every output and leaves every input alone, so the output 5 at the input 2 becomes −5. The graph turns upside down, a reflection in the input axis. (−2, 5) is the point of <span class="m">f</span>(−<span class="m">x</span>), the reflection in the output axis, and (−2, −5) makes both reflections.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>The point (3, 9) lies on the graph of <span class="m">x</span><sup>2</sup>. Where does it go on the graph of <span class="m">y</span> = 2<span class="m">x</span><sup>2</sup>?</p><div class="opts"><button class="opt" type="button">(6, 9)</button><button class="opt" type="button" data-correct>(3, 18)</button><button class="opt" type="button">(6, 18)</button></div><p class="fb" hidden aria-live="polite">2<span class="m">f</span>(<span class="m">x</span>) doubles the output and leaves the input alone: at the input 3 it gives 2 × 9 = 18. The graph is stretched up, not sideways. (6, 9) is where the point goes on <span class="m">f</span>(<span class="m">x</span> ÷ 2), stretched sideways, and (6, 18) doubles both numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: standard scores and temperature scales as moves; which move to make first, and when the order matters; and the graphs that a move leaves unchanged. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Moving at work: standard scores and temperature scales</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Read a standard score and a temperature scale as a shift and a stretch, and see why a shift never changes a shape.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Standard scores.</strong> <a href="../../statistics/standard-scores/#l2">Statistics lesson 5, standard scores</a>, turned the fifteen's marks into standard scores with <span class="m">z</span> = (<span class="m">x</span> − 60) ÷ 16: take away the mean, 60, then divide by the standard deviation, 16. Read as a machine, that is a shift and then a squeeze. Every mark moves 60 down the number line, so the middle sits at 0, and every distance is divided by 16, so one standard deviation becomes 1.</p>
+    <p><strong>A shift keeps the shape.</strong> Adding the same amount to every value moves the whole list together. Every gap between two values stays as it was, so the spread and the shape do not change; only the place where the list sits changes. A stretch multiplies every gap by the same number, so it changes the spread and still keeps the shape. That is why the fifteen's marks still lean left in standard units.</p>
+    <p><strong>Temperatures.</strong> <a href="../linear-functions/#l3">Lesson 4's rule</a>, °F = 1.8 × °C + 32, is a stretch by 1.8 and then a shift up by 32. The order is part of the rule: shifting first and stretching after gives 1.8 × (°C + 32), a different machine.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: turn 20 °C into Fahrenheit in the wrong order, adding 32 first and then multiplying by 1.8. How far off is the answer?</summary>
+    <p>25.6 degrees too high: 1.8 × 52 = 93.6, against the right 1.8 × 20 + 32 = 68. The stretch also stretches the 32 that was added first, and 1.8 × 32 − 32 = 25.6, so every reading comes out 25.6 too high. Layer 4 says when the order of two moves matters.</p>
+  </details>
+  <div class="prose">
+    <p><strong>Waves.</strong> The Trigonometry leaf, still to be written, moves waves by the same rules: a wave shifted sideways starts later, and a wave squeezed sideways repeats sooner.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>The fifteen's marks have standard deviation 16. A teacher adds 5 marks to every student's mark. What is the standard deviation now?</p><div class="opts"><button class="opt" type="button">21</button><button class="opt" type="button" data-correct>16</button><button class="opt" type="button">80</button></div><p class="fb" hidden aria-live="polite">Adding 5 is a shift: every mark and the mean move up together, from 60 to 65, so every distance from the mean stays the same, and so does the standard deviation, 16. A shift changes where the list sits, never its spread or its shape. Multiplying every mark by 5, a stretch, would make it 80.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Which move first: when the order of two moves matters</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Make two moves in both orders, and find when the order matters and when it never does.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Two moves on the output.</strong> Stretch <span class="m">x</span><sup>2</sup> up by 2 and then move it up 1, and you get 2<span class="m">x</span><sup>2</sup> + 1. Move it up 1 first and then stretch it, and the stretch doubles the 1 as well: 2(<span class="m">x</span><sup>2</sup> + 1) = 2<span class="m">x</span><sup>2</sup> + 2. The lowest points are (0, 1) and (0, 2). The order matters.</p>
+    <p><strong>Two moves on the input.</strong> The same happens inside the brackets. <span class="m">f</span>(2<span class="m">x</span> + 4) is <span class="m">f</span> moved left 4 and then squeezed by 2. It is also <span class="m">f</span> squeezed by 2 and then moved left only 2, since 2<span class="m">x</span> + 4 = 2(<span class="m">x</span> + 2): a squeeze also squeezes a shift made before it.</p>
+    <p><strong>One move on each side.</strong> A move on the input and a move on the output never meet. One runs before <span class="m">f</span> and the other after it, as in a chain of three machines from <a href="../function-composition/#l4">lesson 5</a>, where brackets never matter. Moving right 3 and stretching up by 2 give 2<span class="m">f</span>(<span class="m">x</span> − 3) in either order.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 8.3, <span class="m">x</span><sup>2</sup> moves right 1 and is then squeezed by 2. Where is the lowest point? And in the other order?</summary>
+    <p>(0.5, 0), and then (1, 0). Right 1 and then the squeeze give (2<span class="m">x</span> − 1)<sup>2</sup>, which is 0 at 0.5: the squeeze pulled the shift halfway back. The squeeze and then right 1 give (2(<span class="m">x</span> − 1))<sup>2</sup>, which is 0 at 1.</p>
+  </details>
+  <div class="plate" id="plate-8-3">
+    <p class="plate-title"><b>Plate 8.3</b> · Which move first?</p>
+    <canvas id="ordCv" class="plane" aria-label="A square grid from −4.2 to 4.2 both ways. The bowl y = x squared is a dashed slate curve. The bowl after the two chosen moves, in the chosen order, is a solid grey-blue curve with its turning point marked. On request, the other order is a dashed grey-blue curve with its turning point ringed. When the two orders agree, the curve is green."></canvas>
+    <div class="row" role="group" aria-label="First move">
+      <span class="shelf">FIRST</span>
+      <button class="tog" type="button" data-m1="up" aria-pressed="false">Up 1</button>
+      <button class="tog" type="button" data-m1="st" aria-pressed="true">Stretch up by 2</button>
+      <button class="tog" type="button" data-m1="fl" aria-pressed="false">Upside down</button>
+      <button class="tog" type="button" data-m1="rt" aria-pressed="false">Right 1</button>
+      <button class="tog" type="button" data-m1="sz" aria-pressed="false">Squeeze by 2</button>
+    </div>
+    <div class="row" role="group" aria-label="Second move">
+      <span class="shelf">THEN</span>
+      <button class="tog" type="button" data-m2="up" aria-pressed="true">Up 1</button>
+      <button class="tog" type="button" data-m2="st" aria-pressed="false">Stretch up by 2</button>
+      <button class="tog" type="button" data-m2="fl" aria-pressed="false">Upside down</button>
+      <button class="tog" type="button" data-m2="rt" aria-pressed="false">Right 1</button>
+      <button class="tog" type="button" data-m2="sz" aria-pressed="false">Squeeze by 2</button>
+    </div>
+    <div class="row" style="margin-top:.5rem">
+      <button class="tog" type="button" id="otherBtn" aria-pressed="false">Show the other order</button>
+    </div>
+    <dl class="ro">
+      <dt>This order</dt><dd id="odA"></dd>
+      <dt>Other order</dt><dd id="odB"></dd>
+      <dt>Turning points</dt><dd id="odT"></dd>
+    </dl>
+    <p class="status" id="ordStatus" aria-live="polite"></p>
+    <p class="small">Choose a first move and a second move for the bowl <span class="m">x</span><sup>2</sup>. Up 1, Stretch up by 2 and Upside down change the output; Right 1 and Squeeze by 2 change the input. The readouts give the rule for both orders; Show the other order draws it too.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>The bowl <span class="m">x</span><sup>2</sup> is stretched up by 3 and moved up 2. Which order puts its lowest point at (0, 6)?</p><div class="opts"><button class="opt" type="button">Stretch first, then move up 2</button><button class="opt" type="button" data-correct>Move up 2 first, then stretch</button><button class="opt" type="button">Either order: a shift and a stretch never interfere</button></div><p class="fb" hidden aria-live="polite">Moving up first gives <span class="m">x</span><sup>2</sup> + 2, and the stretch then triples the 2 as well: 3(<span class="m">x</span><sup>2</sup> + 2) = 3<span class="m">x</span><sup>2</sup> + 6. Stretching first gives 3<span class="m">x</span><sup>2</sup> + 2, with its lowest point at (0, 2). Both moves change the output here, so the order matters; only a move on the input and a move on the output never interfere.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Moves that change nothing: even and odd functions</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Find the graphs that a reflection leaves unchanged, and see one bowl made by two different moves.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>A mirror that changes nothing.</strong> Reflect <span class="m">x</span><sup>2</sup> left to right and you get (−<span class="m">x</span>)<sup>2</sup> = <span class="m">x</span><sup>2</sup>: the same graph. A function with <span class="m">f</span>(−<span class="m">x</span>) = <span class="m">f</span>(<span class="m">x</span>) for every input is an <strong><a href="../#term-even-function">even function</a></strong>, and its graph is its own mirror image in the output axis.</p>
+    <p><strong>A half turn that changes nothing.</strong> A function with <span class="m">f</span>(−<span class="m">x</span>) = −<span class="m">f</span>(<span class="m">x</span>) for every input is an <strong><a href="../#term-odd-function">odd function</a></strong>. Its graph looks the same after a half turn about the origin. <span class="m">x</span>, <span class="m">x</span><sup>3</sup> and 1 ÷ <span class="m">x</span> are odd. The names come from the powers: <span class="m">x</span><sup>2</sup> and <span class="m">x</span><sup>4</sup> are even, <span class="m">x</span> and <span class="m">x</span><sup>3</sup> odd.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: which leaves the graph of <span class="m">x</span><sup>3</sup> unchanged: <span class="m">f</span>(−<span class="m">x</span>) alone, −<span class="m">f</span>(<span class="m">x</span>) alone, or both together?</summary>
+    <p>Both together. (−<span class="m">x</span>)<sup>3</sup> = −<span class="m">x</span><sup>3</sup> flips the rising curve into a falling one, and the second flip puts it back: −(−<span class="m">x</span><sup>3</sup>) = <span class="m">x</span><sup>3</sup>. The two reflections together are the half turn.</p>
+  </details>
+  <div class="prose">
+    <p><strong>A shift that changes nothing.</strong> No shift leaves <span class="m">x</span><sup>2</sup> unchanged, because its lowest point would move. A graph that a sideways shift leaves unchanged repeats itself. Lesson 15 of this leaf, round and round, still to be written, calls such a machine periodic.</p>
+    <p><strong>Two moves, one bowl.</strong> (<span class="m">x</span> ÷ 2)<sup>2</sup> = <span class="m">x</span><sup>2</sup> ÷ 4. So stretching <span class="m">x</span><sup>2</sup> sideways by 2 draws the same bowl as squashing it to a quarter of its height. The bowl has no mark to show which move was made, but one point does. Sideways, (1, 1) goes to (2, 1); squashed, it goes to (1, 0.25). Both points lie on the same curve.</p>
+  </div>
+  <p class="oneline">Transformations of functions move a graph by changing the input or the output. A change to the output, <span class="m">f</span>(<span class="m">x</span>) + <span class="m">k</span> or <span class="m">a</span><span class="m">f</span>(<span class="m">x</span>), acts as it looks. A change to the input, <span class="m">f</span>(<span class="m">x</span> − <span class="m">h</span>) or <span class="m">f</span>(<span class="m">x</span> ÷ <span class="m">b</span>), acts in reverse, because each point moves by its undo. A minus sign reflects. Two moves on the same side depend on their order.</p>
+    </div>
+  </details>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-8-1" data-level="seed" data-mode="ordered" data-answer="-3, -3">
+  <div class="chead"><span class="chip seed">Seed</span><h3>The lowest point, moved</h3></div>
+  <p class="needs">Needs: this lesson (the moves, Layer 2).</p>
+  <p>The graph of a function <span class="m">f</span> has its lowest point at (2, 1). Where is the lowest point of the graph of <span class="m">y</span> = <span class="m">f</span>(<span class="m">x</span> + 5) − 4? Commit its two coordinates.</p>
+  <form class="commit"><label><span>The lowest point, input then output</span><input name="a" type="text" inputmode="text" autocomplete="off" placeholder="input, output"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Which change is made on the input, and which on the output?</p></details><details class="hint"><summary>Hint 2</summary><p><span class="m">f</span>(<span class="m">x</span> + 5) moves the graph 5 to the left, and − 4 moves it 4 down.</p></details><details class="hint"><summary>Hint 3</summary><p>Move the point (2, 1) by both.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>(2 − 5, 1 − 4) = <strong>(−3, −3)</strong>. Check: at the input −3, <span class="m">f</span>(<span class="m">x</span> + 5) − 4 = <span class="m">f</span>(2) − 4 = 1 − 4 = −3, and since 1 is the lowest output of <span class="m">f</span>, −3 is the lowest output of the new machine.</p><p>The reframe is that the rule of <span class="m">f</span> is never needed. A shift moves every point by the same amount, the lowest point with the rest, and it stays the lowest because every output moved down by the same 4. The usual slip moves the point right, to (7, −3).</p></details>
+</article>
+<article class="challenge" id="challenge-8-2" data-level="branch" data-mode="number" data-answer="-3">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Where the moved bowl crosses</h3></div>
+  <p class="needs">Needs: this lesson (the moves, Layer 2, and their order, Layer 4).</p>
+  <p>Take the bowl <span class="m">x</span><sup>2</sup>. Stretch it up by 3, then move it 1 to the right and 6 down. At what output does the new graph cross the output axis?</p>
+  <form class="commit"><label><span>The output where it crosses</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write the rule one move at a time: first the stretch, then the two shifts.</p></details><details class="hint"><summary>Hint 2</summary><p>Stretched up by 3, the bowl is 3<span class="m">x</span><sup>2</sup>. Moved right 1 and down 6, it is 3(<span class="m">x</span> − 1)<sup>2</sup> − 6.</p></details><details class="hint"><summary>Hint 3</summary><p>The graph crosses the output axis where the input is 0.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>3(0 − 1)<sup>2</sup> − 6 = 3 − 6 = <strong>−3</strong>.</p><p>The reframe is that crossing the output axis means the output at the input 0. The order of the moves matters in one place. The stretch and the move right do not interfere, since one acts on the output and the other on the input. The stretch and the move down do: moving down 6 first and stretching after would give 3((<span class="m">x</span> − 1)<sup>2</sup> − 6) = 3(<span class="m">x</span> − 1)<sup>2</sup> − 18, which crosses at −15. The moved bowl's lowest point is (1, −6).</p></details>
+</article>
+<article class="challenge" id="challenge-8-3" data-level="canopy" data-mode="number" data-answer="53.125" data-tolerance="0.01">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>A fair rescale</h3></div>
+  <p class="needs">Needs: this lesson (the moves, Layers 2 and 3), <a href="../../statistics/standard-deviation/">Statistics lesson 2, standard deviation</a>, and <a href="../../statistics/standard-scores/">lesson 5, standard scores</a>.</p>
+  <p>The fifteen are the weekly study hours and module marks of fifteen invented students, from <a href="../../statistics/mean-and-median/">Statistics lesson 1</a> (synthetic data, CC0). Their marks have mean 60 and standard deviation 16. A department wants marks with mean 70 and standard deviation 10, so it changes every mark by one straight-line machine, mark ↦ <span class="m">a</span> × mark + <span class="m">c</span>, with <span class="m">a</span> above 0. What does student 2's mark of 33 become?</p>
+  <form class="commit"><label><span>Student 2's new mark</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Build the machine as a chain of moves. Which moves take the mean 60 to 70 and the spread 16 to 10?</p></details><details class="hint"><summary>Hint 2</summary><p>Shift and squeeze to standard scores first, <span class="m">z</span> = (mark − 60) ÷ 16. Then stretch by 10 and shift up by 70.</p></details><details class="hint"><summary>Hint 3</summary><p>Student 2's standard score is (33 − 60) ÷ 16.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The standard score is −27 ÷ 16 = −1.6875, and 70 + 10 × (−1.6875) = <strong>53.125</strong>. As one machine, <span class="m">a</span> = 10 ÷ 16 = 0.625 and <span class="m">c</span> = 70 − 0.625 × 60 = 32.5, so 0.625 × 33 + 32.5 = 53.125.</p><p>The reframe is that the rescale is four moves: a shift and a squeeze to standard units, then a stretch and a shift out of them. Every new mark has the same standard score as the old one, so the rescale changes the ruler, not who is above whom. A shift moves the mean and leaves the spread; the stretch by 0.625 multiplies every distance from the mean, so the standard deviation becomes 0.625 × 16 = 10. The order matters here too: adding 10 first and multiplying by 0.625 after would put the mean at 0.625 × 70 = 43.75.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 9, arches and bowls</b></p>
+  <p>This lesson moved, stretched and reflected graphs: a change to the output acts as it looks, and a change to the input acts in reverse, because each point moves by the undo of the change. Lesson 9 of this leaf, arches and bowls: quadratic functions, is the next to be written. It studies every bowl and arch that <span class="m">x</span><sup>2</sup> can be moved and stretched into.</p>
+  <p class="exit">A ball thrown up rises, then falls. What kind of function makes that arch?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the eighth lesson of the Functions leaf and closes its part on chaining and undoing. Lesson 7 ended by asking how the graphs of <span class="m">f</span>(<span class="m">x</span> − 2) and <span class="m">f</span>(<span class="m">x</span>) + 2 differ from the graph of <span class="m">f</span>. This lesson answers with two rules: a change to the output acts as it looks, and a change to the input acts in reverse, because each point of the graph moves by the undo of the change (lesson 7). Every move is read as a chain with a straight-line machine (lessons 4 and 5). Its warm-up draws on lesson 7 (the undo of <span class="m">x</span> − 2) and lesson 5 (which machine of <span class="m">f</span>(<span class="m">g</span>(5)) runs first), the two ideas that the reverse rule stands on. Lesson 9, quadratic functions, is not built, so the bowl <span class="m">x</span><sup>2</sup> is used without its theory and lesson 9 is named in plain text.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 8.1 has the learner drag the lowest point of a copy of <span class="m">x</span><sup>2</sup> before any rule is shown; the rule and the moved point (1, 1) open only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which rule moves the lowest point 2 to the right; Layer 1 asks which input gives 1 on (2<span class="m">x</span>)<sup>2</sup> (Plate 8.2); Layer 2 asks which way √(−<span class="m">x</span>) runs (Plate 8.2); Layer 3 asks how far off the wrong order of the Fahrenheit rule is; Layer 4 asks where the lowest points of the two orders of a shift and a squeeze lie (Plate 8.3); Layer 5 asks which reflections leave <span class="m">x</span><sup>3</sup> unchanged.</li>
+      <li><strong>Misconception first.</strong> “<span class="m">f</span>(<span class="m">x</span> − 2) moves the graph left” is cleared by the hook and Layer 1, with a pair, a timetable with every bus 2 hours late against a graph moved right, which breaks at the output (a delay never changes what happens, while a graph can also move up); tested by Check 1. “<span class="m">f</span>(2<span class="m">x</span>) is twice as wide” is cleared in Layer 1 and tested by Check 2 with lesson 3's ball on film at double speed.</li>
+      <li><strong>Principle.</strong> Two places to change a machine, after it and before it; the output change acts as it looks and the input change in reverse; stretching follows the same two rules; the names transformations of functions and graph transformations.</li>
+      <li><strong>Statement.</strong> The six moves in a table; shift (translation), stretch and reflection; each move a chain with a straight-line machine (lessons 4 and 5); the reason the input acts in reverse, the point (<span class="m">p</span>, <span class="m">q</span>) moving by the undo (lesson 7). sam.js gains <code>shiftGraph</code> and <code>stretchGraph</code>, each returning a new machine.</li>
+      <li><strong>Application.</strong> Statistics lesson 5's standard score as a shift and then a squeeze, with the meeting point linked both ways; a shift keeps the spread and the shape; the Fahrenheit rule of lesson 4 as a stretch and then a shift, and its wrong order (always 25.6 too high); waves named in plain text for Trigonometry.</li>
+      <li><strong>Specifics.</strong> The order of two moves: two output moves and two input moves depend on their order, while one move on each side never does (lesson 5's brackets); <span class="m">f</span>(2<span class="m">x</span> + 4) read both ways.</li>
+      <li><strong>Exploration.</strong> Even and odd functions as the graphs a reflection, or two, leave unchanged; a sideways shift that leaves a graph unchanged, with lesson 15 named in plain text; one bowl made by two different moves, (<span class="m">x</span> ÷ 2)<sup>2</sup> = <span class="m">x</span><sup>2</sup> ÷ 4, told apart only by following a point.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: <span class="m">f</span>(<span class="m">x</span> − 2) moves left. Q2: <span class="m">f</span>(2<span class="m">x</span>) is twice as wide. Q3: −<span class="m">f</span>(<span class="m">x</span>) reflects in the output axis. Q4: 2<span class="m">f</span>(<span class="m">x</span>) doubles <span class="m">x</span>. Q5: a shift changes the shape. Q6: the order of a shift and a stretch never matters.</li>
+      <li><strong>Challenges.</strong> Seed 8.1 is hard because the rule of <span class="m">f</span> is not given: the learner must see that a shift carries the lowest point with every other point, and the natural slip moves it right, to (7, −3). Branch 8.2 is hard because it combines a stretch with two shifts and asks a question the page never asked, the output at the input 0; its solution shows which of the three moves depend on their order. Canopy 8.3 is hard because it crosses into Statistics: the rescale is a chain of four moves through standard units, and the learner must build the straight-line machine from a wanted mean and spread; the answer is 53.125, and the solution shows that the wrong order puts the mean at 43.75.</li>
+      <li><strong>Plate purposes.</strong> Plate 8.1: the lowest point of a copy of <span class="m">x</span><sup>2</sup> dragged anywhere, so that a shift is felt before it is written; after the prediction, the rule and the moved point (1, 1). Plate 8.2: one change to the output and one to the input of <span class="m">x</span><sup>2</sup> or √<span class="m">x</span>, with the point (1, 1) followed, so that multiplying the input is seen to squeeze and −<span class="m">x</span> to flip. Plate 8.3: two moves of <span class="m">x</span><sup>2</sup> in both orders, with both rules, so that the learner finds which pairs depend on their order.</li>
+      <li><strong>Choices recorded.</strong> The point being moved is crimson; the moved graph and the moved point grey-blue; the starting graph and the axes slate; two orders that agree green, as the leaf's roadmap sets. No plate stretches by 3 or moves down 6, and none shows the fifteen, so no plate gives a challenge away. The demo first planned as “Slide the arch” is named “Slide the bowl”, since <span class="m">x</span><sup>2</sup> opens upwards. Every number on the page was computed by script, and the In code results were run against the library.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 8.1 to 8.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (graphPoints, shiftGraph, stretchGraph). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+/* a number for people: a true minus sign, at most 2 decimals, and an approximately sign when rounded */
+function num(x){
+  var r = Math.round(x * 100) / 100, s = P.fmt(x, 2);
+  return (Math.abs(x - r) > 1e-9 ? '\u2248 ' : '') + s;
+}
+function pt(a, b){ return '(' + num(a) + ', ' + num(b) + ')'; }
+function keys(cv, step){
+  cv.addEventListener('keydown', function(e){
+    var dx = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+    var dy = e.key === 'ArrowDown' ? -1 : e.key === 'ArrowUp' ? 1 : 0;
+    if (dx || dy){ e.preventDefault(); step(dx, dy, e.shiftKey); }
+  });
+}
+function strokePath(pl, pts, col, w, o){
+  o = o || {};
+  var c = pl.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (o.dash) c.setLineDash(o.dash);
+  c.beginPath();
+  var pen = false;
+  pts.forEach(function(p){
+    if (!p){ pen = false; return; }
+    if (!pen){ c.moveTo(pl.X(p[0]), pl.Y(p[1])); pen = true; } else c.lineTo(pl.X(p[0]), pl.Y(p[1]));
+  });
+  c.stroke(); c.restore();
+}
+/* the points of a graph that lie inside the plate (with a margin); a break where it leaves */
+function inside(pl, p){ var r = pl.r, m = (r.x1 - r.x0) * 0.2; return p[0] >= r.x0 - m && p[0] <= r.x1 + m && p[1] >= r.y0 - m && p[1] <= r.y1 + m; }
+function curve(pl, f){
+  var out = [];
+  graphPoints(f, pl.r.x0, pl.r.x1, 900).forEach(function(p){
+    if (inside(pl, p)) out.push(p); else if (out.length && out[out.length - 1]) out.push(null);
+  });
+  return out;
+}
+function sq(x){ return x * x; }
+/* "x − 2" or "x + 2" or "x" */
+function minusH(h){ return h === 0 ? 'x' : 'x ' + (h > 0 ? '\u2212 ' : '+ ') + num(Math.abs(h)); }
+function plusK(k){ return k === 0 ? '' : (k > 0 ? ' + ' : ' \u2212 ') + num(Math.abs(k)); }
+
+/* ========== Plate 8.1: slide the bowl ========== */
+(function(){
+  var cv = $('hookCv'), pl = new P.Plane(cv, { x0: -6.2, x1: 6.2, y0: -4.2, y1: 8.2 });
+  var st = $('hookStatus'), hS = $('hS'), kS = $('kS');
+  var h = 0, k = 0, predicted = false;
+  function rule(){ return 'y = ' + (h === 0 ? 'x\u00b2' : '(' + minusH(h) + ')\u00b2') + plusK(k); }
+  function draw(){
+    var g = shiftGraph(sq, h, k);
+    pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    strokePath(pl, curve(pl, sq), C.res, 2.25, { dash: [8, 6] });
+    strokePath(pl, curve(pl, g), C.av, 3);
+    if (predicted){
+      pl.line(1, 1, 1 + h, g(1 + h), C.av, { w: 1.75, dash: [5, 5] });
+      pl.dot(1, 1, 5.5, C.res, { ring: true, fill: C.surface, lw: 2.5 });
+      pl.dot(1 + h, g(1 + h), 6.5, C.av);
+    }
+    pl.dot(h, k, 11, C.v, { ring: true, fill: C.v, lw: 3 });
+    pl.dot(h, k, 4, C.paper);
+    hS.value = String(h); kS.value = String(k);
+    $('hOut').textContent = num(h); $('kOut').textContent = num(k);
+    $('hkL').textContent = pt(h, k);
+    if (!predicted){
+      $('hkR').textContent = 'predict first'; $('hkP').textContent = 'predict first';
+      st.className = 'status';
+      st.textContent = 'The lowest point of the grey-blue bowl is at ' + pt(h, k) + '. Which rule draws this bowl? Answer the prediction above to see.';
+      return;
+    }
+    $('hkR').textContent = rule();
+    $('hkP').textContent = pt(1 + h, 1 + k);
+    if (h === 0 && k === 0){
+      st.className = 'status';
+      st.textContent = 'The grey-blue bowl sits on the slate one: y = x\u00b2, with nothing moved. Drag the crimson handle.';
+      return;
+    }
+    st.className = 'status on';
+    st.textContent = 'The rule is ' + rule() + '. ' +
+      (h === 0 ? 'Nothing changes the input, so the bowl has not moved sideways. ' :
+        'At the input ' + num(h) + ' the bracket is ' + num(h) + (h > 0 ? ' \u2212 ' : ' + ') + num(Math.abs(h)) + ' = 0, so the square is 0, the lowest it can be: ' + (h > 0 ? 'the minus sign moved the bowl right. ' : 'the plus sign moved the bowl left. ')) +
+      'Every point of x\u00b2 moved ' + (h === 0 ? '' : num(Math.abs(h)) + (h > 0 ? ' right' : ' left')) + (h !== 0 && k !== 0 ? ' and ' : '') + (k === 0 ? '' : num(Math.abs(k)) + (k > 0 ? ' up' : ' down')) + ': (1, 1) is now ' + pt(1 + h, 1 + k) + '.';
+  }
+  function snap(v){ return Math.round(P.clamp(v, -4, 4) * 2) / 2 || 0; }
+  function set(nh, nk){ h = snap(nh); k = snap(nk); draw(); }
+  P.draggable(pl, function(){ return [{ id: 'v', x: h, y: k }]; }, function(id, px, py){ set(px, py); });
+  keys(cv, function(dx, dy, shift){ var s = shift ? 1 : 0.5; set(h + dx * s, k + dy * s); });
+  hS.addEventListener('input', function(){ set(Number(hS.value), k); });
+  kS.addEventListener('input', function(){ set(h, Number(kS.value)); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ if (predicted) return; predicted = true; draw(); }); });
+  P.watch(cv, draw);
+  draw();
+})();
+
+/* ========== Plate 8.2: stretch and squeeze ========== */
+(function(){
+  var cv = $('strCv'), pl = new P.Plane(cv, { x0: -4.2, x1: 4.2, y0: -4.2, y1: 4.2 });
+  var st = $('strStatus'), bb = all('#plate-8-2 [data-b]'), ab = all('#plate-8-2 [data-a]'), cb = all('#plate-8-2 [data-c]');
+  var B = { sq: { name: 'x\u00b2', f: sq }, rt: { name: '\u221ax', f: Math.sqrt } };
+  var base = 'sq', a = 1, c = 1;
+  function inner(){ return c === 1 ? 'x' : c === -1 ? '\u2212x' : num(c) + 'x'; }
+  function rule(){ return 'y = ' + (a === 1 ? '' : a === -1 ? '\u2212' : num(a)) + 'f(' + inner() + ')'; }
+  function draw(){
+    var f = B[base].f, g = stretchGraph(f, a, 1 / c), px = 1 / c, py = a;
+    pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    strokePath(pl, curve(pl, f), C.res, 2.25, { dash: [8, 6] });
+    strokePath(pl, curve(pl, g), C.av, 3);
+    if (px !== 1 || py !== 1) pl.line(1, 1, px, g(px), C.av, { w: 1.75, dash: [5, 5] });
+    pl.dot(1, 1, 6, C.v);
+    pl.dot(px, g(px), 7.5, C.av, { ring: true, fill: C.surface, lw: 3 });
+    press(bb, 'data-b', base); press(ab, 'data-a', a); press(cb, 'data-c', c);
+    $('srR').textContent = rule() + ', with f(x) = ' + B[base].name;
+    $('srP').textContent = pt(px, py);
+    var tall = a === 2 ? 'twice as tall' : a === 0.5 ? 'half as tall' : a === -1 ? 'upside down' : 'as tall';
+    var wide = c === 2 ? 'half as wide' : c === 0.5 ? 'twice as wide' : c === -1 ? 'flipped left to right' : 'as wide';
+    $('srS').textContent = tall + ', ' + wide;
+    var parts = [];
+    if (a !== 1) parts.push(a === -1 ? 'every output changes sign, so the graph turns upside down, a reflection in the input axis' :
+      'every output is multiplied by ' + num(a) + ', so the graph is ' + (a > 1 ? 'stretched up' : 'squashed down') + ', as it looks');
+    if (c !== 1) parts.push(c === -1 ? 'the input changes sign before f sees it, so the graph flips left to right, a reflection in the output axis' :
+      'the input is multiplied by ' + num(c) + ' before f sees it, so f reaches at ' + num(1 / c) + ' what it reached at 1, and the graph is ' + (c > 1 ? 'squeezed to half its width' : 'stretched to twice its width') + ', the reverse of the way it looks');
+    st.className = 'status' + (parts.length ? ' on' : '');
+    st.textContent = parts.length ? 'In ' + rule() + ', ' + parts.join('; and ') + '. The point (1, 1) went to ' + pt(px, py) + '.' :
+      'With nothing changed, the grey-blue graph sits on the slate one. Press a change to the output or to the input.';
+  }
+  bb.forEach(function(b){ b.addEventListener('click', function(){ base = b.getAttribute('data-b'); draw(); }); });
+  ab.forEach(function(b){ b.addEventListener('click', function(){ a = Number(b.getAttribute('data-a')); draw(); }); });
+  cb.forEach(function(b){ b.addEventListener('click', function(){ c = Number(b.getAttribute('data-c')); draw(); }); });
+  P.watch(cv, draw);
+  draw();
+})();
+
+/* ========== Plate 8.3: which move first? ========== */
+(function(){
+  var cv = $('ordCv'), pl = new P.Plane(cv, { x0: -4.2, x1: 4.2, y0: -4.2, y1: 4.2 });
+  var st = $('ordStatus'), b1 = all('#plate-8-3 [data-m1]'), b2 = all('#plate-8-3 [data-m2]'), ob = $('otherBtn');
+  /* each move changes the machine and its rule y = A(Bx + C)\u00b2 + D */
+  var M = {
+    up: { out: true,  name: 'up 1',            f: function(g){ return shiftGraph(g, 0, 1); },   s: function(r){ return { A: r.A, B: r.B, C: r.C, D: r.D + 1 }; } },
+    st: { out: true,  name: 'stretch up by 2', f: function(g){ return stretchGraph(g, 2, 1); }, s: function(r){ return { A: 2 * r.A, B: r.B, C: r.C, D: 2 * r.D }; } },
+    fl: { out: true,  name: 'upside down',     f: function(g){ return stretchGraph(g, -1, 1); }, s: function(r){ return { A: -r.A, B: r.B, C: r.C, D: -r.D }; } },
+    rt: { out: false, name: 'right 1',         f: function(g){ return shiftGraph(g, 1, 0); },   s: function(r){ return { A: r.A, B: r.B, C: r.C - r.B, D: r.D }; } },
+    sz: { out: false, name: 'squeeze by 2',    f: function(g){ return stretchGraph(g, 1, 0.5); }, s: function(r){ return { A: r.A, B: 2 * r.B, C: r.C, D: r.D }; } }
+  };
+  var m1 = 'st', m2 = 'up', other = false;
+  function z(v){ return v === 0 ? 0 : v; }
+  function ruleText(r){
+    var inside = (r.B === 1 ? 'x' : num(r.B) + 'x') + (r.C === 0 ? '' : (r.C > 0 ? ' + ' : ' \u2212 ') + num(Math.abs(r.C)));
+    var sqr = (r.B === 1 && r.C === 0) ? 'x\u00b2' : '(' + inside + ')\u00b2';
+    var lead = r.A === 1 ? '' : r.A === -1 ? '\u2212' : num(r.A);
+    return 'y = ' + lead + sqr + plusK(z(r.D));
+  }
+  function turn(r){ return [z(-r.C / r.B), z(r.D)]; }
+  function same(r, q){ return r.A === q.A && r.B === q.B && r.C === q.C && r.D === q.D; }
+  function draw(){
+    var r0 = { A: 1, B: 1, C: 0, D: 0 };
+    var rA = M[m2].s(M[m1].s(r0)), rB = M[m1].s(M[m2].s(r0));
+    var gA = M[m2].f(M[m1].f(sq)), gB = M[m1].f(M[m2].f(sq));
+    var eq = same(rA, rB), tA = turn(rA), tB = turn(rB);
+    var col = eq ? C.eig : C.av;
+    pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    strokePath(pl, curve(pl, sq), C.res, 2.25, { dash: [8, 6] });
+    if (other && !eq) strokePath(pl, curve(pl, gB), C.av, 2.5, { dash: [7, 6] });
+    strokePath(pl, curve(pl, gA), col, 3);
+    if (other && !eq) pl.dot(tB[0], tB[1], 7, C.av, { ring: true, fill: C.surface, lw: 2.5 });
+    pl.dot(tA[0], tA[1], 6.5, col);
+    press(b1, 'data-m1', m1); press(b2, 'data-m2', m2);
+    ob.setAttribute('aria-pressed', String(other));
+    var kind = rA.A > 0 ? 'lowest' : 'highest';
+    $('odA').textContent = ruleText(rA);
+    $('odB').textContent = ruleText(rB);
+    $('odT').textContent = eq ? kind + ' at ' + pt(tA[0], tA[1]) + ', the same' : kind + ' at ' + pt(tA[0], tA[1]) + '; other order ' + pt(tB[0], tB[1]);
+    var n1 = M[m1].name, n2 = M[m2].name, why;
+    if (m1 === m2) why = 'The same move twice gives the same machine in either order.';
+    else if (M[m1].out !== M[m2].out) why = 'One move changes the input and the other the output: one runs before the bowl and the other after it, so they never meet.';
+    else if (eq) why = 'Both moves multiply the outputs, and multiplying in either order gives the same.';
+    else if (M[m1].out) why = 'Both moves change the output, so the second also acts on what the first did: ' + ((m1 === 'up' || m2 === 'up') ? 'a stretch or a flip made after the move up also acts on the 1 that was added.' : 'the order matters.');
+    else why = 'Both moves change the input, so a squeeze made second also squeezes the shift made first, pulling it halfway back.';
+    st.className = 'status ' + (eq ? 'on' : 'off');
+    st.textContent = (eq ? 'The same machine in both orders: ' + ruleText(rA) + '. ' : n1.charAt(0).toUpperCase() + n1.slice(1) + ' then ' + n2 + ' gives ' + ruleText(rA) + ', and the other order gives ' + ruleText(rB) + '. ') + why;
+  }
+  b1.forEach(function(b){ b.addEventListener('click', function(){ m1 = b.getAttribute('data-m1'); draw(); }); });
+  b2.forEach(function(b){ b.addEventListener('click', function(){ m2 = b.getAttribute('data-m2'); draw(); }); });
+  ob.addEventListener('click', function(){ other = !other; draw(); });
+  P.watch(cv, draw);
+  draw();
+})();
+});
+</script>
+</body>
+</html>

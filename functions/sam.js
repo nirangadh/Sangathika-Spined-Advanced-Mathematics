@@ -132,3 +132,81 @@ function invert(f, lo, hi){
     return Math.abs(fa) <= Math.abs(f(b) - y) ? a : b;
   };
 }
+
+// page 08: shiftGraph. The machine f moved right by h and up by k: the function
+// x -> f(x - h) + k. The output move acts as it looks: k is added to every output, so
+// the graph rises by k. The input move acts in reverse: the new machine at x does what f
+// did at x - h, so every point of the graph appears h further right. A negative h moves
+// it left, and a negative k moves it down.
+// shiftGraph(x => x * x, 2, 1)(2) is 1: the lowest point of the bowl is now above 2.
+// shiftGraph(x => x * x, 2, 1)(0) is 5: (0 - 2) squared, plus 1.
+function shiftGraph(f, h, k){
+  return function(x){ return f(x - h) + k; };
+}
+
+// page 08: stretchGraph. The machine f stretched up by a and sideways by b: the function
+// x -> a f(x / b). Every output is multiplied by a, so the graph is stretched away from the
+// input axis; every point moves b times as far from the output axis. A factor between 0 and
+// 1 squeezes instead, and a factor of -1 reflects: a = -1 turns the graph upside down, and
+// b = -1 flips it left to right. b must not be 0.
+// stretchGraph(x => x * x, 0.5, 1)(4) is 8: half of 16.
+// stretchGraph(x => x * x, 1, 2)(4) is 4: (4 / 2) squared, so the point (2, 4) moved out to (4, 4).
+// stretchGraph(Math.sqrt, 1, -1)(-9) is 3: the square root, flipped, takes the negative inputs.
+function stretchGraph(f, a, b){
+  return function(x){ return a * f(x / b); };
+}
+
+// page 10: piecewise. A machine built from pieces, each with its own rule on its own part of
+// the domain. pieces is a list of [upTo, f] pairs in order: an input x is run by the first
+// piece whose upTo is above x, so each piece covers the inputs from the break point before it
+// up to, but not including, its own upTo. A break point therefore belongs to the piece that
+// starts there. The last upTo is usually Infinity; an input above every upTo gives NaN.
+// piecewise([[0, x => -x], [Infinity, x => x]])(-3) is 3: the absolute value, in two pieces.
+// piecewise([[500000, x => 0], [1000000, x => 0.1 * (x - 500000)],
+//            [Infinity, x => 50000 + 0.2 * (x - 1000000)]])(1200000) is 90000.
+function piecewise(pieces){
+  return function(x){
+    for (var i = 0; i < pieces.length; i++){
+      if (x < pieces[i][0]) return pieces[i][1](x);
+    }
+    return NaN;
+  };
+}
+
+// fruit, easing curves: easeOut. The ease-out made from an ease-in e: the curve e turned half a turn
+// about the middle of its square, u -> 1 - e(1 - u). It is page 08's two reflections, upside down and
+// left to right, -e(-u), then a shift right 1 and up 1, so it is built from stretchGraph and shiftGraph.
+// Where e starts slowly and ends fast, the new curve starts fast and ends slowly.
+// easeOut(u => u * u)(0.5) is 0.75: the ease-in gives 0.25 there, and 1 - 0.25 = 0.75.
+// easeOut(u => u * u)(0) is 0 and easeOut(u => u * u)(1) is 1: it still starts at 0 and ends at 1.
+function easeOut(e){
+  return shiftGraph(stretchGraph(e, -1, -1), 1, 1);
+}
+
+// fruit, easing curves: easeInOut. Ease in for the first half of the time and ease out for the second,
+// as page 10's two pieces with the break point 0.5. The first piece is e squeezed into half the time
+// and half the distance, 0.5 e(2u); the second is easeOut(e) squeezed the same way and shifted to the
+// middle of the square, 0.5 + 0.5 easeOut(e)(2u - 1). Both pieces give 0.5 at 0.5, so they meet.
+// easeInOut(u => u * u)(0.25) is 0.125: half of (0.5) squared.
+// easeInOut(u => u * u)(0.5) is 0.5, and easeInOut(u => u * u)(0.75) is 0.875.
+function easeInOut(e){
+  return piecewise([
+    [0.5, stretchGraph(e, 0.5, 0.5)],
+    [Infinity, shiftGraph(stretchGraph(easeOut(e), 0.5, 0.5), 0.5, 0.5)]
+  ]);
+}
+
+// fruit, easing curves: cubicBezier. The easing curve of the CSS standard's cubic-bezier(x1, y1, x2, y2),
+// for an input from 0 to 1. A hidden number s runs from 0 to 1 and moves a point (x(s), y(s)) from
+// (0, 0) to (1, 1), pulled towards (x1, y1) and (x2, y2); each coordinate mixes its four numbers with the
+// weights (1 - s)^3, 3s(1 - s)^2, 3s^2(1 - s) and s^3, which add to 1. The time is x(s), so the progress
+// at a time u is found in two steps: undo x by page 07's invert to find the s with x(s) = u, then run y.
+// The standard keeps x1 and x2 from 0 to 1, so x(s) never falls and can be undone; y1 and y2 may lie
+// outside, and then the progress overshoots.
+// cubicBezier(0.42, 0, 0.58, 1)(0.5) is 0.5: the standard's ease-in-out passes through the middle.
+// cubicBezier(0.42, 0, 1, 1)(0.5) is about 0.3154, the standard's ease-in at half the time.
+function cubicBezier(x1, y1, x2, y2){
+  function mix(a, b, s){ var t = 1 - s; return 3 * t * t * s * a + 3 * t * s * s * b + s * s * s; }
+  var undoX = invert(function(s){ return mix(x1, x2, s); }, 0, 1);
+  return after(function(s){ return mix(y1, y2, s); }, undoX);
+}

@@ -207,6 +207,29 @@
      8
     ]
    }
+  },
+  {
+   "name": "Smooth motion",
+   "leaf": "functions",
+   "fruit": "easing-functions",
+   "to": "easing curves, which make a moving thing on a screen start and stop smoothly",
+   "stands_on": {
+    "functions": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "lessons": {
+    "functions": [
+     8,
+     10
+    ]
+   }
   }
  ],
  "leaves": [
@@ -2186,12 +2209,12 @@
      "title": "Moving the graph",
      "standard_term": "transformations of functions",
      "slug": "transformations-of-functions",
-     "status": "planned",
+     "status": "built",
      "brief": "<b>Transformations of functions</b> shift, stretch and reflect a graph by changing the input or the output.",
      "demos": [
       {
        "k": 1,
-       "name": "Slide the arch"
+       "name": "Slide the bowl"
       },
       {
        "k": 2,
@@ -2207,7 +2230,26 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "shifts and stretches as chains with straight-line machines"
+     "forward": "shifts and stretches as chains with straight-line machines",
+     "seo_title": "Transformations of functions: shift and stretch",
+     "description": "Transformations of functions shift, stretch and reflect a graph by changing the input or the output. Slide a bowl, predict, then see why.",
+     "idea": "Transformations of functions shift, stretch and reflect a graph by changing the input or the output.",
+     "prerequisites": [
+      3,
+      4,
+      5,
+      7
+     ],
+     "teaches": [
+      "transformation of a function",
+      "shift",
+      "stretch",
+      "reflection",
+      "even function",
+      "odd function"
+     ],
+     "card": "#hookCv",
+     "published": "2026-12-29"
     },
     {
      "number": 9,
@@ -2242,7 +2284,7 @@
      "title": "Pieces and corners",
      "standard_term": "piecewise functions",
      "slug": "piecewise-functions",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>piecewise function</b> uses different rules on different parts of its domain.",
      "demos": [
       {
@@ -2263,7 +2305,26 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "machines built from pieces, with corners and steps"
+     "forward": "machines built from pieces, with corners and steps",
+     "seo_title": "Piecewise functions: absolute value and steps",
+     "description": "A piecewise function uses different rules on different parts of its domain. Slide an income through tax bands, predict, then see why.",
+     "idea": "A piecewise function uses different rules on different parts of its domain.",
+     "prerequisites": [
+      2,
+      3,
+      4,
+      8
+     ],
+     "teaches": [
+      "piecewise function",
+      "break point",
+      "absolute value",
+      "floor function",
+      "step function",
+      "rectified linear unit"
+     ],
+     "card": "#hookCv",
+     "published": "2026-12-29"
     },
     {
      "number": 11,
@@ -2437,8 +2498,49 @@
    "fruit": [
     {
      "title": "Easing curves",
-     "brief": "An easing function bends time, so that a moving thing speeds up and slows down smoothly.",
-     "needs": "lessons 5, 7, 8 and 10"
+     "standard_term": "easing functions",
+     "slug": "easing-functions",
+     "status": "built",
+     "brief": "An <b>easing function</b> bends time, so that a moving thing speeds up and slows down smoothly.",
+     "needs": "lessons 5, 7, 8 and 10",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Ride the lift"
+      },
+      {
+       "k": 2,
+       "name": "From ease-in to ease-out"
+      },
+      {
+       "k": 3,
+       "name": "Shape your own curve"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "seo_title": "Easing functions: ease-in, ease-out, visually",
+     "description": "An easing function bends time, so that a moving thing speeds up and slows down smoothly. Ride two lifts, predict, then shape your own curve.",
+     "idea": "An easing function bends time, so that a moving thing speeds up and slows down smoothly.",
+     "prerequisites": [
+      5,
+      7,
+      8,
+      10
+     ],
+     "teaches": [
+      "easing function",
+      "ease-in",
+      "ease-out",
+      "ease-in-out",
+      "cubic Bézier curve",
+      "overshoot"
+     ],
+     "card": "#liftCv",
+     "published": "2026-12-29"
     }
    ],
    "glossary": [
@@ -2581,6 +2683,102 @@
      "term": "self-inverse function",
      "page": 7,
      "def": "A function that is its own inverse, so that running it twice gives back every input, such as 10 − <i>x</i> and 1 ÷ <i>x</i>. Also called an involution. Its graph is its own mirror image in the line <i>y</i> = <i>x</i>."
+    },
+    {
+     "term": "transformation of a function",
+     "page": 8,
+     "def": "A change to a function's input or output by a straight-line machine, which moves, stretches or reflects its graph. A change to the output acts as it looks; a change to the input acts in reverse. Also called a graph transformation."
+    },
+    {
+     "term": "shift",
+     "page": 8,
+     "def": "A move of a whole graph without turning or bending it: <i>f</i>(<i>x</i>) + <i>k</i> moves it up by <i>k</i>, and <i>f</i>(<i>x</i> − <i>h</i>) moves it right by <i>h</i>. Also called a translation."
+    },
+    {
+     "term": "stretch",
+     "page": 8,
+     "def": "A move that multiplies distances from an axis by one factor: <i>a</i><i>f</i>(<i>x</i>) stretches a graph up by <i>a</i>, and <i>f</i>(<i>x</i> ÷ <i>b</i>) stretches it sideways by <i>b</i>. A factor between 0 and 1 squeezes instead."
+    },
+    {
+     "term": "reflection",
+     "page": 8,
+     "def": "A flip of a graph in an axis: −<i>f</i>(<i>x</i>) turns it upside down, a reflection in the input axis, and <i>f</i>(−<i>x</i>) flips it left to right, a reflection in the output axis."
+    },
+    {
+     "term": "even function",
+     "page": 8,
+     "def": "A function with <i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>) for every input, such as <i>x</i>², whose graph is its own mirror image in the output axis."
+    },
+    {
+     "term": "odd function",
+     "page": 8,
+     "def": "A function with <i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>) for every input, such as <i>x</i>³ and 1 ÷ <i>x</i>, whose graph looks the same after a half turn about the origin."
+    },
+    {
+     "term": "piecewise function",
+     "page": 10,
+     "def": "A function that uses different rules on different parts of its domain, such as a tax with one rule for each band. Every input falls in exactly one piece."
+    },
+    {
+     "term": "break point",
+     "page": 10,
+     "def": "An input where one piece of a piecewise function hands over to the next. It belongs to exactly one of the two pieces, and the rule says which."
+    },
+    {
+     "term": "absolute value",
+     "page": 10,
+     "def": "The distance of a number from 0, written |<i>x</i>|: −<i>x</i> for <i>x</i> below 0 and <i>x</i> otherwise, so |−3| = |3| = 3. Its graph is a V with a corner at 0."
+    },
+    {
+     "term": "floor function",
+     "page": 10,
+     "def": "The function that gives the largest whole number not above its input, written floor(<i>x</i>) or ⌊<i>x</i>⌋: floor(2.7) = 2 and floor(−0.2) = −1. Its graph is a staircase."
+    },
+    {
+     "term": "step function",
+     "page": 10,
+     "def": "A piecewise function whose pieces are all flat, such as a postage table or rounding. Its graph is a staircase, and it is never one-to-one."
+    },
+    {
+     "term": "rectified linear unit",
+     "page": 10,
+     "def": "The function max(0, <i>x</i>), which gives 0 for a negative input and the input itself otherwise: two pieces with a corner at 0. Also called ReLU, and used in many neural networks."
+    },
+    {
+     "term": "easing function",
+     "page": 10,
+     "def": "A function from the share of the time that has passed to the share of a movement done, both from 0 to 1, sending 0 to 0 and 1 to 1. It decides how a movement on a screen speeds up and slows down. Also called a timing function. Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
+    },
+    {
+     "term": "ease-in",
+     "page": 10,
+     "def": "An easing function that starts slowly and ends fast, such as <i>u</i><sup>2</sup>: after half the time it has done a quarter of the movement. Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
+    },
+    {
+     "term": "ease-out",
+     "page": 10,
+     "def": "An easing function that starts fast and ends slowly. The ease-out made from an ease-in <i>e</i> is 1 − <i>e</i>(1 − <i>u</i>), its graph turned half a turn about (0.5, 0.5). Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
+    },
+    {
+     "term": "ease-in-out",
+     "page": 10,
+     "def": "An easing function that starts and ends slowly: an ease-in squeezed into the first half of the time and an ease-out into the second, two pieces that meet at (0.5, 0.5). Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
+    },
+    {
+     "term": "cubic Bézier curve",
+     "page": 10,
+     "def": "A curve from (0, 0) to (1, 1) pulled towards two handles, written cubic-bezier(x1, y1, x2, y2) in the CSS standard. Its time is undone and its progress run, so it is an easing function when x1 and x2 lie from 0 to 1. Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
+    },
+    {
+     "term": "overshoot",
+     "page": 10,
+     "def": "An easing curve whose progress rises past 1 and comes back, so that a moving thing goes past its end and springs back. Its range leaves 0 to 1, and it has no undo. Taught in the easing curves fruit, which hangs from lesson 10.",
+     "fruit": "easing-functions"
     }
    ]
   },
@@ -2654,7 +2852,7 @@
    "slug": "counting",
    "name": "Counting",
    "group": "Discrete trunk",
-   "status": "planned",
+   "status": "hatched",
    "target": 12,
    "brief": "Counting is choosing: does order matter, and are repeats allowed?",
    "sentence": "Counting is choosing, and the two questions are whether order matters and whether repeats are allowed.",
@@ -2665,11 +2863,358 @@
     "probability"
    ],
    "cast": [
-    "dial"
+    "dial",
+    "triangle"
    ],
    "why": "Probability cannot start without it; keyspace sizes and the birthday bound are counting arguments with immediate bite for security students.",
    "seo_name": "Counting",
-   "card": "leaf"
+   "card": "leaf",
+   "teacher": "Four parts. Part I, choosing in steps (lessons 1 to 3), multiplies the choices, lines different things up in order, and chooses groups in which order does not matter. Part II, counting with care (lessons 4 and 5), shows when a repeat must happen and corrects for things counted twice. Part III, patterns in the counts (lessons 6 to 9), builds Pascal's triangle, opens brackets with the binomial theorem, and counts choices with repeats and orders of alike things. Part IV, counting cleverly (lessons 10 to 12), counts one collection in two ways, builds big counts from small ones, and counts patterns that a turn makes alike. Every lesson asks the leaf's two questions: does order matter, and are repeats allowed? What the leaf needs from Logic and sets, a set and its size, is taught where it is first used, so that leaf helps but is not required. Two objects recur: the dial, whose marks are the letters of codes and the beads of necklaces, and the grid paths to the tip of the 3-4-5 arrow.",
+   "pages": [
+    {
+     "number": 1,
+     "title": "One choice after another",
+     "standard_term": "multiplication principle",
+     "slug": "multiplication-principle",
+     "status": "planned",
+     "brief": "The <b>multiplication principle</b> says m choices followed by n choices give m × n ways in all.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Dress for the day"
+      },
+      {
+       "k": 2,
+       "name": "Grow a tree of choices"
+      },
+      {
+       "k": 3,
+       "name": "Codes on the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "multiplying choices, and strings of k symbols from n"
+    },
+    {
+     "number": 2,
+     "title": "Lining up",
+     "standard_term": "permutations",
+     "slug": "permutations",
+     "status": "planned",
+     "brief": "A <b>permutation</b> is an order of different things; n things can be lined up in n! ways.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Gold, silver and bronze"
+      },
+      {
+       "k": 2,
+       "name": "Slots that shrink"
+      },
+      {
+       "k": 3,
+       "name": "Seats round the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "arrangements in order with no repeats, and n factorial"
+    },
+    {
+     "number": 3,
+     "title": "Choosing a team",
+     "standard_term": "combinations",
+     "slug": "combinations",
+     "status": "planned",
+     "brief": "A <b>combination</b> is a choice of k things from n in which the order does not matter.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Pick a committee"
+      },
+      {
+       "k": 2,
+       "name": "Lists into piles"
+      },
+      {
+       "k": 3,
+       "name": "Every pair on the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "choosing groups where order does not matter, and counting pairs"
+    },
+    {
+     "number": 4,
+     "title": "More than the boxes",
+     "standard_term": "pigeonhole principle",
+     "slug": "pigeonhole-principle",
+     "status": "planned",
+     "brief": "The <b>pigeonhole principle</b>: put more than n things into n boxes, and some box holds 2 or more.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Thirteen spins"
+      },
+      {
+       "k": 2,
+       "name": "Things and boxes"
+      },
+      {
+       "k": 3,
+       "name": "Too many to shorten"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "repeats that must happen, and the fullest box"
+    },
+    {
+     "number": 5,
+     "title": "Counted twice",
+     "standard_term": "inclusion-exclusion principle",
+     "slug": "inclusion-exclusion-principle",
+     "status": "planned",
+     "brief": "The <b>inclusion-exclusion principle</b> counts things in A or B: add both counts, then take away the overlap.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Twos or fives"
+      },
+      {
+       "k": 2,
+       "name": "Two rings, three rings"
+      },
+      {
+       "k": 3,
+       "name": "No one draws their own name"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "overlaps counted once, and counting what is left out"
+    },
+    {
+     "number": 6,
+     "title": "The triangle of sums",
+     "standard_term": "Pascal's triangle",
+     "slug": "pascals-triangle",
+     "status": "planned",
+     "brief": "<b>Pascal's triangle</b> lists the numbers C(n, k), and each is the sum of the two above it.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Paths to (3, 4)"
+      },
+      {
+       "k": 2,
+       "name": "Build the triangle"
+      },
+      {
+       "k": 3,
+       "name": "Odd and even"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the triangle of C(n, k), and paths on a grid"
+    },
+    {
+     "number": 7,
+     "title": "Opening the brackets",
+     "standard_term": "binomial theorem",
+     "slug": "binomial-theorem",
+     "status": "planned",
+     "brief": "The <b>binomial theorem</b> opens (a + b)ⁿ, and the number in front of each term is C(n, k).",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Cut the cube"
+      },
+      {
+       "k": 2,
+       "name": "One letter from each bracket"
+      },
+      {
+       "k": 3,
+       "name": "Subsets by size"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the powers of a sum, and the 2ⁿ subsets of a set"
+    },
+    {
+     "number": 8,
+     "title": "Repeats allowed",
+     "standard_term": "combinations with repetition",
+     "slug": "combinations-with-repetition",
+     "status": "planned",
+     "brief": "<b>Combinations with repetition</b> count choices of k from n kinds, where repeats are allowed and order does not matter.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Three scoops"
+      },
+      {
+       "k": 2,
+       "name": "Stars and bars"
+      },
+      {
+       "k": 3,
+       "name": "Two spins, order ignored"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "the fourth way to choose, and the table of all four"
+    },
+    {
+     "number": 9,
+     "title": "Alike letters",
+     "standard_term": "multinomial coefficients",
+     "slug": "multinomial-coefficients",
+     "status": "planned",
+     "brief": "A <b>multinomial coefficient</b> counts the orders of n things when some of them are alike.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Shuffle BANANA"
+      },
+      {
+       "k": 2,
+       "name": "Places, letter by letter"
+      },
+      {
+       "k": 3,
+       "name": "Spins with set counts"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "orders of alike things, and choosing places in turn"
+    },
+    {
+     "number": 10,
+     "title": "Two ways round",
+     "standard_term": "double counting",
+     "slug": "double-counting",
+     "status": "planned",
+     "brief": "<b>Double counting</b> counts one collection in two ways, so the two answers must be equal.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Two staircases"
+      },
+      {
+       "k": 2,
+       "name": "Rows or columns"
+      },
+      {
+       "k": 3,
+       "name": "A chair for the committee"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "one collection counted two ways, and the equation it gives"
+    },
+    {
+     "number": 11,
+     "title": "From smaller cases",
+     "standard_term": "recurrence relations",
+     "slug": "recurrence-relations",
+     "status": "planned",
+     "brief": "A <b>recurrence relation</b> finds each count from the counts before it, building big cases from small ones.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Tile the strip"
+      },
+      {
+       "k": 2,
+       "name": "Short and long beats"
+      },
+      {
+       "k": 3,
+       "name": "Chords on the dial"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "counts built step by step from smaller cases"
+    },
+    {
+     "number": 12,
+     "title": "The same when turned",
+     "standard_term": "Burnside's lemma",
+     "slug": "burnsides-lemma",
+     "status": "planned",
+     "brief": "<b>Burnside's lemma</b> counts patterns that turns make alike by averaging the patterns each turn leaves unchanged.",
+     "demos": [
+      {
+       "k": 1,
+       "name": "Beads on the dial"
+      },
+      {
+       "k": 2,
+       "name": "Turns that change nothing"
+      },
+      {
+       "k": 3,
+       "name": "Turns and flips"
+      }
+     ],
+     "levels": [
+      "Seed",
+      "Branch",
+      "Canopy"
+     ],
+     "forward": "when two arrangements count as one"
+    }
+   ],
+   "fruit": [
+    {
+     "title": "Brute force and the birthday bound",
+     "brief": "A good key has too many values to try, and the birthday bound says how soon random values repeat.",
+     "needs": "lessons 1, 2 and 3; Probability lesson 1"
+    }
+   ]
   },
   {
    "slug": "modular-arithmetic",

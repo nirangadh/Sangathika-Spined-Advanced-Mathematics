@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="functions">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Piecewise functions: absolute value and steps | Sangathika</title>
+<meta name="description" content="A piecewise function uses different rules on different parts of its domain. Slide an income through tax bands, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/functions/piecewise-functions/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Piecewise functions: absolute value and steps">
+<meta property="og:description" content="A piecewise function uses different rules on different parts of its domain. Slide an income through tax bands, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/functions/piecewise-functions/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/functions-piecewise-functions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the Pieces and corners: piecewise functions lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Pieces and corners: piecewise functions","description":"A piecewise function uses different rules on different parts of its domain. Slide an income through tax bands, predict, then see why.","url":"https://www.sangathika.com/functions/piecewise-functions/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"piecewise function","url":"https://www.sangathika.com/functions/#term-piecewise-function"},{"@type":"DefinedTerm","name":"break point","url":"https://www.sangathika.com/functions/#term-break-point"},{"@type":"DefinedTerm","name":"absolute value","url":"https://www.sangathika.com/functions/#term-absolute-value"},{"@type":"DefinedTerm","name":"floor function","url":"https://www.sangathika.com/functions/#term-floor-function"},{"@type":"DefinedTerm","name":"step function","url":"https://www.sangathika.com/functions/#term-step-function"},{"@type":"DefinedTerm","name":"rectified linear unit","url":"https://www.sangathika.com/functions/#term-rectified-linear-unit"}],"isPartOf":{"@type":"Course","name":"Functions","url":"https://www.sangathika.com/functions/"},"position":10,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://www.sangathika.com/assets/cards/functions-piecewise-functions.png","competencyRequired":[{"@type":"DefinedTerm","name":"domain and range"},{"@type":"DefinedTerm","name":"graph of a function"},{"@type":"DefinedTerm","name":"linear functions"},{"@type":"DefinedTerm","name":"transformations of functions"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Functions","item":"https://www.sangathika.com/functions/"},{"@type":"ListItem","position":3,"name":"Pieces and corners: piecewise functions","item":"https://www.sangathika.com/functions/piecewise-functions/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 10.1 to 10.3 are square canvases on assets/plane.js */
+.plane:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#meetCv,#stepCv{max-width:34rem;align-self:center}
+/* a function written in pieces: a bracket on the left, one row for each piece */
+.pieces{display:grid;gap:.2rem;border-left:2px solid var(--ink);border-radius:.7rem 0 0 .7rem;padding:.15rem 0 .15rem .65rem}
+.pieces .if{display:inline-block;margin-left:.7em;font-size:.82em;color:var(--muted);font-family:var(--f-body)}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Functions</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Functions · lesson 10</p>
+    <h1>Pieces and corners: piecewise functions</h1>
+    <p class="idea">A <strong>piecewise function</strong> uses different rules on different parts of its domain.</p>
+    <p class="lede">How can one machine follow three rules? The plate shows an income tax invented for this lesson, the tax of no country and no advice: nothing on the first 500,000 rupees of income, 10% on the part from 500,000 to 1,000,000, and 20% on the part above 1,000,000. Drag the crimson handle along the income axis and read how the income splits between the bands. Then predict what happens when an income crosses 1,000,000.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>An income rises from 1,000,000 rupees to a little more, into the 20% band. Does the take-home pay, the income left after tax, go down?</p><div class="opts"><button class="opt" type="button">Yes: once it is above 1,000,000, the whole income pays 20%</button><button class="opt" type="button" data-correct>No: only the part above 1,000,000 pays 20%</button><button class="opt" type="button">Yes, but only by a few rupees</button></div><p class="fb" hidden aria-live="polite">No. Each rate falls only on the part of the income inside its band. On 1,200,000 the tax is 0 on the first 500,000, 10% of the next 500,000, which is 50,000, and 20% of the last 200,000, which is 40,000: 90,000 in all, leaving 1,110,000. Above 1,000,000 every extra 100 rupees adds 20 to the tax and 80 to the take-home pay. Taxing the whole 1,200,000 at 20% would take 240,000. In the plate, the tax, the take-home pay and the graph of the tax now show.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../domain-and-range/">lesson 2, what goes in, what comes out: domain and range</a>, for the domain; <a href="../graph-of-a-function/">lesson 3, drawing the machine: the graph of a function</a>, for graphs; <a href="../linear-functions/">lesson 4, straight lines: linear functions</a>, for slopes; and <a href="../transformations-of-functions/">lesson 8, moving the graph: transformations of functions</a>, for shifts. Layer 4 also uses lessons 6 and 7.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-machine">machine</a> is a function, read by what it does, and a <a href="../#term-run">run</a> feeds one input in and reads its output. A <a href="../#term-chain">chain</a> is one machine after another, and an <a href="../#term-undo">undo</a> runs a machine backwards.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-10-1">
+    <p class="plate-title"><b>Plate 10.1</b> · Tax bands</p>
+    <canvas id="hookCv" class="plane drag" tabindex="0" aria-label="Axes for income across, from 0 to 2,000 thousand rupees, and tax up, from 0 to 400 thousand rupees. Two shaded bands mark the 10% band from 500 to 1,000 and the 20% band above 1,000. A round crimson handle under the income axis sets the income, with a dashed crimson line above it. After the prediction, the tax is drawn as a grey-blue line in three straight pieces that turns a corner at 500 and at 1,000, and on request the misread tax, the whole income at its top rate, as dashed slate pieces that jump."></canvas>
+    <div class="ctl">
+      <label for="incS">Income <output id="incOut">900,000</output></label>
+      <input type="range" id="incS" min="0" max="2000000" step="50000" value="900000">
+    </div>
+    <div class="row">
+      <button class="tog" type="button" id="misBtn" aria-pressed="false">Tax the whole income at its top rate</button>
+    </div>
+    <dl class="ro">
+      <dt>Bands</dt><dd id="tbB"></dd>
+      <dt>Tax</dt><dd id="tbT"></dd>
+      <dt>Take-home</dt><dd id="tbH"></dd>
+      <dt>Misread</dt><dd id="tbM"></dd>
+    </dl>
+    <p class="status" id="hookStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 10.1: drag the round crimson handle, or use the slider, to set an income from 0 to 2,000,000 rupees in steps of 50,000. Tab to the plate and the arrow keys move it too. Both axes count thousands of rupees. The bands are invented for this lesson. After the prediction the plate shows the tax and the take-home pay, and the button compares a misreading that taxes the whole income at the rate of its top band.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../what-is-a-function/" title="Lesson 1: The machine" aria-label="Lesson 1: The machine">01</a></li><li class="built"><a href="../domain-and-range/" title="Lesson 2: What goes in, what comes out" aria-label="Lesson 2: What goes in, what comes out">02</a></li><li class="built"><a href="../graph-of-a-function/" title="Lesson 3: Drawing the machine" aria-label="Lesson 3: Drawing the machine">03</a></li><li class="built"><a href="../linear-functions/" title="Lesson 4: Straight lines" aria-label="Lesson 4: Straight lines">04</a></li><li class="built"><a href="../function-composition/" title="Lesson 5: One after another" aria-label="Lesson 5: One after another">05</a></li><li class="built"><a href="../one-to-one-functions/" title="Lesson 6: No two share" aria-label="Lesson 6: No two share">06</a></li><li class="built"><a href="../inverse-functions/" title="Lesson 7: Running backwards" aria-label="Lesson 7: Running backwards">07</a></li><li class="built"><a href="../transformations-of-functions/" title="Lesson 8: Moving the graph" aria-label="Lesson 8: Moving the graph">08</a></li><li><span title="Lesson 9: Arches and bowls" aria-label="Lesson 9: Arches and bowls">09</span></li><li class="built current"><a href="../piecewise-functions/" title="Lesson 10: Pieces and corners" aria-label="Lesson 10: Pieces and corners" aria-current="page">10</a></li><li><span title="Lesson 11: Going up, going down" aria-label="Lesson 11: Going up, going down">11</span></li><li><span title="Lesson 12: How fast it changes" aria-label="Lesson 12: How fast it changes">12</span></li><li><span title="Lesson 13: Two inputs" aria-label="Lesson 13: Two inputs">13</span></li><li><span title="Lesson 14: Lines of equal height" aria-label="Lesson 14: Lines of equal height">14</span></li><li><span title="Lesson 15: Round and round" aria-label="Lesson 15: Round and round">15</span></li><li><span title="Lesson 16: Again and again" aria-label="Lesson 16: Again and again">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lessons 8 and 7</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Which rule moves the graph of <span class="m">x</span><sup>2</sup> 3 to the right?</p><div class="opts"><button class="opt" type="button" data-correct><span class="m">y</span> = (<span class="m">x</span> − 3)<sup>2</sup></button><button class="opt" type="button"><span class="m">y</span> = (<span class="m">x</span> + 3)<sup>2</sup></button><button class="opt" type="button"><span class="m">y</span> = <span class="m">x</span><sup>2</sup> − 3</button></div><p class="fb" hidden aria-live="polite">(<span class="m">x</span> − 3)<sup>2</sup>, as <a href="../transformations-of-functions/#l1">Layer 1 of lesson 8</a> found: a change to the input acts in reverse. At the input 3 the bracket is 0, so the lowest point sits above 3. (<span class="m">x</span> + 3)<sup>2</sup> moves the bowl left, and <span class="m">x</span><sup>2</sup> − 3 moves it down. Layer 4 of this lesson moves a corner the same way.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>Which of these machines has an undo on every number it accepts?</p><div class="opts"><button class="opt" type="button" data-correct><span class="m">x</span><sup>3</sup></button><button class="opt" type="button"><span class="m">x</span><sup>2</sup></button><button class="opt" type="button">Round to the nearest 10</button></div><p class="fb" hidden aria-live="polite"><span class="m">x</span><sup>3</sup>: no two inputs share a cube, and <a href="../inverse-functions/#l2">Layer 2 of lesson 7</a> found that a machine has an undo exactly when it is one-to-one. <span class="m">x</span><sup>2</sup> sends 3 and −3 to 9, and rounding sends the ten whole numbers from 45 to 54 to 50. Rounding is built from flat pieces, one for each output; Layer 4 of this lesson says why such a machine never has an undo.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>One rule for each part of the domain</a></li>
+    <li><a href="#l2"><span>2</span>Writing pieces, and pieces that jump</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: steps, floors and corners at work</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: making pieces meet</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: straight pieces that follow a curve</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">A piecewise function: one rule for each part of the domain</h2>
+  </div>
+  <div class="prose">
+    <p>The tax in Plate 10.1 is one machine with three rules. Below 500,000 it gives 0. From 500,000 up to 1,000,000 it gives 10% of the part above 500,000. From 1,000,000 up it gives 50,000, the whole tax of the middle band, plus 20% of the part above 1,000,000. A function made of several rules, each used on its own part of the domain, is a <strong>piecewise function</strong>. Each rule with its part is a piece, and the inputs where one piece hands over to the next, here 500,000 and 1,000,000, are the <strong><a href="../#term-break-point">break points</a></strong>. Three standard machines in this lesson are built from pieces: the absolute value, the floor and the step function.</p>
+    <p><strong>Still one output for each input.</strong> The promise of <a href="../what-is-a-function/#l1">lesson 1</a> holds: every input gets exactly one output. So every input must fall in exactly one piece, and a break point must belong to one piece, not to two. The rule says which. Here 1,000,000 belongs to the top band, where the part above 1,000,000 is 0, so the tax is 50,000 by either rule: the two pieces meet.</p>
+    <p><strong>This is new: a higher band does not tax the whole income.</strong> Each rate falls only on the slice of income inside its band. Crossing 1,000,000 changes the rate on the next rupee, not on the rupees already earned. On the graph, the tax turns a corner at each break point and gets steeper; it never jumps.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>Grade bands, and a machine in pieces</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A mark sheet</p>
+        <h3>Grade bands</h3>
+        <p>75 and above is an A, 65 to 74 a B, below 65 a C. Each mark falls in one band, and the sheet says where 75 goes: to the A.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A function</p>
+        <h3>Pieces</h3>
+        <p>Each input falls in one piece, and that piece's rule gives the output. The rule says which piece owns each break point.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both choose a rule by asking where the input falls, and both must settle the edges. The comparison breaks inside a band. Every mark in a band gets the same grade, so the grades go up in steps and jump at each edge. A piece can be any rule: the tax keeps rising inside each band, and its pieces meet at the break points.</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: what is the tax on an income of 700,000, and which piece gives it?</summary>
+    <p>20,000, from the middle piece. 700,000 lies 200,000 above 500,000, and 10% of 200,000 is 20,000. In Plate 10.1, drag the handle to 700,000.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Under the invented bands, an income rises from 900,000 to 1,100,000. How much does the tax go up?</p><div class="opts"><button class="opt" type="button" data-correct>30,000</button><button class="opt" type="button">130,000: the whole income now pays 20%</button><button class="opt" type="button">40,000: 20% of the 200,000</button></div><p class="fb" hidden aria-live="polite">The first 100,000 of the rise lies in the 10% band and the second 100,000 in the 20% band, so the tax goes up by 10,000 + 20,000 = 30,000, from 40,000 to 70,000. Taxing the whole income at its top rate would take 90,000 and then 220,000, a rise of 130,000 for 200,000 more income. 40,000 charges 20% on the part still inside the 10% band.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>A machine gives 1 for every input below 2, and 3 for every input of 2 or more. What does it give at 2?</p><div class="opts"><button class="opt" type="button" data-correct>3</button><button class="opt" type="button">Both 1 and 3: 2 lies in both pieces</button><button class="opt" type="button">2, halfway between</button></div><p class="fb" hidden aria-live="polite">3. The input 2 is not below 2, so it falls in the second piece. A break point belongs to one piece, and the rule says which. If it belonged to both, the input 2 would have two outputs, which lesson 1's machine forbids. Halfway is the rule of neither piece.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Piecewise functions: the brace, the absolute value, and pieces that jump</h2>
+  </div>
+  <div class="prose">
+    <p>A piecewise function is written with a brace. Each row gives a rule and the part of the domain where it is used. The tax, with <span class="m">x</span> the income in rupees, is:</p>
+  </div>
+  <div class="eq" role="math" aria-label="T of x equals: 0 if x is below 500,000; 0.1 times x minus 500,000 if x is from 500,000 up to but not including 1,000,000; 50,000 plus 0.2 times x minus 1,000,000 if x is 1,000,000 or more.">
+    <span><span class="m">T</span>(<span class="m">x</span>) =</span>
+    <span class="pieces">
+      <span>0 <span class="if">if <span class="m">x</span> &lt; 500,000</span></span>
+      <span>0.1(<span class="m">x</span> − 500,000) <span class="if">if 500,000 ≤ <span class="m">x</span> &lt; 1,000,000</span></span>
+      <span>50,000 + 0.2(<span class="m">x</span> − 1,000,000) <span class="if">if <span class="m">x</span> ≥ 1,000,000</span></span>
+    </span>
+  </div>
+  <div class="prose">
+    <p>The conditions must not overlap, and together they must cover the domain, so that each input meets exactly one row. Read the brace as two steps: find the row the input belongs to, then run that row's rule.</p>
+    <p><strong>The absolute value.</strong> The <strong><a href="../#term-absolute-value">absolute value</a></strong> of <span class="m">x</span>, written |<span class="m">x</span>|, is its distance from 0, so it is never negative: |−3| = 3 and |3| = 3. In two pieces, |<span class="m">x</span>| is −<span class="m">x</span> if <span class="m">x</span> &lt; 0, and <span class="m">x</span> if <span class="m">x</span> ≥ 0. For a negative input, the rule −<span class="m">x</span> removes the minus sign. It is the machine that <a href="../function-composition/#l5">lesson 5</a> met as the square root after “square it”: √(<span class="m">x</span><sup>2</sup>) = |<span class="m">x</span>|. Its graph is a V with a corner at 0, where the two pieces meet.</p>
+    <p><strong>Pieces that meet, and pieces that jump.</strong> At a break point the pieces may meet, as in the tax and in |<span class="m">x</span>|, and the graph goes on unbroken, perhaps round a corner. Or they may not meet, and the graph jumps. A jump is allowed: the function still gives one output at the break point, the one its own piece gives. A graph shows the end of a piece with a filled dot where the piece owns the break point, and an open ring where it does not. The vertical line test of <a href="../graph-of-a-function/#l1">lesson 3</a> still passes: a vertical line at the break point meets the filled dot only.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 10.2, the first machine is <span class="m">x</span><sup>2</sup> for inputs below 2 and <span class="m">x</span> + <span class="m">c</span> for inputs of 2 or more. Which <span class="m">c</span> makes the pieces meet?</summary>
+    <p>2. Just below 2, <span class="m">x</span><sup>2</sup> comes close to 4. At 2 the second piece gives 2 + <span class="m">c</span>, so <span class="m">c</span> = 2 closes the gap, and the graph turns a corner instead of jumping. In Plate 10.2, set <span class="m">c</span> to 2 and watch the open ring and the filled dot come together.</p>
+  </details>
+  <div class="plate" id="plate-10-2">
+    <p class="plate-title"><b>Plate 10.2</b> · Make the pieces meet</p>
+    <canvas id="meetCv" class="plane drag" tabindex="0" aria-label="A square grid from −6 to 6 across and from −5.5 to 6.5 up. The first piece of the machine is a grey-blue curve that ends at the break point in an open ring. The second piece is a crimson curve that starts at the break point in a filled crimson dot, which is a handle that moves the second piece up and down. When the two ends meet, a green dot marks the join."></canvas>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-p="A" aria-pressed="true"><span class="m">x</span><sup>2</sup>, then <span class="m">x</span> + <span class="m">c</span></button>
+      <button class="tog" type="button" data-p="B" aria-pressed="false">3 − <span class="m">x</span>, then <span class="m">x</span><sup>2</sup> + <span class="m">c</span></button>
+      <button class="tog" type="button" data-p="C" aria-pressed="false">2, then <span class="m">x</span> + <span class="m">c</span></button>
+    </div>
+    <div class="ctl">
+      <label for="cS"><span class="m">c</span> <output id="cOut">−1</output></label>
+      <input type="range" id="cS" min="-4" max="4" step="0.5" value="-1">
+    </div>
+    <dl class="ro">
+      <dt>Machine</dt><dd id="mtR"></dd>
+      <dt>At the break</dt><dd id="mtB"></dd>
+      <dt>Jump</dt><dd id="mtJ"></dd>
+    </dl>
+    <p class="status" id="meetStatus" aria-live="polite"></p>
+    <p class="small">Choose a machine of two pieces. Drag the filled crimson dot, where the second piece starts, or use the slider, to change <span class="m">c</span> in steps of 0.5 from −4 to 4; with the plate selected, the up and down arrow keys move it too. The second piece owns the break point, so its end is filled and the first piece's end is an open ring.</p>
+  </div>
+
+  <div class="incode">
+    <p>The same idea, as code. This leaf's library, <a href="../sam.js">sam.js</a>, gains <code>piecewise(pieces)</code>. Each piece is a pair [upTo, rule], and the pieces are listed in order. An input runs through the first piece whose upTo is above it, so a break point belongs to the piece that starts there, as in the tax. Every plate in this lesson builds its machines with it.</p>
+<pre><code>var tax = piecewise([
+  [500000,   x => 0],
+  [1000000,  x => 0.1 * (x - 500000)],
+  [Infinity, x => 50000 + 0.2 * (x - 1000000)]
+]);
+tax(1200000)     // 90000
+tax(500000)      // 0: 500,000 runs through the middle piece
+var abs = piecewise([[0, x => -x], [Infinity, x => x]]);
+abs(-3)          // 3
+abs(3)           // 3</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>The graph of |<span class="m">x</span>| has a sharp corner at 0. Is |<span class="m">x</span>| a function?</p><div class="opts"><button class="opt" type="button" data-correct>Yes: every input has exactly one output</button><button class="opt" type="button">No: two rules meet at the corner, so 0 has two outputs</button><button class="opt" type="button">No: the graph of a function must be one smooth curve</button></div><p class="fb" hidden aria-live="polite">Yes. At 0 both pieces give 0, and 0 belongs to the piece for inputs of 0 or more, so 0 has one output, 0. A corner is a sharp turn of the graph, not a second output: a vertical line through it meets the graph once. A graph may turn sharply, or even jump; only two outputs for one input rule a machine out.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>A machine gives <span class="m">x</span> for inputs below 0 and <span class="m">x</span> + 2 for inputs of 0 or more, so its graph jumps up by 2 at 0. Is it a function?</p><div class="opts"><button class="opt" type="button" data-correct>Yes: each input has one output; pieces need not meet</button><button class="opt" type="button">No: its pieces do not meet</button><button class="opt" type="button">Only if 0 is left out of the domain</button></div><p class="fb" hidden aria-live="polite">Yes. Every input below 0 gets one output from the first rule, and every input from 0 up gets one from the second, so the machine gives 2 at 0. Its graph has an open ring at (0, 0) and a filled dot at (0, 2), but no input has two outputs. Pieces that meet make an unbroken graph; pieces that jump still make a function.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: the floor, rounding, postage steps, max(0, <span class="m">x</span>) and the dial, each built from pieces; how to make two pieces meet, how to move a corner, and why steps have no undo; and straight pieces that follow a curve. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Steps, floors and corners at work: the floor function, rounding and ReLU</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Meet the floor, rounding, postage steps, max(0, x) and the dial's sawtooth, each built from pieces.</span><span class="mins">about 6 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>The floor.</strong> The <strong><a href="../#term-floor-function">floor function</a></strong> gives the largest whole number that is not above its input, written floor(<span class="m">x</span>) or ⌊<span class="m">x</span>⌋: floor(2.7) = 2 and floor(5) = 5. It has one flat piece for every whole number <span class="m">k</span>, giving <span class="m">k</span> on the inputs from <span class="m">k</span> up to, but not including, <span class="m">k</span> + 1. Below 0 it still steps down, never towards 0: floor(−0.2) = −1. Its graph is a staircase, each step with a filled dot at its left end and an open ring at its right.</p>
+    <p><strong>Steps.</strong> A function whose pieces are all flat is a <strong><a href="../#term-step-function">step function</a></strong>. An invented postage table charges 100 rupees for a parcel of up to 250 g, 150 rupees above 250 g up to 500 g, and 220 rupees above 500 g up to 1,000 g. Here each break point belongs to the lower step: a parcel of exactly 250 g pays 100. Rounding is a step function too. The machine of <a href="../what-is-a-function/#plate-1-1">lesson 1</a> that rounds to the nearest 10 is a chain, in the words of <a href="../function-composition/#l2">lesson 5</a>, of a shift, a squeeze, the floor and a stretch: 10 × floor((<span class="m">x</span> + 5) ÷ 10). Fed 45 it gives 10 × floor(5) = 50, and fed 44 it gives 10 × floor(4.9) = 40.</p>
+    <p><strong>max(0, <span class="m">x</span>).</strong> This machine gives 0 for a negative input and the input itself otherwise: two pieces that meet in a corner at 0. Many neural networks pass each sum they compute through it, under the name <strong><a href="../#term-rectified-linear-unit">rectified linear unit</a></strong>, or ReLU. Its corner is what lets a network of straight pieces bend.</p>
+    <p><strong>The dial.</strong> <a href="../../modular-arithmetic/modulo-operation/#l4">Modular arithmetic lesson 1, the modulo operation</a>, sent each whole number to its mark on a dial and rounded the number of whole turns down, never towards 0. That rounding down is the floor: on a dial of 5 marks, <span class="m">x</span> mod 5 = <span class="m">x</span> − 5 × floor(<span class="m">x</span> ÷ 5). The same rule works for every number, whole or not, and its graph is a sawtooth: it climbs from 0 towards 5 with slope 1, then drops back to 0 at each multiple of 5.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: on a dial of 5, where does 7.5 land? That is, what is 7.5 mod 5?</summary>
+    <p>2.5. floor(7.5 ÷ 5) = floor(1.5) = 1, one whole turn, and 7.5 − 5 × 1 = 2.5. In Plate 10.3, choose <span class="m">x</span> mod 5 and drag the input to 7.5.</p>
+  </details>
+  <div class="plate" id="plate-10-3">
+    <p class="plate-title"><b>Plate 10.3</b> · Corners and steps</p>
+    <canvas id="stepCv" class="plane drag" tabindex="0" aria-label="A square grid from −8.6 to 8.6 both ways. The chosen machine is drawn in grey-blue: a V for the absolute value, a staircase for the floor, a flat piece and a rising piece for max of 0 and x, or a sawtooth for x mod 5. Each step or tooth has a filled dot at the end it owns and an open ring at the other end, and corners are marked green. A round crimson handle on the input axis sets the input; a dashed crimson line rises from it to a grey-blue dot at the output."></canvas>
+    <div class="row" role="group" aria-label="Machine">
+      <button class="tog" type="button" data-s="abs" aria-pressed="true">|<span class="m">x</span>|</button>
+      <button class="tog" type="button" data-s="flo" aria-pressed="false">floor(<span class="m">x</span>)</button>
+      <button class="tog" type="button" data-s="rel" aria-pressed="false">max(0, <span class="m">x</span>)</button>
+      <button class="tog" type="button" data-s="saw" aria-pressed="false"><span class="m">x</span> mod 5</button>
+    </div>
+    <div class="ctl">
+      <label for="xS">Input <output id="xOut">2.5</output></label>
+      <input type="range" id="xS" min="-8" max="8" step="0.1" value="2.5">
+    </div>
+    <dl class="ro">
+      <dt>Output</dt><dd id="stO"></dd>
+      <dt>Piece</dt><dd id="stP"></dd>
+    </dl>
+    <p class="status" id="stepStatus" aria-live="polite"></p>
+    <p class="small">Choose a machine, then drag the round crimson handle along the input axis, or use the slider, in steps of 0.1 from −8 to 8. With the plate selected, the left and right arrow keys move it too, and with Shift in steps of 1.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>What is floor(−2.5)?</p><div class="opts"><button class="opt" type="button">−2: drop what comes after the point</button><button class="opt" type="button" data-correct>−3</button><button class="opt" type="button">−2.5</button></div><p class="fb" hidden aria-live="polite">−3, the largest whole number that is not above −2.5. −2 is above −2.5, so it is too big. Dropping what comes after the point moves a negative number up, towards 0, while the floor always steps down. JavaScript agrees: Math.floor(−2.5) is −3, and Math.trunc(−2.5), which drops the part after the point, is −2.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Making pieces meet, moving a corner, and why steps have no undo</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Choose a constant that joins two pieces, move a corner with lesson 8's shift, and see why a step can never be undone.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Making pieces meet.</strong> To join two pieces at a break point, run both rules there and make them agree. Take 3 − <span class="m">x</span> for inputs below 1 and <span class="m">x</span><sup>2</sup> + <span class="m">c</span> for inputs of 1 or more. At 1 the first rule gives 2 and the second gives 1 + <span class="m">c</span>, so the pieces meet exactly when <span class="m">c</span> = 1. The second machine of <a href="#plate-10-2">Plate 10.2</a> shows it. Changing <span class="m">c</span> moves the whole second piece up or down, a shift of <a href="../transformations-of-functions/#l2">lesson 8</a>, until its end lands on the end of the first piece.</p>
+    <p><strong>Moving a corner.</strong> |<span class="m">x</span> − 3| is |<span class="m">x</span>| moved 3 to the right, by lesson 8's rule for a change to the input, so its corner sits at 3. In pieces, it is 3 − <span class="m">x</span> for <span class="m">x</span> &lt; 3 and <span class="m">x</span> − 3 for <span class="m">x</span> ≥ 3. Read as a distance, |<span class="m">x</span> − 3| is how far <span class="m">x</span> lies from 3: |1 − 3| = |5 − 3| = 2. Corners also add: max(0, <span class="m">x</span>) = (<span class="m">x</span> + |<span class="m">x</span>|) ÷ 2, since the two terms cancel for a negative <span class="m">x</span> and add to 2<span class="m">x</span> for a positive one.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: where are the corners of |<span class="m">x</span> − 1| + |<span class="m">x</span> + 1|, and what does it give between them?</summary>
+    <p>At −1 and at 1, and it gives 2 for every input between them. There |<span class="m">x</span> − 1| = 1 − <span class="m">x</span> and |<span class="m">x</span> + 1| = <span class="m">x</span> + 1, and the two add to 2. Outside, it is −2<span class="m">x</span> on the left and 2<span class="m">x</span> on the right: three pieces, with a flat floor between two corners.</p>
+  </details>
+  <div class="prose">
+    <p><strong>Steps have no undo.</strong> Every input on one step shares its output, so a step function is never one-to-one, in the sense of <a href="../one-to-one-functions/#l1">lesson 6</a>, and has no undo, by <a href="../inverse-functions/#l2">lesson 7</a>. A single flat piece is enough to spoil it. The tax gives 0 on every income below 500,000, so it is not one-to-one either: a tax of 0 does not say what the income was.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Read the invented postage table of Layer 3 as a machine from weight to price. Is it one-to-one?</p><div class="opts"><button class="opt" type="button" data-correct>No: every parcel above 250 g up to 500 g pays 150</button><button class="opt" type="button">Yes: each weight has exactly one price</button><button class="opt" type="button">Yes: a heavier parcel never pays less</button></div><p class="fb" hidden aria-live="polite">No. A 300 g parcel and a 400 g parcel both pay 150, so the price does not say the weight. One price for each weight makes the table a function (lesson 1); one-to-one asks the reverse, one weight for each price (lesson 6). Never paying less makes the steps go up, but a step that stays level still shares its output.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Straight pieces that follow a curve</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Join points of a curve with straight pieces, and find how fast the miss shrinks as the pieces get shorter.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>Joining the dots.</strong> Take <span class="m">x</span><sup>2</sup> at the inputs 0, 1, 2, 3 and 4, and join the points (0, 0), (1, 1), (2, 4), (3, 9) and (4, 16) with straight lines. The result is a piecewise function of four straight pieces, each a line of <a href="../linear-functions/">lesson 4</a>, which meet at the points. It follows the curve closely but lies a little above it between the points: at 1.5 the straight piece gives 2.5, while 1.5<sup>2</sup> = 2.25. On each piece the largest miss is 0.25, in the middle.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: use 8 pieces from 0 to 4 instead, each half as wide. What is the largest miss now?</summary>
+    <p>0.0625, a quarter of 0.25, not a half. For <span class="m">x</span><sup>2</sup>, a piece of width <span class="m">w</span> misses by <span class="m">w</span><sup>2</sup> ÷ 4 at its middle, so halving the width quarters the miss: twice as many pieces buy four times the accuracy.</p>
+  </details>
+  <div class="prose">
+    <p><strong>Where this is used.</strong> Screens draw curves this way. Every curve in this lesson's plates is hundreds of short straight pieces between points found by <code>graphPoints</code> from <a href="../graph-of-a-function/#l2">lesson 3</a>, too short for the eye to see their corners. Animations move things between set positions along straight pieces too, and <a href="../applications/easing-functions/">the easing curves fruit</a> of this leaf bends such pieces into smooth starts and stops.</p>
+  </div>
+  <p class="oneline">A piecewise function uses different rules on different parts of its domain. Every input falls in exactly one piece, so a break point belongs to one piece, and the rule says which. Pieces may meet, at a corner as in |<span class="m">x</span>|, or jump, as in the floor; a jump is still a function. A higher tax band taxes only the part of the income inside it.</p>
+    </div>
+  </details>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-10-1" data-level="seed" data-mode="number" data-answer="875">
+  <div class="chead"><span class="chip seed">Seed</span><h3>From the tax back to the income</h3></div>
+  <p class="needs">Needs: this lesson (the tax bands, Layer 1).</p>
+  <p>Under the invented bands of Plate 10.1, someone pays 37,500 rupees in tax. What is their income? Commit it in thousands of rupees, so that 1,200,000 would be 1200.</p>
+  <form class="commit"><label><span>The income, in thousands of rupees</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Which band does a tax of 37,500 come from? Work out the tax at each break point first.</p></details><details class="hint"><summary>Hint 2</summary><p>The tax is 0 at 500,000 and 50,000 at 1,000,000, so 37,500 comes from the middle piece, 0.1(<span class="m">x</span> − 500,000).</p></details><details class="hint"><summary>Hint 3</summary><p>Solve 0.1(<span class="m">x</span> − 500,000) = 37,500.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>The tax at the break points is 0 and 50,000, and 37,500 lies between them, so the income lies in the middle band: 0.1(<span class="m">x</span> − 500,000) = 37,500 gives <span class="m">x</span> − 500,000 = 375,000, so <span class="m">x</span> = <strong>875,000</strong> rupees, 875 thousand. Check: 10% of the 375,000 above 500,000 is 37,500.</p><p>The reframe is to run the machine backwards, one piece at a time: first find which piece can give the output, then undo that piece's rule. The usual slip divides 37,500 by 0.1 and stops at 375,000, forgetting the first 500,000, on which no tax is paid.</p></details>
+</article>
+<article class="challenge" id="challenge-10-2" data-level="branch" data-mode="number" data-answer="4">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Choosing the slope</h3></div>
+  <p class="needs">Needs: this lesson (making pieces meet, Layer 4) and <a href="../linear-functions/">lesson 4, straight lines: linear functions</a>.</p>
+  <p>A machine gives <span class="m">x</span> + 2 for inputs below 1, and <span class="m">a</span><span class="m">x</span> − 1 for inputs of 1 or more. For which <span class="m">a</span> do the two pieces meet?</p>
+  <form class="commit"><label><span>The value of <span class="m">a</span></span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Where does the first piece end?</p></details><details class="hint"><summary>Hint 2</summary><p>The first piece comes close to 1 + 2 = 3 at the break point 1. The second piece must give 3 there.</p></details><details class="hint"><summary>Hint 3</summary><p>Every line <span class="m">a</span><span class="m">x</span> − 1 passes through (0, −1). Which of them also passes through (1, 3)?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>At 1 the first piece comes close to 3 and the second gives <span class="m">a</span> − 1, so the pieces meet when <span class="m">a</span> − 1 = 3: <strong><span class="m">a</span> = 4</strong>.</p><p>The reframe is that the unknown here is a slope, not a shift. Changing <span class="m">a</span> does not move the second piece up or down, as <span class="m">c</span> did in Plate 10.2: it turns the line about the point (0, −1), which every line <span class="m">a</span><span class="m">x</span> − 1 passes through. The pieces meet when the line also passes through (1, 3), so <span class="m">a</span> is the slope of lesson 4 between two points: (3 − (−1)) ÷ (1 − 0) = 4. The joined machine rises with slope 1 and then 4, with a corner at (1, 3).</p></details>
+</article>
+<article class="challenge" id="challenge-10-3" data-level="canopy" data-mode="number" data-answer="7">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>As many turns as the mark</h3></div>
+  <p class="needs">Needs: this lesson (the floor and the sawtooth, Layer 3) and <a href="../../modular-arithmetic/modulo-operation/">Modular arithmetic lesson 1, the modulo operation</a>.</p>
+  <p>On the dial of 7 marks, a whole number <span class="m">x</span> makes floor(<span class="m">x</span> ÷ 7) whole turns and lands on the mark <span class="m">x</span> mod 7. For how many of the 100 whole numbers from 0 to 99 is the number of whole turns equal to the mark?</p>
+  <form class="commit"><label><span>How many numbers</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write <span class="m">x</span> = 7<span class="m">q</span> + <span class="m">r</span>, with <span class="m">q</span> the whole turns and <span class="m">r</span> the mark, from 0 to 6, as Modular arithmetic lesson 1 did.</p></details><details class="hint"><summary>Hint 2</summary><p>The question asks for <span class="m">q</span> = <span class="m">r</span>. What is <span class="m">x</span> then?</p></details><details class="hint"><summary>Hint 3</summary><p><span class="m">x</span> = 7<span class="m">r</span> + <span class="m">r</span> = 8<span class="m">r</span>. Which values can <span class="m">r</span> take?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>With <span class="m">x</span> = 7<span class="m">q</span> + <span class="m">r</span> and <span class="m">q</span> = <span class="m">r</span>, <span class="m">x</span> = 8<span class="m">r</span>, and the mark <span class="m">r</span> can only be 0 to 6. So the numbers are 0, 8, 16, 24, 32, 40 and 48: <strong>7</strong>. Checking all 100 numbers one by one gives the same 7. No number above 48 works, however far the count goes, because it would need a mark of 7 or more.</p><p>The reframe is to read the two machines as graphs. floor(<span class="m">x</span> ÷ 7) is a staircase that climbs 1 at each multiple of 7, and <span class="m">x</span> mod 7 is a sawtooth that drops back to 0 at the same places. On the tooth from 7<span class="m">q</span> to 7<span class="m">q</span> + 6, the sawtooth passes the step's height <span class="m">q</span> once, as long as <span class="m">q</span> is a mark; from the eighth tooth on, the step stands at 7 or more, higher than any tooth reaches.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 11, going up, going down</b></p>
+  <p>This lesson built machines from pieces: one rule for each part of the domain, every input in exactly one piece, and pieces that meet at a corner or jump. Lesson 11 of this leaf, going up, going down: increasing and decreasing functions, is the next to be written. It asks when a machine keeps rising, and why a machine that keeps rising can always be undone.</p>
+  <p class="exit">Does take-home pay always go up as income goes up?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the tenth lesson of the Functions leaf and the last lesson on the way to the leaf's fruit, easing curves. Lesson 9, quadratic functions, is not built and is not needed here, so the warm-up draws on lessons 8 and 7, the latest built lessons on that way: moving a graph right by changing the input (used for |<span class="m">x</span> − 3| in Layer 4) and the undo, which exists exactly for one-to-one machines (used for steps in Layer 4). Lesson 9 is not named on the page. The tax bands are invented, the page says so twice, and it gives no tax advice.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 10.1 has the learner move an income through three bands and read how it splits before any tax is shown; the tax, the take-home pay and the graph open only after the prediction.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks whether crossing into the 20% band lowers take-home pay; Layer 1 asks the tax on 700,000 (Plate 10.1); Layer 2 asks which <span class="m">c</span> joins <span class="m">x</span><sup>2</sup> and <span class="m">x</span> + <span class="m">c</span> at 2 (Plate 10.2); Layer 3 asks where 7.5 lands on a dial of 5 (Plate 10.3); Layer 4 asks for the corners of |<span class="m">x</span> − 1| + |<span class="m">x</span> + 1|; Layer 5 asks how the largest miss of straight pieces changes when they are half as wide.</li>
+      <li><strong>Misconception first.</strong> “A higher band taxes the whole income” is cleared by the hook and Layer 1, and tested by Check 1, whose distractors are the whole-income reading (130,000) and the rate of the top band put on the whole rise (40,000). “A break point belongs to both pieces” is cleared in Layer 1 with a pair, grade bands against a machine in pieces, which breaks inside a band (grades go up in steps; a piece can be any rule), and tested by Check 2.</li>
+      <li><strong>Principle.</strong> One machine with several rules, each on its own part of the domain; pieces and break points; still one output for each input, so each break point belongs to one piece; the names absolute value, floor and step function in the first paragraph.</li>
+      <li><strong>Statement.</strong> The brace, with conditions that neither overlap nor leave gaps; the absolute value as two pieces, and as √(<span class="m">x</span><sup>2</sup>), linking lesson 5's Layer 5; pieces that meet and pieces that jump, filled dots and open rings, and the vertical line test of lesson 3. sam.js gains <code>piecewise</code>, whose break points belong to the piece that starts there.</li>
+      <li><strong>Application.</strong> The floor, rounding to the nearest 10 as a chain through the floor (lesson 1's machine, lessons 5 and 8), an invented postage table whose break points belong to the lower step, max(0, <span class="m">x</span>) as the rectified linear unit of neural networks, and <span class="m">x</span> mod 5 as a sawtooth built from the floor, linking Modular arithmetic lesson 1's Layer 4, where the quotient was rounded down. Source for the rectified linear unit: V. Nair and G. E. Hinton, “Rectified linear units improve restricted Boltzmann machines”, ICML 2010.</li>
+      <li><strong>Specifics.</strong> Making pieces meet by choosing a constant (3 − <span class="m">x</span> and <span class="m">x</span><sup>2</sup> + <span class="m">c</span>, <span class="m">c</span> = 1); |<span class="m">x</span> − 3| as lesson 8's shift and as a distance; max(0, <span class="m">x</span>) = (<span class="m">x</span> + |<span class="m">x</span>|) ÷ 2; step functions are never one-to-one, so they have no undo (lessons 6 and 7), and the tax's flat first piece spoils it too.</li>
+      <li><strong>Exploration.</strong> Straight pieces that join points of <span class="m">x</span><sup>2</sup>: the largest miss is <span class="m">w</span><sup>2</sup> ÷ 4 for pieces of width <span class="m">w</span> (0.25, then 0.0625); screens draw curves this way (lesson 3's <code>graphPoints</code>); the easing curves fruit named in plain text.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: a higher band taxes everything. Q2: a break point belongs to both pieces. Q3: |<span class="m">x</span>| is not a function because of its corner. Q4: pieces must meet. Q5: floor(−2.5) is −2. Q6: a step function is one-to-one.</li>
+      <li><strong>Challenges.</strong> Seed 10.1 is hard because it runs the machine backwards: the learner must first decide which piece can give the output, then undo that piece; the usual slip forgets the untaxed 500,000 and answers 375,000. Branch 10.2 is hard because the unknown is a slope, not a shift: the second piece turns about (0, −1) instead of moving up, and the answer, 4, is lesson 4's slope between two points. Canopy 10.3 is hard because it crosses into Modular arithmetic and needs a reframe: the turns and the mark agree only for <span class="m">x</span> = 8<span class="m">r</span> with <span class="m">r</span> a mark, so 7 numbers, 0 to 48, confirmed by checking all 100.</li>
+      <li><strong>Plate purposes.</strong> Plate 10.1: the income split between invented bands, so that a band is seen to tax only its own slice; after the prediction, the tax as three straight pieces that meet, and on request the misreading's pieces, which jump and make take-home pay fall at each band edge. Plate 10.2: two pieces joined by moving the second one up or down, with the owned end filled and the other an open ring, so that meeting is seen as choosing a constant. Plate 10.3: four machines built from pieces, two with corners and two with jumps, read at any input.</li>
+      <li><strong>Choices recorded.</strong> The input and the moved piece are crimson; outputs and the first piece grey-blue; the axes and the misread tax slate; corners and joins green, as the leaf's roadmap sets. The income slider moves in steps of 50,000, so no setting shows the Seed's income or tax; Plate 10.2 moves only a constant, and no machine on it is the Branch's; no plate uses a dial of 7. The Seed asks for the income in thousands of rupees, because the answer box reads 875,000 as two numbers. Every number on the page was computed by script, the Canopy's count by checking all 100 numbers, and the In code results were run against the library.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 10.1 to 10.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (graphPoints, piecewise). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C;
+var LFONT = '600 12.5px ' + P.MONO;
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function press(btns, attr, val){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(val))); }); }
+/* a number for people: a true minus sign and at most 2 decimals */
+function num(x){ return P.fmt(x, 2); }
+/* whole rupees with commas */
+function commas(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function keys(cv, step){
+  cv.addEventListener('keydown', function(e){
+    var dx = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+    var dy = e.key === 'ArrowDown' ? -1 : e.key === 'ArrowUp' ? 1 : 0;
+    if (dx || dy){ e.preventDefault(); step(dx, dy, e.shiftKey); }
+  });
+}
+function strokePath(pl, pts, col, w, o){
+  o = o || {};
+  var c = pl.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (o.dash) c.setLineDash(o.dash);
+  c.beginPath();
+  var pen = false;
+  pts.forEach(function(p){
+    if (!p){ pen = false; return; }
+    if (!pen){ c.moveTo(pl.X(p[0]), pl.Y(p[1])); pen = true; } else c.lineTo(pl.X(p[0]), pl.Y(p[1]));
+  });
+  c.stroke(); c.restore();
+}
+/* one piece of a graph, from a to b, broken where it leaves the plate */
+function piece(pl, f, a, b){
+  var out = [], r = pl.r, m = (r.y1 - r.y0) * 0.2;
+  graphPoints(f, a, b, 300).forEach(function(p){
+    if (p[1] >= r.y0 - m && p[1] <= r.y1 + m) out.push(p); else if (out.length && out[out.length - 1]) out.push(null);
+  });
+  return out;
+}
+function ring(pl, x, y, col){ pl.dot(x, y, 5.5, col, { ring: true, fill: C.surface, lw: 2.25 }); }
+
+/* ========== Plate 10.1: tax bands ========== */
+(function(){
+  var cv = $('hookCv'), pl = new P.Plane(cv, { x0: -3.8, x1: 21.4, y0: -8, y1: 44 });
+  var st = $('hookStatus'), sl = $('incS'), mb = $('misBtn');
+  var I = 900000, predicted = false, mis = false, HY = -4;
+  /* the invented tax, and the misreading that taxes the whole income at the rate of its top band */
+  var tax = piecewise([[500000, function(){ return 0; }], [1000000, function(x){ return 0.1 * (x - 500000); }], [Infinity, function(x){ return 50000 + 0.2 * (x - 1000000); }]]);
+  var misread = piecewise([[500000, function(){ return 0; }], [1000000, function(x){ return 0.1 * x; }], [Infinity, function(x){ return 0.2 * x; }]]);
+  /* plate units: income in hundreds of thousands, tax in tens of thousands */
+  function U(x){ return x / 100000; }
+  function V(y){ return y / 10000; }
+  function axes(){
+    var c = pl.ctx, k;
+    c.save();
+    c.fillStyle = C.steel; c.globalAlpha = 0.08; c.fillRect(pl.X(5), pl.Y(40), pl.X(10) - pl.X(5), pl.Y(0) - pl.Y(40));
+    c.globalAlpha = 0.16; c.fillRect(pl.X(10), pl.Y(40), pl.X(20) - pl.X(10), pl.Y(0) - pl.Y(40));
+    c.globalAlpha = 1; c.lineWidth = 1; c.strokeStyle = C.grid; c.beginPath();
+    for (k = 0; k <= 20; k++){ var px = Math.round(pl.X(k)) + 0.5; c.moveTo(px, pl.Y(0)); c.lineTo(px, pl.Y(40)); }
+    for (k = 0; k <= 40; k += 5){ var py = Math.round(pl.Y(k)) + 0.5; c.moveTo(pl.X(0), py); c.lineTo(pl.X(20), py); }
+    c.stroke();
+    c.strokeStyle = C.muted; c.lineWidth = 1.5; c.beginPath();
+    c.moveTo(pl.X(0), pl.Y(0)); c.lineTo(pl.X(20.6), pl.Y(0)); c.moveTo(pl.X(0), pl.Y(0)); c.lineTo(pl.X(0), pl.Y(41)); c.stroke();
+    c.fillStyle = C.muted; c.font = '10.5px ' + P.MONO; c.textAlign = 'center'; c.textBaseline = 'top';
+    ['0', '500', '1,000', '1,500', '2,000'].forEach(function(s, i){ c.fillText(s, pl.X(i * 5), pl.Y(0) + 4); });
+    c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (k = 10; k <= 40; k += 10) c.fillText(String(k * 10), pl.X(0) - 4, pl.Y(k));
+    c.font = '11px ' + P.MONO; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText('income', pl.X(20.6), pl.Y(0) - 3);
+    c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText('tax', pl.X(0) + 5, pl.Y(43.5));
+    c.restore();
+    pl.text('no tax', 2.5, 38, C.muted, { font: '11px ' + P.MONO });
+    pl.text('10%', 7.5, 38, C.muted, { font: '11px ' + P.MONO });
+    pl.text('20%', 15, 38, C.muted, { font: '11px ' + P.MONO });
+  }
+  function bands(){
+    var a = Math.min(I, 500000), b = Math.max(0, Math.min(I, 1000000) - 500000), d = Math.max(0, I - 1000000), s = [];
+    s.push(commas(a) + ' at 0%');
+    if (b > 0) s.push(commas(b) + ' at 10%');
+    if (d > 0) s.push(commas(d) + ' at 20%');
+    return s.join(', ');
+  }
+  /* the misreading's take-home pay can fall when the income rises by one step of 50,000 */
+  function misDrop(){
+    if (I < 50000) return '.';
+    var j = I - 50000, now = I - misread(I), before = j - misread(j);
+    return now < before ? ': less than the ' + commas(before) + ' it leaves at ' + commas(j) + ', because its pieces jump.' : '.';
+  }
+  function draw(){
+    pl.fit(); axes();
+    var x = U(I), t = tax(I), m = misread(I);
+    pl.line(0, 0, x, 0, C.v, { w: 5 });
+    if (predicted && mis){
+      strokePath(pl, [[0, 0], [5, 0]], C.res, 2.25, { dash: [7, 5] });
+      strokePath(pl, [[5, 5], [10, 10]], C.res, 2.25, { dash: [7, 5] });
+      strokePath(pl, [[10, 20], [20, 40]], C.res, 2.25, { dash: [7, 5] });
+      ring(pl, 5, 0, C.res); ring(pl, 10, 10, C.res);
+      pl.dot(5, 5, 4.5, C.res); pl.dot(10, 20, 4.5, C.res);
+      pl.dot(x, V(m), 6, C.res, { square: true });
+    }
+    pl.line(x, 0, x, 40, C.v, { w: 2, dash: [6, 6] });
+    if (predicted){
+      strokePath(pl, [[0, 0], [5, 0], [10, 5], [20, 25]], C.av, 3.25);
+      pl.dot(5, 0, 4.5, C.eig); pl.dot(10, 5, 4.5, C.eig);
+      pl.dot(x, V(t), 7, C.av, { ring: true, fill: C.av, lw: 2 });
+    }
+    pl.dot(x, HY, 11, C.v, { ring: true, fill: C.v, lw: 3 });
+    pl.dot(x, HY, 4, C.paper);
+    sl.value = String(I);
+    $('incOut').textContent = commas(I);
+    $('tbB').textContent = bands();
+    mb.setAttribute('aria-pressed', String(mis));
+    if (!predicted){
+      $('tbT').textContent = 'predict first'; $('tbH').textContent = 'predict first'; $('tbM').textContent = 'predict first';
+      st.className = 'status';
+      st.textContent = 'An income of ' + commas(I) + ' rupees splits into ' + bands() + '. Move the income, then answer the prediction above to see the tax.';
+      return;
+    }
+    $('tbT').textContent = commas(t) + ' rupees';
+    $('tbH').textContent = commas(I - t) + ' rupees';
+    $('tbM').textContent = mis ? 'tax ' + commas(m) + ', take-home ' + commas(I - m) : 'press the button';
+    st.className = 'status on';
+    var why = I < 500000 ? 'The whole income lies in the first band, so the tax is 0.' :
+      I === 500000 ? 'The break point 500,000 belongs to the middle piece, where the part above 500,000 is 0, so the tax is 0 by either rule: the pieces meet.' :
+      I === 1000000 ? 'The break point 1,000,000 belongs to the top piece, where the part above 1,000,000 is 0, so the tax is 50,000 by either rule: the pieces meet.' :
+      I < 1000000 ? 'The tax is 10% of the ' + commas(I - 500000) + ' above 500,000: the middle piece.' :
+      'The tax is 50,000 for the middle band plus 20% of the ' + commas(I - 1000000) + ' above 1,000,000: the top piece.';
+    st.textContent = why + ' Take-home pay: ' + commas(I - t) + ' rupees.' +
+      (mis ? ' The misreading would take ' + commas(m) + ', leaving ' + commas(I - m) + misDrop() : '');
+  }
+  function set(v){ I = Math.round(P.clamp(v, 0, 2000000) / 50000) * 50000; draw(); }
+  P.draggable(pl, function(){ return [{ id: 'i', x: U(I), y: HY }]; }, function(id, px){ set(px * 100000); });
+  keys(cv, function(dx, dy, shift){ set(I + (dx || dy) * (shift ? 100000 : 50000)); });
+  sl.addEventListener('input', function(){ set(Number(sl.value)); });
+  mb.addEventListener('click', function(){ if (!predicted){ st.className = 'status'; st.textContent = 'Answer the prediction above first.'; return; } mis = !mis; draw(); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ if (predicted) return; predicted = true; draw(); }); });
+  P.watch(cv, draw);
+  draw();
+})();
+
+/* ========== Plate 10.2: make the pieces meet ========== */
+(function(){
+  var cv = $('meetCv'), pl = new P.Plane(cv, { x0: -6, x1: 6, y0: -5.5, y1: 6.5 });
+  var st = $('meetStatus'), sl = $('cS'), pb = all('#plate-10-2 [data-p]');
+  var M = {
+    A: { b: 2, L: function(x){ return x * x; }, R: function(x){ return x; }, lt: 'x\u00b2', rt: 'x + c' },
+    B: { b: 1, L: function(x){ return 3 - x; }, R: function(x){ return x * x; }, lt: '3 \u2212 x', rt: 'x\u00b2 + c' },
+    C: { b: -1, L: function(){ return 2; }, R: function(x){ return x; }, lt: '2', rt: 'x + c' }
+  };
+  var key = 'A', c = -1;
+  function draw(){
+    var m = M[key], b = m.b;
+    var f = piecewise([[b, m.L], [Infinity, function(x){ return m.R(x) + c; }]]);
+    var left = m.L(b), right = f(b), jump = right - left, meet = Math.abs(jump) < 1e-9;
+    pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    strokePath(pl, piece(pl, m.L, pl.r.x0, b), C.av, 3);
+    strokePath(pl, piece(pl, f, b, pl.r.x1), C.v, 3);
+    if (meet){ pl.dot(b, right, 8, C.eig); }
+    else { ring(pl, b, left, C.av); pl.dot(b, right, 9, C.v, { ring: true, fill: C.v, lw: 3 }); pl.dot(b, right, 3.5, C.paper); }
+    press(pb, 'data-p', key);
+    sl.value = String(c); $('cOut').textContent = num(c);
+    $('mtR').textContent = m.lt + ' below ' + num(b) + '; ' + m.rt + ' from ' + num(b) + ', c = ' + num(c);
+    $('mtB').textContent = 'first piece nears ' + num(left) + '; second gives ' + num(right);
+    $('mtJ').textContent = meet ? 'none: the pieces meet' : (jump > 0 ? 'up ' : 'down ') + num(Math.abs(jump));
+    st.className = 'status' + (meet ? ' on' : '');
+    st.textContent = meet ? 'The pieces meet at (' + num(b) + ', ' + num(right) + '): both rules give ' + num(right) + ' at the break point, so the graph goes on unbroken, round a corner.' :
+      'At ' + num(b) + ' the machine gives ' + num(right) + ', from the second piece, which owns the break point. The first piece ends ' + num(Math.abs(jump)) + (jump > 0 ? ' below' : ' above') + ' it, so the graph jumps. It is still a function: one output at every input.';
+  }
+  function set(v){ c = Math.round(P.clamp(v, -4, 4) * 2) / 2 || 0; draw(); }
+  P.draggable(pl, function(){ var m = M[key]; return [{ id: 'r', x: m.b, y: m.R(m.b) + c }]; }, function(id, px, py){ var m = M[key]; set(py - m.R(m.b)); });
+  keys(cv, function(dx, dy){ if (dy) set(c + dy * 0.5); });
+  sl.addEventListener('input', function(){ set(Number(sl.value)); });
+  pb.forEach(function(btn){ btn.addEventListener('click', function(){ key = btn.getAttribute('data-p'); draw(); }); });
+  P.watch(cv, draw);
+  draw();
+})();
+
+/* ========== Plate 10.3: corners and steps ========== */
+(function(){
+  var cv = $('stepCv'), pl = new P.Plane(cv, { x0: -8.6, x1: 8.6, y0: -8.6, y1: 8.6 });
+  var st = $('stepStatus'), sl = $('xS'), sb = all('#plate-10-3 [data-s]');
+  var S = {
+    abs: { f: piecewise([[0, function(x){ return -x; }], [Infinity, function(x){ return x; }]]) },
+    rel: { f: piecewise([[0, function(){ return 0; }], [Infinity, function(x){ return x; }]]) },
+    flo: { f: function(x){ return Math.floor(x); } },
+    saw: { f: function(x){ return x - 5 * Math.floor(x / 5); } }
+  };
+  var key = 'abs', x = 2.5;
+  function draw(){
+    var f = S[key].f, k, y = f(x);
+    pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    if (key === 'abs' || key === 'rel'){
+      strokePath(pl, piece(pl, f, pl.r.x0, 0), C.av, 3);
+      strokePath(pl, piece(pl, f, 0, pl.r.x1), C.av, 3);
+      pl.dot(0, 0, 6, C.eig);
+    } else if (key === 'flo'){
+      for (k = -9; k <= 8; k++){
+        strokePath(pl, [[k, k], [k + 1, k]], C.av, 3);
+        pl.dot(k, k, 4.5, C.av); ring(pl, k + 1, k, C.av);
+      }
+    } else {
+      for (k = -2; k <= 1; k++){
+        strokePath(pl, [[5 * k, 0], [5 * k + 5, 5]], C.av, 3);
+        pl.dot(5 * k, 0, 4.5, C.av); ring(pl, 5 * k + 5, 5, C.av);
+      }
+    }
+    pl.line(x, 0, x, y, C.v, { w: 2, dash: [5, 5] });
+    pl.dot(x, y, 6.5, C.av, { ring: true, fill: C.av, lw: 2 });
+    pl.dot(x, 0, 10, C.v, { ring: true, fill: C.v, lw: 3 });
+    pl.dot(x, 0, 3.5, C.paper);
+    press(sb, 'data-s', key);
+    sl.value = String(x); $('xOut').textContent = num(x);
+    $('stO').textContent = num(y);
+    var p, why;
+    if (key === 'abs'){ p = x < 0 ? '\u2212x, for inputs below 0' : 'x, for inputs of 0 or more'; why = 'The absolute value: two pieces that meet in a corner at 0.'; }
+    else if (key === 'rel'){ p = x < 0 ? '0, for inputs below 0' : 'x, for inputs of 0 or more'; why = 'max(0, x): a flat piece and a rising piece, meeting in a corner at 0.'; }
+    else if (key === 'flo'){ k = Math.floor(x); p = 'the step ' + num(k) + ', from ' + num(k) + ' up to ' + num(k + 1); why = 'The floor: a staircase. Each step owns its left end, a filled dot, and the graph jumps up 1 at every whole number.'; }
+    else { k = Math.floor(x / 5); p = 'x ' + (k === 0 ? '' : (k > 0 ? '\u2212 ' : '+ ') + num(Math.abs(5 * k)) + ' ') + 'on the tooth from ' + num(5 * k) + ' up to ' + num(5 * k + 5); why = 'x mod 5: a sawtooth that climbs with slope 1 and drops back to 0 at every multiple of 5.'; }
+    $('stP').textContent = p;
+    st.className = 'status';
+    st.textContent = why + ' At ' + num(x) + ' it gives ' + num(y) + '.';
+  }
+  function set(v){ x = Math.round(P.clamp(v, -8, 8) * 10) / 10 || 0; draw(); }
+  P.draggable(pl, function(){ return [{ id: 'x', x: x, y: 0 }]; }, function(id, px){ set(px); });
+  keys(cv, function(dx, dy, shift){ if (dx) set(x + dx * (shift ? 1 : 0.1)); });
+  sl.addEventListener('input', function(){ set(Number(sl.value)); });
+  sb.forEach(function(btn){ btn.addEventListener('click', function(){ key = btn.getAttribute('data-s'); draw(); }); });
+  P.watch(cv, draw);
+  draw();
+})();
+});
+</script>
+</body>
+</html>
