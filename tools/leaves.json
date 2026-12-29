@@ -2053,7 +2053,7 @@
      "title": "One after another",
      "standard_term": "function composition",
      "slug": "function-composition",
-     "status": "planned",
+     "status": "built",
      "brief": "<b>Function composition</b> feeds the output of one function into the next, and the order matters.",
      "demos": [
       {
@@ -2074,14 +2074,29 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "one machine after another, read from right to left"
+     "forward": "one machine after another, read from right to left",
+     "seo_title": "Function composition: f(g(x)), visually",
+     "description": "Function composition feeds the output of one function into the next, and the order matters. Chain two discounts, predict, then see why.",
+     "idea": "Function composition feeds the output of one function into the next, and the order matters.",
+     "prerequisites": [
+      1,
+      2,
+      4
+     ],
+     "teaches": [
+      "function composition",
+      "composite function",
+      "chain"
+     ],
+     "card": "#hookSvg",
+     "published": "2026-12-28"
     },
     {
      "number": 6,
      "title": "No two share",
      "standard_term": "one-to-one functions",
      "slug": "one-to-one-functions",
-     "status": "planned",
+     "status": "built",
      "brief": "A <b>one-to-one function</b> never sends two different inputs to the same output.",
      "demos": [
       {
@@ -2102,14 +2117,31 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the test for a machine that can be run backwards"
+     "forward": "the test for a machine that can be run backwards",
+     "seo_title": "One-to-one functions: the horizontal line test",
+     "description": "A one-to-one function never sends two different inputs to the same output. Guess a secret input from its output, predict, then see why.",
+     "idea": "A one-to-one function never sends two different inputs to the same output.",
+     "prerequisites": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "teaches": [
+      "one-to-one function",
+      "horizontal line test",
+      "onto function",
+      "bijection"
+     ],
+     "card": "#hookSvg",
+     "published": "2026-12-29"
     },
     {
      "number": 7,
      "title": "Running backwards",
      "standard_term": "inverse functions",
      "slug": "inverse-functions",
-     "status": "planned",
+     "status": "built",
      "brief": "An <b>inverse function</b> runs a one-to-one function backwards, sending each output to its input.",
      "demos": [
       {
@@ -2130,7 +2162,24 @@
       "Branch",
       "Canopy"
      ],
-     "forward": "the undo of a machine and its mirror graph"
+     "forward": "the undo of a machine and its mirror graph",
+     "seo_title": "Inverse functions: undoing a function, visually",
+     "description": "An inverse function runs a one-to-one function backwards, sending each output to its input. Mirror a graph in y = x, predict, then see why.",
+     "idea": "An inverse function runs a one-to-one function backwards, sending each output to its input.",
+     "prerequisites": [
+      2,
+      3,
+      5,
+      6
+     ],
+     "teaches": [
+      "inverse function",
+      "undo",
+      "identity function",
+      "self-inverse function"
+     ],
+     "card": "#hookCv",
+     "published": "2026-12-29"
     },
     {
      "number": 8,
@@ -2477,6 +2526,61 @@
      "term": "affine function",
      "page": 4,
      "def": "In the language of linear algebra, a function <i>mx</i> + <i>c</i> whose constant <i>c</i> is not 0: a linear machine followed by a slide. This leaf calls it a linear function."
+    },
+    {
+     "term": "function composition",
+     "page": 5,
+     "def": "Running one function on the output of another. The composition <i>f</i> ∘ <i>g</i>, read “<i>f</i> after <i>g</i>”, sends <i>x</i> to <i>f</i>(<i>g</i>(<i>x</i>)), so <i>g</i> runs first."
+    },
+    {
+     "term": "composite function",
+     "page": 5,
+     "def": "The function made by composition, such as <i>f</i> ∘ <i>g</i>. Its domain is every input that <i>g</i> accepts and whose output <i>f</i> accepts."
+    },
+    {
+     "term": "chain",
+     "page": 5,
+     "def": "This leaf's word for function composition: one machine after another, the output of the first fed in as the input of the second."
+    },
+    {
+     "term": "one-to-one function",
+     "page": 6,
+     "def": "A function that never sends two different inputs to the same output: if <i>f</i>(<i>a</i>) = <i>f</i>(<i>b</i>), then <i>a</i> = <i>b</i>. Each output then names the one input that gave it. Also called an injective function."
+    },
+    {
+     "term": "horizontal line test",
+     "page": 6,
+     "def": "A function is one-to-one when no horizontal line meets its graph more than once. A horizontal line at height <i>y</i> meets the graph above every input that gives <i>y</i>."
+    },
+    {
+     "term": "onto function",
+     "page": 6,
+     "def": "A function whose range is its whole codomain: every output it is allowed to give comes from some input. Also called a surjective function."
+    },
+    {
+     "term": "bijection",
+     "page": 6,
+     "def": "A function that is both one-to-one and onto, so that every allowed output comes from exactly one input. Also called a bijective function."
+    },
+    {
+     "term": "inverse function",
+     "page": 7,
+     "def": "The function that runs a one-to-one function <i>f</i> backwards, sending each output to the input that gave it: <i>f</i>⁻¹(<i>y</i>) = <i>x</i> exactly when <i>f</i>(<i>x</i>) = <i>y</i>. Written <i>f</i>⁻¹ and read “<i>f</i> inverse”; the −1 is not a power. Its graph is the graph of <i>f</i> mirrored in the line <i>y</i> = <i>x</i>."
+    },
+    {
+     "term": "undo",
+     "page": 7,
+     "def": "This leaf's word for an inverse function: the machine that runs another backwards, undoing its last step first, so that every input comes back unchanged."
+    },
+    {
+     "term": "identity function",
+     "page": 7,
+     "def": "The function that gives back its input unchanged: <i>x</i> goes to <i>x</i>. A machine followed by its undo, in either order, is the identity function."
+    },
+    {
+     "term": "self-inverse function",
+     "page": 7,
+     "def": "A function that is its own inverse, so that running it twice gives back every input, such as 10 − <i>x</i> and 1 ÷ <i>x</i>. Also called an involution. Its graph is its own mirror image in the line <i>y</i> = <i>x</i>."
     }
    ]
   },

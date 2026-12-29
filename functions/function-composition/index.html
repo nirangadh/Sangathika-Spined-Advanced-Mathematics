@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en-GB" data-leaf="functions">
+<!-- සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna.
+     Text and illustrations in this file: CC BY-SA 4.0 (see LICENSE-CONTENT).
+     JavaScript and CSS in this file: MIT (see LICENSE).
+     The name සංගතික, the wordmark and the sunflower mark are reserved (see NOTICES.md). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sam:head -->
+<title>Function composition: f(g(x)), visually | Sangathika</title>
+<meta name="description" content="Function composition feeds the output of one function into the next, and the order matters. Chain two discounts, predict, then see why.">
+<link rel="canonical" href="https://www.sangathika.com/functions/function-composition/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sangathika">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Function composition: f(g(x)), visually">
+<meta property="og:description" content="Function composition feeds the output of one function into the next, and the order matters. Chain two discounts, predict, then see why.">
+<meta property="og:url" content="https://www.sangathika.com/functions/function-composition/">
+<meta property="og:image" content="https://www.sangathika.com/assets/cards/functions-function-composition.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The opening plate of the One after another: function composition lesson">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"One after another: function composition","description":"Function composition feeds the output of one function into the next, and the order matters. Chain two discounts, predict, then see why.","url":"https://www.sangathika.com/functions/function-composition/","inLanguage":"en-GB","learningResourceType":"interactive lesson","educationalLevel":"first-year undergraduate","teaches":[{"@type":"DefinedTerm","name":"function composition","url":"https://www.sangathika.com/functions/#term-function-composition"},{"@type":"DefinedTerm","name":"composite function","url":"https://www.sangathika.com/functions/#term-composite-function"},{"@type":"DefinedTerm","name":"chain","url":"https://www.sangathika.com/functions/#term-chain"}],"isPartOf":{"@type":"Course","name":"Functions","url":"https://www.sangathika.com/functions/"},"position":5,"author":{"@id":"https://www.sangathika.com/about/#author"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","isAccessibleForFree":true,"datePublished":"2026-12-28","dateModified":"2026-12-29","image":"https://www.sangathika.com/assets/cards/functions-function-composition.png","competencyRequired":[{"@type":"DefinedTerm","name":"function"},{"@type":"DefinedTerm","name":"domain and range"},{"@type":"DefinedTerm","name":"linear functions"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sangathika","item":"https://www.sangathika.com/"},{"@type":"ListItem","position":2,"name":"Functions","item":"https://www.sangathika.com/functions/"},{"@type":"ListItem","position":3,"name":"One after another: function composition","item":"https://www.sangathika.com/functions/function-composition/"}]}]}</script>
+<!-- /sam:head -->
+<link rel="preload" href="../../assets/fonts/opensans/OpenSans[wdth,wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/stixtwotext/STIXTwoText[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/sam.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<style>
+/* Plates 5.1 and 5.2 are plain SVG machines; Plate 5.3 is a square canvas on assets/plane.js */
+.fsvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#hookSvg{max-width:30rem;align-self:center;aspect-ratio:360/372}
+#chainSvg{aspect-ratio:400/124;max-width:36rem;align-self:center}
+.plane:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#lineCv{max-width:34rem;align-self:center}
+.lesson .shelf{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.lesson .shelf .lab{font-size:.9rem;color:var(--muted);min-width:7.5rem}
+.lesson .slide-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.lesson .slide-row label{font-size:.9rem;color:var(--muted);min-width:9.5rem}
+.lesson .slide-row label output{color:var(--ink);font-family:var(--f-mono)}
+.lesson .slide-row input[type=range]{flex:1 1 10rem;width:auto}
+</style>
+<script>try{var t=localStorage.getItem('sam-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/lesson.js" defer></script>
+<script src="../../assets/plane.js" defer></script>
+<script src="../sam.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="../../"><svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m21"></use></svg><span class="si" lang="si">සංගතික</span><span class="latin">Sangathika</span></a>
+  <nav aria-label="Site"><a href="../">Functions</a><a href="#check">Check</a><a href="#challenges">Challenges</a><a href="../../about/">About</a><button class="theme" type="button" id="themeBtn" aria-pressed="false">Dark</button></nav>
+</header>
+<main class="lesson">
+<header class="lhero">
+  <div class="hero-text">
+    <p class="eyebrow"><b>SAM</b> · <span class="si" lang="si">සංගතික</span> · Functions · lesson 5</p>
+    <h1>One after another: function composition</h1>
+    <p class="idea"><strong>Function composition</strong> feeds the output of one function into the next, and the order matters.</p>
+    <p class="lede">Does the order of two machines change what comes out? A shop has two invented discounts. Machine <span class="m">D</span> takes 10% off a price, and machine <span class="m">R</span> takes 100 rupees off. The plate runs both, one after the other, in both orders. Move the price and watch the middle trays. Then predict which order is cheaper.</p>
+    <div class="hero-q" data-group data-labels="Right.|Not quite." data-show-right>
+      <div class="q"><span class="qnum">PREDICT FIRST</span><p>A price of 1,000 rupees goes through both discounts. Which order is cheaper, and does the answer change with the price?</p><div class="opts"><button class="opt" type="button" data-correct>10% off first, then 100 off: always 10 rupees cheaper</button><button class="opt" type="button">100 off first, then 10% off: it is cheaper</button><button class="opt" type="button">Neither: both orders give 800 rupees</button><button class="opt" type="button">10% off first for 1,000 rupees, but the other order for a large price</button></div><p class="fb" hidden aria-live="polite">10% off first. It turns 1,000 into 900, and 100 off then leaves 800. The other order turns 1,000 into 900 too, but then takes 10% of 900, which is 90, and leaves 810. Both middle trays held 900, and still the two ends differ by 10 rupees. The gap is the same at every price: taking 10% last takes 10% of a price that is already 100 rupees smaller, so it takes 10 rupees less. In the plate, both final prices now show, and the cheaper one is outlined in green.</p></div>
+    </div>
+    <p class="prereq">Before you start: <a href="../what-is-a-function/">lesson 1, the machine: what a function is</a>, for one input and one output, and <a href="../domain-and-range/">lesson 2, what goes in, what comes out: domain and range</a>, for the inputs a machine accepts. Layer 4 also uses <a href="../linear-functions/">lesson 4, straight lines: linear functions</a>. Every price, discount and fee on this page is invented.</p>
+    <p class="onramp"><b>New here?</b> This lesson uses the house words of this leaf. A <a href="../#term-machine">machine</a> is a function, read by what it does, and a <a href="../#term-run">run</a> feeds one input in and reads its output. A <a href="../#term-chain">chain</a>, met in Layer 1, is one machine after another.</p>
+  </div>
+  <figure class="hero-fig plate-anchor" id="plate-5-1">
+    <p class="plate-title"><b>Plate 5.1</b> · Two discounts</p>
+    <svg class="fsvg" id="hookSvg" viewBox="0 0 360 372" role="img" aria-labelledby="hookTitle"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="hookTitle">A price tray at the top feeds two columns of machines drawn as boxes. The left column runs machine D, 10% off, then machine R, 100 rupees off. The right column runs R first, then D. Between the two boxes of each column a middle tray shows the price after the first machine, and a tray at the bottom shows the final price.</title></svg>
+    <div class="ctl">
+      <label for="price">Price <output id="priceOut">1,000</output> rupees</label>
+      <input type="range" id="price" min="200" max="3000" step="50" value="1000">
+    </div>
+    <div class="row" role="group" aria-label="Plate controls">
+      <button class="tog" type="button" id="priceLess">50 less</button>
+      <button class="tog" type="button" id="priceMore">50 more</button>
+      <button class="tog" type="button" id="priceThou">Feed 1,000</button>
+    </div>
+    <dl class="ro">
+      <dt>D, then R</dt><dd id="hkDR"></dd>
+      <dt>R, then D</dt><dd id="hkRD"></dd>
+      <dt>Gap</dt><dd id="hkGap"></dd>
+    </dl>
+    <p class="status" id="hookStatus" aria-live="polite"></p>
+    <figcaption class="small hero-cap">Plate 5.1: move the slider, or press the buttons, to set the price from 200 to 3,000 rupees. The left column takes 10% off first and the right column takes 100 rupees off first. The final prices open after the prediction. Keyboard: Tab to the slider and use the arrow keys.</figcaption>
+  </figure>
+</header>
+<!-- sam:midrib -->
+<ol class="midrib" aria-label="Lessons in this leaf"><li class="built"><a href="../what-is-a-function/" title="Lesson 1: The machine" aria-label="Lesson 1: The machine">01</a></li><li class="built"><a href="../domain-and-range/" title="Lesson 2: What goes in, what comes out" aria-label="Lesson 2: What goes in, what comes out">02</a></li><li class="built"><a href="../graph-of-a-function/" title="Lesson 3: Drawing the machine" aria-label="Lesson 3: Drawing the machine">03</a></li><li class="built"><a href="../linear-functions/" title="Lesson 4: Straight lines" aria-label="Lesson 4: Straight lines">04</a></li><li class="built current"><a href="../function-composition/" title="Lesson 5: One after another" aria-label="Lesson 5: One after another" aria-current="page">05</a></li><li class="built"><a href="../one-to-one-functions/" title="Lesson 6: No two share" aria-label="Lesson 6: No two share">06</a></li><li class="built"><a href="../inverse-functions/" title="Lesson 7: Running backwards" aria-label="Lesson 7: Running backwards">07</a></li><li><span title="Lesson 8: Moving the graph" aria-label="Lesson 8: Moving the graph">08</span></li><li><span title="Lesson 9: Arches and bowls" aria-label="Lesson 9: Arches and bowls">09</span></li><li><span title="Lesson 10: Pieces and corners" aria-label="Lesson 10: Pieces and corners">10</span></li><li><span title="Lesson 11: Going up, going down" aria-label="Lesson 11: Going up, going down">11</span></li><li><span title="Lesson 12: How fast it changes" aria-label="Lesson 12: How fast it changes">12</span></li><li><span title="Lesson 13: Two inputs" aria-label="Lesson 13: Two inputs">13</span></li><li><span title="Lesson 14: Lines of equal height" aria-label="Lesson 14: Lines of equal height">14</span></li><li><span title="Lesson 15: Round and round" aria-label="Lesson 15: Round and round">15</span></li><li><span title="Lesson 16: Again and again" aria-label="Lesson 16: Again and again">16</span></li></ol>
+<!-- /sam:midrib -->
+
+<section class="warmup" id="warm-up" aria-labelledby="wu-h" data-group data-labels="Right.|Not quite." data-show-right>
+  <p class="eyebrow">Warm-up · <b>from lesson 4 and Linear Algebra lesson 9</b></p>
+  <h2 id="wu-h" style="font-size:1.4rem">Two questions before you start</h2>
+  <div class="quiz">
+<div class="q"><span class="qnum">WARM-UP 1 OF 2</span><p>Lesson 4 turned Celsius into Fahrenheit with the machine <span class="m">F</span> = 1.8<span class="m">C</span> + 32. Which number comes out for 25 °C?</p><div class="opts"><button class="opt" type="button">45</button><button class="opt" type="button">57</button><button class="opt" type="button" data-correct>77</button></div><p class="fb" hidden aria-live="polite">1.8 × 25 = 45, and 45 + 32 = 77, as in <a href="../linear-functions/#l3">Layer 3 of lesson 4, straight lines</a>. The machine does two things in a row: it multiplies by 1.8, then adds 32. 45 stops after the first step, and 57 skips it. This lesson feeds the output of one whole machine into another.</p></div>
+<div class="q"><span class="qnum">WARM-UP 2 OF 2</span><p>In Linear Algebra lesson 9, the product <span class="vec">H</span><span class="vec">R</span> means one matrix machine after another. Which one runs first?</p><div class="opts"><button class="opt" type="button"><span class="vec">H</span>, because it is written first</button><button class="opt" type="button" data-correct><span class="vec">R</span>, because it stands next to the input</button><button class="opt" type="button">Either one: the order does not matter</button></div><p class="fb" hidden aria-live="polite"><span class="vec">H</span><span class="vec">R</span><span class="vec">v</span> means <span class="vec">H</span>(<span class="vec">R</span><span class="vec">v</span>): <span class="vec">R</span> stands next to the arrow <span class="vec">v</span>, so it acts first, and <span class="vec">H</span> acts on what <span class="vec">R</span> gives. <a href="../../linear-algebra/matrix-multiplication/#l2">Layer 2 of Linear Algebra lesson 9, matrix multiplication</a>, reads a product from right to left, and there the order changed the answer. Functions of one number are read the same way.</p></div>
+  </div>
+  <p class="score" data-score data-empty="Answer both; each takes a few seconds."></p>
+</section>
+
+<nav aria-label="Lesson layers">
+  <ul class="route">
+    <li><a href="#l1"><span>1</span>The output becomes the next input</a></li>
+    <li><a href="#l2"><span>2</span>f ∘ g, and why the order matters</a></li>
+    <li><a href="#check"><span>✓</span>Check yourself</a></li>
+    <li><a href="#l3"><span>3</span>Deeper: units, prices and programs</a></li>
+    <li><a href="#l4"><span>4</span>Deeper: lines after lines</a></li>
+    <li><a href="#l5"><span>5</span>Deeper: taking a machine apart</a></li>
+    <li><a href="#challenges"><span>↗</span>Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LAYER 1 ============ -->
+<section class="layer" aria-labelledby="l1">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 1 · <b>Principle</b></p>
+    <h2 id="l1">The output becomes the next input: a chain of two machines</h2>
+  </div>
+  <div class="prose">
+    <p>Run machine <span class="m">D</span> on a price, and a new price comes out. Feed that new price into machine <span class="m">R</span>, and a third price comes out. The two machines, one after the other, make one new machine: a price goes in, and one final price comes out. This leaf calls it a <a href="../#term-chain">chain</a>. In standard words it is the <strong>composition</strong> of the two functions, and the new machine is a composite function. Only one thing passes between the two machines: the output of the first, which is the input of the second.</p>
+    <p>Call the first machine <span class="m">g</span> and the second <span class="m">f</span>. The input <span class="m">x</span> goes into <span class="m">g</span>, and <span class="m">g</span>(<span class="m">x</span>) comes out. Then <span class="m">g</span>(<span class="m">x</span>) goes into <span class="m">f</span>, and <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)) comes out. For the shop, <span class="m">R</span>(<span class="m">D</span>(1,000)) = <span class="m">R</span>(900) = 800, and <span class="m">D</span>(<span class="m">R</span>(1,000)) = <span class="m">D</span>(900) = 810.</p>
+    <p><strong>This is new: the machine written first runs last.</strong> It is tempting to read <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)) from left to right and run <span class="m">f</span> first. Read it from the inside out instead: <span class="m">g</span> stands next to <span class="m">x</span>, so <span class="m">g</span> runs first. Linear Algebra writes a chain of matrices the same way. In <a href="../../linear-algebra/matrix-multiplication/#l2">lesson 9 of that leaf, matrix multiplication</a>, <span class="vec">H</span><span class="vec">R</span> means <span class="vec">R</span> first, because <span class="vec">R</span> stands next to the input.</p>
+  </div>
+
+  <div class="sub" style="padding-top:0">
+    <h3>A parcel, and a chain of machines</h3>
+    <div class="pair">
+      <div class="side">
+        <p class="tag">A parcel</p>
+        <h3>A letter in an envelope in a box</h3>
+        <p>Put a letter in an envelope, then put the envelope in a box. Written from the outside in, it is box(envelope(letter)): the step written nearest the letter happened first.</p>
+      </div>
+      <div class="hinge" aria-hidden="true">vs</div>
+      <div class="side">
+        <p class="tag cv">A function</p>
+        <h3><span class="m">f</span> after <span class="m">g</span></h3>
+        <p>In <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)), the machine written nearest <span class="m">x</span> is <span class="m">g</span>, so it acts first, and <span class="m">f</span> acts on what <span class="m">g</span> gives.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Both are read from the inside out. The comparison breaks at what passes from one step to the next. The envelope keeps the letter as it was: open the box, and the same letter is inside. A machine changes its input. Machine <span class="m">f</span> never sees <span class="m">x</span>, only the new number <span class="m">g</span>(<span class="m">x</span>). So to work out <span class="m">f</span>(<span class="m">g</span>(2)), you never need <span class="m">f</span>(2).</p>
+      <p><strong>The second machine must accept what the first gives.</strong> A chain jams when the middle number is outside the second machine's domain, as <a href="../domain-and-range/">lesson 2</a> named the inputs a machine accepts. Take <span class="m">g</span>(<span class="m">x</span>) = <span class="m">x</span> − 2 and <span class="m">f</span>(<span class="m">x</span>) = 1 ÷ <span class="m">x</span>. The chain sends <span class="m">x</span> to 1 ÷ (<span class="m">x</span> − 2), and it accepts every input except 2. The first machine takes 2 without trouble, but it gives 0, and the second cannot divide by 0. <a href="../domain-and-range/#l5">Layer 5 of lesson 2</a> met a chain that never jams, 1 ÷ (<span class="m">x</span><sup>2</sup> + 1).</p>
+    </div>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 5.2, choose take 4 as the first machine and square it as the second, and feed in 1. What comes out? And what comes out in the other order?</summary>
+    <p>Take 4 turns 1 into −3, and squaring −3 gives 9. In the other order, squaring 1 gives 1, and taking 4 leaves −3. The same two machines make two different chains: (<span class="m">x</span> − 4)<sup>2</sup> one way and <span class="m">x</span><sup>2</sup> − 4 the other. Press Swap the order to see both.</p>
+  </details>
+  <div class="plate" id="plate-5-2">
+    <p class="plate-title"><b>Plate 5.2</b> · Build a chain</p>
+    <svg class="fsvg" id="chainSvg" viewBox="0 0 400 124" role="img" aria-labelledby="chainTitle"><metadata>සංගතික · Sangathika · SAM. © 2026 Niranga Dharmaratna. CC BY-SA 4.0.</metadata><title id="chainTitle">A chain of two machines in a row: an input tray, the first machine, a middle tray, the second machine and an output tray, joined by arrows from left to right.</title></svg>
+    <div class="shelf" role="group" aria-label="First machine">
+      <span class="lab">First machine</span>
+      <button class="tog" type="button" data-first="add1">add 1</button><button class="tog" type="button" data-first="double">double</button><button class="tog" type="button" data-first="square">square it</button><button class="tog" type="button" data-first="take4">take 4</button><button class="tog" type="button" data-first="root">√<span class="m">x</span></button><button class="tog" type="button" data-first="recip">1 ÷ <span class="m">x</span></button>
+    </div>
+    <div class="shelf" role="group" aria-label="Second machine">
+      <span class="lab">Second machine</span>
+      <button class="tog" type="button" data-second="add1">add 1</button><button class="tog" type="button" data-second="double">double</button><button class="tog" type="button" data-second="square">square it</button><button class="tog" type="button" data-second="take4">take 4</button><button class="tog" type="button" data-second="root">√<span class="m">x</span></button><button class="tog" type="button" data-second="recip">1 ÷ <span class="m">x</span></button>
+    </div>
+    <div class="ctl">
+      <label for="chainIn">Input <output id="chainInOut">3</output></label>
+      <input type="range" id="chainIn" min="-6" max="10" step="1" value="3">
+    </div>
+    <div class="row"><button class="btn" type="button" id="chainSwap">Swap the order</button></div>
+    <dl class="ro">
+      <dt>The chain</dt><dd id="chRule"></dd>
+      <dt>Middle</dt><dd id="chMid"></dd>
+      <dt>Output</dt><dd id="chOut"></dd>
+      <dt>Other order</dt><dd id="chOther"></dd>
+    </dl>
+    <p class="status" id="chainStatus" aria-live="polite"></p>
+    <p class="small">Pick one machine from each shelf, and move the input from −6 to 10. Swap the order runs the same two machines the other way round. A machine that cannot take the number fed to it jams: it turns crimson and dashed, and nothing comes out.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="1"><span class="qnum">CHECK 1 OF 6</span><p>Two machines: add 5, and double. Feed 3 into add 5, then double the result, and 16 comes out. What comes out if you double first, then add 5?</p><div class="opts"><button class="opt" type="button">16 again: the same two machines give the same answer</button><button class="opt" type="button" data-correct>11</button><button class="opt" type="button">13</button></div><p class="fb" hidden aria-live="polite">Doubling 3 gives 6, and adding 5 gives 11. The first order gave (3 + 5) × 2 = 16. The same two machines in two orders make two different chains, as the shop's discounts did, so the order of a chain has to be checked, never assumed.</p></div>
+<div class="q" data-check="2"><span class="qnum">CHECK 2 OF 6</span><p>The machine <span class="m">g</span>(<span class="m">x</span>) = <span class="m">x</span> − 9 runs first and the square root √<span class="m">x</span> runs second. Can the chain take the input 5?</p><div class="opts"><button class="opt" type="button">Yes: <span class="m">g</span> accepts every number, so the chain does too</button><button class="opt" type="button" data-correct>No: <span class="m">g</span> gives −4, and √<span class="m">x</span> cannot take −4</button><button class="opt" type="button">Yes, and it gives 2</button></div><p class="fb" hidden aria-live="polite">5 − 9 = −4, and the square root accepts only numbers of 0 or more, as lesson 2 found. The chain jams although its first machine does not. It accepts only the inputs whose middle number the second machine can take: here, every <span class="m">x</span> of 9 or more.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYER 2 ============ -->
+<section class="layer" aria-labelledby="l2">
+  <div class="layer-head">
+    <p class="eyebrow">Layer 2 · <b>Statement</b></p>
+    <h2 id="l2">Function composition: f ∘ g, read “f after g”, and why the order matters</h2>
+  </div>
+  <div class="prose">
+    <p>The composition of two functions <span class="m">f</span> and <span class="m">g</span> is the function that runs <span class="m">g</span> first and <span class="m">f</span> second. It is written <span class="m">f</span> ∘ <span class="m">g</span> and read “<span class="m">f</span> after <span class="m">g</span>”:</p>
+  </div>
+  <div class="eq" aria-label="f after g, applied to x, equals f of g of x."><span style="white-space:nowrap">(<span class="m">f</span> ∘ <span class="m">g</span>)(<span class="m">x</span>) = <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>))</span></div>
+  <div class="prose">
+    <p>The small circle ∘ joins two machines into one. It is not multiplication. The new function is called a composite function, and its domain is every input that <span class="m">g</span> accepts and whose output <span class="m">f</span> accepts. Read <span class="m">f</span> ∘ <span class="m">g</span> as you read <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)), from the right: the machine next to the input runs first. To run a chain, take three steps.</p>
+  </div>
+  <ol class="steps">
+    <li><div><p><strong>Run the first machine.</strong> Work out <span class="m">g</span>(<span class="m">x</span>), and check that <span class="m">g</span> accepts <span class="m">x</span>.</p></div></li>
+    <li><div><p><strong>Feed the result to the second.</strong> Work out <span class="m">f</span> of that number, and check that <span class="m">f</span> accepts it.</p></div></li>
+    <li><div><p><strong>Keep the order.</strong> <span class="m">f</span> ∘ <span class="m">g</span> and <span class="m">g</span> ∘ <span class="m">f</span> are two different chains, which may give different outputs.</p></div></li>
+  </ol>
+  <div class="prose">
+    <p>Take <span class="m">f</span>(<span class="m">x</span>) = <span class="m">x</span><sup>2</sup> and <span class="m">g</span>(<span class="m">x</span>) = <span class="m">x</span> − 1. Then (<span class="m">f</span> ∘ <span class="m">g</span>)(4) = <span class="m">f</span>(3) = 9, but (<span class="m">g</span> ∘ <span class="m">f</span>)(4) = <span class="m">g</span>(16) = 15. As rules, <span class="m">f</span> ∘ <span class="m">g</span> sends <span class="m">x</span> to (<span class="m">x</span> − 1)<sup>2</sup>, and <span class="m">g</span> ∘ <span class="m">f</span> sends it to <span class="m">x</span><sup>2</sup> − 1. Two different machines are made from the same two parts: <strong>the order matters</strong>. For the shop, <span class="m">R</span> ∘ <span class="m">D</span> sends a price <span class="m">x</span> to 0.9<span class="m">x</span> − 100, and <span class="m">D</span> ∘ <span class="m">R</span> sends it to 0.9(<span class="m">x</span> − 100) = 0.9<span class="m">x</span> − 90.</p>
+    <p>Composing is not multiplying. With the same <span class="m">f</span> and <span class="m">g</span>, <span class="m">f</span>(4) × <span class="m">g</span>(4) = 16 × 3 = 48, a third number. Multiplying runs both machines on 4, side by side. Composing feeds the output of one into the other.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: is there a price for which the shop's two chains, 0.9<span class="m">x</span> − 100 and 0.9<span class="m">x</span> − 90, give the same final price?</summary>
+    <p>No. Above every price the two rules differ by 10. They are two parallel lines, which never meet, as in <a href="../linear-functions/#l4">Layer 4 of lesson 4</a>. Whatever the price, 10% off first is 10 rupees cheaper.</p>
+  </details>
+
+  <div class="incode">
+    <p>The same idea, as code. <code>after</code>, the fifth function in this leaf's library, <a href="../sam.js">sam.js</a>, takes two machines and returns their chain, read “<span class="m">f</span> after <span class="m">g</span>”. It runs nothing by itself: it makes a new machine, which then runs on any input. Plate 5.2 calls it for every chain you build.</p>
+<pre><code>var D = x => 0.9 * x;               // 10% off
+var R = x => x - 100;               // 100 rupees off
+after(R, D)(1000)                   // 800: D runs first, then R
+after(D, R)(1000)                   // 810: R runs first, then D
+after(x => 1 / x, x => x - 2)(2)    // Infinity: 2 − 2 = 0, and 1 ÷ 0 jams</code></pre>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>before you go on</b></p>
+    <div class="quiz">
+<div class="q" data-check="3"><span class="qnum">CHECK 3 OF 6</span><p>Take <span class="m">f</span>(<span class="m">x</span>) = 10<span class="m">x</span> and <span class="m">g</span>(<span class="m">x</span>) = <span class="m">x</span> − 1. What is (<span class="m">f</span> ∘ <span class="m">g</span>)(4)?</p><div class="opts"><button class="opt" type="button" data-correct>30</button><button class="opt" type="button">39: <span class="m">f</span> runs first, because it is written first</button><button class="opt" type="button">40: taking 1 makes no difference after multiplying</button></div><p class="fb" hidden aria-live="polite"><span class="m">f</span> ∘ <span class="m">g</span> runs <span class="m">g</span> first: <span class="m">g</span>(4) = 3, then <span class="m">f</span>(3) = 30. Running <span class="m">f</span> first gives <span class="m">g</span>(40) = 39, which is (<span class="m">g</span> ∘ <span class="m">f</span>)(4), the other chain. The machine written next to the input runs first.</p></div>
+<div class="q" data-check="4"><span class="qnum">CHECK 4 OF 6</span><p>Take <span class="m">f</span>(<span class="m">x</span>) = <span class="m">x</span> + 2 and <span class="m">g</span>(<span class="m">x</span>) = 3<span class="m">x</span>. Which number is <span class="m">f</span>(<span class="m">g</span>(4))?</p><div class="opts"><button class="opt" type="button">72, which is <span class="m">f</span>(4) × <span class="m">g</span>(4) = 6 × 12</button><button class="opt" type="button" data-correct>14</button><button class="opt" type="button">18</button></div><p class="fb" hidden aria-live="polite"><span class="m">g</span>(4) = 12, and <span class="m">f</span>(12) = 14. Composition feeds the output of <span class="m">g</span> into <span class="m">f</span>; it does not multiply <span class="m">f</span>(4) by <span class="m">g</span>(4). 18 is <span class="m">g</span>(<span class="m">f</span>(4)), the other order: 4 + 2 = 6, and 3 × 6 = 18.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="corecheck" id="check" aria-labelledby="check-h">
+  <p class="eyebrow">Core path · <b>Check yourself</b></p>
+  <h2 id="check-h">Check your understanding: six questions, one per idea</h2>
+  <p>The hook and Layers 1 and 2 are the core of this lesson. Four of the six check questions sit above, at the end of those two layers. The fifth sits in Layer 3 and the sixth in Layer 4.</p>
+  <p class="score" data-check-score data-empty="No check question is answered yet. Each one takes a few seconds, and the explanation appears after your choice."></p>
+  <p>Where to go from here:</p>
+  <ul class="onward">
+    <li><b>Go deeper.</b> Layers 3, 4 and 5 below are the commentary: chains of units, of prices and of calls in a program; two straight lines chained, whose slopes multiply; and a machine taken apart into simpler ones. Each one opens when you ask.</li>
+    <li><b>Try it.</b> <a href="#challenges">Three challenges</a> declare their level before you open them.</li>
+    <li><b>Move on.</b> <a href="#next">The promise to the next lesson</a> is at the end of this one.</li>
+  </ul>
+  <p><button class="btn" type="button" data-open-layers data-on="Close the deeper layers" aria-pressed="false">Open every layer</button></p>
+</section>
+
+<!-- ============ LAYER 3 ============ -->
+<section class="layer depth" aria-labelledby="l3">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 3 · <b>Application</b></p>
+    <h2 id="l3">Chains at work: units, prices and programs</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Chain two changes of unit, see why two scalings swap while a fee and a tax do not, and read calls inside calls in a program from the inside out.</span><span class="mins">about 4 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>A chain of units.</strong> Kilometres to metres is the machine <span class="m">m</span>(<span class="m">x</span>) = 1,000<span class="m">x</span>, and metres to centimetres is <span class="m">c</span>(<span class="m">x</span>) = 100<span class="m">x</span>. The chain <span class="m">c</span> ∘ <span class="m">m</span> turns kilometres into centimetres: 2.5 km is 2,500 m, which is 250,000 cm. As one machine, <span class="m">c</span> ∘ <span class="m">m</span> multiplies by 100,000. As machines on numbers, these two swap: 1,000 × 100 = 100 × 1,000. Two machines that only scale always swap, because numbers multiply in either order.</p>
+    <p><strong>A fee and a tax.</strong> An invented online shop adds a delivery fee of 300 rupees and then charges 10% tax on the total. Tax after the fee is 1.1(<span class="m">x</span> + 300) = 1.1<span class="m">x</span> + 330. Tax before the fee is 1.1<span class="m">x</span> + 300. The shop's rules must say which comes first, because the two chains differ by 30 rupees at every price. A scaling and a fixed amount do not swap, as the two discounts showed.</p>
+    <p><strong>Calls inside calls.</strong> In a program, a function called inside another runs first. In JavaScript, <code>Math.round(Math.sqrt(50))</code> works out <code>Math.sqrt(50)</code>, about 7.07, then rounds it to 7. A spreadsheet reads <code>=ROUND(SQRT(A1), 0)</code> the same way, from the inside out. A command-line pipeline writes the steps the other way round: <code>sort names.txt | uniq</code> runs <code>sort</code> first, and writes it first, from left to right. Both describe a chain. They write its order in opposite directions.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: does <code>Math.sqrt(Math.round(50.4))</code> give the same number as <code>Math.round(Math.sqrt(50.4))</code>?</summary>
+    <p>No. The first rounds 50.4 to 50 and then takes the root, about 7.07. The second takes the root of 50.4, about 7.10, and then rounds it to 7. Rounding last gives a whole number; rounding first does not.</p>
+  </details>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="5"><span class="qnum">CHECK 5 OF 6</span><p>A program prints <code>double(addOne(2))</code>, where <code>addOne</code> adds 1 and <code>double</code> multiplies by 2. What does the computer work out first, and what does it print?</p><div class="opts"><button class="opt" type="button"><code>double(2)</code>, which is 4, and it prints 5</button><button class="opt" type="button" data-correct><code>addOne(2)</code>, which is 3, and it prints 6</button><button class="opt" type="button">Both on 2, side by side, and it prints 4 × 3 = 12</button></div><p class="fb" hidden aria-live="polite">The call <code>addOne(2)</code> is innermost, so it runs first and gives 3; <code>double</code> then gets 3 and gives 6. <code>double</code> never sees the 2. Working out <code>double(2)</code> first runs the machines in the wrong order, and 12 multiplies instead of chaining.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 4 ============ -->
+<section class="layer depth" aria-labelledby="l4">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 4 · <b>Specifics</b></p>
+    <h2 id="l4">Lines after lines: the slopes multiply</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Chain two linear functions, find the chain's slope and intercept, see that lines through the origin always swap, and find that brackets never matter in a chain of three.</span><span class="mins">about 8 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>A line after a line is a line.</strong> Take two linear functions from <a href="../linear-functions/">lesson 4</a>: <span class="m">f</span>(<span class="m">x</span>) = <span class="m">mx</span> + <span class="m">c</span> and <span class="m">g</span>(<span class="m">x</span>) = <span class="m">nx</span> + <span class="m">d</span>. Feed <span class="m">g</span> into <span class="m">f</span>: <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)) = <span class="m">m</span>(<span class="m">nx</span> + <span class="m">d</span>) + <span class="m">c</span> = <span class="m">mnx</span> + (<span class="m">md</span> + <span class="m">c</span>). The chain is a linear function again. Its slope is the product <span class="m">mn</span>: <span class="m">g</span> turns each step of 1 into a step of <span class="m">n</span>, and <span class="m">f</span> turns that into <span class="m">m</span> times <span class="m">n</span>. Its intercept is <span class="m">md</span> + <span class="m">c</span>: the intercept of <span class="m">g</span>, passed through <span class="m">f</span>.</p>
+    <p><strong>The other order.</strong> <span class="m">g</span>(<span class="m">f</span>(<span class="m">x</span>)) = <span class="m">nmx</span> + (<span class="m">nc</span> + <span class="m">d</span>). The slopes agree, since <span class="m">mn</span> = <span class="m">nm</span>, so the two chains are parallel lines, like the shop's. Their intercepts usually differ. Lines through the origin, with <span class="m">c</span> = <span class="m">d</span> = 0, always swap: both chains are <span class="m">mnx</span>. <a href="../../linear-algebra/matrix-multiplication/#challenge-9-3">The Canopy challenge of Linear Algebra lesson 9</a> found the same when it dropped the constants: tables of one number always swap, while 2 × 2 tables usually do not.</p>
+    <p><strong>Brackets never matter.</strong> A chain of three machines, <span class="m">f</span> after <span class="m">g</span> after <span class="m">h</span>, runs <span class="m">h</span>, then <span class="m">g</span>, then <span class="m">f</span>, whichever two you join first: (<span class="m">f</span> ∘ <span class="m">g</span>) ∘ <span class="m">h</span> and <span class="m">f</span> ∘ (<span class="m">g</span> ∘ <span class="m">h</span>) are one machine. Take <span class="m">h</span>(<span class="m">x</span>) = <span class="m">x</span> + 1, <span class="m">g</span>(<span class="m">x</span>) = 2<span class="m">x</span> and <span class="m">f</span>(<span class="m">x</span>) = <span class="m">x</span><sup>2</sup>: from 2, <span class="m">h</span> gives 3, <span class="m">g</span> gives 6 and <span class="m">f</span> gives 36, either way. So a chain of three is written <span class="m">f</span> ∘ <span class="m">g</span> ∘ <span class="m">h</span> with no brackets. It still has an order.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: in Plate 5.3, set the first machine to <span class="m">g</span>(<span class="m">x</span>) = 2<span class="m">x</span> − 2 and the second to <span class="m">f</span>(<span class="m">x</span>) = 0.5<span class="m">x</span> + 1. What are the slope and the intercept of the chain <span class="m">f</span> ∘ <span class="m">g</span>?</summary>
+    <p>Slope 1 and intercept 0: <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)) = 0.5(2<span class="m">x</span> − 2) + 1 = <span class="m">x</span> − 1 + 1 = <span class="m">x</span>. The chain gives back every input unchanged: <span class="m">f</span> undoes <span class="m">g</span>. The other order gives <span class="m">x</span> too. A machine that undoes another is the question of <a href="../inverse-functions/">lesson 7 of this leaf, running backwards: inverse functions</a>.</p>
+  </details>
+  <div class="plate" id="plate-5-3">
+    <p class="plate-title"><b>Plate 5.3</b> · Lines after lines</p>
+    <canvas id="lineCv" class="plane" aria-label="A grid from −8.5 to 8.5 across and up. The first machine's line is slate, the second machine's line is dashed slate, and the chain, the second after the first, is a thick grey-blue line. The chain in the other order can be shown as a dashed grey-blue line. When the two chains are one line, it turns green."></canvas>
+    <div class="slide-row"><label for="nSl">First, <span class="m">g</span>: slope <output id="nOut">0.5</output></label><input type="range" id="nSl" min="-3" max="3" step="0.5" value="0.5"></div>
+    <div class="slide-row"><label for="dSl">Its intercept <output id="dOut">2</output></label><input type="range" id="dSl" min="-6" max="6" step="1" value="2"></div>
+    <div class="slide-row"><label for="mSl">Second, <span class="m">f</span>: slope <output id="mOut">3</output></label><input type="range" id="mSl" min="-3" max="3" step="0.5" value="3"></div>
+    <div class="slide-row"><label for="cSl">Its intercept <output id="cOut">−1</output></label><input type="range" id="cSl" min="-6" max="6" step="1" value="-1"></div>
+    <div class="row"><button class="tog" type="button" id="lineOther" aria-pressed="false">Show the other order</button></div>
+    <dl class="ro">
+      <dt>First, g</dt><dd id="lnG"></dd>
+      <dt>Second, f</dt><dd id="lnF"></dd>
+      <dt>f after g</dt><dd id="lnFG"></dd>
+      <dt>g after f</dt><dd id="lnGF"></dd>
+    </dl>
+    <p class="status" id="lineStatus" aria-live="polite"></p>
+    <p class="small">The slopes move from −3 to 3 in steps of 0.5, and the intercepts from −6 to 6 in whole numbers. The plate opens on <span class="m">g</span>(<span class="m">x</span>) = 0.5<span class="m">x</span> + 2 and <span class="m">f</span>(<span class="m">x</span>) = 3<span class="m">x</span> − 1.</p>
+  </div>
+  <div class="incheck" data-group data-labels="Correct.|Not this one.">
+    <p class="eyebrow">Check · <b>this layer</b></p>
+    <div class="quiz">
+<div class="q" data-check="6"><span class="qnum">CHECK 6 OF 6</span><p>Take <span class="m">f</span>(<span class="m">x</span>) = 4<span class="m">x</span> − 1 and <span class="m">g</span>(<span class="m">x</span>) = 3<span class="m">x</span> + 2. Which rule is <span class="m">f</span> ∘ <span class="m">g</span>?</p><div class="opts"><button class="opt" type="button">7<span class="m">x</span> + 1: the slopes add, and so do the intercepts</button><button class="opt" type="button" data-correct>12<span class="m">x</span> + 7</button><button class="opt" type="button">12<span class="m">x</span> − 1</button></div><p class="fb" hidden aria-live="polite"><span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)) = 4(3<span class="m">x</span> + 2) − 1 = 12<span class="m">x</span> + 8 − 1 = 12<span class="m">x</span> + 7. The slopes multiply, 4 × 3 = 12, because <span class="m">g</span> turns each step of 1 into a step of 3 and <span class="m">f</span> turns that into 4 × 3. 12<span class="m">x</span> − 1 is <span class="m">g</span> ∘ <span class="m">f</span>, the other order: the same slope, a different intercept.</p></div>
+    </div>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ LAYER 5 ============ -->
+<section class="layer depth" aria-labelledby="l5">
+  <div class="layer-head">
+    <p class="eyebrow">Deeper · Layer 5 · <b>Exploration</b></p>
+    <h2 id="l5">Taking a machine apart</h2>
+  </div>
+  <details class="deeper">
+    <summary><span class="act"><span class="when-closed">Open this layer</span><span class="when-open">Close this layer</span></span><span class="what">Split √(x² + 9) into simpler machines, meet the 3-4-5 triangle as a chain, and find a chain that looks like doing nothing but is not.</span><span class="mins">about 3 minutes</span></summary>
+    <div class="deeper-body">
+  <div class="prose">
+    <p><strong>A chain read backwards.</strong> Given one machine, you can look for simpler machines that make it. The machine √(<span class="m">x</span><sup>2</sup> + 9) squares its input and adds 9, then takes the square root. So it is the square root after “square and add 9”. Fed 4, the inner machine gives 16 + 9 = 25, and the outer machine gives 5: the 3-4-5 triangle of <a href="../../linear-algebra/vectors/">Linear Algebra lesson 1, vectors</a>, read as a chain. The machine gives the length of the slanting side of a right triangle whose other two sides are <span class="m">x</span> and 3.</p>
+    <p><strong>More than one way apart.</strong> “Square and add 9” is a chain itself: add 9 after square it. So √(<span class="m">x</span><sup>2</sup> + 9) is three machines in a row: square it, add 9, take the root. A program does the same when it breaks a long formula into small named steps. The Differentiation leaf, still to be written, takes the slope of a chain by taking it apart this way, in a rule called the chain rule.</p>
+  </div>
+  <details class="predict">
+    <summary>Predict first: square a number, then take the square root. Does this chain give back every input?</summary>
+    <p>Only the inputs of 0 or more. Fed −3, the chain gives √9 = 3, not −3, because √ gives only the root of 0 or more, as <a href="../domain-and-range/#l1">Layer 1 of lesson 2</a> decided. So the square root after square it is not the machine that changes nothing. It drops the sign, which lesson 10 of this leaf names the absolute value. <a href="../one-to-one-functions/">Lesson 6, one-to-one functions</a>, and <a href="../inverse-functions/">lesson 7, inverse functions</a>, ask which machines can be undone at all.</p>
+  </details>
+  <p class="oneline">Function composition runs one machine on the output of another: (<span class="m">f</span> ∘ <span class="m">g</span>)(<span class="m">x</span>) = <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)), read from the inside out, so <span class="m">g</span> runs first. The second machine must accept what the first gives, and the order usually changes the answer. Chained lines multiply their slopes.</p>
+    </div>
+  </details>
+</section>
+
+
+<section class="layer challenges" id="challenges" aria-labelledby="ch-h">
+  <div class="layer-head">
+    <p class="eyebrow">Challenges · <b>Seed, Branch and Canopy</b></p>
+    <h2 id="ch-h">Three challenges</h2>
+    <p class="small" style="margin:0">Each challenge declares its level. Commit an answer before the solution opens. Hints open one at a time.</p>
+  </div>
+<article class="challenge" id="challenge-5-1" data-level="seed" data-mode="ordered" data-answer="4, 28">
+  <div class="chead"><span class="chip seed">Seed</span><h3>Square and add, in both orders</h3></div>
+  <p class="needs">Needs: this lesson (running a chain, Layer 2).</p>
+  <p>Take <span class="m">f</span>(<span class="m">x</span>) = <span class="m">x</span><sup>2</sup> and <span class="m">g</span>(<span class="m">x</span>) = <span class="m">x</span> + 3. Commit two numbers: <span class="m">f</span>(<span class="m">g</span>(−5)), and then <span class="m">g</span>(<span class="m">f</span>(−5)).</p>
+  <form class="commit"><label><span>f(g(−5)), then g(f(−5))</span><input name="a" type="text" inputmode="text" autocomplete="off" placeholder="first, second"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Work from the inside out. In <span class="m">f</span>(<span class="m">g</span>(−5)), find <span class="m">g</span>(−5) first.</p></details><details class="hint"><summary>Hint 2</summary><p><span class="m">g</span>(−5) = −2, and <span class="m">f</span>(−5) = 25.</p></details><details class="hint"><summary>Hint 3</summary><p>Now square −2, and add 3 to 25. The square of a negative number is positive.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="m">g</span>(−5) = −5 + 3 = −2, and <span class="m">f</span>(−2) = 4. <span class="m">f</span>(−5) = 25, and <span class="m">g</span>(25) = 28. So the two numbers are <strong>4, 28</strong>.</p><p>The negative input is the point. Adding 3 first pulls −5 close to 0, so the square is small; squaring first makes it large and positive, and adding 3 cannot pull it back. As rules, <span class="m">f</span> ∘ <span class="m">g</span> is (<span class="m">x</span> + 3)<sup>2</sup> = <span class="m">x</span><sup>2</sup> + 6<span class="m">x</span> + 9 and <span class="m">g</span> ∘ <span class="m">f</span> is <span class="m">x</span><sup>2</sup> + 3. They agree at one input only, where 6<span class="m">x</span> + 9 = 3, that is <span class="m">x</span> = −1: both give 4 there. Two different chains can still meet at a point.</p></details>
+</article>
+<article class="challenge" id="challenge-5-2" data-level="branch" data-mode="number" data-answer="12">
+  <div class="chead"><span class="chip branch">Branch</span><h3>Two lines that swap</h3></div>
+  <p class="needs">Needs: this lesson (the order of a chain, Layer 2, and lines after lines, Layer 4) and <a href="../linear-functions/">lesson 4, linear functions</a>.</p>
+  <p>Take <span class="m">f</span>(<span class="m">x</span>) = 3<span class="m">x</span> + <span class="m">c</span> and <span class="m">g</span>(<span class="m">x</span>) = 2<span class="m">x</span> + 6, where the number <span class="m">c</span> is still to be chosen. For which <span class="m">c</span> do the two chains agree, <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)) = <span class="m">g</span>(<span class="m">f</span>(<span class="m">x</span>)), for every input <span class="m">x</span>?</p>
+  <form class="commit"><label><span>The number c</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Write both chains as rules of the form slope times <span class="m">x</span>, plus an intercept, as in Layer 4.</p></details><details class="hint"><summary>Hint 2</summary><p><span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)) = 3(2<span class="m">x</span> + 6) + <span class="m">c</span> = 6<span class="m">x</span> + 18 + <span class="m">c</span>. Find <span class="m">g</span>(<span class="m">f</span>(<span class="m">x</span>)) the same way.</p></details><details class="hint"><summary>Hint 3</summary><p><span class="m">g</span>(<span class="m">f</span>(<span class="m">x</span>)) = 6<span class="m">x</span> + 2<span class="m">c</span> + 6. The slopes already agree. What must be true of the intercepts?</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p><span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)) = 3(2<span class="m">x</span> + 6) + <span class="m">c</span> = 6<span class="m">x</span> + 18 + <span class="m">c</span>, and <span class="m">g</span>(<span class="m">f</span>(<span class="m">x</span>)) = 2(3<span class="m">x</span> + <span class="m">c</span>) + 6 = 6<span class="m">x</span> + 2<span class="m">c</span> + 6. The slopes are both 6, so the two lines are one line exactly when their intercepts agree: 18 + <span class="m">c</span> = 2<span class="m">c</span> + 6, so <span class="m">c</span> = <strong>12</strong>. Then both chains are 6<span class="m">x</span> + 30. Check at <span class="m">x</span> = 1: <span class="m">g</span>(1) = 8 and <span class="m">f</span>(8) = 36; <span class="m">f</span>(1) = 15 and <span class="m">g</span>(15) = 36.</p><p>The reframe is that “for every input” turns one equation in <span class="m">x</span> into two equations in numbers, one for the slopes and one for the intercepts. There is a picture behind the answer, too. With <span class="m">c</span> = 12, both machines leave −6 where it is: 3 × (−6) + 12 = −6 and 2 × (−6) + 6 = −6. Two lines whose slopes are not 1 swap exactly when they leave the same point fixed. Lesson 16 of this leaf, fixed-point iteration, still to be written, returns to such points.</p></details>
+</article>
+<article class="challenge" id="challenge-5-3" data-level="canopy" data-mode="number" data-answer="6">
+  <div class="chead"><span class="chip canopy">Canopy</span><h3>Three runs make ROT13</h3></div>
+  <p class="needs">Needs: this lesson (lines after lines, Layer 4), and <a href="../../modular-arithmetic/modular-addition/">Modular arithmetic lesson 3, modular addition</a>, <a href="../../modular-arithmetic/modular-multiplication/">lesson 4, modular multiplication</a> and <a href="../../modular-arithmetic/modular-inverse/">lesson 7, the modular inverse</a>.</p>
+  <p>On the alphabet dial, A = 0 to Z = 25, the cipher <span class="m">f</span>(<span class="m">x</span>) = 3<span class="m">x</span> + 1 sends each letter to a letter: B (1) goes to E (4). <a href="../../modular-arithmetic/modular-inverse/#l3">Check 5 of Modular arithmetic lesson 7</a> undoes this cipher; here, only run it forwards. Run <span class="m">f</span> on its own output again and again. Times 3 alone brings every letter back after 3 runs, because 3 × 3 × 3 = 27 lands on 1. After how many runs of <span class="m">f</span> is every letter back where it started, for the first time?</p>
+  <form class="commit"><label><span>The number of runs</span><input name="a" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Commit my answer</button></form>
+  <p class="result" hidden aria-live="polite"></p>
+  <div class="hints"><details class="hint"><summary>Hint 1</summary><p>Chain <span class="m">f</span> with itself, as a line on the dial: <span class="m">f</span>(<span class="m">f</span>(<span class="m">x</span>)) = 3(3<span class="m">x</span> + 1) + 1.</p></details><details class="hint"><summary>Hint 2</summary><p><span class="m">f</span> ∘ <span class="m">f</span> is 9<span class="m">x</span> + 4, and <span class="m">f</span> ∘ <span class="m">f</span> ∘ <span class="m">f</span> is 27<span class="m">x</span> + 13. Where does 27<span class="m">x</span> land on the alphabet dial?</p></details><details class="hint"><summary>Hint 3</summary><p>Three runs are <span class="m">x</span> + 13, the shift ROT13 of Modular arithmetic lesson 3. How many shifts by 13 bring a letter back? Then follow A, which is 0, run by run.</p></details></div>
+  <p class="hint-count">Hints used: 0 of 3</p>
+  <details class="solution" hidden><summary>Solution</summary><p>As in Layer 4, a line after a line is a line, and on the dial every number is reduced as it goes. <span class="m">f</span> ∘ <span class="m">f</span> is 9<span class="m">x</span> + 4, and <span class="m">f</span> ∘ <span class="m">f</span> ∘ <span class="m">f</span> is 27<span class="m">x</span> + 13, which on the alphabet dial is <span class="m">x</span> + 13, because 27 lands on 1. So three runs are ROT13, the shift by 13, which is its own undo. Three more runs shift by 13 again, 26 in all, and every letter lands on itself. Follow A to see that no smaller number of runs will do: 0, 1, 4, 13, 14, 17, and back to 0 at the sixth run. The answer is <strong>6</strong>.</p><p>Not every letter needs all six. G (6) goes to T (19), and T goes back to G, since 3 × 19 + 1 = 58 lands on 6. So G and T return after 2 runs; the other 24 letters need 6. The invention is to treat the runs of one machine as a chain and to read the chain as a single line: times 3 alone needs 3 runs, and the added 1 doubles that, because after three runs it has grown to a shift of 13 that is not yet gone.</p></details>
+</article>
+</section>
+
+<section class="next" id="next" aria-label="Next lesson">
+  <p class="eyebrow">Next · <b>lesson 6, no two share</b></p>
+  <p>This lesson ran one machine after another: the output of the first is the input of the second, the chain is read from the inside out, and the order usually matters. <a href="../one-to-one-functions/">Lesson 6 of this leaf, no two share: one-to-one functions</a>, asks which machines can be run backwards, because no two inputs share an output.</p>
+  <p class="exit">Add 7 is undone by take 7. Which machine undoes square it?</p>
+</section>
+
+<section aria-label="For the teacher">
+  <details class="notes" id="teacher">
+    <summary>For the teacher: how this page is sequenced</summary>
+    <p>The page is the fifth lesson of the Functions leaf and opens its second part, chaining and undoing. Lessons 1 to 4 defined a function, its domain and range, its graph and the straight-line functions, ending with the question whether the order of two discounts matters. This lesson answers it with two invented discounts and names composition. Its warm-up draws on lesson 4's Layer 3 (Celsius to Fahrenheit as two steps in a row) and on Linear Algebra lesson 9's Layer 2 (the product <span class="vec">H</span><span class="vec">R</span> runs <span class="vec">R</span> first), the meeting point of the two leaves.</p>
+    <ol>
+      <li><strong>Need before name, act before read.</strong> Plate 5.1 lets the learner move the price and see both middle trays before composition is named. The final prices open only after the prediction. At 1,000 rupees both middle trays hold 900, which makes the different ends a surprise.</li>
+      <li><strong>Predict before reveal.</strong> The hero asks which order of the discounts is cheaper and whether that changes with the price; Layer 1 asks what take 4 then square it gives for 1, and the other order (Plate 5.2); Layer 2 asks whether the two discount chains ever agree; Layer 3 asks whether rounding before or after a square root gives the same; Layer 4 asks for the slope and intercept of 0.5<span class="m">x</span> + 1 after 2<span class="m">x</span> − 2 (Plate 5.3); Layer 5 asks whether the square root after square it gives back every input.</li>
+      <li><strong>Misconception first.</strong> “<span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)) runs <span class="m">f</span> first, because it is written first” is cleared in Layer 1 with a pair, a letter in an envelope in a box against <span class="m">f</span> after <span class="m">g</span>, chosen so as not to repeat Linear Algebra lesson 9's socks and shoes. The pair breaks at what passes between the steps: the envelope keeps the letter as it was, while <span class="m">f</span> never sees <span class="m">x</span>. It is tested by Check 3. “Composition is multiplication” is cleared in Layer 2 and tested by Check 4.</li>
+      <li><strong>Principle.</strong> The output of the first machine is the input of the second; the house word chain; composition and composite function named in the layer's first paragraph; the chain read from the inside out, linking Linear Algebra lesson 9; the second machine must accept what the first gives (1 ÷ (<span class="m">x</span> − 2) jams at 2), linking lesson 2's Layer 5.</li>
+      <li><strong>Statement.</strong> (<span class="m">f</span> ∘ <span class="m">g</span>)(<span class="m">x</span>) = <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)), read “<span class="m">f</span> after <span class="m">g</span>”; the domain of a composite; three steps to run a chain; <span class="m">x</span><sup>2</sup> and <span class="m">x</span> − 1 in both orders (9 and 15 at 4); the discounts as 0.9<span class="m">x</span> − 100 and 0.9<span class="m">x</span> − 90; composing is not multiplying (48). sam.js gains <code>after</code>, named so that Linear Algebra's <code>compose</code> is not shadowed when two libraries load.</li>
+      <li><strong>Application.</strong> Kilometres to metres to centimetres, two scalings that swap; an invented delivery fee and a 10% tax, which do not (30 rupees apart); calls inside calls in JavaScript and a spreadsheet, read from the inside out, against a command-line pipeline, which writes the same chain from left to right.</li>
+      <li><strong>Specifics.</strong> <span class="m">m</span>(<span class="m">nx</span> + <span class="m">d</span>) + <span class="m">c</span> = <span class="m">mnx</span> + (<span class="m">md</span> + <span class="m">c</span>): slopes multiply, and the two orders are parallel lines; lines through the origin always swap, linking Linear Algebra lesson 9's Canopy, whose two functions and answers are not used here; brackets never matter in a chain of three (36 from 2). The condition for two lines to swap is not stated, because the Branch asks for it.</li>
+      <li><strong>Exploration.</strong> √(<span class="m">x</span><sup>2</sup> + 9) taken apart into two machines and then three, the 3-4-5 triangle as a chain (Linear Algebra lesson 1); the chain rule of Differentiation named in plain text; the square root after square it gives back only inputs of 0 or more, a seed for lessons 6, 7 and 10.</li>
+      <li><strong>Misconceptions targeted by the check.</strong> Q1: the order never matters. Q2: any two machines can be chained. Q3: <span class="m">f</span>(<span class="m">g</span>(<span class="m">x</span>)) runs <span class="m">f</span> first. Q4: composition is multiplication. Q5: <span class="m">f</span>(<span class="m">g</span>(2)) needs <span class="m">f</span>(2) first, set as a call inside a call in a program. Q6: slopes add when lines are chained.</li>
+      <li><strong>Challenges.</strong> Seed 5.1 is hard because of the negative input: adding 3 to −5 before squaring gives a small number, and the learner must keep the sign straight; its solution notes that the two chains agree at one input, −1. Branch 5.2 is hard because “for every input” must be turned into two equations, one for the slopes and one for the intercepts; Layer 4 gives the chain's rule but never the condition for two chains to agree, and its solution adds that the two lines share the fixed point −6. Canopy 5.3 is hard because it crosses into Modular arithmetic: the runs of one cipher must be read as a chain, three runs become ROT13, and the answer, 6, is checked by following A; G and T return after 2 runs, so “every letter” matters. Modular arithmetic lesson 7's Check 5 undoes the same cipher, so the Canopy asks only about running it forwards.</li>
+      <li><strong>Plate purposes.</strong> Plate 5.1: two invented discounts chained in both orders from one price, so that the different ends, always 10 rupees apart, answer the hero prediction; the middle trays both hold 900 at 1,000 rupees. Plate 5.2: any two of six machines chained on one input, with the middle number, the chain's rule, the other order and a jam where the second machine cannot take the middle number. Plate 5.3: two linear functions on sliders and their two chains, parallel lines with the product of the slopes, which turn into one green line when the machines swap.</li>
+      <li><strong>Choices recorded.</strong> The input and a jam are crimson; outputs and the chain grey-blue; the machines and the starting lines slate; what is found (the cheaper price, two chains that agree) green, as the leaf's roadmap sets. No plate shows the Seed's machines on −5, and Plate 5.3's intercepts stop at 6, so that it never sets the Branch's pair. Every number on the page was computed by script, and the In code results were run against the library.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer class="site">
+  <svg class="logo" aria-hidden="true" focusable="false"><use href="../../assets/mark.svg#m13"></use></svg><p>© 2026 Niranga Dharmaratna. Text and illustrations CC BY-SA 4.0; code MIT. <span class="si" lang="si">සංගතික</span> and its marks are reserved. <a href="../../about/">About Sangathika</a>.</p>
+</footer>
+</div>
+<script>
+/* Plates 5.1 to 5.3. Interaction and drawing only: every teaching sentence is in the HTML above.
+   The mathematics comes from ../sam.js (after). */
+document.addEventListener('DOMContentLoaded', function(){
+'use strict';
+var P = window.PL, C = P.C, NS = 'http://www.w3.org/2000/svg';
+function $(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function mk(tag, attrs, parent, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+/* a number for people: a true minus sign, commas above 999, at most 2 decimals */
+function show(n){
+  var s = Math.abs(n).toLocaleString('en-GB', { maximumFractionDigits: 2 });
+  return (n < 0 && s !== '0' ? '\u2212' : '') + s;
+}
+function exact(n){ return Math.abs(n * 100 - Math.round(n * 100)) < 1e-9; }
+var SERIF = 'font-family:"STIX Two Text",Georgia,serif';
+var MONO = 'font-family:"IBM Plex Mono",monospace';
+function head(g, x1, y1, x2, y2, col, size){
+  var a = Math.atan2(y2 - y1, x2 - x1), s = size || 9;
+  var p = [[x2, y2], [x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45)], [x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45)]];
+  mk('polygon', { points: p.map(function(q){ return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '), style: 'fill:' + col }, g);
+}
+function arrowLine(g, x1, y1, x2, y2, col, w, dash){
+  var a = Math.atan2(y2 - y1, x2 - x1), s = 9;
+  mk('line', { x1: x1, y1: y1, x2: (x2 - s * 0.8 * Math.cos(a)).toFixed(1), y2: (y2 - s * 0.8 * Math.sin(a)).toFixed(1),
+    style: 'stroke:' + col + ';stroke-width:' + w + ';stroke-linecap:round' + (dash ? ';stroke-dasharray:6 5' : '') }, g);
+  head(g, x1, y1, x2, y2, col, s);
+}
+function tray(g, x, y, w, h, col, opts, text, size){
+  opts = opts || {};
+  mk('rect', { x: x, y: y, width: w, height: h, rx: 8, style: 'fill:var(--paper);stroke:' + col + ';stroke-width:' + (opts.w || 2.5) + (opts.dash ? ';stroke-dasharray:6 5' : '') }, g);
+  mk('text', { x: x + w / 2, y: y + h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:' + size + 'px;fill:var(--ink)' }, g, text);
+}
+function box(g, x, y, w, h, col, cap, lines, opts){
+  opts = opts || {};
+  mk('rect', { x: x, y: y, width: w, height: h, rx: 10, style: 'fill:var(--surface);stroke:' + col + ';stroke-width:' + (opts.w || 2.5) + (opts.dash ? ';stroke-dasharray:6 5' : '') }, g);
+  if (cap) mk('text', { x: x + w / 2, y: y + 13, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: MONO + ';font-size:11px;letter-spacing:.08em;fill:var(--muted)' }, g, cap);
+  mk('text', { x: x + w / 2, y: y + h / 2 + (cap ? 7 : 0), 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:' + (opts.size || 16) + 'px;fill:var(--ink)' }, g, lines);
+}
+
+/* ========== Plate 5.1: two discounts ========== */
+(function(){
+  var svg = $('hookSvg'), sl = $('price'), st = $('hookStatus'), predicted = false;
+  var g = mk('g', {}, svg);
+  function D(x){ return 0.9 * x; }
+  function R(x){ return x - 100; }
+  function r2(n){ return Math.round(n * 100) / 100; }
+  function draw(){
+    clear(g);
+    var x = Number(sl.value);
+    var DR = r2(after(R, D)(x)), RD = r2(after(D, R)(x));
+    var cols = [{ cx: 90, first: ['MACHINE D', '10% off'], second: ['MACHINE R', '100 rupees off'], mid: r2(D(x)), end: DR },
+                { cx: 270, first: ['MACHINE R', '100 rupees off'], second: ['MACHINE D', '10% off'], mid: r2(R(x)), end: RD }];
+    tray(g, 130, 8, 100, 42, 'var(--v)', {}, show(x), 19);
+    mk('text', { x: 180, y: 62, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: MONO + ';font-size:10px;letter-spacing:.08em;fill:var(--muted)' }, g, 'PRICE');
+    arrowLine(g, 150, 50, 98, 80, 'var(--v)', 2.5);
+    arrowLine(g, 210, 50, 262, 80, 'var(--v)', 2.5);
+    cols.forEach(function(c, k){
+      box(g, c.cx - 72, 82, 144, 50, 'var(--res)', c.first[0], c.first[1], { size: 16 });
+      arrowLine(g, c.cx, 133, c.cx, 154, 'var(--av)', 2.5);
+      tray(g, c.cx - 45, 156, 90, 38, 'var(--av)', {}, show(c.mid), 17);
+      arrowLine(g, c.cx, 195, c.cx, 216, 'var(--av)', 2.5);
+      box(g, c.cx - 72, 218, 144, 50, 'var(--res)', c.second[0], c.second[1], { size: 16 });
+      arrowLine(g, c.cx, 269, c.cx, 290, 'var(--av)', 2.5);
+      if (!predicted) tray(g, c.cx - 50, 292, 100, 42, 'var(--av)', { dash: true }, '?', 19);
+      else {
+        var cheaper = k === 0;
+        tray(g, c.cx - 50, 292, 100, 42, cheaper ? 'var(--eig)' : 'var(--av)', { w: cheaper ? 4 : 2.5 }, show(c.end), 19);
+      }
+    });
+    if (predicted) mk('text', { x: 180, y: 356, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: SERIF + ';font-size:15px;fill:var(--ink)' }, g, show(RD - DR) + ' rupees apart');
+    $('priceOut').textContent = show(x);
+    if (!predicted){
+      $('hkDR').textContent = 'predict first'; $('hkRD').textContent = 'predict first'; $('hkGap').textContent = 'predict first';
+      st.className = 'status';
+      st.textContent = 'After the first machine, the left column holds ' + show(r2(D(x))) + ' rupees and the right column ' + show(r2(R(x))) + '. Answer the prediction above to see the final prices.';
+      return;
+    }
+    $('hkDR').textContent = show(DR) + ' rupees';
+    $('hkRD').textContent = show(RD) + ' rupees';
+    $('hkGap').textContent = show(RD - DR) + ' rupees';
+    st.className = 'status on';
+    st.textContent = 'At ' + show(x) + ' rupees, 10% off first ends at ' + show(DR) + ' and 100 off first at ' + show(RD) + ': 10 rupees apart, as at every price.';
+  }
+  function feed(v){ sl.value = String(P.clamp(v, 200, 3000)); draw(); }
+  sl.addEventListener('input', draw);
+  $('priceLess').addEventListener('click', function(){ feed(Number(sl.value) - 50); });
+  $('priceMore').addEventListener('click', function(){ feed(Number(sl.value) + 50); });
+  $('priceThou').addEventListener('click', function(){ feed(1000); });
+  all('.hero-q .opt').forEach(function(b){ b.addEventListener('click', function(){ predicted = true; draw(); }); });
+  draw();
+})();
+
+/* ========== Plate 5.2: build a chain ========== */
+(function(){
+  var svg = $('chainSvg'), sl = $('chainIn'), st = $('chainStatus');
+  var g = mk('g', {}, svg);
+  /* each machine: its label, its rule, whether it accepts x, and how it writes itself around an inner rule */
+  var M = {
+    add1:   { label: 'add 1',     f: function(x){ return x + 1; }, ok: function(){ return true; },
+              w: function(s){ return s + ' + 1'; } },
+    double: { label: 'double',    f: function(x){ return 2 * x; }, ok: function(){ return true; },
+              w: function(s){ return s === 'x' ? '2x' : (s === 'x\u00b2' || s === '\u221ax') ? '2' + s : '2(' + s + ')'; } },
+    square: { label: 'square it', f: function(x){ return x * x; }, ok: function(){ return true; },
+              w: function(s){ return s === 'x' ? 'x\u00b2' : '(' + s + ')\u00b2'; } },
+    take4:  { label: 'take 4',    f: function(x){ return x - 4; }, ok: function(){ return true; },
+              w: function(s){ return s + ' \u2212 4'; } },
+    root:   { label: '\u221ax',   f: function(x){ return Math.sqrt(x); }, ok: function(x){ return x >= 0; },
+              w: function(s){ return s === 'x' ? '\u221ax' : '\u221a(' + s + ')'; } },
+    recip:  { label: '1 \u00f7 x', f: function(x){ return 1 / x; }, ok: function(x){ return x !== 0; },
+              w: function(s){ return s === 'x' ? '1 \u00f7 x' : '1 \u00f7 (' + s + ')'; } }
+  };
+  var first = 'add1', second = 'square';
+  var fb = all('[data-first]'), sb = all('[data-second]');
+  function run(a, b, x){
+    var A = M[a], B = M[b];
+    if (!A.ok(x)) return { jam: 1 };
+    var mid = A.f(x);
+    if (!B.ok(mid)) return { jam: 2, mid: mid };
+    return { mid: mid, out: after(B.f, A.f)(x) };
+  }
+  function num(n){ return (exact(n) ? '' : '\u2248 ') + show(n); }
+  function rule(a, b){ return M[b].w(M[a].w('x')); }
+  function fit(t, size){ return t.length > 5 ? size - 5 : t.length > 4 ? size - 3 : size; }
+  function draw(){
+    clear(g);
+    var x = Number(sl.value), r = run(first, second, x), o = run(second, first, x);
+    fb.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-first') === first)); });
+    sb.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-second') === second)); });
+    ['INPUT', 'FIRST', 'MIDDLE', 'SECOND', 'OUTPUT'].forEach(function(t, i){
+      mk('text', { x: [29, 114, 200, 286, 371][i], y: 12, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: MONO + ';font-size:11.5px;letter-spacing:.08em;fill:var(--muted)' }, g, t);
+    });
+    var jam1 = r.jam === 1, jam2 = r.jam === 2;
+    tray(g, 2, 50, 54, 44, 'var(--v)', {}, show(x), fit(show(x), 19));
+    arrowLine(g, 57, 72, 71, 72, 'var(--v)', 2.5);
+    box(g, 72, 34, 84, 76, jam1 ? 'var(--v)' : 'var(--res)', '', M[first].label, { dash: jam1, w: jam1 ? 3 : 2.5, size: 18 });
+    arrowLine(g, 157, 72, 171, 72, 'var(--av)', 2.5, jam1);
+    tray(g, 172, 50, 56, 44, jam1 ? 'var(--v)' : 'var(--av)', { dash: jam1 }, jam1 ? '\u2014' : show(r.mid), jam1 ? 18 : fit(show(r.mid), 18));
+    arrowLine(g, 229, 72, 243, 72, 'var(--av)', 2.5, jam1 || jam2);
+    box(g, 244, 34, 84, 76, jam2 ? 'var(--v)' : 'var(--res)', '', M[second].label, { dash: jam2, w: jam2 ? 3 : 2.5, size: 18 });
+    arrowLine(g, 329, 72, 343, 72, 'var(--av)', 2.5, r.jam);
+    tray(g, 344, 50, 54, 44, r.jam ? 'var(--v)' : 'var(--av)', { dash: !!r.jam }, r.jam ? '\u2014' : show(r.out), r.jam ? 18 : fit(show(r.out), 18));
+    $('chainInOut').textContent = show(x);
+    $('chRule').textContent = rule(first, second);
+    $('chMid').textContent = jam1 ? 'none: the first machine jams' : num(r.mid);
+    $('chOut').textContent = jam1 ? 'none' : jam2 ? 'none: the second machine jams' : num(r.out);
+    $('chOther').textContent = rule(second, first) + ' gives ' + (o.jam ? 'nothing: it jams' : num(o.out));
+    /* do the two orders agree on every input from -6 to 10 that both accept? */
+    var same = 0, differ = 0;
+    for (var t = -6; t <= 10; t++){
+      var p = run(first, second, t), q = run(second, first, t);
+      if (!!p.jam !== !!q.jam || (!p.jam && Math.abs(p.out - q.out) > 1e-9)) differ++; else same++;
+    }
+    st.className = 'status' + (r.jam ? ' off' : '');
+    var msg;
+    if (jam1) msg = M[first].label + ' cannot take ' + show(x) + ', so the chain jams at once.';
+    else if (jam2) msg = M[first].label + ' turns ' + show(x) + ' into ' + show(r.mid) + ', and ' + M[second].label + ' cannot take ' + show(r.mid) + ': the chain jams in the middle.';
+    else msg = M[first].label + ' turns ' + show(x) + ' into ' + show(r.mid) + ', then ' + M[second].label + ' turns that into ' + show(r.out) + '.';
+    msg += differ === 0 ? ' On every input from \u22126 to 10, the other order gives the same output, or jams too.' : ' The two orders differ on ' + differ + ' of the 17 inputs from \u22126 to 10.';
+    st.textContent = msg;
+  }
+  fb.forEach(function(b){ b.addEventListener('click', function(){ first = b.getAttribute('data-first'); draw(); }); });
+  sb.forEach(function(b){ b.addEventListener('click', function(){ second = b.getAttribute('data-second'); draw(); }); });
+  $('chainSwap').addEventListener('click', function(){ var t = first; first = second; second = t; draw(); });
+  sl.addEventListener('input', draw);
+  draw();
+})();
+
+/* ========== Plate 5.3: lines after lines ========== */
+(function(){
+  var cv = $('lineCv'), pl = new P.Plane(cv, { x0: -8.5, x1: 8.5, y0: -8.5, y1: 8.5 }), st = $('lineStatus');
+  var S = { n: $('nSl'), d: $('dSl'), m: $('mSl'), c: $('cSl') }, other = false;
+  function val(k){ return Number(S[k].value); }
+  function ruleText(m, c){
+    var ms = m === 0 ? '' : m === 1 ? 'x' : m === -1 ? '\u2212x' : show(m) + 'x';
+    if (m === 0) return 'y = ' + show(c);
+    if (c === 0) return 'y = ' + ms;
+    return 'y = ' + ms + (c > 0 ? ' + ' : ' \u2212 ') + show(Math.abs(c));
+  }
+  function draw(){
+    var n = val('n'), d = val('d'), m = val('m'), c = val('c');
+    ['n', 'd', 'm', 'c'].forEach(function(k){ $(k + 'Out').textContent = show(val(k)); });
+    var fgM = m * n, fgC = m * d + c, gfC = n * c + d, swap = Math.abs(fgC - gfC) < 1e-9;
+    pl.fit(); pl.grid({ every: 2, names: ['x', 'y'] });
+    pl.line(-9, n * -9 + d, 9, n * 9 + d, C.res, { w: 2 });
+    pl.line(-9, m * -9 + c, 9, m * 9 + c, C.res, { w: 2, dash: [7, 6] });
+    if (other && !swap) pl.line(-9, fgM * -9 + gfC, 9, fgM * 9 + gfC, C.av, { w: 2.5, dash: [9, 6] });
+    pl.line(-9, fgM * -9 + fgC, 9, fgM * 9 + fgC, swap ? C.eig : C.av, { w: 4 });
+    $('lnG').textContent = ruleText(n, d);
+    $('lnF').textContent = ruleText(m, c);
+    $('lnFG').textContent = ruleText(fgM, fgC);
+    $('lnGF').textContent = ruleText(fgM, gfC);
+    st.className = 'status' + (swap ? ' on' : '');
+    if (fgM === 1 && fgC === 0) st.textContent = 'f after g gives back every input: f undoes g. The slope is ' + show(m) + ' \u00d7 ' + show(n) + ' = 1, and the intercept is 0.';
+    else if (swap) st.textContent = 'Both chains are ' + ruleText(fgM, fgC) + ': these two machines swap. The slope is ' + show(m) + ' \u00d7 ' + show(n) + ' = ' + show(fgM) + '.';
+    else st.textContent = 'Both chains have slope ' + show(m) + ' \u00d7 ' + show(n) + ' = ' + show(fgM) + ', so they are parallel. Their intercepts differ: ' + show(fgC) + ' for f after g, ' + show(gfC) + ' for g after f.';
+  }
+  Object.keys(S).forEach(function(k){ S[k].addEventListener('input', draw); });
+  $('lineOther').addEventListener('click', function(){ other = !other; this.setAttribute('aria-pressed', String(other)); draw(); });
+  P.watch(cv, draw);
+  draw();
+})();
+});
+</script>
+</body>
+</html>

@@ -73,3 +73,62 @@ function lineThrough(p, q){
   if (c === 0) c = 0;
   return [m, c];
 }
+
+// page 05: after. The chain of two machines, f after g: the function that runs g first
+// and feeds its output to f, written f ∘ g and read "f after g". The machine written
+// first runs last, because the input stands on the right: (f ∘ g)(x) = f(g(x)).
+// after makes a new machine and runs nothing by itself. A middle number that f cannot
+// take gives NaN or an infinity, as rangeOf and graphPoints expect, with one catch to
+// check by hand: 1 / (1 / 0) is 0 in JavaScript, so a jam in the middle can be hidden.
+// after(x => x * x, x => x - 1)(4) is 9: 4 - 1 = 3, then 3 squared.
+// after(x => x - 1, x => x * x)(4) is 15: 4 squared is 16, then 16 - 1.
+function after(f, g){
+  return function(x){ return f(g(x)); };
+}
+
+// page 06: isOneToOne. True when no two different inputs on the list give the same
+// output: then each output names the one input that reached it. One shared output is
+// enough for false. An input the machine cannot take, where JavaScript gives NaN or an
+// infinity, is outside the domain and is skipped, as rangeOf skips it. A list can catch
+// two inputs sharing, but true says nothing about inputs that are not on the list.
+// isOneToOne(x => 2 * x + 3, [-3, -2, -1, 0, 1, 2, 3]) is true: seven outputs, all different.
+// isOneToOne(x => x * x, [-3, -2, -1, 0, 1, 2, 3]) is false: -3 and 3 both give 9.
+// isOneToOne(x => x * x, [0, 1, 2, 3]) is true, on these four inputs only.
+function isOneToOne(f, inputs){
+  var seen = new Map();
+  for (var i = 0; i < inputs.length; i++){
+    var x = inputs[i], y = f(x);
+    if (typeof y !== 'number' || !isFinite(y)) continue;
+    if (y === 0) y = 0;
+    if (seen.has(y) && seen.get(y) !== x) return false;
+    seen.set(y, x);
+  }
+  return true;
+}
+
+// page 07: invert. The undo of f on the inputs from lo to hi, for an f that keeps rising
+// or keeps falling there: a new machine that takes an output y and finds the input x with
+// f(x) = y. It finds it as a computer does when no rule for the undo is known, by halving:
+// the input lies between lo and hi; try the middle, keep the half on whose ends f(x) - y
+// changes sign, and repeat until the half cannot be cut again. An output that f does not
+// give on [lo, hi] gives NaN, so the undo's domain is the range of f there.
+// invert(x => 2 * x + 3, -10, 10)(7) is 2: the undo of 2x + 3 is (x - 3) / 2.
+// invert(x => x * x * x + x, -2, 2)(10) is 2, a machine with no simple rule for its undo.
+// invert(x => x * x, 0, 3)(2) is 1.414213562373095, the square root of 2.
+// invert(x => x * x, 0, 3)(16) is NaN: on 0 to 3, x * x gives nothing above 9.
+function invert(f, lo, hi){
+  return function(y){
+    var a = lo, b = hi, fa = f(a) - y, fb = f(b) - y;
+    if (fa === 0) return a;
+    if (fb === 0) return b;
+    if (!(fa * fb < 0)) return NaN;
+    for (var i = 0; i < 200; i++){
+      var m = (a + b) / 2;
+      if (m === a || m === b) break;
+      var fm = f(m) - y;
+      if (fm === 0) return m;
+      if ((fm < 0) === (fa < 0)){ a = m; fa = fm; } else { b = m; }
+    }
+    return Math.abs(fa) <= Math.abs(f(b) - y) ? a : b;
+  };
+}
